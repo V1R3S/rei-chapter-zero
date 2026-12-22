@@ -1,10 +1,10 @@
 # Plan
 
-**Current gates: 0. Setup and 1. Pitch, side by side**
+**Current gate: 1. Pitch**
 
 ## Gates
 
-- [ ] **0. Setup:** Unity project opens, and an empty web build runs in a browser
+- [x] **0. Setup:** Unity project opens, and an empty web build runs in a browser (2026-12-22, Unity 6000.6.9f1, 9.6 MB zipped)
 - [ ] **1. Pitch:** written in `pitch.md`, and a stranger understands it
 - [ ] **2. Grey-box:** fun with plain cubes
 - [ ] **3. Style lock:** art bible and key image approved
