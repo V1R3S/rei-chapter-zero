@@ -6,6 +6,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["tools/serve-web-build.mjs", "builds/web", "8123"],
       "port": 8123
+    },
+    {
+      "name": "website",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/serve-web-build.mjs", "../rei", "8124"],
+      "port": 8124
     }
   ]
 }

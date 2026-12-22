@@ -5,3 +5,5 @@
 | 2026-12-22 | Unity 6 with URP, web build first | Unity is familiar, and the jam recommends web games that open without a download |
 | 2026-12-22 | Stylized look, not photorealism | It fits the 100 MB limit and keeps AI-made models consistent |
 | 2026-12-22 | Private repository | The game may be sold, and some assets may not be shared publicly |
+| 2026-12-22 | Website lives in a separate public repository | The page can be public while the game files stay private |
+| 2026-12-22 | Unfilled details are marked `TODO-FILL` | One search finds everything that still needs an answer |

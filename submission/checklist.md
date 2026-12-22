@@ -20,6 +20,7 @@ Closes January 31, 2027 at 23:59 UTC+8, which is 7:59 PM in the UAE.
 
 ## Before uploading
 
+- [ ] Search this repo and the website repo for `TODO-FILL`: nothing may be left
 - [ ] Played start to end in Chrome, Edge and Firefox
 - [ ] Played on an ordinary laptop
 - [ ] Someone who has never seen it finished it without help

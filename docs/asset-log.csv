@@ -1,2 +1,4 @@
 file,type,tool_or_source,plan_or_license,commercial_use_ok,date,used_in,notes
-.github/assets/banner.png,image,ChatGPT (gpt-image),OpenAI terms - ChatGPT plan to confirm,to confirm,2026-12-22,README banner,Source read from the file metadata
+.github/assets/banner.png,image,ChatGPT (gpt-image),ChatGPT Plus,TODO-FILL,2026-12-22,README banner and website,Source read from the file metadata. Commercial use still to confirm
+TODO-FILL,3D model,Tripo Studio,TODO-FILL,TODO-FILL,TODO-FILL,TODO-FILL,Placeholder: Tripo generates certain assets. Add one row per model with its Tripo Studio link (the jam asks for proof)
+game code and website,code,Claude (Claude Code),Claude Max,TODO-FILL,2026-12-22,game/ and the public website,Written with AI help. Commercial use still to confirm
