@@ -52,4 +52,4 @@ Unity, Tripo Studio, Blender, After Effects, ChatGPT and Claude. Every AI-made o
 
 ## License
 
-Copyright 2026 Team Rei. All rights reserved. See [LICENSE](LICENSE).
+Our code is free to reuse under the [MIT license](LICENSE). Art, models, audio, story and the Team Rei name are not included. See [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
