@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>00 An empty world · Team Rei devlog</title>
+<meta name="description" content="Setting up the project, and a grey cube in a browser.">
+<!-- TODO-FILL: remove this line at launch so search engines can list the page -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#faeedd">
+<meta property="og:title" content="00 An empty world · Team Rei devlog">
+<meta property="og:description" content="Setting up the project, and a grey cube in a browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://v1r3s.github.io/rei-chapter-zero/devlog/00-an-empty-world.html">
+<meta property="og:image" content="https://v1r3s.github.io/rei-chapter-zero/assets/banner.jpg">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<!-- A devlog entry. To write the next one, copy this file, then link it from the devlog list and the strip in ../index.html -->
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../" aria-label="Team Rei, home"><img src="../assets/seal.webp" width="220" height="224" alt=""><span>Team Rei</span></a>
+    <nav aria-label="Main">
+      <a href="../#game" data-for="top game about">Game</a>
+      <a href="../#devlog" data-for="devlog" aria-current="true">Devlog</a>
+      <a href="https://github.com/V1R3S/rei-chapter-zero">GitHub <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <img class="brush" src="../assets/underline.webp" width="300" height="51" alt="">
+    </nav>
+  </div>
+</div>
+
+<main>
+  <article class="entry">
+    <header>
+      <p class="num">00</p>
+      <h1>An empty world</h1>
+      <p class="date"><time datetime="2026-12-22">22 December 2026</time></p>
+    </header>
+    <div class="body">
+      <p class="lead">Before the idea, the boring part: proving we can get anything at all from our computer into your browser.</p>
+      <p>So we made the least exciting game possible. A grey floor, a grey cube, the sky Unity gives everyone. It loads, it runs, and it has no errors.</p>
+      <figure>
+        <img src="../assets/devlog/00-first-build.jpg" width="960" height="600" alt="A plain grey cube on a grey floor under a pale blue sky">
+        <figcaption>Our first web build. None of this will be in the game.</figcaption>
+      </figure>
+      <h2>What we learned</h2>
+      <p>Zipped, the empty project is 9.6 MB. The jam allows 100 MB, and we are aiming for 60, so nearly everything we add from here can be the game itself.</p>
+      <h2>What went wrong</h2>
+      <p>We spent about ten minutes waiting for a build that had never started. Unity said the switch to web had failed when it had worked, and our script kept waiting politely. Now it stops and tells us.</p>
+      <p>The page around the game was also bright white, which hurts at night. It is black now.</p>
+      <h2>Not tested yet</h2>
+      <p>How smoothly it runs on an ordinary laptop. A single cube wouldn’t tell us much, so that test waits for a real scene.</p>
+    </div>
+  </article>
+  <a class="strip" href="01-finding-the-first-idea.html"><span class="num">01</span><b>Finding the first idea</b><span class="aside">Next entry</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+</main>
+
+<footer>
+  <img src="../assets/seal.webp" width="220" height="224" alt="" loading="lazy">
+  <p>© 2026 Team Rei. The code is free to reuse; the art is not.</p>
+  <!-- TODO-FILL: links to itch.io, Steam and social pages -->
+  <p class="slot line">Links to follow the game</p>
+</footer>
+
+<script src="../page.js"></script>
+</body>
+</html>

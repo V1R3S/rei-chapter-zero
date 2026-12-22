@@ -1,6 +1,6 @@
 # What the MIT license covers
 
-**You may reuse our code.** The [MIT license](LICENSE) covers the code Team Rei wrote: our scripts and shaders in `game/Assets/_Rei/`, the `tools/` folder, and the website's HTML and CSS in `site/`.
+**You may reuse our code.** The [MIT license](LICENSE) covers the code Team Rei wrote: our scripts and shaders in `game/Assets/_Rei/`, the `tools/` folder, and the website's HTML, CSS and JavaScript in `site/`.
 
 **Everything else is not included.** Please do not reuse these without permission:
 
