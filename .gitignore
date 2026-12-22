@@ -27,6 +27,10 @@ sysinfo.txt
 /media/**/*.mov
 /media/**/*.avi
 
+# Other people's pictures, for our eyes only
+/art/references/*
+!/art/references/README.md
+
 # Blender and After Effects leftovers
 *.blend[0-9]*
 *Adobe After Effects Auto-Save*/

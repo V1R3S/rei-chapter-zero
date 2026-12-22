@@ -11,3 +11,4 @@
 | 2026-12-22 | Code is open under the MIT license, art is not | People can learn from the code, and some assets are not ours to give away |
 | 2026-12-22 | The website looks like ink on paper, with one band of night | It carries our banner's lake and gold into something that looks handmade. It does not decide the game's look, which is gate 3 |
 | 2026-12-22 | Devlog entries live on the website, one per gate | `site/devlog/`. Readers can follow each step from 00 to 07 |
+| 2026-12-22 | Captures are reviewed by a separate agent before visible work counts as done | Whoever built it sees what they meant, not what is there |
