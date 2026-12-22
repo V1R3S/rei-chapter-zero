@@ -23,14 +23,33 @@
 <!-- Everything still missing is marked TODO-FILL. Search for that word to find it all. -->
 <body>
 
-<header>
-  <img class="banner" src="assets/banner.jpg" width="2172" height="724" alt="Team Rei, beside a gold brushstroke circle around the character for zero, rising over a dark lake">
-  <nav aria-label="Sections">
-    <a href="#game">The game</a>
-    <a href="#trailer">Trailer</a>
-    <a href="#moments">Screenshots</a>
-    <a href="#press">Press kit</a>
+<div class="bar">
+  <nav aria-label="Main">
+    <a class="brand" href="#top"><img src="assets/icon.svg" width="34" height="34" alt="">Team Rei</a>
+    <div class="links">
+      <span class="glide" aria-hidden="true"></span>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-for="game trailer moments play beyond"><span class="wide-label">The game</span><span class="small-label">Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <a href="#press" data-for="press">Press kit</a>
+      <a href="#making" data-for="making">How it is made</a>
+    </div>
+    <a class="cta" href="https://github.com/V1R3S/rei-chapter-zero">Follow on GitHub</a>
+    <div class="menu" id="menu">
+      <a class="featured" href="#trailer"><img src="assets/banner.jpg" alt=""><span><b>Trailer</b>Coming when there is a game to show</span></a>
+      <div class="list">
+          <a href="#game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V17h7v-3.1A6 6 0 0 0 12 3ZM9.500 21h5"/></svg><span><b>The idea</b>The game in one sentence</span></a>
+          <a href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 0 10c-2 0-2.500-2-5-2s-3 2-5 2A5 5 0 0 1 7 8Zm0 3v4m-2-2h4m7 0h.01"/></svg><span><b>How it plays</b>What you do, and the twist</span></a>
+          <a href="#moments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zm0 11 5-5 4 4 2-2 5 5M15.500 9h.01"/></svg><span><b>Screenshots</b>Scenes from the game</span></a>
+          <a href="#beyond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 4v4M4.500 8.500 7 11m12.500-2.500L17 11"/></svg><span><b>What comes next</b>After the jam</span></a>
+          <a class="small-only" href="#press"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zm8 0v5h5M9 13h7m-7 4h5"/></svg><span><b>Press kit</b>Facts and downloads</span></a>
+          <a class="small-only" href="#making"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6 4 4M4 20l1-5L16 4l4 4L9 19z"/></svg><span><b>How it is made</b>Tools, and where we use AI</span></a>
+          <a class="small-only" href="https://github.com/V1R3S/rei-chapter-zero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg><span><b>Follow on GitHub</b>See the project grow</span></a>
+      </div>
+    </div>
   </nav>
+</div>
+
+<header id="top">
+  <img class="banner" src="assets/banner.jpg" width="2172" height="724" alt="Team Rei, beside a gold brushstroke circle around the character for zero, rising over a dark lake">
 </header>
 
 <main>
@@ -113,10 +132,11 @@
 </main>
 
 <footer>
-  <p>© 2026 Team Rei. The code is free to reuse; the art is not. <a href="https://github.com/V1R3S/rei-chapter-zero">See how we build it</a></p>
+  <p>© 2026 Team Rei. The code is free to reuse; the art is not.</p>
   <!-- TODO-FILL: links to itch.io, Steam and social pages -->
   <p class="slot line">Links to follow the game</p>
 </footer>
 
+<script src="nav.js"></script>
 </body>
 </html>
