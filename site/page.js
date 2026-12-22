@@ -1,4 +1,4 @@
-// Small touches for the page: the red brushstroke in the menu, and the paper boat.
+// Small touches for the page: the red brushstroke in the menu, things arriving as you scroll, and a pointless boat.
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 // ---- The brushstroke sits under the page part you are in, and glides to the link you point at.
@@ -37,13 +37,53 @@ restBrush();
 // Let it land first, then allow it to glide.
 requestAnimationFrame(() => requestAnimationFrame(() => brush.classList.add("ready")));
 
-// ---- "Fold here": the pencil sketch becomes a paper boat, which sails off along the line below.
+// ---- Parts below the opening wait until you reach them, then arrive. How each one moves is in motion.css.
+const arrivals = document.querySelectorAll(
+  ".log > div, .log li, .pitch, .trailer, .plays > div, .shots, #press > h2, .facts > div, #making, #beyond, .hero ~ footer",
+);
+if (!calm.matches) {
+  const watcher = new IntersectionObserver(
+    (entries) => {
+      const together = new Map(); // how many neighbours are already arriving, so they take turns
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        const turn = together.get(target.parentElement) ?? 0;
+        together.set(target.parentElement, turn + 1);
+        target.style.setProperty("--d", turn * 0.08 + "s");
+        target.classList.replace("wait", "in");
+        watcher.unobserve(target);
+      }
+    },
+    { rootMargin: "0px 0px -60px 0px" },
+  );
+  for (const part of arrivals) {
+    if (part.getBoundingClientRect().top < innerHeight - 60) continue; // already on screen: leave it alone
+    part.classList.add("wait");
+    watcher.observe(part);
+  }
+}
+
+// The lake waits for its picture, so a slow connection still sees it being painted.
+const lake = document.querySelector(".lake");
+if (lake && !lake.complete) {
+  lake.style.animationPlayState = "paused";
+  const paint = () => (lake.style.animationPlayState = "");
+  lake.addEventListener("load", paint, { once: true });
+  lake.addEventListener("error", paint, { once: true });
+}
+
+// ---- "Fold here" is a toy that does nothing useful, and says so. The pencil sketch becomes a paper boat,
+// which sails off along the line below.
 const sketch = document.querySelector(".sketch");
+const remark = document.querySelector(".idle");
+const remarks = ["1 boat folded. Nothing happened.", "2 boats folded. Still nothing.", "3 boats folded. There is no prize."];
+let folded = 0;
 sketch?.addEventListener("click", async () => {
   if (sketch.classList.contains("folded")) return;
   sketch.classList.add("folded");
-  if (calm.matches) return;
   await new Promise((done) => setTimeout(done, 1000));
+  remark.textContent = remarks[folded++] ?? `${folded} boats folded. Honestly, impressive.`;
+  if (calm.matches) return sketch.classList.remove("folded");
 
   const drawn = sketch.querySelector(".boat");
   const sea = document.querySelector(".sea");

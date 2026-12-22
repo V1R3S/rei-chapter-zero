@@ -19,6 +19,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+<script>
+  // Coming back from a devlog page? Then skip the opening, you have already seen it. Refreshing plays it again.
+  const visit = performance.getEntriesByType("navigation")[0]?.type;
+  if (visit === "back_forward" || (visit !== "reload" && document.referrer.startsWith(location.origin))) document.documentElement.classList.add("back");
+</script>
 </head>
 <!-- Everything still missing is marked TODO-FILL. Search for that word to find it all. -->
 <body>
@@ -40,8 +46,8 @@
     <!-- Rei is the team, not the game. TODO-FILL: add the game's name here once it has one -->
     <h1><img src="assets/rei.svg" width="452" height="282" alt="Rei"></h1>
     <p class="lead">We’re making a short 3D game for your browser.</p>
-    <a class="go" href="#devlog"><img src="assets/arrow.webp" width="200" height="104" alt="">Read the devlog</a>
-    <button class="sketch" type="button" aria-label="Fold the paper boat">
+    <a class="go" href="#devlog"><img src="assets/arrow.webp" width="200" height="104" alt=""><span>Read the devlog</span></a>
+    <button class="sketch" type="button" aria-label="Fold a paper boat, just for fun">
       <img class="pencil" src="assets/boat.webp" width="700" height="496" alt="">
       <svg class="boat" viewBox="0 0 600 425" aria-hidden="true">
         <path fill="#e3d2b4" d="M68 175 225 200 203 230Z"/><path fill="#d6c19d" d="M538 175 380 196 400 222Z"/>
@@ -50,6 +56,7 @@
       </svg>
       <img class="note" src="assets/fold-here.webp" width="520" height="173" alt="">
     </button>
+    <p class="idle" aria-live="polite">This does nothing. Press it anyway.</p>
   </div>
   <img class="lake" src="assets/lake.webp" srcset="assets/lake-small.webp 840w, assets/lake.webp 1402w" sizes="(max-width: 820px) 100vw, 64vw" width="1402" height="1122" fetchpriority="high" alt="A paper boat on a moonlit lake, inside a circle painted in ink and gold leaf">
   <!-- Always the newest devlog entry -->
