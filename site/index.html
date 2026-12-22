@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TODO-FILL: use the game's name here and in og:title once it has one -->
+<title>A new game by Team Rei</title>
+<meta name="description" content="A short 3D game for the browser, in the making by Team Rei.">
+<!-- TODO-FILL: remove this line at launch so search engines can list the page -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#020a1a">
+<meta property="og:title" content="A new game by Team Rei">
+<meta property="og:description" content="A short 3D game for the browser, in the making by Team Rei.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://v1r3s.github.io/rei-chapter-zero/">
+<meta property="og:image" content="https://v1r3s.github.io/rei-chapter-zero/assets/banner.jpg">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<!-- Everything still missing is marked TODO-FILL. Search for that word to find it all. -->
+<body>
+
+<header>
+  <img class="banner" src="assets/banner.jpg" width="2172" height="724" alt="Team Rei, beside a gold brushstroke circle around the character for zero, rising over a dark lake">
+  <nav aria-label="Sections">
+    <a href="#game">The game</a>
+    <a href="#trailer">Trailer</a>
+    <a href="#moments">Screenshots</a>
+    <a href="#press">Press kit</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro" id="game">
+    <div>
+      <!-- TODO-FILL: the game's name. Rei is the team, not the game -->
+      <h1>A new game by Team Rei</h1>
+      <p class="lead">A short, free 3D game for your browser. It does not have a name yet.</p>
+      <!-- TODO-FILL: turn this into a real link to the itch.io page: <a class="play" href="...">Play in your browser</a> -->
+      <span class="play" aria-disabled="true">Playable soon</span>
+    </div>
+    <!-- TODO-FILL: the one-sentence pitch, copied from docs/pitch.md -->
+    <p class="slot words">The one sentence that explains the game goes here.</p>
+  </section>
+
+  <section id="trailer">
+    <h2>Trailer</h2>
+    <!-- TODO-FILL: replace this box with the trailer video -->
+    <div class="slot wide">
+      <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M50 14A25 25 0 1 0 57 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M27 22v20l16-10z" fill="currentColor"/></svg>
+      <p>Trailer, 30 to 90 seconds</p>
+    </div>
+  </section>
+
+  <section id="moments">
+    <h2>Screenshots</h2>
+    <!-- TODO-FILL: replace each box with a real screenshot: <img src="assets/..." alt="..."> -->
+    <div class="shots">
+      <div class="slot"><p>The key scene</p></div>
+      <div class="slot"><p>The character</p></div>
+      <div class="slot"><p>The world</p></div>
+      <div class="slot"><p>A moment of play</p></div>
+      <div class="slot"><p>The ending, without spoiling it</p></div>
+    </div>
+  </section>
+
+  <section class="split" id="play">
+    <h2>How it plays</h2>
+    <dl>
+      <!-- TODO-FILL: three short answers -->
+      <div><dt>What you do</dt><dd class="slot line">The main action</dd></div>
+      <div><dt>What stands in your way</dt><dd class="slot line">The challenge</dd></div>
+      <div><dt>What makes it different</dt><dd class="slot line">The twist</dd></div>
+    </dl>
+  </section>
+
+  <section class="split" id="beyond">
+    <h2>What comes next</h2>
+    <!-- TODO-FILL: what the full game would add -->
+    <p class="slot words">Where the game could go after the jam.</p>
+  </section>
+
+  <section class="split" id="press">
+    <h2>Press kit</h2>
+    <dl class="facts">
+      <!-- TODO-FILL -->
+      <div><dt>Game</dt><dd class="slot line">Name to be announced</dd></div>
+      <div><dt>Made by</dt><dd>Team Rei</dd></div>
+      <div><dt>Plays on</dt><dd>Web browser</dd></div>
+      <div><dt>Made with</dt><dd>Unity 6</dd></div>
+      <div><dt>Price</dt><dd>Free</dd></div>
+      <div><dt>Made for</dt><dd><a href="https://itch.io/jam/tripo-game-jam-chapter-zero">Tripothon S1.5: Chapter Zero</a></dd></div>
+      <!-- TODO-FILL: the five facts below -->
+      <div><dt>Release date</dt><dd class="slot line">To be announced</dd></div>
+      <div><dt>Play time</dt><dd class="slot line">To be announced</dd></div>
+      <div><dt>Languages</dt><dd class="slot line">To be announced</dd></div>
+      <div><dt>Contact</dt><dd class="slot line">Public contact address</dd></div>
+      <div><dt>Downloads</dt><dd class="slot line">Logo, cover and screenshots</dd></div>
+    </dl>
+  </section>
+
+  <section class="split" id="making">
+    <h2>How it is made</h2>
+    <div>
+      <p>We use AI tools and say so openly. The banner on this page was made with ChatGPT, and this website was written with Claude.</p>
+      <!-- TODO-FILL: list which game assets were made with Tripo, and every other tool and outside asset -->
+      <p class="slot words">Models made with Tripo, and every other tool and outside asset, will be listed here.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Team Rei. All rights reserved. <a href="https://github.com/V1R3S/rei-chapter-zero">See how we build it</a></p>
+  <!-- TODO-FILL: links to itch.io, Steam and social pages -->
+  <p class="slot line">Links to follow the game</p>
+</footer>
+
+</body>
+</html>

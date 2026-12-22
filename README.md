@@ -1,8 +1,8 @@
-<p align="center"><img src=".github/assets/banner.png" alt="Rei: Chapter Zero" width="100%"></p>
+<p align="center"><img src=".github/assets/banner.png" alt="Team Rei" width="100%"></p>
 
 <p align="center">
   <b>Team Rei's entry for <a href="https://itch.io/jam/tripo-game-jam-chapter-zero">Tripothon S1.5 Game Jam: Chapter Zero</a></b><br>
-  A short 3D game for the browser, built to grow into a full release.
+  A short, free 3D game for the browser. Rei is our team name; the game does not have a name yet.
 </p>
 
 <p align="center">
@@ -39,6 +39,7 @@ game/          Unity project
 art/           Concept art, Tripo models (raw and cleaned), textures, UI sources
 audio/         Music, sound effects, ambience
 media/         Screenshots, clips, trailer and cover sources
+site/          Website, published at https://v1r3s.github.io/rei-chapter-zero/
 docs/          Pitch, art bible, plan, decisions, asset log, devlog, playtests
 prompts/       Instructions for ChatGPT and other AI tools
 submission/    Final texts and the submission checklist

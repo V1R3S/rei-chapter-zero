@@ -10,7 +10,7 @@
     {
       "name": "website",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["tools/serve-web-build.mjs", "../rei", "8124"],
+      "runtimeArgs": ["tools/serve-web-build.mjs", "site", "8124"],
       "port": 8124
     }
   ]

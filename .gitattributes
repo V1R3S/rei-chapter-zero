@@ -41,5 +41,6 @@
 *.dll filter=lfs diff=lfs merge=lfs -text
 LightingData.asset filter=lfs diff=lfs merge=lfs -text
 
-# README images stay in normal Git
+# README and website images stay in normal Git
+site/assets/*.jpg -filter -diff -merge binary
 .github/assets/*.png -filter -diff -merge binary

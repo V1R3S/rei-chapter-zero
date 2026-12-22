@@ -1,6 +1,6 @@
 # Rules for Claude in this repo
 
-This is Team Rei's entry for Tripothon S1.5 "Chapter Zero": a short, visually stunning 3D web game that may later be sold on Steam. It must look finished, never like a prototype.
+This is Team Rei's entry for Tripothon S1.5 "Chapter Zero": a short, visually stunning, free 3D web game. Rei is the team name; the game has no name yet. This repository is public, so never put anything private in it. It must look finished, never like a prototype.
 
 ## Before you work
 
