@@ -1,0 +1,54 @@
+<p align="center"><img src=".github/assets/banner.png" alt="Rei: Chapter Zero" width="100%"></p>
+
+<p align="center">
+  <b>Team Rei's entry for <a href="https://itch.io/jam/tripo-game-jam-chapter-zero">Tripothon S1.5 Game Jam: Chapter Zero</a></b><br>
+  A short 3D game for the browser, built to grow into a full release.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/engine-Unity%206-111827?style=flat-square" alt="Unity 6">
+  <img src="https://img.shields.io/badge/render%20pipeline-URP-111827?style=flat-square" alt="URP">
+  <img src="https://img.shields.io/badge/target-Web-111827?style=flat-square" alt="Web">
+  <img src="https://img.shields.io/badge/status-pre--production-E8A33D?style=flat-square" alt="Pre-production">
+</p>
+
+## The game
+
+The concept is being chosen now. The one-sentence pitch will live in [docs/pitch.md](docs/pitch.md) and be copied here once it is locked.
+
+## How we work
+
+Each stage has a gate, and nothing moves on until its gate passes.
+
+| Stage | Passes when |
+|---|---|
+| 1. Pitch | We want to play it, and a stranger understands it in one sentence |
+| 2. Grey-box | It is fun with plain cubes and no art |
+| 3. Style lock | The art bible and key image are approved |
+| 4. Beauty corner | One small scene matches the key image and runs smoothly in a browser |
+| 5. Full game | 3 to 5 minutes, playable from start to end |
+| 6. Polish | Every line of the visual review scores 3 or more, and key scenes score 5 |
+| 7. Submission | Every item in the [checklist](submission/checklist.md) is done |
+
+Progress is tracked in [docs/plan.md](docs/plan.md).
+
+## Repository map
+
+```text
+game/          Unity project
+art/           Concept art, Tripo models (raw and cleaned), textures, UI sources
+audio/         Music, sound effects, ambience
+media/         Screenshots, clips, trailer and cover sources
+docs/          Pitch, art bible, plan, decisions, asset log, devlog, playtests
+prompts/       Instructions for ChatGPT and other AI tools
+submission/    Final texts and the submission checklist
+builds/        Local builds (not stored in Git)
+```
+
+## Tools
+
+Unity, Tripo Studio, Blender, After Effects, ChatGPT and Claude. Every AI-made or third-party asset is recorded in [docs/asset-log.csv](docs/asset-log.csv) with its source and license.
+
+## License
+
+Copyright 2026 Team Rei. All rights reserved. See [LICENSE](LICENSE).

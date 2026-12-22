@@ -1,0 +1,46 @@
+# Unity (project lives in game/)
+/game/[Ll]ibrary/
+/game/[Tt]emp/
+/game/[Oo]bj/
+/game/[Ll]ogs/
+/game/[Uu]ser[Ss]ettings/
+/game/[Mm]emoryCaptures/
+/game/[Rr]ecordings/
+/game/[Bb]uild/
+/game/[Bb]uilds/
+/game/Assets/Captures/
+/game/Assets/Captures.meta
+/game/*.csproj
+/game/*.sln
+/game/*.slnx
+/game/.vs/
+/game/.vsconfig
+*.pidb
+*.pdb
+*.mdb
+crashlytics-build.properties
+sysinfo.txt
+
+# Builds and heavy renders stay local
+/builds/
+/media/**/renders/
+/media/**/*.mov
+/media/**/*.avi
+
+# Blender and After Effects leftovers
+*.blend[0-9]*
+*Adobe After Effects Auto-Save*/
+*.aep.lock
+
+# Secrets
+.env
+.env.*
+*.pem
+*.keystore
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
