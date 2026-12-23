@@ -13,3 +13,5 @@
 | 2026-12-22 | Devlog entries live on the website, one per gate | `site/devlog/`. Readers can follow each step from 00 to 07 |
 | 2026-12-22 | Captures are reviewed by a separate agent before visible work counts as done | Whoever built it sees what they meant, not what is there |
 | 2026-12-23 | The trailer mixes short animations drawn in code by Fable 5.2 with real scenes from the game | A test scene showed it can do light and story well. The trailer animations are made new for our game, and labeled as concept footage as the jam asks |
+| 2026-12-23 | Rules for AI tools live once, in `AGENTS.md`. `CLAUDE.md` imports it and adds only what Claude Code needs | Codex saw none of our rules before. One copy cannot disagree with itself. No symlinks, because Git on Windows breaks them |
+| 2026-12-23 | One script, `tools/check.mjs`, proves that the project works | It replaces long lists of commands and works the same for Claude Code, Codex and people |
