@@ -8,6 +8,7 @@
 /game/[Rr]ecordings/
 /game/[Bb]uild/
 /game/[Bb]uilds/
+/game/Data/
 /game/Assets/Captures/
 /game/Assets/Captures.meta
 /game/*.csproj
