@@ -26,6 +26,11 @@ Closes January 31, 2027 at 23:59 UTC+8, which is 7:59 PM in the UAE.
 - [ ] Someone who has never seen it finished it without help
 - [ ] No console errors
 - [ ] Anything made before the event is declared
+- [ ] Shadows of the giant's light are visible in the uploaded build
+- [ ] English, Simplified Chinese and Arabic read by a native reader
+- [ ] Asked on Discord if the team name may appear inside the game, because the first round is blind
+- [ ] Store page follows `submission/itch-page.md`, trailer follows `media/trailer/plan.md`
+- [ ] The name was searched on Steam and itch.io again before the page went public
 - [ ] Uploaded version downloaded again and tested
 
 ## After the deadline

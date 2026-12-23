@@ -1,0 +1,19 @@
+{
+  "ground": "#463b80",
+  "ground2": "#5b4e9b",
+  "path": "#7a6bbb",
+  "cliff": "#352a6b",
+  "rock": "#5b4d9c",
+  "wall": "#8472c4",
+  "wall2": "#7460b6",
+  "roof": "#3a2c74",
+  "roof2": "#4a3687",
+  "wood": "#2f2560",
+  "stone": "#6a5bab",
+  "tree": "#23456b",
+  "tree2": "#2f6480",
+  "hero": "#fff3df",
+  "hero2": "#d9cdf5",
+  "giant": "#2c2160",
+  "accent": "#ffb347"
+}

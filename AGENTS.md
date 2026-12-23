@@ -1,6 +1,6 @@
 # Team Rei: rules for every AI tool
 
-This is Team Rei's entry for Tripothon S1.5 "Chapter Zero": a short, visually stunning, free 3D web game. Rei is the team name; the game has no name yet. This repository is public, so never put anything private in it. It must look finished, never like a prototype.
+This is Team Rei's entry for Tripothon S1.5 "Chapter Zero": a short, visually stunning, free 3D web game. Rei is the team name; the game's working title is Lampshy. This repository is public, so never put anything private in it. It must look finished, never like a prototype.
 
 Codex reads this file directly. Claude Code loads it through `CLAUDE.md`. Shared rules belong here, only once.
 
@@ -12,6 +12,10 @@ Codex reads this file directly. Claude Code loads it through `CLAUDE.md`. Shared
 
 | When | Read |
 |---|---|
+| You build something for the current gate | Its file in `docs/steps/` |
+| You touch gameplay, numbers, the map, the camera or texts | `docs/game-design.md` |
+| You need to know how the parts fit: scene, layers, states, events, settings, test keys | `docs/tech-spec.md` |
+| You work on the look, the store page or the trailer | `docs/references.md`, `submission/itch-page.md`, `media/trailer/plan.md` |
 | You wonder why something is the way it is | `docs/decisions.md` |
 | You changed the game, or Unity misbehaves | `.claude/skills/check-game/SKILL.md` |
 | You changed how the game looks | `.claude/skills/look-check/SKILL.md` |
@@ -61,7 +65,7 @@ Before you start, say what will prove that the task worked. Then use the cheapes
 - Put our files in `game/Assets/_Rei/`. Leave third-party packages in their own folders.
 - Every color comes from the art bible through one shared palette. No default materials, sky, light or UI.
 - Small scripts with one job each. Rules that can be tested without a scene get an Edit Mode test.
-- Limits: web build under 100 MB (jam rule), our goal is 60. Textures 1024, hero assets 2048. Smooth on an ordinary laptop.
+- Limits: web build under 100 MB (jam rule), ours under 60, better under 30. Textures 1024, hero assets 2048. Smooth on an ordinary laptop.
 
 ## Assets and Git
 

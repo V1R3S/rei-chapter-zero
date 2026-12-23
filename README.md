@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>Team Rei's entry for <a href="https://itch.io/jam/tripo-game-jam-chapter-zero">Tripothon S1.5 Game Jam: Chapter Zero</a></b><br>
-  A short, free 3D game for the browser. Rei is our team name; the game does not have a name yet.
+  A short, free 3D game for the browser. Rei is our team name; the working title of the game is Lampshy.
 </p>
 
 <p align="center">
@@ -14,7 +14,9 @@
 
 ## The game
 
-The concept is being chosen now. The one-sentence pitch will live in [docs/pitch.md](docs/pitch.md) and be copied here once it is locked.
+You cross a small valley at night while a giant searches for you with a beam of light. Every prize makes you stronger and throws you back to the start, so the same valley gets faster and wilder each time.
+
+We are testing this with plain cubes now. Nothing is final yet. The whole idea is in [docs/pitch.md](docs/pitch.md).
 
 ## How we work
 
@@ -40,7 +42,8 @@ art/           Concept art, Tripo models (raw and cleaned), textures, UI sources
 audio/         Music, sound effects, ambience
 media/         Screenshots, clips, trailer and cover sources
 site/          Website, published at https://v1r3s.github.io/rei-chapter-zero/
-docs/          Pitch, art bible, plan, decisions, asset log, devlog, playtests
+docs/          Pitch, game design, build steps, art bible, plan, decisions, devlog
+tools/         Scripts that check the project, the level and the models
 prompts/       Instructions for ChatGPT and other AI tools
 submission/    Final texts and the submission checklist
 builds/        Local builds (not stored in Git)
