@@ -3,6 +3,8 @@
 //   1 the giant's light is the same cone that the rules use (LightBrain writes it). What is bright here can catch you.
 //   2 small warm or pale glows: mushrooms, lanterns, the bus (Glows writes them).
 //   3 what stands between the camera and the hero becomes see-through, so you never lose yourself.
+//   4 the models carry their colors in their points (_Painted). Alpha says how much a spot glows by itself.
+//   5 where things stand on the ground it is a little darker (GroundShade bakes the picture), so nothing floats.
 Shader "Rei/World"
 {
     Properties
@@ -15,6 +17,9 @@ Shader "Rei/World"
         [Toggle] _WorldPattern("Pattern follows the world, not the object", Float) = 0
         [HDR] _Emission("Glows by itself", Color) = (0, 0, 0, 0)
         _Wind("Bends in the wind, metres at the tip", Float) = 0
+        [Toggle] _Painted("Colors come from the points of the model", Float) = 0
+        _GlowPower("How bright a glowing spot is", Float) = 1.25
+        _Fog("How much of the blue distance it takes on", Range(0, 1)) = 1
         [Toggle] _SeeThrough("See-through in front of the hero", Float) = 1
     }
     SubShader
@@ -33,6 +38,9 @@ Shader "Rei/World"
             half4 _Emission;
             float _Wind;
             float _SeeThrough;
+            float _Painted;
+            float _GlowPower;
+            float _Fog;
         CBUFFER_END
 
         float4 _ReiHero; // xyz: the middle of the hero, w: 1 when there is one
@@ -73,14 +81,22 @@ Shader "Rei/World"
             float4 _ReiGlowColor[8];
             float _ReiGlowCount;
             float _ReiInside;        // 0 under the sky, 1 deep in the mountain: no moon there
+            TEXTURE2D(_ReiGround); SAMPLER(sampler_ReiGround); // r: how open the sky is above the ground, g: height of the ground
+            float4 _ReiGroundRect;   // x, z of its corner, 1 / its size in x and z
+            float4 _ReiGroundHeight; // lowest height, range, how strong (0 is off)
+            half4 _ReiInsideFog;     // what the far end of the cave fades into
+            half4 _ReiRim;           // the cool edge of the night on everything that turns away from you
+            half4 _ReiMist;          // color of the mist that lies in the deep, a: how thick
+            float4 _ReiMistHeight;   // x: up to this height it is full, y: gone from this height on
 
-            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; };
+            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; half4 color : COLOR; };
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
                 float3 positionWS : TEXCOORD0;
                 float3 normalWS : TEXCOORD1;
-                float3 uvFog : TEXCOORD2;
+                float2 uv : TEXCOORD2;
+                half4 color : COLOR;
             };
 
             Varyings vert(Attributes input)
@@ -89,7 +105,8 @@ Shader "Rei/World"
                 output.positionWS = Bend(input.positionOS.xyz, TransformObjectToWorld(input.positionOS.xyz));
                 output.positionCS = TransformWorldToHClip(output.positionWS);
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
-                output.uvFog = float3(input.uv, ComputeFogFactor(output.positionCS.z));
+                output.uv = input.uv;
+                output.color = _Painted > 0.5 ? half4(SRGBToLinear(input.color.rgb), input.color.a) : half4(1, 1, 1, 0);
                 return output;
             }
 
@@ -113,15 +130,32 @@ Shader "Rei/World"
                 half3 normal = normalize(input.normalWS);
                 float3 side = abs(normal);
                 float2 world = side.y > 0.6 ? input.positionWS.xz : side.x > side.z ? input.positionWS.zy : input.positionWS.xy;
-                float2 uv = lerp(input.uvFog.xy, world, _WorldPattern) / _PatternSize;
+                float2 uv = lerp(input.uv, world, _WorldPattern) / _PatternSize;
                 half pattern = dot(SAMPLE_TEXTURE2D(_Pattern, sampler_Pattern, uv), _PatternPick) - 0.5;
-                half3 albedo = _BaseColor.rgb * (1.0 + pattern * 2.0 * _PatternStrength);
+                half3 albedo = _BaseColor.rgb * input.color.rgb * (1.0 + pattern * 2.0 * _PatternStrength);
+
+                // Things that stand on the ground darken it, and their own feet.
+                if (_ReiGroundHeight.z > 0.0)
+                {
+                    float2 at = (input.positionWS.xz - _ReiGroundRect.xy) * _ReiGroundRect.zw;
+                    if (all(at > 0.0) && all(at < 1.0))
+                    {
+                        half2 ground = SAMPLE_TEXTURE2D_LOD(_ReiGround, sampler_ReiGround, at, 0).rg;
+                        float above = input.positionWS.y - (_ReiGroundHeight.x + ground.g * _ReiGroundHeight.y);
+                        half open = lerp(ground.r * ground.r, 1.0, saturate(abs(above) * (normal.y > 0.7 ? 1.6 : 0.8)));
+                        albedo *= lerp(half3(1, 1, 1), lerp(half3(0.26, 0.20, 0.44), half3(1, 1, 1), open), _ReiGroundHeight.z);
+                    }
+                }
 
                 // The night: soft light from everywhere, and the moon in clear steps like painted clay.
                 Light moon = GetMainLight();
                 half facing = dot(normal, moon.direction);
                 half steps = 0.55 * smoothstep(-0.06, 0.1, facing) + 0.45 * smoothstep(0.42, 0.58, facing);
-                half3 color = albedo * (SampleSH(normal) + moon.color * steps) * (1.0 - 0.56 * _ReiInside);
+                half3 around = normal.y > 0.0 ? lerp(unity_AmbientEquator.rgb, unity_AmbientSky.rgb, normal.y) : lerp(unity_AmbientEquator.rgb, unity_AmbientGround.rgb, -normal.y);
+                half3 color = albedo * (around + moon.color * steps) * (1.0 - 0.56 * _ReiInside);
+                half3 view = normalize(_WorldSpaceCameraPos - input.positionWS);
+                half edge = 1.0 - saturate(dot(normal, view));
+                color += _ReiRim.rgb * (edge * edge * edge * edge * edge * saturate(normal.y * 0.6 + 0.5)) * (1.0 - _ReiInside);
 
                 // The giant's light.
                 if (_ReiLampPos.w > 0.0)
@@ -148,8 +182,13 @@ Shader "Rei/World"
                     color += _ReiGlowColor[i].rgb * (albedo * 1.4 + 0.03) * (near * near * (0.45 + 0.55 * saturate(dot(normal, to / max(far, 0.01)) + 0.3)));
                 }
 
+                color = lerp(color, input.color.rgb * _GlowPower, input.color.a);
                 color += _Emission.rgb;
-                color = MixFog(color, input.uvFog.z);
+                color = lerp(color, _ReiMist.rgb, _ReiMist.a * smoothstep(_ReiMistHeight.y, _ReiMistHeight.x, input.positionWS.y));
+                // Far things turn blue. That is what makes the night deep.
+                float far = max(distance(_WorldSpaceCameraPos, input.positionWS) - 8.0, 0.0);
+                half blue = (1.0 - exp(-far * unity_FogParams.y * 0.6931)) * 0.86 * _Fog;
+                color = lerp(color, lerp(unity_FogColor.rgb, _ReiInsideFog.rgb, _ReiInside), blue);
                 return half4(color, 1.0);
             }
             ENDHLSL

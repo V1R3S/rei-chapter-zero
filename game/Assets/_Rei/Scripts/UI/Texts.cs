@@ -1,14 +1,60 @@
+using System;
+
 namespace Rei
 {
+    public enum Language { English, Arabic, Chinese }
+
     /// <summary>
-    /// Every word in the game, except its name: that is a picture, Logo.png, on the title and in the pause. The other languages from docs/game-design.md come here when there is a font that can
-    /// show them and a native reader has checked them.
+    /// Every word in the game, except its name: that is a picture, Logo.png, on the title and in the pause.
+    /// Each line is English, Arabic, Simplified Chinese. Arabic and Chinese were written by Claude and still need a native reader.
     /// </summary>
     public static class Texts
     {
-        public const string Start = "Click to start", Move = "Move", Jump = "Jump", Look = "Look around", Glide = "Hold to glide";
-        public const string Paused = "Paused", Continue = "Continue", StartAgain = "Start again", Sound = "Sound", MouseSpeed = "Mouse speed";
-        public const string NightWon = "The night won";
-        public const string PlayAgain = "Play again", LightsSaved = "Lights saved", Time = "Time", Best = "Best", NewBest = "Your best so far";
+        static readonly string[]
+            start = { "Click to start", "انقر للبدء", "点击开始" },
+            move = { "Move", "تحرّك", "移动" }, jump = { "Jump", "اقفز", "跳跃" }, look = { "Look around", "انظر حولك", "环顾四周" }, glide = { "Hold to glide", "اضغط مطولًا لتحلّق", "按住滑翔" },
+            space = { "Space", "المسافة", "空格" }, mouse = { "Mouse", "الفأرة", "鼠标" },
+            paused = { "Paused", "توقف مؤقت", "已暂停" }, goOn = { "Continue", "متابعة", "继续" }, startAgain = { "Start again", "ابدأ من جديد", "重新开始" },
+            sound = { "Sound", "الصوت", "声音" }, mouseSpeed = { "Mouse speed", "سرعة الفأرة", "鼠标速度" },
+            nightWon = { "The night won", "انتصر الليل", "黑夜赢了" },
+            playAgain = { "Play again", "العب مرة أخرى", "再玩一次" }, lightsSaved = { "Lights saved", "الأضواء التي أنقذتها", "留住的灯光" }, time = { "Time", "الوقت", "时间" },
+            best = { "Best", "الأفضل", "最佳" }, newBest = { "Your best so far", "أفضل نتيجة لك حتى الآن", "你的最好成绩" },
+            names = { "English", "العربية", "中文" };
+
+        /// <summary>The player has picked another language.</summary>
+        public static event Action Changed;
+
+        public static Language Language
+        {
+            get => Options.Language;
+            set { if (value == Options.Language) return; Options.Language = value; Changed?.Invoke(); }
+        }
+
+        /// <summary>How a language calls itself.</summary>
+        public static string NameOf(Language language) => names[(int)language];
+
+        /// <summary>The class in Screens.uss with the right font. Arabic also runs from right to left.</summary>
+        public static string ClassOf(Language language) => language == Language.Arabic ? "arabic" : language == Language.Chinese ? "chinese" : "latin";
+
+        static string In(string[] line) => line[(int)Language];
+
+        public static string Start => In(start);
+        public static string Move => In(move);
+        public static string Jump => In(jump);
+        public static string Look => In(look);
+        public static string Glide => In(glide);
+        public static string Space => In(space);
+        public static string Mouse => In(mouse);
+        public static string Paused => In(paused);
+        public static string Continue => In(goOn);
+        public static string StartAgain => In(startAgain);
+        public static string Sound => In(sound);
+        public static string MouseSpeed => In(mouseSpeed);
+        public static string NightWon => In(nightWon);
+        public static string PlayAgain => In(playAgain);
+        public static string LightsSaved => In(lightsSaved);
+        public static string Time => In(time);
+        public static string Best => In(best);
+        public static string NewBest => In(newBest);
     }
 }

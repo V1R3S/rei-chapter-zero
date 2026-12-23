@@ -60,7 +60,7 @@ namespace Rei
 
         [Header("Round shadow below the hero")]
         [Tooltip("Metres across.")]
-        public float shadowSize = 1.1f;
+        public float shadowSize = 0.8f;
 
         [Header("Rarely touched")]
         [Tooltip("Metres per second that hold the hero on the ground.")]

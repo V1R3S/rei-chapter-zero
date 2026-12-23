@@ -27,7 +27,7 @@ public static partial class Map
                 index[body[i]] = i;
             }
             Physics.SyncTransforms(); var held = new bool[all.Length]; var line = new Queue<int>();
-            for (int i = 0; i < all.Length; i++) { var p = all[i].transform.parent; if (all[i].gameObject.layer == Ground && (p.name == "Ground" || p.name == "Ledges" || p.name == "Blocks") || p.name == "Rocks of the summit" || p.name == "Cliffs" || p.name == "Rock walls" || p.name == "Sharp tops") { held[i] = true; line.Enqueue(i); } }
+            for (int i = 0; i < all.Length; i++) { var made = all[i].transform; if (made.name.StartsWith("Crafted ")) made = made.parent; /* the painted skin of a block counts like the block */ var p = made.parent; if (made.gameObject.layer == Ground && (p.name == "Ground" || p.name == "Ledges" || p.name == "Blocks") || p.name == "Rocks of the summit" || p.name == "Cliffs" || p.name == "Rock walls" || p.name == "Sharp tops") { held[i] = true; line.Enqueue(i); } }
             while (line.Count > 0)
             {
                 int i = line.Dequeue(); var m = all[i].GetComponent<MeshFilter>().sharedMesh.bounds; var tr = body[i].transform; var near = Physics.OverlapBox(tr.TransformPoint(m.center), Vector3.Scale(m.extents, tr.lossyScale) + Vector3.one * 0.07f, tr.rotation, 1 << Test);

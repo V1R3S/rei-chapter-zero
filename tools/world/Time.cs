@@ -11,7 +11,7 @@ public static partial class Map
     static Vector3 Eye => measured == 5 ? RoadLamp : measured == 3 ? GorgeLamp : measured == 2 ? GrassLamp : Lamp;
     static Vector3 From => measured == 5 ? RoadStart : measured == 4 ? CaveStart : measured == 3 ? GorgeStart : measured == 2 ? GrassStart : Start;
     public static string In(int number) { measured = number; return Here + "\n"; }
-    static P[] Named(string way) => way == "safe" ? SafeWay : way == "fast" ? FastWay : way == "forest" ? ForestWay : way == "road" ? RoadWay : way == "wagons" ? RoadWagonWay : way == "cave" ? CaveWay : way == "gorge" ? GorgeWay : way == "grass" ? GrassWay : way == "air" ? GorgeFastWay : throw new Exception("no way " + way);
+    public static P[] Named(string way) => way == "safe" ? SafeWay : way == "fast" ? FastWay : way == "forest" ? ForestWay : way == "road" ? RoadWay : way == "wagons" ? RoadWagonWay : way == "cave" ? CaveWay : way == "gorge" ? GorgeWay : way == "grass" ? GrassWay : way == "air" ? GorgeFastWay : way == "pillar" ? CaveFastWay : throw new Exception("no way " + way);
     public static P[] MainWay(int number) => number == 5 ? RoadWay : number == 4 ? CaveWay : number == 3 ? GorgeWay : number == 2 ? GrassWay : SafeWay;
 
     public struct Moment { public Vector3 at; public bool open; }

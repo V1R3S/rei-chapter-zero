@@ -67,12 +67,7 @@ public static partial class Map
     // Every color is one of art/palette.json.
     static void Materials()
     {
-        MakePattern(); const int Stones = 0, Planks = 1, Shingles = 2, Soft = 3;
-        MakeMat("Grey_Ground", "#463b80", Soft, 11f, 0.3f, true, null, 0f, 0f, false); MakeMat("Grey_Low", "#5b4e9b", Soft, 7f, 0.3f); MakeMat("Grey_Path", "#7a6bbb", Stones, 4f, 0.34f, true, null, 0f, 0f, false); MakeMat("Grey_Stone", "#6a5bab", Stones, 5f, 0.3f); MakeMat("Grey_Paving", "#5b4e9b", Stones, 7f, 0.26f, true, null, 0f, 0f, false);
-        MakeMat("Grey_Wall", "#8472c4", Soft, 5f, 0.16f, false); MakeMat("Grey_Wall2", "#7460b6", Soft, 5f, 0.16f, false); MakeMat("Grey_Roof", "#3a2c74", Shingles, 4f, 0.42f, false); MakeMat("Grey_Wood", "#2f2560", Planks, 2.4f, 0.5f, false); MakeMat("Grey_Hay", "#7a6bbb", Planks, 1f, 0.24f, false);
-        MakeMat("Grey_Cloth", "#4a3687", Soft, 3f, 0.12f); MakeMat("Grey_Pale", "#d9cdf5", Soft, 9f, 0.1f); MakeMat("Grey_Tree", "#2f6480", Soft, 3f, 0.25f); MakeMat("Grey_Tree2", "#23456b", Soft, 3f, 0.25f); MakeMat("Grey_Rock", "#5b4d9c", Soft, 16f, 0.34f);
-        MakeMat("Grey_Cloud", "#8472c4", Soft, 40f, 0.1f, true, null, 0f, 0f, false); MakeMat("Grey_Mist", "#8472c4", Soft, 24f, 0.06f, true, "#8472c4", 0.3f, 0f, true); MakeMat("Grey_Feather", "#ffb347", Soft, 2f, 0f, true, "#ffb347", 0.7f); MakeMat("Grey_Mountain", "#352a6b", Soft, 60f, 0.2f, true, null, 0f, 0f, false); MakeMat("Grey_Giant", "#2c2160", Soft, 18f, 0.3f, true, null, 0f, 0f, false);
-        MakeMat("Grey_Grass", "#2f6480", Soft, 5f, 0.4f, true, null, 0f, 0.16f); MakeMat("Grey_GrassTip", "#8472c4", Soft, 5f, 0.2f, true, null, 0f, 0.16f); MakeMat("Grey_Cave", "#2c2160", Soft, 9f, 0.4f); MakeMat("Grey_Mushroom", "#2f6480", Soft, 2f, 0.2f, true, "#2f6480", 1.6f); MakeMat("Grey_Crystal", "#d9cdf5", Soft, 2f, 0.1f, true, "#8472c4", 0.8f); MakeMat("Grey_Water", "#23456b", Soft, 12f, 0.5f, true, "#23456b", 0.35f); MakeMat("Hero", "#fff3df", Soft, 4f, 0f, true, "#fff3df", 0.12f, 0f, false);
+        MakePattern(); Colors(); // Paints.cs
         MakeLight("Light_Window", "#ffb347"); MakeBeam("Light_WarmAir", "#d9cdf5", 0.16f, 1f, 0.1f, 1.4f, 0.5f);
         AssetDatabase.SaveAssets();
     }
@@ -197,21 +192,18 @@ public static partial class Map
             Box("Roof " + side, h.b, c, ridgeZ ? new Vector3(slabLen, Slab, len) : new Vector3(len, Slab, slabLen), "Grey_Roof", Cover,
                 ridgeZ ? Quaternion.Euler(0f, 0f, -s * Pitch) : Quaternion.Euler(s * Pitch, 0f, 0f));
         }
-        // The ridge is only a cap for the eye. With a collider the hero could not step onto it from the slope.
-        Box("Ridge", h.a, new Vector3(0f, wallH + h.rise + 0.2f, 0f), ridgeZ ? new Vector3(0.62f, 0.3f, len + 0.1f) : new Vector3(len + 0.1f, 0.3f, 0.62f), "Grey_Roof", NoCollider);
         Prism("Gable", h.b, new Vector3(0f, wallH + h.rise / 2f, 0f), span, h.rise, ridgeZ ? d : w, ridgeZ, wallMat, Cover);
+        // What you see is a model that was made for exactly these blocks. Its windows are a model of their own, because Houses.cs switches everything in the lights group.
+        HideAll(h.b); string model = name == "Empty hut" ? "Hut" : name.Replace(' ', '_'); Put(model, h.a, Vector3.zero); Put(model + "_glass", h.l, Vector3.zero);
         return h;
     }
 
+    // The block of the chimney. The model of the house shows it. "Smoke" marks where the smoke starts (Effects.cs).
     static void Chimney(House h, float x, float z, bool smoke = false)
     {
         float top = h.wallH + h.rise + 1.4f;
-        Box("Chimney", h.b, new Vector3(x, (h.wallH + top) / 2f, z), new Vector3(1.1f, top - h.wallH, 1.1f), "Grey_Stone", Cover);
-        Box("Chimney cap", h.a, new Vector3(x, top + 0.12f, z), new Vector3(1.45f, 0.25f, 1.45f), "Grey_Roof", NoCollider);
-        if (!smoke) return;
-        var g = T("Smoke", h.a, new Vector3(x, top + 0.3f, z));
-        for (int i = 0; i < 5; i++)
-            Box("Puff " + (i + 1), g, new Vector3(-0.3f * i * i * 0.5f, 0.8f + i * 1.1f, -0.2f * i), Vector3.one * (0.5f + i * 0.16f), "Grey_Pale", NoCollider, Quaternion.Euler(20f * i, 35f + 25f * i, 15f * i));
+        Hide(Box("Chimney", h.b, new Vector3(x, (h.wallH + top) / 2f, z), new Vector3(1.1f, top - h.wallH, 1.1f), "Grey_Stone", Cover));
+        if (smoke) T("Smoke", h.a, new Vector3(x, top + 0.3f, z));
     }
 
     // face: N is uphill (-z), S downhill (+z), E +x, W -x. along: metres along the wall from its middle.
@@ -227,61 +219,42 @@ public static partial class Map
     }
 
     static int windowCount;
-    // Every window is its own object, because the lights go out one by one.
-    static void Window(House h, char face, float along, float y = 2.4f, float w = 1.1f, float tall = 1.3f)
-    {
-        var (fp, fr) = OnWall(h, face, along, y, 0.04f);
-        Box("Window frame", h.a, fp, new Vector3(w + 0.45f, tall + 0.45f, 0.1f), "Grey_Wood", NoCollider, fr);
-        var (pp, pr) = OnWall(h, face, along, y, 0.08f);
-        Box("Window " + ++windowCount, h.l, pp, new Vector3(w, tall, 0.1f), "Light_Window", NoCollider, pr);
-        var (bp, br) = OnWall(h, face, along, y, 0.12f);
-        Box("Window bar", h.a, bp, new Vector3(0.1f, tall, 0.06f), "Grey_Wood", NoCollider, br);
-        Box("Window bar", h.a, bp, new Vector3(w, 0.1f, 0.06f), "Grey_Wood", NoCollider, br);
-    }
+    // The panes are part of <house>_glass (tools/blender/models/houses.py). Here a window is only counted: move it in both places.
+    static void Window(House h, char face, float along, float y = 2.4f, float w = 1.1f, float tall = 1.3f) => windowCount++;
 
+    // The model shows the door. This mark cannot be seen: Logic() uses it to check that somebody can walk to every door.
     static void Door(House h, char face, float along, float bottom = 0f, bool open = false)
     {
         var (p, r) = OnWall(h, face, along, bottom + 1.05f, 0.05f);
-        Box(open ? "Doorway" : "Door", h.a, p, new Vector3(1.3f, 2.1f, 0.1f), open ? "Grey_Giant" : "Grey_Wood", NoCollider, r);
-        var (tp, tr) = OnWall(h, face, along, bottom + 2.25f, 0.07f);
-        Box("Door beam", h.a, tp, new Vector3(1.8f, 0.3f, 0.14f), "Grey_Wood", NoCollider, tr);
-        if (!open) return;
-        var (hp, hr) = OnWall(h, face, along - 0.65f, bottom + 1.05f, 0.05f);
-        var hinge = T("Open door", h.a, hp, hr * Quaternion.Euler(0f, 115f, 0f));
-        Box("Door", hinge, new Vector3(0.65f, 0f, 0f), new Vector3(1.3f, 2.1f, 0.1f), "Grey_Wood", NoCollider);
+        Box(open ? "Doorway" : "Door", h.a, p, new Vector3(1.3f, 2.1f, 0.1f), "Grey_Wood", NoCollider, r).GetComponent<MeshRenderer>().enabled = false;
     }
 
     // ---------------------------------------------------------------- small things
-    static void Barrel(string name, float x, float y, float z) { Cyl(name, blocks, new Vector3(x, y + 0.67f, z), 0.52f, 1.34f, 10, "Grey_Wood", Cover); }
-    static void Crate(string name, float x, float y, float z, float size = 1.35f, float yaw = 0f) { Box(name, blocks, new Vector3(x, y + size / 2f, z), Vector3.one * size, "Grey_Wood", Cover, Quaternion.Euler(0f, yaw, 0f)); }
-
-    static void Pot(float x, float y, float z)
+    // Two copies next to each other never look the same: takes a sister (_a, _b, _c ...) that does not stand near yet.
+    static readonly List<(string family, Vector2 at, char kind)> kinds = new List<(string family, Vector2 at, char kind)>();
+    static string Kind(string family, string letters, float x, float z, float around = 9f)
     {
-        var g = T("Flower pot", art, new Vector3(x, y, z));
-        Cyl("Pot", g, new Vector3(0f, 0.2f, 0f), 0.24f, 0.4f, 8, "Grey_Stone", NoCollider);
-        Ball("Plant", g, new Vector3(0f, 0.6f, 0f), 0.34f, "Grey_Tree");
+        var at = new Vector2(x, z); kinds.RemoveAll(k => k.family == family && (k.at - at).sqrMagnitude < 0.0004f);
+        var near = kinds.Where(k => k.family == family && (k.at - at).magnitude < around).OrderBy(k => (k.at - at).sqrMagnitude).Take(letters.Length - 1).Select(k => k.kind).ToArray();
+        int first = Mathf.FloorToInt(Mathf.Abs(x * 7.31f + z * 3.17f)) % letters.Length; char kind = Enumerable.Range(0, letters.Length).Select(i => letters[(first + i) % letters.Length]).First(c => !near.Contains(c));
+        kinds.Add((family, at, kind)); return family + "_" + kind;
     }
+    static float Turned(float x, float z) => Mathf.Abs(x * 53f + z * 97f) % 360f; // for round things: every one shows another side
+
+    static void Barrel(string name, float x, float y, float z) { Hide(Cyl(name, blocks, new Vector3(x, y + 0.67f, z), 0.52f, 1.34f, 10, "Grey_Wood", Cover)); Put(Kind("Barrel", "ab", x, z), art, new Vector3(x, y, z), Turned(x, z)); }
+    static void Crate(string name, float x, float y, float z, float size = 1.35f, float yaw = 0f) { Hide(Box(name, blocks, new Vector3(x, y + size / 2f, z), Vector3.one * size, "Grey_Wood", Cover, Quaternion.Euler(0f, yaw, 0f))); Put(Kind("Crate", "ab", x, z), art, new Vector3(x, y, z), yaw, size); }
+    static void Pot(float x, float y, float z) => Put(Kind("Flower_Pot", "ab", x, z), art, new Vector3(x, y, z), Turned(x, z));
 
     static void Cart(string name, float x, float y, float z, float yaw)
     {
-        var g = T(name, blocks, new Vector3(x, y, z), Quaternion.Euler(0f, yaw, 4f));
-        Box("Bed", g, new Vector3(0f, 0.9f, 0f), new Vector3(2.2f, 0.8f, 1.3f), "Grey_Wood", Cover);
-        var a = T(name, art, new Vector3(x, y, z), Quaternion.Euler(0f, yaw, 4f));
-        foreach (int s in new[] { -1, 1 }) Cyl("Wheel", a, new Vector3(0.3f, 0.55f, s * 0.75f), 0.55f, 0.16f, 10, "Grey_Roof", NoCollider, Quaternion.Euler(90f, 0f, 0f));
-        Box("Shaft", a, new Vector3(-1.9f, 0.75f, 0f), new Vector3(1.8f, 0.12f, 0.12f), "Grey_Wood", NoCollider, Quaternion.Euler(0f, 0f, 14f));
+        var rot = Quaternion.Euler(0f, yaw, 4f); var g = T(name, blocks, new Vector3(x, y, z), rot);
+        Hide(Box("Bed", g, new Vector3(0f, 0.9f, 0f), new Vector3(2.2f, 0.8f, 1.3f), "Grey_Wood", Cover)); Put("Cart", art, new Vector3(x, y, z), rot, Vector3.one);
     }
 
     // The sign with the bus. Its arrow points along `way`: -1 left, 0 straight on, 1 right, seen by somebody who comes down the mountain.
     static void Sign(string name, float x, float y, float z, float yaw, int way = 0)
     {
-        var g = T(name, art, new Vector3(x, y, z), Quaternion.Euler(0f, yaw, 0f)); var l = T(name, signs, new Vector3(x, y, z), Quaternion.Euler(0f, yaw, 0f));
-        Box("Post", g, new Vector3(0f, 1.1f, 0.06f), new Vector3(0.16f, 2.2f, 0.12f), "Grey_Wood", NoCollider); Box("Board", g, new Vector3(0f, 1.95f, 0f), new Vector3(1.1f, 0.85f, 0.08f), "Grey_Wood", NoCollider);
-        Box("Bus on the sign", l, new Vector3(0f, 2.12f, -0.05f), new Vector3(0.62f, 0.26f, 0.04f), "Light_Window", NoCollider); foreach (int s in new[] { -1, 1 }) Box("Wheel on the sign", l, new Vector3(s * 0.18f, 1.96f, -0.05f), new Vector3(0.1f, 0.09f, 0.04f), "Light_Window", NoCollider);
-        foreach (int s in new[] { -1, 1 }) // two strokes make an arrow head
-        {
-            var p = way == 0 ? new Vector3(s * 0.08f, 1.72f, -0.05f) : new Vector3(0f, 1.72f + s * 0.07f, -0.05f);
-            Box("Arrow on the sign", l, p, new Vector3(0.26f, 0.06f, 0.04f), "Light_Window", NoCollider, Quaternion.Euler(0f, 0f, way == 0 ? -s * 42f : -s * way * 42f));
-        }
+        Put("Bus_Sign_" + (way < 0 ? "left" : way > 0 ? "right" : "straight"), art, new Vector3(x, y, z), yaw).name = name;
     }
 
     static GameObject Ball(string name, Transform parent, Vector3 at, float radius, string mat, int layer = NoCollider, Quaternion? rot = null)
@@ -314,16 +287,15 @@ public static partial class Map
 
     static void HayBale(string name, float x, float y, float z, float size, float yaw)
     {
-        var rot = Quaternion.Euler(0f, yaw, 0f); Box(name, blocks, new Vector3(x, y + size / 2f, z), Vector3.one * size, "Grey_Hay", Cover, rot); var a = T(name, art, new Vector3(x, y, z), rot);
-        foreach (int s in new[] { -1, 1 }) Box("Rope", a, new Vector3(s * size * 0.25f, size / 2f, 0f), new Vector3(0.07f, size + 0.04f, size + 0.04f), "Grey_Wood", NoCollider);
+        Hide(Box(name, blocks, new Vector3(x, y + size / 2f, z), Vector3.one * size, "Grey_Hay", Cover, Quaternion.Euler(0f, yaw, 0f))); Put(Kind("Hay_Bale", "ab", x, z), art, new Vector3(x, y, z), yaw, size);
     }
 
     static void Pine(float x, float y, float z, float size)
     {
         // Its branches reach down to the ground and stop the light, because it looks like something you can hide behind.
         var g = T("Pine", blocks, new Vector3(x, y, z), Quaternion.Euler(0f, x * 37f, 0f));
-        Cyl("Trunk", T("Pine", art, new Vector3(x, y, z)), new Vector3(0f, 0.3f * size, 0f), 0.22f * size, 0.6f * size, 6, "Grey_Wood", NoCollider);
         for (int i = 0; i < 3; i++) Cone("Branches " + (i + 1), g, new Vector3(0f, (0.22f + i * 1.15f) * size, 0f), (1.15f - i * 0.25f) * size, 2.0f * size, 7, "Grey_Tree", i * 25f, Cover);
+        HideAll(g); Put(Kind("Pine", "abc", x, z), art, new Vector3(x, y, z), x * 37f, size);
     }
 
     static void Rock(string name, float x, float z, float w, float d, float y0, float y1, float yaw, float tilt)
@@ -332,14 +304,11 @@ public static partial class Map
     // A washing line between two points, with cloth on it.
     static void Washing(string name, Vector3 from, Vector3 to, int cloths)
     {
-        var g = T(name, art, (from + to) / 2f, Quaternion.LookRotation(to - from));
-        float len = (to - from).magnitude;
-        Box("Line", g, Vector3.zero, new Vector3(0.05f, 0.05f, len), "Grey_Wood", NoCollider);
-        for (int i = 0; i < cloths; i++)
-        {
-            float t = (i + 0.7f) / (cloths + 0.4f) - 0.5f, tall = 0.7f + (i * 7 % 3) * 0.25f;
-            Box("Cloth " + (i + 1), g, new Vector3(0f, -tall / 2f - 0.03f, t * len), new Vector3(0.05f, tall, 0.75f), i % 3 == 1 ? "Grey_Cloth" : "Grey_Pale", NoCollider, Quaternion.Euler(0f, 0f, (i % 2 * 2 - 1) * 5f));
-        }
+        var g = T(name, art); float len = (to - from).magnitude, sag = Mathf.Min(0.5f, len * 0.05f); var along = Quaternion.LookRotation(to - from);
+        Put("Rope_Line", g, (from + to) / 2f, along, new Vector3(1f, sag, len));
+        // The cloth is made upside down, so that the wind moves its lower edge and not the line. Here it is turned round again.
+        var hang = Quaternion.LookRotation(new Vector3(to.x - from.x, 0f, to.z - from.z)) * Quaternion.Euler(0f, 0f, 180f);
+        for (int i = 0; i < cloths; i++) { float t = (i + 0.7f) / (cloths + 0.4f); var p = Vector3.Lerp(from, to, t) + Vector3.down * (sag * 4f * t * (1f - t)); Put(Kind("Cloth", "abcd", p.x, p.z) + "_wind", g, p, hang, Vector3.one); }
     }
 
     // What you see is stairs. What the hero walks on is the slope below them, so nothing stumbles.
@@ -352,21 +321,17 @@ public static partial class Map
         for (int i = 0; i < steps; i++)
         {
             float top = y0 - (i + 0.5f) * dy;
-            B("Step " + (i + 1), g, x0, x1, top - 2.2f, top, z0 + i * dz, z0 + (i + 1) * dz, i % 2 == 0 ? "Grey_Stone" : "Grey_Path", NoCollider);
+            Put(Kind("Stair_Step", "abc", (x0 + x1) / 2f, z0 + i * dz), g, new Vector3((x0 + x1) / 2f, top, z0 + i * dz), Quaternion.identity, new Vector3((x1 - x0) / 4.8f, 1f, dz / 0.622f));
         }
     }
 
     static void Stall(string name, float x, float y, float z, float yaw, bool withCrates)
     {
-        var rot = Quaternion.Euler(0f, yaw, 0f); var pos = new Vector3(x, y, z);
-        var b = T(name, blocks, pos, rot); var a = T(name, art, pos, rot);
+        var rot = Quaternion.Euler(0f, yaw, 0f); var pos = new Vector3(x, y, z); var b = T(name, blocks, pos, rot);
         Box("Counter", b, new Vector3(0f, 0.675f, -1.25f), new Vector3(3f, 1.35f, 0.7f), "Grey_Wood", Cover);
         Box("Cloth roof", b, new Vector3(0f, 2.62f, 0f), new Vector3(4f, 0.2f, 3f), "Grey_Cloth", Cover, Quaternion.Euler(-6f, 0f, 0f));
-        foreach (int sx in new[] { -1, 1 }) foreach (int sz in new[] { -1, 1 })
-            Box("Post", a, new Vector3(sx * 1.8f, 1.3f, sz * 1.3f), new Vector3(0.16f, 2.6f, 0.16f), "Grey_Wood", NoCollider);
-        Box("Cloth edge", a, new Vector3(0f, 2.3f, -1.5f), new Vector3(4f, 0.5f, 0.06f), "Grey_Pale", NoCollider);
-        for (int i = 0; i < 3; i++) Box("Goods", a, new Vector3(-0.9f + i * 0.9f, 1.5f, -1.25f), new Vector3(0.5f, 0.3f, 0.4f), i == 1 ? "Grey_Pale" : "Grey_Stone", NoCollider, Quaternion.Euler(0f, 20f * i, 0f));
         if (withCrates) Box("Crate", b, new Vector3(2.3f, 0.5f, 1.0f), Vector3.one, "Grey_Wood", Cover, Quaternion.Euler(0f, 18f, 0f));
+        HideAll(b); Put(withCrates ? "Stall_b" : Kind("Stall", "ac", x, z, 40f), art, pos, yaw); // b is the one with the crate
     }
 
     // ---------------------------------------------------------------- mountain things
@@ -389,7 +354,7 @@ public static partial class Map
         for (int l = 0; l + 1 < rings; l++) for (int i = 0; i < Sides; i++) { int j = (i + 1) % Sides; Tri(ring[l, i], ring[l + 1, i], ring[l + 1, j], i); Tri(ring[l, i], ring[l + 1, j], ring[l, j], i); }
         Vector3 top = Middle(1f); for (int i = 0; i < Sides; i++) Tri(ring[rings - 1, i], top, ring[rings - 1, (i + 1) % Sides], i);
         var m = new Mesh { name = name }; m.SetVertices(points); m.subMeshCount = white.Count > 0 ? 2 : 1; m.SetTriangles(rock, 0); if (white.Count > 0) m.SetTriangles(white, 1); m.RecalculateNormals(); m.RecalculateBounds();
-        var go = white.Count > 0 ? Show(m, name, parent, new Vector3(x, y0, z), Quaternion.identity, layer, Mat(mat), Mat("Grey_Pale")) : Show(m, name, parent, new Vector3(x, y0, z), Quaternion.identity, layer, Mat(mat));
+        var go = white.Count > 0 ? Show(m, name, parent, new Vector3(x, y0, z), Quaternion.identity, layer, Mat(mat), Mat("Grey_Snow")) : Show(m, name, parent, new Vector3(x, y0, z), Quaternion.identity, layer, Mat(mat));
         if (layer >= 0) { var c = go.AddComponent<MeshCollider>(); c.sharedMesh = m; c.convex = true; }
         return go;
     }
@@ -425,10 +390,9 @@ public static partial class Map
 
     static void TallPine(float x, float y, float z, float tall, int seed, bool solid = true)
     {
-        float thick = 0.42f + tall * 0.012f, free = tall * 0.5f; var dark = seed % 3 == 0 ? "Grey_Tree2" : "Grey_Tree";
-        Cyl("Trunk", solid ? trees : treesArt, new Vector3(x, y - 0.5f + (free + 1.5f) / 2f, z), thick, free + 1.5f, 7, "Grey_Wood", solid ? Cover : NoCollider);
-        var g = T("Branches", treesArt, new Vector3(x, y, z), Quaternion.Euler(0f, seed * 37f, 0f));
-        for (int i = 0; i < 3; i++) Cone("Level " + (i + 1), g, new Vector3(0f, free + i * tall * 0.155f, 0f), (0.2f - i * 0.045f) * tall, tall * 0.21f, 7, dark, i * 25f);
+        float thick = 0.42f + tall * 0.012f, free = tall * 0.5f, wide = thick / 0.576f;
+        if (solid) Hide(Cyl("Trunk", trees, new Vector3(x, y - 0.5f + (free + 1.5f) / 2f, z), thick, free + 1.5f, 7, "Grey_Wood", Cover));
+        Put(Kind("Tall_Pine", "abc", x, z), treesArt, new Vector3(x, y, z), Quaternion.Euler(0f, seed * 37f, 0f), new Vector3(wide, tall / 13f, wide));
     }
 
     static void Fence(float x0, float z0, float x1, float z1, float y0, float y1)
@@ -436,21 +400,30 @@ public static partial class Map
         var from = new Vector3(x0, y0, z0); var to = new Vector3(x1, y1, z1); float len = Vector3.Distance(from, to); var rot = Quaternion.LookRotation(to - from);
         var wall = Box("Fence", blocks, (from + to) / 2f + Vector3.up * 0.45f, new Vector3(0.14f, 0.9f, len), "Grey_Wood", Ground, rot); wall.GetComponent<MeshRenderer>().enabled = false;
         var g = T("Fence", art); int n = Mathf.Max(1, Mathf.RoundToInt(len / 2f));
-        for (int i = 0; i <= n; i++) Box("Post", g, Vector3.Lerp(from, to, (float)i / n) + Vector3.up * 0.5f, new Vector3(0.16f, 1.05f, 0.16f), "Grey_Wood", NoCollider, Quaternion.Euler(i % 2 * 5f, 10f * i, i % 3 * 4f - 4f));
-        foreach (float h in new[] { 0.42f, 0.8f }) Box("Rail", g, (from + to) / 2f + Vector3.up * h, new Vector3(0.08f, 0.12f, len), "Grey_Wood", NoCollider, rot);
+        for (int i = 0; i < n; i++) { var p = Vector3.Lerp(from, to, (float)i / n); Put(Kind("Fence", "abcd", p.x, p.z), g, p, rot, new Vector3(1f, 1f, len / n / 2f)); }
+        Put("Fence_End", g, to, rot, Vector3.one);
     }
 
     // The wooden water channel on stilts. You run on it.
     static void Channel(string name, float x, float z0, float y0, float z1, float y1, params float[] ground)
     {
-        Ramp(name, blocks, x - 0.65f, x + 0.65f, z0, y0, z1, y1, 0.3f, "Grey_Wood", Ground); var g = T(name, art);
-        foreach (int s in new[] { -1, 1 }) Ramp("Side", g, x + s * 0.65f - 0.06f, x + s * 0.65f + 0.06f, z0, y0 + 0.16f, z1, y1 + 0.16f, 0.4f, "Grey_Wood", NoCollider);
+        Hide(Ramp(name, blocks, x - 0.65f, x + 0.65f, z0, y0, z1, y1, 0.3f, "Grey_Wood", Ground)); var g = T(name, art); ChannelBoards(g, new Vector3(x, y0, z0), new Vector3(x, y1, z1));
         for (int i = 0; i < ground.Length; i++)
         {
             float t = ground.Length == 1 ? 0.5f : (float)i / (ground.Length - 1), z = Mathf.Lerp(z0 + 0.5f, z1 - 0.5f, t), y = Mathf.Lerp(y0, y1, t) - 0.3f;
-            foreach (int s in new[] { -1, 1 }) Box("Stilt", g, new Vector3(x + s * 0.8f, (y + ground[i]) / 2f, z), new Vector3(0.22f, y - ground[i] + 0.3f, 0.22f), "Grey_Wood", NoCollider, Quaternion.Euler(0f, 0f, s * 4f));
-            Box("Beam", g, new Vector3(x, y - 0.05f, z), new Vector3(2.1f, 0.2f, 0.24f), "Grey_Wood", NoCollider);
+            ChannelLegs(g, new Vector3(x, y, z), ground[i], 0f);
         }
+    }
+
+    // The channel itself, from one end of its floor to the other, and what carries it. top: the lower side of the channel.
+    static void ChannelBoards(Transform g, Vector3 from, Vector3 to)
+    {
+        float len = (to - from).magnitude; int n = Mathf.Max(1, Mathf.RoundToInt(len / 1.8f)); var rot = Quaternion.LookRotation(to - from);
+        for (int i = 0; i < n; i++) { var p = Vector3.Lerp(from, to, (float)i / n); Put(Kind("Channel_Piece", "abc", p.x, p.z), g, p, rot, new Vector3(1f, 1f, len / n / 1.8f)); }
+    }
+    static void ChannelLegs(Transform g, Vector3 top, float ground, float yaw)
+    {
+        Put("Channel_Top", g, top, yaw); Put("Channel_Legs", g, new Vector3(top.x, ground, top.z), Quaternion.Euler(0f, yaw, 0f), new Vector3(1f, top.y - ground - 0.12f, 1f));
     }
 
     // A round stone that nobody has cut. Every one is different.
@@ -466,8 +439,6 @@ public static partial class Map
     // Two metres of hay on wheels: just high enough to hide behind
     static void HayWagon(float x, float y, float z, float yaw)
     {
-        var rot = Quaternion.Euler(0f, yaw, 0f); Box("Hay wagon", blocks, new Vector3(x, y + 1.4f, z), new Vector3(3f, 1.8f, 1.6f), "Grey_Hay", Cover, rot); var a = T("Hay wagon", art, new Vector3(x, y, z), rot); // light can pass below, like the picture shows
-        Box("Frame", a, new Vector3(0f, 0.62f, 0f), new Vector3(3.3f, 0.2f, 1.8f), "Grey_Wood", NoCollider); foreach (int sx in new[] { -1, 1 }) { foreach (int sz in new[] { -1, 1 }) Cyl("Wheel", a, new Vector3(sx, 0.55f, sz * 0.95f), 0.55f, 0.14f, 10, "Grey_Roof", NoCollider, Quaternion.Euler(90f, 0f, 0f)); Box("Axle", a, new Vector3(sx, 0.55f, 0f), new Vector3(0.14f, 0.14f, 1.9f), "Grey_Wood", NoCollider); }
-        Box("Shaft", a, new Vector3(2.5f, 0.4f, 0f), new Vector3(1.9f, 0.12f, 0.14f), "Grey_Wood", NoCollider, Quaternion.Euler(0f, 0f, -14f));
+        Hide(Box("Hay wagon", blocks, new Vector3(x, y + 1.4f, z), new Vector3(3f, 1.8f, 1.6f), "Grey_Hay", Cover, Quaternion.Euler(0f, yaw, 0f))); Put("Hay_Wagon", art, new Vector3(x, y, z), yaw); // light can pass below, like the picture shows
     }
 }

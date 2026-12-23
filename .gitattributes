@@ -46,3 +46,8 @@ site/assets/*.jpg -filter -diff -merge binary
 .github/assets/*.png -filter -diff -merge binary
 site/assets/**/*.jpg -filter -diff -merge binary
 site/assets/**/*.webp -filter -diff -merge binary
+
+# Meshes that tools/world computes. Unity saves them as binary files (MeshShelf.cs): changed line endings would break them
+game/Assets/_Rei/Art/Craft/*.asset binary
+# Shell scripts do not run with Windows line endings
+*.sh text eol=lf

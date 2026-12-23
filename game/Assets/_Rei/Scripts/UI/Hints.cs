@@ -20,7 +20,7 @@ namespace Rei
 
         static bool knowsMove, knowsJump, knowsLook, knowsGlide;
 
-        VisualElement move, jump, look, glide;
+        VisualElement row, move, jump, look, glide;
         float moved, glided;
         InputAction jumpKey;
 
@@ -30,24 +30,41 @@ namespace Rei
         void OnEnable()
         {
             jumpKey = input.FindAction("Hero/Jump", true);
-            var row = new VisualElement { pickingMode = PickingMode.Ignore };
+            row = new VisualElement { pickingMode = PickingMode.Ignore };
             row.AddToClassList("hints");
-            GetComponent<UIDocument>().rootVisualElement.Insert(0, row);
+            Layers.Put(GetComponent<UIDocument>().rootVisualElement, row, Layers.Hints);
+            Texts.Changed += Write;
+            Write();
+        }
+
+        void OnDisable()
+        {
+            Texts.Changed -= Write;
+            row.RemoveFromHierarchy();
+        }
+
+        void Write()
+        {
+            row.Clear();
             move = Hint(row, Texts.Move, "W", "A", "S", "D");
-            jump = Hint(row, Texts.Jump, "Space");
-            look = Hint(row, Texts.Look, "Mouse");
-            glide = Hint(row, Texts.Glide, "Space");
+            jump = Hint(row, Texts.Jump, Texts.Space);
+            look = Hint(row, Texts.Look, Texts.Mouse);
+            glide = Hint(row, Texts.Glide, Texts.Space);
         }
 
         static VisualElement Hint(VisualElement row, string what, params string[] keys)
         {
             var hint = new VisualElement { pickingMode = PickingMode.Ignore };
             hint.AddToClassList("hint");
+            var caps = new VisualElement { pickingMode = PickingMode.Ignore }; // always W A S D, also in Arabic
+            caps.AddToClassList("keys");
+            hint.Add(caps);
             foreach (string key in keys)
             {
                 var cap = new Label(key) { pickingMode = PickingMode.Ignore };
                 cap.AddToClassList("key");
-                hint.Add(cap);
+                if (key.Length > 1) cap.AddToClassList("key--wide");
+                caps.Add(cap);
             }
             var text = new Label(what) { pickingMode = PickingMode.Ignore };
             text.AddToClassList("hint-text");
@@ -58,8 +75,8 @@ namespace Rei
 
         void Update()
         {
-            bool plays = flow.Now == GameFlow.State.Opening || flow.Now == GameFlow.State.Playing;
-            if (plays && !flow.IsPaused)
+            bool plays = !flow.IsPaused && (flow.Now == GameFlow.State.Opening || flow.Now == GameFlow.State.Playing);
+            if (plays)
             {
                 if (hero.IsGrounded && hero.Velocity.sqrMagnitude > 4f) moved += Time.deltaTime;
                 if (hero.IsGliding) glided += Time.deltaTime;

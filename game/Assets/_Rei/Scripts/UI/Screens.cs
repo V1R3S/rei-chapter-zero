@@ -15,21 +15,42 @@ namespace Rei
         [SerializeField] RunState run;
         [SerializeField] StyleSheet style;
 
-        VisualElement title, pause, night, end, windows;
+        VisualElement all, title, pause, night, end, windows;
         Label clock, saved, time, best;
         Button goOn, again;
+        bool overLanguages; // a click on a language does not start the game
 
         void OnEnable()
         {
             VisualElement root = GetComponent<UIDocument>().rootVisualElement;
             root.styleSheets.Add(style);
+            all = new VisualElement { pickingMode = PickingMode.Ignore };
+            all.StretchToParentSize();
+            Layers.Put(root, all, Layers.Screens);
+            Build();
 
-            clock = Text(root, "", "clock");
-            title = Screen(root, "title");
+            flow.Changed += Show;
+            flow.PausedChanged += ShowPause;
+            Texts.Changed += Build;
+        }
+
+        // Everything again, also when the language changes.
+        void Build()
+        {
+            VisualElement root = GetComponent<UIDocument>().rootVisualElement;
+            foreach (Language one in System.Enum.GetValues(typeof(Language))) root.EnableInClassList(Texts.ClassOf(one), one == Texts.Language);
+            root.languageDirection = Texts.Language == Language.Arabic ? LanguageDirection.RTL : LanguageDirection.LTR;
+            all.Clear();
+            overLanguages = false;
+
+            clock = Text(all, "", "clock");
+            title = Screen(all, "title");
             Add(title, new VisualElement { pickingMode = PickingMode.Ignore }, "logo");
             Text(title, Texts.Start, "start");
+            Languages(title).AddToClassList("languages--title");
+            Text(title, "Team Rei  ·  Tripothon S1.5", "maker");
 
-            pause = Screen(root, "pause");
+            pause = Screen(all, "pause");
             Add(pause, new VisualElement { pickingMode = PickingMode.Ignore }, "logo").AddToClassList("logo--small");
             VisualElement panel = Add(pause, new VisualElement(), "panel");
             Text(panel, Texts.Paused, "headline");
@@ -37,28 +58,45 @@ namespace Rei
             Press(panel, Texts.StartAgain, flow.StartAgain);
             Slide(panel, Texts.Sound, 0f, 1f, Options.Sound, value => Options.Sound = value);
             Slide(panel, Texts.MouseSpeed, 0.3f, 2f, Options.MouseSpeed, value => Options.MouseSpeed = value);
+            Languages(panel);
 
-            night = Screen(root, "night");
+            night = Screen(all, "night");
             Text(night, Texts.NightWon, "headline");
 
-            end = Screen(root, "end");
-            windows = Add(end, new VisualElement(), "windows");
-            for (int i = 0; i < RunState.AllLights; i++) Add(windows, new VisualElement(), "window");
-            saved = Text(end, "", "saved");
-            time = Text(end, "", "time");
-            best = Text(end, "", "best");
-            again = Press(end, Texts.PlayAgain, flow.StartAgain);
+            end = Screen(all, "end");
+            VisualElement card = Add(end, new VisualElement(), "card");
+            windows = Add(card, new VisualElement(), "windows");
+            for (int i = 0; i < RunState.AllLights; i++) Add(Add(windows, new VisualElement(), "window"), new VisualElement(), "bars");
+            saved = Text(card, "", "saved");
+            time = Text(card, "", "time");
+            best = Text(card, "", "best");
+            again = Press(card, Texts.PlayAgain, flow.StartAgain);
 
-            flow.Changed += Show;
-            flow.PausedChanged += ShowPause;
             Show(flow.Now);
-            ShowPause(false);
+            ShowPause(flow.IsPaused);
+        }
+
+        VisualElement Languages(VisualElement parent)
+        {
+            VisualElement row = Add(parent, new VisualElement(), "languages");
+            foreach (Language one in System.Enum.GetValues(typeof(Language)))
+            {
+                Language chosen = one;
+                var button = Add(row, new Button(() => Texts.Language = chosen) { text = Texts.NameOf(one) }, "language");
+                button.AddToClassList(Texts.ClassOf(one));
+                button.EnableInClassList("language--on", one == Texts.Language);
+            }
+            row.RegisterCallback<PointerEnterEvent>(_ => overLanguages = true);
+            row.RegisterCallback<PointerLeaveEvent>(_ => overLanguages = false);
+            return row;
         }
 
         void OnDisable()
         {
             flow.Changed -= Show;
             flow.PausedChanged -= ShowPause;
+            Texts.Changed -= Build;
+            all.RemoveFromHierarchy();
         }
 
         void Show(GameFlow.State state)
@@ -92,7 +130,7 @@ namespace Rei
 
         void Update()
         {
-            if (flow.Now == GameFlow.State.Title && PressedStart()) flow.Begin();
+            if (flow.Now == GameFlow.State.Title && !overLanguages && PressedStart()) flow.Begin();
             if (clock.style.display == DisplayStyle.Flex) clock.text = Result.Clock(run.Seconds);
         }
 

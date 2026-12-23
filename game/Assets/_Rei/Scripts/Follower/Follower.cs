@@ -14,12 +14,15 @@ namespace Rei
         const float Eyes = 0.85f; // metres above the feet of the hero
         const float Head = 0.9f, Middle = 0.5f; // parts of its height
         const float Wide = 0.45f;               // metres from its middle to its side
+        const float Taller = 0.035f;            // for every lost house. With one house left it is a quarter taller
 
         [SerializeField] HeroMove hero;
         [SerializeField] FollowerSettings settings;
+        [Tooltip("With every house that went dark it is a little taller.")] [SerializeField] RunState run;
         [SerializeField] Camera eye;
         [Tooltip("Everything you see on it.")] [SerializeField] Transform look;
-        [SerializeField] Transform head, leftArm, rightArm;
+        [SerializeField] Transform body;
+        [SerializeField] Transform head, leftArm, rightArm, leftLeg, rightLeg, leftEar, rightEar;
 
         public FollowerMind Mind { get; private set; }
         public FollowerSettings Settings => settings;
@@ -37,7 +40,7 @@ namespace Rei
         FollowerState last;
         int blocks;
         float walked;
-        bool isStatue;
+        bool isStatue, isLeft;
 
         void Awake()
         {
@@ -55,6 +58,7 @@ namespace Rei
         {
             isStatue = false;
             Mind.Pace = pace;
+            look.localScale = Vector3.one * (1f + Taller * (RunState.AllLights - (run ? run.Lights : RunState.AllLights)));
             Trail.Begin(Array.ConvertAll(lead, point => point.position));
             Trail.Add(hero.transform.position);
             Mind.Begin();
@@ -77,6 +81,25 @@ namespace Rei
             isStatue = true;
             look.gameObject.SetActive(true);
             transform.SetPositionAndRotation(place, Quaternion.LookRotation(new Vector3(at.x - place.x, 0f, at.z - place.z)));
+        }
+
+        // Another pose after every step nobody saw. Far away it only drags itself along. The nearer it is, the more it wants you.
+        void Pose()
+        {
+            float near = Mathf.InverseLerp(16f, 3f, Mind.Behind), side = isLeft ? 1f : -1f;
+            isLeft = !isLeft;
+            float Some(float from, float to) => UnityEngine.Random.Range(from, to);
+
+            look.localRotation = Quaternion.Euler(Mathf.Lerp(4f, 15f, near) + Some(-3f, 3f), Some(-7f, 7f), side * Some(2f, 8f));
+            body.localRotation = Quaternion.Euler(0f, side * Some(4f, 14f), 0f);
+            // The head hangs to one side like a broken doll, and stands straight only when it is very near.
+            head.localRotation = Quaternion.Euler(Mathf.Lerp(16f, -14f, near) + Some(-6f, 6f), Some(-12f, 12f), -side * Mathf.Lerp(Some(18f, 42f), Some(4f, 26f), near));
+            leftLeg.localRotation = Quaternion.Euler(-side * Some(14f, 34f), 0f, -3f);
+            rightLeg.localRotation = Quaternion.Euler(side * Some(14f, 34f), 0f, 3f);
+            leftArm.localRotation = Quaternion.Euler(-Mathf.Lerp(Some(-14f, 24f), Some(58f, 104f), near * (isLeft ? 1f : 0.55f)), 0f, -Some(3f, 16f));
+            rightArm.localRotation = Quaternion.Euler(-Mathf.Lerp(Some(-14f, 24f), Some(58f, 104f), near * (isLeft ? 0.55f : 1f)), 0f, Some(3f, 16f));
+            leftEar.localRotation = Quaternion.Euler(Some(-6f, 12f), 0f, side * Some(0f, 9f));
+            rightEar.localRotation = Quaternion.Euler(Some(-6f, 12f), 0f, side * Some(0f, 9f));
         }
 
         // The hero was put back after a catch or a fall. It starts far behind again.
@@ -138,11 +161,7 @@ namespace Rei
             walked += Vector3.Distance(before, transform.position);
             if (walked < settings.stepLength) return;
             walked = 0f;
-            // Another pose after every step: a tilted head, an arm that reaches out.
-            head.localRotation = Quaternion.Euler(UnityEngine.Random.Range(-8f, 12f), 0f, UnityEngine.Random.Range(-24f, 24f));
-            float reach = Mathf.Lerp(80f, 5f, Mathf.InverseLerp(3f, 14f, Mind.Behind)); // the nearer, the higher the arms
-            leftArm.localRotation = Quaternion.Euler(-UnityEngine.Random.Range(0f, reach), 0f, -UnityEngine.Random.Range(2f, 14f));
-            rightArm.localRotation = Quaternion.Euler(-UnityEngine.Random.Range(0f, reach), 0f, UnityEngine.Random.Range(2f, 14f));
+            Pose();
         }
     }
 }

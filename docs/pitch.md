@@ -1,6 +1,6 @@
 # Pitch
 
-- **Status:** new direction from Khaled on 2026-12-23. The six answers below are proposals
+- **Status:** new direction from Khaled on 2026-12-23. The six answers below were chosen by Claude overnight on 2026-12-24 so that the game can be finished. Khaled can change each one
 - **Name:** Don't Look Away. Chosen by Khaled on 2026-12-23. It is also the rule: the thing behind you moves when you look away
 - **One sentence:** You run down a mountain at night to reach the last bus, with a light in front of you that must not see you, and something behind you that only stops while you look at it.
 - **Shorter:** Two dangers, one pair of eyes.
@@ -13,13 +13,13 @@
 
 ## Six open questions
 
-Proposals, not decisions. Khaled accepts, changes or replaces each one before gate 3. Until then the game uses the stand-ins.
+Chosen by Claude overnight, waiting for Khaled. Khaled accepts, changes or replaces each one. The models are single files with a name, so another answer can be swapped in.
 
-| Question | The answer must | Proposal, not decided | Stand-in until then | Khaled’s answer |
+| Question | The answer must | Chosen for now | In the game | Khaled’s answer |
 |---|---|---|---|---|
-| Who are you? | The simplest and lightest shape in the picture. No fingers. One part must open when you glide. | A small white cloth rabbit with two long ears. The ears open like wings when you glide. Khaled sent a picture of it. The risk is that it looks too childish, so try two or three characters. | A white cube | |
-| What is the giant, and why does it look for you? | It sits and never walks. Only the head turns. One round lamp. | A seated giant of dark stone, like the mountains. Its face is one round lamp. It hunts everything that glows, and you glow a little. | A tall grey block with a green lamp | |
-| What follows you? | It never moves while you see it. You know its shape at once, also in the dark. | The dark from the houses that went out. With every lost house it gets a little taller. Other ideas: an old, big toy that looks like you. Or a villager who missed the bus. | A black block with two pale dots | |
-| What is this place, and why must you leave? | Eight things that can shine and go dark. One short sentence. | A village of eight houses on a mountain. The night came and did not end. | Grey houses with a yellow side | |
-| What is lost when a light goes dark? | One short sentence. Khaled’s idea of the plague and the lost city fits here. | Whoever lived there does not come to the bus. | Nothing yet | |
-| What happens in the bus, and why is this “Chapter Zero”? | At most 20 seconds, and the eight houses must answer. | Everyone whose light still burns sits in the bus. For every dark house a seat stays empty, and in the tunnel something sits down in it. With all eight lights there is no free seat. The bus drives to chapter one. | The bus drives off, the two numbers appear | |
+| Who are you? | The simplest and lightest shape in the picture. No fingers. One part must open when you glide. | A small white cloth rabbit with two long ears. The ears open like wings when you glide. Khaled sent a picture of it. What follows it looks like it, only big and torn, so it does not get too childish. | Model `Hero` | |
+| What is the giant, and why does it look for you? | It sits and never walks. Only the head turns. One round lamp. | A seated giant of dark stone, like the mountains. Its face is one round lamp. It hunts everything that glows, and you glow a little. | Model `Giant` | |
+| What follows you? | It never moves while you see it. You know its shape at once, also in the dark. | An old, big rabbit that looks like you. Somebody lost it, and nobody has looked at it since. With every lost house it gets a little taller. Not used: a dark shape without a face, a villager who missed the bus. | Model `Follower` | |
+| What is this place, and why must you leave? | Eight things that can shine and go dark. One short sentence. | A village of eight houses on a mountain. The night came and did not end. | Nine houses, one of them is empty from the start | |
+| What is lost when a light goes dark? | One short sentence. Khaled’s idea of the plague and the lost city fits here. | Whoever lived there does not come to the bus. | The window dies, the chimney stops smoking, and a seat stays empty | |
+| What happens in the bus, and why is this “Chapter Zero”? | At most 20 seconds, and the eight houses must answer. | Everyone whose light still burns sits in the bus. For every dark house a seat stays empty, and in the tunnel something sits down in it. With all eight lights there is no free seat. The bus drives to chapter one. | Eight guests with lanterns, models `Guest_1` to `Guest_8`, and `Follower_Sitting` | |

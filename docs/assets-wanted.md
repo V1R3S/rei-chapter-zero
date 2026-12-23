@@ -1,118 +1,88 @@
-# Models we need
+# What each place needs
 
-For the five places in `docs/map.md`. Khaled decided on 2026-12-23: as rich as possible, with no limit on the number of models. Khaled finds or makes models, and Claude builds the simple ones in Blender. The game uses cubes until gate 2 is passed, so nothing goes into `game/` before that.
+For the five places in `docs/map.md`. In the night to 2026-12-24 Claude built every model on this list in Blender, so the game has no grey cubes any more. Khaled can replace any of them later, for example with Tripo.
 
-**Who:** **K** is Khaled, with Tripo or a found model. **B** is Claude in Blender. **U** is made in Unity, no model needed. Everything can change hands.
+**How to replace a model**
 
-**How to choose or make one**
+1. The new file gets the same name, for example `Mill.fbx`, and goes into `game/Assets/_Rei/Art/Models/`.
+2. It has the same size, the same middle point and the same names for parts that move (they are in the last column). The invisible block behind it stays: it hides you and carries you, so what looks like cover is still cover.
+3. It needs our colors: either painted on the corners of the model like ours, or one texture in the colors of `art/palette.json`.
+4. Write source, maker, license and date into `docs/asset-log.csv` first. Then run `tools/world/all.sh` and look at the place.
 
-- The model must fit its box. The box is the cube in the game: it hides you, it carries you, and it stays. The model only covers it.
-- Big shapes, no thin sticks. You must recognize it when it is small and dark.
-- No light and shadow painted into the texture. Every model gets our colors, so its shape matters more than its color.
-- Write link, maker, license and date into `docs/asset-log.csv` before the file goes into the project.
-- Many copies cost little, many different big textures cost a lot. So we get rich with many shapes, one shared palette and one ground texture for each place. The download must stay under 60 MB.
+Our own models are made by scripts in `tools/blender/models/`. Change the script, run `tools/blender/build.py`, and the model is new.
+
+**Tripo later:** 1 means that a better model would be noticed most. 2 is nice to have. Empty means ours is good enough, or the size must be exact.
 
 ## The big ones
 
-The jam wants to see Tripo, so these are its best use.
-
-| Model | Who | Size | Notes |
-|---|---|---|---|
-| Hero | K | 1 m | Proposal: the white cloth rabbit from the two pictures. Head, body and each ear as separate parts, because the ears become the wings. Try two or three characters, one of them less cute |
-| Giant | K | About 45 m, lamp at 36 m | Sits. The head is a separate part, because only the head turns. Its feet need detail: you stand between them |
-| What follows you | K | 2.2 m | Khaled’s decision, see `docs/pitch.md`. It needs no animation, because it never moves while you see it |
-| Bus | K | 9 x 3 x 3 m | Old and round. Seen from outside and inside. Open door on the side that faces the player, a row of windows, a window at the back, eight seats |
-| Stone hand | K | About 25 m | Two fingers and a palm to stand on, rises out of the mist |
-| Mill | K | 14 m, sails 12 m across | The sails are a separate part, because they turn and throw shadows |
-| Clock tower | K | 13 m | Its clock has stopped |
+| Model | From Khaled | Built by | Tripo later | Parts that move or matter |
+|---|---|---|---|---|
+| Hero, a white cloth rabbit, 1 m | `concept-view`, `concept-assets` | `hero.py` | 1 | Body, head, two ears (they become the wings), arms, legs |
+| Giant, sits, lamp at 96 m | `concept-giant` | `big.py` | 1 | Giant, Belly (breathes), Head (turns) |
+| What follows you, 2.2 m | Its idea is in `docs/pitch.md` | `hero.py` | 1 | Body, two button eyes |
+| Bus, 9 m, outside and inside | `concept-bus` | `big.py` | 1 | Door_glass, Lamp_glass, Window_1_glass to Window_5_glass |
+| Stone hand, 25 m | `concept-hand` | `gorge.py` | 1 | None |
+| Eight guests in the bus |  | `big.py` | 2 | One figure for each lost house |
 
 ## 1. The village
 
-| Model | Who | Notes |
+Needs: a warm home that you leave. One long street down to a gate, and a table that nobody sits at.
+
+| Group | Models in `village.py` and `houses.py` | Tripo later |
 |---|---|---|
-| House, 3 kinds | K | 5 to 6 m high. Windows as a separate color, because they go dark. You run over the roofs |
-| Small empty hut | K | 2.4 x 2.2 m |
-| Start gate and village gate | B | The second one has a passage of 10 m and a door that closes |
-| Garden wall, straight and corner | B | 5 x 0.8 x 2.4 m, hides you |
-| Well with a roof | K | Hides you |
-| Market stall, 2 kinds of cloth roof | B | Hides you |
-| Stairs, stone bridge with a missing middle | B | The gap is 2.8 m |
-| Pine, 3 sizes | K | 10 to 16 m high, bare trunk below, so you can hide behind it. Copied about 80 times, so it must be simple |
-| Big old tree with a round bench, tree house and swing | K | 14 m. The middle of the market |
-| Fallen tree, tree stump, pile of logs, bush | B | Forest. You run over the fallen tree |
-| Wooden water channel on stilts | B | Straight pieces of 6 and 11 m. You run on it |
-| Market hall: a roof on posts | B | 7 x 5.6 x 4.3 m, the table for eight stands under it |
-| Hay wagon, wagon on its side | K | 3 x 1.7 x 2.3 m, hides you |
-| Gravestones, 4 kinds, and a chapel without a roof | K | Small graveyard |
-| Old cable car: station with a wheel, crooked cabin | K | Only to look at |
-| Statue without a head | K | 3 m, hides you |
-| Rocks, 5 kinds, and cliff pieces | K | From 2 m to 40 m. All mountains can be made from them |
-| Washing line with cloth, shutters, chimney | B | Cloth moves a little in Unity |
-| Table with eight plates, chairs, a toy on the stairs | B | Tells the story |
-| Barrel, box, hand cart, bench, flower pots, lantern | K | One pack of small village things |
+| Houses | Eight houses, each different, and the small empty hut. The glass is a model of its own, because it goes dark | 2 |
+| Landmarks | Clock_Tower with a stopped clock, Old_Tree with tree house and swing, Village_Gate | 2 |
+| Cover | Stone_Gate, Well, three stalls, Log_Pile, Hay_Wagon, Turned_Wagon, Statue, Cart, Fallen_Tree |  |
+| Stories | Table_for_Eight, Toy_Rabbit on the stairs, Statue_Head, Tent and Campfire in the forest, Chapel and graves, cable car, Timetable |  |
+| Small things | Barrels, crates, pots, fences, vegetable beds, beehives, washing, water channel, pines |  |
 
 ## 2. The high grass
 
-| Model | Who | Notes |
+Needs: wide and open, one big mill, and figures that could be something else.
+
+| Group | Models in `meadow.py` | Tripo later |
 |---|---|---|
-| Grass, 3 kinds of clump | B | 1.2 m high, moves in the wind. Copied a few thousand times, so it must be very simple |
-| Terrace wall, straight, corner, broken, with stairs | B | 2 m high |
-| Scarecrow, 3 kinds | K | From far away it must look like the thing that follows you |
-| Single tree with a swing | K | The swing moves |
-| Hay ball, fence, gate, beehive, old cart | K |  |
-| Pond with reeds and a small jetty | B + U | Water in Unity |
-| Inside of the mill: wheels, millstone, sacks, stairs | B | The wheels turn |
-| Golden feather | K | The only prize in the game |
+| Landmark | Mill with sails that turn, Mill_Shed, Mill_Inside with wheels | 1 |
+| Cover | Islands of grass from Grass_a, Grass_b and Grass_c, Hay_Ball, Broken_Cart, Broken_Wall |  |
+| Stories | Six scarecrows, each different, Swing_Tree, Pond with a small jetty, beehives | 2 |
+| Prize | Feather in `hero.py` | 2 |
 
 ## 3. The gorge
 
-| Model | Who | Notes |
+Needs: height, wind and long glides from rock to rock.
+
+| Group | Models in `gorge.py` | Tripo later |
 |---|---|---|
-| Rock tower, 3 kinds | B | 6 m wide at the top, clear layers |
-| Cliff wall, 3 pieces | B | For both sides of the gorge |
-| Bent tree, 2 kinds | K |  |
-| Torn rope bridge | B |  |
-| Flags on poles | B | Move in the wind |
-| Small temple with a broken roof | K | On the third tower |
-| Mouth of the cave with stone teeth | K | Must look like an open mouth |
-| Clouds, mist, warm air, waterfall | U | Effects |
+| Rocks to land on | Four rock towers, two needles, the stone hand |  |
+| Landmarks | Temple with a broken roof, Cave_Mouth like an open mouth | 1 |
+| Stories | Camp of somebody who waited, torn Rope_Bridge, Flour_Sacks, Wind_Flags |  |
+| Nature | Bent trees, waterfall, clouds and warm air (made in Unity) |  |
 
 ## 4. The cave
 
-| Model | Who | Notes |
+Needs: dark, tight, only mushrooms and crystals give light. The place where something follows you.
+
+| Group | Models in `cave.py` | Tripo later |
 |---|---|---|
-| Cave wall, floor, ceiling, corner, 8 pieces that fit together | B |  |
-| Mushroom, 4 kinds, from 0.3 to 3 m | K | They glow and are the only light |
-| Drops of stone from ceiling and floor, 4 kinds | B |  |
-| Broken pillar, 3 heights | B | You land on them |
-| Crystals, 3 kinds | B | Pale violet, glow a little |
-| Mine support of wood, old lamp, pick, bucket, small cart | K | One pack |
-| Mine door with two sides | B | Orange light shines below it |
+| Rock | Walls and ceilings are computed in Unity (`tools/world/CaveRock.cs`), so nothing repeats. Stalactites, stalagmites |  |
+| To land on | Four broken pillars, the big pillars of the last hall |  |
+| Light | Six mushrooms, three crystals, puddles that shine | 2 |
+| Stories | A lost ear and lost buttons, Miner_Lunch, Mine_Cart, Old_Lamp, Helmet_Board with an empty hook |  |
 
 ## 5. The road
 
-| Model | Who | Notes |
-|---|---|---|
-| Wagon, 3 kinds | B | 3 x 2 x 2.2 m, hides you. You run over the roofs |
-| Rails, straight, curve, end | B |  |
-| Loading station with a crane | K |  |
-| Petrol station with a roof on pillars, 2 pumps | K |  |
-| Car without wheels | K | Hides you |
-| Broken wall, 2 kinds | B | Hides you |
-| Bent street lamp, pole with wires | B | One lamp flickers |
-| Telephone box | K | The receiver swings |
-| Big faded sign with the happy family | B | Its picture is a job for ChatGPT |
-| Bus stop with bench, sign and roof | B |  |
-| Road pieces with cracks and grass | B |  |
-| Tunnel between the giant’s feet | B | For the drive out |
+Needs: the last way, wide and empty. The world of people is over, but the bus still waits.
 
-## In every place
-
-| Model | Who | Notes |
+| Group | Models in `road.py` | Tripo later |
 |---|---|---|
-| Rock, 5 kinds. Fir tree, 3 kinds. Bush, 2 kinds | K | One pack for the whole game |
-| Small sign with a bus, lit in orange | B | Shows the way in every place |
-| Five ground textures that repeat, 1024 pixels | K | Round stones, dark soil with short grass, layers of rock, wet dark stone, cracked road |
+| Landmark | Petrol_Station with Petrol_Sign, Loading_Station with a crane | 2 |
+| Cover | Three wagons, Car, broken walls, moving boxes |  |
+| Stories | Family_Sign with a scratched face, Phone_Box with a hanging receiver, one shoe, suitcases, Bus_Stop |  |
+| Road | Slabs, cracks, white lines, lamps (one flickers), poles with wires, dead bushes |  |
+
+## Not models
+
+Sky, clouds, light, mist, warm air, water, dust, smoke and the ground are made in Unity. The village walls, cobbles and cliffs are computed by `tools/world/Craft.cs` from the blocks, so they always fit.
 
 ## Reference pictures for Tripo
 
@@ -126,7 +96,7 @@ Khaled’s pictures from ChatGPT, private in `art/references/`: `concept-bus.web
 
 ## Collections
 
-Found by ChatGPT. On 2026-12-23 we read the license on each of these pages. Nothing is downloaded or tested yet.
+Not needed any more, kept as a reserve. Found by ChatGPT. On 2026-12-23 we read the license on each of these pages. Nothing is downloaded or tested yet.
 
 | Collection | For | License | What to know |
 |---|---|---|---|
@@ -168,5 +138,7 @@ From ambientCG, as a start. We read the license of the first one: CC0. They look
 ## Where the Tripo credits go
 
 1. **First:** rabbit, giant, what follows you, bus, stone hand
-2. **Then:** mill, clock tower, mouth of the cave, one special village house
-3. **Not for:** barrels, fences, plants, ordinary houses. Those come from the collections
+2. **Then:** mill, temple, mouth of the cave
+3. **Not for:** barrels, fences, plants, ordinary houses
+
+The jam wants to see that Tripo was used. Tonight nothing was made with Tripo, so this is still open for Khaled.

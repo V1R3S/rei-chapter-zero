@@ -40,8 +40,11 @@ public static partial class Map
 
     static void CaveRock()
     {
-        const float Cell = 2.5f, Top = 34f; var g = T("Rock walls", blocks); var lumps = T("Rock walls", art); var rnd = new System.Random(404); int I(float v) => Mathf.RoundToInt(v / Cell);
+        const float Cell = 2.5f, Top = 34f; var g = T("Rock walls", blocks); var skin = T("Rock walls", art); var rnd = new System.Random(404); int I(float v) => Mathf.RoundToInt(v / Cell);
         Room? At(int ix, int iz) { float x = (ix + 0.5f) * Cell, z = (iz + 0.5f) * Cell; foreach (var r in Rooms) if (x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1) return r; return null; }
+        // Where a wall begins: on the floor, or far below you where the ground is gone
+        float Foot(Room r, float x, float z) => r.name == "Deep hall" ? (z < 367.5f && x > -17.5f && x < -5f || z > 380f && x < -20.6f ? 12f : -8f) : r.name == "Mushroom hall" && z > 332.5f && z < 337.5f ? 6.4f : Mathf.Min(r.from, r.to);
+        float Turned(int a, int b) => a == 1 ? -90f : a == -1 ? 90f : b == 1 ? 180f : 0f; // looks into the room
         for (int iz = I(322.5f); iz < I(405f); iz++)
         {
             (float low, float high)? now = null; int from = 0;
@@ -51,16 +54,30 @@ public static partial class Map
                 (float, float)? mine = null; float zc = (iz + 0.5f) * Cell, xc = (ix + 0.5f) * Cell; bool door = zc > 402.5f && xc > -5f && xc < 0f, mouth = zc < 325f && xc > -22.5f && xc < -17.5f;
                 if (At(ix, iz) == null && !door && !mouth) { float low = 99f, high = -99f; for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) { var n = At(ix + a, iz + b); if (n != null) { low = Mathf.Min(low, n.Value.Low); high = Mathf.Max(high, n.Value.ceiling); } } if (high > 0f) mine = (low, high); }
                 if (!Equals(mine, now)) { Close(ix); now = mine; from = ix; }
-                // A lump in front of every second wall, so no wall is straight
-                if (mine != null && (ix * 3 + iz * 5) % 3 != 0) foreach (var (a, b) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) }) { var n = At(ix + a, iz + b); if (n == null || n.Value.name == "Hall of pillars" && zc > 402.5f) continue; float f = n.Value.Low; Crag("Lump of rock", lumps, xc + a * 0.24f, zc + b * 0.24f, 3f, 3f, f - 1f, Mathf.Lerp(f, n.Value.ceiling, R(rnd, 0.5f, 1.05f)), 0.62f, 7000 + ix * 40 + iz, "Grey_Cave", NoCollider); break; }
+                // Folded rock in front of every flat wall, and over every opening into a lower room
+                var here = At(ix, iz); if (mine == null && here == null) continue;
+                foreach (var (a, b) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
+                {
+                    var n = At(ix + a, iz + b); if (n == null) continue; float x = xc + a * Cell / 2f, z = zc + b * Cell / 2f;
+                    if (here == null) { float foot = Foot(n.Value, xc + a * Cell, zc + b * Cell); RockSkin(skin, new Vector3(x, foot, z), Turned(a, b), n.Value.ceiling - foot, 1f, rnd); }
+                    else if (n.Value.ceiling > here.Value.ceiling + 0.8f) RockSkin(skin, new Vector3(x, here.Value.ceiling + 0.2f, z), Turned(a, b), n.Value.ceiling - here.Value.ceiling - 0.2f, 1f, rnd);
+                }
             }
             Close(I(5f) + 1);
         }
         foreach (var r in Rooms)
         {
-            B("Ceiling of the " + r.name, g, r.x0, r.x1, r.ceiling, Top, r.z0, r.z1, "Grey_Cave", Cover); int n = Mathf.RoundToInt((r.x1 - r.x0) * (r.z1 - r.z0) / 22f);
-            for (int i = 0; i < n; i++) { float x = R(rnd, r.x0 + 1f, r.x1 - 1f), z = R(rnd, r.z0 + 1f, r.z1 - 1f), tall = R(rnd, 0.16f, 0.36f) * (r.ceiling - Mathf.Max(r.from, r.to)); Cone("Stalactite", lumps, new Vector3(x, r.ceiling + 0.3f - tall, z), R(rnd, 0.35f, 0.9f), tall, 6, "Grey_Cave").transform.rotation = Quaternion.Euler(180f, R(rnd, 0f, 90f), 0f); }
+            B("Ceiling of the " + r.name, g, r.x0, r.x1, r.ceiling, Top, r.z0, r.z1, "Grey_Cave", Cover);
+            int drops = Mathf.RoundToInt((r.x1 - r.x0) * (r.z1 - r.z0) / 26f);
+            for (int i = 0; i < drops; i++) { int kind = rnd.Next(3); Put(kind == 0 ? "Stalactite_a" : kind == 1 ? "Stalactite_b" : "Stalactite_c", skin, new Vector3(R(rnd, r.x0 + 1f, r.x1 - 1f), r.ceiling - 0.45f, R(rnd, r.z0 + 1f, r.z1 - 1f)), R(rnd, 0f, 360f), R(rnd, 0.08f, 0.15f) * (r.ceiling - Mathf.Max(r.from, r.to))); }
         }
+        // Both sides of the crack, and the ledges of the deep hall. They stay nearly flat: nobody may think he could stand on them
+        for (float x = -28.75f; x < -12.5f; x += 2.5f) { RockSkin(skin, new Vector3(x, 6.4f, 333f), 180f, 13.4f, 0.3f, rnd, true); RockSkin(skin, new Vector3(x, 6.4f, 337f), 0f, 13.4f, 0.3f, rnd, true); }
+        for (float x = -16.25f; x < -5f; x += 2.5f) RockSkin(skin, new Vector3(x, -8f, 367.5f), 180f, 19.85f, 0.3f, rnd, true); for (float x = -26.35f; x < -20.6f; x += 2.3f) RockSkin(skin, new Vector3(x, -8f, 381f), 0f, 19.85f, 0.3f, rnd, true);
+        foreach (float z in new[] { 363.75f, 366.25f }) { RockSkin(skin, new Vector3(-17.5f, -8f, z), 90f, 19.85f, 0.3f, rnd, true); RockSkin(skin, new Vector3(-5f, -8f, z), -90f, 19.85f, 0.3f, rnd, true); } foreach (float z in new[] { 382f, 384f }) RockSkin(skin, new Vector3(-20.6f, -8f, z), -90f, 19.85f, 0.3f, rnd, true);
+        // Over the mouth and over the old door
+        foreach (float x in new[] { -21.25f, -18.75f }) RockSkin(skin, new Vector3(x, 25.3f, 325f), 180f, 3.7f, 1f, rnd); foreach (float x in new[] { -3.75f, -1.25f }) RockSkin(skin, new Vector3(x, 8.9f, 402.5f), 0f, 6.6f, 0.6f, rnd);
+        CaveRock(skin);
     }
 
     static void CaveFloors()
@@ -75,7 +92,7 @@ public static partial class Map
         }
         // The last steps to the old door, and the wall around it
         B("Floor before the door", g, -4.5f, -0.5f, 2.4f, 4f, 402.4f, 404f, "Grey_Low", Ground); var w = blocks.Find("Rock walls"); B("Cave wall", w, -5f, -4.5f, 2.4f, 16.5f, 402.5f, 404f, "Grey_Cave", Cover); B("Cave wall", w, -0.5f, 0f, 2.4f, 16.5f, 402.5f, 404f, "Grey_Cave", Cover); B("Rock over the door", w, -4.5f, -0.5f, 7.8f, 16.5f, 402.5f, 404f, "Grey_Cave", Cover);
-        foreach (float x in new[] { -4.62f, -0.78f }) B("Door post", art, x, x + 0.4f, 3.9f, 7.6f, 402.2f, 402.6f, "Grey_Wood", NoCollider); B("Door beam", art, -5f, 0f, 7.5f, 8.1f, 402.1f, 402.6f, "Grey_Wood", NoCollider);
+        Put("Mine_Door_Frame_a", art, new Vector3(-2.5f, 4f, 402.5f));
     }
 
     static void FallInto(string name, float x, float y, float z, float w, float h, float d)
@@ -88,78 +105,98 @@ public static partial class Map
     {
         var m = T("Mouth", blocks); var a = T("Rock walls", T("Mouth", art)); void Rk(string n, float x0, float x1, float y0, float y1, float z0 = 314f, float z1 = 325f, string mat = "Grey_Rock", int layer = Cover) => B(n, m, x0, x1, y0, y1, z0, z1, mat, layer);
         Rk("Cliff left of the mouth", -60f, -22.5f, -30f, 38f); Rk("Cliff right of the mouth", -17.5f, 26f, -30f, 38f); Rk("Cliff over the mouth", -22.5f, -17.5f, 25f, 38f); Rk("Floor of the mouth", -22.5f, -17.5f, 17f, 20f, 314f, 325f, "Grey_Low", Ground); Rk("Cliff under the mouth", -22.5f, -17.5f, -30f, 17f);
-        var tongue = Crag("Tongue", m, -20f, 309.4f, 7.6f, 13f, 12f, 19.6f, 0.9f, 7401, "Grey_Rock", NoCollider); B("Top of the tongue", m, -23f, -17f, 18.6f, 20f, 304.6f, 314f, "Grey_Low", Ground);
-        for (int i = 0; i < 4; i++) Cone("Stone tooth", a, new Vector3(-21.9f + i * 1.27f, 25.3f - (i % 2 == 0 ? 2f : 1.4f), 313.7f), 0.62f, i % 2 == 0 ? 2f : 1.4f, 5, "Grey_Pale").transform.rotation = Quaternion.Euler(180f, i * 31f, 0f); foreach (float x in new[] { -22.7f, -17.3f }) Cone("Stone tooth", a, new Vector3(x, 19.7f, 313.3f), 0.6f, 1.7f, 5, "Grey_Pale", 20f);
+        Unseen("Top of the tongue", m, new Vector3(-20f, 19.3f, 309.3f), new Vector3(6f, 1.4f, 9.4f), Ground); Put("Cave_Mouth", a, new Vector3(-20f, 20f, 314f)); // the mountain has lips, teeth and a tongue
         // Inside it is dark, also when you look in from outside
         foreach (float x in new[] { -22.46f, -17.54f }) B("Dark wall of the mouth", a, x - 0.05f, x + 0.05f, 19.9f, 25f, 315f, 325f, "Grey_Giant", NoCollider); B("Dark ceiling of the mouth", a, -22.5f, -17.5f, 24.92f, 25.02f, 315f, 325f, "Grey_Giant", NoCollider); B("Dark floor of the mouth", a, -22.5f, -17.5f, 19.96f, 20.03f, 317f, 325f, "Grey_Cave", NoCollider);
-        int n = 7410; foreach (var (x, w, y0, y1, out_) in new[] { (-29f, 13f, -30f, 34f, 3f), (-41f, 17f, -30f, 43f, 6f), (-55f, 20f, -30f, 50f, 4f), (-11f, 12f, -30f, 31f, 3.4f), (1f, 17f, -30f, 40f, 5f), (15f, 18f, -30f, 34f, 3f), (28f, 18f, -30f, 27f, 0f), (-20f, 15f, 27f, 46f, 3f), (-70f, 22f, -30f, 42f, 0f) }) Crag("Cliff", a, x, 317f - out_ * 0.5f, w, 12f + out_, y0, y1, 0.66f, n++, "Grey_Rock", NoCollider);
+        int n = 7410; foreach (var (x, w, y0, y1, out_) in new[] { (-29f, 13f, -30f, 34f, 0f), (-41f, 17f, -30f, 43f, 6f), (-55f, 20f, -30f, 50f, 4f), (-11f, 12f, -30f, 31f, 0f), (1f, 17f, -30f, 40f, 5f), (15f, 18f, -30f, 34f, 3f), (28f, 18f, -30f, 27f, 0f), (-20f, 15f, 27f, 46f, -4f), (-70f, 22f, -30f, 42f, 0f) }) Crag("Cliff", a, x, 317f - out_ * 0.5f, w, 12f + out_, y0, y1, 0.66f, n++, "Grey_Rock", NoCollider);
         Sign("Sign at the mouth", -18f, 20f, 311.4f, -20f);
     }
 
-    // A mushroom: stem, hat and its light
-    static void Mushroom(Transform on, float x, float y, float z, float tall, int seed, bool glows = true)
+    // Mushrooms glow below their hats. Only the big ones also light the rock around them: the picture can show eight lights at once.
+    static void Shroom(Transform on, char kind, float x, float z, float yaw, float size, bool lit = true, float y = float.NaN)
     {
-        var rnd = new System.Random(seed); var g = T("Mushroom", on, new Vector3(x, y, z), Quaternion.Euler(R(rnd, -7f, 7f), R(rnd, 0f, 360f), R(rnd, -7f, 7f))); float r = tall * R(rnd, 0.42f, 0.56f);
-        Cyl("Stem", g, new Vector3(0f, tall * 0.42f, 0f), tall * 0.09f + 0.03f, tall * 0.94f, 7, "Grey_Cloth", NoCollider); var hat = Ball("Hat", g, new Vector3(0f, tall * 0.84f, 0f), r, "Grey_Mushroom"); hat.transform.localScale = Vector3.Scale(hat.transform.localScale, new Vector3(1f, 0.46f, 1f)); if (tall > 1.2f) for (int i = 0; i < 4; i++) { float a = i * 1.7f + seed; Ball("Spot", g, new Vector3(Mathf.Cos(a) * r * 0.55f, tall * 0.84f + r * 0.37f, Mathf.Sin(a) * r * 0.55f), r * 0.12f, "Grey_Pale"); }
-        if (glows) Shine(g, new Vector3(0f, tall * 0.7f, 0f), "#5fb3c4", 1.5f, 5.5f + tall * 1.5f);
+        if (float.IsNaN(y)) y = CaveFloor(x, z) - 0.02f; float tall = kind == 'a' ? 3f : kind == 'b' ? 2.3f : kind == 'c' ? 1.8f : kind == 'd' ? 1.2f : kind == 'e' ? 0.6f : 0.3f;
+        var g = Put("Mushroom_" + kind, on, new Vector3(x, y, z), yaw, size); if (lit) Shine(g, new Vector3(0f, tall * 0.7f, 0f), "#58c6c2", 1.5f, 5.5f + tall * size * 1.5f);
     }
-    static void Mushrooms(Transform on, float x, float z, float size, int seed) { var rnd = new System.Random(seed); for (int i = 0; i < 4; i++) { float px = x + (i == 0 ? 0f : R(rnd, -0.9f, 0.9f)) * size, pz = z + (i == 0 ? 0f : R(rnd, -0.9f, 0.9f)) * size; float y = CaveFloor(px, pz); if (float.IsNaN(y)) continue; Mushroom(on, px, y - 0.03f, pz, size * (i == 0 ? 1f : R(rnd, 0.35f, 0.65f)), seed * 10 + i, i == 0); } }
     static void Shine(Transform on, Vector3 at, string color, float strength, float reach) { var s = T("Glow", on); s.localPosition = at; var glow = s.gameObject.AddComponent<Glow>(); glow.color = Hex(color) * strength; glow.reach = reach; }
-    static void Crystal(Transform on, float x, float y, float z, float tall, int seed)
+    // Crystals. a, b stand on the ground, c grows out of a wall and looks to -z
+    static void Gem(Transform on, char kind, float x, float y, float z, float yaw, float size) => Shine(Put("Crystal_" + kind, on, new Vector3(x, y, z), yaw, size), new Vector3(0f, 0.8f, kind == 'c' ? -0.5f : 0f), "#8472c4", 1.5f, 6f);
+    // Worked stones with moss along an edge: you see where the ground ends. The hole is at +z, with yaw 180 at -z
+    static void EdgeOfHole(Transform on, float x0, float x1, float y, float z, float yaw, int seed)
     {
-        var rnd = new System.Random(seed); var g = T("Crystals", on, new Vector3(x, y, z)); for (int i = 0; i < 4; i++) { float t = tall * (i == 0 ? 1f : R(rnd, 0.4f, 0.7f)); var c = Cone("Crystal", g, Vector3.zero, t * 0.17f + 0.05f, t, 5, "Grey_Crystal"); c.transform.localRotation = Quaternion.Euler(i == 0 ? 6f : R(rnd, -34f, 34f), i * 70f, i == 0 ? 5f : R(rnd, -34f, 34f)); }
-        Shine(g, new Vector3(0f, tall * 0.6f, 0f), "#8472c4", 1.5f, 6f);
+        var rnd = new System.Random(seed); int kind = seed; for (float x = x0 + 1.05f; x < x1 - 0.7f; x += R(rnd, 2.12f, 2.6f)) { kind += 1 + rnd.Next(2); Put(kind % 3 == 0 ? "Crack_Edge_a" : kind % 3 == 1 ? "Crack_Edge_b" : "Crack_Edge_c", on, new Vector3(x, y - 0.01f, z), yaw); }
     }
 
     static void MushroomHall()
     {
-        var a = T("Mushroom hall", art); foreach (var (x, z, s, n) in new[] { (-27.4f, 328.4f, 3.6f, 1), (-15f, 330.2f, 3f, 2), (-28.2f, 339.2f, 2f, 3), (-14.8f, 339.8f, 3.8f, 4), (-24.4f, 331.6f, 0.8f, 5), (-17.2f, 326.8f, 0.9f, 6), (-22.6f, 341.2f, 0.7f, 7) }) Mushrooms(a, x, z, s, 80 + n);
-        foreach (var (x, z, r) in new[] { (-23.4f, 328f, 1.5f), (-18f, 330.6f, 0.9f), (-18.4f, 340.4f, 1.3f) }) Cyl("Puddle", a, new Vector3(x, 20.02f, z), r, 0.05f, 9, "Grey_Water", NoCollider);
+        var a = T("Mushroom hall", art);
+        // Behind you on the left the oldest one with its family, on the right two that lean on each other
+        Shroom(a, 'a', -27.0f, 328.3f, 20f, 1.12f); Shroom(a, 'c', -28.6f, 331.1f, 75f, 0.85f); Shroom(a, 'e', -25.2f, 329.9f, 0f, 1f, false); Shroom(a, 'b', -14.6f, 330.2f, -55f, 1.15f); Shroom(a, 'e', -16.6f, 331.3f, 140f, 1.1f, false); Shroom(a, 'e', -17.2f, 326.9f, 60f, 1.2f);
+        // Behind the crack
+        Shroom(a, 'a', -14.9f, 340.0f, 130f, 1.25f); Shroom(a, 'd', -17.2f, 341.4f, 200f, 0.9f, false); Shroom(a, 'c', -28.7f, 339.0f, -80f, 0.9f); Shroom(a, 'e', -22.4f, 341.6f, 220f, 0.9f, false);
+        foreach (var (model, x, z, yaw) in new[] { ("Puddle_a", -23.5f, 327.7f, 20f), ("Puddle_b", -17.6f, 329.4f, 70f), ("Puddle_a", -18.1f, 339.9f, 112f) }) Put(model, a, new Vector3(x, 20.01f, z), yaw);
+        // Others tried this way before: one ear of cloth, and small mushrooms have grown around it
+        Shroom(a, 'f', -23.0f, 330.9f, 70f, 1f, false); Put("Lost_Ear", a, new Vector3(-23.0f, 20f, 330.9f), 116f);
         // Somebody once had a rope bridge here. Its planks hang into the crack.
-        foreach (float x in new[] { -21.4f, -18.8f }) foreach (float z in new[] { 332.7f, 337.3f }) Box("Post of the old bridge", a, new Vector3(x - 1.4f, 20.55f, z), new Vector3(0.16f, 1.2f, 0.16f), "Grey_Wood", NoCollider, Quaternion.Euler(z < 335f ? 9f : -6f, 0f, 4f));
-        for (int i = 0; i < 5; i++) Box("Plank of the old bridge", a, new Vector3(-21.5f, 19.7f - i * 0.62f, 333.08f + (i % 2) * 0.03f), new Vector3(2.3f, 0.34f, 0.09f), "Grey_Wood", NoCollider, Quaternion.Euler(0f, 0f, i * 23f % 9f - 4f)); foreach (float x in new[] { -22.6f, -20.4f }) Box("Rope", a, new Vector3(x, 18.7f, 333.06f), new Vector3(0.06f, 3.6f, 0.06f), "Grey_Hay", NoCollider);
-        // Pale stones along both edges of the crack: you see where the ground ends
-        var edge = new System.Random(335); foreach (float z in new[] { 332.72f, 337.28f }) for (float x = -29.2f; x < -13f; x += R(edge, 1.2f, 1.9f)) Box("Stone at the edge", a, new Vector3(x, 20.04f, z), new Vector3(R(edge, 0.8f, 1.2f), 0.14f, 0.42f), "Grey_Pale", NoCollider, Quaternion.Euler(0f, R(edge, -7f, 7f), 0f));
+        Put("Old_Bridge_a", a, new Vector3(-24.2f, 20f, 333f)); Put("Old_Bridge_b", a, new Vector3(-24.4f, 20f, 337f), 180f);
+        EdgeOfHole(a, -30f, -12.5f, 20f, 333f, 0f, 7); EdgeOfHole(a, -30f, -12.5f, 20f, 337f, 180f, 11); foreach (float z in new[] { 332.9f, 337.1f }) Shine(a, new Vector3(-20.3f, 20.5f, z), "#5fb3c4", 1.1f, 4.5f);
+        foreach (var (model, x, y, z, size) in new[] { ("Stalagmite_c", -26.4f, 6.2f, 335.1f, 2.4f), ("Stalagmite_a", -21.2f, 6.2f, 334.7f, 2.2f), ("Stalagmite_c", -15.8f, 6.2f, 335.3f, 2f), ("Stalagmite_c", -13.4f, 20f, 326.2f, 0.95f), ("Stalagmite_b", -14.9f, 20f, 325.8f, 1.1f) }) Put(model, a, new Vector3(x, y, z), x * 71f % 360f, size);
+        foreach (var (model, x, y, z, size) in new[] { ("Root_a", -24.4f, 28.6f, 326.4f, 1.5f), ("Root_b", -16.2f, 28.4f, 341.2f, 1.4f), ("Root_a", -26f, 25.6f, 348.4f, 1f), ("Root_b", -14.2f, 21.2f, 354.2f, 1f) }) Put(model, a, new Vector3(x, y, z), x * 53f % 360f, size);
         LitSign("Sign behind the crack", -24.1f, 20f, 341.5f, -8f, -1);
-        Mushrooms(a, -28.9f, 353.9f, 1.5f, 91); Mushrooms(a, -20f, 354.2f, 0.7f, 92); Mushrooms(a, -11f, 351.1f, 1.7f, 93); Mushrooms(a, -14.2f, 360.6f, 1f, 94); Mushrooms(a, -29.2f, 346.4f, 0.8f, 95);
+        // The corridors: one light at every corner. Three black eyes lie in a row on a stone
+        Shroom(a, 'd', -29.1f, 346.4f, 10f, 0.95f, true, CaveFloor(-29.1f, 346.4f) - 0.08f); Shroom(a, 'c', -29.0f, 353.8f, 48f, 0.8f); Put("Lost_Buttons", a, new Vector3(-27.5f, 17f, 354.3f), 14f); Shroom(a, 'e', -20.1f, 354.2f, 0f, 1.25f, true, CaveFloor(-20.1f, 354.2f) - 0.13f);
+        Gem(a, 'c', -21.2f, CaveFloor(-21.2f, 348f) + 1f, 347.9f, 180f, 1.05f); Shroom(a, 'b', -10.9f, 350.2f, -70f, 0.72f); Shroom(a, 'd', -14.3f, 360.4f, -14f, 1.1f, true, CaveFloor(-14.3f, 360.4f) - 0.08f);
     }
 
     static void DeepHall()
     {
         var g = T("Ground", blocks); var a = T("Deep hall", art); B("Ledge into the deep hall", g, -17.5f, -5f, -8f, 12f, 362.5f, 367.5f, "Grey_Low", Ground); B("Ledge out of the deep hall", g, -27.5f, -20.6f, -8f, 12f, 381f, 385f, "Grey_Low", Ground); B("Bottom of the deep hall", g, -27.5f, -2.5f, -9f, -7.6f, 362.5f, 385f, "Grey_Giant", Ground); FallInto("Fall into the deep hall", -15f, 0f, 373.75f, 25f, 7f, 22.5f);
-        void Pillar(string n, float x, float z, float size, int seed) { B(n, g, x - size / 2f, x + size / 2f, 9.4f, 12f, z - size / 2f, z + size / 2f, "Grey_Low", Ground); Crag("Shaft of the pillar", a, x, z, size * 0.98f, size * 0.98f, -8f, 9.8f, 0.9f, seed, "Grey_Cave", NoCollider); }
-        Pillar("Broken pillar", -8.5f, 373f, 3.1f, 7501); Pillar("Broken pillar", -13.5f, 379.2f, 3f, 7502); Pillar("Broken pillar", -20f, 376.6f, 3f, 7503); Pillar("Small broken pillar", -16.7f, 372f, 1.8f, 7504);
+        void Pillar(string n, float x, float z, float size, string model, float yaw) { Unseen(n, g, new Vector3(x, 10.7f, z), new Vector3(size, 2.6f, size), Ground); Put(model, a, new Vector3(x, 12f, z), yaw); }
+        Pillar("Broken pillar", -8.5f, 373f, 3.1f, "Pillar_a", 0f); Pillar("Broken pillar", -13.5f, 379.2f, 3f, "Pillar_b", 90f); Pillar("Broken pillar", -20f, 376.6f, 3f, "Pillar_c", 0f); Pillar("Small broken pillar", -16.7f, 372f, 1.8f, "Pillar_d", 0f);
+        EdgeOfHole(a, -17.5f, -5f, 12f, 367.5f, 0f, 5); EdgeOfHole(a, -27.5f, -20.6f, 12f, 381f, 180f, 9);
         LitSign("Sign across the deep hall", -22f, 12f, 384.2f, 8f);
         // Their upper halves still hang from the ceiling
-        foreach (var (x, z, s) in new[] { (-8.5f, 373f, 2.7f), (-13.5f, 379.2f, 2.5f), (-20f, 376.6f, 2.6f) }) Crag("Upper half of a pillar", a, x, z, s * 1.2f, s * 1.2f, 19.4f, 26f, 1.25f, 7510 + (int)z, "Grey_Cave", NoCollider);
-        Mushrooms(a, -15.9f, 363.7f, 1.5f, 96); Mushrooms(a, -6f, 364f, 1.1f, 97); Mushrooms(a, -26.7f, 383.9f, 1.6f, 98); foreach (var (x, z, s, n) in new[] { (-7.5f, 374f, 0.55f, 1), (-14.6f, 380.2f, 0.6f, 2), (-20.9f, 375.6f, 0.5f, 3) }) Mushroom(a, x, 11.98f, z, s, 990 + n);
-        foreach (var (x, y, z, n) in new[] { (-4f, 5f, 372f, 1), (-26.4f, 3f, 372.6f, 2), (-9f, 1f, 383.6f, 3), (-20f, -2f, 364f, 4) }) { Crag("Shelf in the wall", a, x, z, 3.6f, 3.6f, y - 2f, y, 1.2f, 7520 + n, "Grey_Cave", NoCollider); Mushroom(a, x, y - 0.1f, z, 1.6f, 995 + n); }
+        foreach (var (model, x, z, yaw) in new[] { ("Pillar_Upper_a", -8.5f, 373f, 0f), ("Pillar_Upper_b", -13.5f, 379.2f, 90f), ("Pillar_Upper_a", -20f, 376.6f, 180f) }) Put(model, a, new Vector3(x, 25f, z), yaw);
+        // Every place where you land has its own small light
+        Shroom(a, 'e', -7.4f, 374.1f, 30f, 0.75f); Shroom(a, 'e', -14.6f, 380.3f, 160f, 0.8f); Shroom(a, 'e', -21.0f, 375.6f, 250f, 0.7f); Shine(a, new Vector3(-16.7f, 12.5f, 372f), "#5fb3c4", 1f, 4.5f); Shine(a, new Vector3(-23.6f, 12.5f, 381.3f), "#5fb3c4", 1.1f, 5f);
+        Shroom(a, 'c', -16.3f, 363.9f, 25f, 0.85f); Shroom(a, 'd', -6.2f, 364f, 190f, 1.15f); Shroom(a, 'e', -7.7f, 363.5f, 80f, 1f, false); Shroom(a, 'c', -26.7f, 382.4f, 60f, 0.6f);
+        // Far below there is more light, so you see how deep it is
+        foreach (var (kind, x, y, z, size, n) in new[] { ('b', -4f, 5f, 372f, 0.8f, 1), ('a', -26.2f, 3f, 372.6f, 0.6f, 2), ('c', -9f, 1f, 383.4f, 0.95f, 3), ('a', -20f, -2f, 364.2f, 0.7f, 4) }) { Crag("Shelf in the wall", a, x, z, 3.6f, 3.6f, y - 2f, y, 1.2f, 7520 + n, "Grey_Cave", NoCollider); Shroom(a, kind, x, z, n * 100f, size, true, y - 0.12f); }
+        Gem(a, 'c', -27f, 13.6f, 369.6f, -90f, 1.5f); Gem(a, 'c', -3f, 9.5f, 379f, 90f, 1.8f); foreach (var (model, x, z, size) in new[] { ("Stalagmite_c", -12.2f, 371f, 3.2f), ("Stalagmite_a", -16.6f, 381.6f, 3.6f), ("Stalagmite_c", -24.4f, 377f, 2.8f) }) Put(model, a, new Vector3(x, -7.9f, z), x * 71f % 360f, size);
     }
 
     static void Mine()
     {
         var a = T("Mine", art); float F(float x, float z) => CaveFloor(x, z);
-        void Frame(float x, float z, bool along) { foreach (int s in new[] { -1, 1 }) { float px = along ? x + s * 2.2f : x, pz = along ? z : z + s * 2.2f, y = F(px, pz); Box("Mine post", a, new Vector3(px, y + 2.1f, pz), new Vector3(0.3f, 4.4f, 0.3f), "Grey_Wood", NoCollider, Quaternion.Euler(0f, 0f, along ? s * 2f : 0f)); } float yy = F(x, z) + 4.4f; Box("Mine beam", a, new Vector3(x, yy, z), along ? new Vector3(5f, 0.36f, 0.4f) : new Vector3(0.4f, 0.36f, 5f), "Grey_Wood", NoCollider); Box("Hook of the lamp", a, new Vector3(x, yy - 0.3f, z), new Vector3(0.04f, 0.4f, 0.04f), "Grey_Giant", NoCollider); Box("Dead mine lamp", a, new Vector3(x, yy - 0.62f, z), new Vector3(0.26f, 0.32f, 0.26f), "Grey_Low", NoCollider); }
-        Frame(-25f, 386.4f, true); Frame(-25f, 390.4f, true); Frame(-25f, 394.4f, true); Frame(-21f, 397.5f, false); Frame(-16.6f, 397.5f, false);
+        Transform Frame(string model, float x, float z, float yaw) => Put(model, a, new Vector3(x, F(x, z), z), yaw);
+        var first = Frame("Mine_Support_a", -25f, 386.4f, 0f); Frame("Mine_Support_b", -25f, 390.4f, 0f); Frame("Mine_Support_a", -25f, 394.4f, 180f); Frame("Mine_Support_b", -21f, 397.5f, -90f); Frame("Mine_Support_a", -16.6f, 397.5f, 90f);
+        SetVector(Loose(first.Find("Lamp")).gameObject.AddComponent<Sway>(), "angle", new Vector3(5f, 0f, 3f)); // there is a draught: this way leads out
         // The first rails. They come up from the hall and end where the work stopped.
-        float tilt = Mathf.Atan(4.5f / 10f) * Mathf.Rad2Deg; for (float z = 386f; z < 395f; z += 1.1f) Box("Sleeper", a, new Vector3(-25f, F(-25f, z) + 0.04f, z), new Vector3(1.9f, 0.12f, 0.36f), "Grey_Wood", NoCollider, Quaternion.Euler(tilt, z * 31f % 6f - 3f, 0f)); foreach (int s in new[] { -1, 1 }) Ramp("Rail", a, -25f + s * 0.6f - 0.05f, -25f + s * 0.6f + 0.05f, 385.6f, F(-25f, 385.6f) + 0.2f, 395f, F(-25f, 395f) + 0.2f, 0.12f, "Grey_Pale", NoCollider);
-        // Lunch break: a box, a helmet, two pickaxes against the wall
-        Box("Crate of the miners", blocks, new Vector3(-26.7f, 7.95f, 399.2f), new Vector3(0.9f, 0.9f, 0.9f), "Grey_Wood", Ground, Quaternion.Euler(0f, 12f, 0f)); Ball("Helmet", a, new Vector3(-26.8f, 8.44f, 399.2f), 0.22f, "Grey_Pale"); Box("Lunch box", a, new Vector3(-26.4f, 8.47f, 399.1f), new Vector3(0.3f, 0.16f, 0.2f), "Grey_Hay", NoCollider, Quaternion.Euler(0f, 30f, 0f));
-        foreach (int i in new[] { 0, 1 }) { var p = T("Pickaxe", a, new Vector3(-25.2f + i * 0.7f, 7.5f, 399.75f), Quaternion.Euler(-12f, 0f, 6f - i * 10f)); Box("Handle", p, new Vector3(0f, 0.55f, 0f), new Vector3(0.07f, 1.1f, 0.07f), "Grey_Wood", NoCollider); Box("Iron", p, new Vector3(0f, 1.08f, 0f), new Vector3(0.7f, 0.09f, 0.08f), "Grey_Pale", NoCollider); }
-        Mushrooms(a, -23f, 391.6f, 0.6f, 101); Mushrooms(a, -23.1f, 399.2f, 1.1f, 102); LitSign("Sign in the mine", -23.3f, F(-23.3f, 387.4f), 387.4f, -14f);
+        var slope = Quaternion.Euler(Mathf.Atan(4.5f / 10f) * Mathf.Rad2Deg, 0f, 0f); foreach (float z in new[] { 387.85f, 392.4f }) Put("Rails_Old", a, new Vector3(-25f, F(-25f, z) + 0.02f, z), slope * Quaternion.Euler(0f, z < 390f ? 0f : 180f, 0f), Vector3.one); Put("Rails_Old_End", a, new Vector3(-25f, 12f, 384.4f), 180f);
+        // Lunch break: a crate as a table for two, two pickaxes against the wall. They only wanted to look quickly
+        Unseen("Crate of the miners", blocks, new Vector3(-26.7f, 7.95f, 399.2f), new Vector3(0.9f, 0.9f, 0.9f), Ground, Quaternion.Euler(0f, 12f, 0f)); Put("Miner_Lunch", a, new Vector3(-26.7f, 7.5f, 399.2f), 12f);
+        Put("Pickaxe", a, new Vector3(-25.2f, 7.5f, 399.3f), Quaternion.Euler(13f, 0f, 5f), Vector3.one); Put("Pickaxe", a, new Vector3(-24.5f, 7.5f, 399.24f), Quaternion.Euler(15f, 9f, -7f), Vector3.one); Put("Old_Lamp", a, new Vector3(-25.45f, 7.5f, 398.5f), 30f); Put("Bucket", a, new Vector3(-26.9f, 7.5f, 396.3f), 70f);
+        Shroom(a, 'e', -23.1f, 391.9f, 40f, 0.9f, true, F(-23.1f, 391.9f) - 0.14f); Shroom(a, 'c', -23.3f, 399.1f, 170f, 0.55f); LitSign("Sign in the mine", -23.3f, F(-23.3f, 387.4f), 387.4f, -14f);
     }
 
     // In the dark a sign is also a small lamp: the only warm spot, so everybody goes there.
     static void LitSign(string name, float x, float y, float z, float yaw, int way = 0)
     {
-        Sign(name, x, y, z, yaw, way); Shine(art.Find(name), new Vector3(0f, 1.9f, -0.7f), "#ffb347", 1.1f, 5f);
+        Sign(name, x, y, z, yaw, way); Shine(art.Find(name), new Vector3(0f, 1.9f, -0.7f), "#ffb02e", 1.1f, 5f);
     }
 
     static void HallOfPillars()
     {
-        var a = T("Hall of pillars", art); LitSign("Sign at the door", -5.75f, 4f, 401.7f, -6f, 1); int n = 7600; foreach (var (x, z, s) in new[] { (-12.6f, 393.4f, 2.4f), (-11.6f, 400.4f, 2.2f), (-7.9f, 400.9f, 2f), (-8f, 394.6f, 2.5f), (-3.4f, 396.4f, 2.3f), (-9.6f, 390f, 2.3f), (-4.4f, 391.2f, 2.5f), (0.6f, 392.6f, 2.3f), (0.4f, 399.4f, 2.4f) }) Crag("Stone pillar", blocks, x, z, s, s, 3.4f, 16f, 0.86f, n++, "Grey_Cave", Cover);
-        foreach (var (x, z, t, s) in new[] { (-13.6f, 395f, 1.3f, 1), (-9.9f, 400.9f, 1f, 2), (-6.4f, 394.9f, 1.5f, 3), (-1.9f, 397.3f, 1.1f, 4), (1.4f, 397.4f, 1.7f, 5), (-7f, 389f, 1.8f, 6), (1f, 389.4f, 1.4f, 7) }) Crystal(a, x, 3.95f, z, t, 700 + s);
+        var a = T("Hall of pillars", art); LitSign("Sign at the door", -5.75f, 4f, 401.7f, -6f, 1);
+        // A forest of pillars. Their carved ring is as high as your eyes: a round eye, and the small ones with long ears
+        int n = 7600; foreach (var (x, z, s) in new[] { (-12.6f, 393.4f, 2.4f), (-11.6f, 400.4f, 2.2f), (-7.9f, 400.9f, 2f), (-8f, 394.6f, 2.5f), (-3.4f, 396.4f, 2.3f), (-9.6f, 390f, 2.3f), (-4.4f, 391.2f, 2.5f), (0.6f, 392.6f, 2.3f), (0.4f, 399.4f, 2.4f) })
+        {
+            Hide(Crag("Stone pillar", blocks, x, z, s, s, 3.4f, 16f, 0.86f, n, "Grey_Cave", Cover)); Put(n % 3 == 0 ? "Hall_Pillar_a" : n % 3 == 1 ? "Hall_Pillar_b" : "Hall_Pillar_c", a, new Vector3(x, 4f, z), Quaternion.Euler(0f, n * 45f % 360f, 0f), new Vector3(s / 2.05f, 1f, s / 2.05f)); n++;
+        }
+        foreach (var (kind, x, z, yaw, size) in new[] { ('a', -13.8f, 395.3f, 20f, 0.8f), ('b', -9.8f, 401.2f, 200f, 1f), ('a', -6.3f, 394.9f, 130f, 0.95f), ('b', -1.8f, 397.6f, 60f, 1.05f), ('a', 1.5f, 397.3f, 250f, 1.05f), ('a', -7f, 388.9f, 310f, 1.15f), ('a', 1.2f, 389.3f, 75f, 0.9f) }) Gem(a, kind, x, 3.98f, z, yaw, size);
+        Put("Puddle_a", a, new Vector3(-6.1f, 4.01f, 392.7f), 35f); Put("Puddle_b", a, new Vector3(-10.4f, 4.01f, 398.9f), 80f);
         // The rails ended here once. One wagon never left.
-        var w = T("Old mine wagon", blocks, new Vector3(-13f, 4f, 389.6f), Quaternion.Euler(0f, 32f, 0f)); Box("Box of the wagon", w, new Vector3(0f, 0.75f, 0f), new Vector3(1.3f, 0.9f, 1.9f), "Grey_Wood", Cover); foreach (int sx in new[] { -1, 1 }) foreach (int sz in new[] { -1, 1 }) Cyl("Wheel", a, w.position + w.rotation * new Vector3(sx * 0.55f, 0.24f, sz * 0.6f), 0.25f, 0.12f, 9, "Grey_Giant", NoCollider, w.rotation * Quaternion.Euler(0f, 0f, 90f)); foreach (int i in new[] { 0, 1, 2 }) Ball("Ore", a, w.position + w.rotation * new Vector3(i * 0.3f - 0.3f, 1.24f, i * 0.45f - 0.4f), 0.3f, "Grey_Crystal");
+        var w = T("Old mine wagon", blocks, new Vector3(-13f, 4f, 389.6f), Quaternion.Euler(0f, 32f, 0f));
+        Unseen("Box of the wagon", w, new Vector3(0f, 0.75f, 0f), new Vector3(1.3f, 0.9f, 1.9f), Cover); Shine(Put("Mine_Cart", a, new Vector3(-13f, 4f, 389.6f), 32f), new Vector3(0f, 1.6f, 0f), "#8472c4", 0.9f, 4f);
     }
 }

@@ -30,7 +30,7 @@ MonoBehaviour:
   helpSpeed: 0.85
   brightPart: 0.86
   strength: 2.2
-  searching: {r: 0.8235294, g: 0.9843137, b: 0.9098039, a: 1}
-  seeing: {r: 1, g: 0.3019608, b: 0.42745098, a: 1}
+  searching: {r: 0.56078434, g: 0.9490196, b: 0.6509804, a: 1}
+  seeing: {r: 1, g: 0.3019608, b: 0.36862746, a: 1}
   range: 200
   nearPlane: 10

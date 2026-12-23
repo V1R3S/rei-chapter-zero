@@ -16,14 +16,20 @@ namespace Rei
 
         Renderer[][] windows;
         Material[][] lit;
+        Glow[][] glows;           // the warm light in front of the windows
+        ParticleSystem[][] smoke; // nobody is home any more: the fire goes out too
 
         void Awake()
         {
             windows = new Renderer[houses.Length][];
             lit = new Material[houses.Length][];
+            glows = new Glow[houses.Length][];
+            smoke = new ParticleSystem[houses.Length][];
             for (int i = 0; i < houses.Length; i++)
             {
-                windows[i] = houses[i].GetComponentsInChildren<Renderer>(true);
+                windows[i] = System.Array.FindAll(houses[i].GetComponentsInChildren<Renderer>(true), r => r is MeshRenderer);
+                glows[i] = houses[i].GetComponentsInChildren<Glow>(true);
+                smoke[i] = houses[i].GetComponentsInChildren<ParticleSystem>(true);
                 lit[i] = System.Array.ConvertAll(windows[i], w => w.sharedMaterial);
             }
         }
@@ -65,6 +71,8 @@ namespace Rei
         void Switch(int house, bool on)
         {
             for (int i = 0; i < windows[house].Length; i++) windows[house][i].sharedMaterial = on ? lit[house][i] : dark;
+            foreach (Glow glow in glows[house]) glow.enabled = on;
+            foreach (ParticleSystem puffs in smoke[house]) if (on) puffs.Play(); else puffs.Stop();
         }
     }
 }

@@ -33,6 +33,6 @@ MonoBehaviour:
   glideTurnTime: 0.4
   liftSpeed: 7
   liftSoftTop: 1
-  shadowSize: 1.1
+  shadowSize: 0.85
   groundPress: 2
   longestStep: 0.05

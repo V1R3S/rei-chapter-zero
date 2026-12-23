@@ -1,0 +1,68 @@
+# What Khaled wants
+
+Written by Claude on 2026-12-24 from Khaled's own words, pictures and picks. Every later decision is checked against this page. When two points disagree, the newer one wins. Sources: **P** the night prompt (2026-12-24), **D** `docs/decisions.md`, **G** the build guide, **R** the reference pack, **C** the concept pictures (private, in `art/references/`), **L** the logo.
+
+## The feeling
+
+- A small soft creature in a big dark place. His first vibe pick is Skittering Pines, his third is Sheepy. (R)
+- Creepy and cute at the same time. He wants goosebumps: a creepy lullaby, "cinematic and scary". (D)
+- "It needs to look cool, also with cheap tricks." (G, his rules)
+- "Unique art that is so simple, yet calling you." (R)
+- It must look as if a human artist designed it. Finished, professional, never a prototype. (P)
+- A smaller finished game beats a big half-finished one. (P)
+
+## The look
+
+- **"Colorful and simple"** wins "by a huge margin". Not grey, not muddy, not photo-real. (R)
+- The target is `concept-view`: blue-violet sky, violet ground, lilac walls, plum roofs, teal pines, orange windows, one pale green beam with a clear edge and a clear spot. (C)
+- **Shapes:** chunky, soft edges, a little crooked. Roofs hang low and bend. Beams, stones and window frames are thick. (C)
+- **Surfaces:** matte, like painted clay or carved wood. Flat areas of color with a lighter painted edge, no fine noise, no shine. (C)
+- **Ground:** steps of rock with a ragged edge of blue-green grass on top. Paths are lighter than the ground beside them. (C)
+- **Rock:** big flat faces with light edges, cracks between the blocks. (C)
+- **Hero:** a cream cloth rabbit, stitched down the middle, small black eyes, long ears that hang and open like wings, no fingers. (C)
+- **Giant:** sits, made of violet boulders, big hands on its knees, the head is one round lamp in a ring. (C)
+- **Bus:** old and round, orange above, plum below, cream roof with a rack, open door with steps. (C)
+- **Stone hand:** two long fingers, a flat palm in cracked slabs. (C)
+- **Logo:** fat, round, cream letters with a lilac side and a deep violet outline. The two O look at you like eyes. Menus and letters belong to this shape. (L)
+- Dark is a color, not black. One color speaks, the rest is quiet. The hero is the brightest and simplest shape. (R)
+- Every area has its own family of colors, so you always know where you are. (R, from A Short Hike)
+- Dark shapes in front, light fog behind. (R, from Sheepy and Joggernauts)
+- No flat grey light. "Kinda cheap nowadays" is what he said about grid walls. (R)
+
+## The play
+
+- "Please let me try": movement must feel good without any goal. (R)
+- The jump is a throw of the whole body. No dash, few mechanics, no new buttons. (D, P)
+- The camera is slow and heavy like in a film, and turns all the way around. (D)
+- Panoptic is "REALLY good": you see exactly where the giant looks. (R)
+- "At some point it becomes boring": the light must cost, lose or show something new all the time. (R, about Dank Tomb)
+- Losing means losing the city. Without something to lose a game is pointless. (G)
+- The village may not be crowded, and hiding may not be too easy. (D)
+- It is a real mountain: the summit behind you, clouds below you. (D)
+- It is fun without understanding the story. (G, his rules)
+
+## The places
+
+- Every place is totally different: how it looks, how it plays, how it hides you. (D, P)
+- As rich as possible, but rich in things to discover, not in rules. (D)
+- Designed by a person: no copied rows, no even spacing, no random scatter. Every object answers: who put it here, and why? (P)
+- Each place has one view you remember and one small story told only by its things. (P)
+- You always know where to go, without text. (P)
+- What looks like cover is cover, and dark is safe. (P)
+
+## The interface and the page
+
+- Menus that belong to the world of the game. He liked score cards that look like cut cardboard. (R)
+- He guides the player with a picture, like the map of Hedgerow, not with much text. (R)
+- "The words are really enjoyable": the store page may be funny, with bullets that come from the game. (R)
+- "As a complete presentation, this game wins": one mood from the page to the last screen. (R, about CHORDOSIS)
+- English perfect, Simplified Chinese and Arabic only if they show correctly. (P)
+
+## Not wanted
+
+- Grey cubes, default fonts, default sky, default light. (P, D)
+- Too many houses, too much cover, anything only decorative that blocks the way. (D)
+- New sounds tonight: he brings them himself. (P)
+- 2D drawings instead of models. He wants it fully 3D. (G, his rules)
+- A hero that everybody knows already, for example a hooded figure with a scarf. (G)
+- Claims that nobody checked. (P)

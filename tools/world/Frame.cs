@@ -25,17 +25,10 @@ public static partial class Map
         // The giant sits on the right side, so the line from the street to the bus stays free. Its numbers are for a lamp at 96.
         var lightRoot = T("_Light", null); lightRoot.SetSiblingIndex(1);
         var giant = T("Giant", lightRoot, new Vector3(Lamp.x + 2f, Lamp.y - 96f, Lamp.z));
-        void Gi(string n, float x, float y, float z, float w, float h, float d, float yaw, float tilt) => Box(n, giant, new Vector3(x, y, z), new Vector3(w, h, d), "Grey_Giant", NoCollider, Quaternion.Euler(tilt, yaw, tilt * 0.5f));
-        Gi("Body", 0, 66, 27, 30, 30, 24, 6, -4); Gi("Belly", 0, 54, 19, 26, 16, 18, -5, 3);
-        Gi("Shoulder left", -16, 77, 22, 12, 13, 15, 12, 6); Gi("Shoulder right", 16, 77, 23, 12, 13, 15, -10, -5);
-        Gi("Arm left", -18.5f, 64, 12, 8, 22, 9, 8, -14); Gi("Arm right", 18.5f, 64, 13, 8, 22, 9, -9, -12);
-        Gi("Hand left", -17, 53.5f, 1, 9, 6, 10, 14, 4); Gi("Hand right", 17, 53.5f, 2, 9, 6, 10, -12, 3);
-        Gi("Leg left", -12, 46, 2, 12, 14, 26, 7, 3); Gi("Leg right", 12, 46, 3, 12, 14, 26, -6, -2);
+        Loose(Put("Giant", giant, Vector3.zero));
         // Head and lamp turn together around the lamp, so the light always comes from the same point.
-        var head = T("Head of the giant", giant, new Vector3(-2f, 96f, 0f)); giant = head; Vector3 h0 = new Vector3(-2f, 96f, 0f);
-        Gi("Head", 0.5f, -4, 11, 17, 18, 17, -4, 5); Gi("Brow", 0.5f, 5, 9, 19, 5, 17, -4, 8);
-        Cyl("Lamp ring", giant, new Vector3(-2f, 96f, 1.7f) - h0, 5f, 1.6f, 16, "Grey_Mountain", NoCollider, Quaternion.Euler(90f, 0f, 0f));
-        Cyl("Lamp", giant, new Vector3(-2f, 96f, 0.6f) - h0, 3.6f, 1f, 16, "Grey_Pale", NoCollider, Quaternion.Euler(90f, 0f, 0f));
+        var head = T("Head of the giant", giant, new Vector3(-2f, 96f, 0f)); giant.Find("Giant/Head").SetParent(head, true);
+        Loose(Cyl("Lamp", head, new Vector3(0f, 0f, 0.6f), 3.6f, 1f, 24, "Grey_Pale", NoCollider, Quaternion.Euler(90f, 0f, 0f)).transform);
 
         // What lies below and around. No colliders: nobody gets there yet.
         var far = T("Far", world); int n = 500;
@@ -54,7 +47,10 @@ public static partial class Map
         far = T("Stand-in 3", own); foreach (var (x, z, top, w) in new[] { (-17f, 226f, 30.5f, 12f), (-27f, 248f, 27f, 11f), (-13f, 272f, 24f, 11f), (-21f, 296f, 21f, 12f) }) C("Stand-in: rock tower", x, z, w, w, top, 0.6f);
         far = T("Stand-in 4", own); C("Stand-in: rock over the cave", -58, 338, 84, 70, 33, 0.5f); C("Stand-in: rock over the cave, lower", -54, 388, 76, 60, 20, 0.5f);
         far = own; M("Foot of the mountain", -600, 600, -31, -0.4f, 300, 1100); far = T("Stand-in 5", own); Box("Stand-in: road", far, new Vector3(-6f, -0.2f, 459f), new Vector3(7f, 0.2f, 96f), "Grey_Stone", NoCollider, Quaternion.Euler(0f, 7.6f, 0f));
-        far = own; C("Seat of the giant", 52, 176, 84, 84, 53.5f, 0.55f); C("Seat of the giant, back", 84, 214, 90, 80, 66, 0.3f);
+        far = own; var seat = T("Seat of the giant", far); void Seat(string name, float x, float z, float w, float d, float top, float taper) => Crag(name, seat, x, z, w, d, -30f, top, taper, n++, "Grey_Seat", NoCollider);
+        // He sits on a mountain of his own, in the middle of broken blocks. Wide enough that he also sits when you look back from the road.
+        Seat("Seat", 56, 180, 92, 92, 53.5f, 0.6f); Seat("Foot of the seat", 72, 190, 150, 170, 34, 0.55f); Seat("Seat, behind his back", 60, 236, 110, 70, 66, 0.42f); Seat("Seat, right shoulder", 116, 190, 74, 90, 72, 0.3f);
+        foreach (var (x, z, w, top, taper) in new[] { (17f, 160f, 24f, 46f, 0.16f), (25f, 146f, 26f, 53f, 0.2f), (33f, 134f, 30f, 47f, 0.24f), (44f, 131f, 24f, 55f, 0.14f), (56f, 128f, 30f, 49f, 0.26f), (68f, 131f, 26f, 57f, 0.18f), (82f, 134f, 30f, 60f, 0.2f), (39f, 122f, 20f, 38f, 0.3f), (15f, 186f, 26f, 54f, 0.2f), (26f, 214f, 34f, 62f, 0.2f), (96f, 150f, 34f, 55f, 0.24f) }) Seat("Block of the seat", x, z, w, w * 0.9f, top, taper);
         // Other tops. Nearly all of them are lower than you: that is how you feel that you stand high.
         var rnd = new System.Random(77); var peaks = T("Other mountains", far);
         for (int i = 0; i < 46; i++)
@@ -77,17 +73,16 @@ public static partial class Map
 
         // The bus stands across the road, its windows towards the mountain.
         var bus = T("Bus", world, Bus);
-        Box("Body", bus, new Vector3(0f, 1.75f, 0.9f), new Vector3(11f, 3.1f, 2.6f), "Grey_Cloth", NoCollider);
-        Box("Roof", bus, new Vector3(0f, 3.45f, 0.9f), new Vector3(10.4f, 0.4f, 2.3f), "Grey_Roof", NoCollider);
-        // The door is open and stands in the middle of the road: a warm hole, two steps, a folded wing on each side
-        for (int i = 0; i < 6; i++) if (i != 1) Box("Bus window " + (i + 1), bus, new Vector3(-4.25f + i * 1.7f, 2.45f, -0.42f), new Vector3(1.3f, 1.6f, 0.08f), "Light_Window", NoCollider);
-        Box("Open door", bus, new Vector3(-2.55f, 1.85f, -0.42f), new Vector3(1.36f, 2.8f, 0.08f), "Light_Window", NoCollider); foreach (int s in new[] { -1, 1 }) Box("Wing of the door", bus, new Vector3(-2.55f + s * 0.8f, 1.8f, -0.72f), new Vector3(0.1f, 2.8f, 0.6f), "Grey_Roof", NoCollider);
-        Box("Step of the bus", bus, new Vector3(-2.55f, 0.16f, -0.85f), new Vector3(1.6f, 0.3f, 0.7f), "Grey_Wood", NoCollider); Box("Bumper", bus, new Vector3(1.6f, 0.45f, -0.44f), new Vector3(6.4f, 0.3f, 0.14f), "Grey_Pale", NoCollider); foreach (float mx in new[] { -5.3f, 5.3f }) Box("Lamp of the bus", bus, new Vector3(mx, 1f, -0.44f), new Vector3(0.3f, 0.36f, 0.1f), "Light_Window", NoCollider);
-        foreach (float wx in new[] { -3.4f, 3.4f }) Cyl("Wheel", bus, new Vector3(wx, 0.5f, -0.3f), 0.55f, 0.3f, 10, "Grey_Giant", NoCollider, Quaternion.Euler(90f, 0f, 0f));
+        // Its light has names of its own: GameFlow switches everything off that is called like this. See Rules()
+        var tin = Put("Bus", bus, Vector3.zero); foreach (var (part, name) in new[] { ("Door_glass", "Open door"), ("Lamp_glass", "Lamp of the bus") }) tin.Find(part).name = name;
+        for (int i = 1; i <= 5; i++) tin.Find("Window_" + i + "_glass").name = "Bus window " + i;
 
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
         return $"frame built in {ScenePath}: {far.GetComponentsInChildren<MeshRenderer>().Length} far pieces";
     }
+
+    // This moves or turns while you play.
+    static Transform Loose(Transform t) { foreach (var part in t.GetComponentsInChildren<Transform>(true)) part.gameObject.isStatic = false; return t; }
 
     // One picture from above, for people. It is not a view of the game.
     public static string Overview(string file, float x, float y, float z, float lookX, float lookY, float lookZ, float lens)

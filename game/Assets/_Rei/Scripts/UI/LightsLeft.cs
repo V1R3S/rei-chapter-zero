@@ -7,12 +7,12 @@ namespace Rei
     [RequireComponent(typeof(UIDocument))]
     public class LightsLeft : MonoBehaviour
     {
-        const float Wide = 13f, High = 17f, Gap = 7f, FromEdge = 26f, Frame = 2.5f, Round = 3f; // for a picture 1080 pixels high
+        const float Wide = 22f, High = 29f, Gap = 9f, FromEdge = 30f, Frame = 4f, Round = 8f; // for a picture 1080 pixels high
         const float DieTime = 0.5f, Swell = 1.5f; // seconds, and how big a window gets for a moment before it dies
 
         [SerializeField] RunState run;
         [SerializeField] GameFlow flow;
-        [SerializeField] Color burning = new Color32(0xff, 0xb3, 0x47, 0xff), dark = new Color32(0x3a, 0x2c, 0x74, 0xff), frame = new Color32(0x2c, 0x21, 0x60, 0xff);
+        [SerializeField] Color burning = new Color32(0xff, 0xb0, 0x2e, 0xff), dark = new Color32(0x3f, 0x2f, 0x78, 0xff), frame = new Color32(0x2c, 0x1c, 0x4e, 0xff);
 
         readonly VisualElement[] windows = new VisualElement[RunState.AllLights];
         VisualElement row;
@@ -36,7 +36,7 @@ namespace Rei
                 w.style.borderTopLeftRadius = w.style.borderTopRightRadius = Round;
                 row.Add(w);
             }
-            GetComponent<UIDocument>().rootVisualElement.Insert(0, row); // under the veil
+            Layers.Put(GetComponent<UIDocument>().rootVisualElement, row, Layers.Lights); // over the veil: you see your light go out
             Paint(run.Lights);
             run.HouseWentDark += Die;
             run.LightsCameBack += Paint;

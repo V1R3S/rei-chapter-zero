@@ -14,7 +14,7 @@ namespace Rei.EditorTools
     /// built or played, so in the Editor every plank stays a thing of its own.
     /// What a script moves, switches or paints stays separate: see FindOwners.
     /// </summary>
-    [BuildCallbackVersion(1)] // make this number bigger when you change this file, or a build takes the old meshes
+    [BuildCallbackVersion(2)] // make this number bigger when you change this file, or a build takes the old meshes
     public class MergeSmallParts : IProcessSceneWithReport
     {
         const float Cell = 30f;       // metres. Bigger: fewer orders, but more is drawn that nobody sees
@@ -97,6 +97,37 @@ namespace Rei.EditorTools
             return null;
         }
 
+        // Half the size in memory and in the download: a color and a direction need one byte for each number.
+        public static void Pack(Mesh mesh)
+        {
+            Vector3[] points = mesh.vertices, normals = mesh.normals;
+            Color32[] colors = mesh.colors32;
+            Vector2[] uv = mesh.uv;
+            int[] triangles = mesh.triangles;
+
+            int stream = 0;
+            var wanted = new List<VertexAttributeDescriptor> { new VertexAttributeDescriptor(VertexAttribute.Position, VertexAttributeFormat.Float32, 3, stream++) };
+            if (normals.Length > 0) wanted.Add(new VertexAttributeDescriptor(VertexAttribute.Normal, VertexAttributeFormat.SNorm8, 4, stream++));
+            if (colors.Length > 0) wanted.Add(new VertexAttributeDescriptor(VertexAttribute.Color, VertexAttributeFormat.UNorm8, 4, stream++));
+            if (uv.Length > 0) wanted.Add(new VertexAttributeDescriptor(VertexAttribute.TexCoord0, VertexAttributeFormat.Float16, 2, stream++));
+
+            mesh.Clear();
+            mesh.SetVertexBufferParams(points.Length, wanted.ToArray());
+            stream = 0;
+            mesh.SetVertexBufferData(points, 0, 0, points.Length, stream++);
+            if (normals.Length > 0) mesh.SetVertexBufferData(System.Array.ConvertAll(normals, Small), 0, 0, points.Length, stream++);
+            if (colors.Length > 0) mesh.SetVertexBufferData(colors, 0, 0, points.Length, stream++);
+            if (uv.Length > 0) mesh.SetVertexBufferData(System.Array.ConvertAll(uv, u => new Half2 { x = Mathf.FloatToHalf(u.x), y = Mathf.FloatToHalf(u.y) }), 0, 0, points.Length, stream);
+            mesh.indexFormat = points.Length > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16;
+            mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateBounds();
+        }
+
+        struct Half2 { public ushort x, y; }
+
+        static Color32 Small(Vector3 n) => new Color32(Signed(n.x), Signed(n.y), Signed(n.z), 0);
+        static byte Signed(float value) => unchecked((byte)(sbyte)Mathf.RoundToInt(Mathf.Clamp(value, -1f, 1f) * 127f));
+
         static void Merge(Transform owner, List<MeshRenderer> parts)
         {
             MeshRenderer first = parts[0];
@@ -112,12 +143,12 @@ namespace Rei.EditorTools
             one.CombineMeshes(all, true, true);
             // Only what the shader reads, or the download grows for nothing
             one.tangents = null;
-            one.colors = null;
             one.uv2 = one.uv3 = one.uv4 = null;
             bool isLight = first.sharedMaterial.shader.name == FarLight;
+            if (isLight || first.sharedMaterial.GetFloat("_Painted") < 0.5f) one.colors32 = null;
             if (isLight) one.normals = null;
             if (isLight || first.sharedMaterial.GetFloat("_WorldPattern") > 0.5f) one.uv = null;
-            one.RecalculateBounds();
+            Pack(one);
 
             var thing = new GameObject("Merged " + one.name) { layer = first.gameObject.layer };
             thing.transform.SetParent(owner, false);

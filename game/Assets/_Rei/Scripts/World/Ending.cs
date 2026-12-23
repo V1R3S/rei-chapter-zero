@@ -41,6 +41,9 @@ namespace Rei
         /// <summary>It is dark for a moment. When the light is back, somebody else is there.</summary>
         public event Action GuestSatDown;
 
+        /// <summary>Where the one who followed you stays behind.</summary>
+        public Vector3 LastPlace => lastPlace.position;
+
         float driven, length, sinceStart;
         bool drives;
 

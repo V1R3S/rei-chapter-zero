@@ -25,3 +25,11 @@ game/Assets/_Rei/Audio/feather.wav,sound,"tools/make-sounds.mjs (our own script,
 game/Assets/_Rei/Audio/grass_rustle.wav,sound,"tools/make-sounds.mjs (our own script, written with Claude)",Own work,yes,2026-12-23,Somebody walks through high grass,Computed from noise. Placeholder for the cube version
 art/ui/logo.webp,image,ChatGPT (picture by Khaled),ChatGPT Plus,TODO-FILL,2026-12-23,Source of the logo in the game,"The whole logo ""Don't Look Away"" with a transparent background. Commercial use still to confirm"
 game/Assets/_Rei/UI/Logo.png,image,ChatGPT (picture by Khaled),ChatGPT Plus,TODO-FILL,2026-12-24,Title and pause,"Cut out of art/ui/logo.webp, nothing redrawn. Commercial use still to confirm"
+game/Assets/_Rei/Art/Models/,models,"Blender scripts in tools/blender/ (our own, written with Claude)",Own work,yes,2026-12-24,Everything you see in the game,"Built from code, no foreign models. Hero, giant, bus and hand follow private concept pictures by Khaled (made with ChatGPT)"
+game/Assets/_Rei/Art/Craft/,models,"tools/world/Craft.cs and CaveRock.cs (our own, written with Claude)",Own work,yes,2026-12-24,"Walls, cobbles, cliffs, meadow edges, cave rock",Computed from the blocks of the map
+game/Assets/_Rei/Art/Textures/GroundShade.exr,texture,"tools/world/Night.cs (our own, written with Claude)",Own work,yes,2026-12-24,Soft shadow under things,Computed from the scene
+game/Assets/_Rei/UI/Fonts/BalooBhaijaan2.ttf,font,"Google Fonts (github.com/google/fonts, ofl/baloobhaijaan2)",SIL Open Font License 1.1,yes,2026-12-24,All English and Arabic texts,License text lies beside the file. Not AI-made
+game/Assets/_Rei/UI/Fonts/ZCOOLKuaiLe.ttf,font,"Google Fonts (github.com/google/fonts, ofl/zcoolkuaile)",SIL Open Font License 1.1,yes,2026-12-24,All Chinese texts,License text lies beside the file. Not AI-made
+game/Assets/_Rei/UI/Fonts/Rei_Latin.asset,font,Made in Unity from BalooBhaijaan2.ttf,SIL Open Font License 1.1,yes,2026-12-24,English texts,Only the letters we use
+game/Assets/_Rei/UI/Fonts/Rei_Chinese.asset,font,Made in Unity from ZCOOLKuaiLe.ttf,SIL Open Font License 1.1,yes,2026-12-24,Chinese texts,Only the letters we use
+art/concept/key-image.png,image,Picture from the running game,Own work,yes,2026-12-24,Target for the look (docs/art-bible.md),Taken through the camera of the player

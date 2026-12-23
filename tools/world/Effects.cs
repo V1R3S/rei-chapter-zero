@@ -1,0 +1,66 @@
+// Everything that moves by itself or answers the hero: puffs of dust, smoke from the chimneys, warm light in front of the windows,
+// sparks in the warm air, and a few specks in the night. Run it after Rules().
+public static partial class Map
+{
+    // A small lump of clay. Mesh particles have a light side and a dark side like everything else here.
+    static Mesh Lump()
+    {
+        string path = Root + "Art/Models/Lump.asset"; var m = AssetDatabase.LoadAssetAtPath<Mesh>(path); if (m) return m;
+        float t = (1f + Mathf.Sqrt(5f)) / 2f; var p = new[] { new Vector3(-1, t, 0), new Vector3(1, t, 0), new Vector3(-1, -t, 0), new Vector3(1, -t, 0), new Vector3(0, -1, t), new Vector3(0, 1, t), new Vector3(0, -1, -t), new Vector3(0, 1, -t), new Vector3(t, 0, -1), new Vector3(t, 0, 1), new Vector3(-t, 0, -1), new Vector3(-t, 0, 1) }.Select(v => v.normalized * 0.5f).ToList();
+        var f = new[] { 0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6, 7, 1, 8, 3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10, 8, 6, 7, 9, 8, 1 }; var more = new List<int>();
+        int Mid(int a, int b) { var v = ((p[a] + p[b]) / 2f).normalized * 0.5f; int i = p.FindIndex(q => (q - v).sqrMagnitude < 1e-6f); if (i < 0) { p.Add(v); i = p.Count - 1; } return i; }
+        for (int i = 0; i < f.Length; i += 3) { int a = f[i], b = f[i + 1], c = f[i + 2], ab = Mid(a, b), bc = Mid(b, c), ca = Mid(c, a); more.AddRange(new[] { a, ab, ca, b, bc, ab, c, ca, bc, ab, bc, ca }); }
+        m = new Mesh { name = "Lump", vertices = p.ToArray(), normals = p.Select(v => v.normalized).ToArray(), colors32 = p.Select(_ => new Color32(255, 255, 255, 0)).ToArray(), triangles = more.ToArray() }; m.RecalculateBounds(); AssetDatabase.CreateAsset(m, path); return m;
+    }
+
+    static ParticleSystem Particles(string name, Transform parent, Vector3 at, string mat, bool lumps, int most, float rate, Vector2 life, Vector2 size, string color, AnimationCurve overLife)
+    {
+        var old = parent.Find(name); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject);
+        var g = new GameObject(name); g.transform.SetParent(parent, false); g.transform.localPosition = at; var ps = g.AddComponent<ParticleSystem>(); ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        var main = ps.main; main.simulationSpace = ParticleSystemSimulationSpace.World; main.maxParticles = most; main.startLifetime = new ParticleSystem.MinMaxCurve(life.x, life.y); main.startSize = new ParticleSystem.MinMaxCurve(size.x, size.y); main.startColor = Hex(color); main.startSpeed = 0f; main.playOnAwake = rate > 0f; main.loop = true;
+        if (lumps) { main.startRotation3D = true; main.startRotationX = main.startRotationY = main.startRotationZ = new ParticleSystem.MinMaxCurve(0f, 6.28f); }
+        var e = ps.emission; e.rateOverTime = rate; var s = ps.shape; s.enabled = false; var z = ps.sizeOverLifetime; z.enabled = true; z.size = new ParticleSystem.MinMaxCurve(1f, overLife);
+        var r = g.GetComponent<ParticleSystemRenderer>(); r.sharedMaterial = Mat(mat); r.shadowCastingMode = ShadowCastingMode.Off; r.receiveShadows = false; r.renderMode = lumps ? ParticleSystemRenderMode.Mesh : ParticleSystemRenderMode.Billboard; if (lumps) { r.mesh = Lump(); r.enableGPUInstancing = false; }
+        return ps;
+    }
+
+    static AnimationCurve Curve(params float[] xy) => new AnimationCurve(Enumerable.Range(0, xy.Length / 2).Select(i => new Keyframe(xy[i * 2], xy[i * 2 + 1])).ToArray());
+
+    public static string Effects()
+    {
+        MakeMat("Paint_Puff", "#ffffff", 3, 1f, 0f, false, null, 0f, 0f, false); var puff = Load<Material>("Art/Materials/Paint_Puff.mat"); puff.SetFloat("_Painted", 1f); MakeLight("Light_Thread", "#f3dfc6"); MakeLight("Light_Spark", "#ffb02e"); MakeLight("Light_Mote", "#aab4f5"); mats.Clear();
+        var hero = UnityEngine.Object.FindAnyObjectByType<HeroMove>(FindObjectsInactive.Include); var look = hero.GetComponentInChildren<HeroLook>(true); var fade = Curve(0f, 0.35f, 0.15f, 1f, 1f, 0f); var world = GameObject.Find("World").transform;
+
+        // The hero
+        var dust = Particles("Dust", hero.transform, Vector3.zero, "Paint_Puff", true, 80, 0f, new Vector2(0.4f, 0.6f), new Vector2(0.1f, 0.2f), "#a383cb", fade); var fall = dust.main; fall.gravityModifier = 0.12f; var drag = dust.limitVelocityOverLifetime; drag.enabled = true; drag.dampen = 0.12f; drag.limit = 0.4f;
+        var threads = new List<UnityEngine.Object>();
+        foreach (var ear in look.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("Ear "))) { var b = ear.GetComponent<MeshFilter>().sharedMesh.bounds; var tip = T("Thread", ear, new Vector3(ear.name.EndsWith("left") ? b.min.x * 0.75f : b.max.x * 0.75f, b.min.y + 0.06f, 0f)); var tr = tip.gameObject.AddComponent<TrailRenderer>(); tr.time = 0.42f; tr.minVertexDistance = 0.12f; tr.widthCurve = Curve(0f, 0.035f, 1f, 0f); tr.sharedMaterial = Mat("Light_Thread"); tr.shadowCastingMode = ShadowCastingMode.Off; tr.emitting = false; threads.Add(tr); }
+        var fx = hero.GetComponent<HeroEffects>(); if (!fx) fx = hero.gameObject.AddComponent<HeroEffects>(); Set(fx, ("hero", hero), ("look", look), ("dust", dust)); Give(fx, ("puff", Hex("#a383cb"))); SetList(fx, "threads", threads);
+
+        // Windows shine on the ground, chimneys smoke. Both end when the house goes dark.
+        int windows = 0, fires = 0; var lamps = world.Find("Village lights"); var chimneys = world.GetComponentsInChildren<Transform>().Where(t => t.name == "Smoke").ToArray();
+        foreach (Transform house in lamps)
+        {
+            foreach (var g in house.GetComponentsInChildren<Glow>().ToArray()) if (g.name == "Window light") UnityEngine.Object.DestroyImmediate(g.gameObject);
+            foreach (var pane in house.GetComponentsInChildren<MeshFilter>().Where(f => f.name.EndsWith("_glass")).ToArray())
+            {
+                var v = pane.sharedMesh.vertices; var n = pane.sharedMesh.normals; var tri = pane.sharedMesh.triangles; var found = new List<(Vector3 at, Vector3 way, float area)>();
+                for (int i = 0; i < tri.Length; i += 3) { Vector3 a = v[tri[i]], b = v[tri[i + 1]], c = v[tri[i + 2]], cross = Vector3.Cross(b - a, c - a) / 2f, mid = (a + b + c) / 3f; int k = found.FindIndex(w => (w.at - mid).magnitude < 1.1f); var axis = new Vector3(Mathf.Abs(cross.x), 0f, Mathf.Abs(cross.z)); if (k < 0) found.Add((mid, axis, cross.magnitude)); else { var w = found[k]; found[k] = ((w.at * w.area + mid * cross.magnitude) / (w.area + cross.magnitude), w.way + axis, w.area + cross.magnitude); } }
+                foreach (var w in found) { bool x = w.way.x > w.way.z; var way = x ? new Vector3(Mathf.Sign(w.at.x), 0f, 0f) : new Vector3(0f, 0f, Mathf.Sign(w.at.z)); var light = T("Window light", house, house.InverseTransformPoint(pane.transform.TransformPoint(w.at + way * 0.9f + Vector3.down * 0.5f))); var glow = light.gameObject.AddComponent<Glow>(); glow.color = Hex("#ffb02e") * 1.5f; glow.reach = 5.5f; windows++; }
+            }
+            var top = chimneys.FirstOrDefault(c => { for (var p = c.parent; p; p = p.parent) if (p.name == house.name) return true; return false; }); if (!top) continue;
+            var smoke = Particles("Chimney smoke", house, house.InverseTransformPoint(top.position), "Paint_Puff", true, 12, 1.3f, new Vector2(4f, 5.5f), new Vector2(0.45f, 0.8f), "#8f8fd6", Curve(0f, 0.25f, 0.4f, 1f, 1f, 0f)); var drift = smoke.velocityOverLifetime; drift.enabled = true; drift.space = ParticleSystemSimulationSpace.World; drift.x = new ParticleSystem.MinMaxCurve(0.25f, 0.6f); drift.y = new ParticleSystem.MinMaxCurve(0.7f, 1f); drift.z = new ParticleSystem.MinMaxCurve(0f, 0.2f); fires++;
+        }
+
+        // Sparks rise where the warm air lifts you.
+        int columns = 0; foreach (var air in world.GetComponentsInChildren<WarmAir>(true))
+        {
+            var box = air.GetComponent<Collider>().bounds.size; float high = air.Top - air.transform.position.y; var sparks = Particles("Sparks", air.transform, Vector3.zero, "Light_Spark", false, 50, 11f, new Vector2(high / 5f, high / 4f), new Vector2(0.05f, 0.12f), "#ffffff", fade);
+            var s = sparks.shape; s.enabled = true; s.shapeType = ParticleSystemShapeType.Box; s.scale = new Vector3(Mathf.Min(box.x, 5f) * 0.8f, 0.2f, Mathf.Min(box.z, 5f) * 0.8f); var v = sparks.velocityOverLifetime; v.enabled = true; v.space = ParticleSystemSimulationSpace.World; v.x = v.z = new ParticleSystem.MinMaxCurve(-0.3f, 0.3f); v.y = new ParticleSystem.MinMaxCurve(4f, 5f); columns++;
+        }
+
+        // A few pale specks around the camera, so the air is never empty.
+        var motes = Particles("Motes", Camera.main.transform, new Vector3(0f, 1f, 9f), "Light_Mote", false, 46, 7f, new Vector2(5f, 7f), new Vector2(0.02f, 0.05f), "#ffffff", Curve(0f, 0f, 0.3f, 1f, 0.7f, 1f, 1f, 0f)); var room = motes.shape; room.enabled = true; room.shapeType = ParticleSystemShapeType.Box; room.scale = new Vector3(24f, 9f, 18f); var noise = motes.noise; noise.enabled = true; noise.strength = 0.35f; noise.frequency = 0.25f; noise.quality = ParticleSystemNoiseQuality.Low;
+        EditorSceneManager.MarkSceneDirty(world.gameObject.scene); return $"effects made: {windows} window lights, {fires} chimneys, {columns} columns of warm air";
+    }
+}

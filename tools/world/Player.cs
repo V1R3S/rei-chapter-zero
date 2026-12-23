@@ -10,23 +10,26 @@
 //   await Player.Run("follow")  in the scene Test_Follow: runs, stands still, and looks back. Says if the follower keeps its promises
 //   await Player.Run("careful") the safe way with the light: waits in the dark and watches. "clumsy": never looks
 //   await Player.Run("careful5"), "clumsy5"   the same from the start of place 5
+//   await Player.Run("careful5 wagons")   the same on another way: "careful1 fast", "careful1 forest", "careful3 air", "careful4 pillar", "careful5 wagons"
+//   await Player.Run("only4 pillar")     only the running and jumping of a way, without waiting for the light
 //   await Player.Run("whole")   the whole game from the first street to the bus, through every gate
 //   await Player.Run("gates")   the same, with pictures around every gate: builds/check/gate-*.png
 //   await Player.Run("film4")   like careful4, with a picture every second and a half: builds/check/film4-*.png
+//   await Player.Run("photo4")  the same without clock, lights and hints, for the store page
 //   await Player.Run("bus")     the last metres and the drive out, pictures end-*.png. "bus5": with only five lights left
 //   await Player.Run("opening") pictures of the first ten seconds, builds/check/light-opening-*.png
 //   await Player.Run("shots")   a slow walk that takes the pictures builds/check/village-*.png ("shots2": fast and forest way)
 public static class Player
 {
     static HeroMove hero; static Gamepad pad; static Mouse mouse; static StringBuilder log; static int fps, seed, minutes;
-    static Vector2 stick; static bool jump; static bool failed; static float clock; static bool shots; static string part, filmName; static bool gates; static int gate; static float nextGate; static bool InGate() { float z = Pos.z; return z > 101f && z < 119f || z > 189f && z < 209f || z > 309f && z < 328f || z > 401f && z < 418f; } static int film = -1; static Follower traced; public static float traceFrom = -99f;
+    static Vector2 stick; static bool jump; static bool failed; static float clock; static bool shots; static string part, filmName; static bool gates; static int gate; static float nextGate; static bool InGate() { float z = Pos.z; return z > 101f && z < 119f || z > 189f && z < 209f || z > 309f && z < 328f || z > 401f && z < 418f; } static string otherWay; static int film = -1; static Follower traced; public static float traceFrom = -99f;
     static Vector3 Pos => hero.transform.position;
     static float Dt => 1f / fps;
     static Vector2 Flat(Vector3 v) => new Vector2(v.x, v.z);
 
     public static async Task<string> Run(string what, int framesPerSecond = 60, int luck = 1, int gameMinutes = 2, float trace = -99f)
     {
-        fps = framesPerSecond; seed = luck; minutes = gameMinutes;
+        otherWay = what.Contains(" ") ? what.Substring(what.IndexOf(' ') + 1) : null; if (otherWay != null) what = what.Substring(0, what.IndexOf(' ')); bool bare = what.StartsWith("photo"); if (bare) what = "film" + what.Substring(5); foreach (var ui in UnityEngine.Object.FindObjectsByType<UnityEngine.UIElements.UIDocument>()) if (ui.rootVisualElement != null) ui.rootVisualElement.style.opacity = bare ? 0f : 1f; fps = framesPerSecond; seed = luck; minutes = gameMinutes;
         if (!Application.isPlaying) return "Start Play mode first"; traceFrom = trace;
         hero = UnityEngine.Object.FindAnyObjectByType<HeroMove>(FindObjectsInactive.Include); log = new StringBuilder(); stick = Vector2.zero; jump = false; failed = false; clock = 0f; shots = what.StartsWith("shots"); part = what; gates = what == "gates"; gate = 0; nextGate = 0f; if (gates) what = "whole"; film = what.StartsWith("film") ? 0 : -1; if (film == 0) what = "careful" + what.Substring(4); filmName = what.Substring(what.Length - 1);
         var set = InputSystem.settings; var oldBack = set.backgroundBehavior; var oldEd = set.editorInputBehaviorInPlayMode; bool oldRun = Application.runInBackground;
@@ -35,11 +38,11 @@ public static class Player
         Time.captureDeltaTime = Dt;
         var done = new TaskCompletionSource<bool>(); int last = -1;
         var stack = new Stack<IEnumerator>();
-        stack.Push(what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "whole" ? Whole() : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what.StartsWith("camera") ? CameraWalk() : Shots());
+        stack.Push(what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "whole" ? Whole() : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what.StartsWith("camera") ? CameraWalk() : Shots());
         Action tick = () =>
         {
             if (InputState.currentUpdateType != InputUpdateType.Dynamic || Time.frameCount == last || done.Task.IsCompleted) return;
-            last = Time.frameCount; if (flow && flow.IsPaused) { flow.SetPaused(false); log.AppendLine($"  {clock:0.0} s: the game paused because its window lost the mouse. Continued"); } clock += Dt; if (traced && Time.frameCount % 12 == 0 && clock > traceFrom && clock < traceFrom + 6f) log.AppendLine($"   t {clock:0.0} hero {Pos} way {traced.Mind.State} behind {traced.Mind.Behind:0.0} at {traced.Mind.Position} seen {traced.IsSeen} yaw {Camera.main.transform.eulerAngles.y:0}"); if (gates && clock >= nextGate && InGate()) { log.AppendLine($"   gate {gate:00}: hero {Pos}, camera {Camera.main.transform.position}{(InWall() ? " INSIDE A WALL" : "")}"); ScreenCapture.CaptureScreenshot($"../builds/check/gate-{gate++:00}.png"); nextGate = clock + 0.55f; } if (film >= 0 && clock >= film * 1.5f) { log.AppendLine($"   film {film:00}: hero {Pos}, camera {Camera.main.transform.position}"); ScreenCapture.CaptureScreenshot($"../builds/check/film{filmName}-{film++:00}.png"); }
+            last = Time.frameCount; Film.Tick(clock); if (flow && flow.IsPaused) { flow.SetPaused(false); log.AppendLine($"  {clock:0.0} s: the game paused because its window lost the mouse. Continued"); } clock += Dt; if (traced && Time.frameCount % 12 == 0 && clock > traceFrom && clock < traceFrom + 6f) log.AppendLine($"   t {clock:0.0} hero {Pos} way {traced.Mind.State} behind {traced.Mind.Behind:0.0} at {traced.Mind.Position} seen {traced.IsSeen} yaw {Camera.main.transform.eulerAngles.y:0}"); if (gates && clock >= nextGate && InGate()) { log.AppendLine($"   gate {gate:00}: hero {Pos}, camera {Camera.main.transform.position}{(InWall() ? " INSIDE A WALL" : "")}"); ScreenCapture.CaptureScreenshot($"../builds/check/gate-{gate++:00}.png"); nextGate = clock + 0.55f; } if (film >= 0 && clock >= film * 1.5f) { log.AppendLine($"   film {film:00}: hero {Pos}, camera {Camera.main.transform.position}"); ScreenCapture.CaptureScreenshot($"../builds/check/film{filmName}-{film++:00}.png"); }
             try
             {
                 while (true)
@@ -220,6 +223,11 @@ public static class Player
 
     // The safe way with the real light. careful: waits in each hiding place until the light is gone, like somebody who
     // looks. clumsy: never looks and never waits. Writes down every change of the light and takes a picture of each state.
+    static IEnumerator OnlyWay(int number)
+    {
+        var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); Map.In(number); flow.StartAt(flow.PlaceNumber(number)); yield return Wait(0.6f); yield return Follow(otherWay ?? "main way", otherWay != null ? Map.Named(otherWay) : Map.MainWay(number), false);
+    }
+
     static IEnumerator WithLight(bool careful, int number = 1, bool goesOn = false)
     {
         var brain = UnityEngine.Object.FindAnyObjectByType<LightBrain>(); var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); var run = UnityEngine.Object.FindAnyObjectByType<RunState>(); var safe = UnityEngine.Object.FindAnyObjectByType<SafePlace>();
@@ -228,7 +236,7 @@ public static class Player
         int p = 1; Action hit = () => { caught++; where.Add($"[{clock:0.0} s, to point {p}, ({Pos.x:0.0},{Pos.z:0.0})]"); back = clock; };
         brain.Changed += note; brain.CaughtHero += hit;
         Map.In(number); if (number == 1) yield return ToStart(); else if (goesOn) { float w = 0f; while ((flow.Here == null || flow.Here.number != number) && w < 4f) { yield return null; w += Dt; } if (w >= 4f) { Fail($"no gate into place {number}, hero at {Pos}"); yield break; } yield return Wait(0.7f); } else { flow.StartAt(flow.PlaceNumber(number)); yield return Wait(0.6f); } var it = UnityEngine.Object.FindAnyObjectByType<Follower>(); traced = traceFrom > 0f ? it : null; int byIt = 0, looks = 0; float close = 99f; Action grab = () => { byIt++; if (byIt < 5) log.AppendLine($"  caught by the follower at {clock:0.0}: hero {Pos}, it is at {it.Mind.Position}, {it.Mind.Behind:0.0} m of way behind, trail {it.Trail.Length:0.0} m"); hit(); }; it.CaughtHero += grab; while (flow.Now != GameFlow.State.Playing) yield return null; if (failed) yield break;
-        int falls = 0; float began = clock, waited = 0f, longest = 0f; var way = Map.InWorld(Map.MainWay(number)); var parts = Map.Crossings(Map.MainWay(number)); int c = 0;
+        int falls = 0; float began = clock, waited = 0f, longest = 0f; var chosen = otherWay != null ? Map.Named(otherWay) : Map.MainWay(number); var way = Map.InWorld(chosen); var parts = Map.Crossings(chosen); int c = 0;
         while (p < way.Length && clock - began < 150f)
         {
             int before0 = caught; if (it.Mind.State == FollowerState.Walks) close = Mathf.Min(close, it.Mind.Behind);

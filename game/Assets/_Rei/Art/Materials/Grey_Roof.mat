@@ -87,9 +87,12 @@ Material:
     - _Cutoff: 0.5
     - _DstBlend: 0
     - _DstBlendAlpha: 0
+    - _Fog: 1
     - _GlossinessSource: 0
+    - _GlowPower: 1.25
+    - _Painted: 0
     - _PatternSize: 4
-    - _PatternStrength: 0.42
+    - _PatternStrength: 0.3
     - _QueueOffset: 0
     - _ReceiveShadows: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
@@ -107,7 +110,7 @@ Material:
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.22745098, g: 0.17254902, b: 0.45490196, a: 1}
+    - _BaseColor: {r: 0.34117648, g: 0.16078432, b: 0.43529412, a: 1}
     - _Color: {r: 0.22745094, g: 0.17254898, b: 0.45490193, a: 1}
     - _Emission: {r: 0, g: 0, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}

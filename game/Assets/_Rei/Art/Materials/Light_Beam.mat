@@ -29,8 +29,8 @@ Material:
     - _FadeStart: 1.7
     - _Rise: 0
     - _Soft: 1.7
-    - _Strength: 0.34
+    - _Strength: 0.46
     m_Colors:
-    - _BaseColor: {r: 0.8509804, g: 0.8039216, b: 0.9607843, a: 1}
+    - _BaseColor: {r: 0.60784316, g: 0.9411765, b: 0.68235296, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

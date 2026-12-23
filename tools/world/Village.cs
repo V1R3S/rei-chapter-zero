@@ -122,7 +122,7 @@ public static partial class Map
 
     static void StartGate()
     {
-        var b = T("Old stone gate", blocks); var a = T("Old stone gate", art);
+        var b = T("Old stone gate", blocks);
         // Old and broken: the left pillar still carries half of the arch, the right one is a stump. So the first look
         // has a dark frame on the left and above, and the giant is free on the right.
         B("Pillar left", b, -8.3f, -6.2f, 57, 67.6f, 0f, 1.9f, "Grey_Stone", Cover);
@@ -132,39 +132,43 @@ public static partial class Map
         Box("Start of the arch", b, new Vector3(-5.5f, 67.2f, 0.95f), new Vector3(3.6f, 1.5f, 2.1f), "Grey_Stone", Cover, Quaternion.Euler(0f, 0f, -3f));
         Box("Fallen stone of the arch", b, new Vector3(9.9f, 60.6f, -1.4f), new Vector3(2.6f, 1.4f, 2.1f), "Grey_Stone", Cover, Quaternion.Euler(6f, 28f, 7f)); Box("Fallen stone of the arch", b, new Vector3(12.4f, 60.5f, 1.8f), new Vector3(1.7f, 1.3f, 2f), "Grey_Stone", Cover, Quaternion.Euler(-8f, 71f, 5f));
         B("Old wall left", b, -15.5f, -8.3f, 57, 62.6f, 0.3f, 1.7f, "Grey_Stone", Cover);
-        Box("Capstone left", a, new Vector3(-7.25f, 68.2f, 0.95f), new Vector3(2.7f, 0.45f, 2.5f), "Grey_Roof", NoCollider);
         HayBale("Hay bale, way up to the roofs", -10.2f, 60f, -0.6f, 1.6f, 6f); HayBale("Hay bale, way up to the roofs", -8.6f, 60f, -0.5f, 0.8f, -20f);
-        var barn = Quaternion.Euler(-2f, 3f, 0f); var bp = new Vector3(-10.4f, 61.56f, 6f); Box("Hay barn", b, bp, new Vector3(4.6f, 4.12f, 2.8f), "Grey_Wood", Cover, barn); var ba = T("Hay barn", a, bp, barn);
-        Box("Roof", ba, new Vector3(0f, 2.05f, 0f), new Vector3(5.1f, 0.12f, 3.4f), "Grey_Roof", NoCollider); foreach (int s in new[] { -1, 1 }) { Box("Barn door", ba, new Vector3(s * 0.72f, -0.75f, -1.44f), new Vector3(1.36f, 2.5f, 0.08f), "Grey_Roof", NoCollider); Box("Cross of the door", ba, new Vector3(s * 0.72f, -0.75f, -1.5f), new Vector3(0.14f, 2.7f, 0.05f), "Grey_Wood", NoCollider, Quaternion.Euler(0f, 0f, s * 27f)); }
-        Box("Hay hatch", ba, new Vector3(0f, 1.25f, -1.42f), new Vector3(1.3f, 0.9f, 0.06f), "Grey_Giant", NoCollider); Box("Hay in the hatch", ba, new Vector3(0f, 0.98f, -1.46f), new Vector3(1.2f, 0.4f, 0.1f), "Grey_Hay", NoCollider);
+        var barn = Quaternion.Euler(-2f, 3f, 0f); var bp = new Vector3(-10.4f, 61.56f, 6f); Box("Hay barn", b, bp, new Vector3(4.6f, 4.12f, 2.8f), "Grey_Wood", Cover, barn);
+        HideAll(b); Put("Stone_Gate", art, new Vector3(0f, 60f, 0f)); Put("Hay_Barn", art, bp, barn, Vector3.one);
         Pot(-5.4f, 60f, 2.6f); Pot(5.5f, 60f, 2.6f); Sign("Bus sign at the gate", 3.9f, 60f, 4.6f, -8f); Barrel("Barrel at the gate", -13.8f, 60f, -0.6f);
         // The road once went on to the summit. A rock fall has buried it, so there is only one way: down.
         foreach (var (x, z, s, n) in new[] { (-3.4f, -12.2f, 3.4f, 21), (0.6f, -13f, 4.4f, 22), (4.2f, -12f, 3f, 23), (-1.2f, -10.6f, 1.8f, 24), (2.4f, -10.2f, 1.4f, 25), (6.6f, -13.4f, 3.6f, 26), (-6.4f, -13.4f, 3.8f, 27) }) Boulder(x, 60f, z, s, n);
         Boulder(17f, 60f, -5f, 2.6f, 11); Boulder(19.6f, 60f, -3.4f, 1.5f, 12); Pine(18f, 60f, -9f, 1.6f); Pine(-13f, 60f, -9f, 1.4f);
     }
 
+    // Something small at the wall of a house, for the eye only: too low to hide behind.
+    static void AtWall(House h, char face, float along, string family, string letters, float size = 1f)
+    {
+        var p = h.a.TransformPoint(OnWall(h, face, along, 0f, family == "Bush" ? 0.5f : 0.42f).pos); Physics.SyncTransforms(); float y = Height(p.x, p.z, p.y + 1.2f);
+        if (!float.IsNaN(y)) Put(Kind(family, letters, p.x, p.z), art, new Vector3(p.x, y, p.z), Turned(p.x, p.z), size);
+    }
+
     static void UpperVillage()
     {
         // The small empty hut. You see it from the first second. Its window is the one that dies in the opening. It does not count.
-        var hut = MakeHouse("Empty hut", 9.8f, 12f, 4f, 4f, 59.6f, 2.7f, false, -8f, 2f, "Grey_Wall2"); Window(hut, 'N', -0.9f, 1.6f, 0.9f, 0.9f); Door(hut, 'N', 0.9f, 0f, true);
+        var hut = MakeHouse("Empty hut", 9.8f, 12f, 4f, 4f, 59.6f, 2.7f, false, -8f, 2f, "Grey_Wall2"); Window(hut, 'N', -0.9f, 1.6f, 0.9f, 0.9f); Door(hut, 'N', 0.9f, 0f, true); AtWall(hut, 'E', 0.5f, "Bush", "abc", 0.85f);
 
         var h1 = MakeHouse("House 1", -12f, 14f, 7f, 8f, 59.7f, 4.4f, true, 6f, -1.5f, "Grey_Wall");
-        Chimney(h1, -1.8f, 1.6f, true); Window(h1, 'N', 0.9f, 2.7f); Window(h1, 'E', -2.2f, 2.5f); Window(h1, 'E', 2.0f, 2.0f); Door(h1, 'E', 0f, 0f);
+        Chimney(h1, -1.8f, 1.6f, true); Window(h1, 'N', 0.9f, 2.7f); Window(h1, 'E', -2.2f, 2.5f); Window(h1, 'E', 2.0f, 2.0f); Door(h1, 'E', 0f, 0f); AtWall(h1, 'E', -1.15f, "Flower_Pot", "ab"); AtWall(h1, 'N', -2.5f, "Bush", "abc", 0.95f);
 
         var h2 = MakeHouse("House 2", 15.2f, 29.4f, 6f, 6f, G(29.4f), 3.9f, false, -14f, 1.5f, "Grey_Wall2");
-        Chimney(h2, 1.7f, -1.5f); Window(h2, 'N', -1.3f, 2.7f); Window(h2, 'N', 1.4f, 2.7f); Window(h2, 'W', 0.9f, 2.2f); Door(h2, 'W', -1.2f, 0.2f);
+        Chimney(h2, 1.7f, -1.5f); Window(h2, 'N', -1.3f, 2.7f); Window(h2, 'N', 1.4f, 2.7f); Window(h2, 'W', 0.9f, 2.2f); Door(h2, 'W', -1.2f, 0.2f); AtWall(h2, 'W', 2.2f, "Flower_Pot", "ab"); AtWall(h2, 'E', -1.1f, "Bush", "abc", 1.05f); AtWall(h2, 'E', 0.4f, "Bush", "abc", 0.75f);
 
         // Tall and narrow
         var h3 = MakeHouse("House 3", -19.5f, 28f, 5f, 5.5f, G(28f), 6.6f, false, 11f, 1f, "Grey_Wall");
-        Chimney(h3, 1.4f, 1.2f); Window(h3, 'N', 0f, 5.0f); Window(h3, 'E', -1f, 5.0f); Window(h3, 'E', 1.2f, 2.4f); Door(h3, 'E', -1f, 0.2f);
+        Chimney(h3, 1.4f, 1.2f); Window(h3, 'N', 0f, 5.0f); Window(h3, 'E', -1f, 5.0f); Window(h3, 'E', 1.2f, 2.4f); Door(h3, 'E', -1f, 0.2f); AtWall(h3, 'E', 0.35f, "Flower_Pot", "ab"); AtWall(h3, 'N', 1.6f, "Bush", "abc");
 
         // The wood pile in the street: the first small hiding place without a house
-        var w = T("Wood pile", blocks); var wa = T("Wood pile", art); Box("Pile", w, new Vector3(3.2f, G(15f) + 0.8f, 15f), new Vector3(3f, 2.1f, 1.1f), "Grey_Wood", Cover, Quaternion.Euler(0f, -6f, 0f));
-        for (int i = 0; i < 12; i++) Cyl("Log", wa, new Vector3(2.1f + i % 4 * 0.72f, G(15f) + 0.25f + i / 4 * 0.6f, 14.45f), 0.27f, 0.2f, 7, i % 2 == 0 ? "Grey_Path" : "Grey_Stone", NoCollider, Quaternion.Euler(90f, 0f, 0f));
+        var w = T("Wood pile", blocks); Hide(Box("Pile", w, new Vector3(3.2f, G(15f) + 0.8f, 15f), new Vector3(3f, 2.1f, 1.1f), "Grey_Wood", Cover, Quaternion.Euler(0f, -6f, 0f))); Put("Log_Pile", art, new Vector3(3.2f, G(15f), 15f), -6f);
 
         // Gardens on the terraces
-        var ga = T("Vegetable garden", art); for (int i = 0; i < 3; i++) { Box("Bed", ga, new Vector3(17.6f, 59.8f, 8.4f + i * 2.1f), new Vector3(5f, 0.3f, 1.1f), "Grey_Wood", NoCollider); for (int j = 0; j < 5; j++) Ball("Cabbage", ga, new Vector3(15.6f + j, 60.08f, 8.4f + i * 2.1f), 0.24f + (i + j) % 3 * 0.05f, "Grey_Tree", NoCollider, Quaternion.Euler(20f, 30f * j, 40f)); }
-        for (int i = 0; i < 3; i++) { Box("Beehive", blocks, new Vector3(-24f + i * 1.5f, 60.3f, 8.4f), new Vector3(0.9f, 1.2f, 0.9f), "Grey_Path", Cover, Quaternion.Euler(0f, 8f * i, 0f)); Box("Lid", art, new Vector3(-24f + i * 1.5f, 61f, 8.4f), new Vector3(1.2f, 0.2f, 1.2f), "Grey_Roof", NoCollider, Quaternion.Euler(0f, 8f * i, 4f)); }
+        for (int i = 0; i < 3; i++) Put("Vegetable_Bed_" + "abc"[i], art, new Vector3(17.6f, 59.7f, 8.4f + i * 2.1f));
+        for (int i = 0; i < 3; i++) { Hide(Box("Beehive", blocks, new Vector3(-24f + i * 1.5f, 60.3f, 8.4f), new Vector3(0.9f, 1.2f, 0.9f), "Grey_Path", Cover, Quaternion.Euler(0f, 8f * i, 0f))); Put("Beehive_" + "abc"[i], art, new Vector3(-24f + i * 1.5f, 59.7f, 8.4f), 8f * i); }
         Cart("Cart in the garden", 20f, G(23.4f), 23.4f, 64f); Pot(-3.3f, G(10f), 10f); Pot(4.6f, G(18.6f), 18.6f); Barrel("Barrel at house 1", -7.2f, 59.7f, 18.4f);
         Washing("Washing over the street", new Vector3(-8.4f, 63.2f, 16.5f), new Vector3(7.8f, 61.7f, 12.8f), 6);
     }
@@ -172,54 +176,45 @@ public static partial class Map
     // The one big open space. Whoever crosses it decides: wait, go around or run.
     static void Market()
     {
-        var wb = T("Well", blocks, new Vector3(3.4f, 54f, 43f)); var wa = T("Well", art, new Vector3(3.4f, 54f, 43f));
+        var wb = T("Well", blocks, new Vector3(3.4f, 54f, 43f));
         var rim = Cyl("Rim", wb, new Vector3(0f, 0.65f, 0f), 1.3f, 1.3f, 12, "Grey_Stone", Cover); rim.GetComponent<BoxCollider>().size = new Vector3(2.4f, 1.3f, 2.4f);
-        Cyl("Water", wa, new Vector3(0f, 1.32f, 0f), 0.95f, 0.04f, 12, "Grey_Giant", NoCollider);
-        foreach (int sx in new[] { -1, 1 }) Box("Post", wa, new Vector3(sx * 1.15f, 1.6f, 0f), new Vector3(0.18f, 3.2f, 0.18f), "Grey_Wood", NoCollider);
-        Prism("Little roof", wa, new Vector3(0f, 3.4f, 0f), 2f, 0.7f, 3f, false, "Grey_Roof"); Box("Beam", wa, new Vector3(0f, 2.7f, 0f), new Vector3(2.3f, 0.14f, 0.14f), "Grey_Wood", NoCollider); Box("Rope of the well", wa, new Vector3(0f, 2.2f, 0f), new Vector3(0.05f, 0.9f, 0.05f), "Grey_Wood", NoCollider); Cyl("Bucket", wa, new Vector3(0f, 1.62f, 0f), 0.2f, 0.32f, 8, "Grey_Roof", NoCollider);
+        Hide(rim); Put("Well", art, new Vector3(3.4f, 54f, 43f));
 
         Stall("Stall 1", 9.2f, 54f, 38.4f, 6f, false); Stall("Stall 2", 9f, 54f, 52.4f, -12f, true); Stall("Stall 3", -21f, 54f, 50f, 14f, false);
 
         // The market hall: a wide roof on posts, and under it the table for eight. Nobody is there.
-        B("Roof of the market hall", blocks, -15f, -8f, 58.6f, 58.95f, 37f, 42.6f, "Grey_Roof", Cover); var ha = T("Market hall", art);
-        foreach (float px in new[] { -14.7f, -8.3f }) foreach (float pz in new[] { 37.3f, 39.8f, 42.3f }) B("Post", ha, px - 0.16f, px + 0.16f, 54, 58.6f, pz - 0.16f, pz + 0.16f, "Grey_Wood", NoCollider);
-        B("Beam", ha, -15.2f, -7.8f, 58.2f, 58.55f, 36.8f, 37.1f, "Grey_Wood", NoCollider); B("Beam", ha, -15.2f, -7.8f, 58.2f, 58.55f, 42.5f, 42.8f, "Grey_Wood", NoCollider);
-        B("Table", ha, -13.2f, -9.8f, 54.62f, 54.78f, 39.2f, 40.3f, "Grey_Wood", NoCollider); foreach (float lx in new[] { -12.9f, -10.1f }) B("Leg", ha, lx - 0.1f, lx + 0.1f, 54, 54.62f, 39.4f, 40.1f, "Grey_Wood", NoCollider);
-        for (int i = 0; i < 8; i++) Cyl("Plate " + (i + 1), ha, new Vector3(-12.7f + i % 4 * 0.8f, 54.8f, i < 4 ? 39.45f : 40.05f), 0.17f, 0.04f, 10, "Grey_Pale", NoCollider);
-        foreach (float z in new[] { 38.5f, 40.65f }) { B("Bench", ha, -13.1f, -9.9f, 54.3f, 54.42f, z, z + 0.35f, "Grey_Wood", NoCollider); foreach (float lx in new[] { -12.7f, -10.3f }) B("Leg of the bench", ha, lx - 0.07f, lx + 0.07f, 54f, 54.32f, z + 0.03f, z + 0.32f, "Grey_Wood", NoCollider); }
+        Hide(B("Roof of the market hall", blocks, -15f, -8f, 58.6f, 58.95f, 37f, 42.6f, "Grey_Roof", Cover)); Put("Market_Hall", art, new Vector3(-11.5f, 54f, 39.8f)); Put("Table_for_Eight", art, new Vector3(-11.5f, 54f, 39.75f));
 
         // The old tree in the middle, with a tree house and a swing
-        Cyl("Trunk of the old tree", blocks, new Vector3(-9.5f, 58.5f, 49.6f), 1f, 10f, 9, "Grey_Wood", Cover); var oa = T("Old tree", art, new Vector3(-9.5f, 54f, 49.6f));
-        B("Tree house, floor", blocks, -12.2f, -5.6f, 58.55f, 58.85f, 46.9f, 52.4f, "Grey_Wood", Cover); B("Tree house, walls", blocks, -8.4f, -5.9f, 58.85f, 60.75f, 47.7f, 51.7f, "Grey_Wood", Cover); Prism("Tree house, roof", blocks, new Vector3(-7.15f, 61.2f, 49.7f), 3.3f, 0.95f, 4.7f, true, "Grey_Roof", Cover);
-        B("Door of the tree house", art, -8.44f, -8.38f, 58.85f, 60.2f, 50.3f, 51.1f, "Grey_Giant", NoCollider); B("Window of the tree house", art, -5.92f, -5.86f, 59.5f, 60.2f, 49.3f, 50.1f, "Grey_Giant", NoCollider);
-        foreach (var (dx, dz) in new[] { (-1.6f, 0f), (1.7f, 0f), (0f, -1.6f), (0f, 1.6f) }) Box("Strut of the tree house", art, new Vector3(-9.5f + dx, 57.75f, 49.6f + dz), new Vector3(0.2f, 2.3f, 0.2f), "Grey_Wood", NoCollider, Quaternion.Euler(dz * 28f, 0f, -dx * 28f));
-        var ladder = T("Ladder of the tree house", art, new Vector3(-5.35f, 56.35f, 48.6f), Quaternion.Euler(0f, 0f, 5f)); foreach (float s in new[] { -0.28f, 0.28f }) Box("Rail", ladder, new Vector3(0f, 0f, s), new Vector3(0.09f, 4.9f, 0.09f), "Grey_Wood", NoCollider); for (int i = 0; i < 9; i++) Box("Rung", ladder, new Vector3(0f, -2.1f + i * 0.52f, 0f), new Vector3(0.07f, 0.07f, 0.56f), "Grey_Wood", NoCollider);
-        foreach (var (x, y, z, r) in new[] { (0.6f, 12.4f, 0.4f, 3.5f), (-1.9f, 11.6f, 1.6f, 2.4f), (3f, 11.3f, 1.6f, 2.5f), (0.8f, 11.3f, -1.7f, 2.1f) }) Finish(ShapeGenerator.GenerateIcosahedron(PivotLocation.Center, r, 1), "Leaves", oa, new Vector3(x, y, z), Quaternion.Euler(x * 40f, z * 30f, 0f), "Grey_Tree2", NoCollider);
-        Cyl("Round bench", blocks, new Vector3(-9.5f, 54.15f, 49.6f), 1.75f, 0.3f, 10, "Grey_Stone", Ground); foreach (float sx in new[] { 2.0f, 2.7f }) Box("Rope", oa, new Vector3(sx, 2.93f, 1.9f), new Vector3(0.05f, 3.3f, 0.05f), "Grey_Wood", NoCollider); Box("Swing", oa, new Vector3(2.35f, 1.3f, 1.9f), new Vector3(0.9f, 0.08f, 0.35f), "Grey_Wood", NoCollider);
+        Hide(Cyl("Trunk of the old tree", blocks, new Vector3(-9.5f, 58.5f, 49.6f), 1f, 10f, 9, "Grey_Wood", Cover)); Hide(Cyl("Round bench", blocks, new Vector3(-9.5f, 54.15f, 49.6f), 1.75f, 0.3f, 10, "Grey_Stone", Ground));
+        Hide(B("Tree house, floor", blocks, -12.2f, -5.6f, 58.55f, 58.85f, 46.9f, 52.4f, "Grey_Wood", Cover)); Hide(B("Tree house, walls", blocks, -8.4f, -5.9f, 58.85f, 60.75f, 47.7f, 51.7f, "Grey_Wood", Cover)); Hide(Prism("Tree house, roof", blocks, new Vector3(-7.15f, 61.2f, 49.7f), 3.3f, 0.95f, 4.7f, true, "Grey_Roof", Cover));
+        Put("Old_Tree", art, new Vector3(-9.5f, 54f, 49.6f)); // its swing hangs still. The one that moves by itself stands in the high grass
 
         // The house of the woodcutter, half in the forest
-        var h4 = MakeHouse("House 4", 17.6f, 53.6f, 7.5f, 5.5f, 54f, 3.2f, false, -22f, -1f, "Grey_Wall"); Chimney(h4, 2.4f, 1.2f); Window(h4, 'W', 0f, 2.0f); Window(h4, 'N', -1.8f, 2.0f); Window(h4, 'N', 1.6f, 2.0f); Door(h4, 'N', 0f, 0f);
+        var h4 = MakeHouse("House 4", 17.6f, 53.6f, 7.5f, 5.5f, 54f, 3.2f, false, -22f, -1f, "Grey_Wall"); Chimney(h4, 2.4f, 1.2f); Window(h4, 'W', 0f, 2.0f); Window(h4, 'N', -1.8f, 2.0f); Window(h4, 'N', 1.6f, 2.0f); Door(h4, 'N', 0f, 0f); AtWall(h4, 'N', -3.1f, "Bush", "abc", 0.9f); AtWall(h4, 'N', 1.05f, "Flower_Pot", "ab");
         HayWagon(-8.3f, 54f, 57.3f, 25f); Sign("Bus sign at the market", 3.4f, 54f, 35.2f, 8f, -1); Sign("Bus sign at the bridge", -1.7f, 54f, 58.6f, 8f);
         Barrel("Barrel on the market", 16.8f, 54f, 40f); Crate("Crate on the market", -17.4f, 54f, 52.8f, 1.35f, 20f); Pot(6.4f, 54.55f, 59.75f); Pot(-16f, 54.55f, 59.75f);
         // The channel once brought the water of a spring to the lower village. It broke over the market, and there the water runs out now.
-        Crag("Rock of the spring", blocks, -29.6f, 22.9f, 10f, 8f, 53f, 64.4f, 0.62f, 71, "Grey_Rock", Cover); Channel("Water channel 1", -11f, 22.4f, 62.4f, 33f, 60.2f, G(22.9f), G(27.7f), G(32.5f));
-        B("Water channel from the spring", blocks, -26.6f, -11.65f, 62.22f, 62.5f, 22.25f, 23.55f, "Grey_Wood", Ground); var ca = T("Water channel from the spring", art); foreach (float z in new[] { 22.25f, 23.55f }) B("Side", ca, -26.6f, -11.65f, 62.4f, 62.8f, z - 0.06f, z + 0.06f, "Grey_Wood", NoCollider);
-        foreach (float x in new[] { -24.6f, -20f, -15.4f }) { foreach (int s in new[] { -1, 1 }) Box("Stilt", ca, new Vector3(x, (62.2f + G(22.9f)) / 2f, 22.9f + s * 0.8f), new Vector3(0.22f, 62.5f - G(22.9f), 0.22f), "Grey_Wood", NoCollider, Quaternion.Euler(-s * 4f, 0f, 0f)); Box("Beam", ca, new Vector3(x, 62.12f, 22.9f), new Vector3(0.24f, 0.2f, 2.1f), "Grey_Wood", NoCollider); }
+        Crag("Rock of the spring", blocks, -29.6f, 22.9f, 10f, 8f, 53f, 64.4f, 0.62f, 71, "Grey_Rock", Cover); Hide(Ramp("Water channel 1", blocks, -11.65f, -10.35f, 22.4f, 62.4f, 33f, 60.2f, 0.3f, "Grey_Wood", Ground));
+        Hide(B("Water channel from the spring", blocks, -26.6f, -11.65f, 62.22f, 62.5f, 22.25f, 23.55f, "Grey_Wood", Ground)); var ca = T("Water channel from the spring", art);
+        // Both channels meet in a corner that is open to the side the water comes from.
+        Vector3 end = new Vector3(-11f, 60.2f, 33f), first = new Vector3(-11f, 62.4f, 22.4f), corner = Vector3.Lerp(first, end, 1.15f / 10.6f); ChannelBoards(ca, new Vector3(-26.6f, 62.5f, 22.9f), new Vector3(-11.65f, 62.5f, 22.9f)); Put("Channel_Corner", ca, first, Quaternion.LookRotation(end - first), Vector3.one); ChannelBoards(ca, corner, end);
+        foreach (float x in new[] { -24.6f, -20f, -15.4f }) ChannelLegs(ca, new Vector3(x, 62.2f, 22.9f), G(22.9f), 90f);
+        foreach (float z in new[] { 22.9f, 27.7f, 32.5f }) ChannelLegs(ca, new Vector3(-11f, Mathf.Lerp(62.4f, 60.2f, (z - 22.4f) / 10.6f) - 0.3f, z), G(z), 0f);
         B("Water in the channel", ca, -26.6f, -11f, 62.5f, 62.54f, 22.45f, 23.35f, "Grey_Water", NoCollider); Ramp("Water in the channel", ca, -11.45f, -10.55f, 22.4f, 62.44f, 33f, 60.24f, 0.04f, "Grey_Water", NoCollider); Curtain("Water runs out", ca, new Vector3(-11f, 60.2f, 32.9f), Vector3.forward, 0.7f, 6.1f, 5, "Grey_Cloud"); Cyl("Puddle", ca, new Vector3(-11f, 54.03f, 34.5f), 1.5f, 0.05f, 11, "Grey_Water", NoCollider);
-        foreach (var (z, tall, lean) in new[] { (43.9f, 2.6f, 9f), (44.4f, 1.3f, -14f) }) Box("Broken stilt", ca, new Vector3(-12.6f, 54f + tall / 2f, z), new Vector3(0.22f, tall, 0.22f), "Grey_Wood", NoCollider, Quaternion.Euler(lean, 0f, 4f)); Channel("Water channel 2", -12f, 55.4f, 58.2f, 61.8f, 57.4f, 54f, 54f);
+        Put("Channel_Stump_a", ca, new Vector3(-12.6f, 54f, 43.9f)); Put("Channel_Stump_b", ca, new Vector3(-12.6f, 54f, 44.6f), 160f); Channel("Water channel 2", -12f, 55.4f, 58.2f, 61.8f, 57.4f, 54f, 54f);
     }
 
     // A crack in the mountain, 6 m wide. The bridge has lost its middle: here everybody learns to throw themselves.
     static void Bridge()
     {
-        Ramp("Bridge, first half", blocks, -6.3f, -2.7f, 59.6f, 54f, 62.3f, 53.2f, 0.7f, "Grey_Stone", Ground); Ramp("Bridge, second half", blocks, -6.3f, -2.7f, 65.3f, 52.1f, 71f, 50f, 0.7f, "Grey_Stone", Ground); var a = T("Bridge", art);
-        B("Pier", a, -5.9f, -3.1f, 20, 52.8f, 59.8f, 61.4f, "Grey_Stone", NoCollider); B("Pier", a, -5.9f, -3.1f, 20, 51.4f, 66f, 67.4f, "Grey_Stone", NoCollider);
-        foreach (float x in new[] { -6.2f, -2.8f }) { Ramp("Parapet", a, x - 0.16f, x + 0.16f, 59.6f, 54.6f, 61.8f, 53.9f, 0.7f, "Grey_Stone", NoCollider); Ramp("Parapet", a, x - 0.16f, x + 0.16f, 66f, 52.4f, 70.4f, 50.8f, 0.7f, "Grey_Stone", NoCollider); }
+        Hide(Ramp("Bridge, first half", blocks, -6.3f, -2.7f, 59.6f, 54f, 62.3f, 53.2f, 0.7f, "Grey_Stone", Ground)); Hide(Ramp("Bridge, second half", blocks, -6.3f, -2.7f, 65.3f, 52.1f, 71f, 50f, 0.7f, "Grey_Stone", Ground));
+        Put("Bridge_Up", art, new Vector3(-4.5f, 54f, 59.6f)); Put("Bridge_Down", art, new Vector3(-4.5f, 50f, 71f));
         // The fallen tree in the forest
-        var log = Ramp("Fallen tree over the ravine", blocks, 30.3f, 31.7f, 58.4f, 52.66f, 72.4f, 50.2f, 1.1f, "Grey_Wood", Ground);
+        Hide(Ramp("Fallen tree over the ravine", blocks, 30.3f, 31.7f, 58.4f, 52.66f, 72.4f, 50.2f, 1.1f, "Grey_Wood", Ground)); Put("Fallen_Tree", art, new Vector3(31f, 51.43f, 65.4f), Quaternion.LookRotation(new Vector3(0f, 50.2f - 52.66f, 14f)), Vector3.one);
         // The waterfall drops from the summit into the crack.
-        var w = T("Waterfall", art); Crag("Lip of the waterfall", blocks, -28.8f, 63f, 6.4f, 7f, 40f, 60.4f, 0.66f, 72, "Grey_Rock", Cover); Curtain("Water of the snow", w, new Vector3(-31.6f, 67.5f, 62.6f), new Vector3(1f, 0f, 0.1f).normalized, 1.7f, 8f, 6, "Grey_Pale");
-        Curtain("Water", w, new Vector3(-26.9f, 60.3f, 63f), new Vector3(1f, 0f, 0.05f).normalized, 2.8f, 27f, 7, "Grey_Pale"); Curtain("Water behind", w, new Vector3(-27.4f, 60f, 63.1f), new Vector3(1f, 0f, 0.05f).normalized, 4.2f, 27f, 8, "Grey_Cloud");
+        var w = T("Waterfall", art); Crag("Lip of the waterfall", blocks, -28.8f, 63f, 6.4f, 7f, 40f, 60.4f, 0.66f, 72, "Grey_Rock", Cover); 
+        Curtain("Water", w, new Vector3(-26.9f, 60.3f, 63f), new Vector3(1f, 0f, 0.05f).normalized, 2.8f, 27f, 7, "Grey_Fall"); Curtain("Water behind", w, new Vector3(-27.4f, 60f, 63.1f), new Vector3(1f, 0f, 0.05f).normalized, 4.2f, 27f, 8, "Grey_Water");
         foreach (var (x, y, s) in new[] { (-14f, 36f, 13f), (2f, 35f, 15f), (18f, 36.5f, 13f), (34f, 35f, 15f) }) Cloud(w, x, y, 63.5f, s, (int)(x * 7f) + 900);
     }
 
@@ -227,51 +222,41 @@ public static partial class Map
     {
         Channel("Water channel 3", -12f, 67f, 56.8f, 72f, 56.1f, 50f, 50f);
         var h5 = MakeHouse("House 5", -19.5f, 77f, 7f, 9f, 50f, 4.8f, true, 4f, 1.5f, "Grey_Wall2");
-        Chimney(h5, -1.8f, -1.2f); Window(h5, 'N', 0.6f, 3.0f); Window(h5, 'E', 1.8f, 2.6f, 0.9f, 1.1f); Window(h5, 'E', -2.4f, 2.4f); Door(h5, 'E', -0.3f, 0f);
+        Chimney(h5, -1.8f, -1.2f); Window(h5, 'N', 0.6f, 3.0f); Window(h5, 'E', 1.8f, 2.6f, 0.9f, 1.1f); Window(h5, 'E', -2.4f, 2.4f); Door(h5, 'E', -0.3f, 0f); AtWall(h5, 'E', -1.45f, "Flower_Pot", "ab"); AtWall(h5, 'N', -2.4f, "Bush", "abc", 1.05f); AtWall(h5, 'N', -1.2f, "Bush", "abc", 0.7f);
         var h6 = MakeHouse("House 6", 11f, 78f, 6.5f, 6f, 50f, 4.2f, true, 16f, -1.5f, "Grey_Wall");
-        Chimney(h6, 1.5f, 1.3f); Window(h6, 'N', 0.3f, 2.9f); Window(h6, 'W', -1.4f, 2.6f); Window(h6, 'W', 1.4f, 2.0f); Door(h6, 'N', -1.7f, 0f);
+        Chimney(h6, 1.5f, 1.3f); Window(h6, 'N', 0.3f, 2.9f); Window(h6, 'W', -1.4f, 2.6f); Window(h6, 'W', 1.4f, 2.0f); Door(h6, 'N', -1.7f, 0f); AtWall(h6, 'N', 2.4f, "Bush", "abc", 0.9f); AtWall(h6, 'W', 0f, "Flower_Pot", "ab");
 
         // The wagon that fell over
-        Box("Wagon on its side", blocks, new Vector3(-7.7f, 50.95f, 73f), new Vector3(3.2f, 2f, 1.7f), "Grey_Wood", Cover, Quaternion.Euler(0f, 9f, 4f));
-        foreach (int s in new[] { -1, 1 }) Cyl("Wheel", art, new Vector3(-7.7f, 50.95f, 73f) + Quaternion.Euler(0f, 9f, 4f) * new Vector3(s * 1f, 0.35f, -0.95f), 0.6f, 0.16f, 10, "Grey_Roof", NoCollider, Quaternion.Euler(0f, 9f, 4f) * Quaternion.Euler(90f, 0f, 0f));
+        var over = Quaternion.Euler(0f, 9f, 4f); Hide(Box("Wagon on its side", blocks, new Vector3(-7.7f, 50.95f, 73f), new Vector3(3.2f, 2f, 1.7f), "Grey_Wood", Cover, over)); Put("Turned_Wagon", art, new Vector3(-7.7f, 50.95f, 73f), over, Vector3.one);
         // The garden of house 6: a high wall against the wind from the valley, beds, a water trough
-        Box("Garden wall", blocks, new Vector3(0.4f, 50.8f, 83.2f), new Vector3(7f, 2f, 0.7f), "Grey_Stone", Cover, Quaternion.Euler(0f, 4f, 0f)); Box("Garden wall, corner", blocks, new Vector3(4f, 50.5f, 80.8f), new Vector3(0.7f, 1.4f, 5f), "Grey_Stone", Cover, Quaternion.Euler(0f, 4f, 0f)); Box("Trough", art, new Vector3(2.2f, 50.35f, 82f), new Vector3(1.8f, 0.7f, 0.8f), "Grey_Stone", NoCollider); Box("Water in the trough", art, new Vector3(2.2f, 50.69f, 82f), new Vector3(1.5f, 0.04f, 0.5f), "Grey_Water", NoCollider);
-        for (int i = 0; i < 2; i++) { Box("Bed", art, new Vector3(1.4f, 50.1f, 78.4f + i * 1.7f), new Vector3(3.8f, 0.26f, 1f), "Grey_Wood", NoCollider); for (int j = 0; j < 4; j++) Ball("Cabbage", art, new Vector3(0f + j * 0.95f, 50.34f, 78.4f + i * 1.7f), 0.25f + (i + j) % 2 * 0.06f, "Grey_Tree", NoCollider, Quaternion.Euler(10f, 50f * j, 0f)); }
+        Box("Garden wall", blocks, new Vector3(0.4f, 50.8f, 83.2f), new Vector3(7f, 2f, 0.7f), "Grey_Stone", Cover, Quaternion.Euler(0f, 4f, 0f)); Box("Garden wall, corner", blocks, new Vector3(4f, 50.5f, 80.8f), new Vector3(0.7f, 1.4f, 5f), "Grey_Stone", Cover, Quaternion.Euler(0f, 4f, 0f)); Put("Trough", art, new Vector3(2.2f, 50f, 82f));
+        for (int i = 0; i < 2; i++) Put("Vegetable_Bed_d", art, new Vector3(1.4f, 50f, 78.4f + i * 1.7f), i * 180f);
         // The washing place: the old channel ended here
-        Box("Wash basin", blocks, new Vector3(-12f, 50.4f, 73.4f), new Vector3(2.4f, 0.8f, 1.6f), "Grey_Stone", Ground); Box("Water in the basin", art, new Vector3(-12f, 50.79f, 73.4f), new Vector3(2f, 0.06f, 1.2f), "Grey_Water", NoCollider);
+        Hide(Box("Wash basin", blocks, new Vector3(-12f, 50.4f, 73.4f), new Vector3(2.4f, 0.8f, 1.6f), "Grey_Stone", Ground)); Put("Wash_Basin", art, new Vector3(-12f, 50f, 73.4f));
         Sign("Bus sign at the stairs", -8.6f, 50f, 84.2f, 6f);
         Stairs("Stairs to the tower square", -7.6f, -2.8f, 86f, 50f, 91.6f, 47.5f, 9); Stairs("Stairs from the graveyard", 20.6f, 25.4f, 86f, 50f, 91.6f, 47.5f, 9);
-        var toy = T("Toy on the stairs", art, new Vector3(-3.5f, 49.3f, 88f), Quaternion.Euler(0f, 40f, 78f));
-        Box("Body", toy, new Vector3(0f, 0.2f, 0f), new Vector3(0.26f, 0.4f, 0.22f), "Grey_Pale", NoCollider); Box("Ear", toy, new Vector3(-0.07f, 0.52f, 0f), new Vector3(0.07f, 0.3f, 0.06f), "Grey_Pale", NoCollider); Box("Ear", toy, new Vector3(0.07f, 0.5f, 0f), new Vector3(0.07f, 0.26f, 0.06f), "Grey_Pale", NoCollider, Quaternion.Euler(0f, 0f, -25f));
+        Put("Toy_Rabbit", art, new Vector3(-3.7f, 49f, 88.06f), 75f).name = "Toy on the stairs"; // along one step, so that nothing of it hangs in the air
 
         var h7 = MakeHouse("House 7", -20f, 91.4f, 6f, 7f, 47.5f, 4.4f, true, -7f, -1f, "Grey_Wall");
-        Chimney(h7, -1.7f, 1.4f); Window(h7, 'N', 1.2f, 3.2f); Window(h7, 'E', 0.9f, 2.4f); Window(h7, 'S', 1.2f, 1.8f); Door(h7, 'E', -1.4f, 0f);
+        Chimney(h7, -1.7f, 1.4f); Window(h7, 'N', 1.2f, 3.2f); Window(h7, 'E', 0.9f, 2.4f); Window(h7, 'S', 1.2f, 1.8f); Door(h7, 'E', -1.4f, 0f); AtWall(h7, 'E', 2.5f, "Bush", "abc", 0.95f); AtWall(h7, 'E', -0.25f, "Flower_Pot", "ab");
         var h8 = MakeHouse("House 8", 11.5f, 97.4f, 5.5f, 5f, 47.5f, 3f, true, 24f, 1f, "Grey_Wall2");
-        Chimney(h8, 1.2f, -1f); Window(h8, 'N', -1.2f, 1.9f); Window(h8, 'W', -0.9f, 1.9f); Window(h8, 'E', 0f, 1.9f); Door(h8, 'N', 1.1f, 0f);
-        Washing("Washing at house 5", new Vector3(-16.1f, 53.4f, 73.8f), new Vector3(-12.7f, 53.2f, 71.5f), 3); Washing("Washing at house 6", new Vector3(14.6f, 53f, 79f), new Vector3(19.4f, 52.4f, 81f), 4); Box("Post of the washing line", art, new Vector3(19.4f, 51.2f, 81f), new Vector3(0.18f, 2.6f, 0.18f), "Grey_Wood", NoCollider);
+        Chimney(h8, 1.2f, -1f); Window(h8, 'N', -1.2f, 1.9f); Window(h8, 'W', -0.9f, 1.9f); Window(h8, 'E', 0f, 1.9f); Door(h8, 'N', 1.1f, 0f); AtWall(h8, 'N', 2.2f, "Flower_Pot", "ab"); AtWall(h8, 'W', 1.5f, "Bush", "abc", 0.8f);
+        Washing("Washing at house 5", new Vector3(-16.1f, 53.4f, 73.8f), new Vector3(-12.7f, 53.2f, 71.5f), 3); Washing("Washing at house 6", new Vector3(14.6f, 53f, 79f), new Vector3(19.4f, 52.4f, 81f), 4); Put("Washing_Post", art, new Vector3(19.4f, 49.9f, 81f), 22f);
         Barrel("Barrel at house 6", 7f, 50f, 75.4f); Crate("Crate at house 5", -14.6f, 50f, 80.6f, 1.35f, 15f); Pot(-8.2f, 50f, 85.2f); Pot(-2.2f, 50f, 85.4f); Boulder(-29f, 50f, 82f, 2.4f, 31); Boulder(3.6f, 50f, 70f, 1.7f, 32);
 
         // The square in front of the tower: an old statue, and then nothing
-        var sb = T("Statue", blocks); B("Base", sb, 0.9f, 3.1f, 47.5f, 49.3f, 94f, 96f, "Grey_Stone", Cover); var sa = T("Statue", art, new Vector3(2f, 49.3f, 95f), Quaternion.Euler(0f, -14f, 0f)); // somebody who once waved goodbye
-        foreach (int s in new[] { -1, 1 }) Box("Leg", sa, new Vector3(s * 0.22f, 0.45f, 0f), new Vector3(0.34f, 0.9f, 0.4f), "Grey_Path", NoCollider); Box("Coat", sa, new Vector3(0f, 1.25f, 0f), new Vector3(0.95f, 0.95f, 0.6f), "Grey_Path", NoCollider); Box("Shoulders", sa, new Vector3(0f, 1.72f, 0f), new Vector3(1.2f, 0.3f, 0.56f), "Grey_Path", NoCollider); Box("Broken neck", sa, new Vector3(0.03f, 1.93f, 0f), new Vector3(0.3f, 0.2f, 0.3f), "Grey_Path", NoCollider, Quaternion.Euler(12f, 20f, 9f));
-        Box("Arm", sa, new Vector3(-0.62f, 1.3f, 0f), new Vector3(0.26f, 0.95f, 0.3f), "Grey_Path", NoCollider, Quaternion.Euler(0f, 0f, -6f)); Box("Arm that waves", sa, new Vector3(0.78f, 2.1f, 0f), new Vector3(0.26f, 0.95f, 0.3f), "Grey_Path", NoCollider, Quaternion.Euler(0f, 0f, -24f)); Ball("Head of the statue", art, new Vector3(5.2f, 47.86f, 96.4f), 0.44f, "Grey_Path", NoCollider, Quaternion.Euler(24f, 40f, 12f));
+        var sb = T("Statue", blocks); Hide(B("Base", sb, 0.9f, 3.1f, 47.5f, 49.3f, 94f, 96f, "Grey_Stone", Cover)); // somebody who once waved goodbye
+        Put("Statue", art, new Vector3(2f, 47.5f, 95f)); Put("Statue_Head", art, new Vector3(5.2f, 47.5f, 96.4f), 80f).name = "Head of the statue"; // it looks up at the clock
+        Pot(3.85f, 47.5f, 94.5f); // somebody still brought flowers
         Sign("Bus sign at the gate below", -8.2f, 47.5f, 101.8f, -10f);
 
         // The clock tower: the highest thing up here. Its clock has stopped.
-        var tp = new Vector3(-26.4f, 47.5f, 101f); var tr = Quaternion.Euler(0f, 0f, 1.2f); var tb = T("Clock tower", blocks, tp, tr); var ta = T("Clock tower", art, tp, tr);
-        B("Foot of the tower", blocks, -30f, -16.8f, 47f, 50.4f, 98f, 104f, "Grey_Stone", Cover);
-        Box("Shaft", tb, new Vector3(0f, 9f, 0.3f), new Vector3(4.5f, 18f, 4.5f), "Grey_Wall2", Cover);
-        Box("Overhang", ta, new Vector3(0f, 18.5f, 0.3f), new Vector3(5.6f, 1f, 5.6f), "Grey_Roof", NoCollider); Box("Belfry", ta, new Vector3(0f, 20.2f, 0.3f), new Vector3(3.8f, 2.6f, 3.8f), "Grey_Wall2", NoCollider); Cone("Pointed roof", ta, new Vector3(0f, 21.5f, 0.3f), 3.7f, 6f, 4, "Grey_Roof", 45f);
-        // Both faces show the same time: five to twelve. When you look at a wall, its right is your right.
-        foreach (var (name, p, look) in new[] { ("uphill", new Vector3(0f, 15.2f, -2f), Vector3.forward), ("east", new Vector3(2.3f, 15.2f, 0.3f), Vector3.left) })
-        {
-            var c = T("Clock, " + name, ta, p, Quaternion.LookRotation(look)); Cyl("Face", c, Vector3.zero, 1.8f, 0.12f, 14, "Grey_Pale", NoCollider, Quaternion.Euler(90f, 0f, 0f));
-            foreach (var (hand, degrees, len, wide) in new[] { ("Hour hand", 357.5f, 0.95f, 0.18f), ("Minute hand", 330f, 1.45f, 0.12f) }) { var turn = Quaternion.Euler(0f, 0f, -degrees); Box(hand, c, turn * new Vector3(0f, len / 2f - 0.12f, 0f) + Vector3.back * 0.09f, new Vector3(wide, len, 0.05f), "Grey_Giant", NoCollider, turn); }
-        }
+        var tp = new Vector3(-26.4f, 47.5f, 101f); var tr = Quaternion.Euler(0f, 0f, 1.2f); var tb = T("Clock tower", blocks, tp, tr);
+        Hide(B("Foot of the tower", blocks, -30f, -16.8f, 47f, 50.4f, 98f, 104f, "Grey_Stone", Cover)); Hide(Box("Shaft", tb, new Vector3(0f, 9f, 0.3f), new Vector3(4.5f, 18f, 4.5f), "Grey_Wall2", Cover));
+        // Both faces of the clock show the same time: five to twelve.
+        Put("Clock_Tower", art, tp, tr, Vector3.one);
         // The keeper of the gate lived at the foot of the tower
-        Box("Door of the tower", art, new Vector3(-26.4f, 48.7f, 97.95f), new Vector3(1.4f, 2.4f, 0.12f), "Grey_Wood", NoCollider); Box("Beam over the door", art, new Vector3(-26.4f, 50f, 97.92f), new Vector3(1.9f, 0.3f, 0.18f), "Grey_Roof", NoCollider); Box("Doorstep", art, new Vector3(-26.4f, 47.58f, 97.6f), new Vector3(1.9f, 0.18f, 0.8f), "Grey_Stone", NoCollider);
-        foreach (float x in new[] { -22.6f, -19.4f }) { Box("Window frame", art, new Vector3(x, 49.2f, 97.96f), new Vector3(1.3f, 1f, 0.1f), "Grey_Wood", NoCollider); Box("Dark window", art, new Vector3(x, 49.2f, 97.93f), new Vector3(1f, 0.7f, 0.1f), "Grey_Giant", NoCollider); Box("Bar", art, new Vector3(x, 49.2f, 97.88f), new Vector3(0.08f, 0.7f, 0.06f), "Grey_Wood", NoCollider); }
-        B("Edge of the low roof", art, -30.2f, -16.6f, 50.26f, 50.44f, 97.8f, 98.1f, "Grey_Roof", NoCollider); B("Edge of the low roof", art, -16.9f, -16.6f, 50.26f, 50.44f, 98.1f, 104f, "Grey_Roof", NoCollider);
+        Put("Tower_Foot", art, tp); Box("Door of the tower", art, new Vector3(-26.4f, 48.7f, 97.95f), new Vector3(1.4f, 2.4f, 0.12f), "Grey_Wood", NoCollider).GetComponent<MeshRenderer>().enabled = false; // only a mark for Logic()
     }
 
     static void Paths()
@@ -287,31 +272,32 @@ public static partial class Map
 
     static void Graveyard()
     {
-        var b = T("Graveyard", blocks); var a = T("Graveyard", art); var rnd = new System.Random(5);
+        var b = T("Graveyard", blocks); var rnd = new System.Random(5);
         for (int i = 0; i < 12; i++)
         {
             float x = 34f + i % 3 * 2.7f + R(rnd, -0.3f, 0.3f), z = 71.5f + i / 3 * 3f + R(rnd, -0.3f, 0.3f), h = R(rnd, 1.3f, 1.7f);
-            Box("Gravestone", b, new Vector3(x, 50f + h / 2f - 0.1f, z), new Vector3(0.95f, h + 0.2f, 0.3f), "Grey_Stone", Cover, Quaternion.Euler(R(rnd, -7f, 7f), R(rnd, -14f, 14f), R(rnd, -6f, 6f))); Box("Grave", a, new Vector3(x, 50.05f, z - 1f), new Vector3(0.95f, 0.16f, 1.6f), "Grey_Low", NoCollider);
+            var at = new Vector3(x, 50f + h / 2f - 0.1f, z); var rot = Quaternion.Euler(R(rnd, -7f, 7f), R(rnd, -14f, 14f), R(rnd, -6f, 6f));
+            Box("Gravestone", b, at, new Vector3(0.95f, h + 0.2f, 0.3f), "Grey_Stone", Cover, rot); Put(Kind("Grave", "abcd", x, z), art, at, rot, new Vector3(1f, (h + 0.2f) / 1.7f, 1f)); Put(Kind("Grave_Mound", "ab", x, z), art, new Vector3(x, 50f, z - 1f));
         }
         // A small chapel without a roof, and a dead tree
         B("Chapel, back wall", b, 22.4f, 27.6f, 50, 54.6f, 81f, 81.6f, "Grey_Wall2", Cover); Prism("Chapel, gable", b, new Vector3(25f, 55.7f, 81.3f), 5.2f, 2.2f, 0.6f, true, "Grey_Wall2", Cover); B("Chapel, right wall", b, 27f, 27.6f, 50, 52.6f, 77.4f, 81f, "Grey_Wall2", Cover); B("Chapel, left wall", b, 22.4f, 23f, 50, 51.3f, 78.6f, 81f, "Grey_Wall2", Cover);
-        B("Chapel, beside the door", b, 26f, 27f, 50, 52.9f, 77.4f, 78f, "Grey_Wall2", Cover); B("Chapel, beside the door", b, 22.4f, 23.9f, 50, 51f, 77.4f, 78f, "Grey_Wall2", Cover); Cyl("Round window", a, new Vector3(25f, 54.9f, 80.98f), 0.75f, 0.1f, 12, "Grey_Giant", NoCollider, Quaternion.Euler(90f, 0f, 0f));
-        Box("Altar", b, new Vector3(25f, 50.45f, 80.3f), new Vector3(1.7f, 0.9f, 0.7f), "Grey_Stone", Cover); Box("Fallen beam", a, new Vector3(24.4f, 50.5f, 78.9f), new Vector3(0.24f, 0.24f, 3f), "Grey_Wood", NoCollider, Quaternion.Euler(-16f, 24f, 0f)); foreach (var (x, z, s) in new[] { (22f, 77f, 0.7f), (28.3f, 78.4f, 0.6f) }) Boulder(x, 50f, z, s, (int)(x * 9f));
-        Cyl("Dead tree", b, new Vector3(32f, 52f, 82f), 0.42f, 5f, 6, "Grey_Wood", Cover, Quaternion.Euler(4f, 0f, 5f)); foreach (var (y, r, l) in new[] { (53.4f, 50f, 2.6f), (54f, -46f, 2.2f), (54.6f, 24f, 1.8f) }) Box("Branch", a, new Vector3(31.8f - Mathf.Sin(r * Mathf.Deg2Rad) * l / 2f, y + 0.6f, 82f), new Vector3(0.2f, l, 0.2f), "Grey_Wood", NoCollider, Quaternion.Euler(8f, 0f, r));
+        B("Chapel, beside the door", b, 26f, 27f, 50, 52.9f, 77.4f, 78f, "Grey_Wall2", Cover); B("Chapel, beside the door", b, 22.4f, 23.9f, 50, 51f, 77.4f, 78f, "Grey_Wall2", Cover);
+        Box("Altar", b, new Vector3(25f, 50.45f, 80.3f), new Vector3(1.7f, 0.9f, 0.7f), "Grey_Stone", Cover); foreach (var (x, z, s) in new[] { (22f, 77f, 0.7f), (28.3f, 78.4f, 0.6f) }) Boulder(x, 50f, z, s, (int)(x * 9f));
+        Cyl("Dead tree", b, new Vector3(32f, 52f, 82f), 0.42f, 5f, 6, "Grey_Wood", Cover, Quaternion.Euler(4f, 0f, 5f));
+        HideAll(b); Put("Chapel", art, new Vector3(25f, 50f, 79.5f)); Put("Dead_Tree", art, new Vector3(32f, 52.45f, 82f), Quaternion.Euler(4f, 0f, 5f), Vector3.one);
     }
 
     // The old cable car over the abyss. The rope still goes down, but the cabin hangs crooked and dark.
     static void CableCar()
     {
         var b = T("Cable car", blocks); var a = T("Cable car", art);
-        B("Platform", b, 25f, 37f, 47f, 47.9f, 92f, 98.4f, "Grey_Wood", Ground); foreach (float x in new[] { 34.6f, 36.4f }) foreach (float z in new[] { 92.6f, 97.8f }) Box("Support", a, new Vector3(x - 1.5f, 42f, z), new Vector3(0.4f, 12f, 0.4f), "Grey_Wood", NoCollider, Quaternion.Euler(0f, 0f, -18f));
-        foreach (float z in new[] { 92.8f, 97.6f }) Box("Mast", b, new Vector3(29f, 52.4f, z), new Vector3(0.7f, 9.6f, 0.7f), "Grey_Wood", Cover); B("Cross beam", a, 28.5f, 29.5f, 56.6f, 57.3f, 92f, 98.4f, "Grey_Wood", NoCollider);
+        B("Platform", b, 25f, 37f, 47f, 47.9f, 92f, 98.4f, "Grey_Wood", Ground);
+        foreach (float z in new[] { 92.8f, 97.6f }) Box("Mast", b, new Vector3(29f, 52.4f, z), new Vector3(0.7f, 9.6f, 0.7f), "Grey_Wood", Cover);
         // The rope goes to a station on the next mountain. The wheel lies flat, so the rope comes back on its other side.
-        Cyl("Wheel", a, new Vector3(29f, 56.2f, 95.2f), 1.5f, 0.24f, 14, "Grey_Roof", NoCollider); Cyl("Axle of the wheel", a, new Vector3(29f, 56.5f, 95.2f), 0.16f, 0.9f, 8, "Grey_Wood", NoCollider);
         void Rope(Vector3 p, Vector3 q) => Box("Rope", a, (p + q) / 2f, new Vector3(0.09f, 0.09f, Vector3.Distance(p, q)), "Grey_Wood", NoCollider, Quaternion.LookRotation(q - p)); foreach (float s in new[] { -1.45f, 1.45f }) Rope(new Vector3(29f, 56.2f, 95.2f + s), FarStation + new Vector3(0f, 0f, s));
-        var on = Vector3.Lerp(new Vector3(29f, 56.2f, 93.75f), FarStation + new Vector3(0f, 0f, -1.45f), 0.075f); var c = T("Cabin", a, on, Quaternion.LookRotation(FarStation - new Vector3(29f, 56.2f, 95.2f)) * Quaternion.Euler(4f, 0f, 12f)); Box("Hanger", c, new Vector3(0f, -0.85f, 0f), new Vector3(0.2f, 1.8f, 0.2f), "Grey_Wood", NoCollider); Box("Roof", c, new Vector3(0f, -1.75f, 0f), new Vector3(3f, 0.3f, 4f), "Grey_Roof", NoCollider); Box("Body", c, new Vector3(0f, -3.2f, 0f), new Vector3(2.8f, 2.6f, 3.8f), "Grey_Cloth", NoCollider);
-        foreach (int s in new[] { -1, 1 }) foreach (float z in new[] { -1f, 0.9f }) Box("Dark window", c, new Vector3(s * 1.42f, -2.9f, z), new Vector3(0.06f, 1f, 1.4f), "Grey_Giant", NoCollider); Box("Dark window", c, new Vector3(0f, -2.9f, -1.92f), new Vector3(2f, 1f, 0.06f), "Grey_Giant", NoCollider);
-        B("Ticket booth", b, 25.6f, 27.4f, 47.9f, 50.3f, 97f, 98.4f, "Grey_Wall2", Cover); Box("Roof of the booth", a, new Vector3(26.5f, 50.36f, 97.6f), new Vector3(2.3f, 0.16f, 2f), "Grey_Roof", NoCollider, Quaternion.Euler(-4f, 0f, 0f)); B("Counter window", a, 25.9f, 27.1f, 49f, 49.8f, 96.94f, 97f, "Grey_Giant", NoCollider);
+        var on = Vector3.Lerp(new Vector3(29f, 56.2f, 93.75f), FarStation + new Vector3(0f, 0f, -1.45f), 0.075f); var hang = Quaternion.LookRotation(FarStation - new Vector3(29f, 56.2f, 95.2f)) * Quaternion.Euler(4f, 0f, 12f);
+        var cabin = Put("Cable_Cabin", a, on, hang, Vector3.one); var swings = Loose<Sway>(cabin); SetVector(swings, "angle", new Vector3(0f, 0f, 1.6f)); Set(swings, ("time", 7f)); // the wind of the abyss
+        B("Ticket booth", b, 25.6f, 27.4f, 47.9f, 50.3f, 97f, 98.4f, "Grey_Wall2", Cover); HideAll(b); Put("Cable_Car_Station", a, new Vector3(29f, 47.9f, 95.2f)); Put("Ticket_Booth", a, new Vector3(26.5f, 47.9f, 97.7f));
     }
     static readonly Vector3 FarStation = new Vector3(262f, 47f, 214f);
 
@@ -320,14 +306,11 @@ public static partial class Map
     {
         var b = T("Village gate", blocks); var a = T("Village gate", art);
         Ramp("Floor of the passage, falls 2 m", b, -14, -10, 104, 47.5f, 114, 45.5f, 2f, "Grey_Ground", Ground);
-        B("Gate wall left", b, -46, -14, 40, 57.5f, 104, 114, "Grey_Stone", Cover); B("Gate wall right", b, -10, -5, 40, 57.5f, 104, 114, "Grey_Stone", Cover);
-        B("Broken end of the wall", b, -5f, -3.7f, 40, 54.6f, 104.7f, 113, "Grey_Stone", Cover); B("Broken end of the wall", b, -3.7f, -2.6f, 40, 50.6f, 105.2f, 112.4f, "Grey_Stone", Cover);
-        B("Roof of the passage", b, -14, -10, 52.1f, 59.4f, 104, 114, "Grey_Stone", Cover); foreach (float x in new[] { -13.7f, -12f, -10.3f }) B("Battlement", a, x - 0.4f, x + 0.4f, 59.4f, 60.3f, 104f, 105.2f, "Grey_Stone", NoCollider);
-        B("Dark wall left", a, -14f, -13.94f, 45f, 52.1f, 104.6f, 114, "Grey_Giant", NoCollider); B("Dark wall right", a, -10.06f, -10f, 45f, 52.1f, 104.6f, 114, "Grey_Giant", NoCollider); B("Dark ceiling", a, -14, -10, 52.02f, 52.1f, 104.6f, 114, "Grey_Giant", NoCollider);
-        B("Arch stone left", a, -14.7f, -14, 47.5f, 52.7f, 103.7f, 104, "Grey_Roof", NoCollider); B("Arch stone right", a, -10, -9.3f, 47.5f, 52.7f, 103.7f, 104, "Grey_Roof", NoCollider); B("Arch stone top", a, -14.7f, -9.3f, 52.1f, 53f, 103.7f, 104, "Grey_Roof", NoCollider);
-        for (int i = -6; i < 9; i++) if (i < 6 || i > 6) B("Battlement", a, -29f + i * 2.6f, -27.4f + i * 2.6f, 57.5f, 58.6f, 104, 105.2f, "Grey_Stone", NoCollider);
-        B("Timetable", a, -9.2f, -8.1f, 48.8f, 50.3f, 103.9f, 104, "Grey_Pale", NoCollider); B("Timetable, the one bus that is left", signs, -9.0f, -8.3f, 49.8f, 50f, 103.86f, 103.9f, "Light_Window", NoCollider);
-        B("Bus sign over the gate", signs, -12.6f, -11.4f, 53.3f, 53.9f, 103.85f, 103.95f, "Light_Window", NoCollider); B("Board over the gate", a, -12.9f, -11.1f, 53.1f, 54.1f, 103.95f, 104f, "Grey_Wood", NoCollider);
+        Hide(B("Gate wall left", b, -46, -14, 40, 57.5f, 104, 114, "Grey_Stone", Cover)); Hide(B("Gate wall right", b, -10, -5, 40, 57.5f, 104, 114, "Grey_Stone", Cover));
+        Hide(B("Broken end of the wall", b, -5f, -3.7f, 40, 54.6f, 104.7f, 113, "Grey_Stone", Cover)); Hide(B("Broken end of the wall", b, -3.7f, -2.6f, 40, 50.6f, 105.2f, 112.4f, "Grey_Stone", Cover));
+        Hide(B("Roof of the passage", b, -14, -10, 52.1f, 59.4f, 104, 114, "Grey_Stone", Cover)); Put("Village_Gate", a, new Vector3(-12f, 47.5f, 104f));
+        // Meadow() looks for these two names when it builds the gate again.
+        Put("Timetable", signs, new Vector3(-8.45f, 49.55f, 103.92f)).name = "Timetable, the one bus that is left"; Put("Gate_Board", signs, new Vector3(-12f, 53.75f, 103.92f)).name = "Bus sign over the gate";
     }
 
     // Tall pines on the right side, a camp of the woodcutter in the middle. The path stays free.
@@ -347,14 +330,15 @@ public static partial class Map
             at.Add(p); TallPine(p.x, Floor(p.y), p.y, R(rnd, 10f, 16f), at.Count);
         }
         // The camp
-        float f = Floor(24f); Box("Big log pile", blocks, new Vector3(43f, f + 0.8f, 27.4f), new Vector3(5f, 2.2f, 1.6f), "Grey_Wood", Cover, Quaternion.Euler(0f, -12f, 0f)); for (int i = 0; i < 9; i++) Cyl("Log", treesArt, new Vector3(40.3f, f + 0.2f + i / 3 * 0.65f, 27.3f + i % 3 * 0.55f), 0.27f, 0.3f, 7, "Grey_Path", NoCollider, Quaternion.Euler(0f, -12f, 90f));
-        foreach (var (x, z, s) in new[] { (38f, 21f, 0.6f), (44.6f, 21.6f, 0.5f), (40.6f, 18.6f, 0.45f), (36.4f, 26f, 0.5f), (28.6f, 33f, 0.55f), (26.4f, 14.6f, 0.5f), (37.6f, 45f, 0.5f) }) Cyl("Tree stump", trees, new Vector3(x, Floor(z) + 0.25f, z), s, 0.7f, 8, "Grey_Path", Ground);
-        Cyl("Fallen trunk", trees, new Vector3(36.6f, Floor(33.5f) + 0.55f, 33.5f), 0.55f, 7f, 8, "Grey_Wood", Cover, Quaternion.Euler(0f, 24f, 90f));
-        Box("Axe", treesArt, new Vector3(38f, Floor(21f) + 1f, 21f), new Vector3(0.08f, 1f, 0.08f), "Grey_Stone", NoCollider, Quaternion.Euler(0f, 0f, 35f)); Prism("Tent", trees, new Vector3(46.4f, Floor(23f) + 0.9f, 23f), 3f, 2f, 3.4f, true, "Grey_Cloth", Cover); Box("Opening of the tent", treesArt, new Vector3(46.4f, Floor(21.3f) + 0.62f, 21.28f), new Vector3(0.8f, 1.1f, 0.06f), "Grey_Giant", NoCollider); foreach (int s in new[] { -1, 0, 1 }) Boulder(43.6f + s * 0.55f, Floor(20f), 20f + (s == 0 ? 0.5f : 0f), 0.45f, 80 + s);
+        float f = Floor(24f); Hide(Box("Big log pile", blocks, new Vector3(43f, f + 0.8f, 27.4f), new Vector3(5f, 2.2f, 1.6f), "Grey_Wood", Cover, Quaternion.Euler(0f, -12f, 0f))); Put("Log_Pile_big", treesArt, new Vector3(43f, Floor(27.4f), 27.4f), -12f);
+        foreach (var (x, z, s) in new[] { (38f, 21f, 0.6f), (44.6f, 21.6f, 0.5f), (40.6f, 18.6f, 0.45f), (36.4f, 26f, 0.5f), (28.6f, 33f, 0.55f), (26.4f, 14.6f, 0.5f), (37.6f, 45f, 0.5f) }) { Hide(Cyl("Tree stump", trees, new Vector3(x, Floor(z) + 0.25f, z), s, 0.7f, 8, "Grey_Path", Ground)); Put(Kind("Tree_Stump", "ab", x, z), treesArt, new Vector3(x, Floor(z), z), Quaternion.Euler(0f, Turned(x, z), 0f), new Vector3(s / 0.5f, 1f, s / 0.5f)); }
+        Hide(Cyl("Fallen trunk", trees, new Vector3(36.6f, Floor(33.5f) + 0.55f, 33.5f), 0.55f, 7f, 8, "Grey_Wood", Cover, Quaternion.Euler(0f, 24f, 90f))); Put("Fallen_Trunk", treesArt, new Vector3(36.6f, Floor(33.5f), 33.5f), 24f);
+        Put("Axe", treesArt, new Vector3(38f, Floor(21f) + 0.6f, 21f), 30f); Hide(Prism("Tent", trees, new Vector3(46.4f, Floor(23f) + 0.9f, 23f), 3f, 2f, 3.4f, true, "Grey_Cloth", Cover)); Put("Tent", treesArt, new Vector3(46.4f, Floor(23f) - 0.05f, 23f));
+        foreach (int s in new[] { -1, 0, 1 }) Boulder(43.6f + s * 0.55f, Floor(20f), 20f + (s == 0 ? 0.5f : 0f), 0.45f, 80 + s); Put("Campfire", treesArt, new Vector3(43.6f, Floor(20f), 20f));
         foreach (var (x, z, s, n) in ForestStones) Boulder(x, Floor(z), z, s, n);
-        for (int i = 0; i < 26; i++) { float x = R(rnd, 23f, 51f), z = R(rnd, -8f, 60f); if (ToPath(new Vector2(x, z)) > 1f) Finish(ShapeGenerator.GenerateIcosahedron(PivotLocation.Center, R(rnd, 0.4f, 0.75f), 1), "Bush", treesArt, new Vector3(x, Floor(z) + 0.2f, z), Quaternion.Euler(0f, 60f * i, 20f), i % 2 == 0 ? "Grey_Tree" : "Grey_Tree2", NoCollider); }
+        for (int i = 0; i < 26; i++) { float x = R(rnd, 23f, 51f), z = R(rnd, -8f, 60f); if (ToPath(new Vector2(x, z)) > 1f) Put(Kind("Bush", "abc", x, z), treesArt, new Vector3(x, Floor(z), z), 60f * i, R(rnd, 0.4f, 0.75f) * 1.8f); }
         Sign("Bus sign at the forest", 24.6f, 60f, 7f, 50f, 1); Sign("Bus sign at the fallen tree", 33f, Floor(57f), 57f, 0f);
-        Box("Bench at the lookout", blocks, new Vector3(47.4f, Floor(39.6f) + 0.25f, 39.8f), new Vector3(0.7f, 0.5f, 2f), "Grey_Stone", Ground);
+        Hide(Box("Bench at the lookout", blocks, new Vector3(47.4f, Floor(39.6f) + 0.25f, 39.8f), new Vector3(0.7f, 0.5f, 2f), "Grey_Stone", Ground)); Put("Lookout_Bench", art, new Vector3(47.4f, Floor(39.6f), 39.8f));
         // A few small trees between the houses
         foreach (var (x, z, s) in new[] { (-26f, 17f, 1.5f), (-25f, 34f, 1.3f), (-25.4f, 56f, 1.5f), (20.4f, 45.6f, 1.2f), (16.6f, 69f, 1.4f), (-29.4f, 70f, 1.5f), (-30f, 94f, 1.4f), (28.6f, 101.6f, 1.3f), (41.6f, 69.6f, 1.4f), (21.6f, 17.4f, 1.1f) }) { float y = Height(x, z, 62f); if (!float.IsNaN(y)) Pine(x, y, z, s); }
         // The forest goes on down the slope, where nobody walks.

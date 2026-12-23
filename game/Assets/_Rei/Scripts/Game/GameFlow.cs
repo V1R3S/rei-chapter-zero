@@ -13,7 +13,7 @@ namespace Rei
     {
         public enum State { Title, Opening, Playing, Caught, NightWon, Bus, End }
 
-        const float Freeze = 0.15f, FadeOut = 0.25f, FadeIn = 0.25f; // seconds. Together with the way back under two seconds
+        const float Freeze = 0.15f, FadeOut = 0.25f, FadeIn = 0.25f; // seconds. Together with the sign of who it was under two seconds
         const float NightTime = 2f; // seconds the night stays when it has won
         const int LightsAfterNight = 4;
 
@@ -227,6 +227,7 @@ namespace Rei
                 StartAt(Here); // ends this
                 yield break;
             }
+            yield return veil.ShowSign(by);
             giantsLight.NeedsHelp = follower.NeedsHelp = run.NeedsHelp;
             giantsLight.LookAway();
             Hold(false);
@@ -255,7 +256,7 @@ namespace Rei
             hero.gameObject.SetActive(false);
             giantsLight.IsHeld = false;
             giantsLight.IsBlind = true;
-            giantsLight.LookOnlyAt(hero.transform.position); // it still searches the empty road
+            giantsLight.LookOnlyAt(ending.LastPlace); // it has found somebody else
             yield return ending.Play(() => canSkip && PressedAnything());
             LastWasBest = Result.Save(Last);
             Go(State.End);
