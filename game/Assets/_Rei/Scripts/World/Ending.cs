@@ -22,7 +22,7 @@ namespace Rei
         [SerializeField] Transform bus;
         [Tooltip("The bus drives along these points, through the last one into the tunnel.")] [SerializeField] Transform[] way;
         [Tooltip("Metres per second.")] [SerializeField] float speed = 16f;
-        [Tooltip("Cameras: two in the bus, and one on the road that looks back to the mountain.")] [SerializeField] GameObject backWindow, seatsView, endView;
+        [Tooltip("Cameras: two in the bus, and one over the village.")] [SerializeField] GameObject backWindow, seatsView, endView;
 
         [Header("One for every house, in the order in which the houses go dark. The first one is next to the camera.")]
         [SerializeField] Transform[] seats;
@@ -47,8 +47,8 @@ namespace Rei
         float driven, length, sinceStart;
         bool drives;
 
-        /// <summary>The picture is dark when this begins, and it is dark again at the end.</summary>
-        public IEnumerator Play(Func<bool> skip)
+        /// <summary>The picture is dark when this begins, and it is dark again at the end. home: switches the village on for the last picture.</summary>
+        public IEnumerator Play(Func<bool> skip, Action home)
         {
             Prepare();
             yield return null; // the camera needs one frame to get there
@@ -73,7 +73,8 @@ namespace Rei
             }
             yield return veil.Fade(1f, 0.6f);
             Block(true);
-            // Behind the result: the mountain, with the lights that still burn.
+            // Behind the result: the village where it began, with the lights that still burn. The giant does not sit there any more.
+            home();
             drives = false;
             seatsView.SetActive(false);
             endView.SetActive(true);

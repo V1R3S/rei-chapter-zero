@@ -135,7 +135,7 @@ public static partial class Map
         for (int i = 0; i < wide + 4; i++) for (int k = 0; k < deep + 4; k++) seed[i, k] = plan.Min + new Vector2((i - 2 + (k % 2) * 0.5f + Roll(dice, -0.34f, 0.34f)) * size, (k - 2 + Roll(dice, -0.34f, 0.34f)) * size); float shift = Roll(dice, 0f, 50f);
         for (int i = 2; i < wide + 2; i++) for (int k = 2; k < deep + 2; k++)
         {
-            var s = seed[i, k]; if (!plan.At(s.x, s.y, out float y) || !free(s.x, s.y)) continue; if (Mathf.PerlinNoise(s.x * 0.16f + shift, s.y * 0.16f + shift) < worn + Roll(dice, -0.1f, 0.1f)) continue;
+            var s = seed[i, k]; if (!plan.At(s.x, s.y, out float y) || !free(s.x, s.y)) continue; float sunk = Mathf.PerlinNoise(s.x * 0.16f + shift, s.y * 0.16f + shift) - worn - Roll(dice, -0.1f, 0.1f); if (sunk < 0f) continue; sunk = 1f - Mathf.Clamp01(sunk / 0.2f); /* 1: at the edge of a patch the earth has nearly taken it */
             var cell = new List<Vector2> { s + new Vector2(-1, -1) * size, s + new Vector2(-1, 1) * size, s + new Vector2(1, 1) * size, s + new Vector2(1, -1) * size }; const float Joint = 0.035f;
             for (int a = -2; a <= 2; a++) for (int b = -2; b <= 2; b++)
             {
@@ -143,8 +143,8 @@ public static partial class Map
                 for (int q = 0; q < cell.Count; q++) { var p0 = cell[q]; var p1 = cell[(q + 1) % cell.Count]; float d0 = Vector2.Dot(p0, n) - edge, d1 = Vector2.Dot(p1, n) - edge; if (d0 <= 0f) cut.Add(p0); if (d0 < 0f != d1 < 0f && Mathf.Abs(d0 - d1) > 1e-5f) cut.Add(Vector2.Lerp(p0, p1, d0 / (d0 - d1))); } cell = cut; if (cell.Count < 3) break;
             }
             for (int q = cell.Count - 1; q >= 0; q--) if ((cell[q] - cell[(q + 1) % cell.Count]).magnitude < 0.09f) cell.RemoveAt(q); if (cell.Count < 3) continue;
-            int outside = cell.Count(p => !plan.At(p.x, p.y, out _)); if (outside > cell.Count / 2 || (outside > 0 && dice.NextDouble() < 0.35)) continue; float t = Roll(dice, 0.88f, 1.1f), up = Roll(dice, 0.012f, 0.03f), tiltX = Roll(dice, -0.02f, 0.02f), tiltZ = Roll(dice, -0.02f, 0.02f); int n0 = cell.Count; Vector3 P(Vector2 p, float h) => new Vector3(p.x, (plan.At(p.x, p.y, out float py) ? py : y) + h, p.y);
-            int inner = clay.p.Count; foreach (var p in cell) { var q = Vector2.MoveTowards(p, s, 0.055f); clay.Point(P(q, up + (q.x - s.x) * tiltX + (q.y - s.y) * tiltZ), Vector3.up, Tone(color, t)); } int rim = clay.p.Count; foreach (var p in cell) { var side = (p - s).normalized; clay.Point(P(p, -0.01f), new Vector3(side.x, 0.8f, side.y).normalized, Tone(color, t * 0.86f)); }
+            int outside = cell.Count(p => !plan.At(p.x, p.y, out _)); if (outside > cell.Count / 2 || (outside > 0 && dice.NextDouble() < 0.35)) continue; float t = Roll(dice, 0.88f, 1.1f), up = Mathf.Lerp(Roll(dice, 0.012f, 0.03f), 0.006f, sunk); var own = Color.Lerp(color, Hex("#4d3490"), sunk * 0.72f); float tiltX = Roll(dice, -0.02f, 0.02f), tiltZ = Roll(dice, -0.02f, 0.02f); int n0 = cell.Count; Vector3 P(Vector2 p, float h) => new Vector3(p.x, (plan.At(p.x, p.y, out float py) ? py : y) + h, p.y);
+            int inner = clay.p.Count; foreach (var p in cell) { var q = Vector2.MoveTowards(p, s, 0.055f); clay.Point(P(q, up + (q.x - s.x) * tiltX + (q.y - s.y) * tiltZ), Vector3.up, Tone(own, t)); } int rim = clay.p.Count; foreach (var p in cell) { var side = (p - s).normalized; clay.Point(P(p, -0.01f), new Vector3(side.x, 0.8f, side.y).normalized, Tone(color, t * 0.86f)); }
             for (int q = 1; q + 1 < n0; q++) clay.Tri(inner, inner + q, inner + q + 1); for (int q = 0; q < n0; q++) { int w = (q + 1) % n0; clay.Tri(rim + q, rim + w, inner + w); clay.Tri(rim + q, inner + w, inner + q); } made++;
         }
         return made;

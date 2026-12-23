@@ -38,9 +38,11 @@ namespace Rei
         const float Loyal = 5f;        // degrees something else has to be better, or it changes its mind all the time
         const float LiftTime = 0.28f;  // seconds until it has risen, about
         const int Cover = 8, Ground = 9; // the layers of houses and walls, and of what carries you
+        const float PushTime = 0.12f, LeaveTime = 0.35f; // seconds until the picture is out of a wall, and back at its place
         const float LensSize = 0.2f; // metres of free space around the camera, smaller than the hero, or a wall you lean on is missed
 
         static readonly RaycastHit[] hits = new RaycastHit[16];
+        static readonly Collider[] around = new Collider[8];
         Vector3 ahead, aheadSpeed;
         float height, glide, tilt, tiltSpeed;
         float wall; // 1: something is in the way right now
@@ -48,8 +50,9 @@ namespace Rei
         bool isOutside;  // open sky: see CameraSettings.Place.mayLookThrough
         int chosen;      // the step it has taken
         bool isThrough;  // it stands behind a house and looks through it
+        bool isStuck;    // neither over it nor through it: it has to come closer
         float lift, liftSpeed; // degrees the camera looks from higher up, because something is in the way
-        float pushed; // metres the picture is closer than the camera itself, because a wall came between in a fast turn
+        float pushed, pushedSpeed; // metres the picture is closer than the camera itself, because a wall came between in a fast turn
         float free = 1f, freeSpeed; // how much of its distance the camera has: 1 is all, 0 is at the hero
 
         float Soft => Mathf.SmoothStep(0f, 1f, glide); // 0 on the ground, 1 while gliding
@@ -73,13 +76,41 @@ namespace Rei
             if (Time.deltaTime <= 0f || !brain.OutputCamera || !ReferenceEquals(brain.ActiveVirtualCamera, cam)) return;
             Transform eye = brain.OutputCamera.transform;
             Vector3 body = hero.transform.position + Vector3.up * OverHead, way = eye.position - body;
-            float far = way.magnitude, room = Free(Vector3.up * OverHead, eye.position - hero.transform.position) * far;
-            if (isThrough && !Physics.CheckSphere(eye.position, LensSize, walls, QueryTriggerInteraction.Ignore)) room = far;
-            pushed = Mathf.Max(far - room, Mathf.MoveTowards(pushed, 0f, Time.deltaTime * 14f));
+            float far = way.magnitude;
+            // Outside a house between the two only gets a hole. In the cave the picture must never go through the rock.
+            if (isOutside)
+            {
+                float need = far - Room(eye.position, body, far);
+                pushed = Mathf.SmoothDamp(pushed, need, ref pushedSpeed, need > pushed ? PushTime : LeaveTime);
+            }
+            else
+            {
+                float room = Free(Vector3.up * OverHead, eye.position - hero.transform.position) * far;
+                pushed = Mathf.Max(far - room, Mathf.MoveTowards(pushed, 0f, Time.deltaTime * 14f));
+                pushedSpeed = 0f;
+            }
             if (pushed <= 0.01f) return;
             eye.position = body + way * (Mathf.Max(far - pushed, 0.6f) / far);
             Vector3 angles = eye.eulerAngles;
             eye.rotation = Quaternion.Euler(WithHero(eye.position, Mathf.DeltaAngle(0f, angles.x)), angles.y, angles.z);
+        }
+
+        // Metres from the hero to the first point in front of the camera that is not inside of something. Ground does not get a hole.
+        float Room(Vector3 eye, Vector3 body, float far)
+        {
+            Vector3 way = (eye - body) / far;
+            float room = far;
+            while (room > 1f && IsInside(body + way * room)) room -= 0.35f;
+            int count = Physics.SphereCastNonAlloc(body, LensSize, way, hits, room, walls & ~(1 << Cover), QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++) if (hits[i].distance < room && !IsSmall(hits[i].collider, true)) room = hits[i].distance;
+            return room;
+        }
+
+        bool IsInside(Vector3 point)
+        {
+            int count = Physics.OverlapSphereNonAlloc(point, LensSize, around, walls, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++) if (!IsSmall(around[i], true)) return true;
+            return false;
         }
 
         // Wherever the camera is, behind a wall or above an edge: the hero never leaves the picture. down: degrees it looks down.
@@ -95,7 +126,8 @@ namespace Rei
             ahead = aheadSpeed = Vector3.zero;
             glide = tilt = tiltSpeed = 0f;
             free = 1f;
-            freeSpeed = wall = lift = liftSpeed = pushed = 0f;
+            freeSpeed = wall = lift = liftSpeed = pushed = pushedSpeed = 0f;
+            isStuck = false;
             chosen = 0;
             duck = Roof.Over(hero.transform.position, out float low);
             if (duck > 0f) duckHeight = low;
@@ -164,7 +196,7 @@ namespace Rei
         {
             float least = float.MaxValue;
             int best = 0;
-            bool through = false;
+            bool through = false, stuck = false;
             for (int i = 0; i <= LiftSteps && i * LiftStep - Loyal < least; i++)
             {
                 Vector3 offset = Quaternion.Euler(turn.y + i * LiftStep, turn.x, 0f) * straight;
@@ -179,10 +211,11 @@ namespace Rei
                     else if (Physics.Linecast(eye, hero.transform.position + Vector3.up * 0.35f, 1 << Ground, QueryTriggerInteraction.Ignore)) cost += Edge;
                 }
                 else cost += room > FarEnough ? 12f : 30f + 60f * (1f - room);
-                if (cost < least) { least = cost; best = i; through = isBehind; }
+                if (cost < least) { least = cost; best = i; through = isBehind; stuck = !isOpen && !isBehind; }
             }
             chosen = best;
             isThrough = through;
+            isStuck = stuck;
             return best * LiftStep;
         }
 
@@ -205,7 +238,7 @@ namespace Rei
             Vector3 late = cam.transform.position - hero.transform.position;
             // But when it hangs close to the hero already, it may always leave.
             if (late.sqrMagnitude > 0.36f * offset.sqrMagnitude && late.sqrMagnitude < 4f * offset.sqrMagnitude && Free(Vector3.up * OverHead, late) < 1f) goal = Mathf.Min(goal, Free(body, late));
-            if (isThrough) goal = 1f;
+            if (isThrough || (isOutside && !isStuck)) goal = 1f; // on its way up something may be in between for a moment. It gets a hole
             wall = Mathf.MoveTowards(wall, goal < 1f ? 1f : 0f, Time.deltaTime / WallTime);
             free = Mathf.SmoothDamp(free, goal, ref freeSpeed, goal < free ? settings.wallIn : settings.wallOut);
             return Vector3.Lerp(body, offset, free);

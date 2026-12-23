@@ -382,13 +382,13 @@ public static partial class Map
         return go;
     }
 
-    static void Cloud(Transform parent, float x, float y, float z, float size, int seed)
+    static void Cloud(Transform parent, float x, float y, float z, float size, int seed, string mat = "Grey_Cloud")
     {
         var rnd = new System.Random(seed); var g = T("Cloud", parent, new Vector3(x, y, z), Quaternion.Euler(0f, R(rnd, 0f, 180f), 0f));
         for (int i = 0; i < 6; i++)
         {
             float s = size * (i == 0 ? 0.8f : R(rnd, 0.3f, 0.62f));
-            var p = Finish(ShapeGenerator.GenerateIcosahedron(PivotLocation.Center, 0.5f, 1), "Puff", g, i == 0 ? Vector3.zero : new Vector3(R(rnd, -0.62f, 0.62f) * size, R(rnd, -0.03f, 0.05f) * size, R(rnd, -0.36f, 0.36f) * size), Quaternion.identity, "Grey_Cloud", NoCollider);
+            var p = Finish(ShapeGenerator.GenerateIcosahedron(PivotLocation.Center, 0.5f, 1), "Puff", g, i == 0 ? Vector3.zero : new Vector3(R(rnd, -0.62f, 0.62f) * size, R(rnd, -0.03f, 0.05f) * size, R(rnd, -0.36f, 0.36f) * size), Quaternion.identity, mat, NoCollider);
             p.transform.localScale = new Vector3(s, s * 0.34f, s * 0.85f);
         }
     }

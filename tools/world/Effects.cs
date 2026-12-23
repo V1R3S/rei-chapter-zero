@@ -87,7 +87,7 @@ public static partial class Map
             }
             Lives(house, hero, UnityEngine.Object.FindAnyObjectByType<LightBrain>(FindObjectsInactive.Include));
             var top = chimneys.FirstOrDefault(c => { for (var p = c.parent; p; p = p.parent) if (p.name == house.name) return true; return false; }); if (!top) continue;
-            var smoke = Particles("Chimney smoke", house, house.InverseTransformPoint(top.position), "Air_Puff", false, 14, 1.5f, new Vector2(5f, 7f), new Vector2(1.1f, 1.7f), "#aba8ea", Curve(0f, 0.2f, 0.3f, 0.62f, 1f, 1f)); Fade(smoke, 0.34f); var drift = smoke.velocityOverLifetime; drift.enabled = true; drift.space = ParticleSystemSimulationSpace.World; drift.x = new ParticleSystem.MinMaxCurve(0.25f, 0.6f); drift.y = new ParticleSystem.MinMaxCurve(0.7f, 1f); drift.z = new ParticleSystem.MinMaxCurve(0f, 0.2f); fires++;
+            var smoke = Particles("Chimney smoke", house, house.InverseTransformPoint(top.position), "Air_Puff", false, 14, 1.5f, new Vector2(4f, 5.5f), new Vector2(0.6f, 1f), "#aba8ea", Curve(0f, 0.2f, 0.3f, 0.62f, 1f, 1f)); Fade(smoke, 0.26f); smoke.GetComponent<ParticleSystemRenderer>().maxParticleSize = 0.045f; /* of the picture: on the roofs you run right past it */ var drift = smoke.velocityOverLifetime; drift.enabled = true; drift.space = ParticleSystemSimulationSpace.World; drift.x = new ParticleSystem.MinMaxCurve(0.25f, 0.6f); drift.y = new ParticleSystem.MinMaxCurve(0.7f, 1f); drift.z = new ParticleSystem.MinMaxCurve(0f, 0.2f); fires++;
         }
 
         // Sparks rise where the warm air lifts you.

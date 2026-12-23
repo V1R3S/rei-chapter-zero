@@ -16,6 +16,7 @@ namespace Rei
         const float Freeze = 0.15f, FadeOut = 0.25f, FadeIn = 0.25f; // seconds. Together with the sign of who it was under two seconds
         const float NightTime = 2f; // seconds the night stays when it has won
         const int LightsAfterNight = 4;
+        const float OpeningBeam = 2.4f; // times brighter, so everybody sees who puts out the first light
 
         [SerializeField] RunState run;
         [SerializeField] HeroMove hero;
@@ -105,7 +106,7 @@ namespace Rei
         {
             Go(State.Opening);
             BusWokeUp?.Invoke();
-            giantsLight.LookOnlyAt(hut.position);
+            giantsLight.LookOnlyAt(hut.position, OpeningBeam);
             float start = Time.time;
             foreach (Renderer window in busWindows)
             {
@@ -215,7 +216,7 @@ namespace Rei
             isFalling = true;
             yield return veil.Fade(1f, FadeOut);
             hero.Teleport(back);
-            giantsLight.LookAway();
+            giantsLight.BeGone();
             isFalling = false;
             if (Now == State.Playing) yield return veil.Fade(0f, FadeIn);
         }
@@ -248,7 +249,7 @@ namespace Rei
             }
             yield return veil.ShowSign(by);
             giantsLight.NeedsHelp = follower.NeedsHelp = run.NeedsHelp;
-            giantsLight.LookAway();
+            giantsLight.BeGone();
             Hold(false);
             Go(State.Playing);
             yield return veil.Fade(0f, FadeIn);
@@ -276,7 +277,7 @@ namespace Rei
             giantsLight.IsHeld = false;
             giantsLight.IsBlind = true;
             giantsLight.LookOnlyAt(ending.LastPlace); // it has found somebody else
-            yield return ending.Play(() => canSkip && PressedAnything());
+            yield return ending.Play(() => canSkip && PressedAnything(), () => Show(places[0]));
             LastWasBest = Result.Save(Last);
             Go(State.End);
             yield return veil.Fade(0f, 0.5f);

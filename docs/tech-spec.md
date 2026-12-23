@@ -65,7 +65,7 @@ Checked in commit 65cd725.
 
 | Layer | What is on it | Rule |
 |---|---|---|
-| `Cover` | Every box that hides the hero | The three rays of the light test only this layer. Only these objects cast shadows |
+| `Cover` | Every box that hides the hero | The ray of the light tests only this layer. Only these objects cast shadows |
 | `Ground` | Ground, ledges, stairs, rock towers | You can stand on it. It does not hide you |
 | `Hero` | The hero | Never hit by its own rays |
 | `Zone` | Triggers: warm air, falls, gates, the feather | Triggers only |
@@ -130,8 +130,8 @@ Only the place you are in and the next one are active. A `Gate` switches them, m
 | State | Where it looks | Color | Changes when |
 |---|---|---|---|
 | Opening | At the empty hut, whose window dies after 1.6 s. It sees nobody | Pale green | After 3 s |
-| Search | From point to point in the part of the place where the hero is | Pale green, a soft hum | The hero is in the cone, at least one ray reaches it, and no grass or cloud hides it → Suspicious |
-| Suspicious | Stops. If the hero is gone, it comes back to the place where it saw something | Pale green, narrower, it trembles. Two notes | 0.2 s of light → Seen (times `Patience`: 5 in the first 41 m of the village, until it has passed near a hidden hero, see `LightBrain`). 0.8 s of nothing → Search |
+| Search | From point to point in the part of the place where the hero is | Pale green, a soft hum | The hero is in the cone, the ray reaches the ground under its feet (so dark ground is always safe), and no grass or cloud hides it → Suspicious |
+| Suspicious | Stops. If the hero is gone, it comes back to the place where it saw something | Pale green, narrower, it trembles. Two notes | 0.2 s of light → Seen (times `Patience`: 5 in the first 41 m of the village, until it has passed near a hidden hero, then 2 until the gate, see `LightBrain`). 0.8 s of nothing → Search |
 | Seen | Follows the hero at 5 m/s | Red, a rising tone | 0.5 s of light → Caught. Dark → Lost, but not before 0.5 s |
 | Lost | The last place, then 6 m on in the direction the hero ran, then up to two hiding places near it | The red breathes and fades. A falling tone | Light → Seen. After 2.5 s, or 1.5 s where something follows the hero → Search |
 | Away (after a catch) | The next look point, two ahead or more, that is at least 22 m from the catch. It cannot see anybody | Pale green | After 1.5 s → Search |
@@ -196,7 +196,7 @@ Only inside `#if DEBUG`. Never F5, F11, F12 or Ctrl, because the browser uses th
 
 - In `Test_Move`: `1` and `2` go back to the start without and with the glide.
 - In the game: `1` to `5` jump to the start of that place with the right powers, `6` to the last metres before the bus.
-- `9`: show the cone, the three rays, the look points, the last safe place and the trail of the follower.
+- `9`: show the cone, the ray, the look points, the last safe place and the trail of the follower.
 - `0`: nothing can catch you.
 - A small line of text shows place, lights, clock and frames per second.
 
@@ -209,7 +209,7 @@ Only inside `#if DEBUG`. Never F5, F11, F12 or Ctrl, because the browser uses th
 
 ## Automatic checks
 
-- **Level:** the menu command `Rei/Check Level` compares the scene with `level.json` (0.1 m) and tests every hiding place with the same three rays as the game, on the layer `Cover`.
+- **Level:** the menu command `Rei/Check Level` compares the scene with `level.json` (0.1 m) and tests every hiding place with rays to the legs, the middle and the head, on the layer `Cover`. That is stricter than the game, where only the ground under the feet counts.
 - **Smoke test:** in Play mode, go through the five places and into the bus with the test keys. The end screen must appear and the console must stay empty.
 - **Every change in the game:** `node tools/check.mjs game`.
 - **Tests in Play mode** (`tools/world/`): `Stuck.AtGate(5)` is caught at a closing gate, `Stuck.Again()` plays again and pauses, `See.Bus()` counts the bus windows you see right now, `Cost.Count()` counts what every place costs to draw. `clumsy1` to `clumsy5` play a place like somebody who never looks: also that player has to get through.

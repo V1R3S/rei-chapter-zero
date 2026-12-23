@@ -140,6 +140,9 @@ public static partial class Map
         Pot(-5.4f, 60f, 2.6f); Pot(5.5f, 60f, 2.6f); Sign("Bus sign at the gate", 3.9f, 60f, 4.6f, -8f); Barrel("Barrel at the gate", -13.8f, 60f, -0.6f);
         // The road once went on to the summit. A rock fall has buried it, so there is only one way: down.
         Hide(Box("Rockfall", blocks, new Vector3(0.4f, 61.8f, -13.4f), new Vector3(17f, 5f, 3.8f), "Grey_Rock", Cover)); Hide(Box("Rockfall, cart", blocks, new Vector3(-1.6f, 60.5f, -10.9f), new Vector3(2.6f, 1.2f, 1.6f), "Grey_Rock", Ground, Quaternion.Euler(0f, 24f, 0f))); Put("Rockfall", art, new Vector3(0.4f, 60f, -11.6f));
+        // Its first stones lie further down the street. You stop there, so the camera behind you always has room. Above them and in front of the rocks nobody climbs out.
+        foreach (var (x, z, s, n) in new[] { (-4.9f, -6.9f, 1.5f, 61), (-3.1f, -6.2f, 0.9f, 62), (-1.2f, -7.1f, 1.25f, 63), (0.9f, -6.4f, 0.75f, 64), (2.3f, -7.2f, 1.6f, 65), (4.3f, -6.5f, 1.05f, 66), (6f, -7.3f, 1.35f, 67) }) Boulder(x, 60f, z, s, n);
+        Unseen("Nobody goes back", blocks, new Vector3(-10f, 67f, -7.4f), new Vector3(70f, 16f, 0.5f), 2);
         Boulder(17f, 60f, -5f, 2.6f, 11); Boulder(19.6f, 60f, -3.4f, 1.5f, 12); Pine(18f, 60f, -9f, 1.6f); Pine(-13f, 60f, -9f, 1.4f);
     }
 
@@ -224,7 +227,7 @@ public static partial class Map
         // The waterfall drops from the summit into the crack.
         var w = T("Waterfall", art); Crag("Lip of the waterfall", blocks, -28.8f, 63f, 6.4f, 7f, 40f, 60.4f, 0.66f, 72, "Grey_Rock", Cover); 
         Curtain("Water", w, new Vector3(-26.9f, 60.3f, 63f), new Vector3(1f, 0f, 0.05f), 3.4f, 27f, 1.6f);
-        foreach (var (x, y, s) in new[] { (-14f, 36f, 13f), (2f, 35f, 15f), (18f, 36.5f, 13f), (34f, 35f, 15f) }) Cloud(w, x, y, 63.5f, s, (int)(x * 7f) + 900);
+        foreach (var (x, y, s) in new[] { (-14f, 36f, 13f), (2f, 35f, 15f), (18f, 36.5f, 13f), (34f, 35f, 15f) }) Cloud(w, x, y - 3f, 63.5f, s, (int)(x * 7f) + 900, "Grey_Mist_Deep"); // deep and dark: nothing down there may be lighter than the hero
     }
 
     static void LowerVillage()

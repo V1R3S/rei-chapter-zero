@@ -202,6 +202,13 @@ namespace Rei
             Go(LightState.Away);
         }
 
+        /// <summary>It does not travel there, it is there.</summary>
+        public void ArriveNow()
+        {
+            Aim = round.looks[look].point;
+            speed = Vector3.zero;
+        }
+
         /// <summary>Begins as far away from here as the round goes. For the first seconds of a game.</summary>
         public void StartFar(Vector3 from)
         {

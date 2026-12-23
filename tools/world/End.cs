@@ -66,13 +66,13 @@ public static partial class Map
 
         CinemachineCamera Eye(string name, Transform on, Vector3 at, Vector3 turn, float lens) { var c = T(name, on, at, Quaternion.Euler(turn)).gameObject.AddComponent<CinemachineCamera>(); c.Lens = LensSettings.Default; c.Lens.FieldOfView = lens; c.Lens.NearClipPlane = 0.1f; c.Lens.FarClipPlane = 1200f; c.Priority = 100; return c; }
         var back = Eye("Camera to the back window", bus, new Vector3(0.1f, 1.9f, -1.5f), new Vector3(-2.5f, 180f, 0f), 37f); var rows = Eye("Camera to the seats", bus, new Vector3(0f, 2.62f, 4.3f), new Vector3(16f, 180f, 0f), 50f);
-        // Over the shoulder of the giant: what it sees, the empty road, and the lights on the mountain
-        var last = Eye("Camera of the end", stage, new Vector3(15f, 47f, 596f), Vector3.zero, 30f); last.transform.LookAt(new Vector3(2f, 38f, 400f));
+        // Behind the result: the village where it began. The giant has left, its light searches far away.
+        var last = Eye("Camera of the end", stage, new Vector3(3.4f, 69.5f, -9f), Vector3.zero, 42f); last.transform.LookAt(new Vector3(-1.5f, 57f, 40f));
         foreach (var brain in UnityEngine.Object.FindObjectsByType<CinemachineBrain>()) { brain.DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Styles.Cut, 0f); EditorUtility.SetDirty(brain); }
         var ui = GameObject.Find("UI"); Set(ending, ("run", UnityEngine.Object.FindAnyObjectByType<RunState>()), ("veil", ui.GetComponent<Veil>()), ("stage", stage.gameObject), ("waitingBus", world.Find("Bus").gameObject), ("bus", bus), ("backWindow", back.gameObject), ("seatsView", rows.gameObject), ("endView", last.gameObject), ("guest", guest.gameObject), ("follower", UnityEngine.Object.FindAnyObjectByType<Follower>(FindObjectsInactive.Include)), ("lastPlace", T("Where the follower stands", root, new Vector3(-1.4f, 0f, 492f))));
         // Whoever told the old ending what to do must know the new one
         Set(UnityEngine.Object.FindAnyObjectByType<GameFlow>(), ("ending", ending)); Set(UnityEngine.Object.FindAnyObjectByType<Sounds>(), ("ending", ending));
-        var body = (Transform)new SerializedObject(UnityEngine.Object.FindAnyObjectByType<LightBrain>()).FindProperty("giant").objectReferenceValue; SetList(ending, "inTheWay", body.GetComponentsInChildren<MeshRenderer>(true).Where(r => r.name == "Body" || r.name == "Belly").Append(world.Find("Place_5_Road/Art/Tunnel under the giant/Dark in the tunnel").GetComponent<MeshRenderer>()));
+        var body = (Transform)new SerializedObject(UnityEngine.Object.FindAnyObjectByType<LightBrain>()).FindProperty("giant").objectReferenceValue; SetList(ending, "inTheWay", body.GetComponentsInChildren<MeshRenderer>(true).Where(r => r.name == "Giant" || r.name == "Belly").Append(world.Find("Place_5_Road/Art/Tunnel under the giant/Dark in the tunnel").GetComponent<MeshRenderer>()));
         SetList(ending, "way", way); SetList(ending, "seats", seats); SetList(ending, "people", people); stage.gameObject.SetActive(false);
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene); return $"the end is built: {stage.GetComponentsInChildren<MeshRenderer>(true).Length} things, {seats.Count} seats";
     }

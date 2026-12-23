@@ -24,12 +24,23 @@ namespace Rei
             size = transform.localScale;
             straight = transform.localRotation;
             wait = Random.Range(0f, 2f);
+            Hide();
+        }
+
+        void Hide()
+        {
+            up = speed = 0f;
+            transform.localScale = new Vector3(size.x, 0.001f, size.z);
         }
 
         void Update()
         {
             Vector3 toHero = hero.transform.position - transform.position;
-            if (toHero.sqrMagnitude > Seen * Seen) return;
+            if (toHero.sqrMagnitude > Seen * Seen)
+            {
+                if (up > 0f) Hide(); // nobody is left when the last picture shows the village again
+                return;
+            }
             bool isScared = giantsLight.State != LightState.Off && (giantsLight.Mind.Aim - transform.position).sqrMagnitude < Near * Near;
             wait = isScared ? Random.Range(1.2f, 3f) : wait - Time.deltaTime;
             float goal = isScared ? 0f : wait > 0.9f ? 0f : wait > 0f ? Peek : 1f;

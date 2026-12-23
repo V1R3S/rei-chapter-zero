@@ -42,7 +42,7 @@ public static class Player
         Action tick = () =>
         {
             if (InputState.currentUpdateType != InputUpdateType.Dynamic || Time.frameCount == last || done.Task.IsCompleted) return;
-            last = Time.frameCount; Film.Tick(clock); if (what == "falls") UnityEngine.Object.FindAnyObjectByType<LightBrain>().IsBlind = true; /* this one is about edges, not about the light */ if (flow && flow.IsPaused) { flow.SetPaused(false); log.AppendLine($"  {clock:0.0} s: the game paused because its window lost the mouse. Continued"); } clock += Dt; if (traced && Time.frameCount % 12 == 0 && clock > traceFrom && clock < traceFrom + 6f) log.AppendLine($"   t {clock:0.0} hero {Pos} way {traced.Mind.State} behind {traced.Mind.Behind:0.0} at {traced.Mind.Position} seen {traced.IsSeen} yaw {Camera.main.transform.eulerAngles.y:0}"); if (gates && clock >= nextGate && InGate()) { log.AppendLine($"   gate {gate:00}: hero {Pos}, camera {Camera.main.transform.position}{(InWall() ? " INSIDE A WALL" : "")}"); ScreenCapture.CaptureScreenshot($"../builds/check/gate-{gate++:00}.png"); nextGate = clock + 0.55f; } if (film >= 0 && clock >= film * 1.5f) { log.AppendLine($"   film {film:00}: hero {Pos}, camera {Camera.main.transform.position}"); ScreenCapture.CaptureScreenshot($"../builds/check/film{filmName}-{film++:00}.png"); }
+            last = Time.frameCount; Film.Tick(clock); if (what == "falls" || what.StartsWith("camera")) UnityEngine.Object.FindAnyObjectByType<LightBrain>().IsBlind = true; /* this one is about edges, not about the light */ if (flow && flow.IsPaused) { flow.SetPaused(false); log.AppendLine($"  {clock:0.0} s: the game paused because its window lost the mouse. Continued"); } clock += Dt; if (traced && Time.frameCount % 12 == 0 && clock > traceFrom && clock < traceFrom + 6f) log.AppendLine($"   t {clock:0.0} hero {Pos} way {traced.Mind.State} behind {traced.Mind.Behind:0.0} at {traced.Mind.Position} seen {traced.IsSeen} yaw {Camera.main.transform.eulerAngles.y:0}"); if (gates && clock >= nextGate && InGate()) { log.AppendLine($"   gate {gate:00}: hero {Pos}, camera {Camera.main.transform.position}{(InWall() ? " INSIDE A WALL" : "")}"); ScreenCapture.CaptureScreenshot($"../builds/check/gate-{gate++:00}.png"); nextGate = clock + 0.55f; } if (film >= 0 && clock >= film * 1.5f) { log.AppendLine($"   film {film:00}: hero {Pos}, camera {Camera.main.transform.position}"); ScreenCapture.CaptureScreenshot($"../builds/check/film{filmName}-{film++:00}.png"); }
             try
             {
                 while (true)
@@ -389,17 +389,17 @@ public static class Player
     {
         foreach (var (name, way) in part == "camera2" ? new[] { ("fast way", Map.FastWay) } : new[] { ("safe way", Map.SafeWay), ("forest way", Map.ForestWay) })
         {
-            var walk = Follow(name, way, true); int all = 0, near5 = 0, near3 = 0, away = 0, hidden = 0; var spots = new Dictionary<string, int>();
+            var walk = Follow(name, way, true); int cuts = 0; float dBefore = -1f; string where = ""; int all = 0, near5 = 0, near3 = 0, away = 0, hidden = 0; var spots = new Dictionary<string, int>();
             var st = new Stack<IEnumerator>(); st.Push(walk);
             while (st.Count > 0 && !failed)
             {
                 var top = st.Peek(); if (!top.MoveNext()) { st.Pop(); continue; } if (top.Current is IEnumerator inner) { st.Push(inner); continue; }
-                yield return null; var c = Camera.main; Vector3 mid = Pos + Vector3.up * 0.6f; float d = (c.transform.position - mid).magnitude; var v = c.WorldToViewportPoint(mid); all++;
+                yield return null; var c = Camera.main; Vector3 mid = Pos + Vector3.up * 0.6f; float d = (c.transform.position - mid).magnitude; if (dBefore > 0f && Mathf.Abs(d - dBefore) > 30f * Dt) { cuts++; if (cuts < 12) where += $" ({Pos.x:0},{Pos.z:0}) {dBefore:0.0}>{d:0.0}"; } dBefore = d; var v = c.WorldToViewportPoint(mid); all++;
                 if (d < 5f) { near5++; string k = $"({Mathf.Round(Pos.x / 4f) * 4:0},{Mathf.Round(Pos.z / 4f) * 4:0})"; spots[k] = spots.TryGetValue(k, out int n) ? n + 1 : 1; } if (d < 3f) near3++;
                 if (v.z < 0 || v.x < 0.02f || v.x > 0.98f || v.y < 0.02f || v.y > 0.98f) { away++; if (away % 6 == 1) log.AppendLine($"  out of the picture: hero {Pos} camera {c.transform.position} at {v.x:0.00}, {v.y:0.00}, {d:0.0} m"); }
                 if (Physics.Linecast(mid, c.transform.position, 1 | 256 | 512, QueryTriggerInteraction.Ignore)) hidden++;
             }
-            log.AppendLine($"camera on the {name}: closer than 5 m {100f * near5 / all:0}%, closer than 3 m {100f * near3 / all:0}%, hero out of the picture {100f * away / all:0.0}%, something in between {100f * hidden / all:0.0}%");
+            log.AppendLine($"camera on the {name}: closer than 5 m {100f * near5 / all:0}%, closer than 3 m {100f * near3 / all:0}%, hero out of the picture {100f * away / all:0.0}%, something in between {100f * hidden / all:0.0}%, cuts {cuts}{where}");
             log.AppendLine("  close at " + string.Join(" ", spots.OrderByDescending(p => p.Value).Take(8).Select(p => p.Key + " " + (p.Value * Dt).ToString("0.0") + "s")));
         }
     }

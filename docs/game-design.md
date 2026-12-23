@@ -106,7 +106,7 @@ Starting values. Tune them in the settings asset while playing, then correct the
 | Glide | Falls 1.6 m/s, flies 8 m/s | 5 m forward for every metre down |
 | Warm air | Columns with 2.5 m radius, lift you at 7 m/s | You need them in the gorge |
 | Light | A real cone, 3 to 4.5 m to each side. It falls flat, so the spot is about four times as long. Holds 0.3 to 0.8 s, then moves 12 to 18 m/s with a soft start and stop | It searches the part where you are |
-| Caught by the light | After 0.5 s in it. In the dark the counter empties twice as fast | In the first 0.2 s it is only suspicious: that is your warning. In the first part of the village both times are 5 times as long, until the light has once passed near you while you stood still in the dark |
+| Caught by the light | After 0.5 s in it. In the dark the counter empties twice as fast | In the first 0.2 s it is only suspicious: that is your warning. In the first part of the village both times are 5 times as long, until the light has once passed near you while you stood still in the dark. In the rest of the village they are twice as long. Only the ground under you counts: where it is dark you are safe, also when your ears look over the wall |
 | It has lost you | It looks where it saw you last, where you ran, and at two hiding places beside it. 2.5 s, with the follower 1.5 s | You can stay in the dark or double back |
 | Follower | 5 m/s, in the grass 3.75 m/s. Starts 15 m behind you, catches at 1.2 m | You can stand still for about 3 s |
 | Grass | Hides you when you are slower than 0.5 m/s. Islands of 5 to 7 m, 1.4 to 1.8 m high | Taller than you, so you see that it can hide you |

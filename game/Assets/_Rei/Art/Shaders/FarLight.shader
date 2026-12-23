@@ -23,19 +23,23 @@ Shader "Rei/FarLight"
             CBUFFER_START(UnityPerMaterial)
                 half4 _BaseColor;
             CBUFFER_END
+            float4 _ReiHero;
+            #include "SeeThrough.hlsl" // a pane goes with the wall it is in
 
             struct Attributes { float4 positionOS : POSITION; };
-            struct Varyings { float4 positionCS : SV_POSITION; };
+            struct Varyings { float4 positionCS : SV_POSITION; float3 positionWS : TEXCOORD0; };
 
             Varyings vert(Attributes input)
             {
                 Varyings output;
-                output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
+                output.positionWS = TransformObjectToWorld(input.positionOS.xyz);
+                output.positionCS = TransformWorldToHClip(output.positionWS);
                 return output;
             }
 
             half4 frag(Varyings input) : SV_Target
             {
+                SeeThrough(input.positionWS, input.positionCS);
                 return _BaseColor;
             }
             ENDHLSL
@@ -57,18 +61,23 @@ Shader "Rei/FarLight"
                 half4 _BaseColor;
             CBUFFER_END
 
+            float4 _ReiHero;
+            #include "SeeThrough.hlsl"
+
             struct Attributes { float4 positionOS : POSITION; };
-            struct Varyings { float4 positionCS : SV_POSITION; };
+            struct Varyings { float4 positionCS : SV_POSITION; float3 positionWS : TEXCOORD0; };
 
             Varyings vert(Attributes input)
             {
                 Varyings output;
-                output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
+                output.positionWS = TransformObjectToWorld(input.positionOS.xyz);
+                output.positionCS = TransformWorldToHClip(output.positionWS);
                 return output;
             }
 
             half4 frag(Varyings input) : SV_Target
             {
+                SeeThrough(input.positionWS, input.positionCS);
                 return 0;
             }
             ENDHLSL

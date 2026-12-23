@@ -16,6 +16,7 @@ namespace Rei
         const float WidthTime = 0.12f, ColorTime = 0.08f; // seconds, about
         const float HeadTurn = 0.4f;
         const float FirstPatience = 5f; // times longer until it is sure, in the first seconds of a game
+        const float VillagePatience = 2f; // the same for the rest of the first place
         const float PassesNear = 9f, LearnedAfter = 0.7f, FirstPart = 41f; // metres from the edge of the light, seconds, metres along the street
         const float PastTheGround = 1.04f; // the beam ends a little below the ground
 
@@ -51,6 +52,7 @@ namespace Rei
 
         MaterialPropertyBlock block;
         bool looksAtOnePoint, isNew;
+        float beamPower = 1f;
         float hiddenFor;
         Vector3 chaseEdge, chaseEnd;
         float chaseSpeed;
@@ -73,13 +75,15 @@ namespace Rei
             path = newPath;
             path.ReadPoints();
             looksAtOnePoint = false;
+            beamPower = 1f;
             Mind.Begin(path.At(hero.transform.position, false), path.HidingPlaces());
             if (isNew) Mind.StartFar(hero.transform.position);
         }
 
-        /// <summary>Looks at one point and sees nobody. For the opening.</summary>
-        public void LookOnlyAt(Vector3 point)
+        /// <summary>Looks at one point and sees nobody. For the opening and the ending. bright: times the normal beam.</summary>
+        public void LookOnlyAt(Vector3 point, float bright = 1f)
         {
+            beamPower = bright;
             var round = new LookRound { speed = path.parts[0].speed };
             round.looks.Add(new LookAt(point, 1f));
             Mind.Begin(round, path.HidingPlaces());
@@ -113,6 +117,15 @@ namespace Rei
             Mind.LookAway();
         }
 
+        /// <summary>The same while the picture is dark: when it opens again, the light is already somewhere else.</summary>
+        public void BeGone()
+        {
+            if (State == LightState.Off || State == LightState.Chase) return;
+            Mind.GoTo(path.At(hero.transform.position, false));
+            Mind.LookAway();
+            Mind.ArriveNow();
+        }
+
         /// <summary>Would the light see somebody here if it looked this way?</summary>
         public bool CouldSee(Vector3 feet) => CouldSee(feet, hero.Velocity);
         /// <summary>The same for somebody who stands still here.</summary>
@@ -138,7 +151,11 @@ namespace Rei
             Vector3 to = Mind.Aim - feet;
             // Only who stands still in the dark has understood. Running past a house by chance does not count.
             if (hero.Velocity.sqrMagnitude < 1f && !CouldSee(feet) && new Vector2(to.x, to.z).magnitude < HalfWidth + PassesNear) hiddenFor += Time.deltaTime;
-            if (hiddenFor > LearnedAfter || feet.z > FirstPart) IsNew = false;
+            if (hiddenFor > LearnedAfter || feet.z > FirstPart)
+            {
+                isNew = false;
+                Mind.Patience = VillagePatience;
+            }
         }
 
         void RunAfter()
@@ -180,8 +197,9 @@ namespace Rei
 
             beam.transform.SetPositionAndRotation(Lamp, spot.transform.rotation);
             beam.transform.localScale = new Vector3(HalfWidth, HalfWidth, far * PastTheGround);
-            block.SetColor(BaseColor, color);
+            block.SetColor(BaseColor, color * beamPower);
             beam.SetPropertyBlock(block);
+            block.SetColor(BaseColor, color);
             if (glass) glass.SetPropertyBlock(block);
 
             // The head looks straight out of the mountain (-z) when it is not turned. It follows the light only a part of the way.
