@@ -12,3 +12,4 @@
 | 2026-12-22 | The website looks like ink on paper, with one band of night | It carries our banner's lake and gold into something that looks handmade. It does not decide the game's look, which is gate 3 |
 | 2026-12-22 | Devlog entries live on the website, one per gate | `site/devlog/`. Readers can follow each step from 00 to 07 |
 | 2026-12-22 | Captures are reviewed by a separate agent before visible work counts as done | Whoever built it sees what they meant, not what is there |
+| 2026-12-23 | The trailer mixes short animations drawn in code by Fable 5.2 with real scenes from the game | A test scene showed it can do light and story well. The trailer animations are made new for our game, and labeled as concept footage as the jam asks |
