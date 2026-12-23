@@ -6,33 +6,7 @@ Made from the build guide on 2026-12-23. In these files "you" is Khaled. Inside 
 
 The first round judges only the build. So this comes last, but it must be ready.
 
-**The page, from top to bottom**
-
-1. The game itself, ready to play. The button speaks in our own voice.
-2. A banner from the real game that melts into the color of the page.
-3. Eight seconds of play without a cut.
-4. One sentence: what you do and what you can lose.
-5. Three short lines with our own arrow, like Raider Kid. On a phone the second line starts under the text, not under the arrow.
-6. Three blocks: one picture, one funny heading.
-7. Keys and languages.
-8. “Stuck?” with sentences from your real playtests, smallest hint first. The small hand-drawn map stays closed.
-9. Credits, the tools we used (Tripo and AI) and the license.
-
-**The trailer, 70 seconds**
-
-| Time | What we see | Label |
-|---|---|---|
-| 0 to 5 s | The valley at night. All windows are lit. No music yet | Gameplay |
-| 5 to 20 s | Run 1: hide, run, get caught once. A window dies | Gameplay |
-| 20 to 23 s | White lines on black: the giant opens its lamp | Concept |
-| 23 to 38 s | Glide, dash, faster cuts | Gameplay |
-| 38 to 42 s | A burst of full color: what the valley was before | Concept |
-| 42 to 52 s | The bridge. Then silence: the hero stops hiding and steps into the light | Gameplay |
-| 52 to 57 s | White lines again: what comes after Chapter Zero | Concept |
-| 57 to 60 s | Black and silent |  |
-| 60 to 70 s | Name and link, long enough to read twice |  |
-
-It follows Escaped Chasm: mostly real game, and three short drawn moments that break the style. Lines and flat shapes can be animated with code. A drawn character that acts cannot, so we leave that part of Dweller’s Empty Path.
+**Prepared on 2026-12-24, nothing is submitted:** the text of the page in `submission/itch-page.md`, the trailer in `media/trailer/plan.md`, screenshots in `media/screenshots/`.
 
 **What the jam wants**
 

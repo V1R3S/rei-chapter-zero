@@ -153,11 +153,14 @@ footer img { width: 60px; }
 .body li { padding: 4px 0; }
 .body li::marker { color: var(--violet); }
 .body figure { margin: 40px 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.pair figcaption { grid-column: 1 / -1; }
 .body figcaption { margin-top: 12px; font-size: 17px; color: var(--pencil); }
 .body .slot { margin: 48px 12px 0; }
 main > .strip { margin: 0 var(--edge); }
 
 @media (max-width: 820px) {
+  .pair { grid-template-columns: 1fr; gap: 12px 0; }
   body { font-size: 17px; }
   .bar { top: -20px; }
   .bar-in { height: 80px; }

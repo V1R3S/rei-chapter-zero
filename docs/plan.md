@@ -11,7 +11,7 @@
 - [ ] **2. [Grey-box](steps/2-grey-box.md):** fun with plain cubes
   - [ ] Cube test 1: moving. Built and measured, waiting for Khaled to play it
   - [ ] Cube test 2: the light. Built, measured and seen in a browser, waiting for Khaled and one person who does not know the game
-  - [ ] Cube test 3: what follows you. Built, waiting for five people (`docs/playtests/cubes-five-people.md`). Pass marks: 4 of 5 new players look back without being told, 3 of 5 start again by themselves
+  - [ ] Cube test 3: what follows you. Built, waiting for five people (`docs/playtests/five-people.md`). Pass marks: 4 of 5 new players look back without being told, 3 of 5 start again by themselves
   - [ ] The whole game in cubes: title, village, high grass, gorge, cave, road, bus, ending, end screen, pause. Built on 2026-12-23, a virtual player finishes it. Waiting for Khaled to play it
 - [ ] **3. [Style lock](steps/3-style-lock.md):** art bible and key image are done, waiting for Khaled to approve them
 - [ ] **4. [Beauty corner](steps/4-beauty-corner.md):** the village is finished, except for the sound (step 13), which Khaled brings
@@ -19,7 +19,7 @@
 - [ ] **6. [Polish](steps/6-polish.md):** visual review passed
 - [ ] **7. [Submission](steps/7-submission.md):** every checklist item uploaded and tested
 
-**Steps 4 to 7 and the trailer plan still describe the old valley** with four runs, three prizes, the dash and the ride. Their technical parts are still right. `docs/game-design.md` wins wherever they differ. Rewrite them when gate 2 is passed, because the cube tests may still change the game.
+Steps 3 to 7 and the trailer plan were rewritten on 2026-12-24 for the five places. The old valley with four runs is gone.
 
 ## Extras that lift the entry
 

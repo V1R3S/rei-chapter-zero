@@ -119,7 +119,7 @@ Do step 3 from docs/steps/2-grey-box.md. First make the Web quality level and pr
 
 ## Step 4. Cube test 3: what follows you
 
-**Built on 2026-12-23.** Alone in `Test_Follow.unity`, and in the game in the grass, the cave and on the road. The sheet for the five people is `docs/playtests/cubes-five-people.md`.
+**Built on 2026-12-23.** Alone in `Test_Follow.unity`, and in the game in the grass, the cave and on the road. The sheet for the five people is `docs/playtests/five-people.md`.
 
 Turning your back must feel like a risk.
 

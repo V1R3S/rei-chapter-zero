@@ -4,7 +4,7 @@ Made from the build guide on 2026-12-23. In these files "you" is Khaled. Inside 
 
 ## Step 8. Find and make the models
 
-Start with one corner: the first house, the hero and the light. Not the whole valley.
+**State 2026-12-24:** the corner is the village, and all its models are made by Claude in Blender (`tools/blender/`, list in `docs/assets-wanted.md`). The way below is for the models that Khaled wants to make in Tripo later. A Tripo model replaces ours when it has the same name and size.
 
 **Test this first.** Make one small rock with Smart Mesh in Tripo and try to export it. [Tripo’s fact sheet](https://www.tripo3d.ai/blog/tripo-fact-sheet-models-features-export-integrations) says that the free plan can export only H2.5 models. Our asset log says you have the free plan with jam credits. If the export is locked, use H2.5. Our script below brings those models down to a small size as well.
 
@@ -86,183 +86,62 @@ Good for stand-ins, grass and small things. The hero, the giant, the houses and 
 
 ## Step 9. Color
 
-One material and one tiny picture color the whole world.
+**Built on 2026-12-24.** One material and no pictures: the color sits on the corners of the models, and one shader paints them in four calm steps.
 
-The same corner in six stages (`art/references/guide-stage1.jpg` to `guide-stage6.jpg`, made as a test in a browser, with stand-ins):
+- **Orange means home, prize or way out.** Less than 5% of the picture.
+- **The hero is the lightest shape.**
+- **Dark is violet, never black.**
+- **The path is lighter than the ground, raised ground is green.** That is our arrow.
+- **Trees and rocks are quiet,** so nobody looks at them first.
 
-1. **Cubes** (Steps 2 to 5). The rules already work.
-2. **Shapes** (Step 8). Real models, still grey. Do you know every shape?
-3. **Colors** (Step 9). Flat colors without light. Every color has a job.
-4. **Light** (Step 10). All shadows come from the giant’s light. The windows glow.
-5. **Fog and sky** (Step 10). Far things get lighter, and the giant becomes huge.
-6. **Effects** (Steps 10 and 12). The beam, the glow, dust and a little contrast.
-
-**Claude Code**
-
-- One material for the world. It reads `palette.png`, a picture with one small square per color. Import it into `game/Assets/_Rei/Art/` with Filter Point, no compression and no mipmaps, or the colors bleed.
-- One shader for everything: three steps of light instead of a smooth gradient, a purple shadow color instead of black, a thin cool edge on the side of the giant, darker feet, and small random changes in brightness so nothing looks like plastic.
-- Four more materials, and no others: things that glow, water, the light cone, the sky.
-- To change a color everywhere, change one line in `art/palette.json` and run the script with `palette`.
-
-**Five color rules**
-
-- **Orange means home, prize or goal.** It covers less than 5% of the picture. Look at stage 6: the few windows are enough.
-- **The hero is the lightest shape** near the middle of the picture.
-- **Dark is purple, never black.** Near-black stays under a third of the picture.
-- **The path is a little lighter than the ground.** That is our arrow.
-- **Trees and rocks are as bright as the ground,** so nobody looks at them.
-
-Paste into Claude Code:
-
-```text
-Do step 9 from docs/steps/4-beauty-corner.md. One shared toon shader and one palette material for everything in the frame. Use the Unity plugin’s toon shading guide. Then run look-check and show me the grey version of the capture too.
-```
-
-**Details for Claude Code**
-
-- Write one URP shader by hand, `Rei/Toon`. The toon recipe in the Unity plugin only covers the main light. **Our strongest light is an additional light**, so the shader needs the keywords `_ADDITIONAL_LIGHTS` and `_ADDITIONAL_LIGHT_SHADOWS`, and `GetAdditionalLight(i, positionWS, shadowMask)` to receive its shadows.
-- Light steps for the start: 0.27, 0.59, 0.84 and 1 of the light. Edge light: fresnel to the power of 2.6, only on faces that look up or towards the giant, color (0.62, 0.66, 1).
-- Bright areas lose color, like film: `m = max(r, g, b); color = lerp(color, m * lightColor, saturate((m - 0.55) * 0.7))`.
-- Feet: up to 30% darker in the lowest half metre. Random brightness: world-space noise, 10%.
-- Windows, prizes and the lamp use an unlit material with a value above 1, so only they pass the bloom threshold.
+To change a color everywhere: models in `art/palette.json` and `tools/blender/kit.py`, ground and walls in `tools/world/Paints.cs`. Then run `tools/world/all.sh`.
 
 **Done when**
 
-- [ ] No object uses Unity’s default material.
-- [ ] In the grey version you still find the hero first.
+- [x] No object uses Unity’s default material.
+- [x] In the grey version you still find the hero first (looked at in `builds/check/`, not in a test with people).
 
 ## Step 10. Light, fog and sky
 
-Light before more models. This is where cheap turns into beautiful.
+**Built on 2026-12-24** in `tools/world/Night.cs`, always in this order: sky, light from everywhere, moon, the giant’s light, windows, fog, mountains, the visible beam, and the last touches.
 
-Always in this order. Look at the picture after every line, and compare it with the stages above.
-
-| Order | What | Start with |
-|---|---|---|
-| 1 | Sky | A gradient: dark violet above, light violet at the horizon, small stars only high up |
-| 2 | Light from everywhere | Gradient: cool violet from above, warm purple from below. Shadows stay alive |
-| 3 | Moon | One directional light from the left, pale violet, intensity about 1, no shadows |
-| 4 | The giant’s light | The spot light from step 3. The only shadows in the game |
-| 5 | Windows | A glowing material and a soft orange patch on the ground. Not real lights: two real ones near the hero are enough |
-| 6 | Fog | The color of the horizon. Starts at 20 m, strong at 130 m, thicker near the ground |
-| 7 | Mountains | Three flat layers, each one lighter than the one in front |
-| 8 | The visible beam | A cone mesh with soft edges, added on top. Slow streaks and dust inside |
-| 9 | Last touches | Bloom 0.3 with threshold 1.1, vignette 0.2, saturation +8, contrast +5, tonemapping Neutral |
-
+- **Only the giant’s light throws hard shadows.** A dark patch must mean "here you are safe".
 - **The giant stays darker than the fog behind it.** Otherwise it disappears.
-- **Dark shapes in front, light behind.** This gives depth for free.
-- **Shadows get shorter near the giant,** because its light comes from above. So the last hiding places need roofs, not walls. The game gets harder by itself.
-
-**One test from A Short Hike.** When the corner is lit, make a second version with a pixel filter: the 3D picture is drawn small and made big again without smoothing. Compare the two captures next to each other, and again as small as a thumbnail. You decide, and the answer goes into `docs/decisions.md`.
-
-Paste into Claude Code:
-
-```text
-Do step 10 from docs/steps/4-beauty-corner.md, one line of the table at a time, with a capture after each line. Compare every capture with the key image and tell me which line changed the most. At the end show me the same frame with and without the pixel filter.
-```
-
-**Details for Claude Code**
-
-- Colors in the test picture: sky top `#171038`, sky low `#7352a8`, horizon `#b083c9`; light from everywhere `#8d86ff` from above and `#3b2a6e` from below; moon `#a9a4ff`; fog near `#3a2a78`, far `#8a68c0`; the light `#d2fbe8`, red `#ff4d6d`; windows `#ffb347` with a centre of `#ffdc9a`.
-- Fog in the shader: `f = 1 - exp(-pow(distance * 0.0098, 1.45))`, plus up to 0.42 near the ground for things more than 16 m away, never above 0.93. The giant takes only 40% of it, so it stays dark.
-- The volume does nothing until Post Processing is on at the camera and HDR is on in `Web_RPAsset`. Check both first.
-- The visible beam is a cone mesh, additive, without depth writing. Fade it at the lower end and where the camera is inside it.
-- Window light on the ground is a soft sprite. At most two real point lights, near the hero, without shadows.
-- Pixel filter test: copy `Web_RPAsset` to `WebPixel_RPAsset`, set Render Scale to 0.4, Upscaling Filter to Nearest-Neighbor and MSAA off. Capture the same frame with both assets.
-- Unity’s issue tracker says that in Unity 6.4 to 6.6 the Nearest-Neighbor filter can be ignored, and the picture is then blurry instead of pixelated. If your capture is blurry, do it by hand: the camera draws into a small RenderTexture with Filter Mode Point, and a full-screen picture shows that texture.
-- The menus must stay sharp, so draw them after the upscaling: check that. If the hero is smaller than 24 pixels at 1280 x 720, raise the scale. Do not keep both versions in the build.
+- **Tone mapping is off.** The project had it on without saying so, and it washed out every color.
+- **No pixel filter.** Khaled’s pictures are smooth, and small letters and far windows would suffer.
 
 **Done when**
 
-- [ ] The corner looks like the key image. Every line of look-check is 3 or more.
-- [ ] You chose: pixel filter or not.
-
-**If it does not work**
-
-- Everything is dark mud: more light from everywhere, not a stronger moon.
-- It glows like a disco: only windows, prizes and the lamp may be brighter than 1.1.
-- The picture is flat: more fog between near and far, darker shapes in front.
+- [x] The corner looks like the key image and close to Khaled’s concept picture (compared side by side).
+- [ ] Khaled says yes to it. **Waiting for Khaled**
 
 ## Step 11. Animation
 
-We move simple shapes with code. No skeleton, no fingers, no walking giant.
+**Built on 2026-12-24.** Simple shapes moved by code, without a skeleton: `HeroLook.cs`, `Follower.cs`, `Breath.cs`, `Flicker.cs`.
 
-Poses of the stand-in hero: `art/references/guide-poses.jpg`.
+| Hero | What it does |
+|---|---|
+| Idle | Breathes, the ears follow a little late |
+| Run | Small hops, leans forward and into turns |
+| Jump | Presses down, stretches, lands on its belly |
+| Glide | The ears open like wings, the body tilts |
+| Hide | Ducks when the light is near |
+| Seen | Shakes |
 
-| Hero | What it does | Numbers |
-|---|---|---|
-| Idle | Breathes. Loose parts, like the ears here, follow a little later | 2% taller and smaller, once in 2 s. Loose parts 0.08 s late |
-| Run | Small hops, leans forward and into turns | 0.06 m high, 3 hops per second, 9° forward, 5° in turns |
-| Jump | Presses down, then stretches | 0.05 s at 90%, then 115% on the way up |
-| Glide | Wings open, the body tilts | Open in 0.15 s, up to 15° in turns, a small flutter |
-| Dash | Stretches along the way | 130% for 0.2 s, camera 6° wider |
-| Land | Squash, then a little too tall, then normal | 75% for 0.1 s, back in 0.15 s |
-| Hide | Ducks when the light is near. Loose parts lie flat | 80% |
-| Seen | Shakes | 3°, very fast |
-| Prize | Spins once, the new part pops out | 0.5 s, the part grows to 110% and settles |
-
-| World | What it does | Numbers |
-|---|---|---|
-| Giant | Breathes. The head turns, and the light follows it | 1% once in 6 s. The head starts 0.1 s earlier and goes 2° too far |
-| Lamp | The opening gets smaller when it sees you | To 80% in 0.2 s |
-| House goes dark | The window flickers three times and dies, then a puff of smoke | 0.4 s |
-| Lit houses | Smoke from the chimney, windows move a little | 5% brightness, each house with its own start |
-| Trees and grass | Sway. Grass bends when the hero passes | 3 cm at the top |
-| Prizes | Float and turn | 0.1 m, 40° per second |
-
-- **Nothing starts or stops at full speed.** Every movement gets a soft start and a soft end.
-- **Three beats:** get ready, do it, settle.
-- **If your hero is a person with arms and legs,** you need a skeleton: Tripo can add one, and Mixamo has the movements. It costs much more time and is the weakest side of AI models. My advice is no.
-
-Paste into Claude Code:
-
-```text
-Do step 11 from docs/steps/4-beauty-corner.md. All movement by code, with every number in one settings asset. Record a clip of each hero movement so I can judge it without playing.
-```
-
-**Details for Claude Code**
-
-- Move child objects of the hero, never the object with the CharacterController. No Animator and no tween package: one small `Ease` helper as described in the plugin’s game feel guide.
-- Sway of trees and grass is in the vertex part of `Rei/Toon`, with a phase from the world position.
-- The giant’s head and the spot light share one target. The head leads by 0.1 s.
+The world moves too: sails, washing, clouds, smoke, water, grass, the head and the breath of the giant. The follower never moves while you look, but it stands in another pose when you look again.
 
 **Done when**
 
-- [ ] The hero feels alive when you do not touch anything.
-- [ ] With the sound off you can see every action.
+- [x] The hero moves when you do not touch anything.
+- [ ] With the sound off a person can tell what every action was. **Waiting for players**
 
 ## Step 12. Effects
 
-Few, big and short. Every effect tells the player something.
-
-| When | What we see | Numbers |
-|---|---|---|
-| Landing | A ring of dust in the color of the ground | 6 puffs, 0.3 s |
-| Gliding | Two thin lines from the wing tips | 0.4 s long |
-| Dash | Five streaks and a stretched hero | 0.2 s |
-| In the beam | Dust that floats slowly | 40 specks, always |
-| Warm air | Orange sparks that rise | 20 per second |
-| Prize | A ring and a burst | 12 pieces, 0.5 s |
-| House goes dark | Smoke and eight falling embers | 0.8 s |
-| The ending | One light rises from every house you saved | One after the other, 0.25 s apart |
-
-- Only colors from the palette. A white default square is a mistake.
-- Every effect is reused, never created new while playing. Otherwise the browser stutters.
-- One strong glow per picture. Five glows are soup.
-
-Paste into Claude Code:
-
-```text
-Do step 12 from docs/steps/4-beauty-corner.md with Unity’s Particle System, because VFX Graph does not work in our web version. Show me one capture per effect from the real game camera.
-```
-
-**Details for Claude Code**
-
-- Particle System with one shared soft sprite and the glow material. Reuse with `Emit()`. Set Surface Type to Transparent, or the sprites are squares.
+**Built on 2026-12-24.** Dust at the feet, a ring when you land, air along the ears, the beam with dust in it, a window that dies with a puff, an eye that closes when you are caught, and a sign that shows who caught you. Few particles, all in our colors.
 
 **Done when**
 
-- [ ] You can turn the sound off and still understand what happened.
+- [ ] A person turns the sound off and still understands what happened. **Waiting for players**
 
 ## Step 13. Sound and music
 
@@ -431,44 +310,20 @@ Do step 13 from docs/steps/4-beauty-corner.md. Start with placeholder sounds mad
 
 ## Step 14. Does it run in a browser?
 
-Test the corner on a normal laptop before you build the other nine tenths.
+**Measured on 2026-12-24** with `node tools/check.mjs web` and `node tools/browser-check.mjs`:
 
-| Limit | Good | Stop and fix |
-|---|---|---|
-| Download | Under 30 MB | 60 MB. The jam allows 100 |
-| Frames per second on a laptop without a graphics card | 60 | Under 30 |
-| Triangles in view | Under 300,000 | 500,000 |
-| Materials | 5 | More than 8 |
-| Lights with shadows | 1 | 2 |
+| Limit | Good | Stop and fix | Now |
+|---|---|---|---|
+| Download | Under 30 MB | 60 MB. The jam allows 100 | 27.9 MB |
+| Pictures per second, processor 4 times slower | 60 | Under 30 | 105 |
+| Lights with shadows | 1 | 2 | 1 |
+| Laptop without a graphics card | 60 | Under 30 | **Not tested** |
 
-| Web setting in Unity | Value |
-|---|---|
-| Compression Format | Brotli. If the page of the jam cannot start the game, turn on Decompression Fallback |
-| Managed Stripping Level | High |
-| Code Optimization | Disk Size with LTO |
-| Enable Exceptions | Explicitly Thrown while we test, None for the last build |
-| Data Caching | On |
-| Target frame rate and VSync | -1 and 0. The browser sets the speed |
-| Render scale in the Web quality level | 1.0, then 0.8 if it is slow |
-
-**You**
-
-- Your PC hides problems. Borrow a normal laptop, or ask someone in the Discord for a screen recording with the frame rate.
-- When this corner looks finished, submit an early version. The wishlist count on January 15, 7:59 PM is worth it.
-
-Paste into Claude Code:
-
-```text
-Do step 14 from docs/steps/4-beauty-corner.md. Apply the web settings, build, open the build in a browser and give me a table: size, frames per second, triangles, draw calls, and the three biggest files.
-```
-
-**Details for Claude Code**
-
-- Follow the Unity plugin’s optimize-web guide and its script. Read the values back from disk after saving.
-- `node tools/serve-web-build.mjs` serves `builds/web` on this computer.
 - itch.io takes a ZIP with `index.html` at the top level, at most 1,000 files, and Brotli files that end in `.br`.
-- Compile shaders and create all effects during the title screen, so the first dash does not stutter.
+- For the very last build set Enable Exceptions to None, but only after a full run without any exception.
+- **Khaled:** your PC hides problems. Borrow a normal laptop, or ask someone in the Discord for a screen recording with the frame rate.
 
 **Done when**
 
-- [ ] The corner matches the key image and runs smoothly on the laptop. Only then do we build more.
+- [x] The corner runs smoothly in a browser on this computer.
+- [ ] The same on an ordinary laptop. **Waiting for Khaled**

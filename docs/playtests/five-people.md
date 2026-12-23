@@ -1,12 +1,12 @@
-# Playtest: five people, the whole game in cubes
+# Playtest: five people, the whole game
 
-For cube tests 2 and 3 in `docs/steps/2-grey-box.md`. Everything is still cubes. We test if it is exciting, not if it is pretty.
+For cube tests 2 and 3 in `docs/steps/2-grey-box.md` and for step 18 in `docs/steps/6-polish.md`. **Nobody has done this test yet.** It was written for the cubes and now fits the finished look.
 
 ## Before you start
 
 - Five people who have never seen the game. No names in this file: write player 1 to 5.
 - Headphones on. You cannot see both dangers, so without sound the test is worth nothing.
-- Say only this: “It is made of cubes. Get to the bus. Think aloud if you like.” Do not explain the light, the thing behind them or the grass.
+- Say only this: “Get to the bus. Think aloud if you like.” Do not explain the light, the thing behind them or the grass.
 - Watch the screen and say nothing, also when they are stuck. Stop after ten minutes.
 
 ## What you write down

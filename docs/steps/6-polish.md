@@ -1,39 +1,31 @@
 # Gate 6: Polish
 
-Made from the build guide on 2026-12-23. In these files "you" is Khaled. Inside a prompt "I" is Khaled too, everywhere else "I" is Claude in chat, who wrote the guide. The numbers are in `docs/game-design.md`. Check settings against the real project before you change them: if this file is wrong, say so and correct it here. When the gate is passed, write one devlog entry from `docs/devlog/000-template.md`.
+Rewritten on 2026-12-24 for the game with five places. "You" is Khaled.
 
 ## Step 17. Make every action feel good
 
-Everything you do gets an answer you can see and hear within 0.1 s.
+Everything you do gets an answer you can see within 0.1 s. The sounds follow in step 13.
 
-| Action | See | Hear | Camera |
-|---|---|---|---|
-| Land after a long fall | Squash, dust ring | Deep thump | 2 cm down, 0.1 s |
-| Dash | Streaks, stretch | Whoosh | 6° wider, back in 0.2 s |
-| Hidden just in time | The hero ducks, the light passes over you | Everything goes quiet for a moment | Still |
-| The light sees you | Red, the hero shakes | Rising tone | 3% closer |
-| Caught | Everything stops for 0.1 s, the house dies | Hit, glass | One short shake |
-| Prize | Burst, big 0 | Three notes | Pulls back, then flies |
-| Into the light in run 4 | The red turns gold | The melody starts | Turns around once |
+| Action | See | Camera |
+|---|---|---|
+| Throw yourself | A stretch, dust behind you | A little wider |
+| Land after a long fall | Squash, dust ring | 2 cm down, 0.1 s |
+| Glide | The ears open, lines of air | Follows softly |
+| Hidden | The hero ducks and gets darker, the light passes over you | Still |
+| The light sees you | Red light, the hero shakes | A little closer |
+| Caught | An eye closes around you. A sign shows who it was, and a window goes dark | Still |
+| The feather | It bursts, and the ears open for the first time | Pulls back |
+| The bus | You throw yourself in, the door closes, it drives | Goes to the seats |
 
-Make it strong first, then take half away. Shake and flashes can be switched off.
-
-Paste into Claude Code:
-
-```text
-Do step 17 from docs/steps/6-polish.md, one line of the table at a time. Record a clip before and after each change so I can compare them.
-```
-
-**Details for Claude Code**
-
-- Shake only through Cinemachine Impulse. Freeze only through one time manager, with 50 to 100 ms of real time.
-- Everything listens to events of `RunState`. No gameplay script calls an effect or a sound directly.
+Make it strong first, then take half away. Shake and flashes can be switched off in the pause menu.
 
 **Done when**
 
-- [ ] You smile at least once in every run, even after the fiftieth time.
+- [ ] You smile at least once in every run, even after the fiftieth time. **Waiting for Khaled**
 
 ## Step 18. Let strangers play
+
+**Prepared, not done.** Nobody except the virtual player has played the finished game yet. The sheet to print or copy: `docs/playtests/five-people.md`.
 
 You cannot see your own game any more. They can.
 
@@ -52,7 +44,7 @@ You cannot see your own game any more. They can.
 
 **Done when**
 
-- [ ] All four marks are green in one round of five people.
+- [ ] All four marks are green in one round of five people. **Waiting for Khaled and five people**
 
 ## Step 19. The final build
 
