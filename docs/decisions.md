@@ -27,8 +27,48 @@
 | 2026-12-23 | The game is fully 3D. Hero and giant are 3D models, never 2D drawings | Khaled’s first rule. A flat picture also throws a wrong shadow in a game about shadows |
 | 2026-12-23 | No keys and no locked gate | A key hunt would lose the rule from RE:RUN that every prize sends you back |
 | 2026-12-23 | The six story answers are proposals until gate 3 | Khaled chose to keep the cubes and to test before he decides |
-| 2026-12-23 | Working title: Lampshy | Khaled asked for an invented name from two words. Two searches found no game with this name. Final at gate 7 |
+| 2026-12-23 | Working title: Lampshy (replaced, see the line about the name Don't Look Away) | Khaled asked for an invented name from two words. Two searches found no game with this name. Final at gate 7 |
 | 2026-12-23 | A pixel filter gets one test in step 10 | A Short Hike does it and it is one setting. Khaled decides from two captures |
 | 2026-12-23 | Footprints from earlier runs are optional and the first thing to cut | From Moss Moss: your path stays visible |
 | 2026-12-23 | Prizes wake in order, and the giant’s side of the gap is a wall with one opening | Without them a glide could skip the bridge |
 | 2026-12-23 | The map and the light live in `tools/level-check/level.mjs` | One source for the check, the cubes and the documents |
+| 2026-12-23 | Cinemachine 6.6.0 and ProBuilder 6.1.4 are in the project | Agreed in the plan of step 2. In this Editor Cinemachine 3 has the version number of the Editor |
+| 2026-12-23 | The mouse turns the view all the way around, a little behind the hand, with a narrow lens. W runs where you look | Replaces “the camera always looks towards the giant”. Khaled played the room and wanted it cinematic and scary. The price: the game needs a mouse or a right stick, and near the giant you must look up to see the lamp |
+| 2026-12-23 | No dash | Khaled finds it unnecessary and does not want many mechanics. It is gone from the code |
+| 2026-12-23 | A jump with a direction is a throw: far, hard to steer, and you land on your belly | Khaled: “I want the jump to be like throwing yourself”. Without a direction it stays a normal jump, because ledges need it |
+| 2026-12-23 | One map with five connected places, from the village on the mountain down to a bus. Nobody is thrown back to the start | Khaled’s new direction. Replaces the valley you play four times, the three prizes, the bridge and the ride in the light. |
+| 2026-12-23 | Something follows you and stands still only while you look at it | Khaled chose it. It gives looking back a reason and makes hiding for ever impossible. The idea itself is known from the Weeping Angels, the mix with the light is ours |
+| 2026-12-23 | Every place hides you in another way: behind, inside, in a cloud, not at all, beside something that moves | Khaled: every place must be totally different. This is how they also play differently, without a new button |
+| 2026-12-23 | The giant never walks, but behind every gate it sits somewhere else | One giant is enough for 500 m, the light needs a range of only 200 m, and it is scarier than walking |
+| 2026-12-23 | The eight houses stay the score. You see them on the mountain when you look back | Keeps “losing means losing the city” although the village is only the first place |
+| 2026-12-23 | One ground texture for each place, plus the shared palette for all models | Changes “one material for all models”. Khaled wants different textures in every place |
+| 2026-12-23 | Build order in cubes: village, road, cave, gorge, high grass | With the village and the road the game has a start and an end early, so it can be tested as a whole |
+| 2026-12-23 | All five places stay, as rich as possible, with no limit on models. Khaled brings models, Claude builds simple ones in Blender | Khaled’s decision. Replaces a limit of 6 models for each place that Claude had proposed. What stays: the download under 60 MB and smooth in a browser |
+| 2026-12-23 | Rich means more to see and two ways through every place, not more rules | Khaled wants rich places and few mechanics |
+| 2026-12-23 | The bus stands across the road | You see its warm windows and the open door from the front, and it can still drive away from you |
+| 2026-12-23 | The map is described in words, ChatGPT makes the pictures | Khaled did not like the drawing made in code |
+| 2026-12-23 | The village is steeper (60 to 52) and the lamp stands at x 40 instead of 0 | Otherwise houses, slope and giant hide the bus. Alternative: move the road and the bus far to the right |
+| 2026-12-23 | A leaning wall is never ground. After a fall the hero comes back only to a place with ground on all sides | A random test player hung at crooked walls and fell again and again from narrow edges |
+| 2026-12-23 | Collections before single models, and Tripo for the big ones: rabbit, giant, follower, bus, stone hand | One style, and the credits go where the player looks. List: `docs/assets-wanted.md` |
+| 2026-12-23 | The village is rebuilt: four times the ground, still eight houses, a big open market, a ravine, a forest on the right | Khaled: too crowded, too easy to hide, only houses. The lamp cannot reach 22% of the ground instead of 39% |
+| 2026-12-23 | The summit stands behind the village, clouds lie below it, and nearly all other tops are lower than the player | Khaled: it does not look like a mountain. High mountains all around had made it look like a valley |
+| 2026-12-23 | The bridge has a gap, so the safe way needs one throw | Everybody learns the throw in the first place. Alternative: a whole bridge and no lesson |
+| 2026-12-23 | The lamp of the village stands higher and further away: (48, 104, 176) | Shorter shadows, and it stays in the picture up to the market. Price: the light needs a range of 200 m instead of 160 |
+| 2026-12-23 | Five skills from other people and six of our own for hiding, enemies, difficulty, scenery, look and playtests | Khaled asked for them. Only what fits Unity and is not there twice. Sources: `.claude/skills/SOURCES.md` |
+| 2026-12-23 | Direction, play, quality and the loop “play, look, fix, play again” stand in `AGENTS.md`, and `CLAUDE.md` loads it | Khaled asked for them in `CLAUDE.md`. This way Codex reads the same rules and nothing stands there twice |
+| 2026-12-23 | The light can get suspicious, and it remembers where it lost you | Khaled said yes to both. A glimpse makes it stop and look, and after it has lost you it searches the last place, your direction and the hiding places beside it. Dark stays safe |
+| 2026-12-23 | The light of the village reaches 3.4 m to each side instead of 4 | It falls flat on the ground, so the bright spot is about four times as long as it is wide. With 4 m it lit the start |
+| 2026-12-23 | The bright spot covers the violet of the ground instead of adding to it | Pale green on violet became blue, and then the color says nothing any more |
+| 2026-12-23 | The music is a creepy lullaby, and the cave has none | Khaled wants goosebumps. In the cave you must hear the steps behind you, and after the silence the full music on the road feels bigger |
+| 2026-12-23 | What follows you stops only when the figure looks at it, not when it is somewhere in the picture | The camera is behind the hero, so it saw the follower all the time and it never moved. The eyes of the hero count too, because a hay ball can stand in front of the camera |
+| 2026-12-23 | The light turns to the next part of a place only while you are hidden | It changed its points in the middle of the road and caught a careful player 23 times. Nobody could have seen that coming |
+| 2026-12-23 | In the high grass the follower walks at three quarters of its speed | You meet it there for the first time, together with the light. Learn it first, then full speed in the cave |
+| 2026-12-23 | The left half of the last terrace has slid into the gorge | Otherwise the shadow of the mill itself covers the whole way, and nobody needs the turning shadows of the sails |
+| 2026-12-23 | The bus drives through a tunnel under the giant, between its feet | On the ground it drove through the belly of the sitting giant |
+| 2026-12-23 | Inside the mountain there is no moon, only small lights without shadows | The mushrooms and crystals make the picture there. Real lights would cost too much in a browser |
+| 2026-12-24 | The game is called Don't Look Away. The title and the pause show Khaled's logo as a picture, not typed text | Khaled’s decision. Replaces the working title Lampshy. The team name Rei stays |
+| 2026-12-24 | After three catches in one place the light also begins its rounds far from where it saw you last | A test player who ran off at once was caught 19 times at the same spot, because the light always came back at the same moment. Slower alone did not help |
+| 2026-12-24 | High grass counts as a safe place to wake up, also when you ran through it | You wake up standing, and standing in the grass you are hidden. Before, a catch in the grass threw you back up to 54 m |
+| 2026-12-24 | Nobody can be caught while a gate closes | You woke up on the wrong side of the door, once even without a way out |
+| 2026-12-24 | Small parts are put together into few meshes while the game is built | With the processor made four times slower the browser shows about 100 pictures per second instead of 38. The scene in the Editor stays as it is |
+| 2026-12-24 | The lanterns in the bus really shine | The more lights you save, the warmer the ride home. It says the same as the score |

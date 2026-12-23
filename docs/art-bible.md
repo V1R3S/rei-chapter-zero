@@ -8,7 +8,7 @@ Every choice needs a "because". The reason helps more than the rule when a new s
 - **Light story:** A violet night, warm orange only where someone lives, and one pale green light that turns red when it sees you, because the player must know home from danger at once
 - **Shapes:** Round, chunky, a little crooked, because thin parts break in Tripo and disappear in a small picture
 - **Materials:** Matte, three steps of light, because shiny surfaces look like plastic in a browser
-- **Camera:** Behind and above the hero, always towards the giant, because the goal must stay in the picture
+- **Camera:** Behind and a little above the hero, with a narrow lens, slow and heavy like in a film. The mouse turns it all the way around, because looking back is part of the game
 - **Movement:** Light and a little bouncy, floating when gliding, because gliding is the reward
 - **Sound:** Small soft sounds and one deep danger sound, never arcade beeps, because the night should feel quiet
 - **Text:** `TODO-FILL` with the key image. Idea: Baloo Bhaijaan 2 (English, Arabic) and ZCOOL KuaiLe (Chinese)

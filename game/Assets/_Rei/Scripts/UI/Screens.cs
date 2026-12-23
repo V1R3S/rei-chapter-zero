@@ -1,0 +1,130 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+
+namespace Rei
+{
+    /// <summary>
+    /// Title, pause, the night that has won, the end, and the small clock. It only shows what GameFlow and RunState say.
+    /// How everything looks is in Screens.uss.
+    /// </summary>
+    [RequireComponent(typeof(UIDocument))]
+    public class Screens : MonoBehaviour
+    {
+        [SerializeField] GameFlow flow;
+        [SerializeField] RunState run;
+        [SerializeField] StyleSheet style;
+
+        VisualElement title, pause, night, end, windows;
+        Label clock, saved, time, best;
+        Button goOn, again;
+
+        void OnEnable()
+        {
+            VisualElement root = GetComponent<UIDocument>().rootVisualElement;
+            root.styleSheets.Add(style);
+
+            clock = Text(root, "", "clock");
+            title = Screen(root, "title");
+            Add(title, new VisualElement { pickingMode = PickingMode.Ignore }, "logo");
+            Text(title, Texts.Start, "start");
+
+            pause = Screen(root, "pause");
+            Add(pause, new VisualElement { pickingMode = PickingMode.Ignore }, "logo").AddToClassList("logo--small");
+            VisualElement panel = Add(pause, new VisualElement(), "panel");
+            Text(panel, Texts.Paused, "headline");
+            goOn = Press(panel, Texts.Continue, () => flow.SetPaused(false));
+            Press(panel, Texts.StartAgain, flow.StartAgain);
+            Slide(panel, Texts.Sound, 0f, 1f, Options.Sound, value => Options.Sound = value);
+            Slide(panel, Texts.MouseSpeed, 0.3f, 2f, Options.MouseSpeed, value => Options.MouseSpeed = value);
+
+            night = Screen(root, "night");
+            Text(night, Texts.NightWon, "headline");
+
+            end = Screen(root, "end");
+            windows = Add(end, new VisualElement(), "windows");
+            for (int i = 0; i < RunState.AllLights; i++) Add(windows, new VisualElement(), "window");
+            saved = Text(end, "", "saved");
+            time = Text(end, "", "time");
+            best = Text(end, "", "best");
+            again = Press(end, Texts.PlayAgain, flow.StartAgain);
+
+            flow.Changed += Show;
+            flow.PausedChanged += ShowPause;
+            Show(flow.Now);
+            ShowPause(false);
+        }
+
+        void OnDisable()
+        {
+            flow.Changed -= Show;
+            flow.PausedChanged -= ShowPause;
+        }
+
+        void Show(GameFlow.State state)
+        {
+            Switch(title, state == GameFlow.State.Title);
+            Switch(night, state == GameFlow.State.NightWon);
+            Switch(end, state == GameFlow.State.End);
+            // The first game has no clock: nobody should hurry before they know the way.
+            bool plays = state == GameFlow.State.Opening || state == GameFlow.State.Playing || state == GameFlow.State.Caught;
+            Switch(clock, plays && Result.GamesFinished > 0);
+            if (state == GameFlow.State.End) ShowResult();
+        }
+
+        void ShowResult()
+        {
+            Result now = flow.Last, record = Result.Best;
+            for (int i = 0; i < windows.childCount; i++) windows[i].EnableInClassList("window--dark", i < RunState.AllLights - now.lights);
+            saved.text = $"{Texts.LightsSaved}  {now.lights} / {RunState.AllLights}";
+            time.text = $"{Texts.Time}  {Result.Clock(now.seconds)}";
+            best.text = flow.LastWasBest ? Texts.NewBest : $"{Texts.Best}  {record.lights} / {RunState.AllLights}  ·  {Result.Clock(record.seconds)}";
+            best.EnableInClassList("best--new", flow.LastWasBest);
+            again.Focus();
+        }
+
+        void ShowPause(bool isPaused)
+        {
+            Switch(pause, isPaused);
+            if (isPaused) goOn.Focus();
+            else Options.Save();
+        }
+
+        void Update()
+        {
+            if (flow.Now == GameFlow.State.Title && PressedStart()) flow.Begin();
+            if (clock.style.display == DisplayStyle.Flex) clock.text = Result.Clock(run.Seconds);
+        }
+
+        static bool PressedStart() => (Mouse.current?.leftButton.wasPressedThisFrame ?? false) || (Gamepad.current?.buttonSouth.wasPressedThisFrame ?? false)
+            || (Keyboard.current != null && (Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.enterKey.wasPressedThisFrame));
+
+        // ------------------------------------------------------------ small helpers
+
+        static T Add<T>(VisualElement parent, T child, string className) where T : VisualElement
+        {
+            child.AddToClassList(className);
+            parent.Add(child);
+            return child;
+        }
+
+        static VisualElement Screen(VisualElement root, string name)
+        {
+            VisualElement screen = Add(root, new VisualElement { name = name }, "screen");
+            screen.AddToClassList(name);
+            return screen;
+        }
+
+        static Label Text(VisualElement parent, string text, string className) => Add(parent, new Label(text) { pickingMode = PickingMode.Ignore }, className);
+
+        static Button Press(VisualElement parent, string text, System.Action action) => Add(parent, new Button(action) { text = text }, "press");
+
+        static void Slide(VisualElement parent, string text, float low, float high, float value, System.Action<float> changed)
+        {
+            var slider = Add(parent, new Slider(text, low, high) { value = value }, "slide");
+            slider.RegisterValueChangedCallback(change => changed(change.newValue));
+        }
+
+        static void Switch(VisualElement what, bool on) => what.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+    }
+}

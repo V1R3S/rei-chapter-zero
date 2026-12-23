@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2fef8362b65ea8478299067de5be140, type: 3}
+  m_Name: CameraSettings
+  m_EditorClassIdentifier: Rei::Rei.CameraSettings
+  places:
+  - name: Village
+    fromZ: -100
+    toZ: 28
+    behind: 10
+    above: 4
+    down: 4
+    lens: 44
+  - name: Market to the gate
+    fromZ: 36
+    toZ: 99
+    behind: 10
+    above: 4
+    down: 2.5
+    lens: 44
+  - name: Village gate
+    fromZ: 105
+    toZ: 121
+    behind: 6
+    above: 3
+    down: 2
+    lens: 50
+  - name: High grass
+    fromZ: 128
+    toZ: 188
+    behind: 10
+    above: 4.7
+    down: 6
+    lens: 46
+  - name: Mill
+    fromZ: 196
+    toZ: 204
+    behind: 6
+    above: 3
+    down: 1
+    lens: 52
+  - name: Gorge
+    fromZ: 212
+    toZ: 303
+    behind: 9.5
+    above: 3.5
+    down: 1.5
+    lens: 47
+  - name: Mouth of the cave
+    fromZ: 313
+    toZ: 323
+    behind: 6
+    above: 2.8
+    down: 0
+    lens: 54
+  - name: Cave
+    fromZ: 330
+    toZ: 398
+    behind: 8
+    above: 2.7
+    down: -3
+    lens: 58
+  - name: Mine door
+    fromZ: 404
+    toZ: 412
+    behind: 6
+    above: 2.7
+    down: -1
+    lens: 54
+  - name: Road
+    fromZ: 419
+    toZ: 452
+    behind: 10
+    above: 4
+    down: 1.5
+    lens: 46
+  - name: Under the giant
+    fromZ: 474
+    toZ: 520
+    behind: 8.5
+    above: 2.9
+    down: -5
+    lens: 57
+  dampingSide: 0.6
+  dampingUp: 0.7
+  lookAhead: 2
+  lookAheadTime: 0.4
+  jumpRoom: 2
+  glideFurther: 1.2
+  glideHigher: 1.2
+  glideWider: 5
+  glideTilt: 3
+  glideBlend: 0.5
+  lookSpeed: 120
+  lookUp: 15
+  lookDown: 10
+  lookSoftness: 0.22
+  wallIn: 0.15
+  wallOut: 0.5

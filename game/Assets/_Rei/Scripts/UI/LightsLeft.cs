@@ -1,0 +1,84 @@
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Rei
+{
+    /// <summary>Eight small windows in the corner. They go dark together with the houses.</summary>
+    [RequireComponent(typeof(UIDocument))]
+    public class LightsLeft : MonoBehaviour
+    {
+        const float Wide = 13f, High = 17f, Gap = 7f, FromEdge = 26f, Frame = 2.5f, Round = 3f; // for a picture 1080 pixels high
+        const float DieTime = 0.5f, Swell = 1.5f; // seconds, and how big a window gets for a moment before it dies
+
+        [SerializeField] RunState run;
+        [SerializeField] GameFlow flow;
+        [SerializeField] Color burning = new Color32(0xff, 0xb3, 0x47, 0xff), dark = new Color32(0x3a, 0x2c, 0x74, 0xff), frame = new Color32(0x2c, 0x21, 0x60, 0xff);
+
+        readonly VisualElement[] windows = new VisualElement[RunState.AllLights];
+        VisualElement row;
+        int dying = -1;
+        float dyingFor;
+
+        void OnEnable()
+        {
+            row = new VisualElement { pickingMode = PickingMode.Ignore };
+            row.style.position = Position.Absolute;
+            row.style.left = row.style.top = FromEdge;
+            row.style.flexDirection = FlexDirection.Row;
+            for (int i = 0; i < windows.Length; i++)
+            {
+                VisualElement w = windows[i] = new VisualElement { pickingMode = PickingMode.Ignore };
+                w.style.width = Wide;
+                w.style.height = High;
+                w.style.marginRight = Gap;
+                w.style.borderTopWidth = w.style.borderBottomWidth = w.style.borderLeftWidth = w.style.borderRightWidth = Frame;
+                w.style.borderTopColor = w.style.borderBottomColor = w.style.borderLeftColor = w.style.borderRightColor = frame;
+                w.style.borderTopLeftRadius = w.style.borderTopRightRadius = Round;
+                row.Add(w);
+            }
+            GetComponent<UIDocument>().rootVisualElement.Insert(0, row); // under the veil
+            Paint(run.Lights);
+            run.HouseWentDark += Die;
+            run.LightsCameBack += Paint;
+            flow.Changed += Show;
+            Show(flow.Now);
+        }
+
+        void OnDisable()
+        {
+            run.HouseWentDark -= Die;
+            run.LightsCameBack -= Paint;
+            flow.Changed -= Show;
+        }
+
+        // Not over the title and not in the bus: there you see the lights themselves.
+        void Show(GameFlow.State state) => row.style.display = state == GameFlow.State.Title || state == GameFlow.State.Bus || state == GameFlow.State.End ? DisplayStyle.None : DisplayStyle.Flex;
+
+        void Paint(int lights)
+        {
+            dying = -1;
+            for (int i = 0; i < windows.Length; i++)
+            {
+                windows[i].style.backgroundColor = i >= windows.Length - lights ? burning : dark;
+                windows[i].style.scale = new Scale(Vector2.one);
+            }
+        }
+
+        void Die(int house, int left)
+        {
+            Paint(left + 1);
+            dying = house;
+            dyingFor = 0f;
+        }
+
+        void Update()
+        {
+            if (dying < 0) return;
+            dyingFor += Time.deltaTime;
+            float t = Mathf.Clamp01(dyingFor / DieTime);
+            windows[dying].style.scale = new Scale(Vector2.one * Mathf.Lerp(Swell, 1f, t));
+            windows[dying].style.backgroundColor = Color.Lerp(burning, dark, t);
+            if (t >= 1f) dying = -1;
+        }
+    }
+}

@@ -1,0 +1,34 @@
+using UnityEngine;
+
+namespace Rei
+{
+    /// <summary>Below the edge of the world. It puts the hero back to the last place with solid ground all around.</summary>
+    [RequireComponent(typeof(Collider))]
+    public class FallZone : MonoBehaviour
+    {
+        [SerializeField] HeroMove hero;
+
+        Collider zone;
+        Vector3 lastSafe;
+        int ground;
+
+        void Start()
+        {
+            zone = GetComponent<Collider>();
+            ground = LayerMask.GetMask("Default", "Cover", "Ground");
+            lastSafe = hero.transform.position;
+        }
+
+        void Update()
+        {
+            // The hero can touch the floor of the zone a moment before the trigger notices. That is not safe ground.
+            Vector3 feet = hero.transform.position;
+            if (hero.IsGrounded && !zone.bounds.Contains(feet) && SafePlace.IsSolid(feet, ground)) lastSafe = feet;
+        }
+
+        void OnTriggerEnter(Collider other)
+        {
+            if (other.gameObject == hero.gameObject) hero.Teleport(lastSafe + Vector3.up * 0.1f);
+        }
+    }
+}

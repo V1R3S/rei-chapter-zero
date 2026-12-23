@@ -147,6 +147,9 @@ async function checkWeb() {
   console.log("Web build (about 3 minutes)");
   const before = problems.length, oldSettings = settings();
   const out = join(root, "builds/web");
+  // Once a build passed that held only an old test scene.
+  const scenes = [...readFileSync(join(root, "game/ProjectSettings/EditorBuildSettings.asset"), "utf8").matchAll(/enabled: (\d)\s+path: (.+)/g)].filter(m => m[1] === "1").map(m => m[2].trim());
+  if (scenes[0] !== "Assets/_Rei/Scenes/Game.unity") return problem(`The web build would start with ${scenes[0] ?? "no scene"} instead of Game.unity. Fix the scene list in Unity's build profile`);
   // The options must be a JSON list. Without them the build takes over the Editor's development settings.
   const { buildId } = unity("build", "run", "--target", "WebGL", "--output-path", out, "--options", '["DetailedBuildReport"]', "--confirm", "true");
   if (!buildId) throw new Error("Unity did not accept the build");

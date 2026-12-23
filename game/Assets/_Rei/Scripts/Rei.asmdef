@@ -1,0 +1,6 @@
+{
+    "name": "Rei",
+    "rootNamespace": "Rei",
+    "references": ["Unity.InputSystem", "Unity.Cinemachine"],
+    "autoReferenced": true
+}

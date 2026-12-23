@@ -1,0 +1,7 @@
+{
+    "name": "Rei.Editor",
+    "rootNamespace": "Rei",
+    "references": ["Rei"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

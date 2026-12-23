@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fd40d9b943250d468ac9ffdcf2a645a, type: 3}
+  m_Name: FollowerSettings
+  m_EditorClassIdentifier: Rei::Rei.FollowerSettings
+  speed: 5
+  startBehind: 15
+  catchDistance: 1.2
+  silence: 1.5
+  viewRoom: 0.05
+  helpSpeed: 0.85
+  stepLength: 1.1
+  hearing: 26
+  loudAt: 3
+  height: 2.2

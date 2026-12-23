@@ -1,54 +1,61 @@
 # Gate 2: Cubes
 
-Made from the build guide on 2026-12-23. In these files "you" is Khaled. Inside a prompt "I" is Khaled too, everywhere else "I" is Claude in chat, who wrote the guide. The numbers are in `docs/game-design.md`. Check settings against the real project before you change them: if this file is wrong, say so and correct it here. When the gate is passed, write one devlog entry from `docs/devlog/000-template.md`.
+First made from the build guide, rewritten on 2026-12-23 for the new direction: five places, a follower and the bus. In these files "you" is Khaled. Inside a prompt "I" is Khaled too. The design and the numbers are in `docs/game-design.md`. Check settings against the real project before you change them: if this file is wrong, say so and correct it here. When the gate is passed, write one devlog entry from `docs/devlog/000-template.md`.
+
+**The order:** moving, then the light, then the follower, then all five places. Every step answers one question. If the answer is no, we change the game there, while it is made of cubes.
+
+| Step | The question | Needs a person |
+|---|---|---|
+| 2 | Is moving fun with no goal at all? | Khaled |
+| 3 | Do you understand the light, and is hiding exciting? | One person who does not know the game |
+| 4 | Is it scary to have one danger in front and one behind? | Five people |
+| 5 | Do the five places feel different, and does anybody want to play again? | One stranger for each place, then five for the whole game |
+
+## Also needed in this gate
+
+Things that the first plan forgot, or that the new direction brings:
+
+- **Sound already with cubes.** You cannot see both dangers. The steps of the follower and the tone of the light are part of the rules. Simple sounds made in code are enough.
+- **The browser early.** Catching the mouse works differently there: Esc gives it back, and the browser may keep that key for itself. Test it in step 3, not at the end.
+- **What follows you.** The cube test works with a black block. Before gate 3 Khaled decides what it is.
+- **A mouse speed setting.** Every mouse is different, and now the game needs one.
+- **Looking around without a mouse.** The right stick of a gamepad has to turn the view too. A trackpad needs its own test.
+- **Speed.** Five places at once are too much for a browser. Only the place you are in and the next one are switched on.
+- **Five people** who have never seen the game. Ask for them now, it always takes longer than building.
+- **Pictures of the map.** Khaled makes them with ChatGPT. The words are in `docs/map.md`, the prompts in `prompts/chatgpt-images.md`.
+- **Models.** No limit, as rich as possible. The list and who makes what is in `docs/assets-wanted.md`. They wait until the cubes are fun.
 
 ## Step 2. Cube test 1: moving
 
-Running, jumping and gliding must be fun in an empty grey room.
+Running, throwing yourself and gliding must be fun in an empty grey room.
 
-**Claude Code**
+**Built.** Open `game/Assets/_Rei/Scenes/Test_Move.unity` and press Play. Click once to catch the mouse.
 
-- A scene called `Test_Move`: flat ground, ledges of 1.2 and 1.4 m, gaps of 2, 3 and 4 m, a 12 m tower, a platform 46 m away and two columns of warm air.
-- The hero is a white cube, moved by Unity’s CharacterController. No physics forces, so it feels the same on every computer.
-- Every number sits in one settings asset. You change it while the game runs and feel the difference at once.
-- Keys: WASD or arrows, Space, and E or left click for the dash. A gamepad works too. **Never use Ctrl**, because Ctrl+W closes the browser tab. **Not Shift either**: pressing it five times opens a Windows message.
-- A dark round shadow always lies straight below the hero, so you know where you will land.
+- The room has flat ground, ledges of 1.2 and 1.4 m, gaps of 2, 3 and 4 m, a 12 m tower, a platform 46 m away and two columns of warm air.
+- WASD or arrows run where you look. Space is the jump: with a direction you throw yourself, without one you jump straight up. Hold Space in the air to glide. Esc pauses.
+- Keys 1 and 2: back to the start without and with the glide.
+- Never use Ctrl, because Ctrl+W closes the browser tab. Not Shift either: pressing it five times opens a Windows message.
 
 **You**
 
 - Play for two minutes without a goal.
-- Say what feels wrong in normal words. Change one number, then play again.
+- Say what feels wrong in normal words. Change one number, then play again. The numbers are in `game/Assets/_Rei/Settings/MoveSettings.asset`, and changes stay when you stop.
 
 | You say | Change this first |
 |---|---|
-| “It floats” | Less time up (0.40 to 0.36), more gravity on the way down (1.5 to 1.8) |
-| “It is heavy” | Full speed sooner (0.12 to 0.08), more control in the air |
-| “It slides” | Stop sooner (0.08 to 0.04) |
-| “I keep falling off” | More forgiveness at the edge (0.10 to 0.15) |
-| “Gliding is boring” | Faster forward, wider camera, stronger turns, and a dive that gives you speed |
-| “I cannot judge the landing” | Bigger shadow below the hero |
-
-Paste into Claude Code:
-
-```text
-Do step 2 from docs/steps/2-grey-box.md. Plain cubes only. Use the numbers from docs/game-design.md as the start. When it runs without errors, tell me how to open it and which three numbers change the feeling most.
-```
-
-**Details for Claude Code**
-
-- `MoveSettings` is a ScriptableObject in `game/Assets/_Rei/Settings/`. Values changed in Play mode stay, which is what we want here.
-- `HeroMove` uses a CharacterController: height 1, radius 0.35, centre y 0.5, step offset 0.3, slope limit 50, skin width 0.03. Read input in `Update`, call `Move` once per frame, and never use more than 1/20 s as the time step.
-- Jump from height and time: start speed 2h/t = 9.0 m/s, gravity up 2h/t² = 22.5, gravity down 33.75, fastest fall 18 m/s.
-- Glide begins when Space is held while falling. Blend to the glide speed in 0.15 s. Only from run 2 on, but switchable in the test room.
-- Warm air is a trigger volume. While gliding inside it the vertical speed goes to +7 m/s until the top height, then normal gliding.
-- Dash is 35 m/s for 0.2 s with no vertical movement. A public `IsDashing` tells the light to ignore the hero.
-- Make our own action map `Hero` with Move, Jump, Dash and Pause. Bind keys by position on the keyboard, so French and Arabic layouts work.
-- Camera: install Cinemachine 3 and follow in world space with a fixed direction towards +z. Take height, distance, angle and lens from the camera table in `docs/game-design.md` and blend them along the valley. Damping 0.25 s sideways and 0.5 s up, 2 m look-ahead. The third-person recipe in the Unity plugin turns with the hero, so do not use it as it is.
+| “The throw is too short” or “too far” | Throw Speed (8.5) |
+| “I cannot control the throw” | Throw Control (0.2 to 0.35) |
+| “Getting up is annoying” | Get Up Time (0.35 to 0.25) |
+| “It floats” | Less Time Up (0.40 to 0.36), more Fall Gravity (1.5 to 1.8) |
+| “It is heavy” | Start Time (0.12 to 0.08) |
+| “I keep falling off” | More Edge Forgiveness (0.10 to 0.15) |
+| “Gliding is boring” | Glide Forward (8 to 10) |
+| “The view is too slow” or “too fast” | Look Softness and Look Speed in `CameraSettings.asset` |
 
 **Done when**
 
-- [ ] You keep playing for two minutes although there is no goal.
-- [ ] Someone else lands the long glide within three tries.
+- [ ] You keep playing for two minutes although there is no goal. Waiting for Khaled.
+- [ ] Someone else lands the long glide within three tries. Waiting for Khaled.
 
 **If it does not work**
 
@@ -56,21 +63,23 @@ Do step 2 from docs/steps/2-grey-box.md. Plain cubes only. Use the numbers from 
 
 ## Step 3. Cube test 2: the light
 
+**Built on 2026-12-23,** straight in the village instead of a separate test scene. It also has two new states: suspicious, and “it has lost you”. The shadows were seen in a browser build.
+
 The light you see is the light that catches you.
 
 **Fix this first in our project.** Our web version uses Unity’s **Mobile** quality level, and there the shadows of extra lights are switched off. In the editor you would see the shadows. In the browser they would be gone, and hiding would make no sense. Claude Code makes a quality level called **Web**: shadows for additional lights on, shadow map 2048, shadow distance 90 m, no shadows from the moon.
 
 **Claude Code**
 
+- A scene called `Test_Light` with the first 50 m of the village and, next to it, one example of each other way to hide: a grass patch, a drifting cloud, a rolling wagon. So we learn early if hiding feels different each time.
 - One Spot Light at the lamp. It is the only light in the game that throws shadows. Range 160 m, near plane 10 m, or the shadows flicker.
 - The code uses the same cone to decide if you are seen. Three rays go from the lamp to your feet, middle and head. If all three are blocked, you are hidden.
 - The angle follows the distance, so the light always reaches 4 to 5 m to each side of the point it looks at. The brightness grows with the square of the distance. Otherwise the light would be ten times brighter near the giant.
-- The light looks from point to point: hold, move, hold. It searches the part of the valley where you are. The points are in `docs/game-design.md`.
-- **Dark must always be safe.** Everything that throws a shadow on your path also blocks the rays. Grass and small plants throw no shadow.
-- Three states: pale green while it searches, red while it sees you, then caught.
-
-- `art/references/guide-pic-see.jpg`: It sees you: red light, a rising tone, half a second to get out.
-- `art/references/guide-pic-dark.jpg`: Caught: the nearest house is dark, and you are back at your hiding place.
+- The light looks from point to point: hold, move, hold.
+- **Dark must always be safe.** Everything that throws a shadow on your path also blocks the rays. Small plants throw no shadow.
+- **Grass and clouds are zones.** In the grass you are hidden while you stand still. In a cloud you are hidden while you are inside.
+- Three states: pale green while it searches, red while it sees you, then caught. A tone rises while it sees you.
+- The eight houses as cubes with a yellow side. Caught: the next one goes dark.
 
 **You**
 
@@ -80,7 +89,7 @@ The light you see is the light that catches you.
 Paste into Claude Code:
 
 ```text
-Do step 3 from docs/steps/2-grey-box.md. First make the Web quality level and prove with a web build that the shadows of the spot light are visible in the browser. Then build the light with cubes. Draw the look points and the cone in the editor so I can move them by hand.
+Do step 3 from docs/steps/2-grey-box.md. First make the Web quality level and prove with a web build that the shadows of the spot light are visible in the browser and that a click catches the mouse. Then build the light with cubes. Draw the look points and the cone in the editor so I can move them by hand.
 ```
 
 **Details for Claude Code**
@@ -88,119 +97,144 @@ Do step 3 from docs/steps/2-grey-box.md. First make the Web quality level and pr
 - Why the Web level is needed: `game/ProjectSettings/QualitySettings.asset` gives WebGL level 0 (Mobile), and `game/Assets/Settings/Mobile_RPAsset.asset` has `m_AdditionalLightShadowsSupported: 0` and a render scale of 0.8. Checked in commit da82880.
 - Make `Web_RPAsset` and `Web_Renderer` as copies of the Mobile files in the Editor, add the quality level Web and make it the WebGL default. Additional lights per pixel, cast shadows on, atlas 2048, main light shadows off, soft shadows off, shadow distance 90, HDR on, MSAA 2x, render scale 1, depth and opaque texture off. Work in the Editor with this level too, so we always see what we ship.
 - Spot angle = 2 x atan(r / distance), in degrees. Intensity = base x (distance / 100)², recalculated every frame.
-- `LightBrain` holds the sections A to E with their look points. Time for one move = max(0.45 s, distance / speed), eased with smoothstep. The section follows the hero: A below z 24, B to 50, C to 86, D to 100, E above. Finish the current stop, then blend to the new section in 0.8 s.
-- Seen or not: the angle between (hero middle - lamp) and the light direction is smaller than half the spot angle, and at least one of three rays (0.15, 0.5 and 0.95 m above the feet) reaches the hero. The rays test only the layer `Cover`.
+- `LightBrain` gets the look points from the place the hero is in. Time for one move = max(0.45 s, distance / speed), eased with smoothstep.
+- Seen or not: the angle between (hero middle - lamp) and the light direction is smaller than half the spot angle, and at least one of three rays (0.15, 0.5 and 0.95 m above the feet) reaches the hero, and no grass or cloud hides it. The rays test only the layer `Cover`.
 - Counter: + time while lit, - 2 x time while not lit, caught at 0.5 s. While it counts, the light follows the hero at 3 m/s.
 - Only objects on `Cover` cast shadows. A tree next to the path either gets a simple collider on `Cover` or casts no shadow.
-- Last hiding place = the last point on the ground where all three rays were blocked for 0.5 s.
-- Caught: freeze 0.15 s, fade out 0.25 s, move the hero, fade in 0.25 s. The light jumps two look points ahead and stays away for 1.5 s. The nearest lit house (ground distance) goes dark.
+- Last safe place = the last point on the ground where the light could not see the hero for 0.5 s.
+- Caught: freeze 0.15 s, fade out 0.25 s, move the hero, fade in 0.25 s. The light jumps two look points ahead and stays away for 1.5 s.
+- The camera comes closer when a wall is behind the hero, and the lens is narrow. Check that people still see where the light comes from.
 
 **Done when**
 
-- [ ] The player hides before they are caught for the third time, without any help.
-- [ ] The shadows are there in the browser build.
+- [ ] The player hides before they are caught for the third time, without any help. Waiting for Khaled.
+- [ ] The shadows are there in the browser build (seen on 2026-12-23), and the mouse works. The mouse is waiting for Khaled.
 
 **If it does not work**
 
 - Nobody notices the light: add its sound, make it slower at the first house, and let the empty hut go dark at the start.
+- Nobody knows where it comes from: let the camera look up 4° more, or make the lens wider.
 - They wait too long: shorter stops, a narrower cone, one more hiding place.
 - They ignore it: move the look points onto the path.
 
-## Step 4. Cube test 3: the way back
+## Step 4. Cube test 3: what follows you
 
-Going back to the start must feel like a present, not like a punishment.
+**Built on 2026-12-23.** Alone in `Test_Follow.unity`, and in the game in the grass, the cave and on the road. The sheet for the five people is `docs/playtests/cubes-five-people.md`.
+
+Turning your back must feel like a risk.
+
+This step replaces the old one, “the way back”. Nobody is thrown back to the start any more. It is the most important test of the gate, because the whole idea stands on it.
 
 **Claude Code**
 
-- Prize 1 stands on the hill. When you touch it: everything stops for 0.1 s, a burst, a big 0, then a fast flight back over the valley. 1.5 s, and any key skips it.
-- The hero looks different now, so you see the new power on yourself.
-- Warm air rises next to the first house. Within three seconds you do something you could not do before.
-- Show the time of both runs on the screen while we test.
+- A black block with two pale dots, 2.2 m high. It walks along the hero’s own trail at 5 m/s, starts 15 m behind and catches at 1.2 m.
+- It stands still while it is in the picture and no wall is in between.
+- Its steps: one dull sound for each step, louder when it is near, silence when it stands. Silence must mean “it stands”, never “it is gone”.
+- First alone, in a corridor with corners (`Test_Follow`). Then together with the light, on the terraces with the grass.
+- Show on the screen while we test: how far away it is, how often the player looks back, how often they are caught and by what.
 
 **You**
 
-- Find five people who have never seen it. The jam’s Discord is full of them.
-- Share the link, watch their screen and say nothing. Write down where they hesitate.
+- Play it alone, at night, with headphones.
+- Then five people who have never seen it. The jam’s Discord is full of them. Share the link, watch their screen and say nothing. Write down where they hesitate.
 
 | What happens | What we do |
 |---|---|
-| 4 of 5 play with a plan, and 3 of 5 start again by themselves | Keep it and go to step 5 |
-| Moving is fun, hiding is not | Plan B: take the hiding out. The light becomes a race partner that shows your best run |
-| They sigh when they are thrown back | Shorter flight, and something new in the first three seconds of run 2 |
-| They play run 2 exactly like run 1 | Move the warm air closer to the start and make the old way slower |
-| Nothing is fun after two rounds | Stop. Go to direction B, The whole world in your hands |
+| 4 of 5 look back without being told, and 3 of 5 start again by themselves | Keep it and go to step 5 |
+| They stare at it and walk backwards all the time | More corners and gaps, or it moves slowly even when you look |
+| They just run and never look back | Make it faster than now (5.5 m/s), and put a place to hide right after every sprint |
+| It is annoying, not scary | It comes only in the cave and on the road. Run 2 stays quiet |
+| They do not understand the rule | One lonely corridor before the grass: it stands at the end, and there is nothing else to look at |
+| Nothing is fun after two rounds | Stop. Plan B: only the light and the five places, faster and shorter |
 
 Paste into Claude Code:
 
 ```text
-Do step 4 from docs/steps/2-grey-box.md. Then make a web build I can share, and write the five-person test sheet into docs/playtests/ with the pass marks from the step.
+Do step 4 from docs/steps/2-grey-box.md. First the follower alone, then together with the light. Then make a web build I can share, and write the five-person test sheet into docs/playtests/ with the pass marks from the step.
 ```
 
 **Details for Claude Code**
 
-- One `RunState` knows the run (1 to 4), the lights that are left and the time. Prizes change it. Nothing else does.
-- A prize does not reload the scene. Only `Play again` does. Reset every static value by hand.
-- The way back is a camera path of 1.5 s from the prize to the start. Any key ends it.
+- `Trail` saves the hero’s position every 0.5 m, at most 200 points. `Follower` walks from point to point. No path finding. Jumps are part of the trail: it moves along them in a straight line.
+- Seen = inside the camera’s view (with 5% room at the edges) and a ray from the camera to its middle or head reaches it. Test against `Cover` and `Ground`.
+- It turns to the hero only while it is not seen. So every time you look, it already looks at you.
+- After every catch: 15 m behind the hero on the trail, and 1.5 s of silence.
+- All numbers go into `FollowerSettings`.
 
 **Done when**
 
-- [ ] The pass marks are reached. If not, we change the game now, while it is still made of cubes.
+- [ ] The pass marks are reached. If not, we change the game now, while it is still made of cubes. Waiting for Khaled and five people.
 
 ## Step 5. The whole game in cubes
 
-Four runs, the end and “Play again”, all before the first model.
+**Built on 2026-12-23,** all of 5a to 5f in one go, because Khaled asked for it. A virtual player who waits for the light needs about two and a half minutes. The “must be true” column below still needs people.
+
+Five places, the bus, the end and “Play again”, all before the first model.
+
+**Build one place at a time, in this order.** After each one the game must be playable from the first place to the newest one, and somebody plays it before the next one starts.
+
+| | Place | Must be true before the next one starts |
+|---|---|---|
+| 5a | Village and its gate. **The cubes stand since 2026-12-23**, rebuilt the same day after Khaled’s first look, without light and giant’s rules | A new player gets through in under a minute and has lost at most four houses |
+| 5b | Road and the bus | The last 40 m are exciting every time, and nobody understands them as unfair |
+| 5c | Cave | Players look back before every corner |
+| 5d | Gorge | Everybody finds the first cloud. A fall costs less than five seconds |
+| 5e | High grass | Players throw themselves from patch to patch |
+| 5f | The end, title, pause, clock, “Play again” | The web build runs from start to end without errors |
+
+Why not from 1 to 5: with the village and the road the game has a start and an end very early, so we can test it as a whole. All five places stay.
 
 **Claude Code**
 
-- Build the valley from the map table in `docs/game-design.md`. Every wall and house has its exact place there.
-- All four runs, the eight houses as cubes with a yellow side, the lost screen and the end screen.
+- Build the places from `docs/map.md` and the map table in `docs/game-design.md` with ProBuilder. Every big thing from the walk gets a cube of the right size, also the things that only decorate, so we see early if a place is too full or too empty. Each place is one object in the scene, `Place_1_Village` to `Place_5_Road`, and one color tint from the palette, so you see at once where you are.
+- The gates switch the last place off and the next one on, and move the giant.
 - One script owns the state of the game: title, playing, paused, lost, won. Everything else listens to it.
-- Build the cubes from the numbers in `tools/level-check/level.mjs`, not by hand. Then the map, the light and the check always agree.
-- Test keys in the Editor and in test builds only: 1 to 4 jump to a run with its powers, 9 shows the cone, the three rays and the look points, 0 means the light cannot catch you.
+- Test keys in the Editor and in test builds only: 1 to 5 jump to a place, 6 jumps to the last 40 m before the bus, 9 shows the cone, the rays, the look points and the trail, 0 means nothing can catch you.
 
 **The code, in small scripts with one job each**
 
 | Script | Its one job |
 |---|---|
-| `RunState` | Knows the run, the lights that are left and the time |
-| `HeroMove` | Runs, jumps, glides and dashes |
-| `HeroLook` | Squash, lean, wings: everything you see on the hero |
+| `RunState` | Knows the place, the lights that are left and the time |
+| `HeroMove` | Runs, throws, jumps and glides |
+| `HeroLook` | Lean, stretch, wings: everything you see on the hero |
 | `LightBrain` | Decides where the light looks |
 | `LightSight` | Decides if the hero is seen, and counts to half a second |
-| `Houses` | Turns the nearest house dark |
-| `Prize` | Gives the power and sends the hero back |
-| `WarmAir` | Lifts the hero |
-| `CameraRig` | Distance, height and angle along the valley |
-| `Ride` | Run 4 and the ending |
+| `Hiding` | Grass and clouds: says if the hero is hidden in one |
+| `Trail`, `Follower` | Remembers where the hero walked. Walks there when nobody looks |
+| `Houses` | Turns the next house dark, also far away on the mountain |
+| `Wagon` | Rolls along its rails and hides you |
+| `Gate` | Ends a place, starts the next one, moves the giant |
+| `Feather`, `WarmAir` | Gives the glide. Lifts the hero |
+| `CameraRig`, `MouseLook` | Distance, height and angle. Turns the view |
+| `Bus` | The door, the drive and the ending |
 | `Sounds` | Plays every sound and the music layers |
-| `Screens` | Title, pause, lost, end |
-| `Texts` | Three languages |
-| `GameFlow` | Owns the state: title, opening, playing, prize, ride, ending |
-| `TestKeys` | Jump to a run, show the cone. Not in the final build |
+| `Screens`, `Texts` | Title, pause, lost, end. Three languages |
+| `GameFlow` | Owns the state: title, opening, playing, bus, ending |
+| `TestKeys` | Jump to a place, show the cone. Not in the final build |
 
 **You**
 
-- Film ten seconds of every run. This is your first devlog, and the best “before” picture for the end.
-- Check that you can say what happens in each run in one sentence.
+- Film ten seconds of every place. This is your first devlog, and the best “before” picture for the end.
+- Say in one sentence what is different in each place. If two sentences sound the same, one of the two places has to change.
 
 Paste into Claude Code:
 
 ```text
-Do step 5 from docs/steps/2-grey-box.md. Build it run by run, and keep the game playable after each one. At the end play it from start to finish and give me the time of every run.
+Do step 5a from docs/steps/2-grey-box.md. Only this place. At the end play it from the start and give me the time, and tell me what I should watch for when I play it.
 ```
 
 **Details for Claude Code**
 
 - Read `docs/tech-spec.md` before this step. It has the scene, the layers, the game states, the events, the settings assets and the rules for clock, score and falls.
-- Run `node tools/level-check/check.mjs` first. It must say `All checks passed.` Then `node tools/level-check/check.mjs --json` gives the level for the menu command `Rei/Build Grey Box`.
-- Try to skip the bridge with a glide from a roof and from the tower. If it works, tell Khaled: it is either a shortcut for experts or a hole.
-- Build blocks with ProBuilder. Put colliders on simple boxes, never on the later art.
-- Run 3: when the hero passes z 108, the light goes to (1.7, 0, 116.6), 4.5 m to each side, and stays. The gap goes from z 113 to 121 with two broken pillars at z 114.2 and 119.6. A dash crosses it with less than 0.5 s in the light, a run does not.
-- Above z 121 the light never looks. The climb to prize 3 (10 m, ledges of 1.4 m) is the quiet moment of the game.
-- Run 4: the light comes to the start within 1.1 s. Inside the cone the hero is lifted along its axis at 11 m/s and can steer 5 m to each side. The ride takes about 12 s.
-- If all eight houses are dark: screen `The night won`, then the current run starts again with four lights.
+- `tools/level-check/` still has the old valley. In 5a, put the village into `level.mjs` and change the check: every hiding place is dark, the first crossing is safe, nobody waits longer than 3 s. The old rules for the river, the bridge and the dash go out.
+- Gaps and ledges: use the limits from the numbers table. 5 m and 1.4 m on the normal way, up to 6 m on a shortcut.
+- Try to skip every gate by gliding or throwing yourself over the side. If it works, tell Khaled: it is either a shortcut for experts or a hole.
+- A good player must never have to stop. Look for one line through every place that needs no waiting, and tell Khaled where it is.
+- If all eight houses are dark: screen `The night won`, then the current place starts again with four lights.
 
 **Done when**
 
-- [ ] A stranger finishes in 3 to 5 minutes without help.
+- [ ] A stranger finishes in 3 to 5 minutes without help. Waiting for Khaled.
+- [ ] Five people say, without being asked, that the places are different. Waiting for Khaled.
 - [ ] The web build runs from the title to “Play again” without errors.

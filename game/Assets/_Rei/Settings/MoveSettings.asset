@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfb0b629ed12b3c4396924eb2b964fac, type: 3}
+  m_Name: MoveSettings
+  m_EditorClassIdentifier: Rei::Rei.MoveSettings
+  runSpeed: 6
+  startTime: 0.12
+  stopTime: 0.08
+  airControl: 0.65
+  jumpHeight: 1.8
+  timeUp: 0.4
+  fallGravity: 1.5
+  fastestFall: 18
+  shortJump: 0.5
+  edgeForgiveness: 0.1
+  earlyPress: 0.12
+  throwSpeed: 8.5
+  throwControl: 0.2
+  getUpTime: 0.35
+  getUpSpeed: 2
+  glideFall: 1.6
+  glideForward: 8
+  glideBlend: 0.15
+  glideTurnTime: 0.4
+  liftSpeed: 7
+  liftSoftTop: 1
+  shadowSize: 1.1
+  groundPress: 2
+  longestStep: 0.05

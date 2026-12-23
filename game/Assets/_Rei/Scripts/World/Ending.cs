@@ -1,0 +1,140 @@
+using System;
+using System.Collections;
+using UnityEngine;
+
+namespace Rei
+{
+    /// <summary>
+    /// The drive out, in two pictures. First out of the back window: on the mountain burn the lights you have saved, and what
+    /// has followed you stands on the road. The bus goes between the giant's feet into the tunnel. Then the seats, in the tunnel: one for every house. Whoever still had a
+    /// light sits there and holds it. The other seats stay empty, and that is one seat too many.
+    /// The place where this happens is only switched on for the ending.
+    /// </summary>
+    public class Ending : MonoBehaviour
+    {
+        const float StartTime = 2.5f;           // seconds until the bus has its speed
+        const float Shake = 0.025f, Hum = 23f;  // metres up and down, and how fast
+
+        [SerializeField] RunState run;
+        [SerializeField] Veil veil;
+        [Tooltip("Everything of the ending: inside of the bus, tunnel, cameras.")] [SerializeField] GameObject stage;
+        [Tooltip("The bus that has waited for you. It is gone while you drive.")] [SerializeField] GameObject waitingBus;
+        [SerializeField] Transform bus;
+        [Tooltip("The bus drives along these points, through the last one into the tunnel.")] [SerializeField] Transform[] way;
+        [Tooltip("Metres per second.")] [SerializeField] float speed = 16f;
+        [Tooltip("Cameras: two in the bus, and one on the road that looks back to the mountain.")] [SerializeField] GameObject backWindow, seatsView, endView;
+
+        [Header("One for every house, in the order in which the houses go dark. The first one is next to the camera.")]
+        [SerializeField] Transform[] seats;
+        [SerializeField] GameObject[] people;
+        [Tooltip("The same shape that has followed you, sitting.")] [SerializeField] GameObject guest;
+
+        [Header("What stays behind")]
+        [SerializeField] Follower follower;
+        [Tooltip("It stands here on the road and looks after the bus.")] [SerializeField] Transform lastPlace;
+        [Tooltip("The tunnel goes through these. You cannot see them out of the back window.")] [SerializeField] Renderer[] inTheWay;
+
+        [Header("Seconds")]
+        [SerializeField] float seatsTime = 2.6f;
+        [SerializeField] float darkTime = 0.45f, guestTime = 2.4f;
+
+        /// <summary>It is dark for a moment. When the light is back, somebody else is there.</summary>
+        public event Action GuestSatDown;
+
+        float driven, length, sinceStart;
+        bool drives;
+
+        /// <summary>The picture is dark when this begins, and it is dark again at the end.</summary>
+        public IEnumerator Play(Func<bool> skip)
+        {
+            Prepare();
+            yield return null; // the camera needs one frame to get there
+            yield return veil.Fade(0f, 0.5f);
+            while (driven < length && !skip()) yield return null;
+            yield return veil.Fade(1f, 0.35f);
+
+            backWindow.SetActive(false);
+            seatsView.SetActive(true);
+            yield return null;
+            yield return veil.Fade(0f, 0.35f);
+            yield return Wait(seatsTime, skip);
+            if (run.Lights < RunState.AllLights)
+            {
+                yield return veil.Fade(1f, 0.08f);
+                guest.SetActive(true);
+                follower.SwitchOff();
+                GuestSatDown?.Invoke();
+                yield return Wait(darkTime, skip);
+                yield return veil.Fade(0f, 0.08f);
+                yield return Wait(guestTime, skip);
+            }
+            yield return veil.Fade(1f, 0.6f);
+            Block(true);
+            // Behind the result: the mountain, with the lights that still burn.
+            drives = false;
+            seatsView.SetActive(false);
+            endView.SetActive(true);
+            yield return null;
+        }
+
+        void Prepare()
+        {
+            int dark = RunState.AllLights - run.Lights;
+            for (int i = 0; i < people.Length; i++) people[i].SetActive(i >= dark);
+            guest.SetActive(false);
+            guest.transform.SetPositionAndRotation(seats[0].position, seats[0].rotation);
+            driven = 0f;
+            length = 0f;
+            for (int i = 1; i < way.Length; i++) length += Vector3.Distance(way[i - 1].position, way[i].position);
+            waitingBus.SetActive(false);
+            stage.SetActive(true);
+            backWindow.SetActive(true);
+            seatsView.SetActive(false);
+            endView.SetActive(false);
+            follower.StandAt(lastPlace.position, way[0].position);
+            Block(false);
+            drives = true;
+            sinceStart = 0f;
+            Move();
+        }
+
+        /// <summary>The bus waits on the road again.</summary>
+        public void Clear()
+        {
+            drives = false;
+            Block(true);
+            stage.SetActive(false);
+            waitingBus.SetActive(true);
+        }
+
+        void Block(bool on) { foreach (Renderer part in inTheWay) part.enabled = on; }
+
+        static IEnumerator Wait(float seconds, Func<bool> skip)
+        {
+            for (float t = 0f; t < seconds && !skip(); t += Time.deltaTime) yield return null;
+        }
+
+        void Update() { if (drives) Move(); }
+
+        void Move()
+        {
+            sinceStart += Time.deltaTime;
+            driven += speed * Mathf.SmoothStep(0f, 1f, sinceStart / StartTime) * Time.deltaTime;
+            Vector3 here = At(driven), ahead = At(driven + 6f) - At(driven - 6f);
+            bus.SetPositionAndRotation(here + Vector3.up * (Mathf.Sin(sinceStart * Hum) * Shake * 0.4f + Mathf.Sin(sinceStart * 5.3f) * Shake), Quaternion.LookRotation(ahead));
+        }
+
+        // A point so many metres along the way. Before the first and after the last point the way goes straight on.
+        Vector3 At(float metres)
+        {
+            if (metres <= 0f) return way[0].position + (way[1].position - way[0].position).normalized * metres;
+            for (int i = 1; i < way.Length; i++)
+            {
+                float part = Vector3.Distance(way[i - 1].position, way[i].position);
+                if (metres <= part || i == way.Length - 1) return way[i - 1].position + (way[i].position - way[i - 1].position) / part * metres;
+                metres -= part;
+            }
+            return way[0].position;
+        }
+    }
+}

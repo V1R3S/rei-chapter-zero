@@ -1,6 +1,6 @@
 # How the game is built
 
-For Claude Code. In this file "you" is Claude Code. Written by Claude in chat on 2026-12-23, together with the build guide. Nothing here has run in Unity yet: where the real project says something else, the project wins, and you correct this file.
+For Claude Code. In this file "you" is Claude Code. Written by Claude in chat on 2026-12-23, together with the build guide. Changed the same day for the new direction: five places, a follower and a bus, no dash. Since the evening of that day all five places run in Unity, made of cubes. Where the real project says something else, the project wins, and you correct this file.
 
 ## Read in this order
 
@@ -26,34 +26,39 @@ Checked in commit da82880.
 |---|---|
 | Unity | 6000.6.9f1, project in `game/` |
 | Render pipeline | URP 17.6.0. Assets in `game/Assets/Settings/` |
-| Input | Input System 1.20.1. `game/Assets/InputSystem_Actions.inputactions` is Unity’s sample: make our own `Hero` map instead |
+| Input | Input System 1.20.1. Our own map is `game/Assets/_Rei/Settings/Hero.inputactions` with Move, Jump, Look and Pause. `game/Assets/InputSystem_Actions.inputactions` is Unity’s sample |
 | Web template | `game/Assets/WebGLTemplates/` is ours. Keep it |
-| Our folder | `game/Assets/_Rei/` with `Art`, `Audio`, `Prefabs`, `Scenes`, `Scripts`, `Settings`, `UI`. Only `Scenes/SetupTest.unity` is in it |
-| Web quality | WebGL uses level 0 "Mobile": no shadows for additional lights, render scale 0.8. Step 3 fixes this first |
-| Tools | `tools/check.mjs` (repo, game, web), `tools/serve-web-build.mjs`, `tools/protect-unity-files.mjs`, the skills `check-game`, `look-check` and `handoff`, the agent `art-reviewer` |
+| Our folder | `game/Assets/_Rei/` with `Art`, `Audio`, `Prefabs`, `Scenes`, `Scripts`, `Settings`, `UI`. `Scenes/Test_Move.unity` is the first test room |
+| Web quality | WebGL and the Editor use our own level "Web" (`Web_RPAsset`, `Web_Renderer`): shadows for one extra light, map 2048, distance 140 m, none from the moon, HDR, MSAA 2x. Unity’s level "Mobile" would drop the shadows of the giant’s light |
+| Tools | `tools/check.mjs` (repo, game, web), `tools/serve-web-build.mjs`, `tools/protect-unity-files.mjs`, the skills in `.claude/skills/` (list in `AGENTS.md`), the agent `art-reviewer` |
 
-## Packages to add
+## Packages
 
-- **Cinemachine 3** (`com.unity.cinemachine`) for the camera, in step 2.
-- **ProBuilder** (`com.unity.probuilder`) for the grey boxes, in step 2.
-- **Test Framework** (`com.unity.test-framework`) only if you write the automatic checks as tests.
-- Take the version that fits this Editor with the Unity plugin’s package guide. Do not guess a version number. Ask Khaled before any other package.
+- **Cinemachine 6.6.0** for the camera and **ProBuilder 6.1.4** for the grey boxes, added in step 2. In this Editor Cinemachine 3 has the version number of the Editor.
+- **Test Framework 1.8.0** was already there. Our Edit Mode tests are in `game/Assets/_Rei/Tests/`.
+- Ask Khaled before any other package.
 
 ## Folders and scenes
 
 - `Scripts/` gets the sub-folders `Game`, `Hero`, `Light`, `World`, `Feel`, `UI` and `Editor`. `Art/` gets `Models`, `Materials`, `Shaders` and `Textures`.
 - `Scenes/Game.unity` is the only scene in the build. Nothing loads while you play, so nothing can stutter or fail to load in a browser.
-- `Scenes/Test_Move.unity` and `Scenes/Test_Light.unity` are test rooms. They are not in the build.
-- Remove `SetupTest.unity` from the build list when `Game` is in it.
+- `Scenes/Game.unity` has all five places since 2026-12-23. One file in `tools/world/` builds each of them: `Village.cs`, `Meadow.cs`, `Gorge.cs`, `Cave.cs`, `Road.cs`, `End.cs`. After building one, run `Map.Rules()`: it connects light, follower, gates, sounds and screens. Then `Map.Links()` (nothing empty) and `Map.In(n) + Map.Logic()` (nothing floats, sticks or blocks the way).
+- `await Player.Run("whole")` plays the game from the first street to the end screen through every gate. `careful3` plays only place 3, `film3` takes a picture every 1.5 seconds of it, `gates` takes pictures around the gates.
+- About the village: `tools/world/` builds and measures it, and has a virtual player: walks all three ways, checks the camera, and a wild one that looks for holes. `Map.Shade()` measures how much of the ground the lamp cannot reach, and draws it. Use the same for the next places. The shapes are plain meshes that share their data, because ProBuilder’s own data made the scene 66 MB instead of 11. To edit one by hand: select it and choose ProBuilderize.
+- `Scenes/Test_Move.unity` and `Scenes/Test_Follow.unity` are test rooms. They are not in the build.
 
 ## Layers
 
 | Layer | What is on it | Rule |
 |---|---|---|
 | `Cover` | Every box that hides the hero | The three rays of the light test only this layer. Only these objects cast shadows |
-| `Ground` | Ground, ledges, stairs, the bridge | You can stand on it. It does not hide you |
+| `Ground` | Ground, ledges, stairs, rock towers | You can stand on it. It does not hide you |
 | `Hero` | The hero | Never hit by its own rays |
-| `Zone` | Triggers: warm air, water, prizes, the line at z 108 | Triggers only |
+| `Zone` | Triggers: warm air, falls, gates, the feather | Triggers only |
+
+Grass and clouds have no collider. `Hiding` measures them itself: a cloud stops the rays of the light like a wall, grass hides only who stands still in it.
+
+Glowing things (mushrooms, crystals, the feather) have a `Glow`. `Glows` sends the eight nearest ones to the shader. They throw no shadow. `Place.darkness` takes the moon away inside the mountain.
 
 ## Objects in the scene `Game`
 
@@ -61,67 +66,87 @@ Checked in commit da82880.
 Game
 ├─ _Game        RunState, GameFlow, Texts, Sounds, TestKeys
 ├─ _Light       Giant (head, lamp), SpotLight, LightBrain, LightSight, BeamCone
-├─ Hero         CharacterController + HeroMove, child "Look" with HeroLook
-├─ Camera       Main Camera, CinemachineCamera, CameraRig
+├─ Hero         CharacterController + HeroMove + Trail, child "Look" with HeroLook
+├─ Follower     Follower, its steps
+├─ Camera       CameraRig, MouseLook, Main Camera, CinemachineCamera
 ├─ World
-│  ├─ Blocks    the cubes from level.mjs: colliders, Cover and Ground. They stay for ever
-│  ├─ Art       models on top of the blocks. No colliders
-│  ├─ Houses    eight House objects (window, state), the empty hut
-│  ├─ Prizes    three Prize objects
-│  └─ Zones     warm air, water, bridge line
-├─ Effects     pooled particle systems, footprints
+│  ├─ Place_1_Village … Place_5_Road     each one with:
+│  │     Blocks   the cubes: colliders, Cover and Ground. They stay for ever
+│  │     Art      models on top of the blocks. No colliders
+│  │     Zones    grass, clouds, warm air, falls
+│  │     Light    the look points and the place of the lamp
+│  ├─ Gates       four Gate objects between the places
+│  ├─ Village lights   eight House objects, and their small lights for the view from far away
+│  └─ Bus
+├─ Effects     pooled particle systems
 └─ UI          one UIDocument
 ```
 
+Only the place you are in and the next one are active. A `Gate` switches them, moves the giant and changes fog, color and sound. The village lights are always active, except in the cave.
+
 ## Game flow
 
-`GameFlow` owns the state and no other script changes it. `RunState` holds the numbers (run, lights, clock) and sends the events that everything else listens to.
+`GameFlow` owns the state and no other script changes it. `RunState` holds the numbers (place, lights, clock) and sends the events that everything else listens to.
 
 | State | What happens | Ends when |
 |---|---|---|
-| Title | The living valley, the name, "Click to start". No sound before the click | The first click |
-| Opening | 4 s. The light looks at the empty hut and its window dies. The hero cannot be caught | After 4 s, or any key from the second game on |
-| Playing | Run 1 to 3. The hero moves, the light searches | A prize is touched, all houses are dark, or pause |
-| Prize | 0.1 s stop, burst, a big 0, then the flight back in 1.5 s. The clock stops | The flight ends, or any key |
-| Night won | The screen "The night won". The run starts again with four lights | 2 s |
-| Ride | Run 4. The light comes to the hero and lifts it to the lamp in about 12 s. The clock has ended | The hero reaches the lamp |
-| Ending | Khaled’s answer 6. Until then: the lamp goes out and one light rises from every house that is still lit, 0.25 s apart | After the last light |
-| End screen | The valley from above, lights saved, time, best, "Play again" | "Play again" |
-| Paused | Over Playing only. Time scale 0, sound quieter. Also when the tab loses focus | "Continue" |
+| Title | The living village, the logo, "Click to start". No sound and no caught mouse before the click | The first click |
+| Opening | 4 s. The windows of the bus switch on far below, then the light looks at the empty hut and its window dies. The hero cannot be caught | After 4 s, or any key from the second game on |
+| Playing | The five places | The hero is in the bus, all houses are dark, or pause |
+| Night won | The screen "The night won". The place starts again with four lights | 2 s |
+| Bus | The door closes, the bus drives out between the giant’s feet. The clock has ended | After about 15 s, or any key from the second game on |
+| Ending | The view out of the back window and the seats. Khaled’s answer 6 decides the details | After the last seat |
+| End screen | The bus from behind, lights saved, time, best, "Play again" | "Play again" |
+| Paused | Over Playing only. Time scale 0, sound quieter, the mouse is free. Also when the tab loses focus or the browser gives the mouse back | "Continue" |
 
-## What is on in each run
+## What is on in each place
 
-| Run | The hero can | Next prize | The light | Warm air | Music layers |
+| Place | The hero can | Light | Follower | How you hide | Music layers |
 |---|---|---|---|---|---|
-| 1 | Run, jump | 1, on the hill | Searches | Off and invisible | 1 |
-| 2 | Also glide | 2, on the tower | Searches | On | 2 |
-| 3 | Also dash | 3, on the giant’s lap | Searches, and stands on the bridge after z 108 | On | 3 |
-| 4 | Everything | None | Cannot hurt. It comes to the hero and carries it | On | 4 |
+| 1 Village | Run, throw, jump | Searches, slow | Off | Cover | 1 |
+| 2 High grass | The same | Searches | On | Grass while standing still, the shadows of the mill | 2 |
+| 3 Gorge | Also glide | Searches | Off | Clouds | 2 |
+| 4 Cave | Also glide | Off | On | Nothing | None: the music stops in the gate |
+| 5 Road | Also glide | Searches fast. After z 464 it comes after the hero at 5.8 m/s | On | Wagons, two walls, a car | 4 |
 
-Every run starts at (0, 0, 1) with the houses as they are. Only "Play again" lights all eight again.
+"Play again" lights all eight houses again and starts at (0, 60, 1).
 
 ## The light, state by state
 
 | State | Where it looks | Color | Changes when |
 |---|---|---|---|
-| Opening | At the empty hut for 1.5 s, then the first point of part A | Pale green | The opening ends |
-| Search | From point to point in the part of the valley where the hero is | Pale green | The hero is in the cone and at least one ray reaches it |
-| Seen | Follows the hero at 3 m/s. The counter goes up | Red | Counter at 0 → Search. Counter at 0.5 s → Caught |
-| Caught | Jumps two look points ahead and stays away for 1.5 s | Pale green | After 1.5 s → Search |
-| Bridge | Stands at (1.7, 0, 116.6), 4.5 m to each side | Pale green, red when it sees you | The hero goes back below z 108 |
-| Ride | Comes to the hero within 1.1 s, then points along its own way to the lamp | Gold | The ride ends |
+| Opening | At the empty hut, whose window dies after 1.6 s. It sees nobody | Pale green | After 3 s |
+| Search | From point to point in the part of the place where the hero is | Pale green, a soft hum | The hero is in the cone, at least one ray reaches it, and no grass or cloud hides it → Suspicious |
+| Suspicious | Stops. If the hero is gone, it comes back to the place where it saw something | Pale green, narrower, it trembles. Two notes | 0.2 s of light → Seen. 0.8 s of nothing → Search |
+| Seen | Follows the hero at 5 m/s | Red, a rising tone | 0.5 s of light → Caught. Dark → Lost, but not before 0.5 s |
+| Lost | The last place, then 6 m on in the direction the hero ran, then up to two hiding places near it | The red breathes and fades. A falling tone | Light → Seen. After 2.5 s, or 1.5 s where something follows the hero → Search |
+| Away (after a catch) | Two look points ahead. It cannot see anybody | Pale green | After 1.5 s → Search |
+| Last sprint | Starts 12 m behind the hero at z 464 and comes along the road at 5.8 m/s | Red | The hero is in the bus |
+| Off | In the gates and in the cave | | The next place begins |
 
-While the hero dashes, the light does not count. Above z 121 the light never looks.
+The light turns to the next part of a place only while the hero is hidden (`LightPath.At`). The light never asks where the hero is. It knows the part of the place somebody is in, and what it saw itself. No state lasts less than half a second, so nothing flickers. `LightMind` decides and has no scene, so its promises are Edit Mode tests. `LightBrain` shows it. The visible cone, the shadow and the rule are the same cone.
+
+`Map.Fair()` in `tools/world/` plays every open stretch against this light and says how long you wait. `Map.Careful("safe")` does it for a player who watches. `Map.Tune()` moves the look points until it is fair and prints them for the builder. Choose the place first: `Map.In(3) + Map.Fair("gorge")`. The names of the ways: safe, fast, forest, grass, gorge, air, cave, road, wagons.
+
+## The follower, state by state
+
+| State | What it does | Changes when |
+|---|---|---|
+| Off | Is not there | The place says so |
+| Walks | 5 m/s along the trail, turned to the hero, steps you can hear | It is seen → Stands. Nearer than 1.2 m → Caught |
+| Stands | Does not move at all, not even its head. Silence | It is not seen any more → Walks |
+| Caught | Goes back to 15 m behind the hero on the trail, 1.5 s of silence | After 1.5 s → Walks |
+
+Seen means: the hero looks towards it (the camera is turned to its side of the hero), it is inside the camera’s view with 5% room at the edges, and a ray from the camera or from the eyes of the hero reaches its middle, its head or one of its sides. The second ray is there for the moment when a hay ball stands between you and the camera. `Place.followerPace` makes it slower in one place.
 
 ## Events
 
 Plain C# events on `RunState`. Sounds, effects, camera and screens only listen. No gameplay script calls them directly.
 
-- `RunStarted(run)`, `PowerGained(run)`
-- `SeenChanged(isSeen)`, `Caught(position)`, `HouseWentDark(index, lightsLeft)`
-- `PrizeTaken(number)`, `FlightBackStarted`, `FlightBackEnded`
+- `PlaceStarted(place)`, `GlideGained`
+- `LightBrain.Changed(state)`, `FollowerStood`, `FollowerWalked`, `Caught(position, by)`, `HouseWentDark(index, lightsLeft)`
 - `Fell(position)` for water and falls
-- `NightWon`, `RideStarted`, `Ended(lights, seconds, isBest)`
+- `NightWon`, `LastSprint`, `BusReached`, `Ended(lights, seconds, isBest)`
 - `PausedChanged(isPaused)`, `LanguageChanged(code)`
 
 ## Settings assets
@@ -130,67 +155,67 @@ ScriptableObjects in `game/Assets/_Rei/Settings/`. No number lives inside a scri
 
 | Asset | Fields |
 |---|---|
-| `MoveSettings` | run speed 6, time to full speed 0.12, stop time 0.08, jump height 1.8, time up 0.40, fall gravity factor 1.5, fastest fall 18, edge forgiveness 0.10, early press 0.12, glide fall 1.6, glide forward 8, glide blend 0.15, lift speed 7, dash distance 7, dash time 0.2, dash pause 0.8 |
-| `LightSettings` | catch time 0.5, counter falls 2 times faster, follow speed 3, away time 1.5, shortest move 0.45, blend between parts 0.8, help after three catches 15% slower, range 160, near plane 10, colors for search, seen and ride |
-| `CameraSettings` | the rows of the camera table, damping 0.25 sideways and 0.5 up, look-ahead 2, glide and dash changes |
-| `FeelSettings` | every number from the animation and effect tables in steps 11, 12 and 17, and the switches for shake, flashes and footprints |
+| `MoveSettings` | Exists. Run, jump, throw, glide, warm air. Its own tooltips explain every field |
+| `FollowerSettings` | speed 5, start distance 15, catch distance 1.2, silence after a catch 1.5, room at the edge of the view 5%, loudness of the steps by distance |
+| `LightSettings` | Exists, and its tooltips explain every field: how long you have, how it follows, how it searches for you, what it does after a catch, how it looks |
+| `CameraSettings` | Exists. The rows of the camera table, following, gliding, the mouse, walls. One row for each part of the way, written by `Map.Views()` |
+| `FeelSettings` | every number from the animation and effect tables in steps 11, 12 and 17, and the switches for shake and flashes |
 | `AudioSettings` | volume of each group, pitch change 8%, music 6 dB quieter when the light is near |
 | `TextTable` | the key and three columns from the text table |
 
 ## Clock, score and saved values
 
-- The clock starts with the first key press of run 1, stops in the state Prize, and ends when the ride begins. Show it as minutes, seconds and tenths.
+- The clock starts with the first key press and ends when the hero is in the bus. Show it as minutes, seconds and tenths.
 - A result is better when it has more lights. With the same lights, the shorter time wins.
-- `PlayerPrefs` keys: `best_lights`, `best_time_ms`, `games_finished`, `vol_music`, `vol_sound`, `shake`, `flashes`, `footprints`, `lang`. Call `Save()` when the end screen appears and when a setting changes.
+- `PlayerPrefs` keys: `best_lights`, `best_time_ms`, `games_finished`, `vol_music`, `vol_sound`, `mouse_speed`, `shake`, `flashes`, `lang`. Call `Save()` when the end screen appears and when a setting changes.
 - The clock is on the screen only when `games_finished` is 1 or more.
 
-## Falls, water and the edges of the valley
+## Falls and the edges of the map
 
-- One trigger on the water (y -3, z 52 to 86) and one under the whole world at y -8: `Fell`, fade, back to the last hiding place after 1 s. No house is lost.
-- The sides of the valley and the wall behind the start are high cliffs on `Ground`. Nobody leaves the valley.
-- The giant’s side of the gap (z 121) is a wall 12 m high across the whole valley, with one opening from x -1.8 to 5.2 at the end of the bridge. The wall must not cut the light on the bridge: look at it with test key 9.
-- A prize that is not the next one is dim and has no trigger.
-
-## Footprints
-
-Optional. `FeelSettings.footprints` switches it off.
-
-- While the hero runs on the ground, leave one small mark every 0.6 m. No marks in the air.
-- All marks are quads in one mesh with one unlit material, so they cost one draw call. Keep at most 600 and reuse the oldest.
-- Color `hero2` at 35% brightness, never bright enough to glow. Marks from older runs fade to half.
-- The end screen looks from above, so the marks show the four paths. Run `look-check` before you keep them.
+- One fall zone below the gorge, one in every crack of the cave and one under the whole world: `Fell`, fade, back to the last safe place after 1 s. No house is lost.
+- The sides of every place are cliffs, rock or deep mist. Nobody leaves the path, except over the shortcuts we want.
+- A gate closes behind you. Nobody goes back, and the follower comes in with you only where the table says so.
 
 ## Test keys
 
-Only inside `#if UNITY_EDITOR || DEVELOPMENT_BUILD`. Never F5, F11, F12 or Ctrl, because the browser uses them.
+Only inside `#if DEBUG`. Never F5, F11, F12 or Ctrl, because the browser uses them.
 
-- `1` to `4`: jump to the start of that run with its powers.
-- `9`: show the cone, the three rays, the look points and the last hiding place.
-- `0`: the light cannot catch you.
-- A small line of text shows run, lights, clock and frames per second.
+- In `Test_Move`: `1` and `2` go back to the start without and with the glide.
+- In the game: `1` to `5` jump to the start of that place with the right powers, `6` to the last metres before the bus.
+- `9`: show the cone, the three rays, the look points, the last safe place and the trail of the follower.
+- `0`: nothing can catch you.
+- A small line of text shows place, lights, clock and frames per second.
 
 ## Level data
 
-- `tools/level-check/level.mjs` is the one source for the map, the hiding places, the prizes, the warm air and the look points.
-- `node tools/level-check/check.mjs` tests it: every hiding place is dark, the first crossing is safe, nobody waits longer than 3 s, the glides reach the island, the dash crosses the bridge. It must end with `All checks passed.`
-- `node tools/level-check/check.mjs --json` prints the level. Save it as `game/Assets/_Rei/Settings/level.json`. The menu command `Rei/Build Grey Box` builds `World/Blocks` from it, and `LightBrain` reads its look points.
-- When Khaled moves something in the Editor and likes it: copy the new numbers into `level.mjs`, run the check, and correct the tables in `docs/game-design.md`. The three must always agree.
+- `tools/level-check/level.mjs` still has the old valley with the bridge and the dash. It is out of date until step 5a.
+- In step 5a it gets the village: houses, walls, hiding places, look points, lamp. `node tools/level-check/check.mjs` then tests three things: every hiding place is dark, the first crossing is safe, nobody waits longer than 3 s. Add the grass and the road when they are built. The gorge and the cave have no fixed hiding places, so people test them.
+- `check.mjs --json` prints the level, and the menu command `Rei/Build Grey Box` can build the blocks of that place from it.
+- When Khaled moves something in the Editor and likes it: copy the new numbers into `level.mjs` and run the check again.
 
 ## Automatic checks
 
 - **Level:** the menu command `Rei/Check Level` compares the scene with `level.json` (0.1 m) and tests every hiding place with the same three rays as the game, on the layer `Cover`.
-- **Smoke test:** in Play mode, move the hero through the three prizes and the ride with the test keys. The end screen must appear and the console must stay empty.
+- **Smoke test:** in Play mode, go through the five places and into the bus with the test keys. The end screen must appear and the console must stay empty.
 - **Every change in the game:** `node tools/check.mjs game`.
+- **Tests in Play mode** (`tools/world/`): `Stuck.AtGate(5)` is caught at a closing gate, `Stuck.Again()` plays again and pauses, `See.Bus()` counts the bus windows you see right now, `Cost.Count()` counts what every place costs to draw. `clumsy1` to `clumsy5` play a place like somebody who never looks: also that player has to get through.
+- **Speed:** `node tools/browser-check.mjs` plays a few seconds of the web build in a real browser with the real graphics card, also with a processor made four times slower.
 - **Web:** after every gate, `node tools/check.mjs web`, open the build with `node tools/serve-web-build.mjs`, and look at the browser console.
 
 ## Speed in the browser
 
 Starting targets. Step 14 measures the real numbers.
 
-- One shader for the world, so the SRP Batcher can do its work. At most 5 materials.
+**Measured on 2026-12-24** on one strong computer (RTX 3080): 280 pictures per second in the village, and 94 to 107 with the processor made four times slower (38 before the parts were put together). With a second copy of the game open it was 71. The build has 14.5 MB and loads in 1.5 s from the same computer. An ordinary laptop is still not tested.
+
+**What helped most:** the browser gets one order for every thing it draws, and the village had 1669 of them for one picture. `Scripts/Editor/MergeSmallParts.cs` makes one mesh out of all parts that stand close together and have the same material: 396 orders. It works on the copy of the scene that is built or played, so in the Editor every plank stays a thing of its own. What a script moves, switches or paints stays separate. Raise the number in `BuildCallbackVersion` when you change that file.
+
+- One shader for the world, so the SRP Batcher can do its work. One palette material for all models, plus one repeating ground texture for each place. At most 10 materials. The grey boxes have 18 for now, that is fine until gate 4.
+- The places have many models (`docs/assets-wanted.md`). Copies of the same model are drawn with GPU instancing, and small things disappear at a distance. Measure the frame rate in the browser after every place, not at the end.
+- Only the active place and the next one are switched on.
 - World objects are static. Trees and rocks use GPU instancing, or one combined mesh for each place.
 - One light with shadows. Only `Cover` objects cast them. At most two more real lights, near the hero.
-- Effects and footprints are made once and reused. Nothing is created or destroyed while you play.
+- Effects are made once and reused. Nothing is created or destroyed while you play.
 - No `Find`, no `GetComponent` and no new lists inside `Update`.
 - Textures: the palette picture, one soft sprite, the sky. Models need no texture of their own.
 - Sound files: mono 44.1 kHz WAV in `audio/`, named like the rows of the sound table (`step-1.wav`, `caught.wav`). Loudest point about 3 dB under full.
@@ -214,8 +239,10 @@ Starting targets. Step 14 measures the real numbers.
 
 ## Nobody has tested this yet
 
-- Every number in this file and in `docs/game-design.md` comes from a small simulation in JavaScript and from test pictures made with three.js. None of it has run in Unity.
-- The rules for the wall, the order of the prizes, the clock and the footprints are reasoning. Nobody has played them.
-- Whether a glide can skip the bridge. Try it in step 5 from every roof, and from the top of the tower with a dash in the air. A line through the opening that still needs the dash is a shortcut for experts. A line around the light is a hole: make the wall higher.
+- Only the movement and the camera numbers are measured in Unity. All others in this file and in `docs/game-design.md` are starting values.
+- The five places, the follower, the last sprint and the clock are reasoning. A virtual player gets through all of it, no person has played it.
+- Whether the places take 3 to 5 minutes together. The lengths are an estimate.
+- Whether five places run smoothly in a browser.
+- Whether a throw or a glide can skip a gate. Try it in step 5 from every roof and every tower. A quick line is a shortcut for experts. A way around a gate is a hole: make the side higher.
 - `tools/blender/prepare_model.py` has run on a model made to look like AI output, not on a real Tripo file.
 - The Chinese and Arabic texts have not been read by a native reader.

@@ -1,0 +1,39 @@
+/* The colors are from art/palette.json. Orange is only for what burns, and for the one thing to press. */
+.screen { position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; color: #fff3df; }
+/* The picture is 836 x 542. It is never drawn bigger than that on a screen with 1080 lines. */
+.logo { width: 740px; height: 480px; margin-bottom: 22px; background-image: url("Logo.png"); background-size: contain; background-position: center; background-repeat: no-repeat; }
+.logo--small { width: 370px; height: 240px; margin-bottom: 26px; }
+.start { font-size: 42px; color: #ffb347; -unity-font-style: bold; padding: 12px 34px 14px 34px; border-radius: 18px; background-color: rgba(44, 33, 96, 0.78); }
+.title { justify-content: flex-start; padding-top: 70px; }
+
+.pause { background-color: rgba(44, 33, 96, 0.72); }
+.panel { width: 620px; padding: 44px 56px 48px 56px; background-color: #3a2c74; border-radius: 26px; align-items: stretch; }
+.headline { font-size: 64px; -unity-font-style: bold; -unity-text-align: middle-center; margin-bottom: 26px; color: #fff3df; }
+.press { height: 76px; margin: 8px 0; border-width: 0; border-radius: 18px; background-color: #5b4e9b; color: #fff3df; font-size: 34px; -unity-font-style: bold; transition-property: background-color, scale; transition-duration: 0.12s; }
+.press:hover, .press:focus { background-color: #ffb347; color: #2c2160; }
+.press:active { scale: 0.97 0.97; }
+.slide { height: 56px; margin: 12px 0 0 0; font-size: 28px; color: #fff3df; }
+.slide > .unity-base-field__label { min-width: 210px; color: #d9cdf5; }
+.slide #unity-tracker { height: 10px; border-width: 0; border-radius: 5px; background-color: #5b4e9b; }
+.slide #unity-dragger { width: 26px; height: 26px; margin-top: -8px; border-width: 0; border-radius: 13px; background-color: #ffb347; }
+.slide #unity-dragger-border { display: none; }
+
+.night { background-color: #2c2160; }
+
+.end { justify-content: flex-end; padding-bottom: 80px; background-color: rgba(44, 33, 96, 0.35); }
+.windows { flex-direction: row; margin-bottom: 26px; }
+.window { width: 54px; height: 72px; margin: 0 9px; border-width: 6px; border-color: #2c2160; border-top-left-radius: 10px; border-top-right-radius: 10px; background-color: #ffb347; }
+.window--dark { background-color: #3a2c74; }
+.saved { font-size: 58px; -unity-font-style: bold; color: #fff3df; }
+.time { font-size: 38px; color: #fff3df; }
+.best { font-size: 30px; color: #d9cdf5; margin-bottom: 26px; }
+.best--new { color: #ffb347; -unity-font-style: bold; }
+.end > .press { width: 380px; }
+
+.clock { position: absolute; right: 28px; top: 20px; font-size: 26px; color: #d9cdf5; -unity-text-outline-width: 1px; -unity-text-outline-color: #2c2160; }
+
+.hints { position: absolute; left: 0; right: 0; bottom: 46px; flex-direction: row; justify-content: center; }
+.hint { flex-direction: row; align-items: center; margin: 0 12px; padding: 10px 22px 10px 12px; border-radius: 16px; background-color: rgba(44, 33, 96, 0.78); opacity: 0; transition-property: opacity, translate; transition-duration: 0.5s; translate: 0 14px; }
+.hint--on { opacity: 1; translate: 0 0; }
+.key { min-width: 46px; height: 46px; padding: 0 12px; margin: 0 3px; border-radius: 10px; border-bottom-width: 5px; border-bottom-color: #8472c4; background-color: #fff3df; color: #2c2160; font-size: 24px; -unity-font-style: bold; -unity-text-align: middle-center; }
+.hint-text { font-size: 28px; margin-left: 10px; color: #fff3df; -unity-font-style: bold; }

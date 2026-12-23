@@ -1,0 +1,295 @@
+using System;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Rei
+{
+    /// <summary>
+    /// Owns the state of the game, and no other script changes it: title, opening, playing, a catch, the night that has
+    /// won, the drive out, the end. Pause can lie over opening and playing.
+    /// </summary>
+    public class GameFlow : MonoBehaviour
+    {
+        public enum State { Title, Opening, Playing, Caught, NightWon, Bus, End }
+
+        const float Freeze = 0.15f, FadeOut = 0.25f, FadeIn = 0.25f; // seconds. Together with the way back under two seconds
+        const float NightTime = 2f; // seconds the night stays when it has won
+        const int LightsAfterNight = 4;
+
+        [SerializeField] RunState run;
+        [SerializeField] HeroMove hero;
+        [SerializeField] MouseLook look;
+        [SerializeField] InputActionAsset input;
+        [SerializeField] LightBrain giantsLight;
+        [SerializeField] Follower follower;
+        [SerializeField] SafePlace safePlace;
+        [SerializeField] Veil veil;
+        [SerializeField] Ending ending;
+        [Tooltip("All places in the order of the way.")] [SerializeField] Place[] places;
+        [Tooltip("Off in a test room: it starts at once.")] [SerializeField] bool hasTitle = true;
+
+        [Header("Opening")]
+        [Tooltip("The light looks here first, and the window of the empty hut dies.")] [SerializeField] Transform hut;
+        [SerializeField] Renderer[] hutWindows;
+        [Tooltip("They switch on one after the other, so you know where to go.")] [SerializeField] Renderer[] busWindows;
+        [SerializeField] Material dark, lit;
+        [SerializeField] float hutDiesAfter = 1.9f, openingTime = 3.4f, busWindowTime = 0.12f;
+
+        public State Now { get; private set; } = State.Title;
+        public Place Here { get; private set; }
+        public bool IsPaused { get; private set; }
+        /// <summary>How the last game ended, and if that was the best one.</summary>
+        public Result Last { get; private set; }
+        public bool LastWasBest { get; private set; }
+
+        public event Action<State> Changed;
+        public event Action<bool> PausedChanged;
+        public event Action BusWokeUp, FeatherTaken;
+
+        InputAction pause;
+        bool hadMouse;
+
+        void Awake()
+        {
+            pause = input.FindAction("Hero/Pause", true);
+            Options.Load();
+        }
+
+        void Start()
+        {
+            giantsLight.CaughtHero += OnCaughtByLight;
+            follower.CaughtHero += OnCaughtByFollower;
+            run.StartGame();
+            Enter(places[0]);
+            if (!hasTitle) { StartAt(places[0]); return; }
+            Hands(false);
+            giantsLight.IsBlind = true;
+            foreach (Renderer window in busWindows) window.sharedMaterial = dark;
+            Go(State.Title);
+        }
+
+        void OnDestroy()
+        {
+            giantsLight.CaughtHero -= OnCaughtByLight;
+            follower.CaughtHero -= OnCaughtByFollower;
+            Time.timeScale = 1f;
+        }
+
+        void Go(State next)
+        {
+            Now = next;
+            Changed?.Invoke(next);
+        }
+
+        // The player can move and look, or not.
+        void Hands(bool on)
+        {
+            hero.enabled = look.enabled = on;
+            hadMouse = false;
+        }
+
+        // ------------------------------------------------------------ start
+
+        /// <summary>The first click. Before it, a browser allows no sound and does not give us the mouse.</summary>
+        public void Begin()
+        {
+            if (Now != State.Title) return;
+            Hands(true);
+            Cursor.lockState = CursorLockMode.Locked;
+            StartCoroutine(Opening());
+        }
+
+        // The hero can already run. The light is busy with the hut, so nobody is caught in the first seconds.
+        IEnumerator Opening()
+        {
+            Go(State.Opening);
+            BusWokeUp?.Invoke();
+            giantsLight.LookOnlyAt(hut.position);
+            float start = Time.time;
+            foreach (Renderer window in busWindows)
+            {
+                window.sharedMaterial = lit;
+                yield return new WaitForSeconds(busWindowTime);
+            }
+            yield return new WaitForSeconds(hutDiesAfter - (Time.time - start));
+            foreach (Renderer window in hutWindows) window.sharedMaterial = dark;
+            yield return new WaitForSeconds(openingTime - (Time.time - start));
+            giantsLight.IsBlind = false;
+            giantsLight.Begin(places[0].looks);
+            run.ClockRuns = true;
+            Go(State.Playing);
+        }
+
+        /// <summary>From the start of the village, with all lights and without the opening.</summary>
+        public void StartAgain()
+        {
+            run.StartGame();
+            StartAt(places[0]);
+        }
+
+        /// <summary>Puts the hero to the beginning of a place. For "Play again", for the night that has won, and for tests.</summary>
+        public void StartAt(Place place)
+        {
+            StopAllCoroutines();
+            SetPaused(false);
+            Cursor.lockState = CursorLockMode.Locked; // the end screen had set it free
+            ending.Clear();
+            foreach (Renderer window in busWindows) window.sharedMaterial = lit;
+            foreach (Renderer window in hutWindows) window.sharedMaterial = dark;
+            hero.gameObject.SetActive(true);
+            Hold(false);
+            Hands(true);
+            hero.canGlide = place.canGlide;
+            Show(place); // first the ground, then the hero on it
+            hero.Teleport(place.start.position);
+            Enter(place);
+            run.ClockRuns = true;
+            Go(State.Playing);
+            StartCoroutine(veil.Fade(0f, FadeIn));
+        }
+
+        // ------------------------------------------------------------ places
+
+        /// <summary>The number as the player counts, from 1.</summary>
+        public Place PlaceNumber(int number) => Array.Find(places, place => place.number == number);
+
+        /// <summary>The hero is in a new place now. A gate calls this while nobody can see out of it.</summary>
+        public void Enter(Place place)
+        {
+            Here = place;
+            Show(place);
+            if (place.lamp) giantsLight.MoveGiant(place.lamp);
+            if (place.looks) giantsLight.Begin(place.looks);
+            else giantsLight.SwitchOff();
+            giantsLight.IsBlind = false;
+            giantsLight.HasFollower = place.hasFollower;
+            if (place.hasFollower) follower.Begin(place.followerWay, place.followerPace);
+            else follower.SwitchOff();
+            giantsLight.NeedsHelp = follower.NeedsHelp = false;
+            safePlace.Begin(place);
+            run.StartPlace(place.number);
+        }
+
+        /// <summary>
+        /// A gate begins to close behind the hero. Whoever is caught now would wake up on the wrong side of the door.
+        /// </summary>
+        public void LeavePlace()
+        {
+            follower.StandStill();
+            giantsLight.IsBlind = true; // until the next place begins
+        }
+
+        // Only this place and the next one are switched on. From the others you see a rough shape.
+        void Show(Place place)
+        {
+            foreach (Place other in places)
+            {
+                bool here = other.number == place.number || other.number == place.number + 1;
+                other.gameObject.SetActive(here);
+                if (other.also) other.also.SetActive(here);
+                if (other.standIn) other.standIn.SetActive(!here);
+            }
+            Physics.SyncTransforms();
+        }
+
+        public void TakeFeather()
+        {
+            hero.canGlide = true;
+            FeatherTaken?.Invoke();
+        }
+
+        // ------------------------------------------------------------ a catch
+
+        // Everything holds its breath.
+        void Hold(bool on)
+        {
+            hero.enabled = !on;
+            giantsLight.IsHeld = follower.IsHeld = on;
+        }
+
+        void OnCaughtByLight() { if (Now == State.Playing) StartCoroutine(Caught(CaughtBy.Light)); }
+        void OnCaughtByFollower() { if (Now == State.Playing) StartCoroutine(Caught(CaughtBy.Follower)); }
+
+        IEnumerator Caught(CaughtBy by)
+        {
+            Go(State.Caught);
+            Hold(true);
+            yield return new WaitForSeconds(Freeze);
+            yield return veil.Fade(1f, FadeOut);
+            hero.Teleport(safePlace.Point);
+            run.Catch(hero.transform.position, by);
+            if (run.Lights == 0)
+            {
+                Go(State.NightWon);
+                yield return new WaitForSeconds(NightTime);
+                run.SetLights(LightsAfterNight);
+                StartAt(Here); // ends this
+                yield break;
+            }
+            giantsLight.NeedsHelp = follower.NeedsHelp = run.NeedsHelp;
+            giantsLight.LookAway();
+            Hold(false);
+            Go(State.Playing);
+            yield return veil.Fade(0f, FadeIn);
+        }
+
+        // ------------------------------------------------------------ the end
+
+        /// <summary>The hero has thrown itself into the bus.</summary>
+        public void ReachBus()
+        {
+            if (Now != State.Playing) return;
+            run.ClockRuns = false;
+            Last = new Result(run.Lights, run.Seconds);
+            StartCoroutine(DriveOut());
+        }
+
+        IEnumerator DriveOut()
+        {
+            bool canSkip = Result.GamesFinished > 0;
+            Go(State.Bus);
+            Hold(true);
+            Hands(false);
+            yield return veil.Fade(1f, FadeOut);
+            hero.gameObject.SetActive(false);
+            giantsLight.IsHeld = false;
+            giantsLight.IsBlind = true;
+            giantsLight.LookOnlyAt(hero.transform.position); // it still searches the empty road
+            yield return ending.Play(() => canSkip && PressedAnything());
+            LastWasBest = Result.Save(Last);
+            Go(State.End);
+            yield return veil.Fade(0f, 0.5f);
+        }
+
+        static bool PressedAnything() => (Keyboard.current?.anyKey.wasPressedThisFrame ?? false)
+            || (Mouse.current?.leftButton.wasPressedThisFrame ?? false) || (Gamepad.current?.buttonSouth.wasPressedThisFrame ?? false);
+
+        // ------------------------------------------------------------ pause
+
+        void Update()
+        {
+            if (Now != State.Opening && Now != State.Playing) return;
+            bool hasMouse = Cursor.lockState == CursorLockMode.Locked;
+            // Esc gives the mouse back, and in a browser that is all we notice of it.
+            if (!IsPaused && (pause.WasPressedThisFrame() || hadMouse && !hasMouse)) SetPaused(true);
+            else if (IsPaused && pause.WasPressedThisFrame()) SetPaused(false);
+            hadMouse = hasMouse;
+        }
+
+        void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus && hadMouse && (Now == State.Opening || Now == State.Playing)) SetPaused(true);
+        }
+
+        public void SetPaused(bool on)
+        {
+            if (IsPaused == on) return;
+            IsPaused = on;
+            Time.timeScale = on ? 0f : 1f;
+            Cursor.lockState = on ? CursorLockMode.None : CursorLockMode.Locked;
+            hadMouse = false;
+            PausedChanged?.Invoke(on);
+        }
+    }
+}

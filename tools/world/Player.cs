@@ -1,0 +1,385 @@
+// A virtual player for the village. It plays in Play mode with real input: a virtual gamepad moves and jumps, a
+// virtual mouse turns the view. It never teleports. Evaluate it together with Map.cs (run.sh does that):
+//   await Player.Run("safe")    the safe way from the start to the goal, with the time
+//   await Player.Run("fast")    the fast way over the roofs, with the time
+//   await Player.Run("forest")  through the forest on the right and over the fallen tree
+//   await Player.Run("falls")   walks over three edges and must come back each time
+//   await Player.Run("camera")  the safe and the forest way ("camera2": the fast way), and how often the camera is too close or loses the hero
+//   await Player.Run("wild", 60, 3)  runs and jumps at random for two minutes of game time and looks for holes and traps.
+//                               The numbers: frames per second, and which random run
+//   await Player.Run("follow")  in the scene Test_Follow: runs, stands still, and looks back. Says if the follower keeps its promises
+//   await Player.Run("careful") the safe way with the light: waits in the dark and watches. "clumsy": never looks
+//   await Player.Run("careful5"), "clumsy5"   the same from the start of place 5
+//   await Player.Run("whole")   the whole game from the first street to the bus, through every gate
+//   await Player.Run("gates")   the same, with pictures around every gate: builds/check/gate-*.png
+//   await Player.Run("film4")   like careful4, with a picture every second and a half: builds/check/film4-*.png
+//   await Player.Run("bus")     the last metres and the drive out, pictures end-*.png. "bus5": with only five lights left
+//   await Player.Run("opening") pictures of the first ten seconds, builds/check/light-opening-*.png
+//   await Player.Run("shots")   a slow walk that takes the pictures builds/check/village-*.png ("shots2": fast and forest way)
+public static class Player
+{
+    static HeroMove hero; static Gamepad pad; static Mouse mouse; static StringBuilder log; static int fps, seed, minutes;
+    static Vector2 stick; static bool jump; static bool failed; static float clock; static bool shots; static string part, filmName; static bool gates; static int gate; static float nextGate; static bool InGate() { float z = Pos.z; return z > 101f && z < 119f || z > 189f && z < 209f || z > 309f && z < 328f || z > 401f && z < 418f; } static int film = -1; static Follower traced; public static float traceFrom = -99f;
+    static Vector3 Pos => hero.transform.position;
+    static float Dt => 1f / fps;
+    static Vector2 Flat(Vector3 v) => new Vector2(v.x, v.z);
+
+    public static async Task<string> Run(string what, int framesPerSecond = 60, int luck = 1, int gameMinutes = 2, float trace = -99f)
+    {
+        fps = framesPerSecond; seed = luck; minutes = gameMinutes;
+        if (!Application.isPlaying) return "Start Play mode first"; traceFrom = trace;
+        hero = UnityEngine.Object.FindAnyObjectByType<HeroMove>(FindObjectsInactive.Include); log = new StringBuilder(); stick = Vector2.zero; jump = false; failed = false; clock = 0f; shots = what.StartsWith("shots"); part = what; gates = what == "gates"; gate = 0; nextGate = 0f; if (gates) what = "whole"; film = what.StartsWith("film") ? 0 : -1; if (film == 0) what = "careful" + what.Substring(4); filmName = what.Substring(what.Length - 1);
+        var set = InputSystem.settings; var oldBack = set.backgroundBehavior; var oldEd = set.editorInputBehaviorInPlayMode; bool oldRun = Application.runInBackground;
+        set.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus; set.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView; Application.runInBackground = true;
+        var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); pad = InputSystem.AddDevice<Gamepad>("TestPad"); mouse = InputSystem.AddDevice<Mouse>("TestMouse");
+        Time.captureDeltaTime = Dt;
+        var done = new TaskCompletionSource<bool>(); int last = -1;
+        var stack = new Stack<IEnumerator>();
+        stack.Push(what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "whole" ? Whole() : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what.StartsWith("camera") ? CameraWalk() : Shots());
+        Action tick = () =>
+        {
+            if (InputState.currentUpdateType != InputUpdateType.Dynamic || Time.frameCount == last || done.Task.IsCompleted) return;
+            last = Time.frameCount; if (flow && flow.IsPaused) { flow.SetPaused(false); log.AppendLine($"  {clock:0.0} s: the game paused because its window lost the mouse. Continued"); } clock += Dt; if (traced && Time.frameCount % 12 == 0 && clock > traceFrom && clock < traceFrom + 6f) log.AppendLine($"   t {clock:0.0} hero {Pos} way {traced.Mind.State} behind {traced.Mind.Behind:0.0} at {traced.Mind.Position} seen {traced.IsSeen} yaw {Camera.main.transform.eulerAngles.y:0}"); if (gates && clock >= nextGate && InGate()) { log.AppendLine($"   gate {gate:00}: hero {Pos}, camera {Camera.main.transform.position}{(InWall() ? " INSIDE A WALL" : "")}"); ScreenCapture.CaptureScreenshot($"../builds/check/gate-{gate++:00}.png"); nextGate = clock + 0.55f; } if (film >= 0 && clock >= film * 1.5f) { log.AppendLine($"   film {film:00}: hero {Pos}, camera {Camera.main.transform.position}"); ScreenCapture.CaptureScreenshot($"../builds/check/film{filmName}-{film++:00}.png"); }
+            try
+            {
+                while (true)
+                {
+                    if (stack.Count == 0 || failed) { done.TrySetResult(true); break; }
+                    var top = stack.Peek();
+                    if (!top.MoveNext()) { stack.Pop(); continue; }
+                    if (top.Current is IEnumerator inner) { stack.Push(inner); continue; }
+                    break;
+                }
+            }
+            catch (Exception e) { log.AppendLine("ERROR " + e); done.TrySetResult(false); }
+            if (done.Task.IsCompleted) return; // the end of Run has already taken the gamepad away
+            var state = new GamepadState { leftStick = stick }; if (jump) state = state.WithButton(GamepadButton.South);
+            InputSystem.QueueStateEvent(pad, state);
+        };
+        InputSystem.onBeforeUpdate += tick;
+        try { await done.Task; }
+        finally
+        {
+            InputSystem.onBeforeUpdate -= tick; InputSystem.RemoveDevice(pad); InputSystem.RemoveDevice(mouse); Time.captureDeltaTime = 0f;
+            set.backgroundBehavior = oldBack; set.editorInputBehaviorInPlayMode = oldEd; Application.runInBackground = oldRun;
+        }
+        return log.ToString();
+    }
+
+    static IEnumerator Wait(float seconds) { int n = Mathf.RoundToInt(seconds * fps); for (int i = 0; i < n; i++) yield return null; }
+    static bool InWall() => Physics.CheckSphere(Camera.main.transform.position, 0.05f, LayerMask.GetMask("Cover", "Ground"), QueryTriggerInteraction.Ignore);
+    static string Hands() { var f = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); return $"[state {f.Now}, paused {f.IsPaused}, mouse {Cursor.lockState}, window in front {Application.isFocused}, hero on {hero.enabled}, speed {hero.Velocity}, getting up {hero.GettingUp:0.0}, time {Time.timeScale}]"; }
+    static void Fail(string why) { failed = true; stick = Vector2.zero; jump = false; log.AppendLine($"FAILED at {Pos} after {clock:0.0} s: {why} {Hands()}"); }
+
+    // Key 1 of the test keys puts the hero back to the start. That is the game's own way, not a teleport of this script.
+    static IEnumerator Press(Key key)
+    {
+        var keys = InputSystem.AddDevice<Keyboard>("TestKeys");
+        InputSystem.QueueStateEvent(keys, new KeyboardState(key)); yield return null; yield return null;
+        InputSystem.QueueStateEvent(keys, new KeyboardState()); yield return null;
+        InputSystem.RemoveDevice(keys);
+    }
+
+    // The last metres and the drive out, with all eight lights and then with five.
+    static IEnumerator ToBus()
+    {
+        var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); var run = UnityEngine.Object.FindAnyObjectByType<RunState>();
+        yield return Press(Key.Digit6); yield return Wait(0.4f); if (part == "bus5") run.SetLights(5); stick = Vector2.up; float t = 0f; while (flow.Now != GameFlow.State.Bus && t < 12f) { yield return null; t += Dt; } stick = Vector2.zero;
+        if (flow.Now != GameFlow.State.Bus) { Fail("did not reach the bus, " + flow.Now); yield break; } log.AppendLine($"  reached the bus after {t:0.0} s with {run.Lights} lights"); yield return DriveOut(flow);
+    }
+
+    static IEnumerator ToStart()
+    {
+        stick = Vector2.zero; jump = false;
+        yield return Press(Key.Digit1);
+        yield return Wait(1f);
+        if (Vector3.Distance(Pos, Map.Start) > 1f) Fail("key 1 did not bring the hero to the start");
+    }
+
+    static IEnumerator WalkTo(Vector2 to, float near = 0.25f)
+    {
+        float t = 0f; Vector3 before = Pos;
+        while (true)
+        {
+            Vector2 d = to - Flat(Pos);
+            if (d.magnitude < near) break;
+            stick = d.normalized * (d.magnitude < 0.7f ? 0.5f : 1f);
+            yield return null; t += Dt;
+            if ((Pos - before).magnitude > 3f) { Fail("the hero fell and the fall zone put it back"); yield break; }
+            before = Pos;
+            if (t > 10f) { Fail($"could not walk to ({to.x:0.0}, {to.y:0.0})"); yield break; }
+        }
+    }
+
+    // A jump to a point. Short ones go straight up and are steered in the air, long ones are throws.
+    static IEnumerator JumpTo(Vector2 to, int number)
+    {
+        stick = Vector2.zero; float t = 0f;
+        while ((hero.GettingUp > 0f || !hero.IsGrounded || hero.Velocity.magnitude > 0.1f) && t < 2f) { yield return null; t += Dt; }
+        Vector3 from = Pos; float far = (to - Flat(from)).magnitude; Vector2 dir = (to - Flat(from)).normalized;
+        float landY = Map.Height(to.x, to.y, from.y + 2.2f);
+        if (float.IsNaN(landY)) { Fail($"jump {number}: nothing to land on at ({to.x:0.0}, {to.y:0.0})"); yield break; }
+        bool isThrow = far > 3.2f;
+        stick = isThrow ? dir : Vector2.zero; jump = true; yield return null; yield return null;
+        t = 0f; float accel = isThrow ? 10f : 32f; Vector3 before = Pos;
+        while (t < 4f)
+        {
+            yield return null; t += Dt;
+            if (hero.Velocity.y <= 0f) jump = false; // held to the top, or the jump is cut short
+            if ((Pos - before).magnitude > 3f) { Fail($"jump {number}: fell and was put back by the fall zone"); yield break; }
+            before = Pos;
+            if (hero.IsGrounded && t > 0.1f) break;
+            Vector2 d = to - Flat(Pos); float along = Vector2.Dot(d, dir), speed = Vector2.Dot(Flat(hero.Velocity), dir);
+            bool high = isThrow || Pos.y > landY + 0.08f || hero.Velocity.y < 0f; // do not steer into the wall of a ledge
+            if (!high) { stick = Vector2.zero; continue; }
+            float brake = speed * speed / (2f * accel);
+            Vector2 side = d - dir * along;
+            stick = Vector2.ClampMagnitude((along > brake + 0.05f ? dir : along < brake - 0.05f ? -dir : Vector2.zero) + side * 2f, 1f);
+        }
+        jump = false; stick = Vector2.zero;
+        float miss = (to - Flat(Pos)).magnitude;
+        if (!hero.IsGrounded) { Fail($"jump {number}: never landed"); yield break; }
+        if (Mathf.Abs(Pos.y - landY) > 0.6f || miss > 2.6f) { Fail($"jump {number} from {from} to ({to.x:0.0}, {landY:0.0}, {to.y:0.0}) missed by {miss:0.0} m, landed at {Pos}"); yield break; }
+        log.AppendLine($"  jump {number}: {(isThrow ? "throw" : "hop")} of {far:0.0} m, {landY - from.y:+0.0;-0.0} m, landed {miss:0.0} m from the mark");
+    }
+
+    // Jumps, holds Space to glide, and lets go above the goal.
+    static IEnumerator GlideTo(Vector2 to, Func<bool> stop = null)
+    {
+        float t = 0f; while ((hero.GettingUp > 0f || !hero.IsGrounded) && t < 2f) { yield return null; t += Dt; } float from = Pos.y; jump = true; stick = (to - Flat(Pos)).normalized; t = 0f; yield return null; yield return null; Vector3 before = Pos;
+        while (t < 14f && !(stop != null && stop())) { yield return null; t += Dt; Vector2 d = to - Flat(Pos); float speed = Flat(hero.Velocity).magnitude; if (d.magnitude < 1.2f) jump = false; stick = d.magnitude < 0.6f + speed * 0.12f ? Vector2.zero : d.normalized; if (hero.IsGrounded && t > 0.2f) break; if ((Pos - before).magnitude > 3f) { if (stop == null) Fail("fell while gliding and was put back"); break; } before = Pos; }
+        jump = false; stick = Vector2.zero; log.AppendLine($"  glide: {from:0.0} m to {Pos.y:0.0} m high, {t:0.0} s, landed {(to - Flat(Pos)).magnitude:0.0} m from the mark"); yield return null;
+    }
+
+    static IEnumerator Shot(string name)
+    {
+        stick = Vector2.zero; yield return Wait(1.2f); // let the heavy camera arrive
+        ScreenCapture.CaptureScreenshot("../builds/check/village-" + name + ".png"); yield return null; yield return null; yield return null;
+        log.AppendLine($"  picture village-{name}.png at {Pos}, camera at {Camera.main.transform.position}, {(Camera.main.transform.position - (Pos + Vector3.up * 0.8f)).magnitude:0.0} m from the hero");
+    }
+
+    // Turns the view with the mouse: so many degrees to the right, within half a second.
+    static IEnumerator Turn(float degrees, float seconds = 0.5f, float then = 1.5f)
+    {
+        int n = Mathf.RoundToInt(fps * seconds); float pixels = degrees / 120f * Screen.height;
+        for (int i = 0; i < n; i++) { InputSystem.QueueStateEvent(mouse, new MouseState { delta = new Vector2(pixels / n, 0f) }); yield return null; }
+        InputSystem.QueueStateEvent(mouse, new MouseState()); yield return Wait(then);
+    }
+
+    static IEnumerator Follow(string name, Map.P[] way, bool fromStart = true, string[] back = null)
+    {
+        way = Map.InWorld(way);
+        if (fromStart) { yield return ToStart(); if (failed) yield break; }
+        float began = clock, pictures = 0f; int jumps = 0; Vector3 last = Pos; float metres = 0f;
+        if (shots && fromStart) { float s = clock; yield return Shot("start"); pictures += clock - s; }
+        for (int i = 1; i < way.Length && !failed; i++)
+        {
+            var to = new Vector2(way[i].x, way[i].z); Vector3 a = Pos;
+            if (way[i].how == 'j') { yield return JumpTo(to, i); jumps++; }
+            else if (way[i].how == 'g') { yield return GlideTo(to); jumps++; }
+            else yield return WalkTo(to);
+            metres += Vector3.Distance(a, Pos);
+            if (shots && way[i].shot != null && !failed)
+            {
+                float s = clock; yield return Shot(way[i].shot);
+                if (back != null && back.Contains(way[i].shot)) { yield return Turn(180f); yield return Shot(way[i].shot + "-looking-back"); yield return Turn(-180f); }
+                pictures += clock - s;
+            }
+        }
+        stick = Vector2.zero; yield return Wait(0.3f);
+        if (failed) yield break;
+        float toGoal = Vector3.Distance(Pos, Map.GoalBlock);
+        log.AppendLine($"{name}: {(toGoal < 2.5f || !fromStart ? "COMPLETED" : "ended " + toGoal.ToString("0.0") + " m from the goal")} in {clock - began - pictures - 0.3f:0.0} s, {metres:0} m, {jumps} jumps, ends at {Pos}");
+    }
+
+    // The title, a click, and the first seconds as a player sees them: one picture every second and a half.
+    static IEnumerator Opening()
+    {
+        var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); yield return Wait(1f); log.AppendLine($"  starts in the state {flow.Now}"); ScreenCapture.CaptureScreenshot("../builds/check/screen-title.png"); yield return null; yield return null;
+        InputSystem.QueueStateEvent(mouse, new MouseState().WithButton(MouseButton.Left)); yield return null; yield return null; InputSystem.QueueStateEvent(mouse, new MouseState()); yield return null; if (flow.Now != GameFlow.State.Opening) { Fail("a click did not start the game: " + flow.Now); yield break; }
+        for (int i = 0; i < 7; i++) { ScreenCapture.CaptureScreenshot($"../builds/check/light-opening-{i}.png"); yield return null; yield return Wait(1.4f); log.AppendLine($"  picture {i}: light {UnityEngine.Object.FindAnyObjectByType<LightBrain>().State}, looks at {UnityEngine.Object.FindAnyObjectByType<LightBrain>().Mind.Aim}"); }
+    }
+
+    // The light on open ground, for judging the look. The hero is put there, so this proves nothing about playing.
+    static readonly (string name, Vector3 hero, Vector2 aim, float turn)[] LightPictures =
+    {
+        ("street", new Vector3(0f, 60.2f, 4f), new Vector2(1f, 22f), 0f), ("gardens", new Vector3(1f, 57.6f, 22f), new Vector2(3f, 38f), 0f), ("market", new Vector3(-4f, 54.2f, 44f), new Vector2(2f, 60f), 0f),
+        ("lower", new Vector3(-4.8f, 50.2f, 74f), new Vector2(0f, 90f), 0f), ("inside", new Vector3(-4.8f, 50.2f, 80f), new Vector2(-4.8f, 80f), 0f)
+    };
+
+    static IEnumerator LightShots()
+    {
+        yield return Wait(3.2f); var brain = UnityEngine.Object.FindAnyObjectByType<LightBrain>(); brain.IsBlind = true;
+        foreach (var (name, at, aim, turn) in LightPictures)
+        {
+            hero.Teleport(at); float y = Map.Height(aim.x, aim.y, at.y + 4f); brain.LookOnlyAt(new Vector3(aim.x, float.IsNaN(y) ? at.y : y, aim.y)); yield return Wait(1f);
+            ScreenCapture.CaptureScreenshot($"../builds/check/light-{name}.png"); yield return null; yield return null;
+        }
+        log.AppendLine("pictures light-*.png");
+    }
+
+    // The safe way with the real light. careful: waits in each hiding place until the light is gone, like somebody who
+    // looks. clumsy: never looks and never waits. Writes down every change of the light and takes a picture of each state.
+    static IEnumerator WithLight(bool careful, int number = 1, bool goesOn = false)
+    {
+        var brain = UnityEngine.Object.FindAnyObjectByType<LightBrain>(); var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); var run = UnityEngine.Object.FindAnyObjectByType<RunState>(); var safe = UnityEngine.Object.FindAnyObjectByType<SafePlace>();
+        var changes = new List<(float at, LightState to)>(); var shot = new HashSet<LightState>(); float shotAt = -1f; string shotName = ""; int caught = 0; var where = new List<string>(); float back = 0f, worst = 0f;
+        Action<LightState> note = to => { changes.Add((clock, to)); if (to != LightState.Search && to != LightState.Away && shot.Add(to)) { shotAt = clock + (to == LightState.Seen ? 0.12f : 0.3f); shotName = to.ToString().ToLower(); } };
+        int p = 1; Action hit = () => { caught++; where.Add($"[{clock:0.0} s, to point {p}, ({Pos.x:0.0},{Pos.z:0.0})]"); back = clock; };
+        brain.Changed += note; brain.CaughtHero += hit;
+        Map.In(number); if (number == 1) yield return ToStart(); else if (goesOn) { float w = 0f; while ((flow.Here == null || flow.Here.number != number) && w < 4f) { yield return null; w += Dt; } if (w >= 4f) { Fail($"no gate into place {number}, hero at {Pos}"); yield break; } yield return Wait(0.7f); } else { flow.StartAt(flow.PlaceNumber(number)); yield return Wait(0.6f); } var it = UnityEngine.Object.FindAnyObjectByType<Follower>(); traced = traceFrom > 0f ? it : null; int byIt = 0, looks = 0; float close = 99f; Action grab = () => { byIt++; if (byIt < 5) log.AppendLine($"  caught by the follower at {clock:0.0}: hero {Pos}, it is at {it.Mind.Position}, {it.Mind.Behind:0.0} m of way behind, trail {it.Trail.Length:0.0} m"); hit(); }; it.CaughtHero += grab; while (flow.Now != GameFlow.State.Playing) yield return null; if (failed) yield break;
+        int falls = 0; float began = clock, waited = 0f, longest = 0f; var way = Map.InWorld(Map.MainWay(number)); var parts = Map.Crossings(Map.MainWay(number)); int c = 0;
+        while (p < way.Length && clock - began < 150f)
+        {
+            int before0 = caught; if (it.Mind.State == FollowerState.Walks) close = Mathf.Min(close, it.Mind.Behind);
+            if (careful && (p == 1 || way[p - 1].hide > 0)) { c = p == 1 ? 0 : parts.FindIndex(q => q.hide == way[p - 1].hide); stick = Vector2.zero; float w = 0f; while (w < 12f && caught == before0 && !Map.CanGo(brain, parts[c].run, 0.12f)) { yield return null; w += Dt; if (it.Mind.State == FollowerState.Walks && it.Mind.Behind < 5.5f) { float s = clock; looks++; yield return Turn(180f, 0.35f, 1.1f); yield return Turn(-180f, 0.35f, 0.1f); w += clock - s; } } waited += w; longest = Mathf.Max(longest, w); }
+            var to = new Vector2(way[p].x, way[p].z); bool jumpHere = way[p].how == 'j'; if (way[p].how == 'g') { stick = Vector2.zero; yield return GlideTo(to, () => caught > before0); } int before = before0; float t = 0f; Vector3 old = Pos;
+            if (jumpHere)
+            {
+                stick = Vector2.zero; while (hero.GettingUp > 0f && t < 1f) { yield return null; t += Dt; } t = 0f; Vector2 dir = (to - Flat(Pos)).normalized; stick = dir; jump = true; yield return null; yield return null;
+                while (t < 3f && caught == before) { yield return null; t += Dt; if (hero.Velocity.y <= 0f) jump = false; Vector2 d = to - Flat(Pos); stick = Vector2.Dot(d, dir) > 0.5f ? dir : Vector2.zero; if (hero.IsGrounded && t > 0.1f) break; }
+                jump = false; if (caught == before && Vector2.Dot(to - Flat(Pos), dir) > 2.4f) { falls++; stick = Vector2.zero; log.AppendLine($"  fell or fell short at point {p}, now at {Pos}"); int back1 = 1; for (int i = 1; i <= p; i++) if ((new Vector2(way[i].x, way[i].z) - Flat(Pos)).magnitude <= (new Vector2(way[back1].x, way[back1].z) - Flat(Pos)).magnitude) back1 = i; p = back1; if (falls > 9) { Fail("falls again and again"); break; } continue; }
+            }
+            else if (way[p].how == 'w') while (t < 8f && caught == before && flow.Now != GameFlow.State.Bus) { Vector2 d = to - Flat(Pos); if (d.magnitude < 0.35f) break; stick = d.normalized * (d.magnitude < 0.7f ? 0.5f : 1f); yield return null; t += Dt; if (shotAt > 0f && clock >= shotAt) { ScreenCapture.CaptureScreenshot($"../builds/check/state-{shotName}.png"); shotAt = -1f; } }
+            if (flow.Now == GameFlow.State.Bus) { p = way.Length; break; }
+            if (caught > before)
+            {
+                stick = Vector2.zero; jump = false; while (flow.Now != GameFlow.State.Playing) yield return null; worst = Mathf.Max(worst, clock - back); yield return null; where.Add($"back at ({Pos.x:0.0},{Pos.y:0.0},{Pos.z:0.0})");
+                int near = 1; for (int i = 1; i <= p; i++) if ((new Vector2(way[i].x, way[i].z) - Flat(Pos)).magnitude <= (new Vector2(way[near].x, way[near].z) - Flat(Pos)).magnitude) near = i; p = near; if (run.Lights == 0) break; continue;
+            }
+            if (t >= 8f) { Fail($"could not walk to ({to.x:0.0}, {to.y:0.0})"); break; }
+            p++;
+        }
+        brain.Changed -= note; brain.CaughtHero -= hit; it.CaughtHero -= grab; if (it.Mind.State != FollowerState.Off) log.AppendLine($"  the follower: caught {byIt} times, came as near as {close:0.0} m, looked back {looks} times"); stick = Vector2.zero; int fast = 0; for (int i = 2; i < changes.Count; i++) if (changes[i].at - changes[i - 2].at < 0.95f && changes[i].to != LightState.Away) fast++;
+        if (number == 5 && p >= way.Length) { yield return Wait(0.3f); if (flow.Now == GameFlow.State.Bus) yield return DriveOut(flow); else log.AppendLine($"  NOT IN THE BUS: {flow.Now} at {Pos}"); }
+        log.AppendLine($"{(careful ? "careful" : "clumsy")} player: {(p >= way.Length ? "COMPLETED" : "stopped at point " + p)} in {clock - began:0.0} s, waited {waited:0.0} s, longest {longest:0.0} s, caught {caught} times {string.Join(" ", where)}, longest way back {worst:0.00} s, {run.Lights} lights left");
+        log.AppendLine($"  light: {changes.Count} changes, {fast} times more than two in one second: " + string.Join(" ", changes.Take(40).Select(x => $"{x.at - began:0.0}:{x.to}")));
+    }
+
+    // From the first street to the bus, through every gate, without a break
+    static IEnumerator Whole()
+    {
+        for (int n = 1; n <= 5 && !failed; n++) { log.AppendLine($"PLACE {n}, clock {clock:0.0}"); yield return WithLight(true, n, n > 1); }
+    }
+
+    // Pictures of the drive out, one every second, and one of the result.
+    static IEnumerator DriveOut(GameFlow flow)
+    {
+        float began = clock, next = 0f; int n = 0; while (flow.Now == GameFlow.State.Bus && clock - began < 40f) { if (clock - began >= next) { ScreenCapture.CaptureScreenshot($"../builds/check/end-{n++:00}.png"); next += 1f; } yield return null; }
+        log.AppendLine($"  the drive out took {clock - began:0.0} s, {n} pictures end-*.png, then {flow.Now}: {flow.Last.lights} lights, {Result.Clock(flow.Last.seconds)}, best {flow.LastWasBest}"); yield return Wait(1.2f); ScreenCapture.CaptureScreenshot("../builds/check/screen-end.png"); yield return null; yield return null;
+    }
+
+    // Three players in the test room of the follower: one runs and never looks, one stands still, one looks back at corners.
+    static IEnumerator Followed()
+    {
+        var it = UnityEngine.Object.FindAnyObjectByType<Follower>(); var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); var run = UnityEngine.Object.FindAnyObjectByType<RunState>(); int caught = 0, steps = 0, stood = 0, moved = 0, popped = 0; Vector3 last = default; bool wasSeen = false; var was = FollowerState.Off;
+        Action hit = () => caught++; Action foot = () => steps++; Action<FollowerState> change = s => { if (s == FollowerState.Stands) stood++; }; it.CaughtHero += hit; it.Stepped += foot; it.Changed += change;
+        IEnumerator Watch(IEnumerator what)
+        {
+            var st = new Stack<IEnumerator>(); st.Push(what);
+            while (st.Count > 0 && !failed)
+            {
+                var top = st.Peek(); if (!top.MoveNext()) { st.Pop(); continue; } if (top.Current is IEnumerator inner) { st.Push(inner); continue; }
+                yield return null;
+                bool shown = it.Mind.State == FollowerState.Walks || it.Mind.State == FollowerState.Stands;
+                if (shown && it.IsSeen && wasSeen && Vector3.Distance(last, it.transform.position) > 0.001f) moved++; // it moved while somebody looked
+                if (shown && it.IsSeen && (was == FollowerState.Hidden || was == FollowerState.Off)) popped++;        // it appeared in the picture
+                wasSeen = shown && it.IsSeen; was = it.Mind.State; last = it.transform.position;
+            }
+        }
+        yield return Watch(Follow("never looks back", Map.FollowWay, false)); log.AppendLine($"  caught {caught} times, {steps} steps heard, at the end {it.Mind.Behind:0.0} m behind, stood {stood} times");
+        flow.StartAgain(); caught = stood = 0; yield return Wait(0.2f); float began = clock; stick = Vector2.up; yield return Watch(Wait(4f)); stick = Vector2.zero; float stop = clock; bool shown = false; while (caught == 0 && clock - stop < 12f) { yield return Watch(Wait(Dt)); if (!shown && it.Mind.Behind < 5f) { shown = true; ScreenCapture.CaptureScreenshot("../builds/check/follow-behind-you.png"); } }
+        log.AppendLine($"runs 4 s, then stands still and looks forward: caught after {clock - stop:0.0} s of standing, {steps} steps heard"); while (flow.Now != GameFlow.State.Playing) yield return null; yield return Wait(0.5f); log.AppendLine($"  back at {Pos}, {run.Lights} lights, the follower is {it.Mind.State}, {it.Mind.Behind:0.0} m behind");
+        flow.StartAgain(); caught = stood = 0; yield return Wait(0.2f); var way = Map.InWorld(Map.FollowWay);
+        for (int i = 1; i < way.Length && !failed; i++)
+        {
+            var to = new Vector2(way[i].x, way[i].z); if (way[i].how == 'j') yield return Watch(JumpTo(to, i)); else yield return Watch(WalkTo(to));
+            if (i != 1 && i != 3 && i != 5 && i != 8) continue;
+            stick = Vector2.zero; yield return Watch(Wait(0.5f)); float before = it.Mind.Behind; yield return Watch(Turn(180f));
+            ScreenCapture.CaptureScreenshot($"../builds/check/follow-{i}.png"); yield return Watch(Wait(0.6f)); float seen = it.Mind.Behind; yield return Watch(Wait(1.5f));
+            log.AppendLine($"  looks back at {Pos}: follower {it.Mind.State}, seen {it.IsSeen}, {before:0.0} m behind, then {seen:0.0}, {Vector3.Distance(Pos, it.transform.position):0.0} m away"); yield return Watch(Turn(-180f));
+        }
+        log.AppendLine($"looks back four times: caught {caught} times, it stood {stood} times. In all three runs it moved {moved} times while somebody looked, and appeared {popped} times inside the picture");
+        it.CaughtHero -= hit; it.Stepped -= foot; it.Changed -= change;
+    }
+
+    static IEnumerator Falls()
+    {
+        var cases = new[]
+        {
+            ("lookout in the forest", Map.ForestWay.Take(7).Concat(new[] { new Map.P(35f, 37.6f), new Map.P(50.6f, 37.6f) }).ToArray(), new Vector2(62f, 37.6f)),
+            ("side of the broken bridge", Map.SafeWay.TakeWhile(p => p.how != 'j').ToArray(), new Vector2(6f, 63.4f)),
+            ("edge of the tower square", Map.SafeWay.TakeWhile(p => p.z < 92f).Concat(new[] { new Map.P(7.6f, 101f), new Map.P(11.4f, 103f) }).ToArray(), new Vector2(11.4f, 116f))
+        };
+        foreach (var (name, path, over) in cases)
+        {
+            yield return Follow("way to the " + name, path, true);
+            if (failed) yield break;
+            Vector3 edge = Pos; float low = Pos.y, t = 0f; bool back = false; stick = (over - Flat(Pos)).normalized; jump = true; yield return null; yield return null; jump = false;
+            while (t < 5f && !back) { Vector3 b = Pos; yield return null; t += Dt; low = Mathf.Min(low, Pos.y); back = Pos.y > b.y + 2f; if (Flat(Pos - edge).magnitude > 4f) stick = Vector2.zero; }
+            stick = Vector2.zero; yield return Wait(0.6f);
+            log.AppendLine($"fall over the {name}: jumped off at {edge}, lowest point {low:0.0}, {(back ? "came back" : "DID NOT COME BACK")} to {Pos}, on the ground {hero.IsGrounded}");
+            if (!back || !hero.IsGrounded) { Fail("the fall zone did not bring the hero back"); yield break; }
+        }
+    }
+
+    // A walk for the pictures: places in the open, where the camera has room.
+    static readonly Map.P[] Tour =
+    {
+        new Map.P(0, 1), new Map.P(0.4f, 11f, 0, 'w', "street"), new Map.P(0.6f, 27f), new Map.P(1.4f, 34f, 0, 'w', "market"), new Map.P(-2f, 47f, 0, 'w', "market-2"), new Map.P(-4.5f, 57f, 0, 'w', "bridge"),
+        new Map.P(-4.5f, 61.7f), new Map.P(-4.5f, 66.2f, 0, 'j'), new Map.P(-5.4f, 76f, 0, 'w', "lower-village"), new Map.P(-5.2f, 82f), new Map.P(-5.2f, 92.4f, 0, 'w', "tower-square"), new Map.P(-12f, 102f, 0, 'w', "gate"), new Map.P(-12f, 111.6f)
+    };
+
+    static IEnumerator Shots()
+    {
+        if (part == "shots") { yield return Follow("walk for the pictures", Tour, true, new[] { "market", "tower-square" }); yield break; }
+        yield return Follow("fast way with pictures", Map.FastWay, true); if (failed) yield break;
+        yield return Follow("forest way with pictures", Map.ForestWay, true);
+    }
+
+    static IEnumerator Wild()
+    {
+        yield return ToStart(); var rnd = new System.Random(seed); int frames = minutes * 60 * fps; float left = 0f; bool j = false;
+        var seen = new HashSet<Vector2Int>(); float high = 0f; Vector3 highAt = default; int falls = 0, goal = 0, throws = 0; var fallAt = new List<string>(); var stuckAt = new List<string>(); var outside = new List<string>();
+        Vector3 before = Pos, anchor = Pos; float anchorTime = 0f; bool wasThrown = false; Vector3 ground = Pos; float air = 0f, longAir = 0f; Vector3 longAt = default;
+        for (int i = 0; i < frames; i++)
+        {
+            left -= Dt;
+            if (left <= 0f)
+            {
+                left = 0.3f + (float)rnd.NextDouble() * 1.6f; double a = rnd.NextDouble() * System.Math.PI * 2; if (rnd.Next(3) == 0) a = System.Math.PI / 2 + (rnd.NextDouble() - 0.5) * 1.2;
+                stick = new Vector2((float)System.Math.Cos(a), (float)System.Math.Sin(a)); j = rnd.Next(100) < 65;
+            }
+            jump = j && (i % 40) < 24; yield return null;
+            if (hero.IsThrown && !wasThrown) throws++; wasThrown = hero.IsThrown;
+            if (Pos.y > before.y + 3f) { falls++; if (fallAt.Count < 14) fallAt.Add($"({ground.x:0},{ground.y:0},{ground.z:0})"); }
+            else if ((Pos - before).magnitude > 20f) goal++;
+            before = Pos; seen.Add(new Vector2Int(Mathf.FloorToInt(Pos.x / 2f), Mathf.FloorToInt(Pos.z / 2f)));
+            if (hero.IsGrounded) { ground = Pos; air = 0f; if (Pos.y > high) { high = Pos.y; highAt = Pos; } if ((Pos.z > 114f || Pos.z < -15f || Pos.x < -42f || Pos.x > 53f) && outside.Count < 10) outside.Add($"({Pos.x:0},{Pos.y:0},{Pos.z:0})"); }
+            else { air += Dt; if (air > longAir) { longAir = air; longAt = Pos; } }
+            if ((Pos - anchor).magnitude > 1.2f) { anchor = Pos; anchorTime = 0f; } else { anchorTime += Dt; if (anchorTime > 8f) { stuckAt.Add($"({Pos.x:0.0},{Pos.y:0.0},{Pos.z:0.0})"); anchorTime = -1000f; yield return ToStart(); before = anchor = Pos; } }
+        }
+        stick = Vector2.zero; jump = false;
+        log.AppendLine($"wild player seed {seed}, {minutes} min at {fps} fps: {seen.Count} squares of 2 m visited, {throws} throws, highest ground {high:0.0} at {highAt}, {falls} falls put back, longest time in the air {longAir:0.0} s at {longAt}");
+        log.AppendLine("  fell from " + string.Join(" ", fallAt)); log.AppendLine("  stuck: " + (stuckAt.Count == 0 ? "never" : string.Join(" ", stuckAt))); log.AppendLine("  outside: " + (outside.Count == 0 ? "never" : string.Join(" ", outside)));
+    }
+
+    static IEnumerator CameraWalk()
+    {
+        foreach (var (name, way) in part == "camera2" ? new[] { ("fast way", Map.FastWay) } : new[] { ("safe way", Map.SafeWay), ("forest way", Map.ForestWay) })
+        {
+            var walk = Follow(name, way, true); int all = 0, near5 = 0, near3 = 0, away = 0, hidden = 0; var spots = new Dictionary<string, int>();
+            var st = new Stack<IEnumerator>(); st.Push(walk);
+            while (st.Count > 0 && !failed)
+            {
+                var top = st.Peek(); if (!top.MoveNext()) { st.Pop(); continue; } if (top.Current is IEnumerator inner) { st.Push(inner); continue; }
+                yield return null; var c = Camera.main; Vector3 mid = Pos + Vector3.up * 0.6f; float d = (c.transform.position - mid).magnitude; var v = c.WorldToViewportPoint(mid); all++;
+                if (d < 5f) { near5++; string k = $"({Mathf.Round(Pos.x / 4f) * 4:0},{Mathf.Round(Pos.z / 4f) * 4:0})"; spots[k] = spots.TryGetValue(k, out int n) ? n + 1 : 1; } if (d < 3f) near3++;
+                if (v.z < 0 || v.x < 0.02f || v.x > 0.98f || v.y < 0.02f || v.y > 0.98f) { away++; if (away % 6 == 1) log.AppendLine($"  out of the picture: hero {Pos} camera {c.transform.position} at {v.x:0.00}, {v.y:0.00}, {d:0.0} m"); }
+                if (Physics.Linecast(mid, c.transform.position, 1 | 256 | 512, QueryTriggerInteraction.Ignore)) hidden++;
+            }
+            log.AppendLine($"camera on the {name}: closer than 5 m {100f * near5 / all:0}%, closer than 3 m {100f * near3 / all:0}%, hero out of the picture {100f * away / all:0.0}%, something in between {100f * hidden / all:0.0}%");
+            log.AppendLine("  close at " + string.Join(" ", spots.OrderByDescending(p => p.Value).Take(8).Select(p => p.Key + " " + (p.Value * Dt).ToString("0.0") + "s")));
+        }
+    }
+}

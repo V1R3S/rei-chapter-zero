@@ -2,6 +2,8 @@
 
 Made from the build guide on 2026-12-23. In these files "you" is Khaled. Inside a prompt "I" is Khaled too, everywhere else "I" is Claude in chat, who wrote the guide. The numbers are in `docs/game-design.md`. Check settings against the real project before you change them: if this file is wrong, say so and correct it here. When the gate is passed, write one devlog entry from `docs/devlog/000-template.md`.
 
+**Changed on 2026-12-23:** the game has a new direction. The questions and proposals in `docs/pitch.md` count, the table here is the old one.
+
 ## Step 1. Answer six questions
 
 The skeleton is decided. The skin is yours.

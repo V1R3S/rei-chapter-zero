@@ -1,0 +1,78 @@
+using UnityEngine;
+
+namespace Rei
+{
+    public enum FollowerState { Off, Hidden, Walks, Stands }
+
+    /// <summary>
+    /// Decides what the follower does. It has no body and no scene, so a test can run it.
+    /// One rule: it walks where you walked, and it stands while you look at it.
+    /// </summary>
+    public class FollowerMind
+    {
+        const float ShortCut = 1.5f; // metres
+
+        readonly FollowerSettings settings;
+        readonly Trail trail;
+
+        public FollowerState State { get; private set; } = FollowerState.Off;
+        /// <summary>Metres on the trail.</summary>
+        public float Metre { get; private set; }
+        public Vector3 Position => trail.At(Metre);
+        /// <summary>Metres of way between it and the hero.</summary>
+        public float Behind => trail.Length - Metre;
+        public bool Caught { get; private set; }
+        /// <summary>True for one step: a foot comes down.</summary>
+        public bool Stepped { get; private set; }
+        /// <summary>The slower follower after three catches in one place.</summary>
+        public float Help { get; set; } = 1f;
+        /// <summary>Part of the full speed in this place.</summary>
+        public float Pace { get; set; } = 1f;
+
+        float quiet, sinceStep;
+
+        public FollowerMind(FollowerSettings settings, Trail trail)
+        {
+            this.settings = settings;
+            this.trail = trail;
+        }
+
+        /// <summary>Behind the hero again, after a silence.</summary>
+        public void Begin()
+        {
+            State = FollowerState.Hidden;
+            quiet = settings.silence;
+            Caught = false;
+        }
+
+        public void SwitchOff() => State = FollowerState.Off;
+
+        /// <summary>
+        /// One step. seen: the player looks at it, or would look at it if it appeared now.
+        /// </summary>
+        public void Step(float time, bool seen, Vector3 hero)
+        {
+            Caught = Stepped = false;
+            if (State == FollowerState.Off || time <= 0f) return;
+
+            if (State == FollowerState.Hidden)
+            {
+                quiet -= time;
+                Metre = Mathf.Max(0f, trail.Length - settings.startBehind);
+                // It never appears in the picture, and it waits until you are far enough ahead.
+                if (quiet > 0f || seen || Behind < settings.startBehind - 0.5f) return;
+                State = FollowerState.Walks;
+                sinceStep = 0f;
+            }
+
+            State = seen ? FollowerState.Stands : FollowerState.Walks;
+            if (seen) return;
+
+            float way = settings.speed * Pace * Help * time;
+            Metre = Mathf.Min(trail.Length, trail.ShortCut(Metre, ShortCut) + way);
+            sinceStep += way;
+            if (sinceStep >= settings.stepLength) { sinceStep -= settings.stepLength; Stepped = true; }
+            Caught = Vector3.Distance(Position, hero) < settings.catchDistance;
+        }
+    }
+}

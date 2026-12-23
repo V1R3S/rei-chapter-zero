@@ -12,7 +12,7 @@ description: Proves that the Unity project compiles, plays without errors and bu
 3. After a web build, run `node tools/serve-web-build.mjs`, open http://localhost:8123, play it and read the browser's console. Click the game first, because a browser only sends keys and plays sound after a click.
 4. If something fails, find the cause, fix it and run the same check again. If a check fails for a reason that is not in the list below and can happen again, make `tools/check.mjs` catch it. If a script cannot catch it, add it to the list.
 
-Edit Mode tests run with `unity test` (see `unity test --help`). There are none yet. The first game rule that works without a scene brings the first one.
+Edit Mode tests are in `game/Assets/_Rei/Tests`. Run them from `game/` in the open Editor: `unity command test run --mode editor --filter Rei.Tests --filter-type assembly`. Every game rule that works without a scene gets one.
 
 ## Known problems
 

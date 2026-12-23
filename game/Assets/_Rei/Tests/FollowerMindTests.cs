@@ -1,0 +1,118 @@
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Rei.Tests
+{
+    /// <summary>What follows you must be fair. Each test is one promise to the player.</summary>
+    public class FollowerMindTests
+    {
+        const float Frame = 1f / 60f;
+
+        FollowerSettings settings;
+        Trail trail;
+        FollowerMind mind;
+        Vector3 hero;
+
+        [SetUp]
+        public void Start()
+        {
+            settings = ScriptableObject.CreateInstance<FollowerSettings>();
+            trail = new Trail();
+            trail.Begin(new[] { new Vector3(0f, 0f, -20f), Vector3.zero });
+            hero = Vector3.zero;
+            mind = new FollowerMind(settings, trail);
+            mind.Begin();
+        }
+
+        [TearDown]
+        public void End() => Object.DestroyImmediate(settings);
+
+        // Returns the seconds until something happens, or -1.
+        float Run(float seconds, bool seen, Vector3 speed, System.Func<bool> until = null, float frame = Frame)
+        {
+            for (float t = frame; t <= seconds + 0.0001f; t += frame)
+            {
+                hero += speed * frame;
+                trail.Add(hero);
+                mind.Step(frame, seen, hero);
+                if (until != null && until()) return t;
+            }
+            return -1f;
+        }
+
+        [Test]
+        public void ItIsSilentAndHiddenFirst()
+        {
+            Run(settings.silence * 0.9f, false, Vector3.zero);
+            Assert.AreEqual(FollowerState.Hidden, mind.State);
+            Run(0.4f, false, Vector3.zero);
+            Assert.AreEqual(FollowerState.Walks, mind.State);
+        }
+
+        [Test]
+        public void ItNeverAppearsWhileYouLook()
+        {
+            Run(5f, true, Vector3.zero);
+            Assert.AreEqual(FollowerState.Hidden, mind.State);
+        }
+
+        [TestCase(30)] [TestCase(60)] [TestCase(144)]
+        public void WhoStandsStillHasAboutThreeSeconds(int framesPerSecond)
+        {
+            float caught = Run(10f, false, Vector3.zero, () => mind.Caught, 1f / framesPerSecond);
+            Assert.AreEqual(settings.silence + (settings.startBehind - settings.catchDistance) / settings.speed, caught, 0.15f);
+        }
+
+        [Test]
+        public void WhoRunsIsNeverCaught()
+        {
+            Assert.AreEqual(-1f, Run(60f, false, Vector3.forward * 6f, () => mind.Caught));
+            Assert.Greater(mind.Behind, settings.startBehind);
+        }
+
+        [Test]
+        public void ItStandsWhileYouLook()
+        {
+            Run(3f, false, Vector3.zero);
+            Vector3 before = mind.Position;
+            Assert.AreEqual(-1f, Run(20f, true, Vector3.zero, () => mind.Caught || mind.Stepped));
+            Assert.AreEqual(before, mind.Position);
+            Assert.AreEqual(FollowerState.Stands, mind.State);
+        }
+
+        [Test]
+        public void ItDoesNotWalkALoopThatYouLeft()
+        {
+            Run(3f, false, Vector3.forward * 6f);
+            foreach (var way in new[] { Vector3.right, Vector3.back, Vector3.left }) Run(2f, true, way * 6f);
+            // The hero has run a square and stands on its own trail again. The follower must not walk around it.
+            float metres = mind.Metre;
+            Run(1f, true, Vector3.zero);
+            Run(Frame, false, Vector3.zero);
+            float later = trail.ShortCut(trail.Length - 30f, 1.5f);
+            Assert.GreaterOrEqual(later, trail.Length - 30f);
+            Assert.GreaterOrEqual(mind.Metre, metres);
+        }
+
+        [Test]
+        public void PutBackOnTheTrailTheRestIsForgotten()
+        {
+            Run(5f, false, Vector3.forward * 6f);
+            var place = new Vector3(0.4f, 0f, 12f);
+            trail.CutBack(place);
+            Assert.Less(Vector3.Distance(trail.At(trail.Length), place), 1f);
+            mind.Begin();
+            hero = place;
+            Run(settings.silence + 0.1f, false, Vector3.zero);
+            Assert.Greater(mind.Behind, settings.startBehind - 1.5f);
+        }
+
+        [Test]
+        public void AfterThreeCatchesItIsSlower()
+        {
+            mind.Help = settings.helpSpeed;
+            float caught = Run(10f, false, Vector3.zero, () => mind.Caught);
+            Assert.AreEqual(settings.silence + (settings.startBehind - settings.catchDistance) / (settings.speed * settings.helpSpeed), caught, 0.15f);
+        }
+    }
+}

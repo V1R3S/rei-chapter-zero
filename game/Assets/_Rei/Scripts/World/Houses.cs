@@ -1,0 +1,70 @@
+using System.Collections;
+using UnityEngine;
+
+namespace Rei
+{
+    /// <summary>The eight houses are the score. For every catch the next one goes dark, always in the same order.</summary>
+    public class Houses : MonoBehaviour
+    {
+        // Seconds between on and off: a lamp that fights, and dies.
+        static readonly float[] Flicker = { 0.05f, 0.09f, 0.06f, 0.16f, 0.05f, 0.05f };
+
+        [SerializeField] RunState run;
+        [Tooltip("In the order in which they go dark. Each one holds the windows and lamps of one house.")]
+        [SerializeField] Transform[] houses;
+        [SerializeField] Material dark;
+
+        Renderer[][] windows;
+        Material[][] lit;
+
+        void Awake()
+        {
+            windows = new Renderer[houses.Length][];
+            lit = new Material[houses.Length][];
+            for (int i = 0; i < houses.Length; i++)
+            {
+                windows[i] = houses[i].GetComponentsInChildren<Renderer>(true);
+                lit[i] = System.Array.ConvertAll(windows[i], w => w.sharedMaterial);
+            }
+        }
+
+        void OnEnable()
+        {
+            run.HouseWentDark += GoDark;
+            run.LightsCameBack += ComeBack;
+            ComeBack(run.Lights); // it was off while the hero was in another place
+        }
+
+        void OnDisable()
+        {
+            run.HouseWentDark -= GoDark;
+            run.LightsCameBack -= ComeBack;
+        }
+
+        void GoDark(int house, int left) => StartCoroutine(Die(house));
+
+        // The houses that are already dark stay dark. The others burn.
+        void ComeBack(int lights)
+        {
+            StopAllCoroutines();
+            for (int i = 0; i < houses.Length; i++) Switch(i, i >= houses.Length - lights);
+        }
+
+        IEnumerator Die(int house)
+        {
+            bool on = false;
+            foreach (float seconds in Flicker)
+            {
+                Switch(house, on);
+                on = !on;
+                yield return new WaitForSeconds(seconds);
+            }
+            Switch(house, false);
+        }
+
+        void Switch(int house, bool on)
+        {
+            for (int i = 0; i < windows[house].Length; i++) windows[house][i].sharedMaterial = on ? lit[house][i] : dark;
+        }
+    }
+}

@@ -1,0 +1,27 @@
+using UnityEngine;
+
+namespace Rei
+{
+    /// <summary>What the player has chosen in the pause menu. The browser remembers it.</summary>
+    public static class Options
+    {
+        const string SoundKey = "vol_sound", MouseKey = "mouse_speed";
+
+        /// <summary>0 to 1.</summary>
+        public static float Sound
+        {
+            get => PlayerPrefs.GetFloat(SoundKey, 0.8f);
+            set { PlayerPrefs.SetFloat(SoundKey, value); AudioListener.volume = value; }
+        }
+
+        /// <summary>1 is normal.</summary>
+        public static float MouseSpeed
+        {
+            get => PlayerPrefs.GetFloat(MouseKey, 1f);
+            set => PlayerPrefs.SetFloat(MouseKey, value);
+        }
+
+        public static void Load() => AudioListener.volume = Sound;
+        public static void Save() => PlayerPrefs.Save();
+    }
+}
