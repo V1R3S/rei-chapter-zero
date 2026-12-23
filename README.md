@@ -1,8 +1,14 @@
-<p align="center"><img src=".github/assets/banner.png" alt="Team Rei" width="100%"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="site/assets/logo.svg">
+    <img src=".github/assets/logo.svg" alt="Don't Look Away" width="480">
+  </picture>
+</p>
 
 <p align="center">
   <b>Team Rei's entry for <a href="https://itch.io/jam/tripo-game-jam-chapter-zero">Tripothon S1.5 Game Jam: Chapter Zero</a></b><br>
-  A short, free 3D game for the browser. Rei is our team name; the working title of the game is Lampshy.
+  A short, free 3D game for the browser. It moves when you look away.<br>
+  <a href="https://v1r3s.github.io/rei-chapter-zero/">See the website</a>
 </p>
 
 <p align="center">
@@ -14,7 +20,7 @@
 
 ## The game
 
-You cross a small valley at night while a giant searches for you with a beam of light. Every prize makes you stronger and throws you back to the start, so the same valley gets faster and wilder each time.
+You run down a mountain at night to reach the last bus, with a light in front of you that must not see you, and something behind you that only stops while you look at it.
 
 We are testing this with plain cubes now. Nothing is final yet. The whole idea is in [docs/pitch.md](docs/pitch.md).
 
@@ -56,3 +62,5 @@ Unity, Tripo Studio, Blender, After Effects, ChatGPT and Claude. Every AI-made o
 ## License
 
 Our code is free to reuse under the [MIT license](LICENSE). Art, models, audio, story and the Team Rei name are not included. See [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
+
+<p align="center"><img src=".github/assets/banner.png" alt="Team Rei" width="100%"></p>

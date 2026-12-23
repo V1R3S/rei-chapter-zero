@@ -19,7 +19,7 @@
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
-body { margin: 0; color: var(--ink); background: var(--paper) url(assets/washi.webp); font: 18px/1.6 "Hanken Grotesk", "Segoe UI", sans-serif; overflow-x: clip; }
+body { margin: 0; color: var(--ink); background: url(assets/hills.svg) 50% 0, var(--paper) url(assets/washi.webp); font: 18px/1.6 "Hanken Grotesk", "Segoe UI", sans-serif; overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-color: var(--violet); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 :is(a, button):focus-visible { outline: 2px solid var(--violet); outline-offset: 4px; }
@@ -52,13 +52,17 @@ nav .out { width: .8em; }
 
 /* ---- Hero */
 .hero { position: relative; display: grid; grid-template: 1fr / 1fr 1fr; align-items: center; min-height: min(100svh - 100px, 54vw); max-height: 1150px; padding: 0 var(--edge); overflow-x: clip; }
-.hero::after { content: ""; position: absolute; inset: auto var(--edge) 0; border-bottom: var(--line); }
+.hills { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(230px, 22.5vw, 440px); pointer-events: none;
+  /* torn at the bottom, like the night further down */
+  -webkit-mask: url(assets/edge-bottom.svg) 0 100% / 1600px 40px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 39px) no-repeat;
+  mask: url(assets/edge-bottom.svg) 0 100% / 1600px 40px repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 39px) no-repeat; }
+.follower { transform: translate(790px, 262px) scale(.8); } /* page.js moves it */
 .intro { justify-self: start; text-align: center; padding: 40px 0 28px var(--in); position: relative; z-index: 1; }
 .logo svg { display: block; width: min(40vw, 70svh, 660px); height: auto; margin-left: -6px; overflow: visible; }
 .logo path { fill-rule: evenodd; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lead { margin-top: 26px; font: 500 clamp(26px, 2.5vw, 42px)/1.2 var(--title); }
-.eye { justify-self: end; align-self: center; width: min(42vw, 78svh, 720px); height: auto; margin: 24px 0 40px; overflow: visible; }
+.eye { position: relative; justify-self: end; align-self: center; width: min(42vw, 78svh, 720px); height: auto; margin: 24px 0 40px; overflow: visible; }
 .strip { grid-column: 1 / -1; display: flex; align-items: center; gap: clamp(18px, 4vw, 64px); min-height: 88px; padding: 0 var(--in); border-top: var(--line); text-decoration: none; }
 .strip b { font: 600 clamp(24px, 2.7vw, 43px)/1.1 var(--title); letter-spacing: -.015em; }
 .strip .aside { margin-left: auto; font-size: clamp(16px, 1.4vw, 22px); white-space: nowrap; }
@@ -166,7 +170,7 @@ main > .strip { margin: 0 var(--edge); }
   .logo svg { width: min(88vw, 520px); margin-inline: auto; }
   .intro { justify-self: center; }
   .lead { margin-top: 20px; }
-  .eye { width: min(82vw, 520px); margin: 40px 0 56px; justify-self: center; }
+  .eye { width: min(82vw, 520px); margin: 40px 0 150px; justify-self: center; }
   .strip { min-height: 76px; }
   .log, .night, .about, .entry { grid-template-columns: 1fr; }
   .log > div, .entry > header { position: static; }

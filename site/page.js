@@ -134,6 +134,51 @@ if (eye && !calm.matches && !document.documentElement.classList.contains("back")
   });
 }
 
+// ---- The dark figure in the hills follows the rule of the game: it comes closer, but never while you look at it.
+// Your pointer is where you look. Once it has come all the way it waits, sinks into the ground and starts again far away.
+const follower = document.querySelector(".follower");
+if (follower) {
+  const hills = follower.closest("svg");
+  const NEAR = 170; // pixels: a pointer closer than this counts as looking
+  const WALK = 16, WAIT = 4, SINK = 1; // seconds
+  let time = 0, before = 0, frame = 0, visible = false;
+  let look = { x: -9999, y: -9999 };
+
+  function place() {
+    const way = Math.min(time / WALK, 1);
+    const sink = Math.max(0, time - WALK - WAIT) / SINK;
+    const rise = Math.max(0, 1 - time / SINK);
+    const size = 0.5 + 0.75 * way;
+    const step = way < 1 ? Math.sin(time * 5) : 0;
+    const x = 770 + 35 * way;
+    const y = 226 + 54 * way - Math.abs(step) * 5 * size + (sink + rise) * 130;
+    follower.setAttribute("style", `transform: translate(${x}px, ${y}px) rotate(${step * 3}deg) scale(${size})`);
+  }
+  function creep(now) {
+    const passed = Math.min((now - before) / 1000, 0.1);
+    before = now;
+    const box = follower.getBoundingClientRect();
+    const away = Math.hypot(look.x - box.x - box.width / 2, look.y - box.y - box.height / 2);
+    if (away > NEAR) {
+      time = (time + passed) % (WALK + WAIT + SINK);
+      place();
+    }
+    frame = requestAnimationFrame(creep);
+  }
+  function follow() {
+    cancelAnimationFrame(frame);
+    follower.removeAttribute("style");
+    if (!visible || calm.matches) return;
+    place();
+    before = performance.now();
+    frame = requestAnimationFrame(creep);
+  }
+  addEventListener("pointermove", (event) => { if (event.pointerType === "mouse") look = { x: event.clientX, y: event.clientY }; }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => { look = { x: -9999, y: -9999 }; });
+  calm.addEventListener("change", follow);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; follow(); }).observe(hills);
+}
+
 // ---- Parts below the opening wait until you reach them, then arrive. How each one moves is in motion.css.
 const arrivals = document.querySelectorAll(
   ".log > div, .log li, .pitch, .trailer, .plays > div, .shots, #press > h2, .facts > div, #making, #beyond, .hero ~ footer",

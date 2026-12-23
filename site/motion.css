@@ -6,7 +6,6 @@
   /* These two lines are redrawn as backgrounds, because a border cannot be drawn from left to right. */
   .bar-in, .log li { border-bottom-color: transparent; background: linear-gradient(var(--ink) 0 0) 0 100% / 100% 1px no-repeat border-box; }
   .log li { background-image: linear-gradient(#210f4533 0 0); }
-  .hero::after { transform-origin: left; }
 
   /* ---- The opening. The logo comes up word by word and the rest follows. Skipped (.back) when you return from a devlog page. */
   :root:not(.back) {
@@ -28,9 +27,9 @@
     .brush { animation: brush .35s cubic-bezier(.3, 0, .2, 1) 1.15s backwards; }
 
     .eye { animation: appear .15s .3s backwards; } /* page.js opens it */
-
-
-    .hero::after { animation: draw-across .9s cubic-bezier(.6, 0, .2, 1) .7s backwards; }
+    .hills > :is(.far, .mid, .near) { animation: grow 1s var(--ease) .1s backwards; }
+    .hills > .mid { animation-delay: .25s; }
+    .hills > .near { animation-delay: .4s; }
   }
 
   /* ---- Further down, each part waits until you reach it. page.js swaps .wait for .in, and sets --d
@@ -89,8 +88,8 @@
   82% { transform: scale(.98, 1.04); }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(36px); } }
+@keyframes grow { from { transform: translateY(280px); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-34px); } }
-@keyframes draw-across { from { transform: scaleX(0); } }
 @keyframes rule { from { background-size: 0 1px; } }
 @keyframes underline { from { background-size: 0 13px; } }
 @keyframes brush { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
