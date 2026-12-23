@@ -10,6 +10,8 @@ Khaled asked Claude to work through the night, past the current gate, until the 
 - `tools/world/all.sh` builds everything again in one minute. Changes made by hand in the scene are lost.
 - Target for the look: `art/concept/key-image.png`, a picture from the game. What Khaled likes: `docs/khaled-taste.md`.
 - Texts in English, Arabic and Simplified Chinese. The last two need a native reader.
+- **Where the work happens tonight:** in `builds/night`, a full copy of the project with its own Unity window. The window on the main folder froze (a test helper was called without `await`, the helper adds it now). Everything is pushed from the copy, so the main folder only has to be brought to the pushed state.
+- **Critics so far:** three for the village. All their serious findings are fixed: fairness at the start, a camera without cuts, dark ground is always safe.
 - Decisions of this night are in `docs/decisions.md`, marked "Decided by Claude overnight, Khaled can change it".
 
 ## Checked
@@ -25,4 +27,4 @@ Khaled asked Claude to work through the night, past the current gate, until the 
 - `TODO-FILL` stands in `docs/asset-log.csv` and on the website.
 
 ## Next step
-Critic loop for each place: a fresh critic plays it, then fix and prove. Then a full web build, the store page and the devlog.
+Critic loop for each place: a fresh critic plays it, then fix and prove. Next: high grass, gorge, cave, road, menus. Then a full web build, the store page, the website (`builds/check/site/` has the prepared pages) and the devlog.

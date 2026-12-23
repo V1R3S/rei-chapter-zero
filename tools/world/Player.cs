@@ -253,7 +253,7 @@ public static class Player
         while (p < way.Length && clock - began < 150f)
         {
             int before0 = caught; if (it.Mind.State == FollowerState.Walks) close = Mathf.Min(close, it.Mind.Behind);
-            if (careful && (p == 1 || way[p - 1].hide > 0)) { c = p == 1 ? 0 : parts.FindIndex(q => q.hide == way[p - 1].hide); stick = Vector2.zero; float w = 0f; while (w < 12f && caught == before0 && !Map.CanGo(brain, parts[c].run, 0.12f)) { yield return null; w += Dt; if (it.Mind.State == FollowerState.Walks && it.Mind.Behind < 5.5f) { float s = clock; looks++; yield return Turn(180f, 0.35f, 1.1f); yield return Turn(-180f, 0.35f, 0.1f); w += clock - s; } } waited += w; longest = Mathf.Max(longest, w); }
+            if (careful && (p == 1 || way[p - 1].hide > 0)) { c = p == 1 ? 0 : parts.FindIndex(q => q.hide == way[p - 1].hide); stick = Vector2.zero; float w = 0f; while (w < 12f && caught == before0 && !Map.CanGo(brain, (number == 3 ? parts = Map.Crossings(chosen) : parts)[c].run, 0.12f)) { /* clouds drift: look again every time */ yield return null; w += Dt; if (it.Mind.State == FollowerState.Walks && it.Mind.Behind < 5.5f) { float s = clock; looks++; yield return Turn(180f, 0.35f, 1.1f); yield return Turn(-180f, 0.35f, 0.1f); w += clock - s; } } waited += w; longest = Mathf.Max(longest, w); }
             var to = new Vector2(way[p].x, way[p].z); bool jumpHere = way[p].how == 'j'; if (way[p].how == 'g') { stick = Vector2.zero; yield return GlideTo(to, () => caught > before0); } int before = before0; float t = 0f; Vector3 old = Pos;
             if (jumpHere)
             {

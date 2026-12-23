@@ -19,13 +19,20 @@ public static partial class Map
     // The way as the hero runs it: one point for each tick, with the time for throws and getting up.
     public static List<(int hide, List<Moment> run)> Crossings(P[] way)
     {
-        way = InWorld(way); float y = Height(way[0].x, way[0].z, From.y + 1.5f); var all = new List<(int, List<Moment>)>(); var now = new List<Moment>(); int from = 0;
+        // The shadows of the turning sails are somewhere else a moment later. Nobody can count on them.
+        var turning = UnityEngine.Object.FindObjectsByType<Turn>().SelectMany(t => t.GetComponentsInChildren<Collider>()).Where(c => c.enabled).ToArray(); foreach (var c in turning) c.enabled = false; Physics.SyncTransforms();
+        try { return CrossingsNow(way); } finally { foreach (var c in turning) c.enabled = true; Physics.SyncTransforms(); }
+    }
+
+    static List<(int hide, List<Moment> run)> CrossingsNow(P[] way)
+    {
+        way = InWorld(way); float y = Height(way[0].x, way[0].z, From.y + 1.5f); var all = new List<(int, List<Moment>)>(); var now = new List<Moment>(); int from = 0; float falls = 0f; var move = Asset<MoveSettings>("MoveSettings"); // over an edge the hero falls like in the game
         Moment M(Vector3 p) => new Moment { at = p, open = LightSight.IsOpen(Eye, p, 1 << Cover) };
         now.Add(M(new Vector3(way[0].x, y, way[0].z)));
         for (int i = 1; i < way.Length; i++)
         {
             Vector3 a = new Vector3(way[i - 1].x, y, way[i - 1].z), b = new Vector3(way[i].x, y, way[i].z); float flat = Vector3.Distance(a, b); int n = Mathf.Max(1, Mathf.CeilToInt(flat / Speed / Tick)); float yb = Height(b.x, b.z, y + (way[i].how != 'w' ? 2.2f : 0.9f)); if (float.IsNaN(yb)) yb = y; if (way[i].how == 'g') n = Mathf.CeilToInt(flat / 8f / Tick);
-            for (int k = 1; k <= n; k++) { var p = Vector3.Lerp(a, b, (float)k / n); if (way[i].how == 'j') p.y = Mathf.Lerp(y, yb, (float)k / n) + 1.6f * Mathf.Sin(Mathf.PI * k / n); else if (way[i].how == 'g') p.y = Mathf.Lerp(y + 1.6f, yb, (float)k / n); else { float h = Height(p.x, p.z, y + 0.9f); if (!float.IsNaN(h)) y = h; p.y = y; } now.Add(M(p)); }
+            for (int k = 1; k <= n; k++) { var p = Vector3.Lerp(a, b, (float)k / n); if (way[i].how == 'j') p.y = Mathf.Lerp(y, yb, (float)k / n) + 1.6f * Mathf.Sin(Mathf.PI * k / n); else if (way[i].how == 'g') p.y = Mathf.Lerp(y + 1.6f, yb, (float)k / n); else { float h = Height(p.x, p.z, y + 0.9f); if (!float.IsNaN(h)) { if (h < y - 0.05f) y = Mathf.Max(h, y + MoveMath.Fall(ref falls, Tick, move)); else { y = h; falls = 0f; } } p.y = y; } now.Add(M(p)); }
             y = yb; if (way[i].how == 'j') for (int k = 0; k < Mathf.CeilToInt(0.35f / Tick); k++) now.Add(M(new Vector3(b.x, y, b.z)));
             if (way[i].hide > 0 || i == way.Length - 1) { all.Add((from, now)); from = way[i].hide; now = new List<Moment> { now[now.Count - 1] }; }
         }
