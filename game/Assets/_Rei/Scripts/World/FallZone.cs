@@ -9,12 +9,14 @@ namespace Rei
         [SerializeField] HeroMove hero;
 
         Collider zone;
+        GameFlow flow;
         Vector3 lastSafe;
         int ground;
 
         void Start()
         {
             zone = GetComponent<Collider>();
+            flow = FindAnyObjectByType<GameFlow>();
             ground = LayerMask.GetMask("Default", "Cover", "Ground");
             lastSafe = hero.transform.position;
         }
@@ -28,7 +30,7 @@ namespace Rei
 
         void OnTriggerEnter(Collider other)
         {
-            if (other.gameObject == hero.gameObject) hero.Teleport(lastSafe + Vector3.up * 0.1f);
+            if (other.gameObject == hero.gameObject) flow.Fell(lastSafe + Vector3.up * 0.1f);
         }
     }
 }

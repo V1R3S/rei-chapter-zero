@@ -44,7 +44,8 @@
 .best--new { color: #ffb02e; }
 .card > .press { width: 400px; }
 
-.clock { position: absolute; right: 34px; top: 24px; font-size: 30px; color: #f8e9dd; -unity-text-outline-width: 0.2px; -unity-text-outline-color: #2c1c4e; }
+/* On a dark plate: the giant with its lamp can stand right behind it */
+.clock { position: absolute; right: 30px; top: 24px; padding: 4px 20px 6px 20px; font-size: 30px; color: #f8e9dd; background-color: rgba(44, 28, 78, 0.72); border-top-left-radius: 16px; border-top-right-radius: 12px; border-bottom-left-radius: 11px; border-bottom-right-radius: 18px; }
 
 /* In the corner, because the hero stands in the middle */
 .hints { position: absolute; left: 34px; bottom: 34px; flex-direction: column; align-items: flex-start; }

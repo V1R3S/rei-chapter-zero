@@ -43,7 +43,8 @@ Shader "Rei/Sky"
             }
 
             float Hash(float2 p) { p = frac(p * float2(123.34, 345.45)); p += dot(p, p + 34.345); return frac(p.x * p.y); }
-            float Line(float x, float seed) { float i = floor(x), f = frac(x); return lerp(Hash(float2(i, seed)), Hash(float2(i + 1.0, seed)), f); }
+            // Points with straight lines between them. It meets itself after `round` steps, so the row has no seam.
+            float Peaks(float x, float round, float seed) { float i = floor(x), f = frac(x); return lerp(Hash(float2(fmod(i, round), seed)), Hash(float2(fmod(i + 1.0, round), seed)), f); }
             float Smooth(float x, float seed) { float i = floor(x), f = frac(x); f = f * f * (3.0 - 2.0 * f); return lerp(Hash(float2(i, seed)), Hash(float2(i + 1.0, seed)), f); }
 
             // The same, but it meets itself after `round` steps, so the sky has no seam. round must be whole.
@@ -52,9 +53,8 @@ Shader "Rei/Sky"
             // Height of a row of mountains, in the unit of way.y. turn goes round once from 0 to 1, and count must be whole or the ends do not meet.
             float Row(float turn, float count, float seed)
             {
-                float a = turn * count, wide = Line(fmod(a, count), seed) * step(floor(a) + 1.0, count - 0.5) + lerp(Hash(float2(count - 1.0, seed)), Hash(float2(0.0, seed)), frac(a)) * step(count - 0.5, floor(a) + 1.0);
-                float small = Line(a * 5.0, seed + 3.0);
-                return wide * 0.8 + small * 0.2;
+                float a = turn * count;
+                return Peaks(a, count, seed) * 0.8 + Peaks(a * 5.0, count * 5.0, seed + 3.0) * 0.2;
             }
 
             half4 frag(Varyings input) : SV_Target

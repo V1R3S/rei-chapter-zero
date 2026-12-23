@@ -34,7 +34,7 @@ namespace Rei
         [SerializeField] Renderer[] hutWindows;
         [Tooltip("They switch on one after the other, so you know where to go.")] [SerializeField] Renderer[] busWindows;
         [SerializeField] Material dark, lit;
-        [SerializeField] float hutDiesAfter = 1.9f, openingTime = 3.4f, busWindowTime = 0.12f;
+        [SerializeField] float hutDiesAfter = 1.9f, openingTime = 3.4f, busWindowTime = 0.2f;
 
         public State Now { get; private set; } = State.Title;
         public Place Here { get; private set; }
@@ -48,7 +48,7 @@ namespace Rei
         public event Action BusWokeUp, FeatherTaken;
 
         InputAction pause;
-        bool hadMouse;
+        bool hadMouse, isFalling;
 
         void Awake()
         {
@@ -132,6 +132,7 @@ namespace Rei
         public void StartAt(Place place)
         {
             StopAllCoroutines();
+            isFalling = false;
             SetPaused(false);
             Cursor.lockState = CursorLockMode.Locked; // the end screen had set it free
             ending.Clear();
@@ -201,6 +202,23 @@ namespace Rei
         }
 
         // ------------------------------------------------------------ a catch
+
+        /// <summary>The hero fell off the edge of the world. No light is lost, but the picture closes for a moment and the light looks elsewhere.</summary>
+        public void Fell(Vector3 back)
+        {
+            if (Now == State.Playing && !isFalling) StartCoroutine(ComeUp(back));
+            else if (!isFalling) hero.Teleport(back);
+        }
+
+        IEnumerator ComeUp(Vector3 back)
+        {
+            isFalling = true;
+            yield return veil.Fade(1f, FadeOut);
+            hero.Teleport(back);
+            giantsLight.LookAway();
+            isFalling = false;
+            if (Now == State.Playing) yield return veil.Fade(0f, FadeIn);
+        }
 
         // Everything holds its breath.
         void Hold(bool on)

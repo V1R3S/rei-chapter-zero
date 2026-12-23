@@ -43,7 +43,7 @@ Checked in commit 65cd725.
 - `Scripts/` gets the sub-folders `Game`, `Hero`, `Light`, `World`, `Feel`, `UI` and `Editor`. `Art/` gets `Models`, `Materials`, `Shaders` and `Textures`.
 - `Scenes/Game.unity` is the only scene in the build. Nothing loads while you play, so nothing can stutter or fail to load in a browser.
 - `Scenes/Game.unity` has all five places. One file in `tools/world/` builds each of them: `Village.cs`, `Meadow.cs`, `Gorge.cs`, `Cave.cs`, `Road.cs`, `End.cs`. **`tools/world/all.sh` builds everything in the right order**, about one minute. `all.sh finish` does only the steps after the places, `all.sh rules` only the last ones. Then check with `Map.Links()` (nothing empty) and `Map.In(n) + Map.Logic()` (nothing floats, sticks or blocks the way).
-- `await Player.Run("whole")` plays the game from the first street to the end screen through every gate. `careful3` plays only place 3, `film3` takes a picture every 1.5 seconds of it, `gates` takes pictures around the gates, `photo3` takes them without clock and hints. A second word chooses another way: `careful5 wagons`, `careful3 air`, `careful1 forest`, `only4 pillar`.
+- `await Player.Run("whole")` plays the game from the first street to the end screen through every gate. `careful3` plays only place 3, `film3` takes a picture every 1.5 seconds of it, `gates` takes pictures around the gates, `photo3` takes them without clock and hints. A second word chooses another way: `careful5 wagons`, `careful3 air`, `careful1 forest`, `only4 pillar`. `Player.Run("stand name x,z,yaw,pitch; ...")` puts the hero on any spot, turns the view (180 looks back) and saves `stand-name-0.png`; a name that starts with `lit` puts the light on the hero.
 - About the village: `tools/world/` builds and measures it, and has a virtual player: walks all three ways, checks the camera, and a wild one that looks for holes. `Map.Shade()` measures how much of the ground the lamp cannot reach, and draws it. Use the same for the next places. The shapes are plain meshes that share their data, because ProBuilder’s own data made the scene 66 MB instead of 11. To edit one by hand: select it and choose ProBuilderize.
 - `Scenes/Test_Move.unity` and `Scenes/Test_Follow.unity` are test rooms. They are not in the build.
 
@@ -54,7 +54,8 @@ Checked in commit 65cd725.
 3. **Crafted meshes.** What must fit a block exactly is computed from it: `Craft.cs` makes stone walls, cobbles, asphalt, cliffs and the grass that hangs over an edge, `CaveRock.cs` the walls and ceilings of the cave. They are saved in `Art/Craft/` (`MeshShelf.cs`, binary files).
 4. **Colors.** `Paints.cs` is the only place with material colors. They come from `art/palette.json`, the reasons are in `docs/art-bible.md`.
 5. **Night.** `Night.cs` sets sky, moon, fog, vignette and bloom, and bakes `GroundShade.exr`: the soft dark under things. Tone mapping is off, because it would change the chosen colors.
-6. **Shaders.** `World.shader` for everything, `Sky.shader`, `Beam.shader` for light you can see in the air, `Shadow.shader` for the dark spot under the hero.
+6. **Shaders.** `World.shader` for everything, `Sky.shader`, `Beam.shader` for light you can see in the air, `Shadow.shader` for the dark spot under the hero, `Speck.shader` for dust, sparks and smoke.
+7. **See-through.** `World.shader` cuts a fine pattern of holes into what stands between the camera and the hero. `CameraRig` decides: over a house, through it (`mayLookThrough` in the row of that place), or closer. Under a roof (`Roof.cs`: market hall, tree house) nothing is cut: the camera ducks to 2.1 m and looks out from below. The code of the holes is `SeeThrough.hlsl`, `Water.shader` uses it too.
 
 `Map.Look("name", "x,z,height; ...", "yaw,yaw", "Village")` takes pictures through the camera of the game without playing. The last word is `Village`, `Grass`, `Gorge`, `Cave` or `Road`. `Map.At(x, z)` says what is at a spot. `tools/sheet.py` puts many pictures on one page.
 
@@ -130,10 +131,10 @@ Only the place you are in and the next one are active. A `Gate` switches them, m
 |---|---|---|---|
 | Opening | At the empty hut, whose window dies after 1.6 s. It sees nobody | Pale green | After 3 s |
 | Search | From point to point in the part of the place where the hero is | Pale green, a soft hum | The hero is in the cone, at least one ray reaches it, and no grass or cloud hides it → Suspicious |
-| Suspicious | Stops. If the hero is gone, it comes back to the place where it saw something | Pale green, narrower, it trembles. Two notes | 0.2 s of light → Seen. 0.8 s of nothing → Search |
+| Suspicious | Stops. If the hero is gone, it comes back to the place where it saw something | Pale green, narrower, it trembles. Two notes | 0.2 s of light → Seen (times `Patience`: 5 in the first 41 m of the village, until it has passed near a hidden hero, see `LightBrain`). 0.8 s of nothing → Search |
 | Seen | Follows the hero at 5 m/s | Red, a rising tone | 0.5 s of light → Caught. Dark → Lost, but not before 0.5 s |
 | Lost | The last place, then 6 m on in the direction the hero ran, then up to two hiding places near it | The red breathes and fades. A falling tone | Light → Seen. After 2.5 s, or 1.5 s where something follows the hero → Search |
-| Away (after a catch) | Two look points ahead. It cannot see anybody | Pale green | After 1.5 s → Search |
+| Away (after a catch) | The next look point, two ahead or more, that is at least 22 m from the catch. It cannot see anybody | Pale green | After 1.5 s → Search |
 | Last sprint | Starts 12 m behind the hero at z 464 and comes along the road at 5.8 m/s | Red | The hero is in the bus |
 | Off | In the gates and in the cave | | The next place begins |
 

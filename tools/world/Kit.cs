@@ -254,6 +254,7 @@ public static partial class Map
     // The sign with the bus. Its arrow points along `way`: -1 left, 0 straight on, 1 right, seen by somebody who comes down the mountain.
     static void Sign(string name, float x, float y, float z, float yaw, int way = 0)
     {
+        Unseen(name + ", post", blocks, new Vector3(x, y + 1.15f, z), new Vector3(0.26f, 2.3f, 0.26f), Ground, Quaternion.Euler(0f, yaw, 0f));
         Put("Bus_Sign_" + (way < 0 ? "left" : way > 0 ? "right" : "straight"), art, new Vector3(x, y, z), yaw).name = name;
     }
 
@@ -276,13 +277,35 @@ public static partial class Map
     }
 
     // Water that falls: a crooked curtain, wider at the foot. `to` is the side it looks to.
-    static void Curtain(string name, Transform parent, Vector3 top, Vector3 to, float width, float height, int seed, string mat)
+    // Water that runs over an edge and falls: a round sheet that bends over, wider and thinner at its foot. Water.shader moves it.
+    static void Curtain(string name, Transform parent, Vector3 top, Vector3 to, float width, float height, float jump = 0.9f)
     {
-        var rnd = new System.Random(seed); const int Cols = 4, Rows = 9; var side = Vector3.Cross(Vector3.up, to).normalized; var points = new List<Vector3>(); var grid = new Vector3[Rows + 1, Cols + 1];
-        for (int r = 0; r <= Rows; r++) for (int c = 0; c <= Cols; c++) { float down = (float)r / Rows, s = (float)c / Cols * 2f - 1f, wide = width * (0.8f + down * 0.5f); grid[r, c] = side * (s * wide / 2f + (r > 0 ? R(rnd, -0.18f, 0.18f) : 0f)) + to * (Mathf.Min(1f, down * 4f) * 0.9f + (c % 2) * 0.35f + R(rnd, -0.12f, 0.12f)) - Vector3.up * height * down; }
-        var tris = new List<int>(); void Tri(Vector3 a, Vector3 b, Vector3 c) { foreach (var p in new[] { a, b, c }) { tris.Add(points.Count); points.Add(p); } }
-        for (int r = 0; r < Rows; r++) for (int c = 0; c < Cols; c++) { Tri(grid[r, c], grid[r, c + 1], grid[r + 1, c]); Tri(grid[r, c + 1], grid[r + 1, c + 1], grid[r + 1, c]); }
-        var m = new Mesh { name = name }; m.SetVertices(points); m.SetTriangles(tris, 0); m.RecalculateNormals(); if (m.normals.Aggregate(Vector3.zero, (a, b) => a + b).x * to.x + m.normals.Aggregate(Vector3.zero, (a, b) => a + b).z * to.z < 0f) { tris.Reverse(); m.SetTriangles(tris, 0); m.RecalculateNormals(); } m.RecalculateBounds(); Show(m, name, parent, top, Quaternion.identity, NoCollider, Mat(mat));
+        const int Cols = 8, Rows = 18; to = to.normalized; var side = Vector3.Cross(Vector3.up, to).normalized; var points = new List<Vector3>(); var uv = new List<Vector2>(); var tris = new List<int>();
+        for (int r = 0; r <= Rows; r++)
+        {
+            // First over the edge, then down: the curve of a throw.
+            float t = (float)r / Rows, down = height * t * t, out1 = jump * Mathf.Min(1f, t * 2.4f) * (1f + 0.25f * t), wide = width * (0.92f + 0.35f * t);
+            for (int c = 0; c <= Cols; c++) { float s = (float)c / Cols * 2f - 1f; points.Add(side * (s * wide / 2f) + to * (out1 + 0.16f * width * (1f - s * s)) - Vector3.up * down); uv.Add(new Vector2((s + 1f) / 2f, down)); }
+        }
+        for (int r = 0; r < Rows; r++) for (int c = 0; c < Cols; c++) { int i = r * (Cols + 1) + c, j = i + Cols + 1; tris.AddRange(new[] { i, i + 1, j, i + 1, j + 1, j }); }
+        Wet(name, parent, top, points, uv, tris, height, false);
+    }
+
+    // A flat pool. The rings start in its middle, where the water falls in.
+    static void Pool(string name, Transform parent, Vector3 at, float radius)
+    {
+        const int Sides = 28; var points = new List<Vector3> { Vector3.zero }; var tris = new List<int>();
+        for (int i = 0; i < Sides; i++) { float a = i * Mathf.PI * 2f / Sides; points.Add(new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * radius * 1.05f); tris.AddRange(new[] { 0, (i + 1) % Sides + 1, i + 1 }); }
+        Wet(name, parent, at, points, points.Select(p => new Vector2(p.x, p.z)).ToList(), tris, radius, true);
+    }
+
+    static void Wet(string name, Transform parent, Vector3 at, List<Vector3> points, List<Vector2> uv, List<int> tris, float size, bool pool)
+    {
+        var m = new Mesh { name = name }; m.SetVertices(points); m.SetUVs(0, uv); m.SetTriangles(tris, 0); m.RecalculateNormals(); m.RecalculateBounds();
+        string file = (pool ? "Water_Pool_" : "Water_Fall_") + Mathf.RoundToInt(size * 10f), path = Root + "Art/Materials/" + file + ".mat"; var mat = AssetDatabase.LoadAssetAtPath<Material>(path); var shader = Shader.Find("Rei/Water") ?? throw new Exception("Shader Rei/Water is missing");
+        if (!mat) { mat = new Material(shader) { name = file }; AssetDatabase.CreateAsset(mat, path); }
+        mat.SetColor("_Deep", Color.Lerp(Hex("#4a66ae"), Hex("#49347f"), 0.45f)); mat.SetColor("_BaseColor", Color.Lerp(Hex("#5796c0"), Hex("#49347f"), 0.35f)); mat.SetColor("_Foam", Color.Lerp(Hex("#d9e4f5"), Hex("#5b3f9a"), 0.30f)); /* the colors of the palette, in the dark: water never shines louder than a window */ mat.SetFloat("_Pool", pool ? 1f : 0f); mat.SetFloat("_Size", size); mat.SetFloat("_Speed", size > 15f ? 9f : 5f); EditorUtility.SetDirty(mat);
+        Show(m, name, parent, at, Quaternion.identity, NoCollider, mat).GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
     }
 
     static void HayBale(string name, float x, float y, float z, float size, float yaw)
@@ -392,7 +415,7 @@ public static partial class Map
     {
         float thick = 0.42f + tall * 0.012f, free = tall * 0.5f, wide = thick / 0.576f;
         if (solid) Hide(Cyl("Trunk", trees, new Vector3(x, y - 0.5f + (free + 1.5f) / 2f, z), thick, free + 1.5f, 7, "Grey_Wood", Cover));
-        Put(Kind("Tall_Pine", "abc", x, z), treesArt, new Vector3(x, y, z), Quaternion.Euler(0f, seed * 37f, 0f), new Vector3(wide, tall / 13f, wide));
+        Put(solid && seed % 6 == 4 ? "Tall_Pine_d" : solid && seed % 11 == 7 ? "Tall_Pine_e" : Kind("Tall_Pine", "abc", x, z), treesArt, new Vector3(x, y, z), Quaternion.Euler(0f, seed * 37f, 0f), new Vector3(wide, tall / 13f, wide));
     }
 
     static void Fence(float x0, float z0, float x1, float z1, float y0, float y1)

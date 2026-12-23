@@ -15,7 +15,7 @@ namespace Rei
         const float Squint = 0.75f;  // how wide the light is while it is suspicious, like an eye that narrows
         const float WidthTime = 0.12f, ColorTime = 0.08f; // seconds, about
         const float HeadTurn = 0.4f;
-        const float FirstPatience = 2.6f; // times longer until it is sure, in the first seconds of a game
+        const float FirstPatience = 5f; // times longer until it is sure, in the first seconds of a game
         const float PassesNear = 9f, LearnedAfter = 0.7f, FirstPart = 41f; // metres from the edge of the light, seconds, metres along the street
         const float PastTheGround = 1.04f; // the beam ends a little below the ground
 
@@ -43,7 +43,7 @@ namespace Rei
         public float HalfWidth => path.halfWidth * width;
         public bool HasFollower { set => Mind.HasFollower = value; }
         /// <summary>The first place of a game: the light needs much longer to be sure, until the hero has let it pass once from the dark.</summary>
-        public bool IsNew { set { isNew = value; hiddenFor = 0f; Mind.Patience = value ? FirstPatience : 1f; } }
+        public bool IsNew { set { isNew = value; hiddenFor = 0f; Mind.Patience = value ? FirstPatience : 1f; if (value) Mind.StartFar(hero.transform.position); } }
         public bool NeedsHelp { set => Mind.Help = value ? settings.helpSpeed : 1f; }
 
         public event Action<LightState> Changed;
@@ -56,7 +56,7 @@ namespace Rei
         float chaseSpeed;
         LightState last;
         int cover;
-        float width = 1f, widthSpeed, red, redSpeed;
+        float width = 1f, widthSpeed, red, redSpeed, breath = 1f, breathSpeed;
 
         void Awake()
         {
@@ -74,6 +74,7 @@ namespace Rei
             path.ReadPoints();
             looksAtOnePoint = false;
             Mind.Begin(path.At(hero.transform.position, false), path.HidingPlaces());
+            if (isNew) Mind.StartFar(hero.transform.position);
         }
 
         /// <summary>Looks at one point and sees nobody. For the opening.</summary>
@@ -106,7 +107,11 @@ namespace Rei
         }
 
         /// <summary>After every catch it leaves the hero alone for a moment.</summary>
-        public void LookAway() { if (State != LightState.Off && State != LightState.Away) Mind.LookAway(); }
+        public void LookAway()
+        {
+            if (State == LightState.Off || State == LightState.Away || State == LightState.Chase) return;
+            Mind.LookAway();
+        }
 
         /// <summary>Would the light see somebody here if it looked this way?</summary>
         public bool CouldSee(Vector3 feet) => CouldSee(feet, hero.Velocity);
@@ -131,7 +136,8 @@ namespace Rei
         void Learn(Vector3 feet)
         {
             Vector3 to = Mind.Aim - feet;
-            if (!CouldSee(feet) && new Vector2(to.x, to.z).magnitude < HalfWidth + PassesNear) hiddenFor += Time.deltaTime;
+            // Only who stands still in the dark has understood. Running past a house by chance does not count.
+            if (hero.Velocity.sqrMagnitude < 1f && !CouldSee(feet) && new Vector2(to.x, to.z).magnitude < HalfWidth + PassesNear) hiddenFor += Time.deltaTime;
             if (hiddenFor > LearnedAfter || feet.z > FirstPart) IsNew = false;
         }
 
@@ -149,12 +155,15 @@ namespace Rei
             if (!on) { Shader.SetGlobalVector(LampPos, Vector4.zero); return; }
 
             width = Mathf.SmoothDamp(width, State == LightState.Suspicious ? Squint : 1f, ref widthSpeed, WidthTime);
-            // Red means: it sees you. While it searches for somebody it has lost, the red breathes and fades.
-            float goal = State == LightState.Seen || State == LightState.Chase ? 1f : State == LightState.Lost ? 0.35f + 0.2f * Mathf.Sin(Mind.Since * 9f) : 0f;
-            red = Mathf.SmoothDamp(red, goal, ref redSpeed, ColorTime);
+            // Red means: it sees you. While it searches for somebody it has lost, the red gets dark and breathes.
+            red = Mathf.SmoothDamp(red, State == LightState.Seen || State == LightState.Chase || State == LightState.Lost ? 1f : 0f, ref redSpeed, ColorTime);
+            breath = Mathf.SmoothDamp(breath, State == LightState.Lost ? 0.62f + 0.16f * Mathf.Sin(Mind.Since * 7f) : 1f, ref breathSpeed, ColorTime);
             float strength = settings.strength;
             if (State == LightState.Suspicious) strength *= 1.2f + 0.25f * Mathf.Sin(Mind.Since * 32f); // it trembles
-            Color color = Color.Lerp(settings.searching, settings.seeing, red);
+            // From one color to the other through the dark. In between them lies a yellow that means home.
+            float full = Mathf.Lerp(0.3f, 1f, Mathf.Abs(2f * red - 1f)) * breath;
+            Color color = Color.Lerp(settings.searching, settings.seeing, Mathf.InverseLerp(0.44f, 0.56f, red)) * full;
+            color.a = 1f;
 
             Vector3 way = Mind.Aim - Lamp;
             float far = way.magnitude, half = LightSight.HalfAngle(HalfWidth, far);

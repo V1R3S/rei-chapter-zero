@@ -44,8 +44,8 @@ His own words from 2026-12-22. Every gate is judged against them. If a change br
 - **The giant never walks.** But behind every gate it sits somewhere else, closer to the bus. You never see it move.
 - **Which house goes dark:** always the next one in a fixed order, so the lights on the mountain go out one after the other.
 - **Water, or a fall:** one second later you are back at your last safe place. No house is lost.
-- **Last safe place:** the last point on the ground where the light would not see you standing, for half a second, or the last gate. So high grass counts, also when you ran through it. In the cave it is the last hall you entered.
-- **After a catch** the light looks elsewhere for 1.5 s, and the follower starts again 15 m behind you.
+- **Last safe place:** the last point on the ground where the light would not see you standing, for half a second, or the last gate. So high grass counts, also when you ran through it. In the cave it is the last hall you entered. A dark wall or house within 10 m that you ran past counts too, even when you did not stop there.
+- **After a catch** the light looks elsewhere for 1.5 s, at a point at least 22 m from where it caught you, and the follower starts again 15 m behind you.
 - **The clock** starts with the first key press and ends when you are in the bus.
 - **Best result:** more lights first. With the same lights, the shorter time.
 - **The clock is hidden in your first game.** After one finished game it is shown small in the top right corner.
@@ -106,7 +106,7 @@ Starting values. Tune them in the settings asset while playing, then correct the
 | Glide | Falls 1.6 m/s, flies 8 m/s | 5 m forward for every metre down |
 | Warm air | Columns with 2.5 m radius, lift you at 7 m/s | You need them in the gorge |
 | Light | A real cone, 3 to 4.5 m to each side. It falls flat, so the spot is about four times as long. Holds 0.3 to 0.8 s, then moves 12 to 18 m/s with a soft start and stop | It searches the part where you are |
-| Caught by the light | After 0.5 s in it. In the dark the counter empties twice as fast | In the first 0.2 s it is only suspicious: that is your warning |
+| Caught by the light | After 0.5 s in it. In the dark the counter empties twice as fast | In the first 0.2 s it is only suspicious: that is your warning. In the first part of the village both times are 5 times as long, until the light has once passed near you while you stood still in the dark |
 | It has lost you | It looks where it saw you last, where you ran, and at two hiding places beside it. 2.5 s, with the follower 1.5 s | You can stay in the dark or double back |
 | Follower | 5 m/s, in the grass 3.75 m/s. Starts 15 m behind you, catches at 1.2 m | You can stand still for about 3 s |
 | Grass | Hides you when you are slower than 0.5 m/s. Islands of 5 to 7 m, 1.4 to 1.8 m high | Taller than you, so you see that it can hide you |
@@ -160,7 +160,7 @@ Each part has its own list of points. The light holds at a point, moves to the n
 
 ## Camera
 
-Behind and a little above the hero. Without the mouse it looks towards the giant. The mouse turns it all the way around, a little behind your hand like a heavy film camera, and W runs where you look. When a wall is behind you, it comes in over the shoulder. Khaled chose this after playing the test room.
+Behind and a little above the hero. Without the mouse it looks towards the giant. The mouse turns it all the way around, a little behind your hand like a heavy film camera, and W runs where you look. Khaled chose this after playing the test room. When a house or a wall is in the way, it rises and looks over it, or it stays behind the house and looks through a soft hole. Only where both do not help, as in the cave, it comes in over the shoulder. Under the roofs of the market hall and the tree house it ducks and looks out from below.
 
 | Where | Behind the hero | Above | Looks | Lens |
 |---|---|---|---|---|
@@ -169,13 +169,14 @@ Behind and a little above the hero. Without the mouse it looks towards the giant
 | Road | 10 m | 4 m | 1.5° down | 46° |
 | Under the giant | 8.5 m | 2.9 m | 5° up | 57° |
 | In the gates | 6 m | 2.7 to 3 m | nearly straight | 50 to 54° |
-| Village from the market to the gate | 10 m | 4 m | 2.5° down, so the lamp stays in the picture longer | 44° |
+| Market | 10 m | 4 m | 2° down | 45° |
+| From the bridge to the gate | 9 m | 3.3 m | 3.4° up, so the lamp stays in the picture | 51° |
 | Gorge | 9.5 m | 3.5 m | 1.5° down | 47° |
 | Cave | 8 m | 2.7 m | 3° up | 58° |
 | Gliding | 20% further | 20% higher | tilts 3° in turns | 5° wider |
 | With the mouse | the same | the same | 15° up, 10° down, all the way around, 0.22 s behind the hand | the same |
 
-The narrow lens has a price: from the middle of the village on you see the lamp only when you look up. The beam and its spot on the ground stay visible. Watch in cube test 2 if players understand where the light comes from.
+The narrow lens has a price: in the gorge and on the road you do not always see the lamp. The beam and its spot on the ground stay visible. Watch in the test with players if they understand where the light comes from.
 
 ## Screens
 

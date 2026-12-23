@@ -374,9 +374,12 @@ def pine(m, kind):
     done(m, reach=0.7, strength=0.45, ground=0.0)
 
 
-@family(["Tall_Pine_a", "Tall_Pine_b", "Tall_Pine_c"], (20, 6))
+@family(["Tall_Pine_a", "Tall_Pine_b", "Tall_Pine_c", "Tall_Pine_d", "Tall_Pine_e"], (20, 6))
 def tall_pine(m, kind):
-    """13 m high, stretched to 10 to 16 in the code. The bare trunk hides you. Copied about 80 times, so it is very simple."""
+    """13 m high, stretched to 10 to 16 in the code. The bare trunk hides you. Copied about 80 times, so it is very simple.
+    a to c are whole, d has two crowns, lightning has struck e."""
+    if kind in "de":
+        return old_pine(m, kind)
     lean, n = {"a": (0.10, 6), "b": (-0.22, 5), "c": (0.30, 6)}[kind]
     m.log((0, -0.5, 0), (lean, 7.4, 0), 0.60, BARK, r1=0.46, sides=7, bevel=0, bend=0.10 if kind == "b" else -0.06, rings=2, facevary=0.09)
     for i in range(3):
@@ -388,6 +391,82 @@ def tall_pine(m, kind):
         k = 1 + i * 0.35
         skirt(m, y + m.r(-0.15, 0.15), h, r, n - (1 if i == 2 and n > 5 else 0), i * 0.8 + m.r(0, 0.5), 0.0 if i == 2 else 0.22, lean=(lean * k, m.r(-0.08, 0.08)), thick=0.13, ragged=0.10, color="tree" if (i + ord(kind)) % 2 == 0 else mix("tree", "tree2", 0.6))
     done(m, reach=1.6, strength=0.5, rays=20, ground=0.0)
+
+
+def old_pine(m, kind):
+    c2 = mix(BARK, BARK2, 0.5)
+    if kind == "d":  # a fork: the trunk splits above your head
+        m.log((0, -0.5, 0), (-0.12, 4.3, 0.05), 0.66, BARK, r1=0.52, sides=7, bevel=0, rings=1, facevary=0.09)
+        m.log((-0.12, 4.0, 0.05), (-1.15, 8.6, 0.2), 0.36, BARK, r1=0.24, sides=6, bevel=0, bend=0.12, rings=1, facevary=0.09)
+        m.log((-0.08, 3.9, 0.0), (0.95, 8.0, -0.25), 0.34, BARK, r1=0.22, sides=6, bevel=0, bend=-0.12, rings=1, facevary=0.09)
+        for (x, z, y, k) in ((-1.15, 0.2, 7.3, 1.0), (0.95, -0.25, 6.6, 0.86)):
+            for i, (dy, h, r) in enumerate(((0, 2.4, 1.75), (1.75, 2.2, 1.35), (3.3, 2.1, 0.95))):
+                m.push((x, 0, z))
+                skirt(m, y + dy * k, h * k, r * k, 6 - (i == 2), i * 0.9 + x, 0.0 if i == 2 else 0.2, lean=(x * 0.10, 0), thick=0.12, ragged=0.10, color="tree" if i % 2 else mix("tree", "grass", 0.18))
+                m.pop()
+        m.box((0.02, 2.15, -0.56), (0.30, 0.42, 0.10), "shadow", rot=(3, 0, 8), bevel=0.05)  # an old knot hole
+    else:  # struck by lightning: a black split, a broken top, one side still green
+        m.log((0, -0.5, 0), (0.18, 6.2, 0), 0.62, BARK, r1=0.47, sides=7, bevel=0, rings=2, facevary=0.09)
+        for k in range(5):
+            a = k * 1.256 + 0.3
+            h = m.r(0.5, 1.7)
+            m.hull([(0.18 + math.cos(a + s) * 0.44, 6.0, math.sin(a + s) * 0.44) for s in (-0.5, 0.5)] + [(0.18 + math.cos(a) * 0.12, 6.0, math.sin(a) * 0.12), (0.18 + math.cos(a) * 0.40, 6.2 + h, math.sin(a) * 0.40)], CUT if k % 2 else BARK2, bevel=0)
+        m.box((0.12, 4.3, -0.50), (0.16, 3.4, 0.10), "shadow", rot=(2, 0, 3), bevel=0.03, taper=0.5)
+        for y, a, l in ((3.4, 2.6, 0.9), (4.6, 0.4, 1.3), (5.3, 3.6, 1.1)):
+            m.log((math.cos(a) * 0.3, y, math.sin(a) * 0.3), (math.cos(a) * (0.5 + l), y + 0.5, math.sin(a) * (0.5 + l)), 0.15, BARK, r1=0.06, sides=5, bevel=0, cut=CUT)
+        m.push((1.15, 0, 0.45))
+        skirt(m, 4.9, 1.5, 1.05, 6, 0.4, 0.15, lean=(0.10, 0), thick=0.12, ragged=0.12, color="tree")
+        m.pop()
+    for i in range(4):
+        root(m, i * 1.57 + m.r(-0.3, 0.3), 0.58, m.r(0.8, 1.3), m.r(0.6, 1.0), 0.21, c2)
+    done(m, reach=1.6, strength=0.5, rays=20, ground=0.0)
+
+
+@family(["Fern_a", "Fern_b"], (20, 16))
+def fern(m, kind):
+    """Low leaves in the shade of the trees. Nobody can hide behind them."""
+    n = 7 if kind == "a" else 5
+    for i in range(n):
+        a, l, up = i * 360 / n + m.r(-14, 14), m.r(0.55, 0.85), m.r(0.30, 0.50)
+        m.push((0, 0, 0), (0, a, 0))
+        # one leaf: it rises, bends over and ends in a tip. Every piece begins where the last one ends.
+        spine = [(0.02, 0.02, 0.03), (up * 0.75, l * 0.32, 0.10), (up, l * 0.62, 0.15), (up * 0.82, l * 0.86, 0.10), (up * 0.52, l, 0.012)]
+        tone = mix("tree", "meadow", 0.25 + 0.5 * m.rnd.random())
+        for (y0, z0, w0), (y1, z1, w1) in zip(spine, spine[1:]):
+            m.hull([(-w0, y0 - w0 * 0.3, z0), (w0, y0 - w0 * 0.3, z0), (0, y0 + 0.012, z0), (-w1, y1 - w1 * 0.3, z1), (w1, y1 - w1 * 0.3, z1), (0, y1 + 0.012, z1)], tone, bevel=0)
+        m.pop()
+    done(m, reach=0.4, strength=0.5)
+
+
+@family(["Root_a", "Root_b"], (20, 20))
+def big_root(m, kind):
+    """It crosses the path like a sleeping snake. 6 cm high: you run over it."""
+    last = (-1.5, 0.0, 0.0)
+    for i in range(1, 7):
+        at = (-1.5 + i * 0.5, 0.055 * math.sin(i * 1.05), 0.22 * math.sin(i * (1.3 if kind == "a" else 0.9)) + m.r(-0.06, 0.06))
+        m.log(last, at, 0.10 - 0.010 * (i - 1), BARK, r1=0.09 - 0.010 * (i - 1), sides=6, bevel=0)
+        last = at
+    m.log((0.0, 0.05, 0.1), (0.55, -0.02, 0.62), 0.06, BARK, r1=0.03, sides=5, bevel=0)
+    done(m, reach=0.3, strength=0.5)
+
+
+@model((20, 30), (-60, 24))
+def Pool_Rim():
+    """Flat stones around the water that falls from the broken channel. Somebody has put a bucket under it once."""
+    m = Model("Pool_Rim", 97)
+    n = 12
+    for i in range(n):
+        if i == 8:
+            continue  # here it runs away between the cobbles
+        a, s = math.tau * i / n + m.r(-0.08, 0.08), m.r(0.62, 0.86)
+        r = 1.50 + m.r(-0.05, 0.10)
+        m.push((math.cos(a) * r, 0.05, math.sin(a) * r), (m.r(-5, 5), 90 - math.degrees(a) + m.r(-9, 9), m.r(-5, 5))).box((0, 0, 0), (s, m.r(0.14, 0.24), m.r(0.34, 0.50)), mix("stone", "rock", m.r(0, 0.5)), bevel=0.05, crooked=0.05).pop()
+    a = math.tau * 8 / n
+    m.box((math.cos(a) * 1.9, 0.02, math.sin(a) * 1.9), (0.42, 0.03, 1.2), mix("shadow", "rock2", 0.4), rot=(0, 90 - math.degrees(a) + 90, 0), bevel=0.01, crooked=0.10)
+    m.push((-1.75, 0.02, -0.75), (0, 20, 84)).lathe((0, 0, 0), [(0.16, 0), (0.21, 0.36), (0.19, 0.36), (0.14, 0.04)], BARK2, sides=9).pop()
+    for x, z in ((1.75, 0.5), (-1.1, 1.65), (0.6, -1.8)):
+        tuft(m, (x, 0, z), 0.26)
+    return done(m, 0.5, 0.5)
 
 
 @family(["Bus_Sign_left", "Bus_Sign_straight", "Bus_Sign_right"], (12, 6), (200, 10))
@@ -2438,3 +2517,69 @@ for _k in "abc":
         return cabbage(Model("Cabbage_" + k, 93 + ord(k)), k)
     _f.__name__ = "Cabbage_" + _k
     MODELS.append(_f)
+
+
+@family(["Shade_1", "Shade_2", "Shade_3", "Shade_4", "Shade_5", "Shade_6", "Shade_7", "Shade_8"], (0, 0))
+def shade(m, who):
+    """The inhabitants of the eight houses as shadows behind their windows: flat, dark, with eyes. The same ones who sit in the bus at the end (Guest_1 to 8 in big.py)."""
+    dark, z = "shadow", 0.012
+
+    def disc(x, y, rx, ry, rot=0, color=dark):
+        m.ball((x, y, 0), (rx, ry, z), color, detail=2, vary=0, rot=(0, 0, rot))
+
+    def flat(points, color=dark):
+        m.hull([(x, y, s * z * 0.8) for x, y in points for s in (-1, 1)], color, bevel=0)
+
+    def eyes(x, y, r):
+        for s in (-1, 1):
+            m.ball((s * x, y, -z), (r, r * 1.15, 0.006), "accent", detail=1, vary=0, glow=0.95)
+
+    big = {"1": 1.0, "2": 0.78, "3": 1.04, "4": 0.94, "5": 1.04, "6": 1.02, "7": 0.80, "8": 0.98}[who]
+    m.push(scale=big)
+    flat([(-0.27, 0), (0.27, 0), (0.24, 0.18), (0.12, 0.27), (-0.12, 0.27), (-0.24, 0.18)])  # shoulders
+    if who == "1":  # the mole with its hat
+        disc(0, 0.40, 0.19, 0.17); disc(0, 0.34, 0.07, 0.06)
+        flat([(-0.27, 0.50), (0.27, 0.52), (0.26, 0.55), (-0.26, 0.53)]); flat([(-0.15, 0.52), (0.16, 0.53), (0.13, 0.70), (-0.11, 0.69)])
+        eyes(0.075, 0.42, 0.030)
+    elif who == "2":  # the mouse
+        disc(0, 0.40, 0.18, 0.165)
+        for s in (-1, 1):
+            disc(s * 0.19, 0.57, 0.125, 0.135, s * -20)
+        eyes(0.075, 0.42, 0.028)
+    elif who == "3":  # the owl
+        disc(0, 0.41, 0.22, 0.19)
+        for s in (-1, 1):
+            flat([(s * 0.10, 0.54), (s * 0.21, 0.48), (s * 0.20, 0.70)])
+        eyes(0.085, 0.43, 0.046)
+    elif who == "4":  # the hedgehog
+        disc(0, 0.40, 0.18, 0.17)
+        for i in range(11):
+            a = math.radians(-14 + i * 20.8)
+            c, s_ = math.cos(a), math.sin(a)
+            flat([(c * 0.15 - s_ * 0.045, 0.42 + s_ * 0.14 + c * 0.045), (c * 0.15 + s_ * 0.045, 0.42 + s_ * 0.14 - c * 0.045), (c * 0.30, 0.42 + s_ * 0.28)])
+        eyes(0.070, 0.41, 0.026)
+    elif who == "5":  # the badger with its cap
+        disc(0, 0.40, 0.18, 0.18); disc(0.02, 0.57, 0.17, 0.08, 8)
+        for s in (-1, 1):
+            disc(s * 0.17, 0.53, 0.055, 0.06)
+        eyes(0.075, 0.43, 0.027)
+    elif who == "6":  # the fox
+        flat([(-0.18, 0.46), (0.18, 0.46), (0.10, 0.32), (0, 0.25), (-0.10, 0.32), (0.13, 0.55), (-0.13, 0.55)])
+        for s in (-1, 1):
+            flat([(s * 0.05, 0.53), (s * 0.19, 0.47), (s * 0.18, 0.75)])
+        eyes(0.080, 0.44, 0.027)
+    elif who == "7":  # the frog with its long cap
+        disc(0, 0.37, 0.23, 0.14)
+        for s in (-1, 1):
+            disc(s * 0.12, 0.49, 0.07, 0.07)
+        flat([(-0.10, 0.50), (0.11, 0.50), (0.12, 0.66), (0.02, 0.68)]); flat([(0.06, 0.60), (0.12, 0.68), (0.27, 0.56), (0.24, 0.50)]); disc(0.27, 0.49, 0.05, 0.05)
+        eyes(0.12, 0.49, 0.034)
+    else:  # grandmother sheep
+        disc(0, 0.38, 0.14, 0.16)
+        for x, y, r in ((0, 0.55, 0.11), (-0.11, 0.51, 0.09), (0.11, 0.51, 0.09)):
+            disc(x, y, r, r)
+        for s in (-1, 1):
+            disc(s * 0.22, 0.42, 0.075, 0.085); disc(s * 0.20, 0.34, 0.07, 0.03, s * -26)
+        eyes(0.060, 0.40, 0.025)
+    m.pop()
+    done(m, reach=0.01, strength=0.0)

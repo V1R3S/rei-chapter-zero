@@ -1,0 +1,21 @@
+#ifndef REI_SEE_THROUGH
+#define REI_SEE_THROUGH
+
+// For World.shader and Water.shader. Both declare _ReiHero: xyz the middle of the hero, w: 1 when there is one.
+// Holes in a fine pattern instead of real transparency: cheap, and nothing has to be sorted.
+void SeeThrough(float3 positionWS, float4 positionCS)
+{
+    float3 way = _ReiHero.xyz - _WorldSpaceCameraPos;
+    float far = length(way); way /= max(far, 0.001);
+    float3 to = positionWS - _WorldSpaceCameraPos;
+    float along = dot(to, way), aside = length(to - way * along);
+    float open = (1.0 - smoothstep(0.95, 1.4, aside)) * step(along, far - 0.45) * _ReiHero.w;
+    open *= smoothstep(-0.5, -0.1, positionWS.y - _ReiHero.y); // never the ground you stand on
+    // What hangs right in front of the lens.
+    open = max(open, (1.0 - smoothstep(0.6, 1.2, length(to))) * smoothstep(-0.3, 0.2, positionWS.y - _ReiHero.y) * _ReiHero.w);
+    static const float dots[16] = { 0.06, 0.56, 0.19, 0.69, 0.81, 0.31, 0.94, 0.44, 0.25, 0.75, 0.12, 0.62, 1.0, 0.5, 0.87, 0.37 };
+    uint2 p = uint2(positionCS.xy) % 4;
+    clip(dots[p.y * 4 + p.x] - open * 1.05);
+}
+
+#endif

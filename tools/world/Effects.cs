@@ -13,6 +13,32 @@ public static partial class Map
         m = new Mesh { name = "Lump", vertices = p.ToArray(), normals = p.Select(v => v.normalized).ToArray(), colors32 = p.Select(_ => new Color32(255, 255, 255, 0)).ToArray(), triangles = more.ToArray() }; m.RecalculateBounds(); AssetDatabase.CreateAsset(m, path); return m;
     }
 
+    // Each house has its own inhabitant, a shadow in one window: the one that the way passes most closely, on the side the hero comes from.
+    static void Lives(Transform house, HeroMove hero, LightBrain brain)
+    {
+        string who = house.name.Split(' ').Last(); if (!char.IsDigit(who[0])) return; var best = (score: float.MaxValue, at: Vector3.zero, way: Vector3.forward); var walk = InWorld(SafeWay).Concat(InWorld(ForestWay)).ToArray();
+        foreach (var pane in house.GetComponentsInChildren<MeshFilter>().Where(f => f.name.EndsWith("_glass")))
+        {
+            // The panes of one window lie close together. Its frame: the lowest and highest point of all of them.
+            var v = pane.sharedMesh.vertices; var tri = pane.sharedMesh.triangles; var boxes = new List<(Bounds box, Vector3 way)>();
+            for (int i = 0; i < tri.Length; i += 3)
+            {
+                Vector3 a = pane.transform.TransformPoint(v[tri[i]]), b = pane.transform.TransformPoint(v[tri[i + 1]]), c = pane.transform.TransformPoint(v[tri[i + 2]]), n = Vector3.Cross(b - a, c - a); if (Mathf.Abs(n.normalized.y) > 0.5f) continue; var one = new Bounds(a, Vector3.zero); one.Encapsulate(b); one.Encapsulate(c);
+                int k = boxes.FindIndex(w => (w.box.center - one.center).magnitude < 1.1f); if (k < 0) boxes.Add((one, n)); else { var w = boxes[k]; w.box.Encapsulate(one); boxes[k] = (w.box, w.way.sqrMagnitude > n.sqrMagnitude ? w.way : n); } // the biggest face tells where the window looks
+            }
+            foreach (var (box, n) in boxes)
+            {
+                float wide = Mathf.Max(box.size.x, box.size.z); if (box.size.y < 0.6f || wide < 0.45f) continue; // a slit is no place to look out of
+                var way = new Vector3(n.x, 0f, n.z).normalized; if (Vector3.Dot(way, box.center - pane.transform.position) < 0f) way = -way;
+                float score = walk.Min(p => { var to = new Vector3(p.x - box.center.x, 0f, p.z - box.center.z); return Vector3.Dot(to.normalized, way) < 0.25f || to.magnitude < 1.5f ? 999f : to.magnitude * (p.z < box.center.z ? 1f : 1.7f); }) + box.center.y * 0.01f;
+                if (score < best.score) best = (score, new Vector3(box.center.x, box.min.y, box.center.z) + way * 0.03f, way);
+            }
+        }
+        if (best.score > 900f) return;
+        var shade = Put("Shade_" + who, house, house.InverseTransformPoint(best.at)); shade.name = "Dweller"; shade.localScale *= 1.3f; shade.rotation = Quaternion.LookRotation(-best.way); foreach (var r in shade.GetComponentsInChildren<MeshRenderer>()) r.shadowCastingMode = ShadowCastingMode.Off; Loose(shade);
+        var d = shade.gameObject.AddComponent<Dweller>(); Set(d, ("hero", hero), ("giantsLight", brain));
+    }
+
     static ParticleSystem Particles(string name, Transform parent, Vector3 at, string mat, bool lumps, int most, float rate, Vector2 life, Vector2 size, string color, AnimationCurve overLife)
     {
         var old = parent.Find(name); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject);
@@ -52,12 +78,14 @@ public static partial class Map
         foreach (Transform house in lamps)
         {
             foreach (var g in house.GetComponentsInChildren<Glow>().ToArray()) if (g.name == "Window light") UnityEngine.Object.DestroyImmediate(g.gameObject);
+            foreach (var d in house.GetComponentsInChildren<Dweller>().ToArray()) UnityEngine.Object.DestroyImmediate(d.gameObject);
             foreach (var pane in house.GetComponentsInChildren<MeshFilter>().Where(f => f.name.EndsWith("_glass")).ToArray())
             {
                 var v = pane.sharedMesh.vertices; var n = pane.sharedMesh.normals; var tri = pane.sharedMesh.triangles; var found = new List<(Vector3 at, Vector3 way, float area)>();
                 for (int i = 0; i < tri.Length; i += 3) { Vector3 a = v[tri[i]], b = v[tri[i + 1]], c = v[tri[i + 2]], cross = Vector3.Cross(b - a, c - a) / 2f, mid = (a + b + c) / 3f; int k = found.FindIndex(w => (w.at - mid).magnitude < 1.1f); var axis = new Vector3(Mathf.Abs(cross.x), 0f, Mathf.Abs(cross.z)); if (k < 0) found.Add((mid, axis, cross.magnitude)); else { var w = found[k]; found[k] = ((w.at * w.area + mid * cross.magnitude) / (w.area + cross.magnitude), w.way + axis, w.area + cross.magnitude); } }
                 foreach (var w in found) { bool x = w.way.x > w.way.z; var way = x ? new Vector3(Mathf.Sign(w.at.x), 0f, 0f) : new Vector3(0f, 0f, Mathf.Sign(w.at.z)); var light = T("Window light", house, house.InverseTransformPoint(pane.transform.TransformPoint(w.at + way * 0.9f + Vector3.down * 0.5f))); var glow = light.gameObject.AddComponent<Glow>(); glow.color = Hex("#ffb02e") * 1.5f; glow.reach = 5.5f; windows++; }
             }
+            Lives(house, hero, UnityEngine.Object.FindAnyObjectByType<LightBrain>(FindObjectsInactive.Include));
             var top = chimneys.FirstOrDefault(c => { for (var p = c.parent; p; p = p.parent) if (p.name == house.name) return true; return false; }); if (!top) continue;
             var smoke = Particles("Chimney smoke", house, house.InverseTransformPoint(top.position), "Air_Puff", false, 14, 1.5f, new Vector2(5f, 7f), new Vector2(1.1f, 1.7f), "#aba8ea", Curve(0f, 0.2f, 0.3f, 0.62f, 1f, 1f)); Fade(smoke, 0.34f); var drift = smoke.velocityOverLifetime; drift.enabled = true; drift.space = ParticleSystemSimulationSpace.World; drift.x = new ParticleSystem.MinMaxCurve(0.25f, 0.6f); drift.y = new ParticleSystem.MinMaxCurve(0.7f, 1f); drift.z = new ParticleSystem.MinMaxCurve(0f, 0.2f); fires++;
         }

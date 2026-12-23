@@ -202,6 +202,13 @@ namespace Rei
             Go(LightState.Away);
         }
 
+        /// <summary>Begins as far away from here as the round goes. For the first seconds of a game.</summary>
+        public void StartFar(Vector3 from)
+        {
+            LastSeen = from;
+            if (round != null) look = FarAway();
+        }
+
         // The next point of the round where the light does not hang over the place where you wake up.
         int NextFrom(int first)
         {

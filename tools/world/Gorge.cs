@@ -85,7 +85,7 @@ public static partial class Map
         foreach (var (model, x, y, z, yaw, size) in new[] { ("Rock_Tower_4", 12f, 23f, 292f, -12f, 1f), ("Rock_Needle_a", 2f, 19f, 240f, 30f, 1f), ("Rock_Needle_b", -41f, 21f, 258f, 0f, 1f), ("Rock_Needle_a", -40f, 17f, 292f, 160f, 1.2f), ("Rock_Needle_b", 21f, 24f, 270f, 70f, 1.1f) }) Put(model, art, new Vector3(x, y, z), yaw, size);
         // The waterfall on the left drops into the mist
         var far = T("Rock walls", art); foreach (var (x, z, w, top, s) in new[] { (-62f, 236f, 34f, 48f, 1), (-66f, 268f, 36f, 44f, 2), (-60f, 298f, 34f, 41f, 3) }) Crag("Left wall of the gorge", far, x, z, w, 38f, -30f, top, 0.62f, 8110 + s, "Grey_Rock", NoCollider); foreach (var (x, z, w, top, s) in new[] { (38f, 226f, 34f, 34f, 1), (44f, 262f, 36f, 27f, 2) }) Crag("Right wall of the gorge", far, x, z, w, 36f, -30f, top, 0.6f, 8120 + s, "Grey_Rock", NoCollider);
-        Curtain("Waterfall", T("Waterfall", art), new Vector3(-46.4f, 40f, 262f), new Vector3(1f, 0f, 0f), 5f, 34f, 88, "Grey_Pale"); Put("Waterfall_Lip", art, new Vector3(-46.4f, 40f, 262f));
+        Curtain("Waterfall", T("Waterfall", art), new Vector3(-46.4f, 40f, 262f), new Vector3(1f, 0f, 0f), 5f, 34f, 1.6f); Put("Waterfall_Lip", art, new Vector3(-46.4f, 40f, 262f));
     }
 
     static void Temple()
