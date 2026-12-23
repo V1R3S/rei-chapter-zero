@@ -42,9 +42,10 @@ Most of the frame stays quiet. The accent appears only where we want the player 
 
 | Job | Color | Because |
 |---|---|---|
-| Sky, low and high | `#6473cd`, `#3a3790` | The blue behind everything. Fog has the low blue, so far things melt into it |
-| Ground | `#553c93` | The night is violet and blue, never black |
-| Path | `#8b66c1` | Lighter than the ground: it leads you without a word |
+| Sky, low and high | `#5a67c0`, `#363287` | The blue behind everything. Fog has the low blue, so far things melt into it |
+| Ground beside the way | `#472f88` | The night is violet and blue, never black |
+| Raised ground, meadows | `#3f8a80` | Green on top of a wall says: this is higher than you |
+| Path | `#7655ae`, its stones `#8a68bf` | Lighter than the ground: it leads you without a word |
 | Walls | `#9c7bce` | Houses stand out from the ground |
 | Roofs | `#57296f` | The darkest big shape, so a warm window glows |
 | Rock | `#6a549f`, `#58468f` | Between ground and walls, so it stays quiet |
@@ -53,9 +54,9 @@ Most of the frame stays quiet. The accent appears only where we want the player 
 | Giant | `#403a80` | Dark against the blue sky, so you always find it |
 | Shadows | `#2c1c4e` | Dark is a color, not black |
 | Accent | `#ffb02e` | Home, prize or way out. Nothing else |
-| The light searches, the light sees you | `#9bf0ae`, `#ff4d5e` | Two colors that appear nowhere else |
+| The light searches, the light sees you | `#8ff2a6`, `#ff4d5e` | Two colors that appear nowhere else |
 
-Every color of the models is in `art/palette.json`.
+Every color of the models is in `art/palette.json`, every color of a material in `tools/world/Paints.cs`.
 
 ## How the five places differ
 
@@ -86,4 +87,4 @@ These make a 3D game look machine-made. Add ours below.
 - Near-black on more than a third of the picture
 - A second light with shadows
 
-**Key image:** `art/concept/key-image.png`, a picture from the running game. Every asset and every capture is compared with it and with Khaled's concept pictures.
+**Key image:** `art/concept/key-image.png`, a picture from the running game. Every asset and every capture is compared with it and with Khaled's concept pictures. Compared on 2026-12-24 side by side with the view down the valley: same blue-violet sky, plum roofs, lit windows, green beam with a clear spot, white rabbit as the lightest shape. Different on purpose: more things tell a story, and the street is made of cobbles.

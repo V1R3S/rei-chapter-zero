@@ -2,6 +2,41 @@
 
 Build it at gate 7. The first reviewers judge only the build.
 
+**Status:** the text below is a proposal by Claude from the night to 2026-12-24. It says only what the game really does. Nothing is online. Khaled reads it, changes it and puts it on the page.
+
+## The text
+
+**Short description (one line under the name):** The last bus leaves tonight. Don't look away.
+
+**Button:** Wake up
+
+**First sentence:** Run down a mountain at night, hide from a light that must not see you, and turn around in time for the thing that only moves when you look away.
+
+**Three lines:**
+
+- Eight houses, eight lights. Every time you are caught, one window goes dark.
+- What follows you is very polite. It stands perfectly still while you look at it.
+- The bus is waiting. It has a seat for everyone who still has a light on.
+
+**Three blocks, each with one picture:**
+
+1. **The giant only wants to look at you.** It never stands up. It has one lamp for a face, and that is quite enough. Walls hide you. So does high grass, if you can stand still.
+2. **You have ears. Use them.** There is no weapon and no map. You run, you throw yourself, and one golden feather later you glide.
+3. **Five places, one night.** A village, a field, a gorge, a cave and a road. Each one hides you in another way, and one of them does not hide you at all.
+
+**Stuck?** (to be tested with players, smallest hint first)
+
+- "It always sees me." It cannot see through anything. Watch where the light goes, then run behind it.
+- "I stood in the grass and it still found me." You did not stand. You wiggled.
+- "It was right behind me!" It was. Look back more often.
+- "Where do I go?" Down. Follow the little orange buses.
+
+**Keys:** WASD or arrow keys to run, Space to throw yourself, hold Space in the air to glide, mouse to look around, Esc to pause.
+
+**Languages:** English, العربية, 简体中文
+
+**Credits and tools:** Made by Team Rei for Tripothon S1.5 "Chapter Zero". Built with Unity and Blender. AI helped a lot, and we say where: the concept pictures and the logo come from ChatGPT, Claude wrote most of the code and the scripts that build the models. TODO-FILL (Khaled): what Tripo made, who made the music and the sounds. Fonts: Baloo Bhaijaan 2 and ZCOOL KuaiLe, both under the SIL Open Font License.
+
 ## From top to bottom
 
 1. The game itself, ready to play. The button speaks in our own voice.

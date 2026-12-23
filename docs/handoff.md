@@ -1,35 +1,28 @@
 # Handoff
 
-**Updated:** 2026-12-24. For a new session in Claude Code or Codex: read `AGENTS.md`, then this page.
+**Updated:** 2026-12-24, in the night. For a new session in Claude Code or Codex: read `AGENTS.md`, then this page.
 
 ## Goal right now
-Gate 2, grey-box: find out with plain cubes if the game is fun. **The whole game stands in cubes, from the title to “Play again”.** Now people have to play it: first Khaled, then five strangers.
+Khaled asked Claude to work through the night, past the current gate, until the whole game looks and feels finished: from the title to "Play again", tested in a web build. Khaled decides in the morning what stays.
 
 ## State
-- The game is called **Don't Look Away**. Rei is the team.
-- `game/Assets/_Rei/Scenes/Game.unity`: title, opening, five places with four gates, the light with all its states, the thing that follows you, the feather, the bus, the ending, the end screen, pause. Planned in `docs/map.md` and `docs/game-design.md`, built by `tools/world/` (how: `docs/tech-spec.md`, “Folders and scenes”).
-- Building a place again throws away changes made by hand in it. After every build: `Map.Rules()`, then `Map.Links()`.
-- The six story answers in `docs/pitch.md` are proposals. Gate 3 cannot start before Khaled answers them.
-- Khaled wants the places as rich as possible, without a limit on models, and brings them. Claude builds simple ones in Blender: `docs/assets-wanted.md`. Pictures in `art/references/` are only on Khaled’s computer. They must never be committed.
-
-## Last session
-- Built: the light, the follower, high grass, gorge, cave, road, bus and ending, the gates, menus with Khaled’s logo, key hints, placeholder sounds.
-- Found by playing and fixed: the light jumped at you in the open, the same spot caught you again and again, a catch in the grass threw you back to the start of the place, a closing gate could lock you out, the camera stood inside walls.
-- The village is drawn with 396 orders instead of 1669.
+- **There are no grey cubes any more.** All five places, the hero, the giant, the follower, the bus, the ending and the menus have their real look. 289 models of our own from Blender scripts, the rest is computed from the blocks (`docs/tech-spec.md`, "How the look is made").
+- `tools/world/all.sh` builds everything again in one minute. Changes made by hand in the scene are lost.
+- Target for the look: `art/concept/key-image.png`, a picture from the game. What Khaled likes: `docs/khaled-taste.md`.
+- Texts in English, Arabic and Simplified Chinese. The last two need a native reader.
+- Decisions of this night are in `docs/decisions.md`, marked "Decided by Claude overnight, Khaled can change it".
 
 ## Checked
-- 37 Edit Mode tests. `Map.Logic()` and `Map.Links()` are good for all places, `Map.Check()` for the village.
-- A virtual player finishes the whole game in about 2:35, also a second time after “Play again”. A clumsy one who never looks gets through every place too.
-- Web build of 2026-12-24: 14.5 MB, starts and plays in a browser without errors. 280 pictures per second on a strong computer, about 100 with the processor made four times slower.
-- **The mouse in the browser is waiting for Khaled:** the game asks for it on the first click, but the two test browsers never give it away.
-- **Only a person can check:** if it is fun, the sounds by ear, an ordinary laptop, a real gamepad, French and Arabic keyboards.
+- `Map.Links()` and `Map.Logic()` are good for all five places.
+- The virtual player finishes every place carefully (0 catches) and clumsily, and the ending.
+- New: the shortcut over the wagons, the fast glide in the gorge, the small pillar in the cave and the way through the forest all work.
+- The menus were looked at in all three languages.
 
 ## Open
-- Nothing since commit a211da4 is committed, except the website. Khaled decides.
-- **For Khaled:** the texts use Unity’s default font. A better one is a download and needs a yes.
-- Not built: looking around with the right stick of a gamepad, music, other languages than English, camera shake and the switches for it.
-- Not played by the virtual player: the shortcut through the wagons, the fast glide of the gorge.
-- Small leftovers: `tree` and `tree2` are swapped in `tools/world/Kit.cs` (harmless), `tools/level-check/` tests the old valley and can go, and `TODO-FILL` stands in `docs/asset-log.csv` and on the website.
+- Still to do tonight: see the list in `docs/plan.md`.
+- **Only a person can check:** if it is fun, the sounds, the mouse in the browser, an ordinary laptop, a real gamepad, French and Arabic keyboards.
+- **For Khaled:** sounds and music, Tripo models (the jam wants to see them, none is used yet), readers for Arabic and Chinese, players.
+- `TODO-FILL` stands in `docs/asset-log.csv` and on the website.
 
 ## Next step
-Khaled plays the web build once from start to end (`node tools/serve-web-build.mjs`), then five people with `docs/playtests/cubes-five-people.md`.
+Critic loop for each place: a fresh critic plays it, then fix and prove. Then a full web build, the store page and the devlog.

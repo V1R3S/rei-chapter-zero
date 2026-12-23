@@ -11,3 +11,4 @@ fi
 if [ "$1" != rules ]; then step 'Map.Colors() + Map.Paints() + Map.Night()'
 for place in Place_1_Village Place_2_Grass Place_3_Gorge Place_4_Cave Place_5_Road; do step "Map.Craft(\"$place\")"; done; fi
 step 'Map.Rules()'; step 'Map.End()'; step 'Map.Effects()'; step 'Map.Shade()'
+(cd ../../game && unity command editor save_all >/dev/null 2>&1) && echo "saved"

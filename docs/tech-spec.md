@@ -15,12 +15,12 @@ Khaled’s rule from 2026-12-23: test first, then commit. Nothing is final befor
 
 - Work only on the current gate in `docs/plan.md`.
 - A gate is passed when its "Done when" boxes are checked. Boxes that need a person stay open until Khaled says they are done. Never check them yourself.
-- The six answers in `docs/pitch.md` are proposals. Use the stand-ins (cubes) until Khaled accepts or replaces each one. Do not start gate 3 before that.
+- The six answers in `docs/pitch.md` are provisional: Claude chose them in the night to 2026-12-24, and Khaled can change them.
 - If a gate fails, the step file says what to change. Change the game while it is cheap.
 
 ## The project today
 
-Checked in commit da82880.
+Checked in commit 65cd725.
 
 | What | Value |
 |---|---|
@@ -42,10 +42,23 @@ Checked in commit da82880.
 
 - `Scripts/` gets the sub-folders `Game`, `Hero`, `Light`, `World`, `Feel`, `UI` and `Editor`. `Art/` gets `Models`, `Materials`, `Shaders` and `Textures`.
 - `Scenes/Game.unity` is the only scene in the build. Nothing loads while you play, so nothing can stutter or fail to load in a browser.
-- `Scenes/Game.unity` has all five places since 2026-12-23. One file in `tools/world/` builds each of them: `Village.cs`, `Meadow.cs`, `Gorge.cs`, `Cave.cs`, `Road.cs`, `End.cs`. After building one, run `Map.Rules()`: it connects light, follower, gates, sounds and screens. Then `Map.Links()` (nothing empty) and `Map.In(n) + Map.Logic()` (nothing floats, sticks or blocks the way).
-- `await Player.Run("whole")` plays the game from the first street to the end screen through every gate. `careful3` plays only place 3, `film3` takes a picture every 1.5 seconds of it, `gates` takes pictures around the gates.
+- `Scenes/Game.unity` has all five places. One file in `tools/world/` builds each of them: `Village.cs`, `Meadow.cs`, `Gorge.cs`, `Cave.cs`, `Road.cs`, `End.cs`. **`tools/world/all.sh` builds everything in the right order**, about one minute. `all.sh finish` does only the steps after the places, `all.sh rules` only the last ones. Then check with `Map.Links()` (nothing empty) and `Map.In(n) + Map.Logic()` (nothing floats, sticks or blocks the way).
+- `await Player.Run("whole")` plays the game from the first street to the end screen through every gate. `careful3` plays only place 3, `film3` takes a picture every 1.5 seconds of it, `gates` takes pictures around the gates, `photo3` takes them without clock and hints. A second word chooses another way: `careful5 wagons`, `careful3 air`, `careful1 forest`, `only4 pillar`.
 - About the village: `tools/world/` builds and measures it, and has a virtual player: walks all three ways, checks the camera, and a wild one that looks for holes. `Map.Shade()` measures how much of the ground the lamp cannot reach, and draws it. Use the same for the next places. The shapes are plain meshes that share their data, because ProBuilder’s own data made the scene 66 MB instead of 11. To edit one by hand: select it and choose ProBuilderize.
 - `Scenes/Test_Move.unity` and `Scenes/Test_Follow.unity` are test rooms. They are not in the build.
+
+## How the look is made
+
+1. **Blocks.** `tools/world/` places invisible boxes. They carry you and hide you. All measured ways and shadows are true for them.
+2. **Models.** `tools/blender/models/*.py` builds every model from code, and `tools/blender/build.py` exports it to `Art/Models` with a picture of each one in `builds/check/models/`. `Put("Well", art, ...)` in `tools/world/` sets it on its block. The colors sit on the corners of the mesh, so all models share the material `Paint` (`Paint_Wind` bends, `Paint_Ground` never becomes see-through, `Paint_Giant` stays dark in the distance).
+3. **Crafted meshes.** What must fit a block exactly is computed from it: `Craft.cs` makes stone walls, cobbles, asphalt, cliffs and the grass that hangs over an edge, `CaveRock.cs` the walls and ceilings of the cave. They are saved in `Art/Craft/` (`MeshShelf.cs`, binary files).
+4. **Colors.** `Paints.cs` is the only place with material colors. They come from `art/palette.json`, the reasons are in `docs/art-bible.md`.
+5. **Night.** `Night.cs` sets sky, moon, fog, vignette and bloom, and bakes `GroundShade.exr`: the soft dark under things. Tone mapping is off, because it would change the chosen colors.
+6. **Shaders.** `World.shader` for everything, `Sky.shader`, `Beam.shader` for light you can see in the air, `Shadow.shader` for the dark spot under the hero.
+
+`Map.Look("name", "x,z,height; ...", "yaw,yaw", "Village")` takes pictures through the camera of the game without playing. The last word is `Village`, `Grass`, `Gorge`, `Cave` or `Road`. `Map.At(x, z)` says what is at a spot. `tools/sheet.py` puts many pictures on one page.
+
+**Languages and letters.** All texts are in `Texts.cs`, in three languages. `Fonts.cs` (`Map.Fonts()`) makes the font files. Run it again after every change of a Chinese text, because the file holds only the letters we use.
 
 ## Layers
 
@@ -79,7 +92,7 @@ Game
 │  ├─ Village lights   eight House objects, and their small lights for the view from far away
 │  └─ Bus
 ├─ Effects     pooled particle systems
-└─ UI          one UIDocument
+└─ UI          one UIDocument, from back to front: Hints, Veil, LightsLeft, Screens (Layers.cs)
 ```
 
 Only the place you are in and the next one are active. A `Gate` switches them, moves the giant and changes fog, color and sound. The village lights are always active, except in the cave.
@@ -206,11 +219,11 @@ Only inside `#if DEBUG`. Never F5, F11, F12 or Ctrl, because the browser uses th
 
 Starting targets. Step 14 measures the real numbers.
 
-**Measured on 2026-12-24** on one strong computer (RTX 3080): 280 pictures per second in the village, and 94 to 107 with the processor made four times slower (38 before the parts were put together). With a second copy of the game open it was 71. The build has 14.5 MB and loads in 1.5 s from the same computer. An ordinary laptop is still not tested.
+**Measured on 2026-12-24 with all models** on one strong computer (RTX 3080), with `node tools/browser-check.mjs` in the village: 280 pictures per second, and 105 with the processor made four times slower. The build has 27.9 MB and loads in 1.1 s from the same computer. With the cubes it was 14.5 MB and about as fast. A hidden browser window shows only 1 or 2 pictures per second: that is the browser saving power, not the game. An ordinary laptop is still not tested.
 
 **What helped most:** the browser gets one order for every thing it draws, and the village had 1669 of them for one picture. `Scripts/Editor/MergeSmallParts.cs` makes one mesh out of all parts that stand close together and have the same material: 396 orders. It works on the copy of the scene that is built or played, so in the Editor every plank stays a thing of its own. What a script moves, switches or paints stays separate. Raise the number in `BuildCallbackVersion` when you change that file.
 
-- One shader for the world, so the SRP Batcher can do its work. One palette material for all models, plus one repeating ground texture for each place. At most 10 materials. The grey boxes have 18 for now, that is fine until gate 4.
+- One shader for the world, so the SRP Batcher can do its work. One palette material for all models, plus one repeating ground texture for each place. At most 10 materials for the models: at the moment four.
 - The places have many models (`docs/assets-wanted.md`). Copies of the same model are drawn with GPU instancing, and small things disappear at a distance. Measure the frame rate in the browser after every place, not at the end.
 - Only the active place and the next one are switched on.
 - World objects are static. Trees and rocks use GPU instancing, or one combined mesh for each place.

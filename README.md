@@ -15,14 +15,16 @@
   <img src="https://img.shields.io/badge/engine-Unity%206-111827?style=flat-square" alt="Unity 6">
   <img src="https://img.shields.io/badge/render%20pipeline-URP-111827?style=flat-square" alt="URP">
   <img src="https://img.shields.io/badge/target-Web-111827?style=flat-square" alt="Web">
-  <img src="https://img.shields.io/badge/status-pre--production-E8A33D?style=flat-square" alt="Pre-production">
+  <img src="https://img.shields.io/badge/status-in%20production-E8A33D?style=flat-square" alt="In production">
 </p>
 
 ## The game
 
 You run down a mountain at night to reach the last bus, with a light in front of you that must not see you, and something behind you that only stops while you look at it.
 
-We are testing this with plain cubes now. Nothing is final yet. The whole idea is in [docs/pitch.md](docs/pitch.md).
+<p align="center"><img src="art/concept/key-image.png" alt="The village at night: a white rabbit on the market square, a giant with a green lamp in the distance" width="100%"></p>
+
+The picture is from the running game. All five places can be played from the title to the end. Next, people who have never seen it play it, and the sounds and the music follow. The whole idea is in [docs/pitch.md](docs/pitch.md).
 
 ## How we work
 

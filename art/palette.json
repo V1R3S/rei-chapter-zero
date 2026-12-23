@@ -1,7 +1,7 @@
 {
-  "ground": "#553c93",
-  "ground2": "#6649a4",
-  "path": "#8b66c1",
+  "ground": "#472f88",
+  "ground2": "#5b3f9a",
+  "path": "#7655ae",
   "cliff": "#49347f",
   "rock": "#6a549f",
   "rock2": "#58468f",
@@ -35,7 +35,7 @@
   "water": "#5796c0",
   "mushroom": "#4fd0b8",
   "crystal": "#c3a6f2",
-  "search": "#9bf0ae",
+  "search": "#8ff2a6",
   "seen": "#ff4d5e",
   "follower": "#2a1c46"
 }

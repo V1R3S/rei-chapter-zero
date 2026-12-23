@@ -4,19 +4,22 @@ The jam wants 30 to 90 seconds, with gameplay and concept footage labeled.
 
 ## Plan
 
+New on 2026-12-24 for the game as it is now. Not filmed yet: it needs Khaled's music, because the cuts follow the sound.
+
 | Time | What we see | Label |
 |---|---|---|
-| 0 to 5 s | The valley at night. All windows are lit. No music yet | Gameplay |
-| 5 to 20 s | Run 1: hide, run, get caught once. A window dies | Gameplay |
-| 20 to 23 s | White lines on black: the giant opens its lamp | Concept |
-| 23 to 38 s | Glide, dash, faster cuts | Gameplay |
-| 38 to 42 s | A burst of full color: what the valley was before | Concept |
-| 42 to 52 s | The bridge. Then silence: the hero stops hiding and steps into the light | Gameplay |
-| 52 to 57 s | White lines again: what comes after Chapter Zero | Concept |
-| 57 to 60 s | Black and silent | None |
-| 60 to 70 s | Name and link, long enough to read twice | None |
+| 0 to 6 s | The village at night, all windows lit. Far below, the bus switches on its light | Gameplay |
+| 6 to 16 s | The green light comes down the street. The rabbit waits behind the logs, runs, is seen. Red. A window goes dark | Gameplay |
+| 16 to 20 s | White lines on violet: a hand puts a toy rabbit on a stair and does not come back | Concept |
+| 20 to 34 s | The field: the feather, the first glide, the scarecrows. One of them was not there before | Gameplay |
+| 34 to 40 s | The gorge from above, the stone hand, a long glide without a cut | Gameplay |
+| 40 to 50 s | The cave. The rabbit looks back: nothing. Looks back again: it stands right there. All sound stops | Gameplay |
+| 50 to 54 s | White lines: eight seats, one of them empty | Concept |
+| 54 to 64 s | The road, the last run, the throw into the bus. Out of the back window it stands alone in the light | Gameplay |
+| 64 to 70 s | White lines: the bus leaves the tunnel, and what lies behind it. "Beyond Chapter Zero" | Concept |
+| 70 to 80 s | Name and link, long enough to read twice | None |
 
-The two concept moments and the last one need the six answers in `docs/pitch.md`.
+**How to film it:** `await Player.Run("photo1")` to `"photo5"` play each place without clock and hints, so every take can be repeated exactly. Real players look better than the virtual one in the cave, because only people really hesitate.
 
 ## What the two references do
 
