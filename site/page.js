@@ -1,4 +1,4 @@
-// Small touches for the page: the red brushstroke in the menu, things arriving as you scroll, and a pointless boat.
+// Small touches for the page: the red brushstroke in the menu, the wobbling logo, the eye, and things arriving as you scroll.
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 // ---- The brushstroke sits under the page part you are in, and glides to the link you point at.
@@ -8,6 +8,8 @@ const links = [...nav.querySelectorAll("a")];
 const parts = [...document.querySelectorAll("#top, main > section[id]")];
 
 function moveBrush(link) {
+  brush.classList.toggle("away", !link); // at the top of the page no part is underlined
+  if (!link) return;
   brush.style.width = link.offsetWidth + 10 + "px";
   brush.style.translate = link.offsetLeft - 5 + "px 0";
 }
@@ -18,9 +20,9 @@ function onScroll() {
   if (!parts.length) return;
   const here = parts.filter((part) => part.getBoundingClientRect().top < 160).at(-1) || parts[0];
   const link = links.find((a) => a.dataset.for?.split(" ").includes(here.id));
-  if (link.hasAttribute("aria-current")) return;
+  if (link === links.find((a) => a.hasAttribute("aria-current"))) return;
   links.forEach((a) => a.removeAttribute("aria-current"));
-  link.setAttribute("aria-current", "true");
+  link?.setAttribute("aria-current", "true");
   restBrush();
 }
 for (const link of links) {
@@ -36,6 +38,101 @@ onScroll();
 restBrush();
 // Let it land first, then allow it to glide.
 requestAnimationFrame(() => requestAnimationFrame(() => brush.classList.add("ready")));
+
+// ---- The logo is soft like jelly: slow waves run through it and bend its lines. Every point of the drawing is moved
+// by the same waves, so the words bend together and no gap can open between them. No filter, so it is quick in every browser.
+const logo = document.querySelector(".logo svg");
+if (logo) {
+  const WAVE = 2.2; // how far a point moves, in units of the drawing (840 wide)
+  const lines = [...logo.querySelectorAll("path")].map((path) => {
+    const still = path.getAttribute("d");
+    const letters = still.match(/[MLCZ]/g);
+    return { path, still, letters, spots: still.match(/-?[\d.]+/g).map(Number) };
+  });
+  const amount = { M: 1, L: 1, C: 3, Z: 0 }; // points after each letter
+  let frame = 0;
+  let begin = 0;
+
+  function bend(now) {
+    begin ||= now;
+    const t = (now - begin) / 1000;
+    const size = WAVE * Math.min(t / 1.5, 1); // starts from the still drawing
+    for (const { path, letters, spots } of lines) {
+      let d = "";
+      let i = 0;
+      for (const letter of letters) {
+        d += letter;
+        for (let n = amount[letter]; n > 0; n--) {
+          const x = spots[i++];
+          const y = spots[i++];
+          const right = x + size * (Math.sin(y * 0.021 + t * 1.8) + 0.6 * Math.sin(x * 0.017 - y * 0.012 + t * 2.4));
+          const down = y + size * (Math.sin(x * 0.016 - t * 2) + 0.6 * Math.sin(x * 0.011 + y * 0.024 + t * 1.5));
+          d += right.toFixed(1) + " " + down.toFixed(1) + " ";
+        }
+      }
+      path.setAttribute("d", d);
+    }
+    frame = requestAnimationFrame(bend);
+  }
+
+  // It rests while nobody can see it, and stays still for people who ask for less motion.
+  let visible = false;
+  function wobble() {
+    const go = visible && !calm.matches;
+    if (go && !frame) frame = requestAnimationFrame(bend);
+    if (go || !frame) return;
+    cancelAnimationFrame(frame);
+    frame = 0;
+    if (calm.matches) {
+      begin = 0;
+      for (const { path, still } of lines) path.setAttribute("d", still);
+    }
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    wobble();
+  }).observe(logo);
+  calm.addEventListener("change", wobble);
+}
+
+// ---- The eye opens once. Only its lids move: the picture behind them keeps its shape. Meanwhile the giant's light
+// searches the ground, almost finds the hero, and stops where the drawing has it.
+const eye = document.querySelector(".eye");
+if (eye && !calm.matches && !document.documentElement.classList.contains("back")) {
+  const lens = eye.querySelector("#lens");
+  const open = lens.getAttribute("d");
+  const [beam, spot, lamp] = [".beam", ".spot", ".lamp"].map((part) => eye.querySelector(part));
+  const MIDDLE = 313; // height of the corners of the eye
+  const START = 0.3, OPENING = 1.1, SEARCH = 2.4; // seconds
+  // Where the light is on the ground: [share of the search, place]. The last place is the drawn one.
+  const STOPS = [[0, 60], [0.55, 345], [0.68, 345], [1, 311]];
+
+  const lids = (share) => {
+    let n = 0;
+    return open.replace(/-?[\d.]+/g, (number) => (n++ % 2 ? (MIDDLE + (number - MIDDLE) * share).toFixed(1) : number));
+  };
+  const soft = (x) => x * x * (3 - 2 * x);
+  function light(share) {
+    const next = Math.max(1, STOPS.findIndex(([at]) => at >= share));
+    const [[from, a], [to, b]] = [STOPS[next - 1], STOPS[next]];
+    const x = a + (b - a) * soft((share - from) / (to - from));
+    spot.setAttribute("cx", x);
+    beam.setAttribute("d", `M566 186 ${x - 121} 470 ${x + 121} 520 604 200Z`);
+    lamp.setAttribute("cx", 584 + (x - 311) / 40); // the lamp looks where the light goes
+  }
+
+  lens.setAttribute("d", lids(0.02));
+  light(0);
+  let began = 0;
+  requestAnimationFrame(function wake(now) {
+    began ||= now;
+    const t = (now - began) / 1000 - START;
+    const x = Math.min(Math.max(t / OPENING, 0), 1) ** 1.4 - 1; // starts gently
+    lens.setAttribute("d", x < 0 ? lids(Math.max(0.02, 1 + 2.2 * x ** 3 + 1.2 * x ** 2)) : open); // a little too wide, then right
+    light(Math.min(Math.max(t / SEARCH, 0), 1));
+    if (t < SEARCH) requestAnimationFrame(wake);
+  });
+}
 
 // ---- Parts below the opening wait until you reach them, then arrive. How each one moves is in motion.css.
 const arrivals = document.querySelectorAll(
@@ -62,52 +159,3 @@ if (!calm.matches) {
     watcher.observe(part);
   }
 }
-
-// The lake waits for its picture, so a slow connection still sees it being painted.
-const lake = document.querySelector(".lake");
-if (lake && !lake.complete) {
-  lake.style.animationPlayState = "paused";
-  const paint = () => (lake.style.animationPlayState = "");
-  lake.addEventListener("load", paint, { once: true });
-  lake.addEventListener("error", paint, { once: true });
-}
-
-// ---- "Fold here" is a toy that does nothing useful, and says so. The pencil sketch becomes a paper boat,
-// which sails off along the line below.
-const sketch = document.querySelector(".sketch");
-const remark = document.querySelector(".idle");
-const remarks = ["1 boat folded. Nothing happened.", "2 boats folded. Still nothing.", "3 boats folded. There is no prize."];
-let folded = 0;
-sketch?.addEventListener("click", async () => {
-  if (sketch.classList.contains("folded")) return;
-  sketch.classList.add("folded");
-  await new Promise((done) => setTimeout(done, 1000));
-  remark.textContent = remarks[folded++] ?? `${folded} boats folded. Honestly, impressive.`;
-  if (calm.matches) return sketch.classList.remove("folded");
-
-  const drawn = sketch.querySelector(".boat");
-  const sea = document.querySelector(".sea");
-  const water = document.querySelector(".hero .strip").getBoundingClientRect().top;
-  const from = drawn.getBoundingClientRect();
-  const page = sea.getBoundingClientRect();
-
-  const boat = document.createElement("div");
-  boat.className = "sailing";
-  boat.append(drawn.cloneNode(true));
-  boat.style.cssText = `left:${from.left - page.left}px; top:${from.top - page.top}px; width:${from.width}px`;
-  sea.append(boat);
-  sketch.classList.remove("folded");
-
-  // The hull touches the line when its lowest point (75% down the drawing) reaches it.
-  const drop = water - (from.top + from.height * 0.75) + 3;
-  const away = page.right - from.left + 40;
-  await boat.animate(
-    [
-      { translate: "0 0", easing: "cubic-bezier(.5, 0, .3, 1)" },
-      { translate: `${from.width * 0.15}px ${drop}px`, offset: 0.14, easing: "cubic-bezier(.4, 0, .7, .8)" },
-      { translate: `${away}px ${drop}px` },
-    ],
-    { duration: 5000 + away * 4, fill: "forwards" },
-  ).finished;
-  boat.remove();
-});

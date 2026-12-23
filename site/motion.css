@@ -5,15 +5,18 @@
 @media (prefers-reduced-motion: no-preference) {
   /* These two lines are redrawn as backgrounds, because a border cannot be drawn from left to right. */
   .bar-in, .log li { border-bottom-color: transparent; background: linear-gradient(var(--ink) 0 0) 0 100% / 100% 1px no-repeat border-box; }
-  .log li { background-image: linear-gradient(#0b152233 0 0); }
-  .hero .strip { border-top-color: transparent; background: linear-gradient(var(--ink) 0 0) 0 0 / 100% 1px no-repeat border-box; }
+  .log li { background-image: linear-gradient(#210f4533 0 0); }
+  .hero::after { transform-origin: left; }
 
-  /* ---- The opening. "Rei" leads and the rest follows. Skipped (.back) when you return from a devlog page. */
+  /* ---- The opening. The logo comes up word by word and the rest follows. Skipped (.back) when you return from a devlog page. */
   :root:not(.back) {
-    .hero h1 img { animation: from-left 1s var(--ease) .05s backwards; }
-    .hero .lead { animation: rise .8s var(--ease) .45s backwards; }
-    .go img { animation: brush .4s cubic-bezier(.3, 0, .2, 1) .8s backwards; }
-    .go span { animation: follow .5s var(--ease) 1s backwards; }
+    .logo g { transform-box: fill-box; transform-origin: 50% 100%; animation: come-up .6s ease-out .05s backwards; }
+    .logo .look { animation-delay: .3s; }
+    .logo .away { animation-delay: .55s; }
+    /* The dark that fills the gaps between two words shows up once the lower word has landed. */
+    .logo .gap { animation: appear .1s linear .56s backwards; }
+    .logo .gap.last { animation-delay: .81s; }
+    .hero .lead { animation: rise .6s var(--ease) .9s backwards; }
 
     .bar-in { animation: rule .9s cubic-bezier(.6, 0, .2, 1) backwards; }
     .brand img { animation: stamp .42s .3s backwards; }
@@ -21,21 +24,14 @@
     nav a { animation: drop .6s var(--ease) .45s backwards; }
     nav a:nth-child(2) { animation-delay: .53s; }
     nav a:nth-child(3) { animation-delay: .61s; }
+    nav a:nth-child(4) { animation-delay: .69s; }
     .brush { animation: brush .35s cubic-bezier(.3, 0, .2, 1) 1.15s backwards; }
 
-    .lake { animation: sweep 1.2s cubic-bezier(.5, 0, .3, 1) .2s backwards, soak-in 1.2s cubic-bezier(.3, 0, .2, 1) .65s backwards; }
+    .eye { animation: appear .15s .3s backwards; } /* page.js opens it */
 
-    .pencil { transform-origin: 50% 75%; animation: pop-up .75s cubic-bezier(.3, 1.45, .5, 1) 1s backwards; }
-    .note { animation: brush .7s cubic-bezier(.4, .2, .6, .9) 1.5s backwards; }
-    .idle { animation: appear .5s 2.1s backwards; }
 
-    .hero .strip { animation: rule .9s cubic-bezier(.6, 0, .2, 1) .7s backwards; }
-    .hero .strip .num { animation: hang .6s var(--ease) 1.2s backwards; }
-    .hero .strip b { animation: hang .6s var(--ease) 1.3s backwards; }
-    .hero .strip .aside { animation: appear .5s 1.5s backwards; }
-    .hero .strip .out { animation: take-off .5s var(--ease) 1.6s backwards; }
+    .hero::after { animation: draw-across .9s cubic-bezier(.6, 0, .2, 1) .7s backwards; }
   }
-  .back .lake { animation: none; }
 
   /* ---- Further down, each part waits until you reach it. page.js swaps .wait for .in, and sets --d
      so that things arriving together start one after another. */
@@ -52,16 +48,15 @@
 
   /* Night: the title rises like the moon, the gold line lights like a lantern, the trailer opens like a shutter. */
   .pitch.in h2 { animation: moonrise 1.2s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .pitch.in .words { animation: rise .8s var(--ease) .4s backwards; }
   .pitch.in .soon { animation: lantern .9s linear 1s backwards; }
   .trailer.in { animation: shutter .9s cubic-bezier(.7, 0, .2, 1) .15s backwards; }
-  .trailer.in img { animation: settle 1.6s var(--ease) .3s backwards; }
+  .trailer.in > :is(img, svg) { animation: settle 1.6s var(--ease) .3s backwards; }
   .trailer.in figcaption { animation: appear .6s 1s backwards; }
 
-  /* Empty slots are drafted: long lines, then short ones, then the words. */
+  /* The three answers appear one after another: the question first, then its answer. */
   .plays .in dt { animation: appear .5s var(--d) backwards; }
-  :is(.pitch, .plays > div).in .slot { animation: words .5s calc(var(--d, 0s) + .6s) backwards; }
-  :is(.pitch, .plays > div).in .slot::before { transform-origin: left; animation: draw-across .6s cubic-bezier(.6, 0, .2, 1) calc(var(--d, 0s) + .1s) backwards; }
-  :is(.pitch, .plays > div).in .slot::after { transform-origin: top; animation: draw-down .45s cubic-bezier(.6, 0, .2, 1) calc(var(--d, 0s) + .35s) backwards; }
+  .plays .in dd { animation: rise .7s var(--ease) calc(var(--d) + .2s) backwards; }
 
   /* Screenshots are dealt onto the table like photographs. */
   .shots.in h3 { animation: appear .5s backwards; }
@@ -85,12 +80,17 @@
 
 /* ---- Starting poses */
 @keyframes appear { from { opacity: 0; } }
-@keyframes from-left { from { transform: translateX(calc(-100% - var(--gutter))) skewX(-6deg); } }
+/* Soft like jelly: stretched on the way up, flattened when it lands, then it settles. */
+@keyframes come-up {
+  from { opacity: 0; transform: translateY(90%) scale(.7, .5); }
+  12% { opacity: 1; }
+  45% { transform: translateY(-9%) scale(.95, 1.13); }
+  64% { transform: scale(1.06, .9); }
+  82% { transform: scale(.98, 1.04); }
+}
 @keyframes rise { from { opacity: 0; transform: translateY(36px); } }
-@keyframes follow { from { opacity: 0; transform: translateX(-16px); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-34px); } }
-@keyframes sweep { from { --sweep: -40deg; } }
-@keyframes soak-in { from { --soak: 0; } }
+@keyframes draw-across { from { transform: scaleX(0); } }
 @keyframes rule { from { background-size: 0 1px; } }
 @keyframes underline { from { background-size: 0 13px; } }
 @keyframes brush { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
@@ -98,19 +98,13 @@
   from { opacity: 0; transform: translateX(-28%) scale(1.55) rotate(-9deg); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
   60% { opacity: 1; transform: translateX(2%) scale(.95); }
 }
-@keyframes pop-up { from { opacity: 0; transform: perspective(600px) rotateX(-90deg); } 20% { opacity: 1; } }
-/* A fixed window with the words moving through it: down from behind the line, or up from below. */
-@keyframes hang { from { transform: translateY(-120%); clip-path: inset(100% -10% -20%); } to { transform: none; clip-path: inset(-20% -10% -20%); } }
+/* A fixed window with the words moving up through it. */
 @keyframes climb { from { transform: translateY(120%); clip-path: inset(-20% -10% 100%); } to { transform: none; clip-path: inset(-20% -10% -20%); } }
 @keyframes moonrise { from { transform: translateY(125%); clip-path: inset(-10% -5% 100%); } to { transform: none; clip-path: inset(-10% -5% -25%); } }
-@keyframes take-off { from { opacity: 0; transform: translate(-26px, 26px); } }
 @keyframes soak { from { opacity: 0; filter: blur(14px); } }
 @keyframes lantern { from, 18%, 34% { opacity: 0; } 12%, 26% { opacity: .7; } 48% { opacity: 1; } 58% { opacity: .55; } }
 @keyframes shutter { from { clip-path: inset(49.8% 0); } to { clip-path: inset(0); } }
 @keyframes settle { from { transform: scale(1.14); } }
-@keyframes words { from { color: transparent; } }
-@keyframes draw-across { from { transform: scaleX(0); } }
-@keyframes draw-down { from { transform: scaleY(0); } }
 @keyframes deal { from { opacity: 0; transform: translate(-70px, 60px) rotate(-8deg); } }
 @keyframes press { from { opacity: 0; transform: scale(1.2); } }
 @keyframes unfold { from { opacity: 0; transform: perspective(900px) rotateX(-90deg); } }

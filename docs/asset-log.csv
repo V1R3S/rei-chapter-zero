@@ -1,10 +1,10 @@
 file,type,tool_or_source,plan_or_license,commercial_use_ok,date,used_in,notes
-.github/assets/banner.png,image,ChatGPT (gpt-image),ChatGPT Plus,TODO-FILL,2026-12-22,README banner and website,Source read from the file metadata. Commercial use still to confirm
-art/concept/moonlit-lake-circle.png,image,ChatGPT (gpt-image),ChatGPT Plus,TODO-FILL,2026-12-22,Website (site/assets/lake.webp and lake-small.webp),Source read from the file metadata. Website art only so far
-art/ui/ink-sprites.png,image,ChatGPT (gpt-image),ChatGPT Plus,TODO-FILL,2026-12-22,"Website (seal, arrow, boat and underline .webp)",Source read from the file metadata. Cut into four pictures
-art/ui/fold-here.png,image,ChatGPT (gpt-image),ChatGPT Plus,TODO-FILL,2026-12-22,Website (site/assets/fold-here.webp),Source read from the file metadata
+.github/assets/banner.png,image,ChatGPT (gpt-image),ChatGPT Plus,TODO-FILL,2026-12-22,README banner,Source read from the file metadata. Commercial use still to confirm
+art/concept/moonlit-lake-circle.png,image,ChatGPT (gpt-image),ChatGPT Plus,TODO-FILL,2026-12-22,Not used any more,Source read from the file metadata. Was the first picture on the website
+art/ui/ink-sprites.png,image,ChatGPT (gpt-image),ChatGPT Plus,TODO-FILL,2026-12-22,Website (seal and underline .webp),Source read from the file metadata. Cut into four pictures
+art/ui/fold-here.png,image,ChatGPT (gpt-image),ChatGPT Plus,TODO-FILL,2026-12-22,Not used any more,Source read from the file metadata
 art/textures/washi-paper.png,texture,ChatGPT (gpt-image),ChatGPT Plus,TODO-FILL,2026-12-22,Website (site/assets/washi.webp),Source read from the file metadata
-site/assets/rei.svg,image,"ChatGPT (mockup), traced by Claude",ChatGPT Plus,TODO-FILL,2026-12-22,Website title,Lettering traced into a vector from a ChatGPT website mockup
+site/assets/logo.svg,image,"ChatGPT (four pictures by Khaled), traced by Claude",ChatGPT Plus,TODO-FILL,2026-12-23,Website title and logo download,The game logo. Commercial use still to confirm. Replaces rei.svg
 Newsreader and Hanken Grotesk,font,Google Fonts,SIL Open Font License 1.1,yes,2026-12-22,Website text,Loaded from Google Fonts
 TODO-FILL,3D model,Tripo Studio,Free plan with 25k jam credits,no (treat as non-commercial),TODO-FILL,TODO-FILL,Placeholder: Tripo generates certain assets. Add one row per model with its Tripo Studio link (the jam asks for proof)
 game code and website,code,Claude (Claude Code),Claude Max,TODO-FILL,2026-12-22,game/ and the public website,Written with AI help. Commercial use still to confirm
