@@ -172,7 +172,7 @@ ScriptableObjects in `game/Assets/_Rei/Settings/`. No number lives inside a scri
 | `FollowerSettings` | speed 5, start distance 15, catch distance 1.2, silence after a catch 1.5, room at the edge of the view 5%, loudness of the steps by distance |
 | `LightSettings` | Exists, and its tooltips explain every field: how long you have, how it follows, how it searches for you, what it does after a catch, how it looks |
 | `CameraSettings` | Exists. The rows of the camera table, following, gliding, the mouse, walls. One row for each part of the way, written by `Map.Views()` |
-| `FeelSettings` | every number from the animation and effect tables in steps 11, 12 and 17, and the switches for shake and flashes |
+| `FeelSettings` | every number from the animation and effect tables in steps 11, 12 and 17 |
 | `AudioSettings` | volume of each group, pitch change 8%, music 6 dB quieter when the light is near |
 | `TextTable` | the key and three columns from the text table |
 
@@ -180,7 +180,7 @@ ScriptableObjects in `game/Assets/_Rei/Settings/`. No number lives inside a scri
 
 - The clock starts with the first key press and ends when the hero is in the bus. Show it as minutes, seconds and tenths.
 - A result is better when it has more lights. With the same lights, the shorter time wins.
-- `PlayerPrefs` keys: `best_lights`, `best_time_ms`, `games_finished`, `vol_music`, `vol_sound`, `mouse_speed`, `shake`, `flashes`, `lang`. Call `Save()` when the end screen appears and when a setting changes.
+- `PlayerPrefs` keys: `best_lights`, `best_time_ms`, `games_finished`, sound, mouse speed and language in `Options.cs`. Call `Save()` when the end screen appears and when a setting changes.
 - The clock is on the screen only when `games_finished` is 1 or more.
 
 ## Falls and the edges of the map

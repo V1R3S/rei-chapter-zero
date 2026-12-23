@@ -17,7 +17,7 @@ Everything you do gets an answer you can see within 0.1 s. The sounds follow in 
 | The feather | It bursts, and the ears open for the first time | Pulls back |
 | The bus | You throw yourself in, the door closes, it drives | Goes to the seats |
 
-Make it strong first, then take half away. Shake and flashes can be switched off in the pause menu.
+Make it strong first, then take half away. The camera never shakes and nothing flashes, because that makes some people sick.
 
 **Done when**
 

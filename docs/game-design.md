@@ -34,7 +34,7 @@ His own words from 2026-12-22. Every gate is judged against them. If a change br
 - **The light in front:** half a second in it and you are caught.
 - **The thing behind:** it walks exactly where you walked. It stands still while you see it. If it touches you, you are caught.
 - **Hiding helps only against the light.** While you hide, the other one comes closer. So nobody can wait for ever.
-- **Caught:** one house in the village goes dark, and within two seconds you are back at your last safe place.
+- **Caught:** a round eye closes around you, a small sign shows who it was (the lamp or the torn rabbit), one house in the village goes dark, and within two seconds you are back at your last safe place.
 - **Eight houses are your score.** If all eight are dark, the night wins and the place you are in starts again with four lights.
 - **You never go back.** Each place ends at a gate, and behind it the next place begins.
 - **At the end** you see two numbers: lights saved and time.
@@ -122,7 +122,7 @@ Metres. x is right, y is up, z is forward, always towards the giant and the bus.
 
 | Part | z | Height | Path | Where the lamp is | How many hiding places |
 |---|---|---|---|---|---|
-| 1 Village (built in cubes) | 0 to 104 | 60 to 47.5 in four steps: top 60, street down to the market at 54, ravine of 6 m, lower village 50, tower square 47.5 | Two streets, one big open market, a bridge with a gap of 2.8 m. Forest on the right at x 22 to 52, rocks and the summit on the left | (48, 104, 176) | 11, plus the tree trunks |
+| 1 Village | 0 to 104 | 60 to 47.5 in four steps: top 60, street down to the market at 54, ravine of 6 m, lower village 50, tower square 47.5 | Two streets, one big open market, a bridge with a gap of 2.8 m. Forest on the right at x 22 to 52, rocks and the summit on the left | (48, 104, 176) | 11, plus the tree trunks |
 | Gate: village gate with a dark passage | 104 to 114 | 47.5 to 45.5 | 4 m, at x -14 to -10 |  |  |
 | 2 High grass | 114 to 194 | 45.5 to 33.5, six terraces of 2 m, then a ramp to the mill | Open slope, 30 m wide, its middle at about x -14. The left half of the last terrace has slid into the gorge | (14, 80, 249) | 9 grass islands, a big hay ball, then the shadows of the sails |
 | Gate: the mill, with the feather on the millstone | 194 to 206 | 33.5 | 5.4 m |  |  |
@@ -181,7 +181,7 @@ The narrow lens has a price: from the middle of the village on you see the lamp 
 
 - **While you play:** eight small windows in the top left corner. They go dark with the houses. Key pictures appear only the first time.
 - **Title:** the living village, the logo (a picture, the same in every language), “Click to start”, the language, sound.
-- **Pause:** continue, start again, music, sound, mouse speed, camera shake, flashes, language.
+- **Pause:** continue, start again, sound, mouse speed, language. The camera never shakes and nothing flashes, so there is no switch for it. Music gets its own slider together with the music.
 - **End:** the bus from behind, lights saved, time, best result, “Play again”.
 
 ## Texts
@@ -194,23 +194,22 @@ The Arabic and Chinese were written by Claude and still need a native reader.
 | move | Move | 移动 | تحرّك |
 | jump | Jump | 跳跃 | اقفز |
 | look | Look around | 环顾四周 | انظر حولك |
-| glide | Hold to glide | 按住滑翔 | اضغط باستمرار للتحليق |
-| skip | Skip | 跳过 | تخطي |
-| paused | Paused | 已暂停 | متوقف مؤقتًا |
-| continue | Continue | 继续 | متابعة |
-| restart | Start again | 重新开始 | ابدأ من جديد |
-| music | Music | 音乐 | الموسيقى |
-| sound | Sound | 音效 | الأصوات |
-| shake | Camera shake | 镜头晃动 | اهتزاز الكاميرا |
-| flashes | Flashes | 闪光 | الومضات |
-| mouse | Mouse speed | 鼠标速度 | سرعة الفأرة |
-| language | Language | 语言 | اللغة |
-| lost | The night won | 黑夜赢了 | انتصر الليل |
-| again | Play again | 再玩一次 | العب مرة أخرى |
-| saved | Lights saved | 守住的灯火 | الأنوار الناجية |
-| time | Time | 用时 | الوقت |
+| glide | Hold to glide | 按住滑翔 | اضغط مطولًا لتحلّق |
+| space | Space | 空格 | المسافة |
+| mouse | Mouse | 鼠标 | الفأرة |
+| paused | Paused | 已暂停 | توقف مؤقت |
+| goOn | Continue | 继续 | متابعة |
+| startAgain | Start again | 重新开始 | ابدأ من جديد |
+| sound | Sound | 声音 | الصوت |
+| mouseSpeed | Mouse speed | 鼠标速度 | سرعة الفأرة |
+| nightWon | The night won | 黑夜赢了 | انتصر الليل |
+| playAgain | Play again | 再玩一次 | العب مرة أخرى |
+| lightsSaved | Lights saved | 留住的灯光 | الأضواء التي أنقذتها |
+| time | Time | 时间 | الوقت |
 | best | Best | 最佳 | الأفضل |
-| credits | Credits | 制作名单 | فريق العمل |
+| newBest | Your best so far | 你的最好成绩 | أفضل نتيجة لك حتى الآن |
+
+This table is a copy of `Scripts/UI/Texts.cs`, which the game uses.
 
 ## If time gets short
 
