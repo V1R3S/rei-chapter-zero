@@ -164,6 +164,7 @@ namespace Rei
             else giantsLight.SwitchOff();
             giantsLight.IsBlind = false;
             giantsLight.HasFollower = place.hasFollower;
+            giantsLight.IsNew = place.number == 1;
             if (place.hasFollower) follower.Begin(place.followerWay, place.followerPace);
             else follower.SwitchOff();
             giantsLight.NeedsHelp = follower.NeedsHelp = false;

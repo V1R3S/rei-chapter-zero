@@ -15,6 +15,8 @@ namespace Rei
         const float Squint = 0.75f;  // how wide the light is while it is suspicious, like an eye that narrows
         const float WidthTime = 0.12f, ColorTime = 0.08f; // seconds, about
         const float HeadTurn = 0.4f;
+        const float FirstPatience = 2.6f; // times longer until it is sure, in the first seconds of a game
+        const float PassesNear = 9f, LearnedAfter = 0.7f, FirstPart = 41f; // metres from the edge of the light, seconds, metres along the street
         const float PastTheGround = 1.04f; // the beam ends a little below the ground
 
         [SerializeField] HeroMove hero;
@@ -40,13 +42,16 @@ namespace Rei
         /// <summary>Metres to each side, as it is now.</summary>
         public float HalfWidth => path.halfWidth * width;
         public bool HasFollower { set => Mind.HasFollower = value; }
+        /// <summary>The first place of a game: the light needs much longer to be sure, until the hero has let it pass once from the dark.</summary>
+        public bool IsNew { set { isNew = value; hiddenFor = 0f; Mind.Patience = value ? FirstPatience : 1f; } }
         public bool NeedsHelp { set => Mind.Help = value ? settings.helpSpeed : 1f; }
 
         public event Action<LightState> Changed;
         public event Action CaughtHero;
 
         MaterialPropertyBlock block;
-        bool looksAtOnePoint;
+        bool looksAtOnePoint, isNew;
+        float hiddenFor;
         Vector3 chaseEdge, chaseEnd;
         float chaseSpeed;
         LightState last;
@@ -114,12 +119,20 @@ namespace Rei
             if (IsHeld) return;
             Vector3 feet = hero.transform.position;
             IsLit = State != LightState.Off && !IsBlind && LightSight.Sees(Lamp, Mind.Aim, HalfWidth, feet, cover) && !Hiding.InGrass(feet, hero.Velocity);
+            if (isNew) Learn(feet);
             if (!looksAtOnePoint && State != LightState.Off) Mind.GoTo(path.At(feet, CouldSee(feet)));
             if (State == LightState.Chase) RunAfter();
             Mind.Step(Time.deltaTime, IsLit, feet, hero.Velocity);
             Show();
             if (State != last) { last = State; Changed?.Invoke(last); }
             if (Mind.Caught) CaughtHero?.Invoke();
+        }
+
+        void Learn(Vector3 feet)
+        {
+            Vector3 to = Mind.Aim - feet;
+            if (!CouldSee(feet) && new Vector2(to.x, to.z).magnitude < HalfWidth + PassesNear) hiddenFor += Time.deltaTime;
+            if (hiddenFor > LearnedAfter || feet.z > FirstPart) IsNew = false;
         }
 
         void RunAfter()

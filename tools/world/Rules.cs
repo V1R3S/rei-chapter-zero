@@ -170,7 +170,7 @@ public static partial class Map
         // The light: one spot light for the shadow, one beam, the lamp it comes from
         var giant = light.Find("Giant"); var face = giant.Find("Head of the giant"); foreach (var o in new[] { light.Find("Lamp point"), face.Find("Lamp point"), light.Find("Spot light"), light.Find("Beam") }) if (o) UnityEngine.Object.DestroyImmediate(o.gameObject);
         var lamp = T("Lamp point", face); lamp.position = Lamp;
-        var spot = T("Spot light", light, Lamp).gameObject.AddComponent<Light>(); spot.type = LightType.Spot; spot.shadows = LightShadows.Hard; spot.range = 200f; spot.intensity = 1f; spot.spotAngle = 5f; spot.shadowNearPlane = 10f; spot.lightmapBakeType = LightmapBakeType.Realtime;
+        var spot = T("Spot light", light, Lamp).gameObject.AddComponent<Light>(); spot.type = LightType.Spot; spot.shadows = LightShadows.Hard; spot.range = 200f; spot.intensity = 1f; spot.spotAngle = 5f; spot.shadowNearPlane = 10f; var how = Get<UnityEngine.Rendering.Universal.UniversalAdditionalLightData>(spot.gameObject); how.usePipelineSettings = false; spot.shadowBias = 3f; spot.shadowNormalBias = 2.5f; spot.lightmapBakeType = LightmapBakeType.Realtime;
         Get<UniversalAdditionalLightData>(spot.gameObject);
         var beam = T("Beam", light, Lamp).gameObject; beam.AddComponent<MeshFilter>().sharedMesh = BeamMesh(); var br = beam.AddComponent<MeshRenderer>(); br.sharedMaterial = Mat("Light_Beam"); br.shadowCastingMode = ShadowCastingMode.Off; br.receiveShadows = false;
         var brain = Get<LightBrain>(light.gameObject);

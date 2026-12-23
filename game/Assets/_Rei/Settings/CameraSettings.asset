@@ -20,13 +20,23 @@ MonoBehaviour:
     above: 4
     down: 4
     lens: 44
-  - name: Market to the gate
+    mayLookThrough: 1
+  - name: Market
     fromZ: 36
-    toZ: 99
+    toZ: 46
     behind: 10
     above: 4
-    down: 2.5
-    lens: 44
+    down: 2
+    lens: 45
+    mayLookThrough: 1
+  - name: Bridge to the gate
+    fromZ: 60
+    toZ: 99
+    behind: 9
+    above: 3.3
+    down: -3.4
+    lens: 51
+    mayLookThrough: 1
   - name: Village gate
     fromZ: 105
     toZ: 121
@@ -34,6 +44,7 @@ MonoBehaviour:
     above: 3
     down: 2
     lens: 50
+    mayLookThrough: 0
   - name: High grass
     fromZ: 128
     toZ: 188
@@ -41,6 +52,7 @@ MonoBehaviour:
     above: 4.7
     down: 6
     lens: 46
+    mayLookThrough: 1
   - name: Mill
     fromZ: 196
     toZ: 204
@@ -48,6 +60,7 @@ MonoBehaviour:
     above: 3
     down: 1
     lens: 52
+    mayLookThrough: 0
   - name: Gorge
     fromZ: 212
     toZ: 303
@@ -55,6 +68,7 @@ MonoBehaviour:
     above: 3.5
     down: 1.5
     lens: 47
+    mayLookThrough: 0
   - name: Mouth of the cave
     fromZ: 313
     toZ: 323
@@ -62,6 +76,7 @@ MonoBehaviour:
     above: 2.8
     down: 0
     lens: 54
+    mayLookThrough: 0
   - name: Cave
     fromZ: 330
     toZ: 398
@@ -69,6 +84,7 @@ MonoBehaviour:
     above: 2.7
     down: -3
     lens: 58
+    mayLookThrough: 0
   - name: Mine door
     fromZ: 404
     toZ: 412
@@ -76,6 +92,7 @@ MonoBehaviour:
     above: 2.7
     down: -1
     lens: 54
+    mayLookThrough: 0
   - name: Road
     fromZ: 419
     toZ: 452
@@ -83,6 +100,7 @@ MonoBehaviour:
     above: 4
     down: 1.5
     lens: 46
+    mayLookThrough: 1
   - name: Under the giant
     fromZ: 474
     toZ: 520
@@ -90,6 +108,7 @@ MonoBehaviour:
     above: 2.9
     down: -5
     lens: 57
+    mayLookThrough: 0
   dampingSide: 0.6
   dampingUp: 0.7
   lookAhead: 2

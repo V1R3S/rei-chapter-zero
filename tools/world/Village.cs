@@ -137,7 +137,7 @@ public static partial class Map
         HideAll(b); Put("Stone_Gate", art, new Vector3(0f, 60f, 0f)); Put("Hay_Barn", art, bp, barn, Vector3.one);
         Pot(-5.4f, 60f, 2.6f); Pot(5.5f, 60f, 2.6f); Sign("Bus sign at the gate", 3.9f, 60f, 4.6f, -8f); Barrel("Barrel at the gate", -13.8f, 60f, -0.6f);
         // The road once went on to the summit. A rock fall has buried it, so there is only one way: down.
-        foreach (var (x, z, s, n) in new[] { (-3.4f, -12.2f, 3.4f, 21), (0.6f, -13f, 4.4f, 22), (4.2f, -12f, 3f, 23), (-1.2f, -10.6f, 1.8f, 24), (2.4f, -10.2f, 1.4f, 25), (6.6f, -13.4f, 3.6f, 26), (-6.4f, -13.4f, 3.8f, 27) }) Boulder(x, 60f, z, s, n);
+        Hide(Box("Rockfall", blocks, new Vector3(0.4f, 61.8f, -13.4f), new Vector3(17f, 5f, 3.8f), "Grey_Rock", Cover)); Hide(Box("Rockfall, cart", blocks, new Vector3(-1.6f, 60.5f, -10.9f), new Vector3(2.6f, 1.2f, 1.6f), "Grey_Rock", Ground, Quaternion.Euler(0f, 24f, 0f))); Put("Rockfall", art, new Vector3(0.4f, 60f, -11.6f));
         Boulder(17f, 60f, -5f, 2.6f, 11); Boulder(19.6f, 60f, -3.4f, 1.5f, 12); Pine(18f, 60f, -9f, 1.6f); Pine(-13f, 60f, -9f, 1.4f);
     }
 
@@ -169,9 +169,15 @@ public static partial class Map
         // Gardens on the terraces
         for (int i = 0; i < 3; i++) Put("Vegetable_Bed_" + "abc"[i], art, new Vector3(17.6f, 59.7f, 8.4f + i * 2.1f));
         for (int i = 0; i < 3; i++) { Hide(Box("Beehive", blocks, new Vector3(-24f + i * 1.5f, 60.3f, 8.4f), new Vector3(0.9f, 1.2f, 0.9f), "Grey_Path", Cover, Quaternion.Euler(0f, 8f * i, 0f))); Put("Beehive_" + "abc"[i], art, new Vector3(-24f + i * 1.5f, 59.7f, 8.4f), 8f * i); }
+        // Somebody let go of this one on the slope and ran. His cabbages rolled on without him, down to the market.
+        Hide(Box("Barrow", blocks, new Vector3(-6.6f, G(26.4f) + 0.35f, 26.4f), new Vector3(1.3f, 0.8f, 0.9f), "Grey_Wood", Ground, Quaternion.Euler(0f, 62f, 0f))); Put("Barrow", art, new Vector3(-6.6f, G(26.4f), 26.4f), Quaternion.Euler(6f, 62f, 0f), Vector3.one);
+        foreach (var (kind, x, z, yaw, size) in new[] { ("a", -5.9f, 27.9f, 20f, 1f), ("b", -6.9f, 28.8f, 140f, 1.1f), ("a", -4.8f, 29.6f, 80f, 0.85f), ("c", -5.6f, 31.2f, 210f, 1.05f), ("a", -3.9f, 32.4f, 300f, 0.95f), ("b", -4.6f, 34.9f, 50f, 0.9f), ("a", -2.9f, 37.4f, 170f, 0.8f) }) Put("Cabbage_" + kind, art, new Vector3(x, G(z), z), Quaternion.Euler(0f, yaw, 0f), Vector3.one * size);
         Cart("Cart in the garden", 20f, G(23.4f), 23.4f, 64f); Pot(-3.3f, G(10f), 10f); Pot(4.6f, G(18.6f), 18.6f); Barrel("Barrel at house 1", -7.2f, 59.7f, 18.4f);
         Washing("Washing over the street", new Vector3(-8.4f, 63.2f, 16.5f), new Vector3(7.8f, 61.7f, 12.8f), 6);
     }
+
+    // This roof becomes see-through while you are under it (Roof.cs). post: x, z and radius of what stays.
+    static void SeeThroughRoof(Vector3 middle, Vector3 size, Vector3 post) { var r = T("See-through roof", art, middle).gameObject.AddComponent<Roof>(); r.size = size; r.post = post; }
 
     // The one big open space. Whoever crosses it decides: wait, go around or run.
     static void Market()
@@ -183,15 +189,16 @@ public static partial class Map
         Stall("Stall 1", 9.2f, 54f, 38.4f, 6f, false); Stall("Stall 2", 9f, 54f, 52.4f, -12f, true); Stall("Stall 3", -21f, 54f, 50f, 14f, false);
 
         // The market hall: a wide roof on posts, and under it the table for eight. Nobody is there.
-        Hide(B("Roof of the market hall", blocks, -15f, -8f, 58.6f, 58.95f, 37f, 42.6f, "Grey_Roof", Cover)); Put("Market_Hall", art, new Vector3(-11.5f, 54f, 39.8f)); Put("Table_for_Eight", art, new Vector3(-11.5f, 54f, 39.75f));
+        Hide(B("Roof of the market hall", blocks, -15f, -8f, 58.6f, 58.95f, 37f, 42.6f, "Grey_Roof", Cover)); Put("Market_Hall", art, new Vector3(-11.5f, 54f, 39.8f)); SeeThroughRoof(new Vector3(-11.5f, 58.9f, 39.8f), new Vector3(9f, 3.4f, 7.6f), Vector3.zero); Put("Table_for_Eight", art, new Vector3(-11.5f, 54f, 39.75f));
 
         // The old tree in the middle, with a tree house and a swing
         Hide(Cyl("Trunk of the old tree", blocks, new Vector3(-9.5f, 58.5f, 49.6f), 1f, 10f, 9, "Grey_Wood", Cover)); Hide(Cyl("Round bench", blocks, new Vector3(-9.5f, 54.15f, 49.6f), 1.75f, 0.3f, 10, "Grey_Stone", Ground));
         Hide(B("Tree house, floor", blocks, -12.2f, -5.6f, 58.55f, 58.85f, 46.9f, 52.4f, "Grey_Wood", Cover)); Hide(B("Tree house, walls", blocks, -8.4f, -5.9f, 58.85f, 60.75f, 47.7f, 51.7f, "Grey_Wood", Cover)); Hide(Prism("Tree house, roof", blocks, new Vector3(-7.15f, 61.2f, 49.7f), 3.3f, 0.95f, 4.7f, true, "Grey_Roof", Cover));
+        SeeThroughRoof(new Vector3(-9f, 60.05f, 49.65f), new Vector3(8.4f, 7.1f, 7.4f), new Vector3(-9.5f, 49.6f, 1.35f));
         Put("Old_Tree", art, new Vector3(-9.5f, 54f, 49.6f)); // its swing hangs still. The one that moves by itself stands in the high grass
 
         // The house of the woodcutter, half in the forest
-        var h4 = MakeHouse("House 4", 17.6f, 53.6f, 7.5f, 5.5f, 54f, 3.2f, false, -22f, -1f, "Grey_Wall"); Chimney(h4, 2.4f, 1.2f); Window(h4, 'W', 0f, 2.0f); Window(h4, 'N', -1.8f, 2.0f); Window(h4, 'N', 1.6f, 2.0f); Door(h4, 'N', 0f, 0f); AtWall(h4, 'N', -3.1f, "Bush", "abc", 0.9f); AtWall(h4, 'N', 1.05f, "Flower_Pot", "ab");
+        var h4 = MakeHouse("House 4", 17.6f, 53.6f, 7.5f, 5.5f, 54f, 3.2f, false, -22f, -1f, "Grey_Wall"); Chimney(h4, 2.4f, 1.2f, true); Window(h4, 'W', 0f, 2.0f); Window(h4, 'N', -1.8f, 2.0f); Window(h4, 'N', 1.6f, 2.0f); Door(h4, 'N', 0f, 0f); AtWall(h4, 'N', -3.1f, "Bush", "abc", 0.9f); AtWall(h4, 'N', 1.05f, "Flower_Pot", "ab");
         HayWagon(-8.3f, 54f, 57.3f, 25f); Sign("Bus sign at the market", 3.4f, 54f, 35.2f, 8f, -1); Sign("Bus sign at the bridge", -1.7f, 54f, 58.6f, 8f);
         Barrel("Barrel on the market", 16.8f, 54f, 40f); Crate("Crate on the market", -17.4f, 54f, 52.8f, 1.35f, 20f); Pot(6.4f, 54.55f, 59.75f); Pot(-16f, 54.55f, 59.75f);
         // The channel once brought the water of a spring to the lower village. It broke over the market, and there the water runs out now.
@@ -222,7 +229,7 @@ public static partial class Map
     {
         Channel("Water channel 3", -12f, 67f, 56.8f, 72f, 56.1f, 50f, 50f);
         var h5 = MakeHouse("House 5", -19.5f, 77f, 7f, 9f, 50f, 4.8f, true, 4f, 1.5f, "Grey_Wall2");
-        Chimney(h5, -1.8f, -1.2f); Window(h5, 'N', 0.6f, 3.0f); Window(h5, 'E', 1.8f, 2.6f, 0.9f, 1.1f); Window(h5, 'E', -2.4f, 2.4f); Door(h5, 'E', -0.3f, 0f); AtWall(h5, 'E', -1.45f, "Flower_Pot", "ab"); AtWall(h5, 'N', -2.4f, "Bush", "abc", 1.05f); AtWall(h5, 'N', -1.2f, "Bush", "abc", 0.7f);
+        Chimney(h5, -1.8f, -1.2f, true); Window(h5, 'N', 0.6f, 3.0f); Window(h5, 'E', 1.8f, 2.6f, 0.9f, 1.1f); Window(h5, 'E', -2.4f, 2.4f); Door(h5, 'E', -0.3f, 0f); AtWall(h5, 'E', -1.45f, "Flower_Pot", "ab"); AtWall(h5, 'N', -2.4f, "Bush", "abc", 1.05f); AtWall(h5, 'N', -1.2f, "Bush", "abc", 0.7f);
         var h6 = MakeHouse("House 6", 11f, 78f, 6.5f, 6f, 50f, 4.2f, true, 16f, -1.5f, "Grey_Wall");
         Chimney(h6, 1.5f, 1.3f); Window(h6, 'N', 0.3f, 2.9f); Window(h6, 'W', -1.4f, 2.6f); Window(h6, 'W', 1.4f, 2.0f); Door(h6, 'N', -1.7f, 0f); AtWall(h6, 'N', 2.4f, "Bush", "abc", 0.9f); AtWall(h6, 'W', 0f, "Flower_Pot", "ab");
 
@@ -238,7 +245,7 @@ public static partial class Map
         Put("Toy_Rabbit", art, new Vector3(-3.7f, 49f, 88.06f), 75f).name = "Toy on the stairs"; // along one step, so that nothing of it hangs in the air
 
         var h7 = MakeHouse("House 7", -20f, 91.4f, 6f, 7f, 47.5f, 4.4f, true, -7f, -1f, "Grey_Wall");
-        Chimney(h7, -1.7f, 1.4f); Window(h7, 'N', 1.2f, 3.2f); Window(h7, 'E', 0.9f, 2.4f); Window(h7, 'S', 1.2f, 1.8f); Door(h7, 'E', -1.4f, 0f); AtWall(h7, 'E', 2.5f, "Bush", "abc", 0.95f); AtWall(h7, 'E', -0.25f, "Flower_Pot", "ab");
+        Chimney(h7, -1.7f, 1.4f, true); Window(h7, 'N', 1.2f, 3.2f); Window(h7, 'E', 0.9f, 2.4f); Window(h7, 'S', 1.2f, 1.8f); Door(h7, 'E', -1.4f, 0f); AtWall(h7, 'E', 2.5f, "Bush", "abc", 0.95f); AtWall(h7, 'E', -0.25f, "Flower_Pot", "ab");
         var h8 = MakeHouse("House 8", 11.5f, 97.4f, 5.5f, 5f, 47.5f, 3f, true, 24f, 1f, "Grey_Wall2");
         Chimney(h8, 1.2f, -1f); Window(h8, 'N', -1.2f, 1.9f); Window(h8, 'W', -0.9f, 1.9f); Window(h8, 'E', 0f, 1.9f); Door(h8, 'N', 1.1f, 0f); AtWall(h8, 'N', 2.2f, "Flower_Pot", "ab"); AtWall(h8, 'W', 1.5f, "Bush", "abc", 0.8f);
         Washing("Washing at house 5", new Vector3(-16.1f, 53.4f, 73.8f), new Vector3(-12.7f, 53.2f, 71.5f), 3); Washing("Washing at house 6", new Vector3(14.6f, 53f, 79f), new Vector3(19.4f, 52.4f, 81f), 4); Put("Washing_Post", art, new Vector3(19.4f, 49.9f, 81f), 22f);
@@ -248,7 +255,7 @@ public static partial class Map
         var sb = T("Statue", blocks); Hide(B("Base", sb, 0.9f, 3.1f, 47.5f, 49.3f, 94f, 96f, "Grey_Stone", Cover)); // somebody who once waved goodbye
         Put("Statue", art, new Vector3(2f, 47.5f, 95f)); Put("Statue_Head", art, new Vector3(5.2f, 47.5f, 96.4f), 80f).name = "Head of the statue"; // it looks up at the clock
         Pot(3.85f, 47.5f, 94.5f); // somebody still brought flowers
-        Sign("Bus sign at the gate below", -8.2f, 47.5f, 101.8f, -10f);
+       
 
         // The clock tower: the highest thing up here. Its clock has stopped.
         var tp = new Vector3(-26.4f, 47.5f, 101f); var tr = Quaternion.Euler(0f, 0f, 1.2f); var tb = T("Clock tower", blocks, tp, tr);

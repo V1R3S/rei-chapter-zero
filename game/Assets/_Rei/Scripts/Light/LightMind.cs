@@ -37,7 +37,8 @@ namespace Rei
         /// <summary>The point on the ground in the middle of the light.</summary>
         public Vector3 Aim { get; private set; }
         /// <summary>0 is safe, 1 is caught.</summary>
-        public float Danger => counter / settings.catchTime;
+        public float Danger => counter / CatchTime;
+        float CatchTime => settings.catchTime * Patience;
         /// <summary>Seconds in this state.</summary>
         public float Since { get; private set; }
         /// <summary>True for one step: the hero has been in the light for too long.</summary>
@@ -45,6 +46,8 @@ namespace Rei
         /// <summary>Below 1 after three catches in one place: the light is slower and begins its rounds far from where it saw you.</summary>
         public float Help { get; set; } = 1f;
         public bool HasFollower { get; set; }
+        /// <summary>Above 1 until the hero has learned what the light does: it needs that much longer to be sure.</summary>
+        public float Patience { get; set; } = 1f;
         public Vector3 LastSeen { get; private set; }
 
         LookRound round;
@@ -95,14 +98,14 @@ namespace Rei
             if (State == LightState.Off || time <= 0f) return;
             if (State == LightState.Away) lit = false; // it looks elsewhere on purpose
             Since += time;
-            counter = Mathf.Clamp(counter + (lit ? time : -time * settings.forgetsFaster), 0f, settings.catchTime);
+            counter = Mathf.Clamp(counter + (lit ? time : -time * settings.forgetsFaster), 0f, CatchTime);
             if (lit)
             {
                 LastSeen = hero;
                 lastRun = new Vector3(heroSpeed.x, 0f, heroSpeed.z);
             }
 
-            if (counter >= settings.catchTime)
+            if (counter >= CatchTime)
             {
                 Caught = true;
                 LookAway();
@@ -120,7 +123,7 @@ namespace Rei
                     // It stops where it is. If you are gone, it comes back to look.
                     Move(lit ? Aim : LastSeen, lit ? settings.followSpeed : settings.returnSpeed, time);
                     if (lit) Since = 0f; // it saw you again, so it goes on looking
-                    if (lit && counter >= settings.sureAfter) Go(LightState.Seen);
+                    if (lit && counter >= settings.sureAfter * Patience) Go(LightState.Seen);
                     else if (Since >= settings.suspiciousTime) BackToSearch();
                     break;
 
@@ -195,8 +198,19 @@ namespace Rei
         public void LookAway()
         {
             counter = held = 0f;
-            look = Help < 1f ? FarAway() : (look + settings.awayPoints) % round.looks.Count;
+            look = Help < 1f ? FarAway() : NextFrom((look + settings.awayPoints) % round.looks.Count);
             Go(LightState.Away);
+        }
+
+        // The next point of the round where the light does not hang over the place where you wake up.
+        int NextFrom(int first)
+        {
+            for (int i = 0; i < round.looks.Count; i++)
+            {
+                int next = (first + i) % round.looks.Count;
+                if ((round.looks[next].point - LastSeen).sqrMagnitude > settings.awayFrom * settings.awayFrom) return next;
+            }
+            return FarAway();
         }
 
         // Part of the help. A round that always begins at the same point meets a player who runs off at once again and again.

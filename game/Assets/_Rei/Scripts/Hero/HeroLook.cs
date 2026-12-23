@@ -39,6 +39,12 @@ namespace Rei
         bool wasGrounded = true, wasThrown;
         int lastFoot;
 
+        // What it does when you leave it alone.
+        enum Idle { None, LooksAtTheLamp, EarTwitch, ShiftsItsWeight }
+        const float Calm = 1.3f, IdleTime = 1.5f; // seconds
+        Idle idle, lastIdle;
+        float still, nextIdle = Calm, idleTime;
+
         void Awake()
         {
             poseHome = pose.localPosition; headHome = head.localPosition; bodyHome = body.localPosition;
@@ -81,11 +87,13 @@ namespace Rei
             float wantedLean = hero.IsThrown ? ThrowLean(speed) : hero.IsGliding ? 38f : up > 0f ? Lying * Mathf.SmoothStep(0f, 1f, up * 1.7f) : run * 11f + fear * (1f - run) * 9f;
             lean = Mathf.LerpAngle(lean, wantedLean, Ease(hero.IsThrown || up > 0f ? 22f : 13f, time));
             float roll = hero.IsGliding ? -Mathf.Clamp(turning * 0.12f, -28f, 28f) + Mathf.Sin(Time.time * 2.1f) * 3f : swing * 7f - Mathf.Clamp(turning * 0.02f, -8f, 8f) * run;
+            float shift = IdleNow(Idle.ShiftsItsWeight) * Mathf.Sin(idleTime / IdleTime * Mathf.PI * 4f);
+            roll += shift * 7f;
             pose.localRotation = Quaternion.Euler(lean, 0f, roll) * Quaternion.Euler(0f, swing * -7f, tremble);
 
             float bounce = Mathf.Abs(Mathf.Cos(phase)) * 0.085f * run - fear * (1f - run) * 0.05f;
             float lying = Mathf.InverseLerp(20f, Lying, lean) * (1f - air) * BellyDown;
-            pose.localPosition = poseHome + Vector3.up * (bounce - lying);
+            pose.localPosition = poseHome + Vector3.up * (bounce - lying + Mathf.Abs(shift) * 0.035f);
 
             // Soft like a toy: it gets flat when it lands and long when it flies.
             float wantedSquash = hero.IsThrown ? 0.16f : air > 0f && !hero.IsGliding ? Mathf.Clamp(speed.y * 0.025f, -0.1f, 0.14f) : -0.13f * fear * (1f - run);
@@ -93,11 +101,34 @@ namespace Rei
             float tall = 1f + Mathf.Clamp(squash, -0.45f, 0.35f) + breath * 0.008f * (1f - run);
             pose.localScale = new Vector3(1f / Mathf.Sqrt(tall), tall, 1f / Mathf.Sqrt(tall));
 
+            BeAlive(run, caught, time);
             Head(speed, run, swing, breath, tremble, caught, time);
             Limbs(speed, run, phase, breath, caught, time);
             Ears(speed, run, phase, turning, caught, time);
             wasThrown = hero.IsThrown;
         }
+
+        // Nobody stands like a statue: now and then it looks up at the lamp, one ear twitches, or it steps from foot to foot.
+        void BeAlive(float run, bool caught, float time)
+        {
+            if (run > 0.05f || !hero.IsGrounded || caught || fear > 0.35f || hero.GettingUp > 0f) { still = 0f; nextIdle = Calm; idle = Idle.None; return; }
+            still += time;
+            if (idle != Idle.None)
+            {
+                idleTime += time;
+                if (idleTime < IdleTime) return;
+                idle = Idle.None;
+                nextIdle = still + Random.Range(0.6f, 2.2f);
+            }
+            if (still < nextIdle) return;
+            do idle = (Idle)Random.Range(1, 4); while (idle == lastIdle);
+            lastIdle = idle;
+            idleTime = 0f;
+            if (idle == Idle.EarTwitch) { earSpeed[Random.Range(0, 2)] += new Vector2(260f, 620f); }
+        }
+
+        // 0 at the start and at the end of one of these, 1 in the middle.
+        float IdleNow(Idle which) => idle == which ? Mathf.SmoothStep(0f, 1f, Mathf.Min(idleTime, IdleTime - idleTime) * 4f) : 0f;
 
         static float Ease(float speed, float time) => 1f - Mathf.Exp(-speed * time);
 
@@ -147,11 +178,18 @@ namespace Rei
             // It looks where you look: look back, and it looks back.
             float wanted = Mathf.Clamp(Mathf.DeltaAngle(turn, hero.ViewAngle), -82f, 82f);
             if (Mathf.Abs(Mathf.DeltaAngle(turn, hero.ViewAngle)) > 165f) wanted = Mathf.Sign(headTurn == 0f ? 1f : headTurn) * 82f; // straight behind: do not flip from side to side
+            float up = 0f, glance = IdleNow(Idle.LooksAtTheLamp);
+            if (glance > 0f && giantsLight && giantsLight.State != LightState.Off)
+            {
+                Vector3 lamp = giantsLight.Lamp - head.position;
+                float there = Mathf.DeltaAngle(turn, Quaternion.LookRotation(lamp).eulerAngles.y);
+                if (Mathf.Abs(there) < 95f) { wanted = Mathf.Lerp(wanted, Mathf.Clamp(there, -75f, 75f), glance); up = 24f * glance; }
+            }
             if (hero.IsThrown || hero.GettingUp > 0.1f || caught) wanted = 0f;
             headTurn = Mathf.Lerp(headTurn, wanted, Ease(11f, time));
             float level = -lean * (hero.IsThrown ? 0.55f : hero.IsGliding ? 0.75f : 0.6f); // the body leans, the eyes stay on the way
             float nod = caught ? 32f : fear * (1f - run) * 13f + Mathf.Abs(swing) * 3f;
-            head.localRotation = Quaternion.Euler(level + nod, headTurn, swing * -5f + tremble * 1.5f + Mathf.Sin(Time.time * 0.7f) * 2.5f * (1f - run));
+            head.localRotation = Quaternion.Euler(level + nod - up, headTurn, swing * -5f + tremble * 1.5f + Mathf.Sin(Time.time * 0.7f) * 2.5f * (1f - run));
             head.localPosition = headHome + Vector3.up * (breath * 0.006f * (1f - run) - 0.03f * fear * (1f - run));
         }
 

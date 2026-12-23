@@ -38,7 +38,7 @@ public static class Player
         Time.captureDeltaTime = Dt;
         var done = new TaskCompletionSource<bool>(); int last = -1;
         var stack = new Stack<IEnumerator>();
-        stack.Push(what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "whole" ? Whole() : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what.StartsWith("camera") ? CameraWalk() : Shots());
+        stack.Push(what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "whole" ? Whole() : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "stand" ? Stand() : what.StartsWith("camera") ? CameraWalk() : Shots());
         Action tick = () =>
         {
             if (InputState.currentUpdateType != InputUpdateType.Dynamic || Time.frameCount == last || done.Task.IsCompleted) return;
@@ -154,6 +154,8 @@ public static class Player
         jump = false; stick = Vector2.zero; log.AppendLine($"  glide: {from:0.0} m to {Pos.y:0.0} m high, {t:0.0} s, landed {(to - Flat(Pos)).magnitude:0.0} m from the mark"); yield return null;
     }
 
+    static IEnumerator Shot(string kind, string name) { ScreenCapture.CaptureScreenshot("../builds/check/" + name + ".png"); yield return null; yield return null; yield return null; var eye = Camera.main.transform; log.AppendLine($"  {name}: hero {Pos}, camera {eye.position}, {(eye.position - (Pos + Vector3.up * 0.8f)).magnitude:0.0} m"); }
+
     static IEnumerator Shot(string name)
     {
         stick = Vector2.zero; yield return Wait(1.2f); // let the heavy camera arrive
@@ -201,6 +203,17 @@ public static class Player
         var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); yield return Wait(1f); log.AppendLine($"  starts in the state {flow.Now}"); ScreenCapture.CaptureScreenshot("../builds/check/screen-title.png"); yield return null; yield return null;
         InputSystem.QueueStateEvent(mouse, new MouseState().WithButton(MouseButton.Left)); yield return null; yield return null; InputSystem.QueueStateEvent(mouse, new MouseState()); yield return null; if (flow.Now != GameFlow.State.Opening) { Fail("a click did not start the game: " + flow.Now); yield break; }
         for (int i = 0; i < 7; i++) { ScreenCapture.CaptureScreenshot($"../builds/check/light-opening-{i}.png"); yield return null; yield return Wait(1.4f); log.AppendLine($"  picture {i}: light {UnityEngine.Object.FindAnyObjectByType<LightBrain>().State}, looks at {UnityEngine.Object.FindAnyObjectByType<LightBrain>().Mind.Aim}"); }
+    }
+
+    // "stand name x,z,yaw,pitch,fromHeight; ...": puts the hero there, looks that way and takes a picture stand-name-N.png. The light does not catch.
+    static IEnumerator Stand()
+    {
+        int gap = otherWay.IndexOf(' '), n = 0; string name = otherWay.Substring(0, gap); yield return ToStart(); yield return Wait(3.2f); UnityEngine.Object.FindAnyObjectByType<LightBrain>().IsBlind = true;
+        foreach (string one in otherWay.Substring(gap).Split(';'))
+        {
+            float[] v = one.Split(',').Select(s => float.Parse(s, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); float y = Map.Height(v[0], v[1], v.Length > 4 ? v[4] : 90f);
+            hero.Teleport(new Vector3(v[0], y + 0.1f, v[1])); var eye = UnityEngine.Object.FindAnyObjectByType<MouseLook>(); var goal = typeof(MouseLook).GetField("goal", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance); for (int i = 0; i < 80; i++) { goal.SetValue(eye, new Vector2(v[2], v[3])); yield return null; } if (name.StartsWith("lit")) { UnityEngine.Object.FindAnyObjectByType<LightBrain>().LookOnlyAt(Pos); yield return Wait(0.8f); } yield return Shot("stand", "stand-" + name + "-" + n++);
+        }
     }
 
     // The light on open ground, for judging the look. The hero is put there, so this proves nothing about playing.

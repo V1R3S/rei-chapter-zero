@@ -1,4 +1,5 @@
 using System;
+using UnityEngine.UIElements;
 
 namespace Rei
 {
@@ -20,6 +21,14 @@ namespace Rei
             playAgain = { "Play again", "العب مرة أخرى", "再玩一次" }, lightsSaved = { "Lights saved", "الأضواء التي أنقذتها", "留住的灯光" }, time = { "Time", "الوقت", "时间" },
             best = { "Best", "الأفضل", "最佳" }, newBest = { "Your best so far", "أفضل نتيجة لك حتى الآن", "你的最好成绩" },
             names = { "English", "العربية", "中文" };
+
+        /// <summary>In an Arabic menu names and numbers still run from left to right. Call it for everything under this element.</summary>
+        public static void Direct(VisualElement under) => under.Query<TextElement>().ForEach(one =>
+        {
+            bool arabic = false;
+            foreach (char letter in one.text) arabic |= letter >= '\u0600' && letter <= '\u06FF';
+            one.languageDirection = arabic ? LanguageDirection.RTL : LanguageDirection.LTR;
+        });
 
         /// <summary>The player has picked another language.</summary>
         public static event Action Changed;

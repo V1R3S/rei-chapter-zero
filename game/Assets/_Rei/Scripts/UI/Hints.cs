@@ -13,15 +13,17 @@ namespace Rei
     {
         const float MoveFor = 0.6f, GlideFor = 0.5f; // seconds until we believe that you know it
         const float LookFor = 40f; // degrees
+        const float ShowFor = 8f; // seconds a hint stays once you have started to walk
 
         [SerializeField] GameFlow flow;
         [SerializeField] HeroMove hero;
         [SerializeField] InputActionAsset input;
+        [Tooltip("Where a jump is needed for the first time: z from, z to, x, metres to each side.")] [SerializeField] Vector4 atGap = new Vector4(56f, 66f, -4.5f, 5f);
 
         static bool knowsMove, knowsJump, knowsLook, knowsGlide;
 
         VisualElement row, move, jump, look, glide;
-        float moved, glided;
+        float moved, glided, jumpShown, lookShown;
         InputAction jumpKey;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -86,8 +88,12 @@ namespace Rei
                 knowsGlide |= glided > GlideFor;
             }
             Show(move, plays && !knowsMove);
-            Show(jump, plays && !knowsJump);
-            Show(look, plays && !knowsLook);
+            // Each one says its thing and goes. The jump comes back where the bridge is broken and you need it.
+            if (plays && knowsMove) { jumpShown += Time.deltaTime; lookShown += Time.deltaTime; }
+            float z = hero.transform.position.z;
+            bool atTheGap = z > atGap.x && z < atGap.y && Mathf.Abs(hero.transform.position.x - atGap.z) < atGap.w;
+            Show(jump, plays && (knowsJump ? false : jumpShown < ShowFor || atTheGap));
+            Show(look, plays && !knowsLook && lookShown < ShowFor);
             Show(glide, plays && hero.canGlide && !hero.IsGrounded && !knowsGlide);
         }
 

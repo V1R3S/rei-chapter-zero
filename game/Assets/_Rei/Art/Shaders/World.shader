@@ -43,6 +43,7 @@ Shader "Rei/World"
             float _Fog;
         CBUFFER_END
 
+        float4 _ReiRoofsLow[3], _ReiRoofsHigh[3], _ReiRoofsKeep[3]; // each roof over the hero (Roof.cs): its corners, w: how far it is gone. Keep: the post that stays
         float4 _ReiHero; // xyz: the middle of the hero, w: 1 when there is one
 
         // Grass and leaves: the higher, the more they move. Close to the hero they bend away.
@@ -117,8 +118,16 @@ Shader "Rei/World"
                 float far = length(way); way /= max(far, 0.001);
                 float3 to = positionWS - _WorldSpaceCameraPos;
                 float along = dot(to, way), aside = length(to - way * along);
-                float open = (1.0 - smoothstep(0.55, 1.5, aside)) * step(along, far - 0.9) * _ReiHero.w;
+                float open = (1.0 - smoothstep(0.55, 1.5, aside)) * step(along, far - 0.45) * _ReiHero.w;
                 open *= smoothstep(-0.5, -0.1, positionWS.y - _ReiHero.y); // never the ground you stand on
+                // The roof you stand under.
+                for (int i = 0; i < 3; i++)
+                {
+                    float3 low = step(_ReiRoofsLow[i].xyz, positionWS), high = step(positionWS, _ReiRoofsHigh[i].xyz);
+                    open = max(open, 0.93 * low.x * low.y * low.z * high.x * high.y * high.z * _ReiRoofsHigh[i].w * step(_ReiRoofsKeep[i].z, length(positionWS.xz - _ReiRoofsKeep[i].xy)));
+                }
+                // What hangs right in front of the lens.
+                open = max(open, (1.0 - smoothstep(0.7, 1.8, length(to))) * smoothstep(-0.3, 0.2, positionWS.y - _ReiHero.y) * _ReiHero.w);
                 static const float dots[16] = { 0.06, 0.56, 0.19, 0.69, 0.81, 0.31, 0.94, 0.44, 0.25, 0.75, 0.12, 0.62, 1.0, 0.5, 0.87, 0.37 };
                 uint2 p = uint2(positionCS.xy) % 4;
                 clip(dots[p.y * 4 + p.x] - open * 1.05);
@@ -174,14 +183,16 @@ Shader "Rei/World"
                     }
                 }
 
+                half3 warm = 0;
                 for (int i = 0; i < int(_ReiGlowCount); i++)
                 {
                     float3 to = _ReiGlowPos[i].xyz - input.positionWS;
                     float far = length(to);
                     half near = saturate(1.0 - far / _ReiGlowPos[i].w);
-                    color += _ReiGlowColor[i].rgb * (albedo * 1.4 + 0.03) * (near * near * (0.45 + 0.55 * saturate(dot(normal, to / max(far, 0.01)) + 0.3)));
+                    warm += _ReiGlowColor[i].rgb * (albedo * 1.4 + 0.03) * (near * near * (0.45 + 0.55 * saturate(dot(normal, to / max(far, 0.01)) + 0.3)));
                 }
 
+                color += warm * min(1.0, 0.62 / max(max(warm.r, max(warm.g, warm.b)), 0.001)); // many small lights together never burn a hole into the picture
                 color = lerp(color, input.color.rgb * _GlowPower, input.color.a);
                 color += _Emission.rgb;
                 color = lerp(color, _ReiMist.rgb, _ReiMist.a * smoothstep(_ReiMistHeight.y, _ReiMistHeight.x, input.positionWS.y));

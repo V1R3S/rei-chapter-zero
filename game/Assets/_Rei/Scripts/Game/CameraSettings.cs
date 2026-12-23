@@ -17,11 +17,12 @@ namespace Rei
             [Tooltip("Metres above the hero's feet.")] public float above;
             [Tooltip("Degrees. Negative looks up.")] public float down;
             [Tooltip("Degrees from the top to the bottom of the picture.")] public float lens;
+            [Tooltip("Open sky: when a house is in the way, the camera may stand behind it and look through it. Not under a roof of rock.")] public bool mayLookThrough;
 
             public static Place Between(Place a, Place b, float t) => new Place
             {
                 behind = Mathf.Lerp(a.behind, b.behind, t), above = Mathf.Lerp(a.above, b.above, t),
-                down = Mathf.Lerp(a.down, b.down, t), lens = Mathf.Lerp(a.lens, b.lens, t)
+                down = Mathf.Lerp(a.down, b.down, t), lens = Mathf.Lerp(a.lens, b.lens, t), mayLookThrough = a.mayLookThrough && b.mayLookThrough
             };
         }
 

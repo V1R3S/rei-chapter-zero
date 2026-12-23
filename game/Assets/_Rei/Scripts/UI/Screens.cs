@@ -74,6 +74,7 @@ namespace Rei
 
             Show(flow.Now);
             ShowPause(flow.IsPaused);
+            Texts.Direct(all);
         }
 
         VisualElement Languages(VisualElement parent)

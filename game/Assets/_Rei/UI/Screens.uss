@@ -2,7 +2,7 @@
    Everything is cut a little crooked, like the wood and the cloth in the game. */
 .latin { -unity-font-definition: url("Fonts/Rei_Latin.asset"); -unity-text-generator: standard; }
 .chinese { -unity-font-definition: url("Fonts/Rei_Chinese.asset"); -unity-text-generator: standard; }
-.arabic { -unity-font-definition: url("Fonts/BalooBhaijaan2.ttf"); -unity-text-generator: advanced; }
+.arabic { -unity-font-definition: url("Fonts/BalooBhaijaan2.ttf"); -unity-text-generator: advanced; -unity-font-style: bold; }
 
 .screen { position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; color: #f8e9dd; }
 /* The picture is 836 x 542. It is never drawn bigger than that on a screen with 1080 lines. */

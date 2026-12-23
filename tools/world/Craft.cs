@@ -103,7 +103,11 @@ public static partial class Map
             for (int i = 0; i + 1 < cuts.Count; i++, lastIn = nextIn)
             {
                 Vector3 from = Vector3.Lerp(A, B, cuts[i] / length), next = Vector3.Lerp(A, B, cuts[i + 1] / length); nextIn = R(0.14f, 0.55f); var mid = world.MultiplyPoint3x4((from + next) / 2f); var outWay = world.MultiplyVector(-into).normalized;
-                if (Physics.CheckSphere(mid + outWay * 0.45f + Vector3.up * 0.45f, 0.12f, walls, QueryTriggerInteraction.Ignore)) { Wall(i); continue; } bool below = Physics.Raycast(mid + outWay * 0.55f + Vector3.up * 0.4f, Vector3.down, out var hit, 8f, walls, QueryTriggerInteraction.Ignore); if (below && hit.distance < 0.75f) { Wall(i); continue; }
+                if (Physics.CheckSphere(mid + outWay * 0.45f + Vector3.up * 0.45f, 0.12f, walls, QueryTriggerInteraction.Ignore)) { Wall(i); continue; } bool below = Physics.Raycast(mid + outWay * 0.55f + Vector3.up * 0.4f, Vector3.down, out var hit, 8f, walls, QueryTriggerInteraction.Ignore); if (below && hit.distance < 0.75f)
+                {
+                    // A step you hardly notice: a row of flat stones, no two alike, instead of a straight line between two colors.
+                    Wall(i); if (hit.distance > 0.52f && R(0f, 1f) > 0.1f) Stone(clay, dice, Tone(stone, R(0.8f, 1.02f)), A + Vector3.up * 0.005f, along, Vector3.Cross(along, Vector3.up), Vector3.up, cuts[i], cuts[i + 1], -R(0.08f, 0.24f), R(0.14f, 0.34f)); continue;
+                }
                 if (runFrom < 0) runFrom = i; runDrop = Mathf.Max(runDrop, Mathf.Min(below ? hit.distance - 0.4f : 3.5f, mid.y - world.MultiplyPoint3x4(new Vector3(0f, bottom, 0f)).y));
                 Vector3 h = Vector3.up * 0.035f, lip = -into * 0.12f + Vector3.up * 0.01f, side = (-into + Vector3.up * 0.3f).normalized; var c = Tone(turf, R(0.95f, 1.08f)); clay.Quad(from + into * lastIn + h, next + into * nextIn + h, next + lip, from + lip, c);
                 float w = cuts[i + 1] - cuts[i], down = (R(0f, 1f) < 0.3f ? 0.12f : R(0.3f, 0.85f)) * Mathf.Min(w, 0.7f), lean = R(-0.08f, 0.08f); var tongue = new[] { (0f, 0f), (0.05f, 0.62f), (0.3f + lean, 1f), (0.68f + lean, 0.97f), (0.95f, 0.55f), (1f, 0f) }; int q = clay.p.Count;

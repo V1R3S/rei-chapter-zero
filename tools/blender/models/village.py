@@ -126,19 +126,29 @@ def root(m, angle, r0, r1, h, w, color=BARK):
     return m.add(v, [(0, 1, 2), (0, 2, 5, 3), (1, 4, 5, 2), (3, 5, 7, 6), (4, 6, 7, 5), (0, 3, 6, 4, 1)], color, vary=0.10, facevary=0.05)
 
 
-def turf(m, pts, y, hang=0.20, thick=0.09, color="grass"):
-    """Grass on top of a stone, its ragged edge hangs down, like on the steps in the key picture. pts: (x, z) around it."""
-    rim = []
+def turf(m, pts, y, hang=0.20, thick=0.055, color="grass"):
+    """Grass and moss on top of a stone. Its edge hangs down in one of three ways, so no two stones wear the same cap. pts: (x, z) around it."""
+    rim, kind, begin = [], m.rnd.randrange(3), m.r(0, 9)
     for (x0, z0), (x1, z1) in zip(pts, pts[1:] + pts[:1]):
-        n = max(1, round(math.hypot(x1 - x0, z1 - z0) / 0.24))
-        rim += [(x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * i / n) for i in range(n)]
+        long, t = math.hypot(x1 - x0, z1 - z0), 0.0
+        while t < 1:
+            rim.append((x0 + (x1 - x0) * t, z0 + (z1 - z0) * t))
+            t += m.r(0.09, 0.30) / max(long, 0.01)
+            if t > 1 - 0.08 / max(long, 0.01):
+                break
     cx, cz, n = sum(p[0] for p in rim) / len(rim), sum(p[1] for p in rim) / len(rim), len(rim)
     v, f, c = [], [], []
     top, side = color, mix(color, "tree", 0.45)
     for i, (x, z) in enumerate(rim):
         d = math.hypot(x - cx, z - cz) or 1
         ox, oz = (x - cx) / d, (z - cz) / d
-        low = m.r(0.7, 1.15) * hang if i % 2 else hang * 0.28
+        way = begin + (x - z) * 2.6 + (x + z) * 1.1
+        if kind == 0:  # a few long beards, almost nothing between them
+            low = hang * (0.16 + 1.25 * max(0.0, math.sin(way * 1.4)) ** 3) * m.r(0.8, 1.15)
+        elif kind == 1:  # short and ragged
+            low = hang * m.r(0.12, 0.62)
+        else:  # soft lobes
+            low = hang * (0.30 + 0.45 * (0.5 + 0.5 * math.sin(way))) * m.r(0.9, 1.1)
         v += [(x - ox * 0.05, y + thick, z - oz * 0.05), (x + ox * 0.045, y + thick * 0.55, z + oz * 0.045), (x + ox * 0.055, y - low, z + oz * 0.055)]
     for i in range(n):
         a, b = i * 3, (i + 1) % n * 3
@@ -2359,3 +2369,72 @@ def Timetable():
     for x, w in ((-0.28, 0.24), (0.14, 0.42)):
         m.box((x, y, -0.135), (w, 0.07, 0.025), "accent", bevel=0, crooked=0, vary=0, glow=1)
     return m
+
+
+@model((200, 14), (150, 18))
+def Rockfall():
+    """The road to the summit, buried since the night came down. A cart was on it. 15 m wide, the way you came from is behind it."""
+    m = Model("Rockfall", 91)
+    big = [(-6.6, 1.5, 1.6, 4.4, 3.8, 3.6, 12, 8), (-3.4, 1.7, 2.0, 4.0, 4.6, 3.4, -16, -14), (0.6, 2.2, 2.6, 5.0, 5.4, 3.8, 24, 10), (4.4, 1.5, 1.9, 3.6, 4.0, 3.4, -8, 17), (7.2, 1.7, 2.3, 4.2, 4.4, 3.6, 30, -9), (-1.2, 4.2, 3.4, 4.2, 3.2, 3.0, 8, -20), (3.4, 4.0, 3.6, 4.0, 3.0, 3.0, -30, 12)]
+    for x, y, z, w, h, d, yaw, roll in big:
+        m.rock((x, y, -z), (w, h, d), mix("rock", "rock2", m.r(0, 0.7)), rot=(m.r(-10, 10), yaw, roll), square=0.62, points=14)
+    for x, y, z, w, h, yaw in ((-5.0, 1.2, 3.4, 5.0, 4.6, 40), (-1.6, 1.6, 3.8, 5.6, 5.4, 10), (2.6, 1.4, 4.2, 5.6, 5.0, -22), (6.2, 1.2, 3.8, 4.8, 4.8, 55), (-2.0, 0.6, 1.5, 3.0, 2.4, 70), (3.0, 0.6, 1.4, 2.6, 2.2, 15), (8.4, 0.9, 1.6, 2.8, 2.8, 20), (-8.4, 0.8, 1.8, 2.8, 2.6, -30)):
+        m.rock((x, y, -z), (w, h, 3.6), mix("rock", "rock2", m.r(0.3, 1)), rot=(m.r(-6, 6), yaw, m.r(-6, 6)), square=0.8, points=15)
+    # slabs that slid down last lie flat and lean on the others
+    for x, y, z, w, yaw, pitch in ((-4.9, 0.75, -0.15, 2.5, 20, -32), (2.2, 0.8, 0.1, 2.9, -12, -36), (6.0, 0.6, 0.2, 2.1, 34, -28)):
+        m.box((x, y, -z), (w, 0.55, 1.9), mix("rock", "stone", 0.25), rot=(pitch, yaw, m.r(-6, 6)), bevel=0.12, crooked=0.16)
+    for _ in range(26):  # rubble: the further away, the smaller
+        far = m.rnd.random() ** 1.6
+        s = m.r(0.55, 0.9) * (1.05 - far * 0.8)
+        m.rock((m.r(-7.4, 7.4) * (1 - far * 0.25), s * 0.3, 0.4 + far * 2.6), (s * 1.2, s, s), mix("rock", "stone", m.r(0, 0.4)), rot=(m.r(-20, 20), m.r(0, 180), m.r(-20, 20)), points=9, square=0.5, bevel=0.03)
+    # the cart: one wheel in the air, its shafts broken
+    m.push((-1.7, 0.75, 0.55), (-26, 24, 19))
+    m.planks(-1.15, 1.15, -0.10, 0.62, -0.62, BARK2, 2, thick=0.09, upright=False)
+    m.box((0, 0, 0), (2.3, 0.14, 1.25), BARK, bevel=0.03)
+    wheel(m, (0.25, 0.10, 0.86), 0.62, broken=(1, 3))
+    m.log((-1.0, 0.05, 0.4), (-2.1, 0.35, 0.55), 0.07, BARK2, sides=6, bevel=0.015, cut=CUT)
+    m.pop()
+    m.push((-3.3, 0.10, 1.75), (86, 30, 0)), wheel(m, (0, 0, 0), 0.62), m.pop()
+    m.box((-0.4, 0.09, 2.0), (0.62, 0.42, 0.44), mix("plum", "wall", 0.25), rot=(0, 34, 0), bevel=0.05)  # one suitcase was thrown clear
+    m.log((5.0, 0.5, 0.7), (2.9, 2.9, -1.6), 0.24, BARK, r1=0.14, sides=7, bevel=0.03, cut=CUT)  # and a tree came with the stones
+    tuft(m, (-5.6, 0, 1.9), 0.34), tuft(m, (3.4, 0, 2.2), 0.30)
+    m.split(2.2)
+    return done(m, 1.4, 0.55)
+
+
+@model((20, 16), (-60, 18))
+def Barrow():
+    """A wheelbarrow that somebody let go of on the slope. Its cabbages rolled on without him."""
+    m = Model("Barrow", 92)
+    m.push((0, 0.40, 0), (76, 0, 7))
+    m.box((0, 0, 0), (1.0, 0.10, 0.80), BARK, bevel=0.02)
+    for s in (-1, 1):
+        m.planks(-0.52, 0.52, 0.02, 0.40, s * 0.42, BARK2, 2, thick=0.08, upright=False)
+        m.log((-0.40, -0.04, s * 0.32), (-1.45, 0.16, s * 0.36), 0.055, BARK2, sides=6, bevel=0.012, cut=CUT)
+        m.box((-0.42, -0.24, s * 0.32), (0.10, 0.42, 0.09), BARK, bevel=0.02)
+    m.box((0.53, 0.20, 0), (0.08, 0.42, 0.80), BARK2, bevel=0.02)
+    wheel(m, (0.86, -0.12, 0), 0.34, thick=0.11, spokes=4)
+    m.pop()
+    return done(m, 0.6, 0.5)
+
+
+def cabbage(m, kind):
+    """a is whole, b has lost some leaves, c lies in two halves."""
+    c, dark = mix("meadow", "grass", 0.4), mix("tree", "meadow", 0.5)
+    for half in ((0,) if kind != "c" else (-1, 1)):
+        m.push((half * 0.17, 0.17, 0), (0, 40 * half, 62 * half))
+        m.ball((0, 0, 0), (0.17, 0.155 if not half else 0.10, 0.17), c, detail=2, lumps=0.22, smooth=False, facevary=0.06)
+        for i in range(5 if kind != "b" else 3):
+            a = i * 72 + m.r(-14, 14)
+            m.push((0, -0.02, 0), (0, a, 0)).ball((0, -0.01, 0.135), (0.125, 0.145, 0.03), mix(dark, c, m.r(0, 0.5)), rot=(-22, 0, m.r(-12, 12)), detail=1, lumps=0.2, smooth=False, facevary=0.05).pop()
+        m.pop()
+    if kind == "b":
+        m.box((0.30, 0.025, 0.12), (0.22, 0.03, 0.18), dark, rot=(4, 30, 5), bevel=0.01, crooked=0.03)
+    return done(m, 0.25, 0.5)
+
+
+for _k in "abc":
+    def _f(k=_k):
+        return cabbage(Model("Cabbage_" + k, 93 + ord(k)), k)
+    _f.__name__ = "Cabbage_" + _k
+    MODELS.append(_f)

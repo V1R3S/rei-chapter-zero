@@ -24,18 +24,28 @@ public static partial class Map
         return ps;
     }
 
+    // Smoke does not get smaller at its end, it gets thinner.
+    static void Fade(ParticleSystem ps, float most) { var c = ps.colorOverLifetime; c.enabled = true; var g = new Gradient(); g.SetKeys(new[] { new GradientColorKey(Color.white, 0f) }, new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(most, 0.15f), new GradientAlphaKey(most * 0.7f, 0.5f), new GradientAlphaKey(0f, 1f) }); c.color = g; }
+
+    static void MakeSpeck(string name, float edge, float lumpy, float near)
+    {
+        string path = Root + "Art/Materials/" + name + ".mat"; var m = AssetDatabase.LoadAssetAtPath<Material>(path); var shader = Shader.Find("Rei/Speck") ?? throw new Exception("Shader Rei/Speck is missing");
+        if (!m) { m = new Material(shader) { name = name }; AssetDatabase.CreateAsset(m, path); }
+        m.SetFloat("_Edge", edge); m.SetFloat("_Lumpy", lumpy); m.SetFloat("_Near", near); EditorUtility.SetDirty(m);
+    }
+
     static AnimationCurve Curve(params float[] xy) => new AnimationCurve(Enumerable.Range(0, xy.Length / 2).Select(i => new Keyframe(xy[i * 2], xy[i * 2 + 1])).ToArray());
 
     public static string Effects()
     {
-        MakeMat("Paint_Puff", "#ffffff", 3, 1f, 0f, false, null, 0f, 0f, false); var puff = Load<Material>("Art/Materials/Paint_Puff.mat"); puff.SetFloat("_Painted", 1f); MakeLight("Light_Thread", "#f3dfc6"); MakeLight("Light_Spark", "#ffb02e"); MakeLight("Light_Mote", "#aab4f5"); mats.Clear();
+        MakeMat("Paint_Puff", "#ffffff", 3, 1f, 0f, false, null, 0f, 0f, false); var puff = Load<Material>("Art/Materials/Paint_Puff.mat"); puff.SetFloat("_Painted", 1f); MakeLight("Light_Thread", "#f3dfc6"); MakeSpeck("Air_Mote", 0.75f, 0f, 3f); MakeSpeck("Air_Spark", 0.5f, 0f, 1.2f); MakeSpeck("Air_Puff", 0.22f, 0.22f, 0.6f); mats.Clear();
         var hero = UnityEngine.Object.FindAnyObjectByType<HeroMove>(FindObjectsInactive.Include); var look = hero.GetComponentInChildren<HeroLook>(true); var fade = Curve(0f, 0.35f, 0.15f, 1f, 1f, 0f); var world = GameObject.Find("World").transform;
 
         // The hero
-        var dust = Particles("Dust", hero.transform, Vector3.zero, "Paint_Puff", true, 80, 0f, new Vector2(0.4f, 0.6f), new Vector2(0.1f, 0.2f), "#a383cb", fade); var fall = dust.main; fall.gravityModifier = 0.12f; var drag = dust.limitVelocityOverLifetime; drag.enabled = true; drag.dampen = 0.12f; drag.limit = 0.4f;
+        var dust = Particles("Dust", hero.transform, Vector3.zero, "Air_Puff", false, 80, 0f, new Vector2(0.4f, 0.6f), new Vector2(0.1f, 0.2f), "#c3aeea", fade); var fall = dust.main; fall.gravityModifier = 0.12f; var drag = dust.limitVelocityOverLifetime; drag.enabled = true; drag.dampen = 0.12f; drag.limit = 0.4f;
         var threads = new List<UnityEngine.Object>();
         foreach (var ear in look.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("Ear "))) { var b = ear.GetComponent<MeshFilter>().sharedMesh.bounds; var tip = T("Thread", ear, new Vector3(ear.name.EndsWith("left") ? b.min.x * 0.75f : b.max.x * 0.75f, b.min.y + 0.06f, 0f)); var tr = tip.gameObject.AddComponent<TrailRenderer>(); tr.time = 0.42f; tr.minVertexDistance = 0.12f; tr.widthCurve = Curve(0f, 0.035f, 1f, 0f); tr.sharedMaterial = Mat("Light_Thread"); tr.shadowCastingMode = ShadowCastingMode.Off; tr.emitting = false; threads.Add(tr); }
-        var fx = hero.GetComponent<HeroEffects>(); if (!fx) fx = hero.gameObject.AddComponent<HeroEffects>(); Set(fx, ("hero", hero), ("look", look), ("dust", dust)); Give(fx, ("puff", Hex("#a383cb"))); SetList(fx, "threads", threads);
+        var fx = hero.GetComponent<HeroEffects>(); if (!fx) fx = hero.gameObject.AddComponent<HeroEffects>(); Set(fx, ("hero", hero), ("look", look), ("dust", dust)); Give(fx, ("puff", new Color(0.80f, 0.71f, 0.95f, 0.62f))); SetList(fx, "threads", threads);
 
         // Windows shine on the ground, chimneys smoke. Both end when the house goes dark.
         int windows = 0, fires = 0; var lamps = world.Find("Village lights"); var chimneys = world.GetComponentsInChildren<Transform>().Where(t => t.name == "Smoke").ToArray();
@@ -49,18 +59,18 @@ public static partial class Map
                 foreach (var w in found) { bool x = w.way.x > w.way.z; var way = x ? new Vector3(Mathf.Sign(w.at.x), 0f, 0f) : new Vector3(0f, 0f, Mathf.Sign(w.at.z)); var light = T("Window light", house, house.InverseTransformPoint(pane.transform.TransformPoint(w.at + way * 0.9f + Vector3.down * 0.5f))); var glow = light.gameObject.AddComponent<Glow>(); glow.color = Hex("#ffb02e") * 1.5f; glow.reach = 5.5f; windows++; }
             }
             var top = chimneys.FirstOrDefault(c => { for (var p = c.parent; p; p = p.parent) if (p.name == house.name) return true; return false; }); if (!top) continue;
-            var smoke = Particles("Chimney smoke", house, house.InverseTransformPoint(top.position), "Paint_Puff", true, 12, 1.3f, new Vector2(4f, 5.5f), new Vector2(0.45f, 0.8f), "#8f8fd6", Curve(0f, 0.25f, 0.4f, 1f, 1f, 0f)); var drift = smoke.velocityOverLifetime; drift.enabled = true; drift.space = ParticleSystemSimulationSpace.World; drift.x = new ParticleSystem.MinMaxCurve(0.25f, 0.6f); drift.y = new ParticleSystem.MinMaxCurve(0.7f, 1f); drift.z = new ParticleSystem.MinMaxCurve(0f, 0.2f); fires++;
+            var smoke = Particles("Chimney smoke", house, house.InverseTransformPoint(top.position), "Air_Puff", false, 14, 1.5f, new Vector2(5f, 7f), new Vector2(1.1f, 1.7f), "#aba8ea", Curve(0f, 0.2f, 0.3f, 0.62f, 1f, 1f)); Fade(smoke, 0.34f); var drift = smoke.velocityOverLifetime; drift.enabled = true; drift.space = ParticleSystemSimulationSpace.World; drift.x = new ParticleSystem.MinMaxCurve(0.25f, 0.6f); drift.y = new ParticleSystem.MinMaxCurve(0.7f, 1f); drift.z = new ParticleSystem.MinMaxCurve(0f, 0.2f); fires++;
         }
 
         // Sparks rise where the warm air lifts you.
         int columns = 0; foreach (var air in world.GetComponentsInChildren<WarmAir>(true))
         {
-            var box = air.GetComponent<Collider>().bounds.size; float high = air.Top - air.transform.position.y; var sparks = Particles("Sparks", air.transform, Vector3.zero, "Light_Spark", false, 50, 11f, new Vector2(high / 5f, high / 4f), new Vector2(0.05f, 0.12f), "#ffffff", fade);
+            var box = air.GetComponent<Collider>().bounds.size; float high = air.Top - air.transform.position.y; var sparks = Particles("Sparks", air.transform, Vector3.zero, "Air_Spark", false, 50, 11f, new Vector2(high / 5f, high / 4f), new Vector2(0.10f, 0.22f), "#ffb02e", fade);
             var s = sparks.shape; s.enabled = true; s.shapeType = ParticleSystemShapeType.Box; s.scale = new Vector3(Mathf.Min(box.x, 5f) * 0.8f, 0.2f, Mathf.Min(box.z, 5f) * 0.8f); var v = sparks.velocityOverLifetime; v.enabled = true; v.space = ParticleSystemSimulationSpace.World; v.x = v.z = new ParticleSystem.MinMaxCurve(-0.3f, 0.3f); v.y = new ParticleSystem.MinMaxCurve(4f, 5f); columns++;
         }
 
         // A few pale specks around the camera, so the air is never empty.
-        var motes = Particles("Motes", Camera.main.transform, new Vector3(0f, 1f, 9f), "Light_Mote", false, 46, 7f, new Vector2(5f, 7f), new Vector2(0.02f, 0.05f), "#ffffff", Curve(0f, 0f, 0.3f, 1f, 0.7f, 1f, 1f, 0f)); var room = motes.shape; room.enabled = true; room.shapeType = ParticleSystemShapeType.Box; room.scale = new Vector3(24f, 9f, 18f); var noise = motes.noise; noise.enabled = true; noise.strength = 0.35f; noise.frequency = 0.25f; noise.quality = ParticleSystemNoiseQuality.Low;
+        var motes = Particles("Motes", Camera.main.transform, new Vector3(0f, 1f, 9f), "Air_Mote", false, 46, 7f, new Vector2(5f, 7f), new Vector2(0.05f, 0.11f), "#c4ccff", Curve(0f, 0f, 0.3f, 1f, 0.7f, 1f, 1f, 0f)); var room = motes.shape; room.enabled = true; room.shapeType = ParticleSystemShapeType.Box; room.scale = new Vector3(24f, 9f, 18f); var noise = motes.noise; noise.enabled = true; noise.strength = 0.35f; noise.frequency = 0.25f; noise.quality = ParticleSystemNoiseQuality.Low;
         EditorSceneManager.MarkSceneDirty(world.gameObject.scene); return $"effects made: {windows} window lights, {fires} chimneys, {columns} columns of warm air";
     }
 }

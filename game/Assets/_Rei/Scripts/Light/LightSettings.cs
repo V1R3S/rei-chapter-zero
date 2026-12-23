@@ -45,6 +45,8 @@ namespace Rei
         public float awayTime = 1.5f;
         [Tooltip("How many look points it jumps ahead.")]
         public int awayPoints = 2;
+        [Tooltip("Metres: it looks at least so far away from the place where it caught you.")]
+        public float awayFrom = 22f;
         [Tooltip("Speed after three catches in the same place. Nobody is told.")]
         [Range(0.5f, 1f)] public float helpSpeed = 0.85f;
 
