@@ -38,6 +38,8 @@ public static partial class Map
         CaveMouth(); CaveRock(); Shell(); CaveFloors(); MushroomHall(); DeepHall(); Mine(); HallOfPillars();
         // Gold comes in from the exit: the way out is the one warm thing you see across the last hall.
         Shine(art, new Vector3(RoadX, 6.2f, 403.2f), "#ffc24a", 0.9f, 6.5f);
+        // Old miners' lanterns beside the way: amber in the blue, one in every room, never where you wait in the dark.
+        LanternPosts((x, z) => Height(x, z, z < 345f ? 22.5f : z < 358f ? 19.5f : z < 390f ? 14.5f : 9f), (-18.4f, 329.6f, 200f, 'a'), (-25.9f, 347f, 160f, 'b'), (-20f, 353.9f, 210f, 'c'), (-10.9f, 357.5f, 170f, 'a'), (-23.4f, 391f, 200f, 'b'), (-12.5f, 399f, 150f, 'c'));
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
         return $"cave built: {blocks.GetComponentsInChildren<Collider>().Length} colliders, {place.GetComponentsInChildren<MeshRenderer>().Length} things";
     }
@@ -139,7 +141,7 @@ public static partial class Map
     static void Shroom(Transform on, char kind, float x, float z, float yaw, float size, bool lit = true, float y = float.NaN)
     {
         if (float.IsNaN(y)) y = CaveFloor(x, z) - 0.02f; float tall = kind == 'a' ? 3f : kind == 'b' ? 2.3f : kind == 'c' ? 1.8f : kind == 'd' ? 1.2f : kind == 'e' ? 0.6f : 0.3f;
-        var g = Put("Mushroom_" + kind, on, new Vector3(x, y, z), yaw, size); if (lit) Shine(g, new Vector3(0f, tall * 0.7f, 0f), "#4fd8cc", 1.5f, 5.5f + tall * size * 1.5f);
+        var g = Put("Mushroom_" + kind, on, new Vector3(x, y, z), yaw, size); if (lit) Shine(g, new Vector3(0f, tall * 0.7f, 0f), "#3fbfe8", 1.5f, 6.5f + tall * size * 1.5f); /* the mushrooms are the lamps of the cave: blue-cyan, and they light the wet floor */
     }
     static void Shine(Transform on, Vector3 at, string color, float strength, float reach) { var s = T("Glow", on); s.localPosition = at; var glow = s.gameObject.AddComponent<Glow>(); glow.color = Hex(color) * strength; glow.reach = reach; }
     // Crystals. a, b stand on the ground, c grows out of a wall and looks to -z

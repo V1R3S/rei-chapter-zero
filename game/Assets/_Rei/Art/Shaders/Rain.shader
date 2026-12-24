@@ -81,7 +81,7 @@ Shader "Rei/Rain"
                 float2 corner = input.uv.xy;
                 float kind = input.uv.z, chance = input.uv.w;
                 float3 eye = _WorldSpaceCameraPos, p;
-                half alive = _ReiRain.x * (1.0 - _ReiInside) * step(_ReiRainFrom, 100.0);
+                half alive = _ReiRain.x * (1.0 - _ReiInside) * step(_ReiRainFrom, 100.0) * step(chance, _ReiRain.w); // _ReiRain.w: on a slow computer only a part of the rain falls (Quality.cs)
                 output.at = float3(corner, kind);
                 if (kind < 0.5)
                 {

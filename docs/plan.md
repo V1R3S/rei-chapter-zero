@@ -1,6 +1,6 @@
 # Plan
 
-**Current gate: 2. Grey-box, waiting for people.** In the night to 2026-12-24 Khaled let Claude work past it, up to the preparation of gate 7.
+**Current gate: 2. Grey-box, waiting for people.** In the night to 2026-12-24 Khaled let Claude work past it, up to the preparation of gate 7. On 2026-12-24 the look was rebuilt as Midnight Rain on the branch `midnight-rain`: all five places, the rabbit, the giant, the follower, the menus, the ending and the rain. Where it stands is in `docs/handoff.md`. Waiting for Khaled to play it and to listen to it.
 
 **Test first, then commit.** Nothing is final before its gate has tested it: not the story, not the look, not one number.
 

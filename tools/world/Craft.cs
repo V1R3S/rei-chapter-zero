@@ -162,11 +162,11 @@ public static partial class Map
     }
 
     // Raised ground is green, the ground you walk on beside the street is dark earth. So you see at once what is above you.
-    const string Meadow1 = "#3f7f4a";
+    const string Meadow1 = "#27573c"; // dark wet moss green: a bright lawn was the loudest thing in the village
     static bool IsGreen(string name) => name.StartsWith("Terrace of") || name.StartsWith("Forest floor") || name.StartsWith("Graveyard") || name.StartsWith("Lower garden");
 
     static readonly Dictionary<string, int> craftLayers = new Dictionary<string, int> { { "Grey_Rock", L.Rock }, { "Grey_Cliff", L.Rock }, { "Grey_Cave", L.Rock }, { "Grey_Mountain", L.Rock }, { "Grey_Stone", L.Stone }, { "Grey_Low", L.Earth }, { "Grey_Ground", L.Earth }, { "Grey_Paving", L.Slab }, { "Grey_Cloud", L.Plain }, { "Grey_Wall", L.Plaster }, { "Grey_Wall2", L.Plaster2 } };
-    static readonly Dictionary<string, string> craftColors = new Dictionary<string, string> { { "Grey_Rock", "#5a6872" }, { "Grey_Cliff", "#4f5e68" }, { "Grey_Cave", "#465259" }, { "Grey_Mountain", "#3f4c55" }, { "Grey_Stone", "#7e888c" }, { "Grey_Low", "#3a6a48" }, { "Grey_Ground", "#3b4a3f" }, { "Grey_Paving", "#646e73" }, { "Grey_Cloud", "#7f9aa3" }, { "Grey_Wall", "#c2aa7c" }, { "Grey_Wall2", "#5f918a" } };
+    static readonly Dictionary<string, string> craftColors = new Dictionary<string, string> { { "Grey_Rock", "#5a6872" }, { "Grey_Cliff", "#4f5e68" }, { "Grey_Cave", "#465259" }, { "Grey_Mountain", "#3f4c55" }, { "Grey_Stone", "#7e888c" }, { "Grey_Low", "#24503a" }, { "Grey_Ground", "#3b4a3f" }, { "Grey_Paving", "#646e73" }, { "Grey_Cloud", "#7f9aa3" }, { "Grey_Wall", "#c2aa7c" }, { "Grey_Wall2", "#5f918a" } };
 
     // only: names that start like this, with commas between them. For the far rocks, where most pieces are too small in the picture to be worth it.
     public static string Craft(string placeName, bool grass = true, string only = null)

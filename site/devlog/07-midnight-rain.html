@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 Midnight Rain · Team Rei devlog</title>
+<meta name="description" content="A rainy night, real materials, a rabbit with bones: the whole look, built again.">
+<!-- TODO-FILL: remove this line at launch so search engines can list the page -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e9e1fa">
+<meta property="og:title" content="07 Midnight Rain · Team Rei devlog">
+<meta property="og:description" content="A rainy night, real materials, a rabbit with bones: the whole look, built again.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://v1r3s.github.io/rei-chapter-zero/devlog/07-midnight-rain.html">
+<meta property="og:image" content="https://v1r3s.github.io/rei-chapter-zero/assets/share.jpg">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<!-- A devlog entry. To write the next one, copy this file, then link it from the devlog list in ../index.html -->
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../" aria-label="Team Rei, home"><img src="../assets/seal.webp" width="220" height="224" alt=""><span>Team Rei</span></a>
+    <nav aria-label="Main">
+      <a href="../#devlog" data-for="devlog" aria-current="true">Devlog</a>
+      <a href="../#game" data-for="game about">Game</a>
+      <a href="https://khaled-alkhawaldeh.itch.io/dont-look-away">Itch.io <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <a href="https://github.com/V1R3S/rei-chapter-zero">GitHub <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <img class="brush" src="../assets/underline.webp" width="300" height="51" alt="">
+    </nav>
+  </div>
+</div>
+
+<main>
+  <article class="entry">
+    <header>
+      <p class="num">07</p>
+      <h1>Midnight Rain</h1>
+      <p class="date"><time datetime="2026-12-24">24 December 2026</time></p>
+    </header>
+    <div class="body">
+      <p class="lead">The game worked, but it looked like purple cut paper. Khaled wanted a beautiful nightmare instead: a rainy night in a toy world that somebody has repaired many times. So the whole look was built again.</p>
+      <figure class="pair">
+        <img src="../assets/devlog/07-before.jpg" width="1280" height="720" alt="The first street of the village in the old look: flat purple houses under a purple night sky">
+        <img src="../assets/devlog/07-after.jpg" width="1280" height="720" alt="The same street now: a rainy teal night, wet cobbles that mirror warm windows and lanterns, a golden beam far away">
+        <figcaption>The first street before and after, from the same spot. Both pictures are from the running game.</figcaption>
+      </figure>
+      <h2>What is new</h2>
+      <ul>
+        <li><b>It rains.</b> The ground is wet and mirrors every window and every lantern. Puddles get rings. Mist lies between the houses, and big dark banks of it drift past.</li>
+        <li><b>Real materials.</b> Cloth, wet stone, plaster and wood come from 24 photographed textures. One program paints the whole world with them, so the download stays small.</li>
+        <li><b>A goal you always see.</b> A golden beam stands over the bus. Wet streets mirror it as a thin golden line that points the way.</li>
+        <li><b>A rabbit with bones.</b> It runs with weight, crouches before a jump, and its ears, scarf and key swing by themselves. Leave it alone and it hugs its scarf, pulls its ear or shakes off the rain.</li>
+        <li><b>The thing behind you is its twin.</b> Dark, twice as tall, sewn together wrong. You never see it move. Every time you look it stands differently.</li>
+        <li><b>The giant is alive.</b> Its head has weight, its lamp narrows like an eye when it gets suspicious, its fingers move, dust falls off.</li>
+        <li><b>Somebody is at home.</b> Behind the lit windows shadows sew, rock a chair or wind a clock. Sometimes one stops and slowly turns its head to you.</li>
+        <li><b>New menus and a new ending.</b> The menus are stitched cloth and wet boards with brass nails. The drive out is a short film now.</li>
+      </ul>
+      <h2>What went wrong</h2>
+      <ul>
+        <li><b>Roofs dissolved into dots.</b> When a roof covered the rabbit, the game cut a pattern of holes into it. It looked torn. Now nothing is cut: the rabbit simply shows through as a pale shape.</li>
+        <li><b>The softer jump was too low.</b> Khaled wanted a lower, softer jump. The fast way over the roofs then ended at the first roof. A layer of hay on the barn is one more step, and a program ran every way again.</li>
+        <li><b>The road turned white.</b> Flat wet ground mirrored a sky that was too bright, so an open place looked like snow. Now the mirror is as dark as a night sky.</li>
+        <li><b>The rabbit ran backwards.</b> The first model with bones looked the wrong way. The second had left and right swapped. The third one is right.</li>
+      </ul>
+      <h2>An honest score</h2>
+      <p>The direction comes from a few pictures painted by an image AI. They are only a goal: none of them is in the game. A second AI, which did not know our opinion, compared every place with its picture. It gave between 2 and 7 points out of 10. Far rock and air were too pale, the light of the giant too flat, the cave too green. That list is what we work on next.</p>
+      <h2>Who made what</h2>
+      <p>Khaled chose the look and the pictures to aim for. Claude wrote the code, the shaders and the programs that build every model in Blender. The textures are from Poly Haven and free for everyone. The rain is computed from noise. Every model in the game today is a stand-in: the rabbit, the giant, the bus and the twin will be made again with Tripo.</p>
+      <p>Nobody has played this version yet, and nobody has listened to the rain. That comes first.</p>
+    </div>
+  </article>
+  <a class="strip" href="06-polish.html"><span class="num">06</span><b>Polish</b><span class="aside">Previous entry</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+</main>
+
+<footer>
+  <img src="../assets/seal.webp" width="220" height="224" alt="" loading="lazy">
+  <p>© 2026 Team Rei. The code is free to reuse; the art is not.</p>
+  <!-- TODO-FILL: add Steam and social pages here once they exist -->
+  <p class="links"><a href="https://khaled-alkhawaldeh.itch.io/dont-look-away">Itch.io</a><a href="https://github.com/V1R3S/rei-chapter-zero">GitHub</a></p>
+</footer>
+
+<script src="../page.js"></script>
+</body>
+</html>

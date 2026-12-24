@@ -1,5 +1,6 @@
 // Opens the web build in its own browser window with an empty profile, plays a few seconds and says how fast it runs.
 //   node tools/browser-check.mjs            needs a web build in builds/web
+//   REI_PROFILE=1 node tools/browser-check.mjs   also says where the processor time goes
 // The pictures land in builds/check/browser-*.png. It uses the real graphics card, unlike most test browsers.
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -52,6 +53,15 @@ try {
   console.log("mouse caught:", await run("!!document.pointerLockElement"));
   console.log("standing:", JSON.stringify(await speed(4)));
   await key("keyDown", "KeyW", "w"); console.log("running:", JSON.stringify(await speed(5))); await shot("run"); await key("keyUp", "KeyW", "w");
+  // REI_PROFILE=1: where the processor time of a picture goes. Names that start with _gl or _emscripten_gl are orders to the graphics card,
+  // wasm-function is the game and the engine themselves.
+  if (process.env.REI_PROFILE) {
+    await send("Profiler.enable"); await send("Profiler.setSamplingInterval", { interval: 200 }); await send("Profiler.start");
+    await key("keyDown", "KeyW", "w"); await wait(4000); await key("keyUp", "KeyW", "w");
+    const { profile: taken } = await send("Profiler.stop"); const by = new Map(); let all = 0;
+    for (const node of taken.nodes) { const name = node.callFrame.functionName || "(no name)"; by.set(name, (by.get(name) ?? 0) + (node.hitCount ?? 0)); all += node.hitCount ?? 0; }
+    console.log("profile, share of the samples:", [...by].sort((a, b) => b[1] - a[1]).slice(0, 28).map(([name, hits]) => `${name.slice(0, 44)} ${(hits / all * 100).toFixed(1)}%`).join(" | "));
+  }
   // A hint about ordinary laptops: the same, with a processor four times slower. The graphics card stays as fast as it is.
   await send("Emulation.setCPUThrottlingRate", { rate: 4 }); await wait(500);
   await key("keyDown", "KeyW", "w"); console.log("running, processor 4 times slower:", JSON.stringify(await speed(5))); await key("keyUp", "KeyW", "w");

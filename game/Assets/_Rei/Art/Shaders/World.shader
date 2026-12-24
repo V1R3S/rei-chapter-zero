@@ -297,14 +297,15 @@ Shader "Rei/World"
                         half turned = 0.35 + 0.65 * saturate(dot(normal, half3(toLampDir)) * 1.6);
                         // It covers the night instead of adding to it, so the green stays the giant's green: a color is a word.
                         half bright = dot(albedo, half3(0.35, 0.5, 0.15));
-                        half3 painted = _ReiLampColor.rgb * (bright * 2.2 + 0.2) * (turned * _ReiLampPos.w);
+                        half3 painted = _ReiLampColor.rgb * (bright * 1.9 + 0.1) * (turned * _ReiLampPos.w);
                         painted += _ReiLampColor.rgb * (pow(saturate(dot(normal, normalize(half3(toLampDir) + view))), sharp) * shine * (0.3 + wet) * 1.2);
-                        color = lerp(color, painted + color * 0.15, inside * shadow * 0.92);
+                        color = lerp(color, painted + color * 0.3, inside * inside * shadow * 0.8); // a pool of light with a soft rim, not a sheet: you still see what lies in it
                     }
                 }
 
                 // ---- lanterns, windows, mushrooms: they light what is near, and they glitter on what is wet
-                half3 warm = 0, glitter = 0;
+                half3 warm = 0, glitter = 0, streak = 0;
+                half2 towards = normalize(view.xz + 0.0001);
                 for (int i = 0; i < int(_ReiGlowCount); i++)
                 {
                     float3 to = _ReiGlowPos[i].xyz - input.positionWS;
@@ -313,11 +314,17 @@ Shader "Rei/World"
                     half near = saturate(1.0 - far / _ReiGlowPos[i].w);
                     warm += _ReiGlowColor[i].rgb * (albedo * 1.9 + 0.012) * (near * near * (0.3 + 0.7 * saturate(dot(normal, way) * 0.8 + 0.2)));
                     half reach = saturate(1.0 - far / (_ReiGlowPos[i].w * 2.6));
-                    glitter += _ReiGlowColor[i].rgb * (pow(saturate(dot(normal, normalize(way + view))), sharp) * reach * reach);
+                    half3 between = normalize(way + view);
+                    glitter += _ReiGlowColor[i].rgb * (pow(saturate(dot(normal, between)), sharp) * reach * reach);
+                    // On a wet street every lamp lies as a long streak that points at you.
+                    half3 beside = between - normal * dot(between, normal);
+                    half along = dot(beside.xz, towards), across = beside.x * towards.y - beside.z * towards.x;
+                    streak += _ReiGlowColor[i].rgb * (exp(-(along * along * 8.0 + across * across * 380.0)) * reach * reach);
                 }
                 warm *= _GlowTaken;
                 color += warm * min(1.0, 1.1 / max(max(warm.r, max(warm.g, warm.b)), 0.001)); // many small lights together never burn a hole into the picture
                 color += glitter * (shine * (0.25 + 1.75 * max(wet * LayerShine[layer], pool)) * _GlowTaken * open);
+                color += streak * (0.55 * max(wet * LayerShine[layer], pool) * _GlowTaken * smoothstep(0.6, 0.9, normal.y));
                 // ---- the golden beam of the goal lies in every wet street as a long line that points to the way out
                 half mirrors = shine * max(wet * LayerShine[layer], pool) * open * outside;
                 if (_ReiGold.w > 0.0 && mirrors > 0.02 && back.y > 0.0)

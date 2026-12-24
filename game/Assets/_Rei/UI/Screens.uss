@@ -12,16 +12,17 @@
 .strings { flex-direction: row; justify-content: space-between; width: 420px; height: 64px; }
 .string { width: 12px; height: 100%; background-image: url("Pieces/String.png"); background-size: 12px 128px; background-repeat: repeat-y; }
 /* The picture is 836 x 542. It is never drawn bigger than that on a screen with 1080 lines. */
-.logo { width: 700px; height: 454px; margin-top: -14px; background-image: url("Logo.png"); background-size: contain; background-position: center; background-repeat: no-repeat; }
+.logo { width: 700px; height: 454px; margin-top: -14px; background-image: url("Pieces/Logo_Night.png"); background-size: contain; background-position: center; background-repeat: no-repeat; }
 .hanger--small > .strings { width: 190px; height: 34px; }
 .hanger--small > .logo { width: 300px; height: 195px; margin-top: -8px; }
 
 /* ---- title */
-.title { justify-content: flex-start; }
-.start { margin-top: 26px; min-width: 430px; height: 100px; padding: 0 70px 6px 70px; font-size: 42px; color: #e6d9bd; -unity-text-align: middle-center; text-shadow: 0 3px 0 rgba(10, 6, 2, 0.6);
+/* The logo hangs on the left: the giant and the golden beam in the middle of the picture stay free */
+.title { justify-content: flex-start; align-items: flex-start; padding-left: 5%; }
+.start { margin-top: 26px; margin-left: 135px; min-width: 430px; height: 100px; padding: 0 70px 6px 70px; font-size: 42px; color: #e6d9bd; -unity-text-align: middle-center; text-shadow: 0 3px 0 rgba(10, 6, 2, 0.6);
     background-image: url("Pieces/Board.png"); -unity-slice-left: 40; -unity-slice-right: 40; -unity-slice-top: 30; -unity-slice-bottom: 34; -unity-slice-scale: 1px; rotate: -1.1deg;
     transition-property: translate, rotate, color; transition-duration: 0.16s; transition-timing-function: ease-out-back; }
-.start:hover { background-image: url("Pieces/Board_Lit.png"); color: #2a1a10; text-shadow: 0 1px 0 rgba(255, 240, 200, 0.5); translate: 0 -5px; rotate: 0.6deg; }
+.start:hover { background-image: url("Pieces/Board_Lit.png"); color: #ffe9b8; text-shadow: 0 3px 0 rgba(10, 6, 2, 0.6); translate: 0 -5px; rotate: 0.6deg; }
 .maker { position: absolute; left: 34px; bottom: 26px; height: 46px; padding: 0 26px; font-size: 20px; color: #3a2a1c; -unity-text-align: middle-center; -unity-font-definition: url("Fonts/Rei_Latin.asset"); -unity-text-generator: standard;
     background-image: url("Pieces/Tag.png"); -unity-slice-left: 28; -unity-slice-right: 28; -unity-slice-top: 28; -unity-slice-bottom: 28; -unity-slice-scale: 0.7px; rotate: 1.2deg; }
 
@@ -33,7 +34,7 @@
 .language:hover { background-color: rgba(0, 0, 0, 0); color: #fff2d8; translate: 0 -3px; rotate: -1.5deg; }
 .language:focus { background-color: rgba(0, 0, 0, 0); color: #fff2d8; scale: 1.08 1.08; }
 .language:active { translate: 0 2px; scale: 0.96 0.96; }
-.language--on, .language--on:hover, .language--on:focus { background-image: url("Pieces/Plank_Lit.png"); color: #2a1a10; }
+.language--on, .language--on:hover, .language--on:focus { background-image: url("Pieces/Plank_Lit.png"); color: #ffe9b8; }
 
 /* ---- pause: the rain goes on behind a veil, and a piece of cloth hangs in front of it */
 .pause { background-color: rgba(3, 12, 16, 0.66); }
@@ -48,7 +49,7 @@
     transition-property: translate, rotate, scale; transition-duration: 0.14s; transition-timing-function: ease-out-back; }
 .press:hover { background-color: rgba(0, 0, 0, 0); color: #e6d9bd; }
 /* Where you are, a lantern shines on the board */
-.press:focus, .press:focus:hover { background-image: url("Pieces/Board_Lit.png"); color: #2a1a10; text-shadow: 0 1px 0 rgba(255, 240, 200, 0.5); translate: 0 -3px; rotate: 0.7deg; scale: 1.025 1.025; }
+.press:focus, .press:focus:hover { background-image: url("Pieces/Board_Lit.png"); color: #ffe9b8; text-shadow: 0 3px 0 rgba(10, 6, 2, 0.6); translate: 0 -3px; rotate: 0.7deg; scale: 1.025 1.025; }
 .press:active, .press:focus:active { translate: 0 4px; rotate: 0deg; scale: 0.975 0.975; transition-duration: 0.05s; }
 
 .slide { height: 58px; margin: 14px 0 0 0; font-size: 26px; color: #e6d9bd; }

@@ -228,14 +228,34 @@ def string(name):
     save(name, np.dstack([np.ones((h, w, 3), np.float32) * hexa("#cfc3a6") * twist[..., None] * (0.7 + 0.3 * (x < w / 2))[..., None], line]))
 
 
-cloth("Cloth", 512, 512, "#1c3d47", "#d9c9a3", radius=34, hem=22, seed=3)            # panels. Edge 64
+def logo():
+    """The logo for the night: the same letters, but the lilac of the old look is sewn over in teal, and all of it is coarse cloth.
+    The picture of the logo itself (UI/Logo.png) stays as it is: the website and the store page use it."""
+    im = bpy.data.images.load(os.path.join(ROOT, "game", "Assets", "_Rei", "UI", "Logo.png"))
+    im.colorspace_settings.name = "Non-Color"
+    w, h = im.size
+    a = np.array(im.pixels[:], dtype=np.float32).reshape(h, w, 4)[::-1]
+    bpy.data.images.remove(im)
+    rgb, alpha = a[..., :3], a[..., 3]
+    old = [hexa("#fbead6"), hexa("#c9b8f0"), hexa("#2a1a55")]   # cream letters, lilac sides, dark purple edge
+    new = [hexa("#f1e7d0"), hexa("#5f9199"), hexa("#0b2129")]   # ivory cloth, teal, the dark of the night
+    weight = np.stack([1 / (((rgb - o) ** 2).sum(-1) + 1e-4) ** 2 for o in old], -1)
+    weight /= weight.sum(-1, keepdims=True)
+    out = sum(weight[..., i:i + 1] * new[i] for i in range(3))
+    weave = load("hessian_380", "diff", (h, w))
+    out = out * (0.84 + 0.16 * weave.mean(axis=2, keepdims=True) / weave.mean())
+    save("Logo_Night", np.dstack([out, alpha]))
+
+
+logo()
+cloth("Cloth", 512, 512, "#14323c", "#d9c9a3", radius=34, hem=22, seed=3, light=0.8)            # panels. Edge 64
 cloth("Cloth_Dark", 512, 256, "#0f252d", "#8fa3ab", radius=26, hem=18, fray=3, seed=5)  # the plate of the lost night, the veil behind a menu. Edge 56
 cloth("Tag", 256, 128, "#cfc3a6", "#6b4630", radius=14, hem=11, fray=3, seed=7)         # small labels: a key, the clock. Edge 28
 cloth("Tag_Red", 256, 128, "#8a1f26", "#e6d9bd", radius=14, hem=11, fray=3, seed=9)     # the scarf: what matters most. Edge 28
 wood("Board", 512, 128, "#4a3528")                                                      # a button. Edge 40 at the sides, 30 above and below
-wood("Board_Lit", 512, 128, "#6b4c36", lit=1.0)                                         # the button you are on: a lantern shines on it
+wood("Board_Lit", 512, 128, "#4f392b", lit=0.62)                                         # the button you are on: a lantern shines on it
 wood("Plank", 256, 64, "#3d2d22", radius=10, nails=False, seed=4)                       # a language. Edge 20
-wood("Plank_Lit", 256, 64, "#6b4c36", radius=10, nails=False, lit=0.8, seed=4)
+wood("Plank_Lit", 256, 64, "#4a3528", radius=10, nails=False, lit=0.6, seed=4)
 lantern("Lantern_On", True)
 lantern("Lantern_Off", False)
 knob("Knob", False)

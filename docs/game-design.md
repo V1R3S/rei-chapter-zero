@@ -13,8 +13,8 @@ Khaled's own words from 2026-12-22. Every gate is judged against them. If a chan
 | His rule | How the game keeps it | Tested at |
 |---|---|---|
 | Fully 3D | Everything is a 3D model, also the hero and the giant. No flat sprites. | Gate 4 |
-| Distinctive stylized art direction | A purple night, orange only for home and the way out, one pale green light. Toy-like shapes with painted colors. | Gate 3 |
-| One immediately understandable objective | Get to the bus. Its warm orange windows shine far below you from the first second. | Gate 2 |
+| Distinctive stylized art direction | A rainy teal night, gold only for the goal and the way, one pale green light. Real worn materials on crooked toy shapes. | Gate 3 |
+| One immediately understandable objective | Get to the bus. A golden beam stands over it, and you see it from every open place. | Gate 2 |
 | Two or three interconnected mechanics | Three: the light in front, the thing behind, and how you move. You can watch only one danger at a time. | Gate 2 |
 | Satisfying movement | Run, throw yourself, glide. Tested alone in a grey room before anything else. | Gate 2 |
 | Three to five minutes of interesting gameplay | Five places of 35 to 45 seconds for a new player, then the bus. An estimate, not measured. | Gate 5 |
@@ -74,7 +74,7 @@ One map, always downhill. Every place has its own ground, its own things, and it
 | When | What happens |
 |---|---|
 | Before the click | The title over the living village and one button: “Click to start”. Browsers block sound, keys and catching the mouse until the first click. |
-| 0 to 4 s | Far below, the row of orange bus windows switches on and the bus honks. Then the light sweeps over a small empty hut, and its window dies. Now everybody knows where to go and what is dangerous, without a word. The hut is a ninth one and does not count. |
+| 0 to 4 s | Far below, the row of warm bus windows switches on under its golden beam and the bus honks. Then the light sweeps over a small empty hut, and its window dies. Now everybody knows where to go and what is dangerous, without a word. The hut is a ninth one and does not count. |
 | 4 s | You can move. Small key pictures in the lower left corner say how, and fade once you have used them. |
 | About 8 s | The first crossing. The light never reaches it, so nobody is caught in the first seconds. |
 | About 12 to 35 s | Real crossings from house to house. |
@@ -102,10 +102,10 @@ Starting values. Tune them in the settings asset while playing, then correct the
 |---|---|---|
 | Hero | 1 m tall, 0.7 m wide | Houses are 5 to 6 m, the lamp is 36 m above the ground where the giant sits |
 | Run | 6 m/s, full speed after 0.12 s, stops in 0.08 s |  |
-| Throw: a jump with a direction | 8.5 m/s forward, 1.8 m high, lands after 6.2 m. In the air you steer only a fifth as well. Pulling back lands it after 3.8 m | You throw your whole body. It is a decision, not a hop. After the landing you slide a little on your belly, but never into a hole deeper than 4 m |
+| Throw: a jump with a direction | 8.5 m/s forward, 1.35 m high after a crouch of 0.06 s, in the air for 0.73 s, lands after about 6 m on flat ground (computed). In the air you steer only a fifth as well. Pulling back lands it after 3.8 m | You throw your whole body. It is a decision, not a hop. After the landing you slide a little on your belly, but never into a hole deeper than 4 m |
 | Getting up | 0.35 s on the belly, slides 1.5 m. No jump until you stand. A press in that time is remembered | Without it, jumping would always beat running. Throw after throw is about 7.3 m/s, so good players get a little more speed |
-| Jump without a direction | Straight up, 1.8 m | For ledges |
-| Limits for building | Gaps up to 5 m are easy, 6 m is hard, from 7.5 m on impossible. Ledges up to 1.4 m are easy, from 2.3 m on impossible | Measured: 6.75 m and 2.1 m are the most |
+| Jump without a direction | Straight up, 1.35 m. A short press gives 78% of it | For ledges. Lower and softer since Midnight Rain: Khaled asked for it |
+| Limits for building | Ledges up to 1.0 m are easy, from 1.3 m on impossible. Gaps up to 4.5 m are easy, more than 5.5 m is hard | Measured with the new jump: steps of 1.0 m and a throw of 5.1 m that ends 1.0 m higher work every time, 1.28 m up over 4.6 m does not |
 | Forgiveness | A jump still works 0.10 s after the edge, and a press 0.12 s too early counts | Players never notice it. They only feel good |
 | Glide | Falls 1.6 m/s, flies 8 m/s | 5 m forward for every metre down |
 | Warm air | Columns with 2.5 m radius, lift you at 7 m/s | You need them in the gorge |
@@ -147,7 +147,7 @@ Metres. x is right, y is up, z is forward, always towards the giant and the bus.
 - **Keep the view to the bus free.** You see its windows from the first second, exactly through the first street. So near x 0 nothing in the later places may be higher than `64 - 0.12 × (z + 9)`: 49 at z 114, 39 at z 194, 25 at z 314, 14 at z 404. Higher things stand left of x -4. That is why the lamp stands on the right.
 - **Distances between two hiding places:** 8 to 20 m. Only the broken bridge is longer: 24 m.
 - **Two ways through every place:** a safe one on the ground and a fast one higher up. This makes the places rich without a new rule or a new key.
-- **A small sign with a bus, lit in orange,** shows the way in every place.
+- **A small sign with a bus, lit in gold,** shows the way in every place.
 - **The exact place of every cube** is set while building, one place at a time, and tested by playing it.
 
 ## Where the light looks
@@ -178,7 +178,7 @@ Behind and a little above the hero. Without the mouse it looks towards the giant
 | From the bridge to the gate | 9 m | 3.3 m | 3.4° up, so the lamp stays in the picture | 51° |
 | Gorge | 9.5 m | 3.5 m | 1.5° down | 47° |
 | Cave | 8 m | 2.7 m | 3° up | 58° |
-| Gliding | 20% further | 20% higher | tilts 3° in turns | 5° wider |
+| Gliding | 10% further | 10% higher | tilts 3° in turns | the same: the lens never changes for a jump, a glide or a landing |
 | With the mouse | the same | the same | 15° up, 10° down, all the way around, 0.22 s behind the hand | the same |
 
 The narrow lens has a price: in the gorge and on the road you do not always see the lamp. The beam and its spot on the ground stay visible. Watch in the test with players if they understand where the light comes from.

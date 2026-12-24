@@ -34,7 +34,7 @@ Material:
     - _GlowTaken: 1
     - _Gone: 0
     - _Lift: 0.16
-    - _Mat: 18
+    - _Mat: 6
     - _Moss: 0
     - _Painted: 1
     - _Rest: 1
@@ -43,7 +43,7 @@ Material:
     - _Slabs: 0
     - _SrcBlend: 1
     - _Stamp: 0
-    - _Wet: 0.7
+    - _Wet: 0.2
     - _Wind: 0
     - _WorldPattern: 0
     m_Colors:

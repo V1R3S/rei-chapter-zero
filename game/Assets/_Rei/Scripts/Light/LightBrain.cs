@@ -21,7 +21,7 @@ namespace Rei
         const float FirstStep = 1f; // metres. Before you have moved that far it does not see you: at the start of a place and after every catch you may look around
         const float PassesNear = 9f, LearnedAfter = 0.7f, FirstPart = 41f; // metres from the edge of the light, seconds, metres along the street
         const float LampWide = 0.42f; // width of the beam at the lamp, as a part of its width on the ground
-        const float HazeAtLamp = 0.48f, HazeAtEnd = 0.15f; // how bright the beam is in the air
+        const float HazeAtLamp = 0.4f, HazeAtEnd = 0.12f; // how bright the beam is in the air
         const float HazeIndoors = 0.3f; // under a roof you look out into the beam, you are not in it
         const int Feelers = 6; // rays that ask where the beam ends
         const float HazeAround = 0.4f; // when the camera is in the beam itself: you still see the place

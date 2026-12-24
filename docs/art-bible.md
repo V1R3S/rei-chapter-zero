@@ -15,7 +15,7 @@ Every choice needs a "because". The reason helps more than the rule when a new s
 - **Camera:** Behind and a little above the hero, with a narrow lens, slow and heavy like in a film. The mouse turns it all the way around, because looking back is part of the game. The lens never pumps when you jump, glide or land
 - **Movement:** A cloth toy with weight: clear steps, a body that leans, ears, scarf, key and tail that are always a little late, because that gives a small shape a character
 - **Sound:** Rain, soft cloth steps on wet stone, small sounds and one deep danger sound, never arcade beeps. The rain is never louder than the follower's steps or the warning of the light
-- **Text:** Fine and old, like a label sewn into a toy: Cormorant Garamond for Latin, Noto Naskh Arabic, Noto Serif SC. The logo keeps its own fat round letters. All under the Open Font License
+- **Text:** Round and friendly, like the letters on a toy box: Baloo Bhaijaan 2 for Latin and Arabic, ZCOOL KuaiLe for Chinese, both under the Open Font License. The logo keeps its own fat round letters. A finer type (Cormorant Garamond, Noto Naskh Arabic, Noto Serif SC) is an open proposal: it was not built
 - **Where the eye goes first in a normal frame:** The hero, then the danger, then the gold
 
 ## Colors are words

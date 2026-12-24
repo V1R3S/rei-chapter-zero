@@ -10,7 +10,7 @@ New on 2026-12-24 for the game as it is now. Not filmed yet. The music is in the
 |---|---|---|
 | 0 to 6 s | The village at night, all windows lit. Far below, the bus switches on its light | Gameplay |
 | 6 to 16 s | The green light comes down the street. The rabbit waits behind the logs, runs, is seen. Red. A window goes dark | Gameplay |
-| 16 to 20 s | White lines on violet: a hand puts a toy rabbit on a stair and does not come back | Concept |
+| 16 to 20 s | White lines on dark teal: a hand puts a toy rabbit on a stair and does not come back | Concept |
 | 20 to 34 s | The field: the feather, the first glide, the scarecrows. One of them was not there before | Gameplay |
 | 34 to 40 s | The gorge from above, the stone hand, a long glide without a cut | Gameplay |
 | 40 to 50 s | The cave. The rabbit looks back: nothing. Looks back again: it stands right there. All sound stops | Gameplay |

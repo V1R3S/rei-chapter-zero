@@ -13,6 +13,8 @@ Written by Claude on 2026-12-24 from Khaled's own words, pictures and picks. Eve
 
 ## The look
 
+**On 2026-12-24 Khaled replaced this look by Midnight Rain** (the order in `builds/next-level/PROMPT.md`, written down in `docs/art-bible.md`): a rainy dark teal night, real worn materials on crooked toy shapes, gold for the goal, pale green and red for the giant, ivory cloth for the rabbit. The newer one wins: the colors in the points below (violet, lilac, plum, orange) describe the old target and are kept only as history. The shapes and the feeling still hold.
+
 - **"Colorful and simple"** wins "by a huge margin". Not grey, not muddy, not photo-real. (R)
 - The target is `concept-view`: blue-violet sky, violet ground, lilac walls, plum roofs, teal pines, orange windows, one pale green beam with a clear edge and a clear spot. (C)
 - **Shapes:** chunky, soft edges, a little crooked. Roofs hang low and bend. Beams, stones and window frames are thick. (C)

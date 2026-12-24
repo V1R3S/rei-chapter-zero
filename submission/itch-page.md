@@ -10,7 +10,7 @@ Build it at gate 7. The first reviewers judge only the build.
 
 **Button:** Wake up
 
-**First sentence:** Run down a mountain at night, hide from a light that must not see you, and turn around in time for the thing that only moves when you look away.
+**First sentence:** Run down a mountain on a rainy night, hide from a light that must not see you, and turn around in time for the thing that only moves when you look away.
 
 **Three lines:**
 
@@ -29,7 +29,7 @@ Build it at gate 7. The first reviewers judge only the build.
 - "It always sees me." It cannot see through anything. Watch where the light goes, then run behind it.
 - "I stood in the grass and it still found me." You did not stand. You wiggled.
 - "It was right behind me!" It was. Look back more often.
-- "Where do I go?" Down. Follow the little orange buses.
+- "Where do I go?" Down. Follow the little golden buses, and the golden beam that stands over the last one.
 
 **Keys:** WASD or arrow keys to run, Space to throw yourself, hold Space in the air to glide, mouse to look around, Esc to pause.
 
