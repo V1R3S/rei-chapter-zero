@@ -29,7 +29,7 @@ public static partial class Map
     // Over the roofs, the water channel and the tree house. Nearly always in the light.
     public static readonly P[] FastWay =
     {
-        new P(0, 1), new P(-3.4f, -1.9f), new P(-7.4f, -1.5f), new P(-8.6f, -0.5f, 0, 'j'), new P(-10.2f, -0.6f, 0, 'j'), new P(-10.4f, 1.0f, 0, 'j'), new P(-10.4f, 6f, 0, 'j'),
+        new P(0, 1), new P(-3.4f, -1.9f), new P(-7.4f, -1.5f), new P(-8.6f, -0.5f, 0, 'j'), new P(-10.2f, -0.6f, 0, 'j'), new P(-10.4f, 1.0f, 0, 'j'), new P(-10.4f, 6f, 0, 'j'), new P(-10.4f, 6.2f, 0, 'j'),
         On("House 1", 2.7f, -4.0f, 'j'), On("House 1", 1.2f, 0f), On("House 1", 1.2f, 4.2f, 'w', "roof-house-1"), new P(-11f, 23.4f, 0, 'j'), new P(-11f, 32.6f), new P(-11.4f, 38.6f, 0, 'j'), new P(-10.8f, 41.7f),
         new P(-11.4f, 47.9f, 0, 'j'), new P(-11.5f, 51.3f, 0, 'w', "tree-house"), new P(-12f, 56.2f, 0, 'j'), new P(-12f, 61.1f, 0, 'w', "channel-end"), new P(-12f, 67.6f, 0, 'j'), new P(-12f, 71.4f), On("House 5", 2.6f, -0.6f, 'j'), On("House 5", 1f, 0f), On("House 5", 1f, 4.7f),
         On("House 7", 0f, -3.2f, 'j'), On("House 7", 0f, 0f), On("House 7", 0.2f, 3.6f, 'w', "roof-house-7"), new P(-18.4f, 99f, 0, 'j'), new P(-17.4f, 100.4f), new P(-14.6f, 102.4f, 0, 'j'), new P(-12f, 104.8f), new P(-12f, 111.6f)
@@ -159,6 +159,8 @@ public static partial class Map
         B("Old wall left", b, -15.5f, -8.3f, 57, 62.6f, 0.3f, 1.7f, "Grey_Stone", Cover);
         HayBale("Hay bale, way up to the roofs", -10.2f, 60f, -0.6f, 1.6f, 6f); HayBale("Hay bale, way up to the roofs", -8.6f, 60f, -0.5f, 0.8f, -20f);
         var barn = Quaternion.Euler(-2f, 3f, 0f); var bp = new Vector3(-10.4f, 61.56f, 6f); Box("Hay barn", b, bp, new Vector3(4.6f, 4.12f, 2.8f), "Grey_Wood", Cover, barn);
+        // The softer jump is 1.35 m high: from the barn to the first roof it was 1.28 m up and 4.6 m far. Somebody has stored a layer of hay on the barn: one more step, with room for a run-up.
+        var hayAt = bp + barn * new Vector3(0f, 2.06f + 0.25f, 0.5f); Hide(Box("Hay on the barn", b, hayAt, new Vector3(2.4f, 0.5f, 1.7f), "Grey_Hay", Cover, barn)); Put("Hay_Bale_a", art, hayAt - barn * Vector3.up * 0.25f, barn, new Vector3(2.4f, 0.5f, 1.7f));
         HideAll(b); Put("Stone_Gate", art, new Vector3(0f, 60f, 0f)); Put("Hay_Barn", art, bp, barn, Vector3.one);
         Pot(-5.4f, 60f, 2.6f); Pot(5.5f, 60f, 2.6f); Sign("Bus sign at the gate", 3.9f, 60f, 4.6f, -8f); Barrel("Barrel at the gate", -13.8f, 60f, -0.6f);
         // The road once went on to the summit. A rock fall has buried it, so there is only one way: down.
