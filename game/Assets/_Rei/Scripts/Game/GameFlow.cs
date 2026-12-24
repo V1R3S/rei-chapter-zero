@@ -148,7 +148,8 @@ namespace Rei
         {
             hasNoticed = true;
             Noticing?.Invoke(true);
-            hero.enabled = look.enabled = false;
+            hero.enabled = false;
+            look.IsHeld = true; // not switched off: that would free the mouse, and a free mouse pauses the game
             giantsLight.IsHeld = true;
             bool wasHarmless = follower.IsHarmless;
             follower.IsHarmless = true;
@@ -161,7 +162,8 @@ namespace Rei
             look.Face(from);
             follower.IsHarmless = wasHarmless;
             giantsLight.IsHeld = false;
-            Hands(true);
+            hero.enabled = true;
+            look.IsHeld = false;
             Noticing?.Invoke(false);
         }
 
@@ -178,6 +180,7 @@ namespace Rei
         {
             StopAllCoroutines();
             Noticing?.Invoke(false);
+            look.IsHeld = false;
             giantsLight.IsHeld = false;
             isFalling = false;
             SetPaused(false);
@@ -292,12 +295,14 @@ namespace Rei
                 // It came from behind: the view swings round to it, so you see what has caught you (Khaled). A quarter of a second, still under two in all.
                 Vector3 to = follower.transform.position - hero.transform.position;
                 float from = look.Turn.x, towards = Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg;
+                look.IsHeld = true;
                 for (float t = 0f; t < TurnToIt; t += Time.deltaTime) { look.Face(Mathf.LerpAngle(from, towards, Mathf.SmoothStep(0f, 1f, t / TurnToIt))); yield return null; }
                 look.Face(towards);
             }
             yield return new WaitForSeconds(Freeze);
             yield return veil.Fade(1f, FadeOut);
             hero.Teleport(safePlace.Point);
+            look.IsHeld = false;
             look.Face(safePlace.Yaw);
             run.Catch(hero.transform.position, by);
             if (run.Lights == 0)

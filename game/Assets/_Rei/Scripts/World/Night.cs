@@ -59,6 +59,13 @@ namespace Rei
         /// <summary>1: everything. 0: the simple picture for a weak graphics card. Quality.cs chooses.</summary>
         public static float Detail { get; set; } = 1f;
 
+        /// <summary>0 to 1: a storm of sand (stage 2). The thin mist gets thick and comes close, until you see only a few metres.</summary>
+        public static float Storm { get; set; }
+        float stormWas;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Calm() => Storm = 0f;
+
         void OnEnable() => Tell();
         void OnValidate() => Tell();
 
@@ -74,6 +81,13 @@ namespace Rei
             if (hero.w < 0.5f && eye) hero = eye.transform.position;
             Shader.SetGlobalVector(HeroAt, hero);
             Shader.SetGlobalVector(Rain, new Vector4(wet, puddles, rings, Detail));
+            if (Storm > 0f || stormWas > 0f)
+            {
+                Color thin = mistThin.linear; thin.a = mistThick * (1f + Storm * 26f);
+                Shader.SetGlobalColor(MistThin, thin);
+                Shader.SetGlobalVector(MistWind, new Vector4(wind.x, wind.y, Mathf.Lerp(mistFrom, 0.6f, Storm), Mathf.Lerp(mistMost, 0.985f, Storm)));
+                stormWas = Storm;
+            }
         }
 
         public void Tell()

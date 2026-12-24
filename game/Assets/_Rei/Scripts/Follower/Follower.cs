@@ -40,6 +40,8 @@ namespace Rei
         public bool HasBody => gone < 1f;
         /// <summary>For tests: it cannot catch anybody.</summary>
         public bool IsHarmless { get; set; }
+        /// <summary>Nobody can see it right now, whatever the camera does: a storm of sand lies between you (stage 2). So it walks.</summary>
+        public bool IsHidden { get; set; }
         public bool IsHeld { get; set; }
         public bool NeedsHelp { set => Mind.Help = value ? settings.helpSpeed : 1f; }
 
@@ -182,7 +184,7 @@ namespace Rei
         void LateUpdate()
         {
             if (Time.deltaTime <= 0f) return;
-            if (isStatue) IsSeen = CanSee(transform.position) && InFront(transform.position);
+            if (isStatue) IsSeen = !IsHidden && CanSee(transform.position) && InFront(transform.position);
             else if (!IsHeld) Walk();
             Fade();
         }
@@ -193,7 +195,7 @@ namespace Rei
             if ((hero.transform.position - restsFor).sqrMagnitude > FirstStep * FirstStep) isResting = false;
             Vector3 at = look.gameObject.activeSelf ? transform.position : Mind.Position;
             bool inPicture = CanSee(at);
-            IsSeen = inPicture && InFront(at);
+            IsSeen = inPicture && InFront(at) && !IsHidden;
             if (!inPicture) gone = 1f;
             // It must never pop up in the picture, not even behind the hero.
             Mind.Step(isResting ? 0f : Time.deltaTime, Mind.State == FollowerState.Hidden ? inPicture : IsSeen, hero.transform.position);

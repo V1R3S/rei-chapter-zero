@@ -110,6 +110,8 @@ Shader "Rei/World"
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
+            // Only where a sun or moon throws shadows of its own (stage 2, a low sun). The night of stage 1 has none: there this costs nothing.
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #define _ADDITIONAL_LIGHTS
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Fog.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
@@ -303,8 +305,14 @@ Shader "Rei/World"
                 albedo *= shaded;
 
                 // ---- the night: a little light from everywhere and a weak moon
-                Light moon = GetMainLight();
-                half facing = saturate(dot(normal, moon.direction) * 0.7 + 0.3);
+                #if defined(_MAIN_LIGHT_SHADOWS) || defined(_MAIN_LIGHT_SHADOWS_CASCADE)
+                    Light moon = GetMainLight(TransformWorldToShadowCoord(input.positionWS));
+                    // A side turned away from the sun is dark anyway: there the shadow map would only draw saw teeth.
+                    half facing = saturate(dot(normal, moon.direction) * 0.7 + 0.3) * lerp(1.0, moon.shadowAttenuation, smoothstep(0.0, 0.25, dot(flat, moon.direction)));
+                #else
+                    Light moon = GetMainLight();
+                    half facing = saturate(dot(normal, moon.direction) * 0.7 + 0.3);
+                #endif
                 half3 around = normal.y > 0.0 ? lerp(unity_AmbientEquator.rgb, unity_AmbientSky.rgb, normal.y) : lerp(unity_AmbientEquator.rgb, unity_AmbientGround.rgb, -normal.y);
                 half outside = 1.0 - 0.82 * _ReiInside; // in the mountain only what glows gives light
                 half3 color = albedo * (around + moon.color * facing * facing) * outside;

@@ -44,6 +44,11 @@ namespace Rei
         readonly Dictionary<string, Loop> loops = new Dictionary<string, Loop>();
         readonly HashSet<string> near = new HashSet<string>();
         Loop cloud, rain, roofRain;
+
+        /// <summary>A world without rain (stage 2, the desert): the rain is silent there.</summary>
+        public static bool IsDry { get; set; }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Wet() => IsDry = false;
         float clock, stood, nextOther, nextBreath, nextDrop, tidyAt = -1f;
         bool isRunning, isQuiet;
 
@@ -137,8 +142,8 @@ namespace Rei
                 loops[here.air].Volume = isInCloud ? 0.25f : 1f;
                 // The rain: outside it hisses, under a roof it drums, deep in the mountain it is gone.
                 float open = isEnd ? 1f : 1f - Shader.GetGlobalFloat(Inside), roof = isEnd ? 0f : Roof.Over(hero.transform.position, out _);
-                rain.Volume = open * Mathf.Lerp(1f, UnderRoof, roof) * (isInCloud ? 0.5f : 1f);
-                roofRain.Volume = open * roof;
+                rain.Volume = IsDry ? 0f : open * Mathf.Lerp(1f, UnderRoof, roof) * (isInCloud ? 0.5f : 1f);
+                roofRain.Volume = IsDry ? 0f : open * roof;
                 if (isInCloud) cloud.Volume = 1f;
                 if (!isEnd)
                     foreach (var (name, volume) in here.music)

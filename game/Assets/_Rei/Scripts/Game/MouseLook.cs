@@ -17,6 +17,10 @@ namespace Rei
         /// <summary>Degrees: x to the right, y down. 0 looks towards the giant.</summary>
         public Vector2 Turn => new Vector2(turn.x + 180f * Mathf.SmoothStep(0f, 1f, back), turn.y);
 
+        /// <summary>The game turns the view itself for a moment (it shows what follows you, or what has caught you): the mouse is not read,
+        /// but it stays caught. Switching this script off instead would set the mouse free, and the game takes a free mouse for "pause".</summary>
+        public bool IsHeld { get; set; }
+
         /// <summary>True while the player holds the key that looks behind.</summary>
         public bool LooksBack => back > 0.5f;
 
@@ -55,6 +59,7 @@ namespace Rei
             // A click catches the mouse, or it would hit the edge of the screen before you have turned around.
             if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) Cursor.lockState = CursorLockMode.Locked;
 
+            if (IsHeld) { back = 0f; return; }
             // Measured against the height of the picture, so a big screen turns as far as a small one.
             Vector2 mouse = look.ReadValue<Vector2>() * (settings.lookSpeed * Options.MouseSpeed / Screen.height);
             goal.x += mouse.x;
