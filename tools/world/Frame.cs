@@ -28,6 +28,9 @@ public static partial class Map
         Loose(Put("Giant", giant, Vector3.zero));
         // Head and lamp turn together around the lamp, so the light always comes from the same point.
         var head = T("Head of the giant", giant, new Vector3(-2f, 96f, 0f)); giant.Find("Giant/Head").SetParent(head, true);
+        // The fingers belong to their hands, the two lids to the head (GiantLife.cs moves them).
+        var stone = giant.Find("Giant"); foreach (int side in new[] { 1, 2 }) for (int i = 1; i <= 3; i++) stone.Find($"Finger_{side}{i}").SetParent(stone.Find("Arm_" + side), true);
+        stone.Find("Lid_Up").SetParent(head, true); stone.Find("Lid_Down").SetParent(head, true);
         Loose(Cyl("Lamp", head, new Vector3(0f, 0f, 0.6f), 3.6f, 1f, 24, "Grey_Pale", NoCollider, Quaternion.Euler(90f, 0f, 0f)).transform);
 
         // What lies below and around. No colliders: nobody gets there yet.

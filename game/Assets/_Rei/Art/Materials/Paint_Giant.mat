@@ -33,13 +33,13 @@ Material:
     m_Floats:
     - _Bump: 1
     - _DstBlend: 0
-    - _Fog: 0.42
+    - _Fog: 0.34
     - _GlowPower: 1.25
     - _GlowTaken: 1
     - _Gone: 0
-    - _Lift: 0
+    - _Lift: 0.3
     - _Mat: 18
-    - _Moss: 0.5
+    - _Moss: 1
     - _Painted: 1
     - _PatternSize: 30
     - _PatternStrength: 0.05

@@ -255,6 +255,9 @@ def Giant():
         boulder(m, 13 + k, (s * 16.2, 47.2, -8.2), (19, 10.5, 21), (9, s * 3, 0), 7, (0.66, 0.82))  # foot
         for i, (x, w, z, tall) in enumerate(((8.9, 4.9, -18.6, 7.2), (13.7, 4.3, -20.0, 6.7), (18.1, 4.0, -19.7, 6.2), (22.2, 3.7, -18.0, 5.7))):
             boulder(m, 20 + i + k, (s * x, 42.4 + tall / 2, z), (w, tall, 7.4), (4, s * (i - 1.5) * -5, 0), 7, (0.74, 0.88), soft=0.36)
+        # Shoulder, arm and hand are a part of their own: the giant shifts its weight (GiantLife.cs). Every finger is one too.
+        arm = "Arm_1" if s < 0 else "Arm_2"
+        m.part(arm, (s * 19.0, 88.0, 20.0))
         boulder(m, 14 + k, (s * 20.6, 85.0, 18.5), (20, 16, 21), (0, s * 12, s * -17), 9, (0.66, 0.84))  # shoulder
         boulder(m, 15 + k, (s * 26.0, 76.6, 13.5), (13.5, 17, 15), (-14, 0, s * 9), 8, (0.68, 0.86))  # upper arm
         boulder(m, 16 + k, (s * 23.2, 71.6, 3.8), (13.5, 12, 17), (8, s * -32, s * 5), 8, (0.68, 0.86))  # lower arm
@@ -262,8 +265,11 @@ def Giant():
         boulder(m, 17 + k, (s * 16.6, 72.4, -7.6), (17.5, 8.4, 13.5), (17, s * -8, s * -3), 7, (0.72, 0.88), keep=((1, -1),))
         for i, (x, long, w) in enumerate(((10.9, 9.6, 4.7), (16.0, 10.8, 4.9), (21.0, 9.4, 4.5))):
             lean = (-6 if s > 0 else 9) + i * 2
+            m.part(f"Finger_{1 if s < 0 else 2}{i + 1}", (s * x, 71.8, -13.0))
             boulder(m, 30 + i + k, (s * x, 70.4 - long / 2 + 1.6, -14.6 + 0.5 * i + (0.6 if s < 0 else 0)), (w, long, 5.0), (lean, s * (i - 1) * -5, s * (i - 1) * 3), 7, (0.76, 0.90), soft=0.36)
+        m.part(arm)
         boulder(m, 34 + k, (s * 7.6, 69.6, -8.2), (4.6, 7.8, 6.4), (-12, s * 12, s * 16), 7, (0.74, 0.88), soft=0.36)  # thumb
+        m.part("Giant")
     # The collar in which the head turns
     m.lathe((-1.9, 87.6, 11.5), [(8.4, -4.0), (10.2, -3.4), (10.6, 0.0), (10.0, 0.9), (8.2, 1.0), (7.6, 0.0)], mix(GIANT, GIANT2, 0.35), sides=22, bevel=0, smooth=False, vary=0)
     # What it sits on: a heap of rock that goes down into the clouds. On the road it is under the ground
@@ -275,8 +281,10 @@ def Giant():
         m.pop()
     # Grass and trees have come while it sat still. Nobody knows for how long
     for x, z, wide, pines, turned in ((21.6, 17.0, 5.4, ((0.35, 0.1, 5.4), (-0.4, -0.25, 4.2), (0.1, 0.55, 3.4)), 0), (-23.0, 16.0, 4.4, ((-0.2, 0.0, 5.2), (0.45, -0.3, 3.4)), 40)):
+        m.part("Arm_2" if x > 0 else "Arm_1")  # the trees stand on its shoulders and move with them
         p = m.skin((x, 120, z), (0, -1, 0), 90.0)[0]
         ledge(m, (p[0], p[1] - 0.2, p[2]), wide, pines, turned)
+        m.part("Giant")
     p = m.skin((70, 58.0, -4.5), (-1, 0, 0), 90.0)[0]
     ledge(m, (p[0] - 1.6, p[1], p[2]), 4.6, ((0.35, -0.2, 5.2), (0.45, 0.45, 3.2)))
 
@@ -309,6 +317,17 @@ def Giant():
     whole.free()
     m.ball(tuple(middle), (10.4, 10.6, 8.2), DEEP, detail=2, vary=0)
     m.lathe((-2, 96, 0), [(8.0, -2.6), (8.1, -0.2), (7.5, 0.5), (5.9, 0.9), (5.0, 0.7), (4.2, 0.1), (3.76, -0.6), (3.72, -2.0)], mix(GIANT, GIANT2, 0.75), sides=28, rot=(-90, 0, 0), smooth=True, vary=0, tone=lambda p, n: DEEP if p.z > 1.9 else None)
+    # Two lids of stone slide in the ring, from above and from below: the lamp opens and narrows like an eye (GiantLife.cs).
+    # Open they are hidden in the stone of the ring. (0, 0, 0) of each is the middle of the lamp.
+    for name, side in (("Lid_Up", 1), ("Lid_Down", -1)):
+        m.part(name, (-2, 96, 0))
+        arc = [(-2 + math.cos(a) * 3.74, 96 + side * math.sin(a) * 3.74) for a in [math.pi * i / 12 for i in range(13)]]
+        verts = [(x, y, 0.02) for x, y in arc] + [(x, y, 0.5) for x, y in arc]
+        n = len(arc)
+        faces = [tuple(range(n))[::side], tuple(range(n, 2 * n))[::-side]] + [((i, (i + 1) % n, n + (i + 1) % n, n + i))[::side] for i in range(n)]
+        m.add(verts, faces, DEEP, vary=0, mat="rock")
+        m.box((-2, 96 + side * 0.16, 0.0), (7.3, 0.32, 0.5), mix(GIANT, GIANT2, 0.6), bevel=0.08, crooked=0.03, mat="rock")  # its worn edge
+    m.part("Head")
     # The head turns: a shadow of the shoulders painted on it would turn with it, so it only gets its own
     face_part = m.parts["Head"]
     clean, every = face_part["bm"].copy(), m.parts

@@ -178,7 +178,7 @@ public static partial class Map
         Get<UniversalAdditionalLightData>(spot.gameObject);
         var brain = Get<LightBrain>(light.gameObject);
         Give(Asset<LightSettings>("LightSettings"), ("searching", Hex("#7dffb0")), ("seeing", Hex("#ff3b3b"))); // a color is a word: pale green searches, red has seen you
-        Set(brain, ("hero", hero), ("settings", Asset<LightSettings>("LightSettings")), ("path", village.GetComponent<LightPath>()), ("giant", giant), ("lamp", lamp), ("spot", spot), ("glass", LampGlass()), ("head", face));
+        Set(brain, ("hero", hero), ("settings", Asset<LightSettings>("LightSettings")), ("path", village.GetComponent<LightPath>()), ("giant", giant), ("lamp", lamp), ("spot", spot), ("glass", LampGlass()), ("head", face)); GiantAlive(giant, face, brain);
 
         var follower = MakeFollower(hero);
 

@@ -117,3 +117,15 @@ public static partial class Map
         EditorSceneManager.MarkSceneDirty(world.gameObject.scene); return $"effects made: {windows} window lights, {fires} chimneys, {columns} columns of warm air";
     }
 }
+
+// The giant is alive: GiantLife.cs gets its head, lids, arms and fingers, and stone dust that falls when it moves with a start.
+public static partial class Map
+{
+    static void GiantAlive(Transform giant, Transform head, LightBrain brain)
+    {
+        var stone = giant.Find("Giant"); var old = giant.GetComponent<GiantLife>(); if (old) UnityEngine.Object.DestroyImmediate(old); var life = giant.gameObject.AddComponent<GiantLife>();
+        Transform[] arms = { stone.Find("Arm_1"), stone.Find("Arm_2") }; var fingers = new List<Transform>(); foreach (var arm in arms) for (int i = 1; i <= 3; i++) fingers.Add(arm.Find($"Finger_{arm.name[4]}{i}"));
+        var fade = Curve(0f, 0.3f, 0.2f, 1f, 1f, 0.6f); var dust = Particles("Stone dust", giant, Vector3.zero, "Air_Puff", false, 120, 0f, new Vector2(2.5f, 4f), new Vector2(1.5f, 3f), "#8fa3ab", fade); var fall = dust.main; fall.gravityModifier = 0.5f; fall.simulationSpace = ParticleSystemSimulationSpace.World; Fade(dust, 0.3f);
+        Set(life, ("brain", brain), ("head", head), ("lidUp", head.Find("Lid_Up")), ("lidDown", head.Find("Lid_Down")), ("dust", dust)); SetList(life, "arms", arms); SetList(life, "fingers", fingers.ToArray()); SetList(life, "dustFrom", new[] { head, arms[0], arms[1], fingers[1], fingers[4] });
+    }
+}

@@ -14,7 +14,7 @@ public static partial class Player
     {
         string[] w = (otherWay ?? "run").Split(' '); string kind = w[0], view = w.Length > 2 ? w[2] : w.Length > 1 && !char.IsDigit(w[1][0]) ? w[1] : "side"; int act = w.Length > 1 && char.IsDigit(w[1][0]) ? int.Parse(w[1]) : -1;
         yield return ToStart(); yield return Wait(3.3f); UnityEngine.Object.FindAnyObjectByType<LightBrain>().IsBlind = true;
-        var look = UnityEngine.Object.FindAnyObjectByType<HeroLook>(); var rig = look.GetComponentInChildren<ToyRig>(); const int Size = 380; int Cols = (otherWay ?? "").StartsWith("window") ? 10 : 6;
+        var look = UnityEngine.Object.FindAnyObjectByType<HeroLook>(); var rig = look.GetComponentInChildren<ToyRig>(); const int Size = 380; int Cols = (otherWay ?? "").StartsWith("window") || (otherWay ?? "").StartsWith("giant") ? 8 : 6;
         var go = new GameObject("Toy film") { hideFlags = HideFlags.HideAndDontSave }; var cam = go.AddComponent<Camera>(); cam.CopyFrom(Camera.main); cam.enabled = false; cam.fieldOfView = 17f; cam.nearClipPlane = 0.1f; var rt = new RenderTexture(Size, Size, 24, RenderTextureFormat.ARGB32); cam.targetTexture = rt;
         go.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().renderPostProcessing = true; var tiles = new List<Color32[]>();
         Vector3 from = view == "back" ? new Vector3(0.5f, 0.9f, -3.6f) : view == "front" ? new Vector3(-0.5f, 0.8f, 3.6f) : view == "top" ? new Vector3(0f, 4.2f, -0.4f) : new Vector3(3.7f, 0.7f, 0.3f);
@@ -33,7 +33,20 @@ public static partial class Player
                 var old = RenderTexture.active; RenderTexture.active = rt; var tex = new Texture2D(Size, Size, TextureFormat.RGB24, false); tex.ReadPixels(new Rect(0, 0, Size, Size), 0, 0); RenderTexture.active = old; tiles.Add(tex.GetPixels32()); UnityEngine.Object.Destroy(tex);
             }
         }
-        if (kind == "window")
+        if (kind == "giant")
+        {
+            // "toy giant": the giant for 24 seconds through a long lens, two pictures a second, while the rabbit runs into the open and gets seen.
+            var brain = UnityEngine.Object.FindAnyObjectByType<LightBrain>(); brain.IsBlind = false; cam.fieldOfView = 15f; cam.farClipPlane = 1500f; int n = Mathf.RoundToInt(24f * fps); stick = Vector2.up;
+            for (int i = 0; i < n; i++)
+            {
+                yield return null; if (i == 240) stick = Vector2.zero; if (i == 600) stick = Vector2.up; if (i % 30 != 0) continue;
+                go.transform.position = Pos + Vector3.up * 5f; go.transform.LookAt(brain.Lamp + Vector3.down * 9f); cam.Render();
+                var old = RenderTexture.active; RenderTexture.active = rt; var tex = new Texture2D(Size, Size, TextureFormat.RGB24, false); tex.ReadPixels(new Rect(0, 0, Size, Size), 0, 0); RenderTexture.active = old; tiles.Add(tex.GetPixels32()); UnityEngine.Object.Destroy(tex);
+                log.AppendLine($"   {i / 60f:0.0} s: light {brain.State}");
+            }
+            stick = Vector2.zero;
+        }
+        else if (kind == "window")
         {
             // "toy window 3": the shadow play in the window of house 3, half a minute, two pictures a second. The rabbit stands in front of it.
             var who = GameObject.Find("World").transform.Find("Village lights/House " + Mathf.Max(act, 1)).GetComponentInChildren<Dweller>(true); Vector3 out_ = -who.transform.forward, at = who.transform.position;

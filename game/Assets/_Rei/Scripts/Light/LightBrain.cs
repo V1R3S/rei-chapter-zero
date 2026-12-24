@@ -55,6 +55,11 @@ namespace Rei
         public bool IsNew { set { isNew = value; hiddenFor = 0f; Mind.Patience = value ? FirstPatience : path.patience; if (value) Mind.StartFar(hero.transform.position); } }
         public bool NeedsHelp { set => Mind.Help = value ? settings.helpSpeed : 1f; }
 
+        /// <summary>Where the head should look. GiantLife brings it there slowly: stone is heavy.</summary>
+        public Quaternion HeadWants { get; private set; } = Quaternion.identity;
+        bool hasLife;
+        void Start() => hasLife = giant && giant.GetComponent<GiantLife>();
+
         public event Action<LightState> Changed;
         public event Action CaughtHero;
 
@@ -247,7 +252,8 @@ namespace Rei
             if (glass) glass.SetPropertyBlock(block);
 
             // The head looks straight out of the mountain (-z) when it is not turned. It follows the light only a part of the way.
-            if (head) head.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(Vector3.back, way), HeadTurn);
+            HeadWants = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(Vector3.back, way), HeadTurn);
+            if (head && !hasLife) head.rotation = HeadWants; // GiantLife turns it with weight
         }
 
         // The beam in the air: a cone that is already a little wide at the lamp and ends where the light hits something.
