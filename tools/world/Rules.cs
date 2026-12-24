@@ -66,7 +66,7 @@ public static partial class Map
             if (place.number == 3) FeatherRules(place.transform, hero, flow);
             if (place.number == 5) Box("Orange line under the door", exit, new Vector3(0f, 0.05f, -0.2f), new Vector3(wide - 0.3f, 0.07f, 0.06f), "Light_Window", NoCollider).isStatic = false; var gate = root.gameObject.AddComponent<Gate>(); Set(gate, ("run", run), ("flow", flow), ("hero", hero), ("next", place), ("entry", entry), ("exit", exit), ("lift", g.tall + 0.1f));
             // The way out of the cave: an old door that takes its time. You have to turn round and look at what comes, while it creeps up behind you
-            if (place.number == 5) { var warm = T("Light of the lantern behind the old door", root, new Vector3(mid - 0.7f, 4.75f, 405.4f)).gameObject.AddComponent<Glow>(); warm.color = Hex("#ffb02e") * 1.7f; warm.reach = 7.5f; Set(gate, ("creeps", 0.24f), ("glow", warm)); }
+            if (place.number == 5) { var warm = T("Light of the lantern behind the old door", root, new Vector3(mid - 0.7f, 4.75f, 405.4f)).gameObject.AddComponent<Glow>(); warm.color = Hex("#ffb445") * 1.7f; warm.reach = 7.5f; Set(gate, ("creeps", 0.24f), ("glow", warm)); }
         }
     }
 
@@ -74,9 +74,9 @@ public static partial class Map
     static void FeatherRules(Transform gorge, HeroMove hero, GameFlow flow)
     {
         var old = gorge.Find("Feather"); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject); var f = T("Feather", gorge, new Vector3(-15f, 35f, 199.6f)); f.gameObject.layer = ZoneLayer; var zone = f.gameObject.AddComponent<BoxCollider>(); zone.isTrigger = true; zone.size = new Vector3(5.4f, 4f, 1.6f); var look = T("Look", f);
-        Loose(Put("Feather", look, Vector3.zero)); Shine(look, Vector3.zero, "#ffb02e", 1.3f, 7f);
-        var burst = Particles("Burst", f, Vector3.zero, "Air_Spark", false, 60, 0f, new Vector2(0.6f, 1.2f), new Vector2(0.05f, 0.13f), "#ffb02e", Curve(0f, 1f, 0.4f, 0.8f, 1f, 0f)); var bm = burst.main; bm.startSpeed = new ParticleSystem.MinMaxCurve(1.6f, 5.2f); bm.gravityModifier = 0.14f; var bs = burst.shape; bs.enabled = true; bs.shapeType = ParticleSystemShapeType.Sphere; bs.radius = 0.35f; var bd = burst.limitVelocityOverLifetime; bd.enabled = true; bd.dampen = 0.09f; bd.limit = 0.6f;
-        var flash = T("Flash", f).gameObject.AddComponent<Glow>(); flash.color = Hex("#ffb02e") * 0.8f; flash.reach = 10f;
+        Loose(Put("Feather", look, Vector3.zero)); Shine(look, Vector3.zero, "#ffb445", 1.3f, 7f);
+        var burst = Particles("Burst", f, Vector3.zero, "Air_Spark", false, 60, 0f, new Vector2(0.6f, 1.2f), new Vector2(0.05f, 0.13f), "#ffb445", Curve(0f, 1f, 0.4f, 0.8f, 1f, 0f)); var bm = burst.main; bm.startSpeed = new ParticleSystem.MinMaxCurve(1.6f, 5.2f); bm.gravityModifier = 0.14f; var bs = burst.shape; bs.enabled = true; bs.shapeType = ParticleSystemShapeType.Sphere; bs.radius = 0.35f; var bd = burst.limitVelocityOverLifetime; bd.enabled = true; bd.dampen = 0.09f; bd.limit = 0.6f;
+        var flash = T("Flash", f).gameObject.AddComponent<Glow>(); flash.color = Hex("#ffb445") * 0.8f; flash.reach = 10f;
         Set(f.gameObject.AddComponent<Feather>(), ("hero", hero), ("heroLook", hero.GetComponentInChildren<HeroLook>(true)), ("flow", flow), ("look", look), ("burst", burst), ("flash", flash));
     }
 
@@ -164,8 +164,8 @@ public static partial class Map
     public static string Rules()
     {
         var scene = EditorSceneManager.GetActiveScene(); if (scene.path != ScenePath) return "Open " + ScenePath + " first";
-        AssetDatabase.Refresh(); Materials(); MakeLight("Light_Lamp", "#d9cdf5"); LampGlass().sharedMaterial = Mat("Light_Lamp");
-        MakeMat("Window_Dark", "#2c2160", 3, 3f, 0.1f);
+        AssetDatabase.Refresh(); Materials(); MakeLight("Light_Lamp", "#cfc3a6"); LampGlass().sharedMaterial = Mat("Light_Lamp");
+        MakeMat("Window_Dark", "#3b474d", 3, 3f, 0.1f);
         var hero = UnityEngine.Object.FindAnyObjectByType<HeroMove>(); var game = GameObject.Find("_Game"); var world = GameObject.Find("World").transform; var light = GameObject.Find("_Light").transform; var village = world.Find("Place_1_Village/Light");
         MakeLooks(village, VillageLooks, 3.4f, 2f);
         // The camera may stand 20 cm beside a wall. What is nearer than this is cut away, and you would look through the wall
@@ -177,7 +177,7 @@ public static partial class Map
         var spot = T("Spot light", light, Lamp).gameObject.AddComponent<Light>(); spot.type = LightType.Spot; spot.shadows = LightShadows.Hard; spot.range = 200f; spot.intensity = 1f; spot.spotAngle = 5f; spot.shadowNearPlane = 10f; var how = Get<UnityEngine.Rendering.Universal.UniversalAdditionalLightData>(spot.gameObject); how.usePipelineSettings = false; spot.shadowBias = 3f; spot.shadowNormalBias = 2.5f; spot.lightmapBakeType = LightmapBakeType.Realtime;
         Get<UniversalAdditionalLightData>(spot.gameObject);
         var brain = Get<LightBrain>(light.gameObject);
-        Give(Asset<LightSettings>("LightSettings"), ("searching", Hex("#8ff2a6")), ("seeing", Hex("#ff4d5e"))); // a color is a word: pale green searches, red has seen you
+        Give(Asset<LightSettings>("LightSettings"), ("searching", Hex("#7dffb0")), ("seeing", Hex("#ff3b3b"))); // a color is a word: pale green searches, red has seen you
         Set(brain, ("hero", hero), ("settings", Asset<LightSettings>("LightSettings")), ("path", village.GetComponent<LightPath>()), ("giant", giant), ("lamp", lamp), ("spot", spot), ("glass", LampGlass()), ("head", face));
 
         var follower = MakeFollower(hero);
@@ -187,7 +187,7 @@ public static partial class Map
         if (!File.Exists(Theme)) { Directory.CreateDirectory(Root + "UI"); File.WriteAllText(Theme, "@import url(\"unity-theme://default\");\n"); AssetDatabase.ImportAsset(Theme); }
         var panel = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.PanelSettings>(Panel); if (!panel) { panel = ScriptableObject.CreateInstance<UnityEngine.UIElements.PanelSettings>(); AssetDatabase.CreateAsset(panel, Panel); }
         panel.themeStyleSheet = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.ThemeStyleSheet>(Theme); panel.scaleMode = UnityEngine.UIElements.PanelScaleMode.ScaleWithScreenSize; panel.referenceResolution = new Vector2Int(1240, 1080); panel.screenMatchMode = UnityEngine.UIElements.PanelScreenMatchMode.Expand; /* the height decides, but a narrow window never cuts anything off */ EditorUtility.SetDirty(panel);
-        var ui = GameObject.Find("UI") ?? new GameObject("UI"); var doc = Get<UnityEngine.UIElements.UIDocument>(ui); doc.panelSettings = panel; var veil = Get<Veil>(ui); var left = Get<LightsLeft>(ui); Set(veil, ("hero", hero)); Give(veil, ("color", Hex("#2c1c4e")), ("seen", Hex("#ff4d5e")), ("ring", Hex("#575098")), ("eye", Hex("#f8e9dd"))); Give(left, ("burning", Hex("#ffb02e")), ("dark", Hex("#3f2f78")), ("frame", Hex("#2c1c4e")));
+        var ui = GameObject.Find("UI") ?? new GameObject("UI"); var doc = Get<UnityEngine.UIElements.UIDocument>(ui); doc.panelSettings = panel; var veil = Get<Veil>(ui); var left = Get<LightsLeft>(ui); Set(veil, ("hero", hero)); Give(veil, ("color", Hex("#303a3e")), ("seen", Hex("#ff3b3b")), ("ring", Hex("#65737a")), ("eye", Hex("#e6d9bd"))); Give(left, ("burning", Hex("#ffb445")), ("dark", Hex("#4b5960")), ("frame", Hex("#303a3e")));
 
         var run = Get<RunState>(game); var safe = Get<SafePlace>(game); var flow = Get<GameFlow>(game); var houses = Get<Houses>(world.Find("Village lights").gameObject);
         const string Style = Root + "UI/Screens.uss"; var sheet = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.StyleSheet>(Style); var screens = Get<Screens>(ui); var hints = Get<Hints>(ui); var keys = UnityEngine.Object.FindAnyObjectByType<TestKeys>(); var actions = AssetDatabase.LoadAssetAtPath<InputActionAsset>(Root + "Settings/Hero.inputactions"); var ending = UnityEngine.Object.FindAnyObjectByType<Ending>() ?? throw new Exception("Map.End() first");
@@ -198,7 +198,7 @@ public static partial class Map
         Set(flow, ("run", run), ("hero", hero), ("giantsLight", brain), ("safePlace", safe), ("veil", veil), ("follower", follower), ("hut", spotHut), ("dark", Mat("Window_Dark")), ("lit", Mat("Light_Window")), ("look", UnityEngine.Object.FindAnyObjectByType<MouseLook>()), ("input", actions), ("ending", ending)); SetList(flow, "busWindows", world.Find("Bus").GetComponentsInChildren<Renderer>().Where(r => r.name.StartsWith("Bus window") || r.name == "Open door" || r.name == "Lamp of the bus"));
         // From the top of the mountain the bus is half a kilometre away. It shines all the more.
         var bus = world.Find("Bus"); var halo = bus.Find("Halo"); if (halo) UnityEngine.Object.DestroyImmediate(halo.gameObject); halo = GameObject.CreatePrimitive(PrimitiveType.Quad).transform; halo.name = "Halo"; UnityEngine.Object.DestroyImmediate(halo.GetComponent<Collider>()); halo.SetParent(bus, false); halo.localPosition = new Vector3(0f, 2.6f, -2f);
-        string shine = Root + "Art/Materials/Light_Halo.mat"; var glow = AssetDatabase.LoadAssetAtPath<Material>(shine); if (!glow) { glow = new Material(Shader.Find("Rei/Halo") ?? throw new Exception("Shader Rei/Halo is missing")); AssetDatabase.CreateAsset(glow, shine); } var warm = Hex("#ffb02e"); warm.a = 0.85f; glow.SetColor("_BaseColor", warm); EditorUtility.SetDirty(glow);
+        string shine = Root + "Art/Materials/Light_Halo.mat"; var glow = AssetDatabase.LoadAssetAtPath<Material>(shine); if (!glow) { glow = new Material(Shader.Find("Rei/Halo") ?? throw new Exception("Shader Rei/Halo is missing")); AssetDatabase.CreateAsset(glow, shine); } var warm = Hex("#ffb445"); warm.a = 0.85f; glow.SetColor("_BaseColor", warm); EditorUtility.SetDirty(glow);
         var shown = halo.GetComponent<MeshRenderer>(); shown.sharedMaterial = glow; shown.shadowCastingMode = ShadowCastingMode.Off; shown.receiveShadows = false; Loose(bus); var far = Get<FarBus>(bus.gameObject); Set(far, ("lit", Mat("Light_Window")), ("halo", shown)); var speed = new SerializedObject(flow); speed.FindProperty("busWindowTime").floatValue = 0.2f; speed.ApplyModifiedPropertiesWithoutUndo(); SetList(far, "windows", bus.GetComponentsInChildren<Renderer>().Where(r => r.name.StartsWith("Bus window") || r.name == "Open door" || r.name == "Lamp of the bus"));
         var riders = Get<BusRiders>(bus.gameObject); Set(riders, ("run", run)); SetList(riders, "riders", Enumerable.Range(1, 8).Select(i => (UnityEngine.Object)bus.GetComponentsInChildren<Renderer>(true).First(r => r.name == "Rider_" + i)));
         var last = T("Test: last metres", world.Find("Place_5_Road/Zones")); last.position = new Vector3(RoadX, RoadY(456f), 456f); Set(keys, ("lastMetres", last)); Set(screens, ("flow", flow), ("run", run), ("style", sheet)); Set(hints, ("flow", flow), ("hero", hero), ("follower", follower), ("input", actions)); Set(ending, ("run", run), ("veil", veil), ("follower", UnityEngine.Object.FindAnyObjectByType<Follower>(FindObjectsInactive.Include)));

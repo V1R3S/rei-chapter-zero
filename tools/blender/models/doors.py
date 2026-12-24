@@ -91,7 +91,7 @@ def Wall_Lantern():
 
 def Wall_Lantern_glass():
     m = Model("Wall_Lantern_glass", 22)
-    m.lathe((0, -0.44, -1.06), [(0.12, 0), (0.15, 0.14), (0.165, 0.32), (0.10, 0.36)], "#ffb02e", sides=8, vary=0, glow=1.0)
+    m.lathe((0, -0.44, -1.06), [(0.12, 0), (0.15, 0.14), (0.165, 0.32), (0.10, 0.36)], "#ffb445", sides=8, vary=0, glow=1.0)
     return m
 
 

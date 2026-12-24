@@ -60,7 +60,7 @@ public static partial class Map
 
     public static string End()
     {
-        var scene = EditorSceneManager.GetActiveScene(); if (scene.path != ScenePath) return "Open " + ScenePath + " first"; Materials(); mats.Clear(); meshes.Clear(); MakeMat("Grey_Follower", "#2c2160", 3, 3f, 0.12f, false, null, 0f, 0f, false); MakeLight("Light_Eyes", "#d9cdf5");
+        var scene = EditorSceneManager.GetActiveScene(); if (scene.path != ScenePath) return "Open " + ScenePath + " first"; Materials(); mats.Clear(); meshes.Clear(); MakeMat("Grey_Follower", "#3b474d", 3, 3f, 0.12f, false, null, 0f, 0f, false); MakeLight("Light_Eyes", "#cfc3a6");
         var world = GameObject.Find("World").transform; foreach (var r in world.Find("Far/Stand-in 1").GetComponentsInChildren<MeshRenderer>(true)) if (r.sharedMaterial && r.sharedMaterial.name.StartsWith("Paint")) r.sharedMaterial = Mat("Paint_Far"); var old = world.Find("Ending"); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject);
         var root = T("Ending", world); var stage = T("Stage", root); var ending = root.gameObject.AddComponent<Ending>();
         var points = T("Way of the bus", stage); var way = WayOut.Select((p, i) => T("Point " + (i + 1), points, p)).ToArray();
@@ -78,7 +78,7 @@ public static partial class Map
             float x = i % 2 == 0 ? 0.8f : -0.8f, z = 2f - i / 2 * 1.4f;
             var seat = T("Seat of house " + (i + 1), bus, new Vector3(x, 1.02f, z)); seats.Add(seat); var p = T("Somebody from house " + (i + 1), seat); people.Add(p.gameObject); float t = tall[i];
             // In their lap they hold the light of their house
-            Loose(Put("Guest_" + (i + 1), p, Vector3.zero)); Shine(p, new Vector3(0f, 0.62f, 0.62f) * t, "#ffb02e", 0.75f, 2.9f);
+            Loose(Put("Guest_" + (i + 1), p, Vector3.zero)); Shine(p, new Vector3(0f, 0.62f, 0.62f) * t, "#ffb445", 0.75f, 2.9f);
         }
         // The one that was not invited. The same shape as outside, sitting.
         var guest = T("Guest", bus); Loose(Put("Follower_Sitting", guest, Vector3.zero));

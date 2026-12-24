@@ -16,11 +16,12 @@ MonoBehaviour:
   startTime: 0.12
   stopTime: 0.08
   airControl: 0.65
-  jumpHeight: 1.8
+  jumpHeight: 1.35
+  jumpDuck: 0.06
   timeUp: 0.4
   fallGravity: 1.5
   fastestFall: 18
-  shortJump: 0.5
+  shortJump: 0.78
   edgeForgiveness: 0.1
   earlyPress: 0.12
   throwSpeed: 8.5

@@ -27,10 +27,12 @@ MonoBehaviour:
   lostTimeWithFollower: 1.5
   awayTime: 1.5
   awayPoints: 2
+  awayFrom: 22
   helpSpeed: 0.85
   brightPart: 0.86
   strength: 2.2
-  searching: {r: 0.56078434, g: 0.9490196, b: 0.6509804, a: 1}
-  seeing: {r: 1, g: 0.3019608, b: 0.36862746, a: 1}
+  searching: {r: 0.49019608, g: 1, b: 0.6901961, a: 1}
+  seeing: {r: 1, g: 0.23137255, b: 0.23137255, a: 1}
   range: 200
   nearPlane: 10
+  shadowsFrom: 0.45

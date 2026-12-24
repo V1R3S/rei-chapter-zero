@@ -137,11 +137,11 @@ public static partial class Map
     static void Shroom(Transform on, char kind, float x, float z, float yaw, float size, bool lit = true, float y = float.NaN)
     {
         if (float.IsNaN(y)) y = CaveFloor(x, z) - 0.02f; float tall = kind == 'a' ? 3f : kind == 'b' ? 2.3f : kind == 'c' ? 1.8f : kind == 'd' ? 1.2f : kind == 'e' ? 0.6f : 0.3f;
-        var g = Put("Mushroom_" + kind, on, new Vector3(x, y, z), yaw, size); if (lit) Shine(g, new Vector3(0f, tall * 0.7f, 0f), "#58c6c2", 1.5f, 5.5f + tall * size * 1.5f);
+        var g = Put("Mushroom_" + kind, on, new Vector3(x, y, z), yaw, size); if (lit) Shine(g, new Vector3(0f, tall * 0.7f, 0f), "#4fd8cc", 1.5f, 5.5f + tall * size * 1.5f);
     }
     static void Shine(Transform on, Vector3 at, string color, float strength, float reach) { var s = T("Glow", on); s.localPosition = at; var glow = s.gameObject.AddComponent<Glow>(); glow.color = Hex(color) * strength; glow.reach = reach; }
     // Crystals. a, b stand on the ground, c grows out of a wall and looks to -z
-    static void Gem(Transform on, char kind, float x, float y, float z, float yaw, float size) => Shine(Put("Crystal_" + kind, on, new Vector3(x, y, z), yaw, size), new Vector3(0f, 0.8f, kind == 'c' ? -0.5f : 0f), "#8472c4", 1.5f, 6f);
+    static void Gem(Transform on, char kind, float x, float y, float z, float yaw, float size) => Shine(Put("Crystal_" + kind, on, new Vector3(x, y, z), yaw, size), new Vector3(0f, 0.8f, kind == 'c' ? -0.5f : 0f), "#8f6fe0", 1.5f, 6f);
     // Worked stones with moss along an edge: you see where the ground ends. The hole is at +z, with yaw 180 at -z
     static void EdgeOfHole(Transform on, float x0, float x1, float y, float z, float yaw, int seed)
     {
@@ -160,7 +160,7 @@ public static partial class Map
         Shroom(a, 'f', -23.0f, 330.9f, 70f, 1f, false); Put("Lost_Ear", a, new Vector3(-23.0f, 20f, 330.9f), 116f);
         // Somebody once had a rope bridge here. Its planks hang into the crack.
         Put("Old_Bridge_a", a, new Vector3(-24.2f, 20f, 333f)); Put("Old_Bridge_b", a, new Vector3(-24.4f, 20f, 337f), 180f);
-        EdgeOfHole(a, -30f, -12.5f, 20f, 333f, 0f, 7); EdgeOfHole(a, -30f, -12.5f, 20f, 337f, 180f, 11); foreach (float z in new[] { 332.9f, 337.1f }) Shine(a, new Vector3(-20.3f, 20.5f, z), "#5fb3c4", 1.1f, 4.5f);
+        EdgeOfHole(a, -30f, -12.5f, 20f, 333f, 0f, 7); EdgeOfHole(a, -30f, -12.5f, 20f, 337f, 180f, 11); foreach (float z in new[] { 332.9f, 337.1f }) Shine(a, new Vector3(-20.3f, 20.5f, z), "#4fc4cc", 1.1f, 4.5f);
         foreach (var (model, x, y, z, size) in new[] { ("Stalagmite_c", -26.4f, 6.2f, 335.1f, 2.4f), ("Stalagmite_a", -21.2f, 6.2f, 334.7f, 2.2f), ("Stalagmite_c", -15.8f, 6.2f, 335.3f, 2f), ("Stalagmite_c", -13.4f, 20f, 326.2f, 0.95f), ("Stalagmite_b", -14.9f, 20f, 325.8f, 1.1f) }) Put(model, a, new Vector3(x, y, z), x * 71f % 360f, size);
         foreach (var (model, x, y, z, size) in new[] { ("Root_a", -24.4f, 28.6f, 326.4f, 1.5f), ("Root_b", -16.2f, 28.4f, 341.2f, 1.4f), ("Root_a", -26f, 25.6f, 348.4f, 1f), ("Root_b", -14.2f, 21.2f, 354.2f, 1f) }) Put(model, a, new Vector3(x, y, z), x * 53f % 360f, size);
         LitSign("Sign behind the crack", -24.1f, 20f, 341.5f, -8f, -1);
@@ -183,7 +183,7 @@ public static partial class Map
         // Their upper halves still hang from the ceiling
         foreach (var (model, x, z, yaw) in new[] { ("Pillar_Upper_a", -8.5f, 373f, 0f), ("Pillar_Upper_b", -13.5f, 379.2f, 90f), ("Pillar_Upper_a", -20f, 376.6f, 180f) }) Put(model, a, new Vector3(x, 25f, z), yaw);
         // Every place where you land has its own small light
-        Shroom(a, 'e', -7.4f, 374.1f, 30f, 0.75f); Shroom(a, 'e', -14.6f, 380.3f, 160f, 0.8f); Shroom(a, 'e', -21.0f, 375.6f, 250f, 0.7f); Shine(a, new Vector3(-16.7f, 12.5f, 372f), "#5fb3c4", 1f, 4.5f); Shine(a, new Vector3(-23.6f, 12.5f, 381.3f), "#5fb3c4", 1.1f, 5f);
+        Shroom(a, 'e', -7.4f, 374.1f, 30f, 0.75f); Shroom(a, 'e', -14.6f, 380.3f, 160f, 0.8f); Shroom(a, 'e', -21.0f, 375.6f, 250f, 0.7f); Shine(a, new Vector3(-16.7f, 12.5f, 372f), "#4fc4cc", 1f, 4.5f); Shine(a, new Vector3(-23.6f, 12.5f, 381.3f), "#4fc4cc", 1.1f, 5f);
         Shroom(a, 'c', -16.3f, 363.9f, 25f, 0.85f); Shroom(a, 'd', -6.2f, 364f, 190f, 1.15f); Shroom(a, 'e', -7.7f, 363.5f, 80f, 1f, false); Shroom(a, 'c', -26.7f, 382.4f, 60f, 0.6f);
         // Far below there is more light, so you see how deep it is
         foreach (var (kind, x, y, z, size, n) in new[] { ('b', -4f, 5f, 372f, 0.8f, 1), ('a', -26.2f, 3f, 372.6f, 0.6f, 2), ('c', -9f, 1f, 383.4f, 0.95f, 3), ('a', -20f, -2f, 364.2f, 0.7f, 4) }) { Crag("Shelf in the wall", a, x, z, 3.6f, 3.6f, y - 2f, y, 1.2f, 7520 + n, "Grey_Cave", NoCollider); Shroom(a, kind, x, z, n * 100f, size, true, y - 0.12f); }
@@ -207,14 +207,14 @@ public static partial class Map
     // In the dark a sign is also a small lamp: the only warm spot, so everybody goes there.
     static void LitSign(string name, float x, float y, float z, float yaw, int way = 0)
     {
-        Sign(name, x, y, z, yaw, way); Shine(art.Find(name), new Vector3(0f, 1.9f, -0.7f), "#ffb02e", 1.1f, 5f);
+        Sign(name, x, y, z, yaw, way); Shine(art.Find(name), new Vector3(0f, 1.9f, -0.7f), "#ffb445", 1.1f, 5f);
     }
 
     // Sometimes the camera stands in the rock and looks along a wall. Rock has no back, so it would see the sky and the valley. This dark skin around the whole mountain
     // is only there from the inside, and only while the camera is in it: from the gorge you would look over the front of the mountain at the inside of its back. It has two holes: the ways in and out.
     static void Shell()
     {
-        const float X0 = -36f, X1 = 9f, Z0 = 320.1f, Z1 = 404f, Y0 = -12f, Y1 = 37f; var clay = new Clay(); var dark = Tone(Hex("#58468f"), 0.5f);
+        const float X0 = -36f, X1 = 9f, Z0 = 320.1f, Z1 = 404f, Y0 = -12f, Y1 = 37f; var clay = new Clay(); var dark = Tone(Hex("#5d6b72"), 0.5f);
         void Side(Vector3 a, Vector3 b, Vector3 look) { var p = new[] { new Vector3(a.x, Y0, a.z), new Vector3(a.x, Y1, a.z), new Vector3(b.x, Y1, b.z), new Vector3(b.x, Y0, b.z) }; Flat(p, look); }
         void Flat(Vector3[] p, Vector3 look) { if (Vector3.Dot(Vector3.Cross(p[1] - p[0], p[2] - p[0]), look) < 0f) Array.Reverse(p); clay.Quad(p[0], p[1], p[2], p[3], dark); }
         void Ends(float z, Vector3 look, float x0, float x1, float y0, float y1) { Side(new Vector3(X0, 0f, z), new Vector3(x0, 0f, z), look); Side(new Vector3(x1, 0f, z), new Vector3(X1, 0f, z), look); Flat(new[] { new Vector3(x0, y1, z), new Vector3(x0, Y1, z), new Vector3(x1, Y1, z), new Vector3(x1, y1, z) }, look); Flat(new[] { new Vector3(x0, Y0, z), new Vector3(x0, y0, z), new Vector3(x1, y0, z), new Vector3(x1, Y0, z) }, look); }
@@ -240,6 +240,6 @@ public static partial class Map
         Put("Puddle_a", a, new Vector3(-6.1f, 4.01f, 392.7f), 35f); Put("Puddle_b", a, new Vector3(-10.4f, 4.01f, 398.9f), 80f);
         // The rails ended here once. One wagon never left.
         var w = T("Old mine wagon", blocks, new Vector3(-13f, 4f, 389.6f), Quaternion.Euler(0f, 32f, 0f));
-        Unseen("Box of the wagon", w, new Vector3(0f, 0.75f, 0f), new Vector3(1.3f, 0.9f, 1.9f), Cover); Shine(Put("Mine_Cart", a, new Vector3(-13f, 4f, 389.6f), 32f), new Vector3(0f, 1.6f, 0f), "#8472c4", 0.9f, 4f);
+        Unseen("Box of the wagon", w, new Vector3(0f, 0.75f, 0f), new Vector3(1.3f, 0.9f, 1.9f), Cover); Shine(Put("Mine_Cart", a, new Vector3(-13f, 4f, 389.6f), 32f), new Vector3(0f, 1.6f, 0f), "#8f6fe0", 0.9f, 4f);
     }
 }

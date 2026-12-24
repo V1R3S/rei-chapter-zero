@@ -2,33 +2,48 @@
 // Every color is one of art/palette.json, or a step between two of them.
 public static partial class Map
 {
-    const string SkyLow = "#5a67c0", SkyHigh = "#363287";
+    const string SkyLow = "#28505b", SkyHigh = "#081620";
+
+    // One soft picture that repeats without a seam: banks of mist, puddles and moss all read it.
+    static Texture2D MakeNoise()
+    {
+        string path = Root + "Art/Textures/Noise.asset"; var old = AssetDatabase.LoadAssetAtPath<Texture2D>(path); if (old) return old; const int N = 256; var rnd = new System.Random(11);
+        float[,] Lattice(int n) { var a = new float[n, n]; for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) a[i, j] = (float)rnd.NextDouble(); return a; }
+        float Soft(float[,] a, float u, float v) { int n = a.GetLength(0); float x = u * n, y = v * n; int i = (int)x, j = (int)y; float fx = Mathf.SmoothStep(0, 1, x - i), fy = Mathf.SmoothStep(0, 1, y - j); return Mathf.Lerp(Mathf.Lerp(a[i % n, j % n], a[(i + 1) % n, j % n], fx), Mathf.Lerp(a[i % n, (j + 1) % n], a[(i + 1) % n, (j + 1) % n], fx), fy); }
+        var l1 = Lattice(4); var l2 = Lattice(9); var l3 = Lattice(21); var l4 = Lattice(47); var px = new Color[N * N]; float low = 1f, high = 0f;
+        for (int y = 0; y < N; y++) for (int x = 0; x < N; x++) { float u = (x + 0.5f) / N, v = (y + 0.5f) / N, s = Soft(l1, u, v) * 0.5f + Soft(l2, u, v) * 0.27f + Soft(l3, u, v) * 0.15f + Soft(l4, u, v) * 0.08f; low = Mathf.Min(low, s); high = Mathf.Max(high, s); px[y * N + x] = new Color(s, s, s, 1f); }
+        for (int n = 0; n < px.Length; n++) { float s = (px[n].r - low) / (high - low); px[n] = new Color(s, s, s, 1f); }
+        var t = new Texture2D(N, N, TextureFormat.R8, true, true) { name = "Noise", wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Trilinear }; t.SetPixels(px); t.Apply(true); AssetDatabase.CreateAsset(t, path); return t;
+    }
 
     public static string Night()
     {
         string path = Root + "Art/Materials/Sky.mat"; var sky = AssetDatabase.LoadAssetAtPath<Material>(path); var shader = Shader.Find("Rei/Sky") ?? throw new Exception("Shader Rei/Sky is missing");
         if (!sky) { sky = new Material(shader); AssetDatabase.CreateAsset(sky, path); }
-        sky.SetColor("_High", Hex(SkyHigh)); sky.SetColor("_Ridge1", Hex("#5462b9")); sky.SetColor("_Ridge2", Hex("#4752a6")); sky.SetColor("_Ridge3", Hex("#3d4492")); sky.SetColor("_Cloud", Hex("#7f86d6")); sky.SetColor("_Moon", Hex("#efe6ff")); EditorUtility.SetDirty(sky);
-        RenderSettings.skybox = sky; RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Exponential; RenderSettings.fogColor = Hex(SkyLow); RenderSettings.fogDensity = 0.0052f;
-        RenderSettings.ambientMode = AmbientMode.Trilight; RenderSettings.ambientSkyColor = Hex("#9a90bb"); RenderSettings.ambientEquatorColor = Hex("#786ea8"); RenderSettings.ambientGroundColor = Hex("#665893");
-        var moon = GameObject.Find("Moon").GetComponent<Light>(); moon.color = Hex("#ffeefb"); moon.intensity = 0.82f; moon.shadows = LightShadows.None; moon.transform.rotation = Quaternion.Euler(34f, 334f, 0f); // it stands behind you: what you walk towards is lit
+        sky.SetColor("_High", Hex(SkyHigh)); sky.SetColor("_Ridge1", Hex("#17323b")); sky.SetColor("_Ridge2", Hex("#122830")); sky.SetColor("_Ridge3", Hex("#0d1e25")); sky.SetColor("_Cloud", Hex("#2f5560")); sky.SetColor("_Moon", Hex("#bfe0ea")); sky.SetFloat("_Stars", 0f); EditorUtility.SetDirty(sky);
+        RenderSettings.skybox = sky; RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Exponential; RenderSettings.fogColor = Hex(SkyLow); RenderSettings.fogDensity = 0.011f;
+        RenderSettings.ambientMode = AmbientMode.Trilight; RenderSettings.ambientSkyColor = Hex("#447888"); RenderSettings.ambientEquatorColor = Hex("#26505c"); RenderSettings.ambientGroundColor = Hex("#17333b");
+        var moon = GameObject.Find("Moon").GetComponent<Light>(); moon.color = Hex("#a8cfe0"); moon.intensity = 0.42f; moon.shadows = LightShadows.None; moon.transform.rotation = Quaternion.Euler(34f, 334f, 0f); // it stands behind you, behind the clouds: what you walk towards is lit a little
         EditorUtility.SetDirty(moon);
 
         var cam = Camera.main; cam.clearFlags = CameraClearFlags.Skybox; var more = cam.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>(); more.renderPostProcessing = true; EditorUtility.SetDirty(cam); EditorUtility.SetDirty(more);
         path = Root + "Settings/Look.asset"; var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(path); if (!profile) { profile = ScriptableObject.CreateInstance<VolumeProfile>(); AssetDatabase.CreateAsset(profile, path); }
         P Get<P>() where P : VolumeComponent { if (!profile.TryGet<P>(out var c)) { c = profile.Add<P>(true); AssetDatabase.AddObjectToAsset(c, profile); } c.active = true; EditorUtility.SetDirty(c); return c; }
-        var bloom = Get<UnityEngine.Rendering.Universal.Bloom>(); bloom.threshold.Override(0.92f); bloom.intensity.Override(0.55f); bloom.scatter.Override(0.62f); bloom.clamp.Override(3f); bloom.highQualityFiltering.Override(false); bloom.downscale.Override(UnityEngine.Rendering.Universal.BloomDownscaleMode.Quarter); bloom.maxIterations.Override(4);
-        var edge = Get<UnityEngine.Rendering.Universal.Vignette>(); edge.color.Override(Hex("#1a1038")); edge.intensity.Override(0.24f); edge.smoothness.Override(0.5f);
-        // The project's own default squeezes bright colors. Ours are chosen by hand, so nothing may touch them.
-        Get<UnityEngine.Rendering.Universal.Tonemapping>().mode.Override(UnityEngine.Rendering.Universal.TonemappingMode.None);
+        var bloom = Get<UnityEngine.Rendering.Universal.Bloom>(); bloom.threshold.Override(1.0f); bloom.intensity.Override(0.9f); bloom.scatter.Override(0.72f); bloom.clamp.Override(8f); bloom.highQualityFiltering.Override(false); bloom.downscale.Override(UnityEngine.Rendering.Universal.BloomDownscaleMode.Quarter); bloom.maxIterations.Override(5);
+        var edge = Get<UnityEngine.Rendering.Universal.Vignette>(); edge.color.Override(Hex("#02090d")); edge.intensity.Override(0.3f); edge.smoothness.Override(0.5f);
+        // Lamps and wet glitter are far brighter than the night. The curve brings them back into the picture without washing out the colors.
+        Get<UnityEngine.Rendering.Universal.Tonemapping>().mode.Override(UnityEngine.Rendering.Universal.TonemappingMode.Neutral);
         EditorUtility.SetDirty(profile);
 
         var root = GameObject.Find("_Light").transform; var volume = Child(root, "Look").gameObject; var v = volume.GetComponent<Volume>(); if (!v) v = volume.AddComponent<Volume>(); v.isGlobal = true; v.sharedProfile = profile;
         var night = volume.GetComponent<Rei.Night>(); if (!night) night = volume.AddComponent<Rei.Night>();
-        Give(night, ("rim", Hex("#2a2d66")), ("insideFog", Hex("#2a1d56")), ("mist", new Color(0.20f, 0.53f, 0.68f, 0.92f)), ("mistHeight", new Vector2(-1.8f, 3.9f)));
+        Give(night, ("rim", Hex("#16323b")), ("insideFog", Hex("#071318")), ("mist", new Color(0.10f, 0.42f, 0.48f, 0.9f)), ("mistHeight", new Vector2(-1.8f, 3.9f)),
+            ("layersColor", Load<Texture2DArray>("Art/Textures/Layers_Color.png") ?? throw new Exception("Layers_Color.png is missing: tools/blender/textures.py makes it")), ("layersShape", Load<Texture2DArray>("Art/Textures/Layers_Shape.png")), ("noise", MakeNoise()),
+            ("shade", Hex("#33454d")), ("skyLow", Hex("#5f8794")), ("skyTop", Hex("#1d3a44")), ("moss", Hex("#3d6a2e")), ("mistThin", Hex(SkyLow)), ("mistBank", Hex("#10262e")));
+        Set(night, ("wet", 1f), ("puddles", 0.42f), ("rings", 0.55f), ("mossAmount", 0.75f), ("mistThick", 0.014f), ("bankHides", 0.9f), ("bankSize", 110f), ("bankCover", 0.42f), ("mistFrom", 9f), ("mistMost", 0.93f));
         // The giant is far away, but it must not sink into the blue like a mountain. And it breathes.
-        MakeMat("Paint_Far", "#ffffff", 3, 30f, 0.05f, true, null, 0f, 0f, false); var far = Load<Material>("Art/Materials/Paint_Far.mat"); far.SetFloat("_Painted", 1f); far.SetFloat("_Fog", 0.5f); EditorUtility.SetDirty(far); // the village on the horizon: you must still see that it is houses
-        MakeMat("Paint_Giant", "#ffffff", 3, 30f, 0.05f, true, null, 0f, 0f, false); var skin = Load<Material>("Art/Materials/Paint_Giant.mat"); skin.SetFloat("_Painted", 1f); skin.SetFloat("_Fog", 0.42f); EditorUtility.SetDirty(skin); mats.Clear();
+        MakeMat("Paint_Far", "#ffffff", L.Plain, 1f, 1f, true, null, 0f, 0f, false); var far = Load<Material>("Art/Materials/Paint_Far.mat"); far.SetFloat("_Painted", 1f); far.SetFloat("_Fog", 0.5f); EditorUtility.SetDirty(far); // the village on the horizon: you must still see that it is houses
+        MakeMat("Paint_Giant", "#ffffff", L.Plain, 1f, 1f, true, null, 0f, 0f, false); var skin = Load<Material>("Art/Materials/Paint_Giant.mat"); skin.SetFloat("_Painted", 1f); skin.SetFloat("_Fog", 0.42f); EditorUtility.SetDirty(skin); mats.Clear();
         foreach (var r in root.Find("Giant").GetComponentsInChildren<MeshRenderer>(true)) if (r.sharedMaterial && r.sharedMaterial.name.StartsWith("Paint")) r.sharedMaterial = skin;
         var belly = root.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Belly"); if (belly && !belly.GetComponent<Breath>()) belly.gameObject.AddComponent<Breath>();
         EditorUtility.SetDirty(night); night.Tell(); AssetDatabase.SaveAssets(); return "night made";

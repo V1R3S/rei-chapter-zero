@@ -699,7 +699,7 @@ def Old_Lamp():
 def Lit_Lamp():
     """The only one that still burns: whoever ran to the bus last has put it down behind the door."""
     m = Model("Lit_Lamp", 6)
-    lantern(m, 0.0, "#ffb02e", 1.0), tube(m, [(-0.10, 0.40, 0), (-0.09, 0.52, 0), (0.0, 0.57, 0), (0.09, 0.52, 0), (0.10, 0.40, 0)], 0.018, IRON, sides=4)
+    lantern(m, 0.0, "#ffb445", 1.0), tube(m, [(-0.10, 0.40, 0), (-0.09, 0.52, 0), (0.0, 0.57, 0), (0.09, 0.52, 0), (0.10, 0.40, 0)], 0.018, IRON, sides=4)
     m.occlude(reach=0.3, strength=0.3, rays=16, ground=0.0)
     return m
 

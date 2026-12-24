@@ -83,6 +83,7 @@ Material:
     - _AlphaToMask: 0
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
+    - _Bump: 1
     - _BumpScale: 1
     - _Cull: 2
     - _Cutoff: 0.5
@@ -93,11 +94,14 @@ Material:
     - _GlowPower: 1.25
     - _GlowTaken: 1
     - _Gone: 0
+    - _Mat: 6
+    - _Moss: 0.5
     - _Painted: 0
     - _PatternSize: 9
     - _PatternStrength: 0.1
     - _QueueOffset: 0
     - _ReceiveShadows: 1
+    - _Scale: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _SeeThrough: 1
     - _Shininess: 0
@@ -109,12 +113,13 @@ Material:
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
+    - _Wet: 1
     - _Wind: 0
     - _WorldPattern: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0.8509804, g: 0.8039216, b: 0.9607843, a: 1}
+    - _BaseColor: {r: 0.8117647, g: 0.7647059, b: 0.6509804, a: 1}
     - _Color: {r: 0.8509804, g: 0.8039216, b: 0.96078426, a: 1}
     - _Emission: {r: 0, g: 0, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}

@@ -632,7 +632,7 @@ def Petrol_Pump_b(): return pump("Petrol_Pump_b", 8, "plum", True)
 def Petrol_Shop():
     """The little shop. Its front looks to +x. The door hangs on one hinge, boards over the window, dark behind."""
     m = Model("Petrol_Shop", 17)
-    m.box((0, 1.2, 0), (4.0, 4.4, 7.2), STATION, bevel=0.10, segments=2, crooked=0.02, vary=0.02, tone=lambda p, n: mix(STATION, "#6d4f9c", 0.5) if p.y < 0.6 and abs(n.y) < 0.5 else None)
+    m.box((0, 1.2, 0), (4.0, 4.4, 7.2), STATION, bevel=0.10, segments=2, crooked=0.02, vary=0.02, tone=lambda p, n: mix(STATION, "#67757d", 0.5) if p.y < 0.6 and abs(n.y) < 0.5 else None)
     for i in range(9):  # stones at the foot, on the two sides you can see
         z = -3.3 + i * 0.82
         if not 0.9 < z < 2.3:

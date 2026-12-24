@@ -32,11 +32,11 @@ public static partial class Map
     }
 
     // The still lake under the deep hall shines. The deeper the rock, the more light it gets from below: so you see how deep it is
-    static Color FromTheLake(float y) => Color.Lerp(Hex("#58468f"), Hex("#58c6c2"), 0.85f * Mathf.Pow(Mathf.InverseLerp(13.5f, -1f, y), 1.1f));
+    static Color FromTheLake(float y) => Color.Lerp(Hex("#5d6b72"), Hex("#4fd8cc"), 0.85f * Mathf.Pow(Mathf.InverseLerp(13.5f, -1f, y), 1.1f));
 
     static string CaveRock(Transform skin)
     {
-        const string path = Root + "Art/Craft/Cave_Rock.asset"; Directory.CreateDirectory(Root + "Art/Craft"); AssetDatabase.DeleteAsset(path); var shelf = ScriptableObject.CreateInstance<MeshShelf>(); AssetDatabase.CreateAsset(shelf, path); var all = new List<Mesh>(); var dice = new System.Random(77); var color = Hex("#58468f"); int slabs = 0, points = 0;
+        const string path = Root + "Art/Craft/Cave_Rock.asset"; Directory.CreateDirectory(Root + "Art/Craft"); AssetDatabase.DeleteAsset(path); var shelf = ScriptableObject.CreateInstance<MeshShelf>(); AssetDatabase.CreateAsset(shelf, path); var all = new List<Mesh>(); var dice = new System.Random(77); var color = Hex("#5d6b72"); int slabs = 0, points = 0;
         void Keep(Clay clay, string name) { if (clay.t.Count == 0) return; var mesh = clay.Bake(name); all.Add(mesh); AssetDatabase.AddObjectToAsset(mesh, shelf); points += clay.p.Count; Show(mesh, name, skin, Vector3.zero, Quaternion.identity, NoCollider, Mat("Paint_Slabs")); }
         // Neighbours on the same wall belong together
         foreach (var wall in panels.GroupBy(p => { var n = Quaternion.Euler(0f, p.yaw, 0f) * Vector3.back; return (Mathf.RoundToInt(p.yaw / 90f) & 3, Mathf.RoundToInt(Vector3.Dot(p.foot, n) * 10f), p.below); }))

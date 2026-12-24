@@ -19,13 +19,16 @@ public static partial class Map
         return mats[name] = m;
     }
 
-    // One material: a color of art/palette.json and one of the four patterns (stones, planks, shingles, soft).
-    static void MakeMat(string name, string color, int pattern, float size, float strength, bool worldPattern = true, string glow = null, float glowStrength = 0f, float wind = 0f, bool seeThrough = true)
+    // The layers of Layers_Color and Layers_Shape, in the order of tools/blender/textures.py.
+    static class L { public const int Cobble = 0, Stone = 1, Rock = 2, Plaster = 3, Wood = 4, Tiles = 5, Cloth = 6, Metal = 7, Earth = 8, Bark = 9, OldPaint = 10, Thatch = 11, MossRock = 12, Slab = 13, Knit = 14, Slates = 15, Asphalt = 16, Mud = 17, Plain = 18, Leaf = 19, PaintMetal = 20, Leather = 21, Plaster2 = 22, Brick = 23; }
+
+    // One material: a color of art/palette.json and the layer it is made of. size: 1 is as made, 2 is twice as big. bump: how deep it looks.
+    // Painted models (_Painted) carry color and layer in their points, so for them both mean nothing.
+    static void MakeMat(string name, string color, int layer, float size, float bump, bool worldPattern = true, string glow = null, float glowStrength = 0f, float wind = 0f, bool seeThrough = true)
     {
         string path = Root + "Art/Materials/" + name + ".mat"; var shader = Shader.Find("Rei/World") ?? throw new Exception("Shader Rei/World is missing"); var m = AssetDatabase.LoadAssetAtPath<Material>(path);
         if (!m) { m = new Material(shader) { name = name }; AssetDatabase.CreateAsset(m, path); }
-        m.shader = shader; m.SetColor("_BaseColor", Hex(color)); m.SetTexture("_Pattern", Load<Texture>("Art/Textures/Pattern.asset")); m.SetVector("_PatternPick", new Vector4(pattern == 0 ? 1 : 0, pattern == 1 ? 1 : 0, pattern == 2 ? 1 : 0, pattern == 3 ? 1 : 0));
-        m.SetFloat("_PatternSize", size); m.SetFloat("_PatternStrength", strength); m.SetFloat("_WorldPattern", worldPattern ? 1f : 0f); m.SetColor("_Emission", glow == null ? Color.clear : Hex(glow).linear * glowStrength); m.SetFloat("_Wind", wind); m.SetFloat("_SeeThrough", seeThrough ? 1f : 0f); m.enableInstancing = false;
+        m.shader = shader; m.SetColor("_BaseColor", Hex(color)); m.SetFloat("_Mat", layer); m.SetFloat("_Scale", size); m.SetFloat("_Bump", bump); m.SetFloat("_Wet", wind > 0f ? 0.6f : 1f); m.SetFloat("_Moss", wind > 0f ? 0f : 0.5f); m.SetFloat("_WorldPattern", worldPattern ? 1f : 0f); m.SetColor("_Emission", glow == null ? Color.clear : Hex(glow).linear * glowStrength); m.SetFloat("_Wind", wind); m.SetFloat("_SeeThrough", seeThrough ? 1f : 0f); m.enableInstancing = false;
         EditorUtility.SetDirty(m);
     }
 
@@ -68,7 +71,7 @@ public static partial class Map
     static void Materials()
     {
         MakePattern(); Colors(); // Paints.cs
-        MakeLight("Light_Window", "#ffb347"); MakeBeam("Light_WarmAir", "#d9cdf5", 0.16f, 1f, 0.1f, 1.4f, 0.5f);
+        MakeLight("Light_Window", "#ffb445"); MakeBeam("Light_WarmAir", "#cfc3a6", 0.16f, 1f, 0.1f, 1.4f, 0.5f);
         AssetDatabase.SaveAssets();
     }
 
@@ -307,7 +310,7 @@ public static partial class Map
         var m = new Mesh { name = name }; m.SetVertices(points); m.SetUVs(0, uv); m.SetTriangles(tris, 0); m.RecalculateNormals(); m.RecalculateBounds();
         string file = (pool ? "Water_Pool_" : "Water_Fall_") + Mathf.RoundToInt(size * 10f), path = Root + "Art/Materials/" + file + ".mat"; var mat = AssetDatabase.LoadAssetAtPath<Material>(path); var shader = Shader.Find("Rei/Water") ?? throw new Exception("Shader Rei/Water is missing");
         if (!mat) { mat = new Material(shader) { name = file }; AssetDatabase.CreateAsset(mat, path); }
-        mat.SetColor("_Deep", Color.Lerp(Hex("#4a66ae"), Hex("#49347f"), 0.45f)); mat.SetColor("_BaseColor", Color.Lerp(Hex("#5796c0"), Hex("#49347f"), 0.35f)); mat.SetColor("_Foam", Color.Lerp(Hex("#d9e4f5"), Hex("#5b3f9a"), 0.30f)); /* the colors of the palette, in the dark: water never shines louder than a window */ mat.SetFloat("_Pool", pool ? 1f : 0f); mat.SetFloat("_Size", size); mat.SetFloat("_Speed", size > 15f ? 9f : 5f); EditorUtility.SetDirty(mat);
+        mat.SetColor("_Deep", Color.Lerp(Hex("#6e828b"), Hex("#505e66"), 0.45f)); mat.SetColor("_BaseColor", Color.Lerp(Hex("#4a8a73"), Hex("#505e66"), 0.35f)); mat.SetColor("_Foam", Color.Lerp(Hex("#bcc1c4"), Hex("#61727b"), 0.30f)); /* the colors of the palette, in the dark: water never shines louder than a window */ mat.SetFloat("_Pool", pool ? 1f : 0f); mat.SetFloat("_Size", size); mat.SetFloat("_Speed", size > 15f ? 9f : 5f); EditorUtility.SetDirty(mat);
         Show(m, name, parent, at, Quaternion.identity, NoCollider, mat).GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
     }
 

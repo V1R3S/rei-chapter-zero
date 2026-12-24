@@ -34,7 +34,7 @@ def cut(bm, at, normal):
     bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if len(e.link_faces) == 1])
 
 
-GIANT, GIANT2, DEEP = rgb("giant"), rgb("giant2"), rgb("#231d4e")
+GIANT, GIANT2, DEEP = rgb("giant"), rgb("giant2"), rgb("#303a3e")
 
 
 def tidy(pts, near):
@@ -392,9 +392,9 @@ def tube(m, pts, r, color, sides=6, closed=False, **more):
 
 
 # ================================================================ the bus from outside
-TIN, TIN2, TRIM = rgb("bus"), rgb("plum"), mix("cream", "#b58fa6", 0.30)
+TIN, TIN2, TRIM = rgb("bus"), rgb("plum"), mix("cream", "#9c7b7d", 0.30)
 DOOR0, DOOR1 = -3.23, -1.87
-GLOWING = "#ffb02e"
+GLOWING = "#ffb445"
 from road import round_
 
 
@@ -416,7 +416,7 @@ def Bus():
         pts.append((a - 0.16, y, MID))
         return pts
     hole = lambda i, k: k == 5  # between the two points of the door
-    dirty = lambda p, n: mix(TIN2, "#3d2350", max(0.0, 0.34 - 0.55 * max(0.0, p.y - 0.42))) if p.y < 1.04 else TIN2
+    dirty = lambda p, n: mix(TIN2, "#333c40", max(0.0, 0.34 - 0.55 * max(0.0, p.y - 0.42))) if p.y < 1.04 else TIN2
     # plum below, orange above, a cream line around
     loft(m, [ring(0.42, 0.07), ring(0.60, 0.0), ring(1.24, 0.0)], TIN2, skip=hole, smooth=True, tone=dirty)
     loft(m, [ring(1.24, 0.0), ring(1.40, 0.0), ring(1.72, 0.01), ring(2.30, 0.03), ring(2.86, 0.055), ring(3.06, 0.07)], TIN, skip=hole, smooth=True, glow=0.10)
@@ -424,7 +424,7 @@ def Bus():
         loft(m, [ring(y - h / 2, 0.0), ring(y - h * 0.32, -out), ring(y + h * 0.32, -out), ring(y + h / 2, 0.0)], TRIM, skip=hole, facevary=0.02)
     # the roof: old cream tin, a gutter around it, a little shade over the driver
     R = lambda y, inset, r: ring(y, inset, r, x0=X0 - 0.16)
-    old = lambda p, n: mix("cream", "#b99ab0", max(0.16, min(0.60, 0.50 - 0.9 * (p.y - 3.12))))
+    old = lambda p, n: mix("cream", "#9f8486", max(0.16, min(0.60, 0.50 - 0.9 * (p.y - 3.12))))
     loft(m, [R(3.02, 0.02, 0.5), R(3.02, -0.09, 0.56), R(3.10, -0.12, 0.58), R(3.17, -0.07, 0.56)], TRIM, facevary=0.02)
     loft(m, [R(3.15, -0.05, 0.54), R(3.33, 0.03, 0.56), R(3.49, 0.22, 0.60), R(3.59, 0.52, 0.52), R(3.64, 0.90, 0.40)], "cream", caps=(False, True), smooth=True, tone=old)
     # under it only darkness and iron
@@ -450,7 +450,7 @@ def Bus():
         # wheels: fat tyre, a tin cap that begins to rust
         for wx in (-4.62, 3.40):
             m.push((wx, 0.55, zc + s * 0.03), (s * 90, 0, 0))
-            m.lathe((0, 0, 0), [(0.50, -0.17), (0.555, -0.12), (0.555, 0.10), (0.50, 0.155), (0.36, 0.165), (0.33, 0.12)], "#3b2b4e", sides=14, tone=lambda p, n: "#574067" if abs(n.z) < 0.3 and int((math.atan2(p.y - 0.55, p.x - wx) + 9) * 7) % 2 else None)
+            m.lathe((0, 0, 0), [(0.50, -0.17), (0.555, -0.12), (0.555, 0.10), (0.50, 0.155), (0.36, 0.165), (0.33, 0.12)], "#343b3e", sides=14, tone=lambda p, n: "#474f52" if abs(n.z) < 0.3 and int((math.atan2(p.y - 0.55, p.x - wx) + 9) * 7) % 2 else None)
             m.lathe((0, 0.05, 0), [(0.33, 0.0), (0.31, 0.07), (0.20, 0.10), (0.18, 0.15), (0.0, 0.18)], "metal", sides=10, tone=lambda p, n: "rust" if p.y < 0.36 else None)
             m.pop()
         # the lip over the rear wheel
@@ -507,7 +507,7 @@ def Bus():
     def rider(n, x, y, r, kind):
         """Somebody from house n already sits there: only a dark shape in the light. Each one is a part of its own (BusRiders.cs)."""
         m.part(f"Rider_{n}")
-        z, c = -0.026, "#4d2447"
+        z, c = -0.026, "#421f21"
         plate(m, [(x - r * 1.25, -0.56), (x - r * 1.2, y - r * 1.5), (x - r * 0.6, y - r * 0.9), (x + r * 0.6, y - r * 0.9), (x + r * 1.3, y - r * 1.5), (x + r * 1.4, -0.56)], z, c)
         plate(m, round_(x, y, r, r * 0.96, 12), z, c), plate(m, round_(x - r * 0.95, y - r * 0.2, r * 0.28, r * 0.24, 7), z, c)  # they look to the front
         if kind == "hat":
@@ -538,7 +538,7 @@ def Bus():
     rider(7, -0.24, -0.08, 0.125, "bobble"), rider(8, 0.24, 0.03, 0.15, "round")
     for s, reach in ((-1, 0.24), (1, 0.40)):
         x = s * 0.71
-        plate(m, [(x, 0.55), (x - s * reach, 0.56), (x - s * reach * 0.9, 0.2), (x - s * reach * 0.45, -0.18), (x - s * reach * 0.6, -0.34), (x, -0.40)], -0.034, "#8c4a72", glow=0.15)
+        plate(m, [(x, 0.55), (x - s * reach, 0.56), (x - s * reach * 0.9, 0.2), (x - s * reach * 0.45, -0.18), (x - s * reach * 0.6, -0.34), (x, -0.40)], -0.034, "#784043", glow=0.15)
         m.box((x - s * reach * 0.42, -0.17, -0.045), (reach * 0.95, 0.07, 0.03), TRIM, bevel=0, crooked=0.01, rot=(0, 0, s * 9))
     m.pop()
 
@@ -561,12 +561,12 @@ def Bus():
     for x0, x1 in ((left, -w / 2), (w / 2, right)):
         face(m, [(x0, 0.5, 0.07), (x1, 0.5, 0.07), (x1, top, 0.07), (x0, top, 0.07)], (0, 0, 1), "#8a4030", glow=0.5)
     for i, (high, z0, z1) in enumerate(((0.46, -0.02, 0.36), (0.73, 0.34, 0.68), (1.00, 0.66, 2.52))):
-        m.box((0.57 if i == 2 else 0, high - 0.14, (z0 + z1) / 2), (2.7 if i == 2 else w + 0.02, 0.27, z1 - z0), "wood2", bevel=0.02, crooked=0, tone=lambda p, n: "#a8623f" if n.y > 0.7 else "#5f2f4e", glow=0.18)
+        m.box((0.57 if i == 2 else 0, high - 0.14, (z0 + z1) / 2), (2.7 if i == 2 else w + 0.02, 0.27, z1 - z0), "wood2", bevel=0.02, crooked=0, tone=lambda p, n: "#a8623f" if n.y > 0.7 else "#52282b", glow=0.18)
         m.box((0, high - 0.005, z0 + 0.02), (w + 0.02, 0.05, 0.07), TRIM, bevel=0.015, crooked=0.004, glow=0.12)
     for x, z in ((-0.62, 1.95), (0.62, 1.95), (0.90, 1.18)):  # seats
-        m.box((x, 1.72, z), (0.12, 0.86, 0.74), "#6b2f52", bevel=0.05, glow=0.25)
-        m.box((x - 0.26, 1.36, z), (0.50, 0.16, 0.74), "#6b2f52", bevel=0.05, glow=0.25)
-        m.box((x - 0.24, 1.14, z), (0.12, 0.30, 0.5), "#4a2042", bevel=0, glow=0.15)
+        m.box((x, 1.72, z), (0.12, 0.86, 0.74), "#5c282c", bevel=0.05, glow=0.25)
+        m.box((x - 0.26, 1.36, z), (0.50, 0.16, 0.74), "#5c282c", bevel=0.05, glow=0.25)
+        m.box((x - 0.24, 1.14, z), (0.12, 0.30, 0.5), "#401c1e", bevel=0, glow=0.15)
     m.log((0.48, 0.98, 0.86), (0.48, 2.98, 0.86), 0.036, "#d9a05c", sides=6, bevel=0, glow=0.35)
     m.part("Door_glass")
     for x in (-0.56, 0.42, 1.36):
@@ -619,7 +619,7 @@ def Bus():
     m.pop()
     m.push((2.35, 4.10, 0.98), (0, -5, 0))
     spiral = lambda u, v: ((v - 0.5) * 1.25, math.sin(u * 13.5) * (0.33 - 0.20 * u), math.cos(u * 13.5) * (0.33 - 0.20 * u))
-    m.sheet(spiral, 20, 1, "#8f7fc0", thick=0.055)
+    m.sheet(spiral, 20, 1, "#87939a", thick=0.055)
     for x in (-0.36, 0.36):
         m.lathe((x, 0, 0), [(0.33, -0.03), (0.355, -0.03), (0.355, 0.03), (0.33, 0.03)], "hay", sides=12, rot=(0, 0, 90))
     m.pop()
@@ -634,7 +634,7 @@ def Bus():
 
     # ---- what the years have done: a new piece of tin that never got its color, a flap, bitten edges
     m.push((0, 0, Z0))
-    m.box((-0.72, 0.90, -0.012), (1.02, 0.54, 0.03), "#8a4a76", bevel=0.012, crooked=0.01)
+    m.box((-0.72, 0.90, -0.012), (1.02, 0.54, 0.03), "#774043", bevel=0.012, crooked=0.01)
     for x in (-1.15, -0.72, -0.29):
         for y in (0.68, 1.11):
             m.box((x, y, -0.035), (0.05, 0.05, 0.03), "metal", bevel=0.012, crooked=0)
@@ -665,8 +665,8 @@ def tufted(m, x, z, color="giant2", patch=None):
     """One seat for two small people. x, z: like in End.cs; you sit at a height of 1.02 and look to +z."""
     c = lambda k: mix(color, "shadow", k)
     for i in (-1, 0, 1):
-        m.box((x + i * 0.25, 1.385, z - 0.385), (0.245, 0.62, 0.15), c(0.10 + 0.05 * abs(i)), bevel=0.05, crooked=0.008, vary=0.03, glow=0.08, edge=mix(color, "#a79be6", 0.45))
-        m.box((x + i * 0.25, 0.945, z - 0.03), (0.245, 0.15, 0.62), c(0.05 * abs(i)), bevel=0.05, crooked=0.008, vary=0.03, glow=0.08, edge=mix(color, "#a79be6", 0.45))
+        m.box((x + i * 0.25, 1.385, z - 0.385), (0.245, 0.62, 0.15), c(0.10 + 0.05 * abs(i)), bevel=0.05, crooked=0.008, vary=0.03, glow=0.08, edge=mix(color, "#a2b1b8", 0.45))
+        m.box((x + i * 0.25, 0.945, z - 0.03), (0.245, 0.15, 0.62), c(0.05 * abs(i)), bevel=0.05, crooked=0.008, vary=0.03, glow=0.08, edge=mix(color, "#a2b1b8", 0.45))
     m.box((x, 1.37, z - 0.455), (0.74, 0.66, 0.04), "wood2", bevel=0, crooked=0.004, glow=0.08)
     m.box((x, 1.715, z - 0.40), (0.80, 0.06, 0.13), "wood2", bevel=0.02, crooked=0.004, glow=0.08)
     tube(m, [(x - 0.20, 1.73, z - 0.40), (x - 0.18, 1.80, z - 0.40), (x + 0.18, 1.80, z - 0.40), (x + 0.20, 1.73, z - 0.40)], 0.018, "metal", sides=5)
@@ -688,7 +688,7 @@ def tufted(m, x, z, color="giant2", patch=None):
 def Bus_Inside():
     """The room you look back from. The middle of the bus is x = 0, it drives to +z."""
     m = Model("Bus_Inside", 5)
-    POSTS, wall, low = (-4.6, -2.9, -1.5, -0.1, 1.3, 2.7, 4.6), mix("bus", "#7a3a5a", 0.35), mix("plum", "#7a3a5a", 0.3)
+    POSTS, wall, low = (-4.6, -2.9, -1.5, -0.1, 1.3, 2.7, 4.6), mix("bus", "#693236", 0.35), mix("plum", "#693236", 0.3)
     # floor: long boards, and a runner that many feet have worn
     for i in range(6):
         x = -1.35 + (i + 0.5) * 0.45
@@ -708,7 +708,7 @@ def Bus_Inside():
             q = lambda k: (-1.36 + 2.72 * k / 8, 2.74 + 0.27 * math.sin(math.pi * k / 8) ** 0.7)
             (x0, y0), (x1, y1) = q(i), q(i + 1)
             mid = 1 - abs(i - 3.5) / 4.5
-            face(m, [(x0, y0, a), (x1, y1, a), (x1, y1, b), (x0, y0, b)], (0, -1, 0), mix("#8a5a82", "#ffba62", near * mid * 0.85), glow=0.16 + 0.50 * near * mid)
+            face(m, [(x0, y0, a), (x1, y1, a), (x1, y1, b), (x0, y0, b)], (0, -1, 0), mix("#774d50", "#ffc070", near * mid * 0.85), glow=0.16 + 0.50 * near * mid)
     for z in POSTS[1:-1]:
         rib = [(-1.36 + 2.72 * k / 8, 2.74 + 0.27 * math.sin(math.pi * k / 8) ** 0.7 - 0.02) for k in range(9)]
         for (x0, y0), (x1, y1) in zip(rib, rib[1:]):
@@ -720,7 +720,7 @@ def Bus_Inside():
             z0, z1 = POSTS[i] + 0.16, POSTS[i + 1]
             m.box((x - s * 0.055, 0.98, (z0 + z1) / 2), (0.03, 0.62, z1 - z0 - 0.12), mix(low, "plum", 0.5), bevel=0.02, crooked=0.004, glow=0.06)
             m.push((x - s * 0.02, 2.025, (z0 + z1) / 2), (0, s * 90, 0))
-            frame(m, z1 - z0 - 0.10, 1.05, 0.17, 0.07, 0.05, mix(TRIM, "#a06a86", 0.35), back=0.04, glow=0.10)
+            frame(m, z1 - z0 - 0.10, 1.05, 0.17, 0.07, 0.05, mix(TRIM, "#8a5b5e", 0.35), back=0.04, glow=0.10)
             for a in range(4):  # the round corners are closed
                 r, w, h = 0.17, (z1 - z0) / 2 + 0.02, 0.60
                 sx, sy = (1, 1, -1, -1)[a], (1, -1, -1, 1)[a]
@@ -749,7 +749,7 @@ def Bus_Inside():
     for s in (-1, 1):
         m.box((s * 1.225, 2.06, -4.56), (0.29, 1.42, 0.12), wall, bevel=0, crooked=0, glow=0.12)
     m.push((0, 2.06, -4.50), (0, 180, 0))
-    frame(m, 2.10, 1.32, 0.24, 0.10, 0.07, mix(TRIM, "#a06a86", 0.30), seg=4, back=0.05, glow=0.10)
+    frame(m, 2.10, 1.32, 0.24, 0.10, 0.07, mix(TRIM, "#8a5b5e", 0.30), seg=4, back=0.05, glow=0.10)
     for sx in (-1, 1):
         for sy in (-1, 1):
             arc = [(sx * (0.81 + math.cos(math.radians(t)) * 0.24), sy * (0.42 + math.sin(math.radians(t)) * 0.24)) for t in (0, 22, 45, 68, 90)]
@@ -758,7 +758,7 @@ def Bus_Inside():
     m.box((0, 1.325, -4.47), (2.3, 0.07, 0.24), "wood2", bevel=0.02, crooked=0.006, glow=0.08)
     m.box((0, 0.74, -4.08), (2.64, 0.28, 0.74), "wood", bevel=0.02, crooked=0.004, glow=0.05)
     for i in range(6):
-        m.box((-1.08 + i * 0.432, 0.945, -4.09), (0.425, 0.16, 0.80), mix("giant2", "shadow", 0.05 * (i % 3)), bevel=0.055, crooked=0.008, vary=0.03, glow=0.08, edge=mix("giant2", "#a79be6", 0.45))
+        m.box((-1.08 + i * 0.432, 0.945, -4.09), (0.425, 0.16, 0.80), mix("giant2", "shadow", 0.05 * (i % 3)), bevel=0.055, crooked=0.008, vary=0.03, glow=0.08, edge=mix("giant2", "#a2b1b8", 0.45))
     # eight seats, in the order in which the houses go dark
     patches = {1: (-0.12, 1.47, "tree"), 4: (0.16, 1.30, "plum"), 6: (0.05, 1.50, "hay")}
     for i in range(8):
@@ -807,7 +807,7 @@ def lantern(m, at, big=1.0, lit="Lantern_glass"):
 def bead(m, x, y, r=0.026, start=1.0):
     """A black glass eye with a small white light, sewn on where the face is."""
     p, n = m.skin((x, y, start), (0, 0, -1))
-    m.ball(p, (r, r * 1.15, r * 0.62), "#1a1030", detail=1, vary=0)
+    m.ball(p, (r, r * 1.15, r * 0.62), "#1d2326", detail=1, vary=0)
     m.ball((p[0] + r * 0.3, p[1] + r * 0.42, p[2] + r * 0.50), (r * 0.27, r * 0.29, r * 0.18), "#ffffff", detail=1, vary=0, glow=0.9)
     return p
 
@@ -854,11 +854,11 @@ def brim_hat(m, at, color, band, lean, r=0.17):
 
 def Guest_1():
     """The mole from the first house. It has put on its good hat, and it cannot see you without its glasses."""
-    fur = "#6a5890"
-    m = sitting("Guest_1", 61, "wall2", fur, 1.0, paws="#a9789c", fine=True)
+    fur = "#636e73"
+    m = sitting("Guest_1", 61, "wall2", fur, 1.0, paws="#91676a", fine=True)
     head(m, fur, detail=3, shape=lambda p: (p.x, p.y, p.z * (1.15 if p.z > 0 else 1.0)))
-    m.ball((0, 0.70, 0.205), (0.085, 0.075, 0.115), mix(fur, "#a9789c", 0.35), detail=2, vary=0)
-    m.ball((0, 0.715, 0.315), (0.040, 0.034, 0.030), "#c07f9f", detail=1, vary=0)
+    m.ball((0, 0.70, 0.205), (0.085, 0.075, 0.115), mix(fur, "#91676a", 0.35), detail=2, vary=0)
+    m.ball((0, 0.715, 0.315), (0.040, 0.034, 0.030), "#a56d71", detail=1, vary=0)
     for s in (-1, 1):
         p = bead(m, s * 0.082, 0.790, 0.017)
         tube(m, [(p[0] + math.cos(math.radians(t)) * 0.052, p[1] + math.sin(math.radians(t)) * 0.052, p[2] + 0.022 + (-0.02 * abs(math.cos(math.radians(t))) if math.cos(math.radians(t)) * s > 0 else 0)) for t in range(0, 360, 45)], 0.009, "metal", sides=4, closed=True)
@@ -874,29 +874,29 @@ def Guest_1():
 
 def Guest_2():
     """The youngest: a mouse, with ears that are too big. Somebody has mended one of them."""
-    fur, t = "#a88fae", 0.76
+    fur, t = "#82888b", 0.76
     m = sitting("Guest_2", 62, "tree", fur, t, body=(0.23, 0.29, 0.20), fine=True)
     head(m, fur, (0, 0.76, 0.0), (0.225, 0.205, 0.200), detail=3)
-    m.ball((0, 0.715, 0.180), (0.070, 0.055, 0.075), mix(fur, "#d9cdf5", 0.35), detail=1, vary=0)
-    m.ball((0, 0.735, 0.250), (0.026, 0.022, 0.020), "#b0608a", detail=1, vary=0)
+    m.ball((0, 0.715, 0.180), (0.070, 0.055, 0.075), mix(fur, "#cfc3a6", 0.35), detail=1, vary=0)
+    m.ball((0, 0.735, 0.250), (0.026, 0.022, 0.020), "#975357", detail=1, vary=0)
     for s in (-1, 1):
         bead(m, s * 0.095, 0.785, 0.030)
         m.push((s * 0.185, 0.925, -0.03), (-8, s * -18, s * -22))
         m.ball((0, 0.05, 0), (0.150, 0.155, 0.032), fur, detail=2, vary=0)
-        m.ball((0, 0.05, 0.020), (0.108, 0.112, 0.020), "#b9809f", detail=1, vary=0)
+        m.ball((0, 0.05, 0.020), (0.108, 0.112, 0.020), "#9f6e71", detail=1, vary=0)
         if s > 0:
             m.box((0.055, 0.125, 0.026), (0.105, 0.09, 0.016), "wall", rot=(0, 0, -18), bevel=0, crooked=0.006)
             for k in range(3):
                 m.box((0.022 + k * 0.033, 0.072 + k * -0.010, 0.036), (0.009, 0.034, 0.010), "stitch", rot=(0, 0, -18), bevel=0, crooked=0)
         m.pop()
     seam(m, (0, 0.76, 0), 45, 205, 6, wide=0.008)
-    tube(m, [(0.16, 0.06, -0.16), (0.30, 0.05, -0.02), (0.31, 0.07, 0.18), (0.24, 0.02, 0.30), (0.26, -0.10, 0.36)], 0.016, "#b9809f", sides=5)
+    tube(m, [(0.16, 0.06, -0.16), (0.30, 0.05, -0.02), (0.31, 0.07, 0.18), (0.24, 0.02, 0.30), (0.26, -0.10, 0.36)], 0.016, "#9f6e71", sides=5)
     return finish(m, t)
 
 
 def Guest_3():
     """The owl who kept the clock. One eye is only a button now."""
-    fur, t = "#7d659c", 1.04
+    fur, t = "#6d787d", 1.04
     m = sitting("Guest_3", 63, fur, "hay", t, body=(0.275, 0.34, 0.235))
     head(m, fur, (0, 0.74, 0.0), (0.245, 0.205, 0.205), shape=lambda p: (p.x * (1 + 0.10 * p.y), p.y * (1 - 0.10 * abs(p.x)), p.z))
     for s in (-1, 1):
@@ -905,7 +905,7 @@ def Guest_3():
         m.push(p, (0, s * 20, 0))
         m.lathe((0, 0, 0), [(0.108, -0.03), (0.104, 0.012), (0.060, 0.030), (0.0, 0.034)], "stone2", sides=12, rot=(90, 0, 0), edge="stone2", bevel=0)
         if s < 0:
-            m.ball((0, 0, 0.040), (0.040, 0.044, 0.022), "#1a1030", detail=1, vary=0)
+            m.ball((0, 0, 0.040), (0.040, 0.044, 0.022), "#1d2326", detail=1, vary=0)
             m.ball((0.012, 0.018, 0.058), (0.011, 0.012, 0.007), "#ffffff", detail=1, vary=0, glow=0.9)
         else:
             m.lathe((0, 0, 0.022), [(0.046, 0), (0.046, 0.016), (0.036, 0.020), (0.0, 0.014)], "rust", sides=10, rot=(90, 0, 0))
@@ -922,11 +922,11 @@ def Guest_3():
 
 def Guest_4():
     """The hedgehog. An apple leaf and a clothes peg still sit on its back."""
-    fur, t = "#b295ae", 0.95
+    fur, t = "#998082", 0.95
     m = sitting("Guest_4", 64, "plum", fur, t)
     head(m, fur, (0, 0.72, 0.02), (0.185, 0.180, 0.180))
     m.ball((0, 0.690, 0.195), (0.066, 0.058, 0.085), fur, detail=1, vary=0)
-    m.ball((0, 0.705, 0.280), (0.030, 0.026, 0.024), "#2a1838", detail=1, vary=0)
+    m.ball((0, 0.705, 0.280), (0.030, 0.026, 0.024), "#242a2d", detail=1, vary=0)
     for s in (-1, 1):
         bead(m, s * 0.080, 0.755, 0.024)
         m.ball((s * 0.155, 0.845, 0.045), (0.050, 0.055, 0.028), fur, detail=1, vary=0, rot=(0, s * 20, 0))
@@ -949,7 +949,7 @@ def Guest_4():
 
 def Guest_5():
     """The badger, the baker of the village. A sleeve is patched, one button is gone."""
-    dark, pale, t = "#54467a", "#a99ac6", 1.02
+    dark, pale, t = "#535d62", "#929a9e", 1.02
     m = sitting("Guest_5", 65, "rust", dark, t, body=(0.275, 0.325, 0.235))
     at = (0, 0.755, 0.0)
     def stripes(p, n):
@@ -957,7 +957,7 @@ def Guest_5():
         return pale if x < 0.034 or x > 0.128 else None
     head(m, dark, at, (0.205, 0.195, 0.195), detail=3, tone=stripes)
     m.ball((0, 0.700, 0.185), (0.082, 0.068, 0.110), pale, detail=2, vary=0)
-    m.ball((0, 0.720, 0.292), (0.036, 0.030, 0.026), "#1f1233", detail=1, vary=0)
+    m.ball((0, 0.720, 0.292), (0.036, 0.030, 0.026), "#1f2629", detail=1, vary=0)
     for s in (-1, 1):
         bead(m, s * 0.082, 0.785, 0.022)
         m.ball((s * 0.150, 0.925, -0.02), (0.058, 0.060, 0.032), dark, detail=1, vary=0, rot=(0, 0, s * -20))
@@ -974,16 +974,16 @@ def Guest_5():
 
 def Guest_6():
     """The fox plays the fiddle on Sundays. Its tail lies around it like a blanket."""
-    fur, pale, t = "#9b5a63", "#b9a3c6", 1.08
-    m = sitting("Guest_6", 66, "tree2", "#4b2f5e", t, body=(0.235, 0.33, 0.20))
+    fur, pale, t = "#9b5a63", "#949b9e", 1.08
+    m = sitting("Guest_6", 66, "tree2", "#3e474b", t, body=(0.235, 0.33, 0.20))
     head(m, fur, (0, 0.765, 0.0), (0.195, 0.180, 0.180), tone=lambda p, n: pale if n.y < -0.25 and n.z > -0.2 else None)
     m.ball((0, 0.725, 0.190), (0.062, 0.050, 0.130), fur, detail=2, vary=0, tone=lambda p, n: pale if n.y < 0.05 else None, shape=lambda p: (p.x * (1 - 0.30 * p.z), p.y * (1 - 0.25 * p.z), p.z))
-    m.ball((0, 0.735, 0.318), (0.026, 0.022, 0.020), "#1f1233", detail=1, vary=0)
+    m.ball((0, 0.735, 0.318), (0.026, 0.022, 0.020), "#1f2629", detail=1, vary=0)
     for s in (-1, 1):
         bead(m, s * 0.078, 0.800, 0.022)
         m.push((s * 0.120, 0.890, -0.015), (-6, s * -10, s * -12))
-        m.lathe((0, 0, 0), [(0.078, -0.02), (0.060, 0.09), (0.0, 0.215)], fur, sides=4, rot=(0, 45, 0), tone=lambda p, n: "#4b2f5e" if p.y > (0.765 + 0.245) * t else None)
-        m.lathe((0, 0.005, 0.030), [(0.050, 0.0), (0.0, 0.150)], "#4b2f5e", sides=4, rot=(4, 45, 0))
+        m.lathe((0, 0, 0), [(0.078, -0.02), (0.060, 0.09), (0.0, 0.215)], fur, sides=4, rot=(0, 45, 0), tone=lambda p, n: "#3e474b" if p.y > (0.765 + 0.245) * t else None)
+        m.lathe((0, 0.005, 0.030), [(0.050, 0.0), (0.0, 0.150)], "#3e474b", sides=4, rot=(4, 45, 0))
         m.pop()
     seam(m, (0, 0.765, 0), 45, 100, 2, wide=0.008)
     # the tail comes around from behind and ends in its lap
@@ -1003,7 +1003,7 @@ def Guest_6():
 
 def Guest_7():
     """The frog from the well house, the smallest one, in a cap that somebody knitted too long."""
-    fur, t = "#4d8a8c", 0.74
+    fur, t = "#3e6557", 0.74
     m = sitting("Guest_7", 67, "wall", fur, t, body=(0.25, 0.28, 0.215))
     head(m, fur, (0, 0.70, 0.01), (0.250, 0.170, 0.200), shape=lambda p: (p.x * (1 - 0.12 * max(0, p.y)), p.y, p.z))
     for s in (-1, 1):
@@ -1012,7 +1012,7 @@ def Guest_7():
     for i in range(9):  # a wide mouth, sewn
         x = (i - 4) * 0.040
         y = 0.660 + 0.0016 * (i - 4) ** 2 * 1.4
-        sewn(m, (x - 0.014, y), (x + 0.014, y + 0.0045 * (1 if i > 4 else -1 if i < 4 else 0)), "#24485c", wide=0.008)
+        sewn(m, (x - 0.014, y), (x + 0.014, y + 0.0045 * (1 if i > 4 else -1 if i < 4 else 0)), "#204236", wide=0.008)
     # the cap hangs down on one side and ends in a wool ball
     path, rad = [(0, 0.835, -0.05), (0.01, 0.930, -0.07), (0.05, 1.010, -0.08), (0.14, 1.030, -0.06), (0.235, 0.950, -0.02), (0.275, 0.850, 0.02)], [0.150, 0.128, 0.092, 0.064, 0.044, 0.028]
     rings = []
@@ -1029,12 +1029,12 @@ def Guest_7():
 
 def Guest_8():
     """Grandmother sheep from the house at the top. She has gone first in everything, only not tonight."""
-    wool, face_c, t = "#a493c4", "#54406f", 0.98
+    wool, face_c, t = "#8f989d", "#4b5459", 0.98
     m = sitting("Guest_8", 68, "stone", face_c, t, body=(0.275, 0.32, 0.235))
     head(m, face_c, (0, 0.735, 0.04), (0.155, 0.180, 0.180), shape=lambda p: (p.x * (1 - 0.18 * max(0, -p.y)), p.y, p.z))
     m.ball((0, 0.680, 0.165), (0.074, 0.062, 0.070), mix(face_c, wool, 0.35), detail=1, vary=0)
     for x in (-0.020, 0.020):
-        sewn(m, (x, 0.700), (x * 0.5, 0.682), "#2a1838")
+        sewn(m, (x, 0.700), (x * 0.5, 0.682), "#242a2d")
     for s in (-1, 1):
         bead(m, s * 0.072, 0.765, 0.022)
         sewn(m, (s * 0.105, 0.822), (s * 0.050, 0.828), wool, wide=0.010)  # old eyebrows
@@ -1096,7 +1096,7 @@ def Follower_Sitting():
         "Leg left": ((0, 0, 0), (0, -99, 0)), "Leg right": ((0, 0, 0), (0, -99, 0))})
     bm = m.now["bm"]
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -20], context="VERTS")
-    fur, worn = "#46315f", "#6a4d80"
+    fur, worn = "#3f484c", "#586266"
     ragged = lambda p, n: worn if (math.sin(p.y * 8 + p.x * 13) + math.sin(p.z * 15 + p.y * 5)) > 1.1 else fur
     thin = lambda p: (p.x * (1 - 0.15 * p.y), p.y, p.z * (1 - 0.15 * p.y))
     for s in (-1, 1):  # knees too high, feet flat on the floor

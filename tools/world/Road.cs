@@ -92,7 +92,7 @@ public static partial class Map
     // The way out of the mine: rock like in the cave, never see-through, and two frames of timber that hold it up
     static void MinePassage(Transform a)
     {
-        const string path = Root + "Art/Craft/Mine_Passage.asset"; Directory.CreateDirectory(Root + "Art/Craft"); AssetDatabase.DeleteAsset(path); var shelf = ScriptableObject.CreateInstance<MeshShelf>(); AssetDatabase.CreateAsset(shelf, path); var all = new List<Mesh>(); var dice = new System.Random(413); var color = Hex("#58468f");
+        const string path = Root + "Art/Craft/Mine_Passage.asset"; Directory.CreateDirectory(Root + "Art/Craft"); AssetDatabase.DeleteAsset(path); var shelf = ScriptableObject.CreateInstance<MeshShelf>(); AssetDatabase.CreateAsset(shelf, path); var all = new List<Mesh>(); var dice = new System.Random(413); var color = Hex("#5d6b72");
         void Wall(string name, Vector3 o, Vector3 u, Vector3 v, Vector3 n, Rect face, float deep)
         {
             var clay = new Clay(); float own = Roll(dice, 0f, 90f); Slabs(clay, dice, color, o, u, v, n, face, new Vector2(1.9f, 2.5f), (s, y) => deep * (0.2f + 0.8f * Mathf.Clamp01(Mathf.PerlinNoise(s * 0.3f + own, y * 0.24f + own) * 0.8f + Roll(dice, 0f, 0.3f))), (s, y) => 1f);
@@ -186,7 +186,7 @@ public static partial class Map
         var a = T("Last metres", art); Transform Stand(string model, float x, float z, float yaw) => Put(model, a, new Vector3(x, RoadY(z), z), yaw);
         // The old bus stop, then the lamps. One of them still tries: its glass is a part of its own and has a small light
         Stand("Bus_Stop", -8f, 419.5f, -90f); Stand("Street_Lamp_a", -6.3f, 423.6f, 6f); Stand("Street_Lamp_b", -6.4f, 448.4f, -8f); Stand("Street_Lamp_a", -6.2f, 460.6f, -14f); Stand("Street_Lamp_d", -6.5f, 472.6f, -11f);
-        var lamp = Stand("Street_Lamp_c", -6.6f, 431.8f, 3f); lamp.name = "Flickering lamp"; Shine(lamp, new Vector3(1.14f, 4.4f, 0f), "#ffb02e", 0.9f, 5f); Loose(lamp); Set(lamp.gameObject.AddComponent<Flicker>(), ("glow", lamp.GetComponentInChildren<Glow>()), ("glass", lamp.Find("Lamp_glass").GetComponent<MeshRenderer>()));
+        var lamp = Stand("Street_Lamp_c", -6.6f, 431.8f, 3f); lamp.name = "Flickering lamp"; Shine(lamp, new Vector3(1.14f, 4.4f, 0f), "#ffb445", 0.9f, 5f); Loose(lamp); Set(lamp.gameObject.AddComponent<Flicker>(), ("glow", lamp.GetComponentInChildren<Glow>()), ("glass", lamp.Find("Lamp_glass").GetComponent<MeshRenderer>()));
         // Two poles carry wires out of the mountain. At the second one they are cut
         Stand("Wire_Pole_a", 9.2f, 420f, 0f); Stand("Wires", 9.2f, 420f, 0f); Stand("Wire_Pole_b", 9.3f, 439f, 0f);
         // They ran to the bus and dropped what was heavy. Nothing here is higher than 0.3 m: nobody can hide behind it

@@ -18,7 +18,9 @@ namespace Rei
 
         [Header("Jump")]
         [Tooltip("Metres.")]
-        [Min(0.1f)] public float jumpHeight = 1.8f;
+        [Min(0.1f)] public float jumpHeight = 1.35f;
+        [Tooltip("Seconds it ducks before it leaves the ground. You see it gather itself, and you still feel no delay.")]
+        [Range(0f, 0.15f)] public float jumpDuck = 0.06f;
         [Tooltip("Seconds until the highest point. Smaller feels snappier.")]
         [Min(0.05f)] public float timeUp = 0.4f;
         [Tooltip("How much stronger gravity is on the way down. Bigger feels less floaty.")]
@@ -26,7 +28,7 @@ namespace Rei
         [Tooltip("Metres per second. You never fall faster than this.")]
         public float fastestFall = 18f;
         [Tooltip("How much of the rest of the way up is left when you let go of the key early.")]
-        [Range(0f, 1f)] public float shortJump = 0.5f;
+        [Range(0f, 1f)] public float shortJump = 0.78f;
         [Tooltip("Seconds after an edge in which a jump still works.")]
         public float edgeForgiveness = 0.1f;
         [Tooltip("Seconds before landing in which a press already counts.")]

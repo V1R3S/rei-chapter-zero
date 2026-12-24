@@ -25,7 +25,72 @@ def clear():
         bpy.data.meshes.remove(mesh)
 
 
+def rigged(model):
+    """One mesh with a skeleton instead of loose parts: every part hangs on its bone, a soft part bends along a row of bones."""
+    obs, spec = model.objects(), model.rig
+    for ob in [ob for ob in obs if not ob.data.vertices]:  # the part every model begins with, if nothing was put into it
+        obs.remove(ob)
+        bpy.data.objects.remove(ob)
+    V = kit.V
+    place = {name: (V(head), V(tail)) for name, parent, head, tail in spec["bones"]}
+    for ob in obs:
+        how = spec["bind"][ob.name]
+        chain = [how] if isinstance(how, str) else list(how)
+        groups = {b: ob.vertex_groups.new(name=b) for b in chain}
+        joints = [place[b][0] for b in chain] + [place[chain[-1]][1]]
+        for v in ob.data.vertices:
+            if len(chain) == 1:
+                groups[chain[0]].add([v.index], 1.0, "REPLACE")
+                continue
+            p, best, g = ob.location + v.co, 1e9, 0.0
+            for i in range(len(chain)):
+                a, way = joints[i], joints[i + 1] - joints[i]
+                u = max(0.0, min(1.0, (p - a).dot(way) / max(way.length_squared, 1e-9)))
+                d = (p - (a + way * u)).length
+                if d < best:
+                    best, g = d, i + u
+            ws = [max(0.0, min(1.0, (0.5 + spec["blend"] - abs(g - (i + 0.5))) / (2 * spec["blend"]))) for i in range(len(chain))]
+            total = sum(ws) or 1.0
+            for b, w in zip(chain, ws):
+                if w > 0:
+                    groups[b].add([v.index], w / total, "REPLACE")
+    bpy.ops.object.select_all(action="DESELECT")
+    for ob in obs:
+        ob.select_set(True)
+    bpy.context.view_layer.objects.active = obs[0]
+    bpy.ops.object.join()
+    mesh = obs[0]
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    mesh.name = mesh.data.name = model.name
+    arm = bpy.data.armatures.new(model.name + "_Rig")
+    rig = bpy.data.objects.new("Rig", arm)
+    bpy.context.scene.collection.objects.link(rig)
+    bpy.context.view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="EDIT")
+    for name, parent, head, tail in spec["bones"]:
+        b = arm.edit_bones.new(name)
+        b.head, b.tail = place[name]
+        if parent:
+            b.parent = arm.edit_bones[parent]
+    bpy.ops.object.mode_set(mode="OBJECT")
+    mesh.parent = rig
+    mesh.modifiers.new("Armature", "ARMATURE").object = rig
+    return rig, mesh
+
+
 def export(model):
+    if model.rig:
+        rig, mesh = rigged(model)
+        os.makedirs(OUT, exist_ok=True)
+        bpy.ops.object.select_all(action="DESELECT")
+        rig.select_set(True)
+        mesh.select_set(True)
+        bpy.context.view_layer.objects.active = rig
+        # Unity turns it the right way round itself (ModelImport.cs): baking the turn here would break the bones.
+        bpy.ops.export_scene.fbx(filepath=os.path.join(OUT, model.name + ".fbx"), use_selection=True, object_types={"ARMATURE", "MESH"}, apply_unit_scale=True,
+                                 apply_scale_options="FBX_SCALE_ALL", axis_forward="-Z", axis_up="Y", bake_space_transform=False, mesh_smooth_type="OFF",
+                                 use_mesh_modifiers=False, bake_anim=False, colors_type="SRGB", add_leaf_bones=True, use_armature_deform_only=True, path_mode="STRIP")  # the leaf bones tell ToyRig.cs how long the last bone of an ear is
+        return [mesh]
     obs = model.objects()
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.object.select_all(action="DESELECT")

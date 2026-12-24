@@ -12,6 +12,15 @@ from mathutils.noise import noise
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PALETTE = json.load(open(os.path.join(ROOT, "art", "palette.json"), encoding="utf8"))
 
+# What a thing is made of: the layers of tools/blender/textures.py, drawn by World.shader. Every point of a model carries the number.
+MAT = dict(cobble=0, stone=1, rock=2, plaster=3, wood=4, tiles=5, cloth=6, metal=7, earth=8, bark=9, paint=10, thatch=11, mossrock=12, slab=13,
+           knit=14, slates=15, asphalt=16, mud=17, plain=18, leaf=19, paintmetal=20, leather=21, plaster2=22, brick=23)
+# A color name of the palette usually says what it is. `mat=` on a shape says it exactly.
+BY_COLOR = dict(ground="earth", ground2="earth", path="slab", cliff="rock", rock="rock", rock2="rock", wall="plaster", wall2="plaster2", roof="tiles", roof2="tiles",
+                wood="wood", wood2="wood", stone="stone", stone2="stone", tree="leaf", tree2="leaf", grass="leaf", grass2="leaf", meadow="earth", hero="cloth", hero2="cloth",
+                stitch="knit", giant="rock", giant2="rock", bus="paintmetal", plum="cloth", cream="paint", metal="metal", brass="metal", rust="metal", cloth="cloth", hay="thatch",
+                follower="cloth", scarf="knit", moss="mossrock", teal="paint", slate="slates", leather="leather", brick="brick", ivory="cloth")
+
 
 def rgb(c):
     """'wall' (a name in art/palette.json) or '#8472c4' to three numbers, as you see them on a screen."""
@@ -42,6 +51,8 @@ class Model:
 
     def __init__(self, name, seed=1):
         self.name, self.rnd, self.parts, self.stack = name, random.Random(seed), {}, [(Matrix.Identity(3), Vector((0, 0, 0)), 1.0)]
+        self.mat = None  # the material of everything that does not say its own
+        self.rig = None  # a skeleton: see skeleton()
         self.part(name)
 
     # ---------------------------------------------------------------- where the next shape goes
@@ -49,6 +60,7 @@ class Model:
         if name not in self.parts:
             bm = bmesh.new()
             bm.loops.layers.color.new("Col")
+            bm.loops.layers.uv.new("Mat")
             bm.faces.layers.int.new("smooth")
             self.parts[name] = dict(bm=bm, pivot=Vector(pivot))
         self.now = self.parts[name]
@@ -67,9 +79,13 @@ class Model:
         return self.rnd.uniform(a, b)
 
     # ---------------------------------------------------------------- the one way in for every shape
-    def add(self, verts, faces, color, edge=None, glow=0.0, vary=0.05, smooth=False, bevel=0.0, light=0.22, segments=1, foot=0.0, tone=None, facevary=0.02):
+    def add(self, verts, faces, color, edge=None, glow=0.0, vary=0.05, smooth=False, bevel=0.0, light=0.22, segments=1, foot=0.0, tone=None, facevary=0.02, mat=None):
         """verts in Unity metres. bevel: soft edges, painted lighter by `light`. foot: how much darker it is at its lowest point.
-        tone(p, n) gives a color for a face by its middle and normal (Unity space), or None."""
+        tone(p, n) gives a color for a face by its middle and normal (Unity space), or None.
+        mat: what it is made of, a name of MAT. Without it the name of the color decides, then the model, then "plain"."""
+        layer = MAT[mat or self.mat or (BY_COLOR.get(color, "plain") if isinstance(color, str) else "plain")]
+        if glow > 0.5:
+            layer = MAT["plain"]
         r, o, s = self.stack[-1]
         bm = bmesh.new()
         vs = [bm.verts.new(V(o + r @ (Vector(p) * s))) for p in verts]
@@ -91,16 +107,16 @@ class Model:
         k = 1 + self.r(-vary, vary)
         warm = self.r(-vary, vary) * 0.35
         base = (base[0] * (k + warm), base[1] * k, base[2] * (k - warm))
-        bright = rgb(edge) if edge else mix(base, (0.86, 0.80, 1.0), light)
+        bright = rgb(edge) if edge else mix(base, (0.84, 0.92, 0.96), light * 0.3)
         ys = [v.co.z for v in bm.verts]
         low, tall = min(ys), max(max(ys) - min(ys), 1e-4)
-        self._take(bm, base, bright, edges, glow, smooth, foot, low, tall, tone, facevary)
+        self._take(bm, base, bright, edges, glow, smooth, foot, low, tall, tone, facevary, layer)
         bm.free()
         return self
 
-    def _take(self, bm, base, bright, edges, glow, smooth, foot, low, tall, tone, facevary):
+    def _take(self, bm, base, bright, edges, glow, smooth, foot, low, tall, tone, facevary, layer=18):
         to = self.now["bm"]
-        col, sm, place = to.loops.layers.color["Col"], to.faces.layers.int["smooth"], {}
+        col, sm, place, uv = to.loops.layers.color["Col"], to.faces.layers.int["smooth"], {}, to.loops.layers.uv["Mat"]
         p = V(self.now["pivot"])
         for v in bm.verts:
             place[v] = to.verts.new(v.co - p)
@@ -119,6 +135,7 @@ class Model:
             for a, b in zip(g.loops, f.loops):
                 d = 1 - foot * (1 - min(1, (b.vert.co.z - low) / tall * 1.6))
                 a[col] = (max(0, min(1, c[0] * j * d)), max(0, min(1, c[1] * j * d)), max(0, min(1, c[2] * j * d)), glow)
+                a[uv].uv = (layer, 0)
 
     # ---------------------------------------------------------------- shapes
     def box(self, at, size, color, rot=(0, 0, 0), bevel=0.05, crooked=0.02, taper=1.0, **more):
@@ -348,8 +365,8 @@ class Model:
                                 dark += (1 - hit[3] / reach) ** 0.7 * (0.35 + 0.65 * d.z)
                         seen[key] = min(1, dark / (rays * 0.5))
                     k = 1 - strength * seen[key]
-                    # shadows are violet, never grey
-                    loop[col] = (c[0] * k * (0.55 + 0.45 * k), c[1] * k * (0.5 + 0.5 * k), c[2] * (0.35 + 0.65 * k), c[3])
+                    # shadows are deep teal, never grey
+                    loop[col] = (c[0] * k * (0.5 + 0.5 * k), c[1] * k * (0.64 + 0.36 * k), c[2] * k * (0.74 + 0.26 * k), c[3])
         return self
 
     def split(self, longest):
@@ -377,6 +394,13 @@ class Model:
             n = -n
         back = r.transposed()
         return tuple(back @ (Vector((-p.x, p.z, -p.y)) - o) / s), tuple(back @ Vector((-n.x, n.z, -n.y)))
+
+    def skeleton(self, bones, bind, blend=0.25):
+        """Makes the model one skinned mesh. bones: (name, parent or None, head, tail) in Unity metres.
+        bind: the name of a part -> the bone it hangs on, or a list of bones in a row (the part bends along them).
+        A model from Tripo that replaces ours must bring bones with the same names."""
+        self.rig = dict(bones=bones, bind=bind, blend=blend)
+        return self
 
     def triangles(self):
         return sum(len(f.verts) - 2 for p in self.parts.values() for f in p["bm"].faces)

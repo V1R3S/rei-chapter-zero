@@ -30,15 +30,22 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Bump: 1
     - _Fog: 1
     - _GlowPower: 1.25
     - _GlowTaken: 1
     - _Gone: 0
+    - _Lift: 0
+    - _Mat: 18
+    - _Moss: 0.5
     - _Painted: 1
     - _PatternSize: 1
     - _PatternStrength: 0
+    - _Rest: 0
+    - _Scale: 1
     - _SeeThrough: 0
     - _Slabs: 0
+    - _Wet: 1
     - _Wind: 0
     - _WorldPattern: 0
     m_Colors:

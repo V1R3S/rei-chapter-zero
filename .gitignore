@@ -55,3 +55,6 @@ desktop.ini
 
 # Python leftovers
 __pycache__/
+
+# The original textures: 80 MB, and every one can be downloaded again (art/textures/sources.csv, tools/get-textures.mjs)
+/art/textures/raw/

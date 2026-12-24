@@ -21,7 +21,7 @@
 //   await Player.Run("bus")     the last metres and the drive out, pictures end-*.png. "bus5": with only five lights left
 //   await Player.Run("opening") pictures of the first ten seconds, builds/check/light-opening-*.png
 //   await Player.Run("shots")   a slow walk that takes the pictures builds/check/village-*.png ("shots2": fast and forest way)
-public static class Player
+public static partial class Player
 {
     static HeroMove hero; static Gamepad pad; static Mouse mouse; static StringBuilder log; static int fps, seed, minutes;
     static Vector2 stick; static bool jump; static bool failed; static float clock; static bool shots; static string part, filmName; static bool gates; static int gate; static float nextGate; static bool InGate() { float z = Pos.z; return z > 101f && z < 119f || z > 189f && z < 209f || z > 309f && z < 328f || z > 401f && z < 418f; } static string otherWay; static int film = -1; static Follower traced; public static float traceFrom = -99f;
@@ -53,7 +53,7 @@ public static class Player
         Time.captureDeltaTime = Dt;
         var done = new TaskCompletionSource<bool>(); int last = -1;
         var stack = new Stack<IEnumerator>();
-        stack.Push(what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "idle" ? Idle() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "feel" ? Feel() : what.StartsWith("grid") ? Grid(what[4] - '0') : what == "switches" ? Switches() : what.StartsWith("whole") ? Whole(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "meet" ? Meet() : what.StartsWith("steps") ? Steps(what[5] - '0') : what == "feather" ? TakeFeather() : what.StartsWith("stand") ? Stand(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("camera") ? CameraWalk() : Shots());
+        stack.Push(what == "toy" ? Toy() : what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "idle" ? Idle() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "feel" ? Feel() : what.StartsWith("grid") ? Grid(what[4] - '0') : what == "switches" ? Switches() : what.StartsWith("whole") ? Whole(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "meet" ? Meet() : what.StartsWith("steps") ? Steps(what[5] - '0') : what == "feather" ? TakeFeather() : what.StartsWith("stand") ? Stand(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("camera") ? CameraWalk() : Shots());
         Action tick = () =>
         {
             if (InputState.currentUpdateType != InputUpdateType.Dynamic || Time.frameCount == last || done.Task.IsCompleted) return;
@@ -140,6 +140,8 @@ public static class Player
         if (float.IsNaN(landY)) { Fail($"jump {number}: nothing to land on at ({to.x:0.0}, {to.y:0.0})"); yield break; }
         bool isThrow = far > 3.2f;
         stick = isThrow ? dir : Vector2.zero; jump = true; yield return null; yield return null;
+        // Up onto something high a person holds the key a moment longer. Let go before the top, or the ears would open.
+        if (!isThrow && landY - from.y > 0.9f) for (int k = 0; k < 9; k++) yield return null;
         t = 0f; float accel = isThrow ? 10f : 32f; Vector3 before = Pos;
         while (t < 4f)
         {

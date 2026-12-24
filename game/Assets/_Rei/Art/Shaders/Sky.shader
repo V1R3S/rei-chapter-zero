@@ -1,4 +1,4 @@
-// The night sky: one blue that gets deeper towards the top, a few stars, long soft clouds, the moon behind you,
+// The sky of the rainy night: a dark teal that gets deeper towards the top, heavy clouds that drift, the moon behind them,
 // and three rows of mountains that only exist here. They cost nothing and stand in every direction.
 // The lowest blue is the fog color of the scene, so far things melt into the sky without an edge.
 Shader "Rei/Sky"
@@ -66,21 +66,17 @@ Shader "Rei/Sky"
                 half3 low = unity_FogColor.rgb;
                 half3 color = lerp(low, _High.rgb, smoothstep(0.02, 0.75, up));
 
-                // Stars: one in some fields of a grid on the dome, bigger or smaller, and never close to the horizon.
-                float2 field = way.xz / max(up + 0.35, 0.2) * 26.0, cell = floor(field);
-                float chance = Hash(cell);
-                float2 at = float2(Hash(cell + 7.1), Hash(cell + 3.7)) * 0.6 + 0.2;
-                float star = smoothstep(0.075 * (0.4 + 0.6 * Hash(cell + 9.2)), 0.02, length(frac(field) - at)) * step(0.80, chance) * smoothstep(0.10, 0.5, up);
-                color += _Moon.rgb * (star * _Stars * (0.35 + 0.65 * Hash(cell + 1.3)));
+                // Rain clouds: two heavy layers that drift, darker where they are thick. The picture is the same soft one that makes the banks of mist.
+                float2 dome = way.xz / max(up + 0.22, 0.12);
+                float heavy = SAMPLE_TEXTURE2D_LOD(_ReiNoise, sampler_ReiNoise, dome * 0.11 + _Time.y * float2(0.0031, 0.0012), 0).r;
+                float torn = SAMPLE_TEXTURE2D_LOD(_ReiNoise, sampler_ReiNoise, dome * 0.37 - _Time.y * float2(0.0052, 0.0019) + 0.31, 0).r;
+                float cloud = smoothstep(0.30, 0.78, heavy * 0.68 + torn * 0.32);
+                half3 belly = lerp(_Cloud.rgb, _High.rgb * 0.7, smoothstep(0.45, 0.95, heavy * 0.6 + torn * 0.4));
+                color = lerp(color, belly, cloud * smoothstep(-0.02, 0.22, up) * 0.85);
 
-                // Clouds: long strokes of a wide brush.
-                float strokes = Around(turn * 11.0 + up * 3.0, 11.0, 11.0) * 0.6 + Around(turn * 37.0 - up * 9.0, 37.0, 12.0) * 0.25 + Smooth(up * 26.0 + Around(turn * 9.0, 9.0, 14.0) * 5.0, 13.0) * 0.5;
-                color = lerp(color, _Cloud.rgb, smoothstep(0.72, 0.95, strokes) * 0.34 * smoothstep(0.03, 0.14, up) * smoothstep(0.62, 0.3, up));
-
-                // The moon, where the light comes from.
-                float moon = dot(way, GetMainLight().direction), edge = cos(_MoonSize * 0.5 * 0.01745);
-                color += _Moon.rgb * (pow(saturate(moon), 220.0) * 0.30 + pow(saturate(moon), 24.0) * 0.10);
-                color = lerp(color, _Moon.rgb, smoothstep(edge - 0.00006, edge + 0.00006, moon));
+                // The moon is behind the clouds: a pale place in the sky, and the torn edges around it shine.
+                float moon = saturate(dot(way, GetMainLight().direction));
+                color += _Moon.rgb * (pow(moon, 9.0) * 0.16 * (1.0 - cloud * 0.55) + pow(moon, 60.0) * 0.22 * (1.0 - cloud) + pow(moon, 5.0) * 0.08 * cloud * (1.0 - cloud) * 4.0);
 
                 float soft = max(fwidth(up), 0.0005);
                 float far = 0.05 + Row(turn, 17.0, 1.0) * 0.25, middle = 0.02 + Row(turn, 23.0, 2.0) * 0.19, near = -0.02 + Row(turn, 31.0, 5.0) * 0.14;

@@ -36,6 +36,9 @@ namespace Rei
         public bool IsInside { get; private set; }
         /// <summary>1 on the belly right after a throw, 0 when the hero stands again.</summary>
         public float GettingUp => getUp / settings.getUpTime;
+        /// <summary>1 when it has just ducked to jump, 0 when it leaves the ground or does not jump at all.</summary>
+        public float Ducking => duck > 0f ? duck / Mathf.Max(settings.jumpDuck, 0.0001f) : 0f;
+        float duck;
         /// <summary>Metres per second that the hero wants to go. Walls are not subtracted.</summary>
         public Vector3 Velocity => flat + Vector3.up * speedUp;
         public Vector3 Facing { get; private set; } = Vector3.forward;
@@ -83,7 +86,7 @@ namespace Rei
             sincePress = jump.WasPressedThisFrame() ? 0f : getUp > 0f ? sincePress : sincePress + time;
             sinceGround = IsGrounded ? 0f : sinceGround + time;
 
-            Jump(wish);
+            Jump(wish, time);
             IsGliding = canGlide && HoldsJump() && !IsGrounded && (IsGliding || speedUp <= 0f);
             if (IsGliding) IsThrown = false;
 
@@ -147,14 +150,21 @@ namespace Rei
             if (hit.normal.y <= SteepWall) wall = new Vector3(hit.normal.x, 0f, hit.normal.z).normalized;
         }
 
-        void Jump(Vector3 wish)
+        void Jump(Vector3 wish, float time)
         {
-            if (getUp <= 0f && sincePress <= settings.earlyPress && sinceGround <= settings.edgeForgiveness)
+            // A press: it ducks for a moment, the way anything soft gathers itself before it jumps. Then it goes.
+            if (duck <= 0f && getUp <= 0f && sincePress <= settings.earlyPress && sinceGround <= settings.edgeForgiveness)
             {
+                duck = Mathf.Max(settings.jumpDuck, 0.0001f);
+                sincePress = LongAgo; // one press is one jump
+            }
+            else if (duck > 0f && (duck -= time) <= 0f)
+            {
+                duck = 0f;
                 IsThrown = wish != Vector3.zero;
                 if (IsThrown) flat = Facing * settings.throwSpeed;
                 speedUp = MoveMath.JumpSpeed(settings.jumpHeight, settings.timeUp);
-                sincePress = sinceGround = LongAgo; // one press is one jump
+                sinceGround = LongAgo;
                 IsGrounded = false;
                 canCutJump = true;
             }

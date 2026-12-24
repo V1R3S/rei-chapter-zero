@@ -1,28 +1,33 @@
 // The look of everything solid in the game. One shader for all, so a browser can draw it fast.
-// It knows three things that Unity's own shaders do not:
-//   1 the giant's light is the same cone that the rules use (LightBrain writes it). What is bright here can catch you.
-//   2 small warm or pale glows: mushrooms, lanterns, the bus (Glows writes them).
-//   3 what stands between the camera and the hero becomes see-through, so you never lose yourself.
-//   4 the models carry their colors in their points (_Painted). Alpha says how much a spot glows by itself.
-//   5 where things stand on the ground it is a little darker (GroundShade bakes the picture), so nothing floats.
+// Midnight Rain: real materials on our own shapes, wet, in the dark.
+//   1 every point of a model says which material it is made of (a layer of Layers_Color and Layers_Shape), its color is the color of the point.
+//     The material is laid on from three sides, so no model needs a hand-made unwrap.
+//   2 it rains: what looks up is wet and dark and mirrors the sky and every lamp, and puddles with rings lie in the low spots.
+//   3 the giant's light is the same cone that the rules use (LightBrain writes it). What is bright here can catch you.
+//   4 small warm or pale glows: lanterns, windows, mushrooms (Glows writes them).
+//   5 where things stand on the ground it is darker (GroundShade bakes the picture), so nothing floats.
+//   6 the air: thin mist, drifting banks and the giant's beam (Haze.hlsl).
 Shader "Rei/World"
 {
     Properties
     {
-        [MainColor] _BaseColor("Color", Color) = (0.5, 0.45, 0.75, 1)
-        [NoScaleOffset] _Pattern("Pattern: stones, planks, shingles, soft", 2D) = "gray" {}
-        _PatternPick("Which pattern (one of four)", Vector) = (0, 0, 0, 1)
-        _PatternSize("Metres until the pattern repeats", Float) = 4
-        _PatternStrength("Pattern strength", Range(0, 1)) = 0.25
-        [Toggle] _WorldPattern("Pattern follows the world, not the object", Float) = 0
+        [MainColor] _BaseColor("Color", Color) = (0.5, 0.5, 0.5, 1)
+        _Mat("Material layer. Painted models say it point by point instead", Float) = 2
+        _Scale("Size of the material, 1 is as made", Float) = 1
+        _Bump("How deep the material looks", Range(0, 2)) = 1
+        _Wet("How wet it can get", Range(0, 1)) = 1
+        _Moss("How much moss grows on it", Range(0, 1)) = 0.5
+        [Toggle] _WorldPattern("The material follows the world, not the object (off for what moves)", Float) = 1
+        [Toggle] _Rest("A toy with bones: the material stays where it was when the toy stood still (uv2, uv3)", Float) = 0
         [HDR] _Emission("Glows by itself", Color) = (0, 0, 0, 0)
+        _Lift("Stands out of the night: its own colors, this much brighter than the dark allows", Range(0, 1)) = 0
         _Wind("Bends in the wind, metres at the tip", Float) = 0
         [Toggle] _Painted("Colors come from the points of the model", Float) = 0
         _GlowPower("How bright a glowing spot is", Float) = 1.25
         _GlowTaken("How much of the small lights around it falls on it", Range(0, 1)) = 1
-        _Fog("How much of the blue distance it takes on", Range(0, 1)) = 1
+        _Fog("How much of the mist it takes on", Range(0, 1)) = 1
         _Gone("Goes away as a whole", Range(0, 1)) = 0
-        _SeeThrough("See-through: 1 in front of the hero, 0.5 only right at the lens, 0 never", Float) = 1
+        _SeeThrough("1: cut away right at the lens, 0: never", Float) = 1
         [Toggle] _Slabs("Slabs on a rock: uv says where they look to, and how far out they come", Float) = 0
     }
     SubShader
@@ -34,11 +39,15 @@ Shader "Rei/World"
 
         CBUFFER_START(UnityPerMaterial)
             half4 _BaseColor;
-            float4 _PatternPick;
-            float _PatternSize;
-            float _PatternStrength;
+            float _Mat;
+            float _Scale;
+            float _Bump;
+            float _Wet;
+            float _Moss;
             float _WorldPattern;
+            float _Rest;
             half4 _Emission;
+            float _Lift;
             float _Wind;
             float _SeeThrough;
             float _Slabs;
@@ -51,14 +60,17 @@ Shader "Rei/World"
 
         float4 _ReiHero; // xyz: the middle of the hero, w: 1 when there is one
         float4 _ReiOther; // the thing that follows, the same way. It has no body while nobody looks, but the grass knows
+        float4 _ReiGust;  // xy: where the wind blows to, z: how strong right now (0 to 1), w: how fast the waves run
 
-        // Grass and leaves: the higher, the more they move. Close to the hero they bend away.
+        // Grass and leaves: the higher, the more they move. Gusts run over them, and rain makes them nod. Close to the hero they bend away.
         float3 Bend(float3 positionOS, float3 positionWS)
         {
             if (_Wind <= 0.0) return positionWS;
             float up = saturate(positionOS.y);
             float2 wave = sin(_Time.y * float2(1.7, 1.3) + positionWS.xz * 0.45) + 0.4 * sin(_Time.y * 3.1 + positionWS.zx * 1.3);
-            positionWS.xz += wave * _Wind * up * up;
+            float gust = sin(dot(positionWS.xz, _ReiGust.xy) * 0.16 - _Time.y * _ReiGust.w) * 0.5 + 0.5;
+            positionWS.xz += (wave + _ReiGust.xy * (gust * gust * 3.0 * _ReiGust.z)) * _Wind * up * up;
+            positionWS.y -= 0.35 * _Wind * up * frac(sin(dot(floor(positionWS.xz * 3.0), float2(12.9898, 78.233)) + floor(_Time.y * 9.0)) * 43758.5453) * step(0.93, frac(sin(dot(floor(positionWS.xz * 3.0) + floor(_Time.y * 9.0), float2(39.346, 11.135))) * 43758.5453));
             float2 away = positionWS.xz - _ReiHero.xz;
             float near = saturate(1.0 - length(away) / 1.1) * _ReiHero.w * step(abs(positionWS.y - _ReiHero.y), 2.0);
             positionWS.xz += normalize(away + 0.001) * near * 0.45 * up;
@@ -83,15 +95,13 @@ Shader "Rei/World"
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Fog.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
-            TEXTURE2D(_Pattern); SAMPLER(sampler_Pattern);
-
             float4 _ReiLampPos;   // xyz: the lamp, w: how strong, 0 is off
             float4 _ReiLampDir;   // xyz: where it looks, w: cosine of the edge of the cone
             float4 _ReiLampColor; // rgb, w: cosine where the edge begins to get soft
             float4 _ReiGlowPos[8];   // xyz, w: how far it reaches in metres
             float4 _ReiGlowColor[8];
             float _ReiGlowCount;
-            float _ReiInside;        // 0 under the sky, 1 deep in the mountain: no moon there
+            float _ReiInside;        // 0 under the sky, 1 deep in the mountain: no moon and no rain there
             TEXTURE2D(_ReiGround); SAMPLER(sampler_ReiGround); // r: how open the sky is above the ground, g: height of the ground
             float4 _ReiGroundRect;   // x, z of its corner, 1 / its size in x and z
             float4 _ReiGroundHeight; // lowest height, range, how strong (0 is off)
@@ -99,14 +109,31 @@ Shader "Rei/World"
             half4 _ReiRim;           // the cool edge of the night on everything that turns away from you
             half4 _ReiMist;          // color of the mist that lies in the deep, a: how thick
             float4 _ReiMistHeight;   // x: up to this height it is full, y: gone from this height on
+            half4 _ReiShade;         // the color of the dark under and beside things
+            half4 _ReiSkyLow;        // what a wet surface mirrors of the sky near the horizon
+            half4 _ReiSkyTop;        // and straight above
+            half4 _ReiMossColor;     // rgb, a: how much moss the world has
+            float4 _ReiRain;         // x: how wet the world is (0 to 1), y: how much of flat ground is puddle, z: how strong the rings of the drops are, w: quality (1 full, 0 simple)
+            TEXTURE2D_ARRAY(_ReiLayersColor); SAMPLER(sampler_ReiLayersColor);
+            TEXTURE2D_ARRAY(_ReiLayersShape); SAMPLER(sampler_ReiLayersShape);
 
-            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 uv : TEXCOORD0; half4 color : COLOR; };
+            // The layers, in the order of tools/blender/textures.py:
+            // 0 cobble 1 stone 2 rock 3 plaster 4 wood 5 tiles 6 cloth 7 metal 8 earth 9 bark 10 paint 11 thatch 12 mossrock 13 slab 14 knit 15 slates 16 asphalt 17 mud 18 plain 19 leaf 20 paintmetal 21 leather 22 plaster2 23 brick
+            #define LAYERS 24
+            static const float LayerSize[LAYERS] = { 2.6, 3.2, 6.0, 4.2, 2.0, 4.6, 0.55, 2.2, 3.2, 1.8, 2.0, 2.4, 4.5, 3.2, 0.4, 2.6, 3.4, 3.4, 2.0, 1.6, 2.4, 0.8, 3.4, 2.2 }; // metres until it repeats
+            static const float LayerSoak[LAYERS] = { 0.8, 0.7, 0.7, 0.6, 0.9, 0.5, 0.9, 0.1, 1.0, 0.9, 0.3, 0.8, 0.8, 0.7, 0.9, 0.5, 0.6, 1.0, 0.2, 0.5, 0.2, 0.7, 0.6, 0.6 }; // how much darker it gets when wet
+            static const float LayerPool[LAYERS] = { 1.0, 0.6, 0.5, 0.0, 0.5, 0.0, 0.0, 0.3, 0.7, 0.0, 0.3, 0.0, 0.5, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.2, 0.0, 0.0, 0.3 }; // can a puddle lie on it
+            static const float LayerShine[LAYERS] = { 1.0, 0.8, 0.8, 0.35, 0.6, 0.55, 0.15, 1.0, 0.3, 0.4, 0.7, 0.2, 0.5, 1.0, 0.1, 0.8, 1.0, 0.8, 0.8, 0.45, 1.0, 0.5, 0.35, 0.6 }; // how much it shines when wet
+            static const float LayerMoss[LAYERS] = { 0.5, 1.0, 1.0, 0.3, 0.7, 0.9, 0.0, 0.0, 0.0, 1.0, 0.2, 0.8, 0.0, 0.7, 0.0, 0.9, 0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.9 }; // does moss grow on it
+
+            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 uv : TEXCOORD0; float3 rest : TEXCOORD1; float3 restNormal : TEXCOORD2; half4 color : COLOR; };
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
                 float3 positionWS : TEXCOORD0;
                 float3 normalWS : TEXCOORD1;
-                float2 uv : TEXCOORD2;
+                float4 mat : TEXCOORD2;    // xyz: where the material is taken from (metres), w: the layer
+                float3 matNormal : TEXCOORD4;
                 float inFront : TEXCOORD3;
                 half4 color : COLOR;
             };
@@ -114,10 +141,15 @@ Shader "Rei/World"
             Varyings vert(Attributes input)
             {
                 Varyings output;
-                output.positionWS = Bend(input.positionOS.xyz, TransformObjectToWorld(input.positionOS.xyz));
+                float3 still = TransformObjectToWorld(input.positionOS.xyz);
+                output.positionWS = Bend(input.positionOS.xyz, still);
                 output.positionCS = TransformWorldToHClip(output.positionWS);
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
-                output.uv = input.uv.xy;
+                // What moves takes its material with it, or the stones would swim through a rolling wagon.
+                float3 size = float3(length(GetObjectToWorldMatrix()._m00_m10_m20), length(GetObjectToWorldMatrix()._m01_m11_m21), length(GetObjectToWorldMatrix()._m02_m12_m22));
+                output.mat.xyz = _Rest > 0.5 ? input.rest : _WorldPattern > 0.5 ? still : input.positionOS.xyz * size;
+                output.matNormal = _Rest > 0.5 ? input.restNormal : _WorldPattern > 0.5 ? output.normalWS : normalize(input.normalOS);
+                output.mat.w = _Painted > 0.5 && _Slabs < 0.5 ? input.uv.x : _Mat;
                 // The camera may stand in thick rock and look out of it. Rock has no back, but its slabs have sides: from behind its front a slab is not there.
                 output.inFront = _Slabs > 0.5 && any(input.uv.xyz != 0.0) ? dot(_WorldSpaceCameraPos - TransformObjectToWorld(input.uv.xyz * input.uv.w), TransformObjectToWorldNormal(input.uv.xyz)) : 1.0;
                 output.color = _Painted > 0.5 ? half4(SRGBToLinear(input.color.rgb), input.color.a) : half4(1, 1, 1, 0);
@@ -127,19 +159,72 @@ Shader "Rei/World"
             #include "SeeThrough.hlsl"
             #include "Haze.hlsl"
 
+            float Hash21(float2 p) { p = frac(p * float2(123.34, 345.45)); p += dot(p, p + 34.345); return frac(p.x * p.y); }
+
+            // Rings of rain drops on water: a grid of cells, one drop in each, born again and again. Returns how the surface tilts.
+            float2 Rings(float2 at, float size, float speed, float seed)
+            {
+                float2 cell = floor(at / size), inside = frac(at / size) - 0.5;
+                float2 tilt = 0.0;
+                float born = Hash21(cell + seed), age = frac(_Time.y * speed + born);
+                float2 from = inside - (float2(Hash21(cell + seed + 3.1), Hash21(cell + seed + 7.3)) - 0.5) * 0.5;
+                float far = length(from), ring = far - age * 0.45;
+                float wave = sin(ring * 60.0) * smoothstep(0.06, 0.0, abs(ring)) * (1.0 - age) * (1.0 - age);
+                tilt += from / max(far, 0.001) * wave;
+                return tilt;
+            }
+
             half4 frag(Varyings input) : SV_Target
             {
                 if (input.inFront < 0.0) discard;
                 if (_Gone > 0.0) Fade(input.positionCS, _Gone);
                 if (_SeeThrough > 0.1) SeeThrough(input.positionWS, input.positionCS, step(0.75, _SeeThrough));
-                half3 normal = normalize(input.normalWS);
-                float3 side = abs(normal);
-                float2 world = side.y > 0.6 ? input.positionWS.xz : side.x > side.z ? input.positionWS.zy : input.positionWS.xy;
-                float2 uv = lerp(input.uv, world, _WorldPattern) / _PatternSize;
-                half pattern = dot(SAMPLE_TEXTURE2D(_Pattern, sampler_Pattern, uv), _PatternPick) - 0.5;
-                half3 albedo = _BaseColor.rgb * input.color.rgb * (1.0 + pattern * 2.0 * _PatternStrength);
+                half3 flat = normalize(input.normalWS);
+                half3 view = normalize(_WorldSpaceCameraPos - input.positionWS);
 
-                // Things that stand on the ground darken it, and their own feet.
+                // ---- the material, from three sides
+                int layer = clamp(int(input.mat.w + 0.5), 0, LAYERS - 1);
+                float3 p = input.mat.xyz / (LayerSize[layer] * _Scale);
+                float3 px = ddx(p), py = ddy(p);
+                half3 from = normalize(input.matNormal);
+                half3 w = abs(from); w = w * w; w = w * w; w /= (w.x + w.y + w.z);
+                half4 paint = 0.0, shape = 0.0; half3 normal = 0.0;
+                if (w.x > 0.03)
+                {
+                    half4 c = SAMPLE_TEXTURE2D_ARRAY_GRAD(_ReiLayersColor, sampler_ReiLayersColor, p.zy, layer, px.zy, py.zy), s = SAMPLE_TEXTURE2D_ARRAY_GRAD(_ReiLayersShape, sampler_ReiLayersShape, p.zy, layer, px.zy, py.zy);
+                    half2 t = (s.xy * 2.0 - 1.0) * _Bump;
+                    paint += c * w.x; shape += s * w.x; normal += half3(0.0, t.y, t.x * sign(from.x)) * w.x;
+                }
+                if (w.y > 0.03)
+                {
+                    half4 c = SAMPLE_TEXTURE2D_ARRAY_GRAD(_ReiLayersColor, sampler_ReiLayersColor, p.xz, layer, px.xz, py.xz), s = SAMPLE_TEXTURE2D_ARRAY_GRAD(_ReiLayersShape, sampler_ReiLayersShape, p.xz, layer, px.xz, py.xz);
+                    half2 t = (s.xy * 2.0 - 1.0) * _Bump;
+                    paint += c * w.y; shape += s * w.y; normal += half3(t.x, 0.0, t.y) * w.y;
+                }
+                if (w.z > 0.03)
+                {
+                    half4 c = SAMPLE_TEXTURE2D_ARRAY_GRAD(_ReiLayersColor, sampler_ReiLayersColor, p.xy, layer, px.xy, py.xy), s = SAMPLE_TEXTURE2D_ARRAY_GRAD(_ReiLayersShape, sampler_ReiLayersShape, p.xy, layer, px.xy, py.xy);
+                    half2 t = (s.xy * 2.0 - 1.0) * _Bump;
+                    paint += c * w.z; shape += s * w.z; normal += half3(-t.x * sign(from.z), t.y, 0.0) * w.z;
+                }
+                half total = max((w.x > 0.03 ? w.x : 0.0) + (w.y > 0.03 ? w.y : 0.0) + (w.z > 0.03 ? w.z : 0.0), 0.001);
+                paint /= total; shape /= total; normal /= total;
+                // The bumps were measured on the model as it was made. A model that was turned takes them along.
+                normal = _WorldPattern > 0.5 ? normal : TransformObjectToWorldDir(normal, false);
+                normal = normalize(flat + normal);
+
+                half3 tint = _BaseColor.rgb * input.color.rgb;
+                half3 albedo = tint * saturate(paint.rgb * 2.0);
+                half rough = shape.b, joints = lerp(1.0, shape.a, 0.75), height = paint.a;
+
+                // ---- moss: where it looks up, in the joints first
+                half wild = SAMPLE_TEXTURE2D(_ReiNoise, sampler_ReiNoise, input.positionWS.xz * 0.11 + input.positionWS.y * 0.07).r;
+                half moss = saturate((flat.y * 0.9 + wild * 1.3 - height * 0.9 - 1.05) * 4.0) * LayerMoss[layer] * _Moss * _ReiMossColor.a * (1.0 - _ReiInside * 0.6);
+                albedo = lerp(albedo, _ReiMossColor.rgb * (0.55 + paint.g), moss);
+                rough = lerp(rough, 0.95, moss);
+
+                // ---- things that stand on the ground darken it, and their own feet. The same picture says where the sky is open: there it rains.
+                half open = 1.0, sky = 1.0;
                 if (_ReiGroundHeight.z > 0.0)
                 {
                     float2 at = (input.positionWS.xz - _ReiGroundRect.xy) * _ReiGroundRect.zw;
@@ -147,22 +232,51 @@ Shader "Rei/World"
                     {
                         half2 ground = SAMPLE_TEXTURE2D_LOD(_ReiGround, sampler_ReiGround, at, 0).rg;
                         float above = input.positionWS.y - (_ReiGroundHeight.x + ground.g * _ReiGroundHeight.y);
-                        half open = lerp(ground.r * ground.r, 1.0, saturate(abs(above) * (normal.y > 0.7 ? 1.6 : 0.8)));
-                        albedo *= lerp(half3(1, 1, 1), lerp(half3(0.26, 0.20, 0.44), half3(1, 1, 1), open), _ReiGroundHeight.z);
+                        sky = ground.r;
+                        open = lerp(ground.r * ground.r, 1.0, saturate(abs(above) * (flat.y > 0.7 ? 1.6 : 0.8)));
+                        open = lerp(1.0, open, _ReiGroundHeight.z);
                     }
                 }
 
-                // The night: soft light from everywhere, and the moon in clear steps like painted clay.
-                Light moon = GetMainLight();
-                half facing = dot(normal, moon.direction);
-                half steps = 0.55 * smoothstep(-0.06, 0.1, facing) + 0.45 * smoothstep(0.42, 0.58, facing);
-                half3 around = normal.y > 0.0 ? lerp(unity_AmbientEquator.rgb, unity_AmbientSky.rgb, normal.y) : lerp(unity_AmbientEquator.rgb, unity_AmbientGround.rgb, -normal.y);
-                half3 color = albedo * (around + moon.color * steps) * (1.0 - 0.56 * _ReiInside);
-                half3 view = normalize(_WorldSpaceCameraPos - input.positionWS);
-                half edge = 1.0 - saturate(dot(normal, view));
-                color += _ReiRim.rgb * (edge * edge * edge * edge * edge * saturate(normal.y * 0.6 + 0.5)) * (1.0 - _ReiInside);
+                // ---- wet: dark, smooth, and puddles in the low spots
+                half rain = _ReiRain.x * _Wet * (1.0 - _ReiInside * 0.55);
+                half wet = rain * saturate(0.45 + 0.55 * flat.y + 0.1) * lerp(0.55, 1.0, saturate(sky * 2.0)) * (1.0 - moss * 0.5);
+                half lies = smoothstep(0.86, 0.97, flat.y) * LayerPool[layer] * rain;
+                half pool = 0.0;
+                if (lies > 0.0)
+                {
+                    half level = SAMPLE_TEXTURE2D(_ReiNoise, sampler_ReiNoise, input.positionWS.xz * 0.043).r * 0.75 + SAMPLE_TEXTURE2D(_ReiNoise, sampler_ReiNoise, input.positionWS.zx * 0.17).r * 0.25;
+                    pool = smoothstep(0.0, 0.07, level - (1.0 - _ReiRain.y) + (0.5 - height) * 0.22) * lies;
+                    float2 rings = (Rings(input.positionWS.xz, 0.62, 0.9, 0.0) + Rings(input.positionWS.xz + 3.7, 0.47, 1.15, 5.0)) * _ReiRain.z * (1.0 - _ReiInside);
+                    // In the mountain it only drips: a ring now and then.
+                    rings += Rings(input.positionWS.xz + 1.3, 1.9, 0.33, 9.0) * _ReiRain.z * 1.6 * _ReiInside;
+                    normal = normalize(lerp(normal, half3(rings.x, 1.0, rings.y), pool) + half3(rings.x, 0.0, rings.y) * (1.0 - pool) * 0.25 * lies);
+                }
+                albedo *= lerp(1.0, 0.42, wet * LayerSoak[layer]) * lerp(1.0, 0.62, pool);
+                rough = lerp(lerp(rough, rough * 0.42 + 0.06, wet * LayerShine[layer]), 0.035, pool);
+                joints = lerp(joints, 1.0, pool);
+                albedo *= joints;
+                half3 shaded = lerp(_ReiShade.rgb, half3(1, 1, 1), open);
+                albedo *= shaded;
 
-                // The giant's light.
+                // ---- the night: a little light from everywhere and a weak moon
+                Light moon = GetMainLight();
+                half facing = saturate(dot(normal, moon.direction) * 0.7 + 0.3);
+                half3 around = normal.y > 0.0 ? lerp(unity_AmbientEquator.rgb, unity_AmbientSky.rgb, normal.y) : lerp(unity_AmbientEquator.rgb, unity_AmbientGround.rgb, -normal.y);
+                half outside = 1.0 - 0.7 * _ReiInside;
+                half3 color = albedo * (around + moon.color * facing * facing) * outside;
+                half gloss = 1.0 - rough, shine = gloss * gloss;
+                half edge = 1.0 - saturate(dot(normal, view));
+                half edge2 = edge * edge;
+                // What is wet mirrors the sky, most where you look along it.
+                half3 back = reflect(-view, normal);
+                half mirror = (0.035 + 0.965 * edge2 * edge2 * edge) * shine * max(wet * LayerShine[layer], pool) * open;
+                color += lerp(_ReiSkyLow.rgb, _ReiSkyTop.rgb, saturate(back.y * 1.4)) * mirror * outside;
+                color += _ReiRim.rgb * (edge2 * edge2 * edge * saturate(normal.y * 0.6 + 0.5)) * outside * (1.0 - mirror);
+                half sharp = lerp(12.0, 260.0, shine);
+                color += moon.color * (pow(saturate(dot(normal, normalize(moon.direction + view))), sharp) * shine * wet * 1.5 * outside);
+
+                // ---- the giant's light
                 if (_ReiLampPos.w > 0.0)
                 {
                     float3 toLamp = _ReiLampPos.xyz - input.positionWS;
@@ -171,33 +285,37 @@ Shader "Rei/World"
                     if (inside > 0.0)
                     {
                         // A side that is turned away is dark anyway. The shadow map would draw saw teeth on it.
-                        half shadow = AdditionalLightRealtimeShadow(0, input.positionWS, half3(toLampDir)) * smoothstep(0.02, 0.2, dot(normal, half3(toLampDir)));
+                        half shadow = AdditionalLightRealtimeShadow(0, input.positionWS, half3(toLampDir)) * smoothstep(0.02, 0.2, dot(flat, half3(toLampDir)));
                         half turned = 0.35 + 0.65 * saturate(dot(normal, half3(toLampDir)) * 1.6);
-                        // It covers the violet instead of adding to it, or pale green would turn into blue: a color is a word.
+                        // It covers the night instead of adding to it, so the green stays the giant's green: a color is a word.
                         half bright = dot(albedo, half3(0.35, 0.5, 0.15));
-                        half3 painted = _ReiLampColor.rgb * (bright * 1.6 + 0.26) * (turned * _ReiLampPos.w);
+                        half3 painted = _ReiLampColor.rgb * (bright * 2.2 + 0.2) * (turned * _ReiLampPos.w);
+                        painted += _ReiLampColor.rgb * (pow(saturate(dot(normal, normalize(half3(toLampDir) + view))), sharp) * shine * (0.3 + wet) * 1.2);
                         color = lerp(color, painted + color * 0.15, inside * shadow * 0.92);
                     }
                 }
 
-                half3 warm = 0;
+                // ---- lanterns, windows, mushrooms: they light what is near, and they glitter on what is wet
+                half3 warm = 0, glitter = 0;
                 for (int i = 0; i < int(_ReiGlowCount); i++)
                 {
                     float3 to = _ReiGlowPos[i].xyz - input.positionWS;
                     float far = length(to);
+                    half3 way = to / max(far, 0.01);
                     half near = saturate(1.0 - far / _ReiGlowPos[i].w);
-                    warm += _ReiGlowColor[i].rgb * (albedo * 1.4 + 0.03) * (near * near * (0.45 + 0.55 * saturate(dot(normal, to / max(far, 0.01)) + 0.3)));
+                    warm += _ReiGlowColor[i].rgb * (albedo * 1.9 + 0.012) * (near * near * (0.3 + 0.7 * saturate(dot(normal, way) * 0.8 + 0.2)));
+                    half reach = saturate(1.0 - far / (_ReiGlowPos[i].w * 2.6));
+                    glitter += _ReiGlowColor[i].rgb * (pow(saturate(dot(normal, normalize(way + view))), sharp) * reach * reach);
                 }
-
                 warm *= _GlowTaken;
-                color += warm * min(1.0, 0.62 / max(max(warm.r, max(warm.g, warm.b)), 0.001)); // many small lights together never burn a hole into the picture
+                color += warm * min(1.0, 1.1 / max(max(warm.r, max(warm.g, warm.b)), 0.001)); // many small lights together never burn a hole into the picture
+                color += glitter * (shine * (0.25 + 1.75 * max(wet * LayerShine[layer], pool)) * _GlowTaken * open);
                 color = lerp(color, input.color.rgb * _GlowPower, input.color.a);
-                color += _Emission.rgb;
+                color += _Emission.rgb + albedo * _Lift;
                 color = lerp(color, _ReiMist.rgb, _ReiMist.a * _ReiInside * _Fog * smoothstep(_ReiMistHeight.y, _ReiMistHeight.x, input.positionWS.y)); // only in the mountain: the glow over the lake
-                // Far things turn blue. That is what makes the night deep.
-                float far = max(distance(_WorldSpaceCameraPos, input.positionWS) - 8.0, 0.0);
-                half blue = (1.0 - exp(-far * unity_FogParams.y * 0.6931)) * 0.86 * _Fog;
-                color = lerp(color, lerp(unity_FogColor.rgb, _ReiInsideFog.rgb, _ReiInside), blue);
+                // ---- the air
+                half4 mist = Mist(_WorldSpaceCameraPos, input.positionWS);
+                color = lerp(color, lerp(mist.rgb, _ReiInsideFog.rgb, _ReiInside), mist.a * _Fog);
                 color += Haze(_WorldSpaceCameraPos, input.positionWS);
                 // In the mountain the camera may look out of the rock (SeeThrough.hlsl). What is not in the room in front of it is rock: just dark.
                 if (_Fog <= 0.0 || _ReiInside > 0.5 && BehindTheRock(input.positionWS)) color = _ReiInsideFog.rgb * _ReiInsideFog.rgb;

@@ -114,9 +114,9 @@ MonoBehaviour:
   lookAhead: 2
   lookAheadTime: 0.4
   jumpRoom: 2
-  glideFurther: 1.2
-  glideHigher: 1.2
-  glideWider: 5
+  glideFurther: 1.1
+  glideHigher: 1.1
+  glideWider: 0
   glideTilt: 3
   glideBlend: 0.5
   lookSpeed: 120

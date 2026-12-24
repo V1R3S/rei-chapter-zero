@@ -6,7 +6,7 @@ from kit import Model, Vector, mix, rgb
 
 VIEWS, MODELS = {}, []
 BARK, BARK2, CUT = "wood", "wood2", mix("hay", "wood2", 0.30)
-LEAF_EDGE = mix("tree", "#9fd6dc", 0.30)
+LEAF_EDGE = mix("tree", "#799e91", 0.30)
 IRON = mix("metal", "wood", 0.35)
 
 
@@ -153,7 +153,7 @@ def turf(m, pts, y, hang=0.20, thick=0.055, color="grass"):
     for i in range(n):
         a, b = i * 3, (i + 1) % n * 3
         f += [(a, b, b + 1, a + 1), (a + 1, b + 1, b + 2, a + 2)]
-        c += [mix(top, "#bfe3d8", 0.25), side]
+        c += [mix(top, "#8da39b", 0.25), side]
     f.append(tuple(i * 3 for i in range(n)))
     c.append(top)
     f.append(tuple(i * 3 + 2 for i in range(n)))
@@ -2497,7 +2497,7 @@ def Barrow():
     return done(m, 0.6, 0.5)
 
 
-def cabbage(m, kind):
+def cabbage_head(m, kind):
     """a is whole, b has lost some leaves, c lies in two halves."""
     c, dark = mix("meadow", "grass", 0.4), mix("tree", "meadow", 0.5)
     for half in ((0,) if kind != "c" else (-1, 1)):
@@ -2514,7 +2514,7 @@ def cabbage(m, kind):
 
 for _k in "abc":
     def _f(k=_k):
-        return cabbage(Model("Cabbage_" + k, 93 + ord(k)), k)
+        return cabbage_head(Model("Cabbage_" + k, 93 + ord(k)), k)
     _f.__name__ = "Cabbage_" + _k
     MODELS.append(_f)
 

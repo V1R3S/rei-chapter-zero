@@ -49,11 +49,11 @@ namespace Rei
 
         [Header("While gliding")]
         [Tooltip("1.2 is 20% further away.")]
-        public float glideFurther = 1.2f;
+        public float glideFurther = 1.1f;
         [Tooltip("1.2 is 20% higher.")]
-        public float glideHigher = 1.2f;
+        public float glideHigher = 1.1f;
         [Tooltip("Degrees added to the lens.")]
-        public float glideWider = 5f;
+        public float glideWider = 0f;
         [Tooltip("Degrees the picture tilts in a full turn.")]
         public float glideTilt = 3f;
         [Tooltip("Seconds until the camera has changed to gliding.")]

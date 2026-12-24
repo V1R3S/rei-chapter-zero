@@ -25,7 +25,7 @@ namespace Rei
 
         void Awake()
         {
-            parts = look.GetComponentsInChildren<MeshRenderer>(true);
+            parts = look.GetComponentsInChildren<Renderer>(true);
             brain = Camera.main.GetComponent<CinemachineBrain>();
         }
 

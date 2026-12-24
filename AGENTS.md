@@ -40,9 +40,9 @@ The code is the truth about what the game does. The documents say what we want a
 The details are in `docs/pitch.md`, `docs/art-bible.md` and `docs/game-design.md`. These lines are what every change must keep.
 
 **Look**
-- A violet night in a toy-like world: big, round, slightly crooked shapes, matte like painted clay. Never photo-real, never shiny, never black.
-- A color is a word. Orange: home, prize, way out. Pale green: the giant searches. Red: it sees you. Cream: you. Everything else stays quiet.
-- One winner in every picture: first the hero, then the light, then the prize. Quiet everything else. When the art bible has no answer, ask. Do not invent a style.
+- Midnight Rain: a rainy night in dark teal and blue in a handmade, repaired toy world. Real worn materials (cloth, wet stone, plaster, wood) on slightly crooked shapes. Creepy and colorful, never photo-real, never plain low-poly.
+- A color is a word. Gold: goal and way. Pale green: the giant searches. Glowing red: it sees you. Ivory cloth: you. Everything else is the dark, wet night.
+- One winner in every picture: first the hero, then the danger, then the gold. Fog never hides the next step. When the art bible has no answer, ask. Do not invent a style.
 - Rich means more to discover, not more things. Every group of things tells who was here.
 
 **Play**
@@ -96,7 +96,7 @@ Before you start, say what will prove that the task worked. Then use the cheapes
 - Put our files in `game/Assets/_Rei/`. Leave third-party packages in their own folders.
 - Every color comes from the art bible through one shared palette. No default materials, sky, light or UI.
 - Small scripts with one job each. Rules that can be tested without a scene get an Edit Mode test.
-- Limits: web build under 100 MB (jam rule), ours under 60, better under 30. Textures 1024, hero assets 2048. Smooth on an ordinary laptop.
+- Limits: the zipped web build under 95 MB (the jam allows 100). Textures 1024, hero assets 2048. 60 pictures per second with the processor slowed down four times.
 
 ## Assets and Git
 

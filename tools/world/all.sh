@@ -10,5 +10,5 @@ if [ "$1" != finish ] && [ "$1" != rules ]; then
 fi
 if [ "$1" != rules ]; then step 'Map.Colors() + Map.Paints() + Map.Night()'
 for place in Place_1_Village Place_2_Grass Place_3_Gorge Place_4_Cave Place_5_Road; do step "Map.Craft(\"$place\")"; done; fi
-step 'Map.Rules()'; step 'Map.Craft("Far", false, "Edge of the terrace,Shoulder of our mountain,Stand-in: slope")'; step 'Map.End()'; step 'Map.Effects()'; step 'Map.Lost()'; step 'Map.Shade()'; step 'Map.Sound()'
+step 'Map.Rules()'; step 'Map.Craft("Far", false, "Edge of the terrace,Shoulder of our mountain,Stand-in: slope")'; step 'Map.End()'; step 'Map.Effects()'; step 'Map.Weather()'; step 'Map.Lost()'; step 'Map.Shade()'; step 'Map.Sound()'
 (cd ../../game && unity command editor save_all >/dev/null 2>&1) && echo "saved"

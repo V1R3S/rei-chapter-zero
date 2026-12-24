@@ -29,8 +29,8 @@ Material:
     - _High: 4
     - _Size: 26
     m_Colors:
-    - _BaseColor: {r: 0.3529412, g: 0.37254903, b: 0.7058824, a: 1}
-    - _Low: {r: 0.17254902, g: 0.10980392, b: 0.30588236, a: 1}
+    - _BaseColor: {r: 0.4627451, g: 0.5294118, b: 0.5647059, a: 1}
+    - _Low: {r: 0.1882353, g: 0.22745098, b: 0.24313726, a: 1}
     - _Way: {r: 0.5, g: 0.25, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -116,7 +116,7 @@ def grass(name, seed, leaves, stalks=0, spread=0.36):
         blade(m, math.sin(math.radians(a)) * r, math.cos(math.radians(a)) * r, tall, m.r(0.27, 0.37) if big else m.r(0.20, 0.28),
               a + m.r(-35, 35), m.r(0.26, 0.46) + r * 0.6, mix("grass2", "grass", m.r(0.1, 1)), rows=2 if big else 1, thick=0.30)
     silver = mix("grass", "stone2", 0.66)
-    paint(m, lambda p, c: mix(mix("#24406b", c, ease(0.05, 0.95, p.y)), silver, 0.85 * ease(0.95, 1.80, p.y)))
+    paint(m, lambda p, c: mix(mix("#414f56", c, ease(0.05, 0.95, p.y)), silver, 0.85 * ease(0.95, 1.80, p.y)))
     for i in range(stalks):
         a = math.radians(70 + i * 160 + m.r(-20, 20))
         x, z, tall = math.sin(a) * 0.16, math.cos(a) * 0.16, m.r(1.98, 2.3)
@@ -150,7 +150,7 @@ def Grass_low():
     for i in range(6):
         a = i * 137.5
         blade(m, math.sin(math.radians(a)) * 0.10 * (i % 3), math.cos(math.radians(a)) * 0.10 * (i % 3), m.r(0.20, 0.40), m.r(0.09, 0.14), a, m.r(0.08, 0.18), mix("grass2", "grass", m.r(0, 1)))
-    paint(m, lambda p, c: mix(mix("#1f3a63", c, ease(0.0, 0.18, p.y)), mix("grass", "stone2", 0.5), 0.5 * ease(0.18, 0.4, p.y)))
+    paint(m, lambda p, c: mix(mix("#3c494f", c, ease(0.0, 0.18, p.y)), mix("grass", "stone2", 0.5), 0.5 * ease(0.18, 0.4, p.y)))
     return m
 
 
@@ -327,7 +327,7 @@ def Scarecrow_5():
 def Scarecrow_6():
     """Number six. It has a pole behind it, but it does not need one: it stands on its own two feet."""
     m = Model("Scarecrow_6", 106)
-    fur, worn = "#46315f", "#5a4070"
+    fur, worn = "#3f484c", "#4c555a"
     ragged = lambda p, n: worn if (math.sin(p.y * 8 + p.x * 13) + math.sin(p.z * 15 + p.y * 5)) > 1.1 else None
     m.push((0, 0, -0.19), (-2, 0, 1))
     m.log((0, -0.25, 0), (0.0, 1.98, 0), 0.07, DARKWOOD, r1=0.055, sides=6, bevel=0.015, cut="wood2")
@@ -351,16 +351,16 @@ def Scarecrow_6():
     # no buttons: two holes, and a mouth that is too wide
     for s in (-1, 1):
         hit = m.skin((s * 0.092, 0.035, 1), (0, 0, -1))
-        m.ball(hit[0], (0.040, 0.046, 0.014), "#170d2a", detail=1, vary=0)
+        m.ball(hit[0], (0.040, 0.046, 0.014), "#191f22", detail=1, vary=0)
     for i in range(9):
         x = (i - 4) * 0.037
         hit = m.skin((x, -0.105 + 0.0028 * (i - 4) ** 2, 1), (0, 0, -1))
         if hit:
-            m.box(hit[0], (0.013, 0.062, 0.026), "#a78bb8", bevel=0, crooked=0.003, rot=(0, 0, m.r(-9, 9)))
+            m.box(hit[0], (0.013, 0.062, 0.026), "#868f93", bevel=0, crooked=0.003, rot=(0, 0, m.r(-9, 9)))
     # long ears come out from under the hat and hang far too low
     for s, long, lean in ((-1, 1.12, 8), (1, 0.84, 12)):
         m.push((s * 0.175, 0.13, 0.10), (-7, s * 78, 0)).push((0, 0, 0), (0, 0, s * lean))
-        m.ball((s * 0.03, -long / 2 + 0.05, 0), (0.05, long / 2, 0.135), fur, detail=2, vary=0, smooth=False, tone=lambda p, n: "#6b3f63" if n.z > 0.75 else ragged(p, n), shape=lambda p: (p.x + 0.9 * s * math.sin((1 - p.y) / 2 * math.pi), p.y, p.z * (0.45 + 0.75 * (1 - p.y) / 2)))
+        m.ball((s * 0.03, -long / 2 + 0.05, 0), (0.05, long / 2, 0.135), fur, detail=2, vary=0, smooth=False, tone=lambda p, n: "#5c3639" if n.z > 0.75 else ragged(p, n), shape=lambda p: (p.x + 0.9 * s * math.sin((1 - p.y) / 2 * math.pi), p.y, p.z * (0.45 + 0.75 * (1 - p.y) / 2)))
         m.pop().pop()
     felt_hat(m, (0, 0.13, -0.01), 0.36, 0.19, 0.24, mix(NIGHT, "wood2", 0.3), (-3, 0, 5), band=None)
     m.pop()
@@ -888,7 +888,7 @@ def dark_window(m, w, h, shutter=0, nailed=False):
 def Mill():
     """The tower at the edge, 23 m with its hat. It leans, its gallery is half gone, and its shed has torn off and slid down."""
     m = Model("Mill", 121)
-    dirt = lambda p, n: mix("wall2", "#5a3f8c", min(0.5, max(0.0, 0.5 - 0.22 * p.y))) if p.y < 2.2 else None
+    dirt = lambda p, n: mix("wall2", "#5a6970", min(0.5, max(0.0, 0.5 - 0.22 * p.y))) if p.y < 2.2 else None
     for s in (-1, 1):
         def pier(y, w, d):
             return [(s * x, y, z) for x, z in ((2.72, -6.02), (4.42 + w, -6.0 - d), (5.02 + w, -5.4), (5.02 + w, 5.45), (4.42 + w, 6.05 + d), (2.72, 6.04))]
@@ -1196,7 +1196,7 @@ def Mill_Inside():
         t = i / 11
         x, y, z = lean(t)
         m.log((2.28 + 0.08 * t, y, z - 0.30), (2.28 + 0.08 * t, y + m.r(-0.03, 0.03), z + 0.30), 0.036, "wood2", sides=5, bevel=0)
-    m.box((2.05, 5.93, 4.3), (1.0, 0.05, 1.0), "#0f0926", bevel=0, crooked=0)
+    m.box((2.05, 5.93, 4.3), (1.0, 0.05, 1.0), "#161c1e", bevel=0, crooked=0)
     # sacks that nobody came for, one of them has burst
     for x, y, z, r, yaw, tilt in ((1.98, 0.42, -3.62, 0.47, 20, 6), (1.92, 0.36, -2.72, 0.40, -30, -5), (2.10, 1.02, -3.25, 0.36, 60, 74), (-1.95, 0.40, 4.62, 0.45, 10, -7)):
         m.push((x, y, z), (0, yaw, tilt))

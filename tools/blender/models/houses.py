@@ -30,7 +30,7 @@ def house(name, w, d, wall_h, ridge_z, color, windows, doors, chimneys=(), seed=
         return (a, y, l) if ridge_z else (l, y, a)
     verts = [at(a + m.r(-0.03, 0.03), y, -length / 2) for a, y in sec] + [at(a + m.r(-0.03, 0.03), y, length / 2) for a, y in sec]
     # brighter near the top, a little dirt where it meets the ground
-    clay = lambda p, n: mix(color, "#6d4f9c", max(0.0, 0.45 - 0.5 * max(0, p.y))) if p.y < 0.9 else None
+    clay = lambda p, n: mix(color, "#67757d", max(0.0, 0.45 - 0.5 * max(0, p.y))) if p.y < 0.9 else None
     m.add(verts, [(0, 1, 2, 3, 4), (9, 8, 7, 6, 5), (0, 5, 6, 1), (1, 6, 7, 2), (2, 7, 8, 3), (3, 8, 9, 4), (4, 9, 5, 0)], color, bevel=0.09, segments=2, vary=0.03, tone=clay)
     # ---- foundation stones: big ones at the corners, a few between
     for sx in (-1, 1):
@@ -150,7 +150,7 @@ def house(name, w, d, wall_h, ridge_z, color, windows, doors, chimneys=(), seed=
         g.push((0, 0, 0), (0, 0, tilt))
         for sx in (-1, 1):
             for sy in (-1, 1):
-                g.box((sx * ww / 4, sy * hh / 4, -0.075), (ww / 2 - 0.05, hh / 2 - 0.05, 0.03), "#ffb433" if sy < 0 else "#ffa51f", bevel=0, crooked=0.01, vary=0.05, glow=1.0)
+                g.box((sx * ww / 4, sy * hh / 4, -0.075), (ww / 2 - 0.05, hh / 2 - 0.05, 0.03), "#ffb445" if sy < 0 else "#ff9c35", bevel=0, crooked=0.01, vary=0.05, glow=1.0)
         g.pop()
         m.pop(), g.pop()
     # ---- doors: planks in a round frame of stones, one step before it
@@ -173,10 +173,10 @@ def house(name, w, d, wall_h, ridge_z, color, windows, doors, chimneys=(), seed=
             for i in range(5):
                 x = -hw + 0.03 + (i + 0.5) * (2 * hw - 0.06) / 5
                 tall = side + 0.90 * math.sqrt(max(0, hw * hw - x * x)) - 0.05
-                m.box((x, tall / 2, -0.04), ((2 * hw - 0.06) / 5 - 0.015, tall, 0.10), "#6a3c82", bevel=0.025, crooked=0.008, vary=0.10)
+                m.box((x, tall / 2, -0.04), ((2 * hw - 0.06) / 5 - 0.015, tall, 0.10), "#546168", bevel=0.025, crooked=0.008, vary=0.10)
             for y in (0.42, 1.42):
                 m.box((0, y, -0.105), (2 * hw - 0.12, 0.13, 0.05), "wood", bevel=0.02)
-            m.ball((hw - 0.24, 0.98, -0.16), (0.07, 0.07, 0.06), "#b0608a", detail=1)
+            m.ball((hw - 0.24, 0.98, -0.16), (0.07, 0.07, 0.06), "#975357", detail=1)
         if opened:
             m.push((-hw, 0, -0.06), (0, 112, 0)).push((hw, 0, 0))
             leaf()

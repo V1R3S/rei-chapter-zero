@@ -20,7 +20,7 @@ public static partial class Map
         var cm = UnityEngine.Object.FindAnyObjectByType<CinemachineCamera>(); cm.Lens.FarClipPlane = 1200f; cm.transform.position = Start + new Vector3(0f, 4f, -10f);
         EditorUtility.SetDirty(cm); EditorUtility.SetDirty(cam); EditorUtility.SetDirty(hero);
         // Thin fog: the far mountains fade, but the giant 170 m away stays dark.
-        RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear; RenderSettings.fogColor = Hex("#5b4e9b"); RenderSettings.fogStartDistance = 60f; RenderSettings.fogEndDistance = 900f;
+        RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Linear; RenderSettings.fogColor = Hex("#66757c"); RenderSettings.fogStartDistance = 60f; RenderSettings.fogEndDistance = 900f;
 
         // The giant sits on the right side, so the line from the street to the bus stays free. Its numbers are for a lamp at 96.
         var lightRoot = T("_Light", null); lightRoot.SetSiblingIndex(1);
@@ -95,7 +95,7 @@ public static partial class Map
         var go = new GameObject("Overview camera (temporary)") { hideFlags = HideFlags.HideAndDontSave };
         try
         {
-            var cam = go.AddComponent<Camera>(); cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Hex("#5b4e9b"); cam.fieldOfView = lens; cam.nearClipPlane = 1f; cam.farClipPlane = 1500f;
+            var cam = go.AddComponent<Camera>(); cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = Hex("#66757c"); cam.fieldOfView = lens; cam.nearClipPlane = 1f; cam.farClipPlane = 1500f;
             cam.transform.position = new Vector3(x, y, z); cam.transform.LookAt(new Vector3(lookX, lookY, lookZ));
             var rt = new RenderTexture(1600, 1000, 24, RenderTextureFormat.ARGB32); cam.targetTexture = rt; cam.Render();
             var old = RenderTexture.active; RenderTexture.active = rt;

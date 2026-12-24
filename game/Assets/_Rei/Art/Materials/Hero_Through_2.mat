@@ -32,6 +32,6 @@ Material:
     - _Then: 0
     - _Write: 1
     m_Colors:
-    - _Tint: {r: 0.2627451, g: 0.42745098, b: 0.60784316, a: 0.42}
+    - _Tint: {r: 0.3882353, g: 0.45490196, b: 0.4862745, a: 0.42}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

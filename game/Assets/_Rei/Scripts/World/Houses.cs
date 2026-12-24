@@ -14,9 +14,12 @@ namespace Rei
         [SerializeField] Transform[] houses;
         [SerializeField] Material dark;
 
+        const string ShineName = "Shine";
+
         Renderer[][] windows;
         Material[][] lit;
         Glow[][] glows;           // the warm light in front of the windows
+        Renderer[][] shines;      // and what it does to the mist and the wet ground (Shine.shader)
         ParticleSystem[][] smoke; // nobody is home any more: the fire goes out too
 
         void Awake()
@@ -24,10 +27,13 @@ namespace Rei
             windows = new Renderer[houses.Length][];
             lit = new Material[houses.Length][];
             glows = new Glow[houses.Length][];
+            shines = new Renderer[houses.Length][];
             smoke = new ParticleSystem[houses.Length][];
             for (int i = 0; i < houses.Length; i++)
             {
-                windows[i] = System.Array.FindAll(houses[i].GetComponentsInChildren<Renderer>(true), r => r is MeshRenderer);
+                Renderer[] all = System.Array.FindAll(houses[i].GetComponentsInChildren<Renderer>(true), r => r is MeshRenderer);
+                windows[i] = System.Array.FindAll(all, r => r.name != ShineName);
+                shines[i] = System.Array.FindAll(all, r => r.name == ShineName);
                 glows[i] = houses[i].GetComponentsInChildren<Glow>(true);
                 smoke[i] = houses[i].GetComponentsInChildren<ParticleSystem>(true);
                 lit[i] = System.Array.ConvertAll(windows[i], w => w.sharedMaterial);
@@ -81,6 +87,7 @@ namespace Rei
         {
             for (int i = 0; i < windows[house].Length; i++) windows[house][i].sharedMaterial = on ? lit[house][i] : dark;
             foreach (Glow glow in glows[house]) glow.enabled = on;
+            foreach (Renderer shine in shines[house]) shine.enabled = on;
             foreach (ParticleSystem puffs in smoke[house]) if (on) puffs.Play(); else puffs.Stop();
         }
     }

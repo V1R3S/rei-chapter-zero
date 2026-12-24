@@ -30,20 +30,25 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Bump: 0
     - _Fog: 1
     - _GlowPower: 1.25
     - _GlowTaken: 1
     - _Gone: 0
+    - _Mat: 18
+    - _Moss: 0.5
     - _Painted: 0
     - _PatternSize: 6
     - _PatternStrength: 0.12
+    - _Scale: 1
     - _SeeThrough: 0
     - _Slabs: 0
+    - _Wet: 1
     - _Wind: 0
     - _WorldPattern: 1
     m_Colors:
-    - _BaseColor: {r: 0.6156863, g: 0.7058824, b: 0.93333334, a: 1}
-    - _Emission: {r: 0.017155347, g: 0.05489773, b: 0.094880745, a: 0.18}
+    - _BaseColor: {r: 0.654902, g: 0.78039217, b: 0.80784315, a: 1}
+    - _Emission: {r: 0.0047234204, g: 0.025943128, b: 0.03380774, a: 0.18}
     - _PatternPick: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

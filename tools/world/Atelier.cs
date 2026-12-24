@@ -3,21 +3,21 @@ public static partial class Map
 {
     // One material for all models, one for what bends in the wind.
     // Rock made of slabs: seen from behind its wall it is not there (World.shader, _Slabs)
-    static void SlabPaint() { MakeMat("Paint_Slabs", "#ffffff", 3, 5f, 0.10f); var m = Load<Material>("Art/Materials/Paint_Slabs.mat"); m.SetFloat("_Painted", 1f); m.SetFloat("_Slabs", 1f); EditorUtility.SetDirty(m); mats.Clear(); }
+    static void SlabPaint() { MakeMat("Paint_Slabs", "#ffffff", L.Rock, 1f, 1f); var m = Load<Material>("Art/Materials/Paint_Slabs.mat"); m.SetFloat("_Painted", 1f); m.SetFloat("_Slabs", 1f); EditorUtility.SetDirty(m); mats.Clear(); }
 
     public static string Paints()
     {
         foreach (var (name, wind) in new[] { ("Paint", 0f), ("Paint_Wind", 0.16f) })
         {
-            MakeMat(name, "#ffffff", 3, 5f, 0.10f, true, null, 0f, wind); var m = Load<Material>("Art/Materials/" + name + ".mat"); m.SetFloat("_Painted", 1f); EditorUtility.SetDirty(m);
+            MakeMat(name, "#ffffff", L.Plain, 1f, 1f, true, null, 0f, wind); var m = Load<Material>("Art/Materials/" + name + ".mat"); m.SetFloat("_Painted", 1f); EditorUtility.SetDirty(m);
         }
         // High grass is not cut open: the hero shines through it
-        MakeMat("Paint_Grass", "#ffffff", 3, 5f, 0.10f, true, null, 0f, 0.16f); var grass = Load<Material>("Art/Materials/Paint_Grass.mat"); grass.SetFloat("_Painted", 1f); grass.SetFloat("_SeeThrough", 0.5f); EditorUtility.SetDirty(grass);
+        MakeMat("Paint_Grass", "#ffffff", L.Plain, 1f, 1f, true, null, 0f, 0.16f); var grass = Load<Material>("Art/Materials/Paint_Grass.mat"); grass.SetFloat("_Painted", 1f); grass.SetFloat("_SeeThrough", 0.5f); EditorUtility.SetDirty(grass);
         // Trees that stand alone go away as a whole (WholeFade.cs)
-        MakeMat("Paint_Whole", "#ffffff", 3, 5f, 0.10f, true, null, 0f, 0f); var alone = Load<Material>("Art/Materials/Paint_Whole.mat"); alone.SetFloat("_Painted", 1f); alone.SetFloat("_SeeThrough", 0.5f); EditorUtility.SetDirty(alone);
+        MakeMat("Paint_Whole", "#ffffff", L.Plain, 1f, 1f, true, null, 0f, 0f); var alone = Load<Material>("Art/Materials/Paint_Whole.mat"); alone.SetFloat("_Painted", 1f); alone.SetFloat("_SeeThrough", 0.5f); EditorUtility.SetDirty(alone);
         // What must never be cut open, also not between the camera and the hero
-        MakeMat("Paint_Solid", "#ffffff", 3, 5f, 0.10f, true, null, 0f, 0f, false); var whole = Load<Material>("Art/Materials/Paint_Solid.mat"); whole.SetFloat("_Painted", 1f); EditorUtility.SetDirty(whole);
-        MakeMat("Paint_Shell", "#ffffff", 3, 5f, 0f, true, null, 0f, 0f, false); var shell = Load<Material>("Art/Materials/Paint_Shell.mat"); shell.SetFloat("_Painted", 1f); shell.SetFloat("_Fog", 0f); shell.SetFloat("_GlowTaken", 0f); EditorUtility.SetDirty(shell); // the dark around the cave: no mist, no light
+        MakeMat("Paint_Solid", "#ffffff", L.Plain, 1f, 1f, true, null, 0f, 0f, false); var whole = Load<Material>("Art/Materials/Paint_Solid.mat"); whole.SetFloat("_Painted", 1f); EditorUtility.SetDirty(whole);
+        MakeMat("Paint_Shell", "#ffffff", L.Plain, 1f, 1f, true, null, 0f, 0f, false); var shell = Load<Material>("Art/Materials/Paint_Shell.mat"); shell.SetFloat("_Painted", 1f); shell.SetFloat("_Fog", 0f); shell.SetFloat("_GlowTaken", 0f); EditorUtility.SetDirty(shell); // the dark around the cave: no mist, no light
         SlabPaint(); AssetDatabase.SaveAssets(); mats.Clear(); return "paints made";
     }
 

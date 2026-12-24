@@ -30,9 +30,10 @@ namespace Rei.Tests
         [Test]
         public void TheStartValuesMatchTheGameDesign()
         {
-            Assert.That(MoveMath.JumpSpeed(s.jumpHeight, s.timeUp), Is.EqualTo(9f).Within(0.01f));
-            Assert.That(MoveMath.Gravity(s.jumpHeight, s.timeUp), Is.EqualTo(22.5f).Within(0.01f));
-            Assert.That(MoveMath.Gravity(s.jumpHeight, s.timeUp) * s.fallGravity, Is.EqualTo(33.75f).Within(0.01f));
+            // Midnight Rain: 1.35 m high in 0.4 s. Softer and lower than the first jump (1.8 m), and as long in the air, so every gap is as wide as before.
+            Assert.That(MoveMath.JumpSpeed(s.jumpHeight, s.timeUp), Is.EqualTo(6.75f).Within(0.01f));
+            Assert.That(MoveMath.Gravity(s.jumpHeight, s.timeUp), Is.EqualTo(16.875f).Within(0.01f));
+            Assert.That(MoveMath.Gravity(s.jumpHeight, s.timeUp) * s.fallGravity, Is.EqualTo(25.3125f).Within(0.01f));
         }
 
         [Test]
