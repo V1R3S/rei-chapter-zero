@@ -29,6 +29,6 @@ namespace Rei
 
         [Header("The hero")]
         public bool canGlide;
-        [Tooltip("Only without a light: after a catch the hero wakes up at the last of these that it has passed.")] public Transform[] marks = new Transform[0];
+        [Tooltip("Only without a light: after a catch the hero wakes up at the last of these that it has passed, and looks where they look.")] public Transform[] marks = new Transform[0];
     }
 }

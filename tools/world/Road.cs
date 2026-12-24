@@ -78,7 +78,7 @@ public static partial class Map
         Ramp("Floor of the passage", T("Ground", m), -4.6f, -0.4f, 404f, 4f, 414f, 2f, 2f, "Grey_Low", Ground);
         void R4(string name, float x0, float x1, float y0, float y1, float z0 = 404f, float z1 = 413.6f) => B(name, m, x0, x1, y0, y1, z0, z1, "Grey_Rock", Cover);
         R4("Rock left of the door", -24f, -4.5f, -2f, 14.6f); R4("Rock between the doors", -0.5f, 3.7f, -2f, 9.4f); R4("Rock right of the rails", 7.3f, 24f, -2f, 9.4f); R4("Rock over the door", -4.5f, -0.5f, 7.8f, 13.9f); R4("Rock over the rails", 3.7f, 7.3f, 5.2f, 9.4f); R4("End of the wagon hole", 3.7f, 7.3f, -2f, 5.2f, 404f, 410.4f);
-        B("Dark in the wagon hole", a, 3.72f, 7.28f, 1.9f, 5.18f, 410.4f, 410.46f, "Grey_Giant", NoCollider); B("Dark wall left", a, -4.5f, -4.44f, 1.9f, 7.8f, 404f, 413.4f, "Grey_Cave", NoCollider); B("Dark wall right", a, -0.56f, -0.5f, 1.9f, 7.8f, 404f, 413.4f, "Grey_Cave", NoCollider); B("Dark ceiling", a, -4.5f, -0.5f, 7.74f, 7.8f, 404f, 413.4f, "Grey_Cave", NoCollider);
+        B("Dark in the wagon hole", a, 3.72f, 7.28f, 1.9f, 5.18f, 410.4f, 410.46f, "Grey_Giant", NoCollider); MinePassage(a);
         // Round the edges of the rock front off, so it is not a wall of boxes
         foreach (var (x, z, w, d, top, s) in new[] { (-14f, 410f, 17f, 9.6f, 15f, 1), (-22f, 408f, 16f, 14f, 19f, 2), (1.7f, 408.6f, 5f, 6f, 11.6f, 3), (13f, 409f, 13f, 10f, 11.4f, 4), (22f, 408f, 14f, 13f, 13f, 5) }) Crag("Rock over the mine", art, x, z, w, d, s == 3 ? 6f : -2f, top, 0.6f, 5150 + s, "Grey_Rock", NoCollider);
         // Timber around both holes, and the name of the mine
@@ -87,6 +87,30 @@ public static partial class Map
         // Helmets of the miners on their hooks: they went home without them. One took his along
         Put("Helmet_Board", a, new Vector3(1.8f, 3.75f, 413.6f));
         Sign("Sign at the mine", 0.7f, RoadY(417f), 417f, -18f);
+    }
+
+    // The way out of the mine: rock like in the cave, never see-through, and two frames of timber that hold it up
+    static void MinePassage(Transform a)
+    {
+        const string path = Root + "Art/Craft/Mine_Passage.asset"; Directory.CreateDirectory(Root + "Art/Craft"); AssetDatabase.DeleteAsset(path); var shelf = ScriptableObject.CreateInstance<MeshShelf>(); AssetDatabase.CreateAsset(shelf, path); var all = new List<Mesh>(); var dice = new System.Random(413); var color = Hex("#58468f");
+        void Wall(string name, Vector3 o, Vector3 u, Vector3 v, Vector3 n, Rect face, float deep)
+        {
+            var clay = new Clay(); float own = Roll(dice, 0f, 90f); Slabs(clay, dice, color, o, u, v, n, face, new Vector2(1.9f, 2.5f), (s, y) => deep * (0.2f + 0.8f * Mathf.Clamp01(Mathf.PerlinNoise(s * 0.3f + own, y * 0.24f + own) * 0.8f + Roll(dice, 0f, 0.3f))), (s, y) => 1f);
+            var mesh = clay.Bake(name); all.Add(mesh); AssetDatabase.AddObjectToAsset(mesh, shelf); Show(mesh, name, a, Vector3.zero, Quaternion.identity, NoCollider, Mat("Paint_Solid"));
+        }
+        Wall("Rock left in the passage", new Vector3(-4.5f, 0f, 0f), Vector3.forward, Vector3.up, Vector3.right, Rect.MinMaxRect(403.9f, 1.6f, 413.6f, 8f), 0.24f); Wall("Rock right in the passage", new Vector3(-0.5f, 0f, 0f), Vector3.forward, Vector3.up, Vector3.left, Rect.MinMaxRect(403.9f, 1.6f, 413.6f, 8f), 0.24f); Wall("Rock over the passage", new Vector3(0f, 7.8f, 0f), Vector3.right, Vector3.forward, Vector3.down, Rect.MinMaxRect(-4.6f, 403.9f, -0.4f, 413.6f), 0.5f);
+        shelf.shapes = all.ToArray(); EditorUtility.SetDirty(shelf); AssetDatabase.SaveAssets();
+        float Low(float z) => 4f - (z - 404f) / 5f; Put("Mine_Support_b", a, new Vector3(-2.5f, Low(407.4f), 407.4f), Quaternion.identity, new Vector3(0.96f, 1.04f, 1f)); Put("Mine_Support_a", a, new Vector3(-2.5f, Low(411f), 411f), Quaternion.Euler(0f, 180f, 0f), new Vector3(0.97f, 1.1f, 1f));
+        // Somebody had to run here, and could not carry it any more
+        Put("Moving_Box_a", a, new Vector3(-0.98f, Low(409.2f) - 0.02f, 409.2f), Quaternion.Euler(11.3f, 0f, 0f) * Quaternion.Euler(0f, 24f, 0f), Vector3.one * 0.8f);
+    }
+
+    // A heap with a slope towards the door: whoever runs into it slides on to the light.
+    static void Luggage(Transform a)
+    {
+        var g = T("Suitcases at the bus", a); void One(string model, float x, float y, float z, float yaw, float size, float roll = 0f) => Put(model, g, new Vector3(x, y, z), Quaternion.Euler(0f, yaw, roll), Vector3.one * size);
+        One("Moving_Box_b", 1.7f, 0f, 503.0f, 12f, 1.15f); One("Suitcase_a", 2.75f, 0f, 502.75f, -8f, 1.5f); One("Suitcase_b", 2.7f, 0.42f, 502.8f, 21f, 1.4f); One("Moving_Box_a", 3.7f, 0f, 502.9f, -14f, 1.2f); One("Suitcase_a", 1.75f, 0.78f, 503.0f, 32f, 1.2f); One("Suitcase_b", 1.0f, 0f, 502.6f, 64f, 1.25f);
+        var solid = Unseen("Suitcases at the bus", blocks, new Vector3(2.55f, 0.7f, 502.95f), new Vector3(3.5f, 1.4f, 1.3f), Cover, Quaternion.Euler(0f, 6f, 0f)); solid.GetComponent<MeshRenderer>().enabled = false;
     }
 
     static void Rails()
@@ -171,6 +195,8 @@ public static partial class Map
         // They have waited here for many nights: a cold fire on one side, a game in chalk on the other
         OnRoad("Cold_Fire", a, 5.0f, 483.4f, 205f, 0f); OnRoad("Chalk_Game", a, -4.1f, 481.6f, 6f, 0.055f);
         foreach (var (x, z, size, n) in new[] { (-9.4f, 477.4f, 1.7f, 61), (-8.7f, 479.6f, 0.9f, 62), (7.7f, 470.2f, 1.4f, 63), (7.3f, 491.2f, 1.9f, 64), (6.5f, 493.1f, 0.9f, 65), (-8.4f, 492.2f, 1.2f, 66) }) Boulder(x, RoadY(z) - 0.1f, z, size, n);
+        // Behind the door the side of the bus is full of suitcases: nobody can get in there
+        Luggage(a);
         // What did not fit into the bus closes both sides of it. So nobody runs past the bus into the empty valley
         Put("Luggage_Heap_a", a, new Vector3(-9.7f, 0f, 503.4f), 14f); Put("Luggage_Heap_b", a, new Vector3(5.5f, 0f, 503.3f), 190f);
         // Like the bus they throw no shadow into the light: at the end it never lets go of you, and a box of dark would lie before the door

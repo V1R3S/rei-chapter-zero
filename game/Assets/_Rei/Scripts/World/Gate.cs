@@ -50,9 +50,24 @@ namespace Rei
             exitClosed = exit.localPosition;
             if (glow) light = glow.color;
             run.PlaceStarted += OnPlace;
+            hero.Teleported += Fall;
         }
 
-        void OnDestroy() => run.PlaceStarted -= OnPlace;
+        void OnDestroy()
+        {
+            run.PlaceStarted -= OnPlace;
+            hero.Teleported -= Fall;
+        }
+
+        // The hero was caught in front of the old door. It is closed again, and they have to go through this once more.
+        void Fall()
+        {
+            if (creeps <= 0f || isPassed || !isAwake) return;
+            height = 0f;
+            isAwake = false;
+            entry.localPosition = entryClosed;
+            Shine();
+        }
 
         // Somebody starts in this or an earlier place: the way in is open again. Later: everything is behind you.
         void OnPlace(int place)

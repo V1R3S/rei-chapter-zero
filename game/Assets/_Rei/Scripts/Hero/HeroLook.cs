@@ -89,7 +89,7 @@ namespace Rei
             inGrass = Mathf.MoveTowards(inGrass, BehindGrass(middle) || BelowAnEdge(middle) ? 1f : 0f, time / GrassTime);
             Shader.SetGlobalFloat(InGrassId, inGrass);
 
-            Vector3 speed = hero.enabled ? hero.Velocity : Vector3.zero;
+            Vector3 speed = hero.enabled || hero.IsLeaping ? hero.Velocity : Vector3.zero;
             float flat = new Vector2(speed.x, speed.z).magnitude, run = Mathf.Clamp01(flat / hero.Settings.runSpeed);
             bool caught = flow && flow.Now == GameFlow.State.Caught;
             Land(speed.y);

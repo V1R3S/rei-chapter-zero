@@ -32,7 +32,7 @@ Khaled's own words from 2026-12-22. Every gate is judged against them. If a chan
 
 - **Goal:** get down the mountain and into the bus.
 - **The light in front:** about a second in it and you are caught. In every place the time gets a little shorter: 1 s in the village, 0.6 s on the road. Whoever stands in the open for 4 s draws it closer.
-- **The thing behind:** it walks exactly where you walked. It stands still while you see it, and you never see it move: every time you look, it stands closer, in another pose. If it touches you, you are caught.
+- **The thing behind:** it walks exactly where you walked. What you can see of it never moves: it has a body only while you look at it. Look away and it is gone, and only its footprints come closer, left and right, with a little dust. From 8 m on the edge of the picture darkens, a little more with every step, so you also notice it without sound. Every time you look back it stands nearer, in another pose. If it touches you, you are caught.
 - **Hiding helps only against the light.** While you hide, the other one comes closer. So nobody can wait for ever.
 - **Caught:** a round eye closes around you, a small sign shows who it was (the lamp or the torn rabbit), one house in the village goes dark, and within two seconds you are back at your last safe place.
 - **Eight houses are your score.** If all eight are dark, the night wins and the place you are in starts again with four lights.
@@ -75,7 +75,7 @@ One map, always downhill. Every place has its own ground, its own things, and it
 |---|---|
 | Before the click | The title over the living village and one button: “Click to start”. Browsers block sound, keys and catching the mouse until the first click. |
 | 0 to 4 s | Far below, the row of orange bus windows switches on and the bus honks. Then the light sweeps over a small empty hut, and its window dies. Now everybody knows where to go and what is dangerous, without a word. The hut is a ninth one and does not count. |
-| 4 s | You can move. Two small key pictures float next to the hero and fade once you have used them. |
+| 4 s | You can move. Small key pictures in the lower left corner say how, and fade once you have used them. |
 | About 8 s | The first crossing. The light never reaches it, so nobody is caught in the first seconds. |
 | About 12 to 35 s | Real crossings from house to house. |
 | About 40 s | The village gate. It closes behind you. Then steps, and nobody there when you look. In the grass you look again, and it is there. |
@@ -83,13 +83,13 @@ One map, always downhill. Every place has its own ground, its own things, and it
 ## The follower
 
 - It walks along the trail that the hero leaves. So it needs no path finding and can never get stuck, and it is simple to build.
-- **Seen** means: the hero looks towards it, it is inside the picture, and nothing stands between it and the camera or between it and the eyes of the hero. Around a corner it walks. When you run away from it, it is often in the picture behind the hero, and it still walks: only looking back stops it.
+- **Seen** means: the hero looks towards it, it is inside the picture, and at least two of four points on its body are free to the camera or to the eyes of the hero. What you have found once you do not lose behind a post. Around a corner it walks. Only looking back stops it. When you run and the camera sees the way behind the hero, you see its footprints there, never itself.
 - **It never falls back further than 15 m,** in the cave 10.5 m. When it is further away it hurries, and nobody sees that. So standing still is just as dangerous after a long run as at the start, and in the cave you have only a second and a half.
-- **It only stands on ground.** Where your way goes through the air, it waits at the edge and is on the other side a moment later. It never steps right in front of the camera.
+- **It only stands on ground.** Where your way goes through the air, it waits at the edge and is on the other side a moment later. It never stands right in front of the camera. In a new place it comes through the closed door behind you, and only when you are far enough ahead.
 - **In the grass it is a little slower** (4.4 m/s), because there you meet it for the first time, together with the light. In the cave it is a little faster than you (6.2 m/s), because there it is the only danger: who runs without a mistake gets through, one stumble and you have to look back. On the road it has its normal speed.
 - **The mine door makes you look back.** At the end of the cave stands an old, heavy door. It wakes up when you are 14.5 m away and creeps up by 24 cm a second. Warm light falls out below it, over the pillars behind you. The follower is faster than the door: you have to turn round and hold it with your eyes, and the light on the pillars tells you when you can go. After about 4 seconds there is room for you. It opens again from the start after a catch.
 - It is slower than you. Whoever runs gets away, whoever hides or hesitates does not.
-- **The first time it does you no harm.** In the high grass it walks up to 4.5 m behind you and waits there for up to 8 seconds, and "Look behind you" appears. As soon as you have looked at it from near, it is dangerous. After those 8 seconds too.
+- **The first time it does you no harm.** In the high grass it walks up to 4.5 m behind you and waits there for up to 8 seconds, and "Look behind you" appears. As soon as you have looked at it from near, it is dangerous. After those 8 seconds too. If it ever catches you, the hint comes back until you have looked at it once: the old door at the end of the cave cannot be passed without looking back.
 - **In the high grass you hear it rustle,** also when you stand still yourself.
 - **You must hear it.** You cannot see both dangers, so its steps get louder when it is near and stop when it stops. The light has its own tone. Without sound this idea does not work.
 - It is a big old rabbit that somebody lost, 2.2 m high, with two pale button eyes.

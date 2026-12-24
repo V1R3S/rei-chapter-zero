@@ -61,7 +61,7 @@ public static partial class Map
     public static string End()
     {
         var scene = EditorSceneManager.GetActiveScene(); if (scene.path != ScenePath) return "Open " + ScenePath + " first"; Materials(); mats.Clear(); meshes.Clear(); MakeMat("Grey_Follower", "#2c2160", 3, 3f, 0.12f, false, null, 0f, 0f, false); MakeLight("Light_Eyes", "#d9cdf5");
-        var world = GameObject.Find("World").transform; var old = world.Find("Ending"); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject);
+        var world = GameObject.Find("World").transform; foreach (var r in world.Find("Far/Stand-in 1").GetComponentsInChildren<MeshRenderer>(true)) if (r.sharedMaterial && r.sharedMaterial.name.StartsWith("Paint")) r.sharedMaterial = Mat("Paint_Far"); var old = world.Find("Ending"); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject);
         var root = T("Ending", world); var stage = T("Stage", root); var ending = root.gameObject.AddComponent<Ending>();
         var points = T("Way of the bus", stage); var way = WayOut.Select((p, i) => T("Point " + (i + 1), points, p)).ToArray();
         var tunnel = T("Tunnel", stage, Mouth); void Tu(string n, float x0, float x1, float y0, float y1, float z0, float z1, string mat = "Grey_Giant") => B(n, tunnel, x0, x1, y0, y1, z0, z1, mat, NoCollider);

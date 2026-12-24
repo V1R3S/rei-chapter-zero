@@ -8,6 +8,7 @@
 //   await Player.Run("wild", 60, 3)  runs and jumps at random for two minutes of game time and looks for holes and traps.
 //                               The numbers: frames per second, and which random run
 //   await Player.Run("follow")  in the scene Test_Follow: runs, stands still, and looks back. Says if the follower keeps its promises
+//   await Player.Run("steps5")  runs, stands and never looks back: pictures steps5-N.png of the steps that come closer
 //   await Player.Run("careful") the safe way with the light: waits in the dark and watches. "clumsy": never looks
 //   await Player.Run("careful5"), "clumsy5"   the same from the start of place 5
 //   await Player.Run("careful5 wagons")   the same on another way: "careful1 fast", "careful1 forest", "careful3 air", "careful4 pillar", "careful5 wagons"
@@ -39,7 +40,7 @@ public static class Player
         Time.captureDeltaTime = Dt;
         var done = new TaskCompletionSource<bool>(); int last = -1;
         var stack = new Stack<IEnumerator>();
-        stack.Push(what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "idle" ? Idle() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "feel" ? Feel() : what.StartsWith("grid") ? Grid(what[4] - '0') : what == "switches" ? Switches() : what.StartsWith("whole") ? Whole(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "meet" ? Meet() : what == "feather" ? TakeFeather() : what.StartsWith("stand") ? Stand(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("camera") ? CameraWalk() : Shots());
+        stack.Push(what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "idle" ? Idle() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "feel" ? Feel() : what.StartsWith("grid") ? Grid(what[4] - '0') : what == "switches" ? Switches() : what.StartsWith("whole") ? Whole(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "meet" ? Meet() : what.StartsWith("steps") ? Steps(what[5] - '0') : what == "feather" ? TakeFeather() : what.StartsWith("stand") ? Stand(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("camera") ? CameraWalk() : Shots());
         Action tick = () =>
         {
             if (InputState.currentUpdateType != InputUpdateType.Dynamic || Time.frameCount == last || done.Task.IsCompleted) return;
@@ -57,7 +58,8 @@ public static class Player
             }
             catch (Exception e) { log.AppendLine("ERROR " + e); done.TrySetResult(false); }
             if (done.Task.IsCompleted) return; // the end of Run has already taken the gamepad away
-            var state = new GamepadState { leftStick = stick }; if (jump) state = state.WithButton(GamepadButton.South);
+            var push = Quaternion.Euler(0f, -hero.ViewAngle, 0f) * new Vector3(stick.x, 0f, stick.y); // "stick" is a direction in the world, the hero runs where the view looks
+            var state = new GamepadState { leftStick = new Vector2(push.x, push.z) }; if (jump) state = state.WithButton(GamepadButton.South);
             InputSystem.QueueStateEvent(pad, state);
         };
         InputSystem.onBeforeUpdate += tick;
@@ -71,7 +73,7 @@ public static class Player
     }
 
     static IEnumerator Wait(float seconds) { int n = Mathf.RoundToInt(seconds * fps); for (int i = 0; i < n; i++) yield return null; }
-    static bool InWall() => Physics.CheckSphere(Camera.main.transform.position, 0.05f, LayerMask.GetMask("Cover", "Ground"), QueryTriggerInteraction.Ignore);
+    static bool InWall() => !UnityEngine.Object.FindAnyObjectByType<CameraRig>().IsInRock && Physics.CheckSphere(Camera.main.transform.position, 0.05f, LayerMask.GetMask("Cover", "Ground"), QueryTriggerInteraction.Ignore);
     static string Hands() { var f = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); return $"[state {f.Now}, paused {f.IsPaused}, mouse {Cursor.lockState}, window in front {Application.isFocused}, hero on {hero.enabled}, speed {hero.Velocity}, getting up {hero.GettingUp:0.0}, time {Time.timeScale}]"; }
     static void Fail(string why) { failed = true; stick = Vector2.zero; jump = false; log.AppendLine($"FAILED at {Pos} after {clock:0.0} s: {why} {Hands()}"); }
 
@@ -215,6 +217,16 @@ public static class Player
     }
 
     // "meet": the first meeting with the follower. The hero stands in the first grass and does nothing for 12 seconds, then turns around. Pictures: village-meet-N.png
+    // Runs, turns round without looking back, and waits. Are there steps that come closer, and does it have a body only while somebody looks?
+    static IEnumerator Steps(int number)
+    {
+        var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); Map.In(number); flow.StartAt(flow.PlaceNumber(number)); yield return Wait(1f); UnityEngine.Object.FindAnyObjectByType<LightBrain>().IsBlind = true; var who = UnityEngine.Object.FindAnyObjectByType<Follower>(); who.Mind.IsNew = false; int caught = 0, n = 0, wrong = 0; who.CaughtHero += () => caught++; var eye = UnityEngine.Object.FindAnyObjectByType<MouseLook>(); var goal = typeof(MouseLook).GetField("goal", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        stick = Vector2.up; yield return Wait(number == 5 ? 3.6f : number == 4 ? 0.8f : 2.2f); stick = Vector2.zero; Vector3 last = who.transform.position; float from = clock;
+        while (caught == 0 && clock - from < 5f) { if (n < 16 && clock - from > n * 0.2f) ScreenCapture.CaptureScreenshot($"../builds/check/steps{number}-{n++}.png"); yield return null; if (who.HasBody && !who.IsSeen && who.Mind.State == FollowerState.Walks && Vector3.Distance(last, who.transform.position) > 0.01f) wrong++; last = who.transform.position; }
+        log.AppendLine($"  stood for {clock - from:0.0} s, caught {caught} times, it moved {wrong} times while something of it was in the picture, {n} pictures"); for (int i = 0; i < 6; i++) { ScreenCapture.CaptureScreenshot($"../builds/check/steps{number}-catch-{i}.png"); yield return Wait(0.07f); }
+        yield return Wait(1.6f); stick = Vector2.up; yield return Wait(0.5f); stick = Vector2.zero; for (int i = 0; i < 6; i++) { yield return Wait(0.5f); yield return Shot("steps", $"steps{number}-again-{i}"); }
+    }
+
     static IEnumerator Meet()
     {
         var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); Map.In(2); flow.StartAt(flow.PlaceNumber(2)); yield return Wait(1f); UnityEngine.Object.FindAnyObjectByType<LightBrain>().IsBlind = true;
@@ -326,8 +338,8 @@ public static class Player
         foreach (var (at, wall) in spots.OrderByDescending(s => s.need).Take(150))
             foreach (float yaw in new[] { 0f, 90f, 180f, 270f })
             {
-                hero.Teleport(at); for (int i = 0; i < 40; i++) { goal.SetValue(look, new Vector2(yaw, 0f)); yield return null; }
-                all++; var eye = cam.transform.position; float d = Vector3.Distance(eye, Pos + Vector3.up * 0.95f); var v = cam.WorldToViewportPoint(Pos + Vector3.up * 0.6f); bool isIn = Physics.CheckSphere(eye, 0.05f, 1 << 8 | 1 << 9, QueryTriggerInteraction.Ignore), away = near && near.IsAway, out_ = !away && (v.z < 0f || v.x < 0f || v.x > 1f || v.y < 0f || v.y > 1f);
+                hero.Teleport(at); for (int i = 0; i < 80; i++) { goal.SetValue(look, new Vector2(yaw, 0f)); yield return null; }
+                all++; var eye = cam.transform.position; float d = Vector3.Distance(eye, Pos + Vector3.up * 0.95f); var v = cam.WorldToViewportPoint(Pos + Vector3.up * 0.6f); bool isIn = InWall(), away = near && near.IsAway, out_ = !away && (v.z < 0f || v.x < 0f || v.x > 1f || v.y < 0f || v.y > 1f);
                 if (d < 2f) close++; if (d < 2f && !away) half++; if (isIn) inside++; if (out_) gone++;
                 if ((isIn || out_ || d < 2f && !away) && bad.Count < 60) { bad.Add($"({Pos.x:0.0},{Pos.z:0.0}) yaw {yaw:0} {d:0.0} m{(isIn ? " INSIDE" : "")}{(out_ ? " NOT IN THE PICTURE" : "")}{(away ? "" : " hero shown")}"); if (shot < 16) yield return Shot("grid", "grid-" + shot++); }
             }
@@ -367,7 +379,7 @@ public static class Player
     // Pictures of the drive out, one every second, and one of the result.
     static IEnumerator DriveOut(GameFlow flow)
     {
-        float began = clock, next = 0f; int n = 0; while (flow.Now == GameFlow.State.Bus && clock - began < 40f) { if (clock - began >= next) { ScreenCapture.CaptureScreenshot($"../builds/check/end-{n++:00}.png"); next += 1f; } yield return null; }
+        float began = clock, next = 0f; int n = 0; while (flow.Now == GameFlow.State.Bus && clock - began < 40f) { if (clock - began >= next) { ScreenCapture.CaptureScreenshot($"../builds/check/end-{n++:00}.png"); log.AppendLine($"  {clock - began:0.00} s: hero {Pos}, camera {Camera.main.transform.position}, looks {Camera.main.transform.eulerAngles}"); next += n < 12 ? 0.1f : 1f; } yield return null; }
         log.AppendLine($"  the drive out took {clock - began:0.0} s, {n} pictures end-*.png, then {flow.Now}: {flow.Last.lights} lights, {Result.Clock(flow.Last.seconds)}, best {flow.LastWasBest}"); yield return Wait(1.2f); ScreenCapture.CaptureScreenshot("../builds/check/screen-end.png"); yield return null; yield return null;
     }
 

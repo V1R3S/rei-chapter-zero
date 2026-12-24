@@ -27,6 +27,7 @@ public static partial class Map
         var night = volume.GetComponent<Rei.Night>(); if (!night) night = volume.AddComponent<Rei.Night>();
         Give(night, ("rim", Hex("#2a2d66")), ("insideFog", Hex("#2a1d56")), ("mist", new Color(0.20f, 0.53f, 0.68f, 0.92f)), ("mistHeight", new Vector2(-1.8f, 3.9f)));
         // The giant is far away, but it must not sink into the blue like a mountain. And it breathes.
+        MakeMat("Paint_Far", "#ffffff", 3, 30f, 0.05f, true, null, 0f, 0f, false); var far = Load<Material>("Art/Materials/Paint_Far.mat"); far.SetFloat("_Painted", 1f); far.SetFloat("_Fog", 0.5f); EditorUtility.SetDirty(far); // the village on the horizon: you must still see that it is houses
         MakeMat("Paint_Giant", "#ffffff", 3, 30f, 0.05f, true, null, 0f, 0f, false); var skin = Load<Material>("Art/Materials/Paint_Giant.mat"); skin.SetFloat("_Painted", 1f); skin.SetFloat("_Fog", 0.42f); EditorUtility.SetDirty(skin); mats.Clear();
         foreach (var r in root.Find("Giant").GetComponentsInChildren<MeshRenderer>(true)) if (r.sharedMaterial && r.sharedMaterial.name.StartsWith("Paint")) r.sharedMaterial = skin;
         var belly = root.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Belly"); if (belly && !belly.GetComponent<Breath>()) belly.gameObject.AddComponent<Breath>();

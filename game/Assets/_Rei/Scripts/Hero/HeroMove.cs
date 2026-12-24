@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -27,6 +28,8 @@ namespace Rei
         public bool IsGliding { get; private set; }
         /// <summary>In the air after a throw, until the hero lands or glides.</summary>
         public bool IsThrown { get; private set; }
+        /// <summary>In the last leap of the game. Nobody steers it.</summary>
+        public bool IsLeaping { get; private set; }
         /// <summary>1 on the belly right after a throw, 0 when the hero stands again.</summary>
         public float GettingUp => getUp / settings.getUpTime;
         /// <summary>Metres per second that the hero wants to go. Walls are not subtracted.</summary>
@@ -208,11 +211,41 @@ namespace Rei
             flat = Vector3.zero;
             speedUp = getUp = 0f;
             sincePress = sinceGround = LongAgo;
-            IsGrounded = IsGliding = IsThrown = canCutJump = false;
+            IsGrounded = IsGliding = IsThrown = IsLeaping = canCutJump = false;
             warmAir = null;
             ViewAngle = 0f;
             Teleported?.Invoke();
         }
+
+        /// <summary>The last leap, through the open door of the bus. Nobody steers it, and nothing is in its way.</summary>
+        public IEnumerator LeapTo(Vector3 place, float seconds)
+        {
+            Vector3 from = transform.position, way = (place - from) / seconds;
+            float high = Mathf.Max(from.y, place.y) + LeapOver, up = high - from.y, down = high - place.y;
+            float top = Mathf.Sqrt(up) / (Mathf.Sqrt(up) + Mathf.Sqrt(down)); // the part of the way where it is highest
+            body.enabled = false;
+            flat = new Vector3(way.x, 0f, way.z);
+            if (flat != Vector3.zero) Facing = flat.normalized;
+            IsLeaping = IsThrown = true;
+            IsGrounded = IsGliding = false;
+            getUp = 0f;
+            for (float t = 0f; t < 1f; t += Time.deltaTime / seconds)
+            {
+                float side = t < top ? (top - t) / top : (t - top) / (1f - top), drop = t < top ? up : down;
+                Vector3 at = Vector3.Lerp(from, place, t);
+                at.y = high - drop * side * side;
+                speedUp = (t < top ? 2f * up / top * side : -2f * down / (1f - top) * side) / seconds;
+                transform.position = at;
+                yield return null;
+            }
+            transform.position = place;
+            flat = Vector3.zero;
+            speedUp = 0f;
+            IsLeaping = IsThrown = false;
+            IsGrounded = true;
+        }
+
+        const float LeapOver = 0.55f; // metres over the higher end of the leap
 
         /// <summary>Something that moves takes the hero along. Walls still stop it.</summary>
         public void Carry(Vector3 step) { if (enabled) body.Move(step); }

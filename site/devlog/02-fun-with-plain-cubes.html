@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 Fun with plain cubes · Team Rei devlog</title>
+<meta name="description" content="The whole game in plain boxes, from the title to “Play again”.">
+<!-- TODO-FILL: remove this line at launch so search engines can list the page -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e9e1fa">
+<meta property="og:title" content="02 Fun with plain cubes · Team Rei devlog">
+<meta property="og:description" content="The whole game in plain boxes, from the title to “Play again”.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://v1r3s.github.io/rei-chapter-zero/devlog/02-fun-with-plain-cubes.html">
+<meta property="og:image" content="https://v1r3s.github.io/rei-chapter-zero/assets/share.jpg">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<!-- A devlog entry. To write the next one, copy this file, then link it from the devlog list in ../index.html -->
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../" aria-label="Team Rei, home"><img src="../assets/seal.webp" width="220" height="224" alt=""><span>Team Rei</span></a>
+    <nav aria-label="Main">
+      <a href="../#devlog" data-for="devlog" aria-current="true">Devlog</a>
+      <a href="../#game" data-for="game about">Game</a>
+      <a href="https://khaled-alkhawaldeh.itch.io/dont-look-away">Itch.io <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <a href="https://github.com/V1R3S/rei-chapter-zero">GitHub <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <img class="brush" src="../assets/underline.webp" width="300" height="51" alt="">
+    </nav>
+  </div>
+</div>
+
+<main>
+  <article class="entry">
+    <header>
+      <p class="num">02</p>
+      <h1>Fun with plain cubes</h1>
+      <p class="date"><time datetime="2026-12-23">23</time> to <time datetime="2026-12-24">24 December 2026</time></p>
+    </header>
+    <div class="body">
+      <p class="lead">Before anything looked good, we built the whole game out of boxes: five places, the light, the thing behind you, the bus and the end.</p>
+      <figure>
+        <img src="../assets/devlog/02-cubes-field.jpg" width="1280" height="720" alt="A white box stands in the high grass. A windmill and a giant made of boxes stand behind it">
+        <figcaption>The high grass in boxes. The white box is you. Everything already works, nothing is pretty.</figcaption>
+      </figure>
+      <h2>Why boxes</h2>
+      <p>A box takes a minute to move. A finished house takes a day, and nobody likes to throw a day away. So every wall you can hide behind was a box first, and we moved most of them more than once.</p>
+      <h2>What went wrong</h2>
+      <ul>
+        <li><b>The first village was too crowded.</b> There was a wall to hide behind everywhere, so hiding meant nothing. We built it again with four times the ground and the same eight houses. Now the light cannot reach 22% of the ground, before it was 39%.</li>
+        <li><b>The mountain looked like a valley.</b> We had put high mountains all around it. Now the summit is behind you, the clouds are below you, and nearly every other top is lower than you.</li>
+        <li><b>The light was unfair.</b> After it caught you, it came back to the same spot at the same moment. A test player that ran off at once was caught 19 times in a row there. Now it starts its round somewhere else.</li>
+        <li><b>The thing behind you never moved.</b> It stops while you look at it, and the camera always saw it. Now it counts what the hero sees, not what the camera sees.</li>
+        <li><b>The bus drove through the giant’s belly.</b> It takes a tunnel now.</li>
+      </ul>
+      <h2>Who tested it</h2>
+      <p>Not people yet. A small program plays the game for us: once carefully, once clumsily, and once like somebody who runs into every wall to find a hole. It tells us that every place can be finished and that nobody gets stuck. It cannot tell us if it is fun. That still needs you.</p>
+    </div>
+  </article>
+  <a class="strip" href="01-finding-the-first-idea.html"><span class="num">01</span><b>Finding the first idea</b><span class="aside">Previous entry</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+</main>
+
+<footer>
+  <img src="../assets/seal.webp" width="220" height="224" alt="" loading="lazy">
+  <p>© 2026 Team Rei. The code is free to reuse; the art is not.</p>
+  <!-- TODO-FILL: add Steam and social pages here once they exist -->
+  <p class="links"><a href="https://khaled-alkhawaldeh.itch.io/dont-look-away">Itch.io</a><a href="https://github.com/V1R3S/rei-chapter-zero">GitHub</a></p>
+</footer>
+
+<script src="../page.js"></script>
+</body>
+</html>

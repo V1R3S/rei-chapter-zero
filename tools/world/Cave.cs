@@ -6,6 +6,8 @@ public static partial class Map
     // Where you wake up after a catch: behind every crack and every corner.
     static readonly Vector3[] CaveMarks = { new Vector3(-21f, 20f, 339.4f), new Vector3(-27.5f, 17f, 352f), new Vector3(-12.5f, 12f, 364.4f), new Vector3(-25f, 12f, 383.4f), new Vector3(-25f, 7.5f, 396.6f) };
 
+    static readonly float[] CaveViews = { -40f, 90f, 0f, 0f, 90f }; // degrees: from there you look along the way
+
     public static readonly P[] CaveWay =
     {
         new P(-20f, 326.6f), new P(-20f, 332.2f), new P(-20.6f, 338.2f, 0, 'j'), new P(-27.5f, 342f), new P(-27.5f, 352.4f), new P(-12.6f, 352.4f), new P(-12.4f, 362f), new P(-10f, 366.7f), new P(-8.5f, 373f, 0, 'j'), new P(-9.3f, 374f), new P(-13.5f, 379.2f, 0, 'j'), new P(-14.5f, 378.8f), new P(-20f, 376.6f, 0, 'j'), new P(-20.6f, 377.2f), new P(-22.8f, 383f, 0, 'j'),
@@ -96,7 +98,7 @@ public static partial class Map
         var g = T("Ground", blocks); foreach (var r in Rooms)
         {
             if (r.name == "Deep hall") continue; string n = "Floor of the " + r.name;
-            if (r.name == "Mushroom hall") { B(n, g, r.x0, r.x1, 6f, 20f, 325f, 333f, "Grey_Low", Ground); B(n, g, r.x0, r.x1, 6f, 20f, 337f, 342.5f, "Grey_Low", Ground); B("Bottom of the crack", g, r.x0, r.x1, 5f, 6.4f, 333f, 337f, "Grey_Giant", Ground); FallInto("Fall into the crack", (r.x0 + r.x1) / 2f, 10f, 335f, r.x1 - r.x0, 6f, 4f); }
+            if (r.name == "Mushroom hall") { B(n, g, r.x0, r.x1, 6f, 20f, 325f, 333f, "Grey_Low", Ground); B(n, g, r.x0, r.x1, 6f, 20f, 337f, 342.5f, "Grey_Low", Ground); B("Bottom of the crack", g, r.x0, r.x1, 5f, 6.4f, 333f, 337f, "Grey_Giant", Ground); FallInto("Fall into the crack", (r.x0 + r.x1) / 2f, 11.6f, 335f, r.x1 - r.x0, 9.2f, 4f); }
             else if (r.slope == 'z') Ramp(n, g, r.x0, r.x1, r.z0, r.from, r.z1, r.to, 1.6f, "Grey_Low", Ground);
             else if (r.slope == 'x') { var mid = new Vector3((r.x0 + r.x1) / 2f, (r.from + r.to) / 2f, (r.z0 + r.z1) / 2f); float len = r.x1 - r.x0, tilt = Mathf.Atan2(r.to - r.from, len) * Mathf.Rad2Deg; var rot = Quaternion.Euler(0f, 0f, tilt); Box(n, g, mid - rot * Vector3.up * 0.8f, new Vector3(len / Mathf.Cos(tilt * Mathf.Deg2Rad), 1.6f, r.z1 - r.z0), "Grey_Low", Ground, rot); }
             else B(n, g, r.x0, r.x1, r.from - 1.6f, r.from, r.z0, r.z1, "Grey_Low", Ground);

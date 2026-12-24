@@ -14,6 +14,7 @@ namespace Rei
         public enum State { Title, Opening, Playing, Caught, NightWon, Bus, End }
 
         const float Freeze = 0.15f, FadeOut = 0.25f, FadeIn = 0.25f; // seconds. Together with the sign of who it was under two seconds
+        const float LeapTime = 0.42f, Breath = 0.2f; // seconds: into the bus, and one look at the door that is shut
         const int LightsAfterNight = 4;
         const float OpeningBeam = 2.4f; // times brighter, so everybody sees who puts out the first light
 
@@ -223,7 +224,9 @@ namespace Rei
         {
             isFalling = true;
             yield return veil.Fade(1f, FadeOut);
+            float view = look.Turn.x;
             hero.Teleport(back);
+            look.Face(view); // whoever missed a jump wants to try it again
             giantsLight.BeGone();
             isFalling = false;
             if (Now == State.Playing) yield return veil.Fade(0f, FadeIn);
@@ -246,6 +249,7 @@ namespace Rei
             yield return new WaitForSeconds(Freeze);
             yield return veil.Fade(1f, FadeOut);
             hero.Teleport(safePlace.Point);
+            look.Face(safePlace.Yaw);
             run.Catch(hero.transform.position, by);
             if (run.Lights == 0)
             {
@@ -272,21 +276,24 @@ namespace Rei
 
         // ------------------------------------------------------------ the end
 
-        /// <summary>The hero has thrown itself into the bus.</summary>
-        public void ReachBus()
+        /// <summary>The hero is at the open door of the bus.</summary>
+        public void ReachBus(BusDoor door)
         {
             if (Now != State.Playing) return;
             run.ClockRuns = false;
             Last = new Result(run.Lights, run.Seconds);
-            StartCoroutine(DriveOut());
+            StartCoroutine(DriveOut(door));
         }
 
-        IEnumerator DriveOut()
+        IEnumerator DriveOut(BusDoor door)
         {
             bool canSkip = Result.GamesFinished > 0;
             Go(State.Bus);
             Hold(true);
             Hands(false);
+            yield return hero.LeapTo(door.Inside, LeapTime);
+            yield return door.Shut();
+            yield return new WaitForSeconds(Breath);
             yield return veil.Fade(1f, FadeOut);
             hero.gameObject.SetActive(false);
             giantsLight.IsHeld = false;

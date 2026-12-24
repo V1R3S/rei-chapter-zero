@@ -39,6 +39,15 @@ public static partial class Map
         var d = shade.gameObject.AddComponent<Dweller>(); Set(d, ("hero", hero), ("giantsLight", brain));
     }
 
+    // The follower has no body while you look away. Only its feet come down: a dark print and some dust.
+    static void StepsBehind(ParticleSystem dust)
+    {
+        var old = GameObject.Find("Steps of the follower"); if (old) UnityEngine.Object.DestroyImmediate(old); var root = T("Steps of the follower", null); var it = UnityEngine.Object.FindAnyObjectByType<Follower>(FindObjectsInactive.Include); root.SetSiblingIndex(it.transform.GetSiblingIndex() + 1);
+        var foot = GameObject.CreatePrimitive(PrimitiveType.Cylinder); foot.name = "Print"; UnityEngine.Object.DestroyImmediate(foot.GetComponent<Collider>()); foot.transform.SetParent(root, false); var disc = foot.GetComponent<MeshRenderer>(); disc.sharedMaterial = Load<Material>("Art/Materials/Shadow.mat"); disc.shadowCastingMode = ShadowCastingMode.Off; disc.receiveShadows = false; foot.transform.localScale = Vector3.zero;
+        var steps = root.gameObject.AddComponent<FollowerSteps>(); Set(steps, ("follower", it), ("print", foot.transform), ("dust", dust), ("ground", 1 << Ground | 1 << Cover)); Give(steps, ("puff", new Color(0.80f, 0.71f, 0.95f, 0.62f)));
+        Set(Get<Dread>(UnityEngine.Object.FindAnyObjectByType<UnityEngine.Rendering.Volume>().gameObject), ("follower", it));
+    }
+
     static ParticleSystem Particles(string name, Transform parent, Vector3 at, string mat, bool lumps, int most, float rate, Vector2 life, Vector2 size, string color, AnimationCurve overLife)
     {
         var old = parent.Find(name); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject);
@@ -71,7 +80,7 @@ public static partial class Map
         var dust = Particles("Dust", hero.transform, Vector3.zero, "Air_Puff", false, 80, 0f, new Vector2(0.4f, 0.6f), new Vector2(0.1f, 0.2f), "#c3aeea", fade); var fall = dust.main; fall.gravityModifier = 0.12f; var drag = dust.limitVelocityOverLifetime; drag.enabled = true; drag.dampen = 0.12f; drag.limit = 0.4f;
         var threads = new List<UnityEngine.Object>();
         foreach (var ear in look.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("Ear "))) { var b = ear.GetComponent<MeshFilter>().sharedMesh.bounds; var tip = T("Thread", ear, new Vector3(ear.name.EndsWith("left") ? b.min.x * 0.75f : b.max.x * 0.75f, b.min.y + 0.06f, 0f)); var tr = tip.gameObject.AddComponent<TrailRenderer>(); tr.time = 0.42f; tr.minVertexDistance = 0.12f; tr.widthCurve = Curve(0f, 0.035f, 1f, 0f); tr.sharedMaterial = Mat("Light_Thread"); tr.shadowCastingMode = ShadowCastingMode.Off; tr.emitting = false; threads.Add(tr); }
-        var fx = hero.GetComponent<HeroEffects>(); if (!fx) fx = hero.gameObject.AddComponent<HeroEffects>(); Set(fx, ("hero", hero), ("look", look), ("dust", dust)); Give(fx, ("puff", new Color(0.80f, 0.71f, 0.95f, 0.62f))); SetList(fx, "threads", threads);
+        var fx = hero.GetComponent<HeroEffects>(); if (!fx) fx = hero.gameObject.AddComponent<HeroEffects>(); Set(fx, ("hero", hero), ("look", look), ("dust", dust)); Give(fx, ("puff", new Color(0.80f, 0.71f, 0.95f, 0.62f))); SetList(fx, "threads", threads); StepsBehind(dust);
 
         // Windows shine on the ground, chimneys smoke. Both end when the house goes dark.
         int windows = 0, fires = 0; var lamps = world.Find("Village lights"); var chimneys = world.GetComponentsInChildren<Transform>().Where(t => t.name == "Smoke").ToArray();

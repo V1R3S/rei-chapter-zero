@@ -517,6 +517,15 @@ def Bus():
         m.box((x - s * reach * 0.42, -0.17, -0.045), (reach * 0.95, 0.07, 0.03), TRIM, bevel=0, crooked=0.01, rot=(0, 0, s * 9))
     m.pop()
 
+    # ---- the back window, through which the end looks at the road (Bus_Inside). The back seat stands behind it
+    m.push((X1 - 0.055, 2.28, MID), (0, -90, 0.5))
+    frame(m, 1.62, 1.02, 0.24, 0.11, 0.075, TRIM)
+    m.part("Window_5_glass")
+    plate(m, round_rect(1.65, 1.05, 0.24, 3), -0.022, GLOWING, glow=1.0)
+    m.part("Bus")
+    plate(m, [(-0.70, -0.51), (-0.68, -0.20), (-0.58, -0.12), (0.58, -0.12), (0.68, -0.20), (0.70, -0.51)], -0.030, "#7a3a3f", glow=0.25)
+    m.pop()
+
     # ---- the open door: warm inside, three steps, a pole, the first seats
     m.push(((DOOR0 + DOOR1) / 2, 0, Z0))
     w, left, right, deep, top = DOOR1 - DOOR0, -0.80, 1.95, 2.52, 2.98
@@ -549,15 +558,17 @@ def Bus():
     loft(m, rings, TRIM, closed=False, facevary=0.02)
     for s in (-1, 1):  # the two upper corners, so the frame is round but the wall is closed
         plate(m, [(s * (w / 2 + 0.02), 2.68), (s * (w / 2 + 0.02), 3.06), (0, 3.06), (0, 2.99), (s * (w / 2 - 0.25), 2.99), (s * (w / 2 - 0.05), 2.90)], 0.03, TIN)
-    for s, a in ((-1, 9), (1, -14)):
-        m.push((s * (w / 2 + 0.03), 0, -0.02), (0, a, 0))
-        for k, z in enumerate((-0.17, -0.46)):
-            m.box((s * 0.03 * k, 1.68, z), (0.075, 2.42, 0.27), "plum", bevel=0.025, crooked=0.008)
+    for s, side in ((-1, "left"), (1, "right")):  # each turns around its own hinge, and together they close the door (BusDoor.cs)
+        m.part("Leaf_" + side, ((DOOR0 + DOOR1) / 2 + s * (w / 2 + 0.03), 0, Z0 - 0.02))
+        m.push((s * (w / 2 + 0.03), 0, -0.02))
+        for k, z in enumerate((-0.185, -0.53)):
+            m.box((s * 0.012 * k, 1.68, z), (0.075, 2.42, 0.335), "plum", bevel=0.025, crooked=0.006)
             for f in (-1, 1):
-                m.box((s * 0.03 * k + f * 0.040, 2.18, z), (0.012, 0.95, 0.15), "#c9803f", bevel=0, crooked=0, glow=0.22)
+                m.box((s * 0.012 * k + f * 0.040, 2.18, z), (0.012, 0.95, 0.20), "#c9803f", bevel=0, crooked=0, glow=0.22)
         for y in (0.85, 2.55):
-            m.box((s * 0.02, y, -0.315), (0.13, 0.15, 0.08), "metal", bevel=0.02, crooked=0)
+            m.box((s * 0.006, y, -0.357), (0.12, 0.15, 0.08), "metal", bevel=0.02, crooked=0)
         m.pop()
+    m.part("Bus")
     x = w / 2 + 0.24
     tube(m, [(x, 1.18, 0.0), (x, 1.24, -0.13), (x, 1.6, -0.15), (x, 2.0, -0.13), (x, 2.06, 0.0)], 0.034, "metal")
     # the step that folds out

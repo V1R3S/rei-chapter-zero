@@ -79,6 +79,7 @@ public static partial class Map
         var bus = T("Bus", world, Bus);
         // Its light has names of its own: GameFlow switches everything off that is called like this. See Rules()
         var tin = Put("Bus", bus, Vector3.zero); foreach (var (part, name) in new[] { ("Door_glass", "Open door"), ("Lamp_glass", "Lamp of the bus") }) tin.Find(part).name = name;
+        tin.Find("Leaf_left").localRotation = Quaternion.Euler(0f, 9f, 0f); tin.Find("Leaf_right").localRotation = Quaternion.Euler(0f, -14f, 0f); Loose(tin); // the two halves of the door
         for (int i = 1; i <= 5; i++) tin.Find("Window_" + i + "_glass").name = "Bus window " + i;
 
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);

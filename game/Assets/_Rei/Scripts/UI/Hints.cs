@@ -6,7 +6,8 @@ namespace Rei
 {
     /// <summary>
     /// Small pictures of the keys at the lower edge. Each one is there until the player has used it, and never again
-    /// in this visit. The one for gliding comes with the feather, the one for looking back when somebody follows you for the first time.
+    /// in this visit. The one for gliding comes with the feather, the one for looking back when somebody
+    /// follows you for the first time, and again after it has caught you, until you have looked at it.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public class Hints : MonoBehaviour
@@ -29,6 +30,7 @@ namespace Rei
         VisualElement row, move, jump, look, glide, behind, rest;
         float moved, glided, jumpShown, lookShown, glideShown, walked;
         InputAction jumpKey;
+        bool forgotToLook;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Forget() => knowsMove = knowsJump = knowsLook = knowsGlide = knowsPause = false;
@@ -40,14 +42,18 @@ namespace Rei
             row.AddToClassList("hints");
             Layers.Put(GetComponent<UIDocument>().rootVisualElement, row, Layers.Hints);
             Texts.Changed += Write;
+            follower.CaughtHero += Forgot;
             Write();
         }
 
         void OnDisable()
         {
             Texts.Changed -= Write;
+            follower.CaughtHero -= Forgot;
             row.RemoveFromHierarchy();
         }
+
+        void Forgot() => forgotToLook = true;
 
         void Write()
         {
@@ -102,11 +108,13 @@ namespace Rei
             float z = hero.transform.position.z;
             bool atTheGap = z > atGap.x && z < atGap.y && Mathf.Abs(hero.transform.position.x - atGap.z) < atGap.w;
             Show(jump, plays && (knowsJump ? false : jumpShown < ShowFor || atTheGap));
-            Show(look, plays && !knowsLook && lookShown < ShowFor);
+            forgotToLook &= follower.Mind.State != FollowerState.Stands; // it stands: you have looked back
+            bool isBehind = plays && (follower.Mind.IsNew || forgotToLook) && follower.Mind.State == FollowerState.Walks && follower.Mind.Behind < BehindYou;
+            Show(behind, isBehind);
+            Show(look, plays && !knowsLook && lookShown < ShowFor && !isBehind); // the same key: only one of them
             // It comes with the feather, before you need it, and again in the air until you have done it once.
             if (plays && hero.canGlide && hero.IsGrounded) glideShown += Time.deltaTime;
             Show(glide, plays && hero.canGlide && !knowsGlide && (!hero.IsGrounded || glideShown < ShowFor));
-            Show(behind, plays && follower.Mind.IsNew && follower.Mind.State == FollowerState.Walks && follower.Mind.Behind < BehindYou);
         }
 
         // A hint that is off takes no room, so the others stay together.

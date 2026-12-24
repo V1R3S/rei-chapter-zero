@@ -63,7 +63,7 @@ namespace Rei
         Vector3 startedAt;
         float beamPower = 1f;
         float hiddenFor, inTheOpen;
-        Vector3 chaseEdge, chaseEnd;
+        Vector3 chaseEdge, chaseWay;
         float chaseSpeed;
         LightState last;
         int cover, solid;
@@ -111,6 +111,8 @@ namespace Rei
         }
 
         const float Leash = 2.1f, Lick = 0.55f; // metres between its edge and the hero in the last sprint
+        const float ChaseTurn = 110f, ChaseAside = 3.2f; // degrees and metres per second it goes after you when you turn away
+        const float Past = 1.6f; // metres its edge goes past you when it has you: then you stand in the light
 
         public void SwitchOff() => Mind.SwitchOff();
 
@@ -118,7 +120,7 @@ namespace Rei
         public void Chase(Vector3 from, Vector3 to, float metresPerSecond)
         {
             chaseEdge = from;
-            chaseEnd = to;
+            chaseWay = Flat(to - from).normalized;
             chaseSpeed = metresPerSecond;
             Mind.Chase(from);
         }
@@ -191,15 +193,24 @@ namespace Rei
             }
         }
 
-        // It never touches whoever runs straight on. But it stays right behind and licks at the heels, so you see it.
+        // It never touches whoever runs on. But it stays right behind and licks at the heels, so you see it. It comes after the
+        // hero itself: a step aside does not help, and nobody waits beside its way until it has passed.
         void RunAfter()
         {
-            chaseEdge = Vector3.MoveTowards(chaseEdge, chaseEnd, chaseSpeed * Mind.Help * Time.deltaTime);
-            Vector3 way = (chaseEnd - chaseEdge).normalized;
-            float ahead = Vector3.Dot(hero.transform.position - chaseEdge, way), most = Leash + Lick * Mathf.Sin(Mind.Since * 3.4f);
-            if (ahead > most) chaseEdge += way * (ahead - most);
-            Mind.Chase(chaseEdge - way * LightSight.HalfLength(Lamp, chaseEdge, HalfWidth));
+            Vector3 feet = hero.transform.position, to = Flat(feet - chaseEdge);
+            if (Vector3.Dot(to, chaseWay) > 0f && to.sqrMagnitude > 0.25f) chaseWay = Vector3.RotateTowards(chaseWay, to.normalized, ChaseTurn * Mathf.Deg2Rad * Time.deltaTime, 0f);
+            chaseEdge += chaseWay * (chaseSpeed * Mind.Help * Time.deltaTime);
+            float ahead = Vector3.Dot(feet - chaseEdge, chaseWay), most = Leash + Lick * Mathf.Sin(Mind.Since * 3.4f);
+            if (ahead > most) chaseEdge += chaseWay * (ahead - most);
+            else if (ahead < -Past) chaseEdge += chaseWay * (ahead + Past); // it has the hero. It does not run on without them
+            Vector3 aside = Flat(feet - chaseEdge);
+            aside -= chaseWay * Vector3.Dot(aside, chaseWay);
+            chaseEdge += Vector3.ClampMagnitude(aside, ChaseAside * Time.deltaTime);
+            chaseEdge.y = feet.y;
+            Mind.Chase(chaseEdge - chaseWay * LightSight.HalfLength(Lamp, chaseEdge, HalfWidth));
         }
+
+        static Vector3 Flat(Vector3 way) => new Vector3(way.x, 0f, way.z);
 
         void Show()
         {

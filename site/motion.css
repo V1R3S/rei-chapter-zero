@@ -59,10 +59,10 @@
 
   /* Screenshots are dealt onto the table like photographs. */
   .shots.in h3 { animation: appear .5s backwards; }
-  .shots.in .slot { animation: deal .7s cubic-bezier(.2, 1.2, .4, 1) .1s backwards; }
-  .shots.in .slot:nth-of-type(2) { animation-delay: .22s; }
-  .shots.in .slot:nth-of-type(3) { animation-delay: .34s; }
-  .shots.in .slot:nth-of-type(4) { animation-delay: .46s; }
+  .shots.in .slot, .shots.in img { animation: deal .7s cubic-bezier(.2, 1.2, .4, 1) .1s backwards; }
+  .shots.in .slot:nth-of-type(2), .shots.in img:nth-of-type(2) { animation-delay: .22s; }
+  .shots.in .slot:nth-of-type(3), .shots.in img:nth-of-type(3) { animation-delay: .34s; }
+  .shots.in .slot:nth-of-type(4), .shots.in img:nth-of-type(4) { animation-delay: .46s; }
 
   /* Press kit: the title is pressed onto the page, and the facts unfold like a folded letter. */
   #press h2.in { transform-origin: 0 100%; animation: press .32s cubic-bezier(.6, 0, .9, .5) backwards; }

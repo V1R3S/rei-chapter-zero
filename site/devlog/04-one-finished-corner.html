@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 One finished corner · Team Rei devlog</title>
+<meta name="description" content="The village, as good as we can make it.">
+<!-- TODO-FILL: remove this line at launch so search engines can list the page -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e9e1fa">
+<meta property="og:title" content="04 One finished corner · Team Rei devlog">
+<meta property="og:description" content="The village, as good as we can make it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://v1r3s.github.io/rei-chapter-zero/devlog/04-one-finished-corner.html">
+<meta property="og:image" content="https://v1r3s.github.io/rei-chapter-zero/assets/share.jpg">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<!-- A devlog entry. To write the next one, copy this file, then link it from the devlog list in ../index.html -->
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../" aria-label="Team Rei, home"><img src="../assets/seal.webp" width="220" height="224" alt=""><span>Team Rei</span></a>
+    <nav aria-label="Main">
+      <a href="../#devlog" data-for="devlog" aria-current="true">Devlog</a>
+      <a href="../#game" data-for="game about">Game</a>
+      <a href="https://khaled-alkhawaldeh.itch.io/dont-look-away">Itch.io <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <a href="https://github.com/V1R3S/rei-chapter-zero">GitHub <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <img class="brush" src="../assets/underline.webp" width="300" height="51" alt="">
+    </nav>
+  </div>
+</div>
+
+<main>
+  <article class="entry">
+    <header>
+      <p class="num">04</p>
+      <h1>One finished corner</h1>
+      <p class="date"><time datetime="2026-12-24">24 December 2026</time></p>
+    </header>
+    <div class="body">
+      <p class="lead">One place has to be finished before we may build the others. Ours is the village.</p>
+      <figure>
+        <img src="../assets/devlog/04-corner.jpg" width="1280" height="720" alt="The market square of the village at night. A white rabbit hides behind a market stall, a giant with a green lamp sits in the distance">
+        <figcaption>The market square. A picture from the running game.</figcaption>
+      </figure>
+      <h2>Models from code</h2>
+      <p>The models of this version are not drawn by hand. Claude wrote small programs that build them in Blender, and every plank leans a little differently because the program is told to be clumsy. Walls, cobbles and cliffs are computed from the boxes below them, so what looks like a wall to hide behind really is one.</p>
+      <h2>Small things with a reason</h2>
+      <p>One house is empty from the start. A table is laid for eight. A toy rabbit sits on a stair, and the clock in the tower has stopped. We ask one question about every object: who put it here, and why? If there is no answer, it goes.</p>
+      <h2>A strict stranger</h2>
+      <p>Whoever builds a place sees what they meant, not what is there. So a second AI that had not seen our work had to play each place, take its own pictures and complain. The first three wrote long lists about the village. The camera jumped into the back of the rabbit’s head. A player who stood on dark ground was caught, because the rabbit’s ears looked over a wall. The light caught beginners before they knew what it was. All three are repaired now, and each time a new stranger came to look.</p>
+      <h2>In a browser</h2>
+      <p>The whole game is 29 MB. On a strong computer it shows 280 pictures per second, and about 100 when we make the processor four times slower. An ordinary laptop is not tested yet.</p>
+      <h2>Not done yet</h2>
+      <p>The sounds are only stand-ins, and there is no music. Both are next.</p>
+    </div>
+  </article>
+  <a class="strip" href="03-choosing-the-look.html"><span class="num">03</span><b>Choosing the look</b><span class="aside">Previous entry</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+</main>
+
+<footer>
+  <img src="../assets/seal.webp" width="220" height="224" alt="" loading="lazy">
+  <p>© 2026 Team Rei. The code is free to reuse; the art is not.</p>
+  <!-- TODO-FILL: add Steam and social pages here once they exist -->
+  <p class="links"><a href="https://khaled-alkhawaldeh.itch.io/dont-look-away">Itch.io</a><a href="https://github.com/V1R3S/rei-chapter-zero">GitHub</a></p>
+</footer>
+
+<script src="../page.js"></script>
+</body>
+</html>

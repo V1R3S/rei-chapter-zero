@@ -11,9 +11,14 @@ void Fade(float4 positionCS, float open)
     clip(0.02 + dots - open * 1.05);
 }
 
+// The camera stands in thick rock and looks out (CameraRig.cs). Everything on the face it looks out of is cut away.
+// Two planes, for a corner: xyz points into the room, w is how far out the cut goes. All zero: the camera is not in the rock.
+float4 _ReiRockA, _ReiRockB;
+
 // round: 0 for grass. There the hero shines through instead (Through.shader), and only what hangs in front of the lens goes.
 void SeeThrough(float3 positionWS, float4 positionCS, float round)
 {
+    if (dot(positionWS, _ReiRockA.xyz) < _ReiRockA.w && dot(positionWS, _ReiRockB.xyz) < _ReiRockB.w) discard;
     float3 way = _ReiHero.xyz - _WorldSpaceCameraPos;
     float far = length(way); way /= max(far, 0.001);
     float3 to = positionWS - _WorldSpaceCameraPos;

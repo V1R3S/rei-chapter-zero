@@ -19,6 +19,8 @@ namespace Rei
         [Tooltip("Their rails are no place to wake up.")] [SerializeField] Wagons wagons;
 
         public Vector3 Point { get; private set; }
+        /// <summary>Degrees: where the way goes on from there. 0 is towards the giant.</summary>
+        public float Yaw { get; private set; }
 
         Place place;
         List<Vector3> hidingPlaces;
@@ -33,6 +35,7 @@ namespace Rei
             place = newPlace;
             hidingPlaces = place.looks && place.marks.Length == 0 ? place.looks.HidingPlaces() : new List<Vector3>();
             Point = place.start.position;
+            Yaw = 0f;
             darkTime = 0f;
         }
 
@@ -41,7 +44,7 @@ namespace Rei
             if (!place) return;
             Vector3 feet = hero.transform.position;
             foreach (Transform mark in place.marks)
-                if (feet.z > mark.position.z && mark.position.z > Point.z) Point = mark.position;
+                if (feet.z > mark.position.z && mark.position.z > Point.z) { Point = mark.position; Yaw = mark.eulerAngles.y; }
             if (place.marks.Length > 0) return;
             foreach (Vector3 hide in hidingPlaces)
                 if (feet.z > hide.z && hide.z > Point.z + 1f && Mathf.Abs(feet.y - hide.y) < 3f && Vector3.Distance(feet, hide) < Beside && !(wagons && wagons.IsOnRails(hide))

@@ -30,7 +30,15 @@ namespace Rei
             Cursor.lockState = CursorLockMode.None;
         }
 
-        void LookAtGiant() => goal = turn = turnSpeed = Vector2.zero;
+        void LookAtGiant() => Face(0f);
+
+        /// <summary>Looks there at once. Degrees to the right of the giant.</summary>
+        public void Face(float yaw)
+        {
+            goal = turn = new Vector2(Mathf.DeltaAngle(0f, yaw), 0f);
+            turnSpeed = Vector2.zero;
+            hero.ViewAngle = turn.x;
+        }
 
         void Update()
         {

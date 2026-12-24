@@ -32,17 +32,17 @@ public static partial class Map
         var all = new List<Place> { MakePlace(world, "Place_1_Village", 1, Start, LooksOf(world, "Place_1_Village"), Lamp, null, false) };
         if (world.Find("Place_5_Road"))
         {
-            var p = MakePlace(world, "Place_5_Road", 5, RoadStart, LooksOf(world, "Place_5_Road"), RoadLamp, new[] { new Vector3(RoadX, 4f, 392f), new Vector3(RoadX, 4f, 404f), RoadStart }, true);
+            var p = MakePlace(world, "Place_5_Road", 5, RoadStart, LooksOf(world, "Place_5_Road"), RoadLamp, new[] { new Vector3(RoadX, RoadY(405.6f), 405.6f), RoadStart }, true);
             p.lamp.localScale = Vector3.one * RoadGiant; all.Add(p);
         }
         if (world.Find("Place_4_Cave"))
         {
-            var p = MakePlace(world, "Place_4_Cave", 4, CaveStart, null, null, new[] { new Vector3(-20f, 20f, 306f), new Vector3(-20f, 20f, 314f), CaveStart }, false, CaveMarks); p.darkness = 1f; p.followerPace = 1.24f; /* a little faster than you: one stumble, and you have to look back */ all.Insert(1, p);
+            var p = MakePlace(world, "Place_4_Cave", 4, CaveStart, null, null, new[] { new Vector3(-20f, 20f, 316f), CaveStart }, false, CaveMarks); p.darkness = 1f; p.followerPace = 1.24f; /* a little faster than you: one stumble, and you have to look back */ all.Insert(1, p);
         }
         if (world.Find("Place_3_Gorge")) all.Insert(1, MakePlace(world, "Place_3_Gorge", 3, GorgeStart, LooksOf(world, "Place_3_Gorge"), GorgeLamp, null, true));
         if (world.Find("Place_2_Grass"))
         {
-            var p = MakePlace(world, "Place_2_Grass", 2, GrassStart, LooksOf(world, "Place_2_Grass"), GrassLamp, new[] { new Vector3(-12f, 47.5f, 104f), new Vector3(-12f, 46f, 111f), GrassStart }, false); p.followerPace = 0.88f; all.Insert(1, p);
+            var p = MakePlace(world, "Place_2_Grass", 2, GrassStart, LooksOf(world, "Place_2_Grass"), GrassLamp, new[] { new Vector3(-12f, 47.1f, 106f), GrassStart }, false); p.followerPace = 0.88f; all.Insert(1, p);
         }
         all[0].also = world.Find("Village lights").gameObject;
         foreach (var p in all) { var s = world.Find("Far/Stand-in " + p.number); p.standIn = s ? s.gameObject : null; EditorUtility.SetDirty(p); }
@@ -66,7 +66,7 @@ public static partial class Map
             if (place.number == 3) FeatherRules(place.transform, hero, flow);
             if (place.number == 5) Box("Orange line under the door", exit, new Vector3(0f, 0.05f, -0.2f), new Vector3(wide - 0.3f, 0.07f, 0.06f), "Light_Window", NoCollider).isStatic = false; var gate = root.gameObject.AddComponent<Gate>(); Set(gate, ("run", run), ("flow", flow), ("hero", hero), ("next", place), ("entry", entry), ("exit", exit), ("lift", g.tall + 0.1f));
             // The way out of the cave: an old door that takes its time. You have to turn round and look at what comes, while it creeps up behind you
-            if (place.number == 5) { var warm = T("Light behind the old door", root, new Vector3(mid, 4.7f, 405.4f)).gameObject.AddComponent<Glow>(); warm.color = Hex("#ffb02e") * 2.6f; warm.reach = 12f; Set(gate, ("creeps", 0.24f), ("glow", warm)); }
+            if (place.number == 5) { var warm = T("Light behind the old door", root, new Vector3(mid, 4.7f, 405.4f)).gameObject.AddComponent<Glow>(); warm.color = Hex("#ffb02e") * 1.7f; warm.reach = 8f; Set(gate, ("creeps", 0.24f), ("glow", warm)); }
         }
     }
 
@@ -84,7 +84,7 @@ public static partial class Map
     {
         var old = road.Find("Last sprint"); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject);
         var root = T("Last sprint", road, new Vector3(RoadX, 4f, (SprintZ + 502f) / 2f)); root.gameObject.layer = ZoneLayer; var zone = root.gameObject.AddComponent<BoxCollider>(); zone.isTrigger = true; zone.size = new Vector3(44f, 16f, 502f - SprintZ);
-        var door = T("Door of the bus", root); door.position = new Vector3(RoadX, 0f, 503f); var hole = T("Into the bus", root); hole.position = new Vector3(RoadX, 1.4f, 502.9f); hole.gameObject.layer = ZoneLayer; var into = hole.gameObject.AddComponent<BoxCollider>(); into.isTrigger = true; into.center = new Vector3(Bus.x - RoadX, 0f, 0f); into.size = new Vector3(11.2f, 3.4f, 1.5f); /* the whole side of the bus takes you in: nobody runs into a wall in the last second */ Set(hole.gameObject.AddComponent<BusDoor>(), ("hero", hero), ("flow", flow));
+        var door = T("Door of the bus", root); door.position = new Vector3(RoadX, 0f, 503f); var hole = T("Into the bus", root); hole.position = new Vector3(RoadX, 1.4f, 502.9f); hole.gameObject.layer = ZoneLayer; var into = hole.gameObject.AddComponent<BoxCollider>(); into.isTrigger = true; into.center = new Vector3(0.1f, 0f, 0f); into.size = new Vector3(5.6f, 3.4f, 1.5f); /* wider than the door: nobody runs into a wall in the last second. The luggage closes the rest of that side */ var seat = T("Between the seats", hole); seat.position = new Vector3(Bus.x - 2.55f, 1.0f, 504.9f); var bus = road.parent.Find("Bus/Bus"); Set(hole.gameObject.AddComponent<BusDoor>(), ("hero", hero), ("flow", flow), ("inside", seat), ("leftLeaf", bus.Find("Leaf_left")), ("rightLeaf", bus.Find("Leaf_right")));
         Set(root.gameObject.AddComponent<LastSprint>(), ("hero", hero), ("giantsLight", brain), ("flow", flow), ("door", door));
     }
 
@@ -94,7 +94,7 @@ public static partial class Map
         var root = world.Find(name) ?? throw new Exception("no " + name); var old = root.Find("Rules"); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject);
         var rules = T("Rules", root); var p = Get<Place>(root.gameObject);
         p.number = number; p.start = T("Start", rules, start); p.looks = looks; p.lamp = lamp == null ? null : T("Lamp of the giant", rules, lamp.Value); p.canGlide = glide; p.followerPace = 1f; p.followerRoom = number == 4 ? 10.5f : 15f; /* in the cave it is at home */ p.hasFollower = way != null;
-        p.followerWay = (way ?? new Vector3[0]).Select((v, i) => T("The follower comes from here " + (i + 1), rules, v)).ToArray(); p.marks = (marks ?? new Vector3[0]).Select((v, i) => T("Mark " + (i + 1), rules, v)).ToArray(); EditorUtility.SetDirty(p); return p;
+        p.followerWay = (way ?? new Vector3[0]).Select((v, i) => T("The follower comes from here " + (i + 1), rules, v)).ToArray(); p.marks = (marks ?? new Vector3[0]).Select((v, i) => T("Mark " + (i + 1), rules, v, Quaternion.Euler(0f, CaveViews[i], 0f))).ToArray(); EditorUtility.SetDirty(p); return p;
     }
 
     // MakeFollower is in Actors.cs.
@@ -213,6 +213,8 @@ public static partial class Map
         DressHero(); Set(follower, ("run", run));
         // The lens answers to a throw, a landing and the light
         Set(Get<HeroNear>(hero.gameObject), ("cam", follows), ("look", hero.GetComponentInChildren<HeroLook>(true).transform));
+        // Thick rock is painted only on its outside: with your back to it the camera stands in there and looks out
+        SetList(UnityEngine.Object.FindAnyObjectByType<CameraRig>(), "rocks", world.GetComponentsInChildren<Collider>(true).Where(c => c.gameObject.layer == Cover && !c.isTrigger && c.GetComponentInParent<Place>(true) is { number: 4 or 5 } && (c.name.StartsWith("Cave wall") || c.name.StartsWith("Ceiling of the") || c.name.StartsWith("Rock ")) && (c is not MeshCollider m || m.convex)).ToArray());
         Set(Get<CameraFeel>(UnityEngine.Object.FindAnyObjectByType<CameraRig>().gameObject), ("hero", hero), ("look", UnityEngine.Object.FindAnyObjectByType<HeroLook>()), ("giantsLight", brain), ("cam", follows));
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
 

@@ -75,3 +75,18 @@ public static class See
         foreach (var g in made) UnityEngine.Object.DestroyImmediate(g); return $"camera {eye}, bus windows in sight: {free} of {windows.Length}\n{sb}";
     }
 }
+
+// Why does the camera stand where it stands? While the game runs: Map.Rock() prints for every distance if it is free or looks out of the rock.
+public static partial class Map
+{
+    public static string Rock(float lift = 0f)
+    {
+        const System.Reflection.BindingFlags All = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance; var rig = UnityEngine.Object.FindAnyObjectByType<CameraRig>(); var hero = UnityEngine.Object.FindAnyObjectByType<HeroMove>(); object Get(string name) => typeof(CameraRig).GetField(name, All).GetValue(rig);
+        bool Out(Vector3 p) => (bool)typeof(CameraRig).GetMethod("LooksOutOfRock", All).Invoke(rig, new object[] { p }); bool In(Vector3 p) => (bool)typeof(CameraRig).GetMethod("InRock", All).Invoke(rig, new object[] { p });
+        var offset = ((Unity.Cinemachine.CinemachineFollow)Get("follow")).FollowOffset; var feet = hero.transform.position; var eye = Camera.main.transform.position; var text = new System.Text.StringBuilder($"free {Get("free")}, lift {Get("lift")}, pushed {Get("pushed")}, stuck {Get("isStuck")}, outside {Get("isOutside")}, offset {offset}, camera {eye}, hero {feet}\n"); var raw = ((Unity.Cinemachine.CinemachineCamera)Get("cam")).transform.position; text.Append($"the virtual camera {raw}: {(Out(raw) ? "looks out" : "blocked")} [{Way(raw, 0f)} {Way(raw, 36f)} {Way(raw, -36f)}]\n");
+        string Way(Vector3 p, float a) { var head = feet + Vector3.up * 0.95f; var way = Quaternion.AngleAxis(a, Vector3.up) * (head - p).normalized; float t = 0f; while (t < 25f && In(p + way * t)) t += 0.1f; var q = p + way * t; string between = string.Join("+", Physics.RaycastAll(q, head - q, (head - q).magnitude, 1 << Cover | 1 << Ground, QueryTriggerInteraction.Ignore).Select(h => h.collider.name)); return $"{t:0.0}{between}"; }
+        var view = Quaternion.Euler(lift, hero.ViewAngle, 0f); var place = ((CameraSettings)Get("settings")).At(feet.z); var full = view * new Vector3(0f, place.above, -place.behind);
+        for (float d = 1f; d > 0.1f; d -= 0.06f) { var p = feet + Vector3.Lerp(Vector3.up * 1.6f, full, d); text.Append($"{d * full.magnitude:0.0} m {(Out(p) ? "looks out" : In(p) ? "in rock" : "-")}{(Out(p) ? "" : " [" + string.Join(" ", new[] { 0f, 36f, -36f }.Select(a => Way(p, a))) + "]")}, "); }
+        return text.ToString();
+    }
+}

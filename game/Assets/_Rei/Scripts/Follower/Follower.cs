@@ -5,9 +5,9 @@ namespace Rei
 {
     /// <summary>
     /// The thing that follows, in the scene. FollowerMind decides. This script asks if the hero looks at it: it is in the
-    /// picture AND in front of the hero. The camera stands far behind the hero, so when it comes close you see it creep
-    /// into the picture from behind. It only stops when you turn around. You never see it move, not even there: with every
-    /// step it is simply somewhere else, in another pose. This script also remembers the hero's way, and shows it.
+    /// picture AND in front of the hero. What you can see never moves, without any exception: only while you look at it, it has
+    /// a body. When you look away the body is gone, and all you see are its steps, coming closer (FollowerSteps.cs).
+    /// This script also remembers the hero's way, and shows it.
     /// </summary>
     [DefaultExecutionOrder(200)] // after the camera has moved, so "seen" is what this picture shows
     public class Follower : MonoBehaviour
@@ -19,6 +19,8 @@ namespace Rei
         const float Hop = 1.9f;                 // metres it is nearer every time
         const float Back = 14f;                 // metres it looks back along the way for a place where it can stand
         const float Lens = 2.6f, AtLens = 1.7f; // metres. It never steps right in front of the camera, and goes away when the camera comes to it
+        const float Comes = 0.08f, Goes = 0.16f; // seconds until you see it, and until it is gone
+        const int Enough = 2;                   // of the four points on its body. If a post hides nearly all of it, you do not look at it
         const float FirstStep = 1f;             // metres. It waits until you have moved that far, at the start of a place and after every catch
         const float Taller = 0.035f;            // for every lost house. With one house left it is a quarter taller
 
@@ -35,6 +37,8 @@ namespace Rei
         public Trail Trail { get; private set; }
         /// <summary>The player looks at it right now.</summary>
         public bool IsSeen { get; private set; }
+        /// <summary>There is something of it in the picture. Then it stands still.</summary>
+        public bool HasBody => gone < 1f;
         /// <summary>For tests: it cannot catch anybody.</summary>
         public bool IsHarmless { get; set; }
         public bool IsHeld { get; set; }
@@ -44,7 +48,11 @@ namespace Rei
         public event Action Stepped, CaughtHero;
 
         FollowerState last;
+        static readonly int Gone = Shader.PropertyToID("_Gone");
         Renderer[] skin;
+        MaterialPropertyBlock fade;
+        float gone = 1f; // 0: you see all of it
+        bool hasCaught, isOnStage; // it has the hero, or it plays in the ending: then it is always there
         float shownAt; // metres on the trail
         int blocks;
         bool isStatue, isLeft, isResting;
@@ -56,6 +64,7 @@ namespace Rei
             Trail = new Trail();
             Mind = new FollowerMind(settings, Trail);
             skin = look.GetComponentsInChildren<Renderer>(true);
+            fade = new MaterialPropertyBlock();
             look.gameObject.SetActive(false);
         }
 
@@ -65,7 +74,7 @@ namespace Rei
         /// <summary>Comes from here, along these points, as soon as the hero is far enough away.</summary>
         public void Begin(Transform[] lead, float pace, float room)
         {
-            isStatue = false;
+            isStatue = isOnStage = false;
             Mind.Pace = pace;
             Mind.Room = room;
             look.localScale = Vector3.one * (1f + Taller * (RunState.AllLights - (run ? run.Lights : RunState.AllLights)));
@@ -77,6 +86,7 @@ namespace Rei
 
         void Rest()
         {
+            hasCaught = false;
             isResting = true;
             restsFor = hero.transform.position;
         }
@@ -84,7 +94,7 @@ namespace Rei
         public void SwitchOff()
         {
             Mind.SwitchOff();
-            isStatue = false;
+            isStatue = isOnStage = IsSeen = false;
             look.gameObject.SetActive(false);
         }
 
@@ -95,8 +105,7 @@ namespace Rei
         public void StandAt(Vector3 place, Vector3 at)
         {
             Mind.SwitchOff();
-            isStatue = true;
-            foreach (Renderer part in skin) part.forceRenderingOff = false;
+            isStatue = isOnStage = true;
             look.gameObject.SetActive(true);
             transform.SetPositionAndRotation(place, Quaternion.LookRotation(new Vector3(at.x - place.x, 0f, at.z - place.z)));
         }
@@ -125,25 +134,46 @@ namespace Rei
         {
             Trail.CutBack(hero.transform.position);
             if (Mind.State != FollowerState.Off) Mind.Begin();
+            IsSeen = false;
             Rest();
         }
 
         void LateUpdate()
         {
-            if (IsHeld || isStatue || Time.deltaTime <= 0f) return;
+            if (Time.deltaTime <= 0f) return;
+            if (isStatue) IsSeen = CanSee(transform.position) && InFront(transform.position);
+            else if (!IsHeld) Walk();
+            Fade();
+        }
+
+        void Walk()
+        {
             if (hero.IsGrounded) Trail.Add(hero.transform.position);
             if ((hero.transform.position - restsFor).sqrMagnitude > FirstStep * FirstStep) isResting = false;
             Vector3 at = look.gameObject.activeSelf ? transform.position : Mind.Position;
             bool inPicture = CanSee(at);
             IsSeen = inPicture && InFront(at);
+            if (!inPicture) gone = 1f;
             // It must never pop up in the picture, not even behind the hero.
             Mind.Step(isResting ? 0f : Time.deltaTime, Mind.State == FollowerState.Hidden ? inPicture : IsSeen, hero.transform.position);
+            hasCaught |= Mind.Caught && !IsHarmless;
             Show();
-            bool atLens = !isStatue && FromLens(transform.position) < AtLens;
-            foreach (Renderer part in skin) part.forceRenderingOff = atLens;
             if (Mind.Stepped) Stepped?.Invoke();
             if (Mind.State != last) { last = Mind.State; Changed?.Invoke(last); }
             if (Mind.Caught && !IsHarmless) CaughtHero?.Invoke();
+        }
+
+        void Fade()
+        {
+            bool isThere = isOnStage || hasCaught || IsSeen;
+            gone = isOnStage ? 0f : Mathf.MoveTowards(gone, isThere ? 0f : 1f, Time.deltaTime / (isThere ? Comes : Goes));
+            bool off = gone >= 1f || !isOnStage && FromLens(transform.position) < AtLens;
+            fade.SetFloat(Gone, gone);
+            foreach (Renderer part in skin)
+            {
+                part.forceRenderingOff = off;
+                part.SetPropertyBlock(gone > 0f ? fade : null);
+            }
         }
 
         // Is this on the side where the hero looks?
@@ -155,9 +185,10 @@ namespace Rei
 
         bool CanSee(Vector3 feet)
         {
-            Vector3 aside = eye.transform.right * Wide;
-            return CanSeePoint(feet + Vector3.up * (settings.height * Head)) || CanSeePoint(feet + Vector3.up * (settings.height * Middle))
-                || CanSeePoint(feet + Vector3.up * (settings.height * Middle) + aside) || CanSeePoint(feet + Vector3.up * (settings.height * Middle) - aside);
+            Vector3 aside = eye.transform.right * Wide, middle = feet + Vector3.up * (settings.height * Middle);
+            int points = (CanSeePoint(feet + Vector3.up * (settings.height * Head)) ? 1 : 0) + (CanSeePoint(middle) ? 1 : 0)
+                + (CanSeePoint(middle + aside) ? 1 : 0) + (CanSeePoint(middle - aside) ? 1 : 0);
+            return points >= (IsSeen ? 1 : Enough); // what you have found once you do not lose behind a post
         }
 
         bool IsFree(Vector3 from, Vector3 to) => !Physics.Linecast(from, to, blocks, QueryTriggerInteraction.Ignore);
@@ -201,10 +232,11 @@ namespace Rei
             if (look.gameObject.activeSelf != visible) look.gameObject.SetActive(visible);
             if (!visible || (Mind.State == FollowerState.Stands && !appears)) return; // while you look, not even the head moves
 
-            // Between two steps it stands like a doll that somebody puts down, again and again.
+            // Every time you look it stands somewhere else, like a doll that somebody has put down.
             if (!FindPlace(appears ? 0f : shownAt, out Vector3 place, out float metre)) { if (!appears) return; place = Mind.Position; metre = Mind.Metre; }
-            if (!appears && !Mind.Caught && Vector3.Distance(transform.position, place) < Hop) return;
+            if (!appears && !Mind.Caught && (HasBody || Vector3.Distance(transform.position, place) < Hop)) return;
             transform.position = place;
+            gone = 1f;
             shownAt = metre;
             Vector3 to = hero.transform.position - Mind.Position;
             to.y = 0f;

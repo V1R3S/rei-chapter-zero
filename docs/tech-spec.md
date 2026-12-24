@@ -60,7 +60,7 @@ Checked in commit 65cd725.
 9. **The hero behind grass and edges.** `Through.shader` marks where grass or the ground covers the hero, empties the depth there, and after the hero lays a little blue over it (three materials, set up in `Actors.cs`; `HeroLook` tells it how much). So you always know where you are, and you still see that you are hidden.
 10. **Walls that move** (wagons, sails, doors) have a kinematic body, added at the end of `Map.Rules()`. Never switch colliders off and on many times a second, also not in a test: the physics lost the floor of the cave that way. `HeroMove.HoldUp` carries the hero for a second at every gate, `FallZone` brings back whoever falls more than 40 m, and `Player.Run("switches")` tests 600 changes.
 11. **The lens answers.** `CameraFeel.cs` runs after `CameraRig` and only changes the angle of the lens: a throw opens it by 3°, a hard landing closes it by 1.6°, and while the light sees you it closes by 4.5°. The camera itself never shakes.
-12. **The camera under rock.** In the cave `CameraRig` tests a wide line to the hero, lifts itself in two steps at most and never cuts holes into rock. `Follower.FindPlace` lets it stand only on ground, never nearer than 2.6 m to the lens.
+12. **The camera and thick rock.** In the cave `CameraRig` tests a wide line to the hero, lifts itself in two steps at most and never cuts holes into rock. With a wall right behind the hero it steps back **into the rock**: rock is painted only on its outside, so from the inside you look through it (`CameraRig.IsInRock`). `LooksOutOfRock` asks if the way to the hero and both sides of the picture come out of the rock into the same room, `CutRock` tells the shader which face to cut away (`_ReiRockA`, `_ReiRockB` in `SeeThrough.hlsl`), or you would see the sides of its slabs. The list of rocks is written by `Map.Rules()`. `Map.Rock()` prints for every distance what the camera would see. `Follower.FindPlace` lets the follower stand only on ground, never nearer than 2.6 m to the lens.
 13. **Close to a wall** `HeroNear.cs` takes the hero out of the picture (only its shadow stays) as soon as the camera is nearer than 1.45 m to its head, so nobody looks into it from inside. A door of a gate always counts as a wall for the camera, however narrow it is. `Player.Run("grid1")` to `grid5` stand on every spot of a place, look in four directions and count the bad views.
 14. **The mine door** is the only gate with `creeps` (metres per second) in `Gate.cs`. `IsOpen` tells the virtual player when there is room below it.
 15. **"The night won"** is a small scene with its own camera at house 8, built by `Map.MakeLostNight` in `End.cs`. `GameFlow` enters the village for it and then goes back to the place where you were.
@@ -91,7 +91,7 @@ Game
 ├─ _Game        RunState, GameFlow, Texts, Sounds, TestKeys
 ├─ _Light       Giant (head, lamp), SpotLight, LightBrain, LightSight, BeamCone
 ├─ Hero         CharacterController + HeroMove + Trail, child "Look" with HeroLook
-├─ Follower     Follower, its steps
+├─ Follower     Follower, its steps, FollowerSteps (footprints)
 ├─ Camera       CameraRig, MouseLook, Main Camera, CinemachineCamera
 ├─ World
 │  ├─ Place_1_Village … Place_5_Road     each one with:
@@ -157,11 +157,11 @@ The light turns to the next part of a place only while the hero is hidden (`Ligh
 | State | What it does | Changes when |
 |---|---|---|
 | Off | Is not there | The place says so |
-| Walks | 5 m/s along the trail, turned to the hero, steps you can hear. What you see moves only in hops of 1.9 m, each with a new pose, so nobody ever sees it walk (`Follower.Hop`) | It is seen → Stands. Nearer than 1.2 m → Caught |
-| Stands | Does not move at all, not even its head. Silence | It is not seen any more → Walks |
+| Walks | 5 m/s along the trail, turned to the hero, steps you can hear. It has **no body** while nobody looks, so nobody ever sees it walk: only its footprints (`FollowerSteps`), and an edge of the picture that darkens from 8 m on, a little more with every step (`Dread`, the vignette) | It is seen → Stands. Nearer than 1.2 m → Caught |
+| Stands | Has its body again after 0.08 s, in a new pose. Does not move at all, not even its head. Silence | It is not seen any more → Walks |
 | Caught | Goes back to `Place.followerRoom` behind the hero on the trail (15 m, in the cave 9 m), 1.5 s of silence | After 1.5 s → Walks |
 
-Seen means: the hero looks towards it (the camera is turned to its side of the hero), it is inside the camera’s view with 5% room at the edges, and a ray from the camera or from the eyes of the hero reaches its middle, its head or one of its sides. The second ray is there for the moment when a hay ball stands between you and the camera. `Place.followerPace` makes it slower in one place.
+Seen means: the hero looks towards it (the camera is turned to its side of the hero), it is inside the camera’s view with 5% room at the edges, and a ray from the camera or from the eyes of the hero reaches at least two of four points: its middle, its head and both sides. As soon as it is seen, one point is enough, so it does not flicker behind a post. The second ray is there for the moment when a hay ball stands between you and the camera. `Place.followerPace` makes it slower in one place.
 
 ## Events
 

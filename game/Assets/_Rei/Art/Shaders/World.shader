@@ -48,6 +48,7 @@ Shader "Rei/World"
         CBUFFER_END
 
         float4 _ReiHero; // xyz: the middle of the hero, w: 1 when there is one
+        float4 _ReiOther; // the thing that follows, the same way. It has no body while nobody looks, but the grass knows
 
         // Grass and leaves: the higher, the more they move. Close to the hero they bend away.
         float3 Bend(float3 positionOS, float3 positionWS)
@@ -59,6 +60,10 @@ Shader "Rei/World"
             float2 away = positionWS.xz - _ReiHero.xz;
             float near = saturate(1.0 - length(away) / 1.1) * _ReiHero.w * step(abs(positionWS.y - _ReiHero.y), 2.0);
             positionWS.xz += normalize(away + 0.001) * near * 0.45 * up;
+            away = positionWS.xz - _ReiOther.xz;
+            near = smoothstep(1.5, 0.5, length(away)) * _ReiOther.w * step(abs(positionWS.y - _ReiOther.y), 2.0);
+            positionWS.xz += normalize(away + 0.001) * near * 0.6 * up;
+            positionWS.y -= near * 0.55 * up;
             return positionWS;
         }
         ENDHLSL

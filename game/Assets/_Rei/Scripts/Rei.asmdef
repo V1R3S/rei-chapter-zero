@@ -1,6 +1,6 @@
 {
     "name": "Rei",
     "rootNamespace": "Rei",
-    "references": ["Unity.InputSystem", "Unity.Cinemachine"],
+    "references": ["Unity.InputSystem", "Unity.Cinemachine", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
     "autoReferenced": true
 }

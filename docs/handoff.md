@@ -11,7 +11,7 @@ Khaled asked Claude to work through the night, past the current gate, until the 
 - Target for the look: `art/concept/key-image.png`, a picture from the game. What Khaled likes: `docs/khaled-taste.md`.
 - Texts in English, Arabic and Simplified Chinese. The last two need a native reader.
 - **Where the work happens tonight:** in `builds/night`, a full copy of the project with its own Unity window. The window on the main folder froze (a test helper was called without `await`, the helper adds it now). Everything is pushed from the copy, so the main folder only has to be brought to the pushed state.
-- **Critics so far:** three for the village, three for high grass and gorge, two for cave, road and ending, one for the menus. All serious findings so far are fixed. The newest fixes: a safe start everywhere, the mine door that opens slowly and forces a look back, a camera that never sits in a wall or in the head, whole pillars, a bigger village from far away, a greeting in the perfect ending.
+- **Critics so far:** three for the village, three for high grass and gorge, three for cave, road and ending, one for the menus. All serious findings so far are fixed. The newest fixes: the follower has a body only while you look at it (otherwise footprints and a darker edge of the picture), the hero leaps into the bus and its door shuts, the last red light comes after you, the camera looks out of thick rock when a wall is behind you, luggage beside the bus, and a hint that comes back when something caught you from behind.
 - Decisions of this night are in `docs/decisions.md`, marked "Decided by Claude overnight, Khaled can change it".
 
 ## Checked
@@ -27,4 +27,4 @@ Khaled asked Claude to work through the night, past the current gate, until the 
 - `TODO-FILL` stands in `docs/asset-log.csv` and on the website.
 
 ## Next step
-Critic loop for each place: a fresh critic plays it, then fix and prove. Next: a third critic for cave, road and ending, a fourth for high grass and gorge, then fresh critics for the whole game until two in a row find nothing serious. Then a full web build and the measurements in `docs/tech-spec.md`.
+Critic loop for each place: a fresh critic plays it, then fix and prove. Next: a fourth critic for cave, road and ending, a fourth for high grass and gorge, then fresh critics for the whole game until two in a row find nothing serious. Then a full web build and the measurements in `docs/tech-spec.md`.

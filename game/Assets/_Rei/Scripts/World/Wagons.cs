@@ -10,7 +10,7 @@ namespace Rei
     public class Wagons : MonoBehaviour
     {
         const float Near = 0.38f; // metres: half as wide as the hero, and a little air
-        const float Aside = 0.7f, End = 6f; // at the end of the rails a wagon also pushes the hero to the side: metres for every metre, metres before the end
+        const float Aside = 0.7f, End = 13f; // at the end of the rails a wagon also pushes the hero to the side: metres for every metre, metres before the end. In time, or the hero stands with its back to the loading house and the wagon rolls through it
         const float Top = 0.25f;  // metres the feet may be above the wagon and still stand on it
 
         [SerializeField] HeroMove hero;
