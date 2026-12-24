@@ -44,6 +44,7 @@ public static partial class Map
         Set(sounds, ("voices", voices), ("run", run), ("flow", flow), ("hero", hero), ("heroLook", hero.GetComponentInChildren<HeroLook>(true)), ("giantsLight", UnityEngine.Object.FindAnyObjectByType<LightBrain>()), ("follower", follower), ("lostNight", UnityEngine.Object.FindAnyObjectByType<LostNight>(FindObjectsInactive.Include)), ("bus", bus));
         SetList(sounds, "houses", Enumerable.Range(1, 8).Select(i => (UnityEngine.Object)world.Find("Village lights/House " + i)));
         var rolling = UnityEngine.Object.FindAnyObjectByType<Wagons>(FindObjectsInactive.Include); var wood = solid.Where(c => Made(c, "Grey_Wood", "Grey_Roof", "Grey_Hay") || c.GetComponentInParent<Wagons>(true)).ToArray(); var stone = solid.Where(c => c.GetComponentInParent<Place>(true) is { number: 1 } && Made(c, "Grey_Paving", "Grey_Path", "Grey_Stone", "Grey_Rock")).ToArray();
+        SetList(sounds, "bridges", UnityEngine.Object.FindObjectsByType<OldBridge>(FindObjectsInactive.Include).Cast<UnityEngine.Object>());
         SetList(sounds, "wood", wood); SetList(sounds, "stone", stone);
         var places = on.AddComponent<PlaceSounds>(); Set(places, ("voices", voices), ("run", run), ("flow", flow), ("hero", hero), ("follower", follower));
         var ride = on.AddComponent<RideSounds>(); Set(ride, ("voices", voices), ("run", run), ("flow", flow), ("ending", ending), ("waitingBus", bus));

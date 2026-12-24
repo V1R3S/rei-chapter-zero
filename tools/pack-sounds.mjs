@@ -11,7 +11,7 @@ import path from 'node:path';
 const from = process.argv[2], to = 'game/Assets/_Rei/Audio', SEAM = 0.25, LONG = 10;
 if (!from) throw new Error('Which folder?');
 const manifest = JSON.parse(fs.readFileSync(path.join(from, 'runtime/manifest.json'), 'utf8'));
-const VARIES = /^(step_|grass_run|jump|land|breath|cave_drop|village_washing|village_shutter)/; // only noises, never tones or warnings
+const VARIES = /^(step_|grass_run|jump|land|breath|cave_drop|village_washing|village_shutter|key|scarf|bridge_creak)/; // only noises, never tones or warnings
 const REPEATS = /^(light_search|light_seen|glide|wagon_roll|bus_engine)$/;
 const WAITS = /^(bus_leave|bus_drive|tunnel|light_saved-\d)$/; // besides music and air: only in memory near the end
 const FULL = { follower_step: 3 };                              // metres up to which it stays as loud as beside you

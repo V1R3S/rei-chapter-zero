@@ -6,6 +6,8 @@ namespace Rei
     /// <summary>
     /// The air and the music of the five places. Every piece of music has the same length and runs on one clock, so a place takes over the tune where the last one
     /// was. In the cave there is no music at all: only drops, your breath, and steps that are not yours.
+    /// It rains in every place but the cave: a soft hiss under the open sky, duller with drumming drops under a roof. The rain is
+    /// made so that it lies above what warns you (audio/production/rain.py), and it gets quiet with the rest when there is danger.
     /// </summary>
     public class PlaceSounds : MonoBehaviour
     {
@@ -13,6 +15,8 @@ namespace Rei
         const float IntoCloud = 0.25f, OutOfCloud = 0.5f;          // seconds
         const float IntoSilence = 0.4f;                            // seconds: in the bus, and when the night has won
         const float StillFor = 3.5f;                               // seconds you stand in the grass before something else moves
+        const float RainTime = 1.2f, UnderRoof = 0.3f;             // seconds, and what is left of the open rain under a roof
+        static readonly int Inside = Shader.PropertyToID("_ReiInside");
 
         class Air
         {
@@ -39,7 +43,7 @@ namespace Rei
 
         readonly Dictionary<string, Loop> loops = new Dictionary<string, Loop>();
         readonly HashSet<string> near = new HashSet<string>();
-        Loop cloud;
+        Loop cloud, rain, roofRain;
         float clock, stood, nextOther, nextBreath, nextDrop, tidyAt = -1f;
         bool isRunning, isQuiet;
 
@@ -52,6 +56,10 @@ namespace Rei
             }
             Add("cloud_air", IntoCloud, OutOfCloud);
             cloud = loops["cloud_air"];
+            Add("rain_open", RainTime, RainTime);
+            Add("rain_roof", RainTime, RainTime);
+            rain = loops["rain_open"];
+            roofRain = loops["rain_roof"];
         }
 
         void Add(string name, float fadeIn, float fadeOut)
@@ -93,6 +101,8 @@ namespace Rei
                 foreach (var (name, _) in Places[i].music) near.Add(name);
             }
             if (run.Place == 2 || run.Place == 3) near.Add("cloud_air");
+            near.Add("rain_open");
+            near.Add("rain_roof");
             if (run.Place == 5)
             {
                 foreach (string name in Ride) near.Add(name);
@@ -120,11 +130,15 @@ namespace Rei
             foreach (Loop loop in loops.Values)
             {
                 loop.Volume = 0f;
-                loop.FadeOut = isQuiet ? IntoSilence : loop == cloud ? OutOfCloud : loop.Cue.group == SoundGroup.Ambience ? AirTime : run.Place == 4 ? IntoCave : MusicTime;
+                loop.FadeOut = isQuiet ? IntoSilence : loop == cloud ? OutOfCloud : loop == rain || loop == roofRain ? RainTime : loop.Cue.group == SoundGroup.Ambience ? AirTime : run.Place == 4 ? IntoCave : MusicTime;
             }
             if (!isQuiet)
             {
                 loops[here.air].Volume = isInCloud ? 0.25f : 1f;
+                // The rain: outside it hisses, under a roof it drums, deep in the mountain it is gone.
+                float open = isEnd ? 1f : 1f - Shader.GetGlobalFloat(Inside), roof = isEnd ? 0f : Roof.Over(hero.transform.position, out _);
+                rain.Volume = open * Mathf.Lerp(1f, UnderRoof, roof) * (isInCloud ? 0.5f : 1f);
+                roofRain.Volume = open * roof;
                 if (isInCloud) cloud.Volume = 1f;
                 if (!isEnd)
                     foreach (var (name, volume) in here.music)

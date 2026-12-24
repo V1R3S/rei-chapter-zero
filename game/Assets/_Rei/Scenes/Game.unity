@@ -4694,60 +4694,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 20244063}
   m_Mesh: {fileID: 1584080732}
---- !u!1 &20476048
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 20476049}
-  - component: {fileID: 20476050}
-  m_Layer: 0
-  m_Name: 'Sound: village_washing'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &20476049
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 20476048}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 16.986155, y: 52.224247, z: 79.99423}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 487304177}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &20476050
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 20476048}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: village_washing
-  when: 1
-  every: {x: 3, y: 9}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 0.96000004
 --- !u!1 &21299629
 GameObject:
   m_ObjectHideFlags: 0
@@ -6801,6 +6747,60 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &27744092
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 27744093}
+  - component: {fileID: 27744094}
+  m_Layer: 0
+  m_Name: 'Sound: gorge_flags'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &27744093
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27744092}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -30.374258, y: 29.885397, z: 249.19408}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1419620758}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &27744094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27744092}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: gorge_flags
+  when: 0
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 0.98
 --- !u!1 &28703240
 GameObject:
   m_ObjectHideFlags: 0
@@ -9745,6 +9745,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 38120039}
   m_Mesh: {fileID: 1621698969}
+--- !u!1 &38654981
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 38654982}
+  - component: {fileID: 38654983}
+  m_Layer: 0
+  m_Name: 'Sound: waterfall_far'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &38654982
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38654981}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -26, y: 50, z: 63}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 487304177}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &38654983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38654981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: waterfall_far
+  when: 0
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 0.92
 --- !u!1 &38806224
 GameObject:
   m_ObjectHideFlags: 0
@@ -14032,60 +14086,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 52329866}
   m_Mesh: {fileID: 928734001}
---- !u!1 &52443996
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 52443997}
-  - component: {fileID: 52443998}
-  m_Layer: 0
-  m_Name: 'Sound: gorge_flags'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &52443997
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 52443996}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.46564, y: 27.076164, z: 264.8329}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1419620758}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &52443998
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 52443996}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: gorge_flags
-  when: 0
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 1.0500001
 --- !u!1 &52586721
 GameObject:
   m_ObjectHideFlags: 0
@@ -23157,6 +23157,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 90382823}
   m_Mesh: {fileID: 7722923156576777761, guid: c892fd38c69ea9a4a9021910dbed7d5d, type: 3}
+--- !u!1 &90427052
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 90427053}
+  - component: {fileID: 90427054}
+  m_Layer: 0
+  m_Name: 'Sound: cave_mushroom'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &90427053
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90427052}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -26.2, y: 3.88, z: 372.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 925109179}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &90427054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90427052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: cave_mushroom
+  when: 0
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 1.03
 --- !u!1 &90737077
 GameObject:
   m_ObjectHideFlags: 0
@@ -36685,6 +36739,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 149834024}
   m_Mesh: {fileID: 1584080732}
+--- !u!1 &150179652
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 150179653}
+  - component: {fileID: 150179654}
+  m_Layer: 0
+  m_Name: 'Sound: cave_mushroom'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &150179653
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 150179652}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -27, y: 20.98, z: 328.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 925109179}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &150179654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 150179652}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: cave_mushroom
+  when: 0
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 0.92
 --- !u!1 &150393149
 GameObject:
   m_ObjectHideFlags: 0
@@ -47542,60 +47650,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 192502561}
   m_Mesh: {fileID: 2032861069}
---- !u!1 &192676328
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 192676329}
-  - component: {fileID: 192676330}
-  m_Layer: 0
-  m_Name: 'Sound: lamp_flicker'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &192676329
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 192676328}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.6, y: 6.004445, z: 431.8}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 511298397}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &192676330
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 192676328}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: lamp_flicker
-  when: 4
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 700339185}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 0.93
 --- !u!1 &193358135
 GameObject:
   m_ObjectHideFlags: 0
@@ -65500,399 +65554,6 @@ Transform:
   - {fileID: 1099795948}
   m_Father: {fileID: 1952908787}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &259883585
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 259883590}
-  - component: {fileID: 259883589}
-  - component: {fileID: 259883588}
-  - component: {fileID: 259883587}
-  - component: {fileID: 259883586}
-  m_Layer: 0
-  m_Name: _Sound
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &259883586
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 259883585}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c760a7cde9fe4994096b5513fef25941, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.RideSounds
-  voices: {fileID: 259883589}
-  run: {fileID: 891590759}
-  flow: {fileID: 891590761}
-  ending: {fileID: 13067824}
-  waitingBus: {fileID: 587354167}
---- !u!114 &259883587
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 259883585}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5c67e312476199749aab0dada242837e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.PlaceSounds
-  voices: {fileID: 259883589}
-  run: {fileID: 891590759}
-  flow: {fileID: 891590761}
-  hero: {fileID: 143193642}
-  follower: {fileID: 1900861847}
---- !u!114 &259883588
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 259883585}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d4c168d25407b74ba1341a93003815d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.Sounds
-  voices: {fileID: 259883589}
-  run: {fileID: 891590759}
-  flow: {fileID: 891590761}
-  hero: {fileID: 143193642}
-  heroLook: {fileID: 1500883999}
-  giantsLight: {fileID: 1147231989}
-  follower: {fileID: 1900861847}
-  lostNight: {fileID: 1295048403}
-  bus: {fileID: 587354167}
-  houses:
-  - {fileID: 723175003}
-  - {fileID: 1400074143}
-  - {fileID: 832666850}
-  - {fileID: 1733290631}
-  - {fileID: 1240415382}
-  - {fileID: 1526875619}
-  - {fileID: 163370939}
-  - {fileID: 1256993865}
-  wood:
-  - {fileID: 1621244103}
-  - {fileID: 1739421188}
-  - {fileID: 2033081496}
-  - {fileID: 318397622}
-  - {fileID: 2106313619}
-  - {fileID: 1164006035}
-  - {fileID: 1781470808}
-  - {fileID: 989444030}
-  - {fileID: 1453037311}
-  - {fileID: 555209674}
-  - {fileID: 1062935374}
-  - {fileID: 88859376}
-  - {fileID: 199237268}
-  - {fileID: 1133368532}
-  - {fileID: 1198512834}
-  - {fileID: 2096475643}
-  - {fileID: 1435410534}
-  - {fileID: 1200366560}
-  - {fileID: 1088616199}
-  - {fileID: 381714011}
-  - {fileID: 2130786148}
-  - {fileID: 840068349}
-  - {fileID: 1302217630}
-  - {fileID: 1375599909}
-  - {fileID: 1888720757}
-  - {fileID: 433791365}
-  - {fileID: 1051997549}
-  - {fileID: 1068947292}
-  - {fileID: 256919095}
-  - {fileID: 1086275788}
-  - {fileID: 1676232896}
-  - {fileID: 513844175}
-  - {fileID: 1233429386}
-  - {fileID: 107043075}
-  - {fileID: 813018774}
-  - {fileID: 1898042732}
-  - {fileID: 1563978632}
-  - {fileID: 437313810}
-  - {fileID: 527522767}
-  - {fileID: 1710406434}
-  - {fileID: 1597093427}
-  - {fileID: 874757631}
-  - {fileID: 506612764}
-  - {fileID: 394811934}
-  - {fileID: 1577917964}
-  - {fileID: 671190662}
-  - {fileID: 1829002406}
-  - {fileID: 1085958226}
-  - {fileID: 942082809}
-  - {fileID: 1193952375}
-  - {fileID: 1229609317}
-  - {fileID: 1547040482}
-  - {fileID: 1601382473}
-  - {fileID: 548240852}
-  - {fileID: 1963699857}
-  - {fileID: 2104855}
-  - {fileID: 812177898}
-  - {fileID: 1036577525}
-  - {fileID: 1417461203}
-  - {fileID: 1358757287}
-  - {fileID: 73637006}
-  - {fileID: 1676270013}
-  - {fileID: 867789932}
-  - {fileID: 1628447717}
-  - {fileID: 1390176309}
-  - {fileID: 1272293469}
-  - {fileID: 1539685454}
-  - {fileID: 1280406907}
-  - {fileID: 2001114176}
-  - {fileID: 1733989313}
-  - {fileID: 729882740}
-  - {fileID: 2120343241}
-  - {fileID: 1231130699}
-  - {fileID: 2127694103}
-  - {fileID: 1552520212}
-  - {fileID: 1133258069}
-  - {fileID: 1862164227}
-  - {fileID: 505128112}
-  - {fileID: 828291622}
-  - {fileID: 960492370}
-  - {fileID: 953813667}
-  - {fileID: 296122232}
-  - {fileID: 908113320}
-  - {fileID: 183263666}
-  - {fileID: 949911314}
-  - {fileID: 30744236}
-  - {fileID: 1071192480}
-  - {fileID: 1538648642}
-  - {fileID: 79870778}
-  - {fileID: 1991928071}
-  - {fileID: 761573021}
-  - {fileID: 1802785792}
-  - {fileID: 1551100506}
-  - {fileID: 1387697259}
-  - {fileID: 1946813548}
-  - {fileID: 1357720113}
-  - {fileID: 1857475823}
-  - {fileID: 1810780282}
-  - {fileID: 347403777}
-  - {fileID: 1766837958}
-  - {fileID: 111195194}
-  - {fileID: 2040836012}
-  - {fileID: 1936279833}
-  - {fileID: 1845753630}
-  - {fileID: 1725720286}
-  - {fileID: 1825276011}
-  - {fileID: 523328136}
-  - {fileID: 348984673}
-  - {fileID: 1738954053}
-  - {fileID: 808451330}
-  - {fileID: 2108224125}
-  - {fileID: 1975780090}
-  - {fileID: 1489664455}
-  - {fileID: 544543267}
-  - {fileID: 1470244502}
-  - {fileID: 14282247}
-  - {fileID: 1919065981}
-  - {fileID: 2006077974}
-  - {fileID: 1789934687}
-  - {fileID: 264982950}
-  - {fileID: 1842592582}
-  - {fileID: 1521110151}
-  - {fileID: 1348751968}
-  - {fileID: 1917368153}
-  - {fileID: 1181464956}
-  - {fileID: 529661843}
-  - {fileID: 867845214}
-  - {fileID: 94981929}
-  - {fileID: 1382398568}
-  - {fileID: 646811266}
-  - {fileID: 1224597255}
-  - {fileID: 1234420857}
-  - {fileID: 703168471}
-  - {fileID: 727406862}
-  - {fileID: 84439616}
-  - {fileID: 1043399260}
-  - {fileID: 894596969}
-  - {fileID: 1300620033}
-  - {fileID: 1226286595}
-  - {fileID: 1637436860}
-  - {fileID: 1789114559}
-  - {fileID: 696656410}
-  stone:
-  - {fileID: 479418003}
-  - {fileID: 638241536}
-  - {fileID: 1744208462}
-  - {fileID: 1656427287}
-  - {fileID: 277273695}
-  - {fileID: 891686365}
-  - {fileID: 122257039}
-  - {fileID: 80575954}
-  - {fileID: 1457708991}
-  - {fileID: 1826754110}
-  - {fileID: 192502563}
-  - {fileID: 285252537}
-  - {fileID: 228118974}
-  - {fileID: 2086948785}
-  - {fileID: 199055977}
-  - {fileID: 115813787}
-  - {fileID: 2101613450}
-  - {fileID: 191208201}
-  - {fileID: 1679931763}
-  - {fileID: 618616404}
-  - {fileID: 243248758}
-  - {fileID: 1804117071}
-  - {fileID: 907587000}
-  - {fileID: 537509783}
-  - {fileID: 140297850}
-  - {fileID: 174514420}
-  - {fileID: 1247365493}
-  - {fileID: 846731329}
-  - {fileID: 2041702708}
-  - {fileID: 2136492894}
-  - {fileID: 223290715}
-  - {fileID: 1229488490}
-  - {fileID: 881008247}
-  - {fileID: 620055743}
-  - {fileID: 78589365}
-  - {fileID: 777182301}
-  - {fileID: 666798242}
-  - {fileID: 830226989}
-  - {fileID: 828316000}
-  - {fileID: 1286463327}
-  - {fileID: 1160874083}
-  - {fileID: 1287185986}
-  - {fileID: 1318558345}
-  - {fileID: 2099165898}
-  - {fileID: 725160704}
-  - {fileID: 180227451}
-  - {fileID: 1380194776}
-  - {fileID: 592952354}
-  - {fileID: 1327256285}
-  - {fileID: 447240345}
-  - {fileID: 2130394455}
-  - {fileID: 1386857834}
-  - {fileID: 1403708557}
-  - {fileID: 809628846}
-  - {fileID: 1247468334}
-  - {fileID: 129579460}
-  - {fileID: 999269740}
-  - {fileID: 1996933229}
-  - {fileID: 115043904}
-  - {fileID: 136361316}
-  - {fileID: 692921248}
-  - {fileID: 940303812}
-  - {fileID: 17688061}
-  - {fileID: 1218624527}
-  - {fileID: 1235851729}
-  - {fileID: 2069833544}
-  - {fileID: 819676348}
-  - {fileID: 205782963}
-  - {fileID: 713535442}
-  - {fileID: 975979968}
-  - {fileID: 2143399402}
-  - {fileID: 579142406}
-  - {fileID: 1764210294}
-  - {fileID: 1933958049}
-  - {fileID: 2010279111}
-  - {fileID: 941902730}
-  - {fileID: 303342086}
-  - {fileID: 1699853368}
-  - {fileID: 2055795606}
-  - {fileID: 496016177}
-  - {fileID: 1975918010}
-  - {fileID: 1129644839}
-  - {fileID: 282953135}
-  - {fileID: 743490993}
-  - {fileID: 2131904927}
-  - {fileID: 327693840}
-  - {fileID: 2006496006}
-  - {fileID: 734268883}
-  - {fileID: 69936019}
-  - {fileID: 300394225}
-  - {fileID: 1602457378}
-  - {fileID: 325277108}
-  - {fileID: 1767053031}
-  - {fileID: 900796218}
-  - {fileID: 206940876}
-  - {fileID: 1270947232}
-  - {fileID: 182192421}
-  - {fileID: 2091320198}
-  - {fileID: 717359414}
-  - {fileID: 537264437}
-  - {fileID: 240210184}
-  - {fileID: 1532613953}
-  - {fileID: 1291502700}
-  - {fileID: 1958816553}
-  - {fileID: 1242496057}
-  - {fileID: 730240536}
-  - {fileID: 1560490995}
-  - {fileID: 148083800}
-  - {fileID: 516820522}
-  - {fileID: 888932768}
-  - {fileID: 1951008776}
-  - {fileID: 2106538280}
-  - {fileID: 1991298412}
-  - {fileID: 627582587}
-  - {fileID: 2004920041}
-  - {fileID: 1459805454}
-  - {fileID: 1533276}
-  - {fileID: 530000523}
-  - {fileID: 456672757}
-  - {fileID: 891899346}
-  - {fileID: 100763473}
-  - {fileID: 1644245573}
-  - {fileID: 506598119}
-  - {fileID: 1955215617}
-  - {fileID: 1168429285}
-  - {fileID: 257316991}
-  - {fileID: 415653519}
-  - {fileID: 1322762726}
-  - {fileID: 1430928112}
-  - {fileID: 920353576}
-  - {fileID: 2004885635}
-  - {fileID: 1742394702}
-  - {fileID: 2067339523}
---- !u!114 &259883589
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 259883585}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 06d2d76b15c82fa41b729a3f473e9c24, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.Voices
-  bank: {fileID: 11400000, guid: 5a551ecb16931b741bc9d45b21e02759, type: 2}
-  hero: {fileID: 143193642}
-  view: {fileID: 1091075353}
-  ears: {fileID: 1987601922}
---- !u!4 &259883590
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 259883585}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1987601922}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &261331940
 Mesh:
   m_ObjectHideFlags: 0
@@ -83390,6 +83051,60 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &327038249
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 327038250}
+  - component: {fileID: 327038251}
+  m_Layer: 0
+  m_Name: 'Sound: cave_mushroom'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &327038250
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 327038249}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -14.6, y: 20.98, z: 330.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 925109179}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &327038251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 327038249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: cave_mushroom
+  when: 0
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 0.99
 --- !u!43 &327136487
 Mesh:
   m_ObjectHideFlags: 0
@@ -87261,6 +86976,60 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &337908998
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 337908999}
+  - component: {fileID: 337909000}
+  m_Layer: 0
+  m_Name: 'Sound: village_bell'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &337908999
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 337908998}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -26.4, y: 62, z: 101}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 487304177}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &337909000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 337908998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: village_bell
+  when: 1
+  every: {x: 18, y: 40}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 1.07
 --- !u!1 &338176093
 GameObject:
   m_ObjectHideFlags: 0
@@ -88929,60 +88698,6 @@ Transform:
   - {fileID: 1023305095}
   m_Father: {fileID: 391318447}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &345579768
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 345579769}
-  - component: {fileID: 345579770}
-  m_Layer: 0
-  m_Name: 'Sound: village_shutter'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &345579769
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 345579768}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11, y: 50, z: 78}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 487304177}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &345579770
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 345579768}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: village_shutter
-  when: 1
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 1
 --- !u!1 &345651115
 GameObject:
   m_ObjectHideFlags: 0
@@ -91786,6 +91501,60 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &356152080
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 356152081}
+  - component: {fileID: 356152082}
+  m_Layer: 0
+  m_Name: 'Sound: gorge_flags'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &356152081
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 356152080}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8.46564, y: 27.076164, z: 264.8329}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1419620758}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &356152082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 356152080}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: gorge_flags
+  when: 0
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 1.0500001
 --- !u!1 &356202977
 GameObject:
   m_ObjectHideFlags: 0
@@ -93796,6 +93565,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 364065365}
   m_Mesh: {fileID: 1584080732}
+--- !u!1 &364407683
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 364407684}
+  - component: {fileID: 364407685}
+  m_Layer: 0
+  m_Name: 'Sound: swing'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &364407684
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 364407683}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -19.5, y: 45.65, z: 148.4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 992472467}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &364407685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 364407683}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: swing
+  when: 2
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 0.97
 --- !u!1 &364538612
 GameObject:
   m_ObjectHideFlags: 0
@@ -110237,6 +110060,60 @@ Transform:
   - {fileID: 1520794073}
   m_Father: {fileID: 1675395930}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &446942483
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 446942484}
+  - component: {fileID: 446942485}
+  m_Layer: 0
+  m_Name: 'Sound: village_shutter'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &446942484
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 446942483}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 17.6, y: 54, z: 53.6}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 487304177}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &446942485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 446942483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: village_shutter
+  when: 1
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 0.93
 --- !u!1 &447146257
 GameObject:
   m_ObjectHideFlags: 0
@@ -119420,6 +119297,60 @@ Transform:
   - {fileID: 1191730815}
   m_Father: {fileID: 69774893}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &471944002
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 471944003}
+  - component: {fileID: 471944004}
+  m_Layer: 0
+  m_Name: 'Sound: phone_hangs'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &471944003
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 471944002}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.690995, y: 3.2822223, z: 435.98322}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 511298397}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &471944004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 471944002}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: phone_hangs
+  when: 1
+  every: {x: 4, y: 9}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 1
 --- !u!1 &471989352
 GameObject:
   m_ObjectHideFlags: 0
@@ -122261,14 +122192,14 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 872824034}
-  - {fileID: 2120254591}
-  - {fileID: 1559957168}
-  - {fileID: 20476049}
-  - {fileID: 1483885529}
-  - {fileID: 1383991543}
-  - {fileID: 345579769}
-  - {fileID: 961289206}
+  - {fileID: 38654982}
+  - {fileID: 1146610122}
+  - {fileID: 1075345293}
+  - {fileID: 2024401159}
+  - {fileID: 1284590008}
+  - {fileID: 446942484}
+  - {fileID: 1904816152}
+  - {fileID: 337908999}
   m_Father: {fileID: 1566873522}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &487970820
@@ -129585,8 +129516,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 192676329}
-  - {fileID: 758752405}
+  - {fileID: 1172686792}
+  - {fileID: 471944003}
   m_Father: {fileID: 1294979862}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &511528567
@@ -166412,60 +166343,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1 &650614478
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 650614479}
-  - component: {fileID: 650614480}
-  m_Layer: 0
-  m_Name: 'Sound: cave_mushroom'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &650614479
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 650614478}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4, y: 5.88, z: 372}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 925109179}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &650614480
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 650614478}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: cave_mushroom
-  when: 0
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 0.96000004
 --- !u!1 &650788277
 GameObject:
   m_ObjectHideFlags: 0
@@ -177758,60 +177635,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 691987924}
   m_Mesh: {fileID: -6686193579375677475, guid: 94e901ba48138f24498e1100695428de, type: 2}
---- !u!1 &692136102
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 692136103}
-  - component: {fileID: 692136104}
-  m_Layer: 0
-  m_Name: 'Sound: cave_mushroom'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &692136103
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 692136102}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -14.9, y: 20.98, z: 340}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 925109179}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &692136104
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 692136102}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: cave_mushroom
-  when: 0
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 1.02
 --- !u!1 &692536692
 GameObject:
   m_ObjectHideFlags: 0
@@ -182910,7 +182733,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: faf8210e0e292e84195b23dc7504b3e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Rei::Rei.WagonSounds
-  voices: {fileID: 259883589}
+  voices: {fileID: 903601671}
   wagons:
   - {fileID: 132784388}
   - {fileID: 1281998570}
@@ -194684,60 +194507,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 758455349}
   m_Mesh: {fileID: -1750644112641371116, guid: 9dc844d256ccb5d4ead51bfab88db1ba, type: 3}
---- !u!1 &758752404
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 758752405}
-  - component: {fileID: 758752406}
-  m_Layer: 0
-  m_Name: 'Sound: phone_hangs'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &758752405
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 758752404}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.690995, y: 3.2822223, z: 435.98322}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 511298397}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &758752406
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 758752404}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: phone_hangs
-  when: 1
-  every: {x: 4, y: 9}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 1
 --- !u!43 &758913057
 Mesh:
   m_ObjectHideFlags: 0
@@ -196998,60 +196767,6 @@ Transform:
   - {fileID: 1700970855}
   m_Father: {fileID: 641503934}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &765637112
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 765637113}
-  - component: {fileID: 765637114}
-  m_Layer: 0
-  m_Name: 'Sound: cave_mushroom'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &765637113
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 765637112}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -14.6, y: 20.98, z: 330.2}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 925109179}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &765637114
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 765637112}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: cave_mushroom
-  when: 0
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 0.99
 --- !u!1 &766183684
 GameObject:
   m_ObjectHideFlags: 0
@@ -205712,60 +205427,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 796700281}
   m_Mesh: {fileID: -3788632885743203510, guid: bfac78f3f3d0ce048b77c6e99db05841, type: 3}
---- !u!1 &796732294
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 796732295}
-  - component: {fileID: 796732296}
-  m_Layer: 0
-  m_Name: 'Sound: mill_sail'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &796732295
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 796732294}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -15, y: 41.5, z: 192.9}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1419620758}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &796732296
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 796732294}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: mill_sail
-  when: 3
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 80194168}
-  armAt: 70
-  volume: 1
-  pitch: 1.04
 --- !u!1 &797152504
 GameObject:
   m_ObjectHideFlags: 0
@@ -220659,60 +220320,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 858162136}
   m_Mesh: {fileID: 519724919}
---- !u!1 &858434027
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 858434028}
-  - component: {fileID: 858434029}
-  m_Layer: 0
-  m_Name: 'Sound: cave_mushroom'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &858434028
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 858434027}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -27, y: 20.98, z: 328.3}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 925109179}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &858434029
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 858434027}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: cave_mushroom
-  when: 0
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 0.92
 --- !u!1 &858657585
 GameObject:
   m_ObjectHideFlags: 0
@@ -224458,60 +224065,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 872372279}
   m_Mesh: {fileID: -4812942512999980397, guid: 840288ae1053c6641813e5a3c87be9ee, type: 3}
---- !u!1 &872824033
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 872824034}
-  - component: {fileID: 872824035}
-  m_Layer: 0
-  m_Name: 'Sound: waterfall_far'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &872824034
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 872824033}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -26, y: 50, z: 63}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 487304177}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &872824035
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 872824033}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: waterfall_far
-  when: 0
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 0.92
 --- !u!1 &872830461
 GameObject:
   m_ObjectHideFlags: 0
@@ -230899,6 +230452,46 @@ Transform:
   - {fileID: 1981511772}
   m_Father: {fileID: 885101422}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &891022483
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 891022484}
+  - component: {fileID: 891022485}
+  m_Layer: 0
+  m_Name: Ears
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &891022484
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891022483}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 903601672}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!81 &891022485
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 891022483}
+  m_Enabled: 1
 --- !u!1 &891409030
 GameObject:
   m_ObjectHideFlags: 0
@@ -233875,6 +233468,401 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &903601667
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 903601672}
+  - component: {fileID: 903601671}
+  - component: {fileID: 903601670}
+  - component: {fileID: 903601669}
+  - component: {fileID: 903601668}
+  m_Layer: 0
+  m_Name: _Sound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &903601668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903601667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c760a7cde9fe4994096b5513fef25941, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.RideSounds
+  voices: {fileID: 903601671}
+  run: {fileID: 891590759}
+  flow: {fileID: 891590761}
+  ending: {fileID: 13067824}
+  waitingBus: {fileID: 587354167}
+--- !u!114 &903601669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903601667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c67e312476199749aab0dada242837e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.PlaceSounds
+  voices: {fileID: 903601671}
+  run: {fileID: 891590759}
+  flow: {fileID: 891590761}
+  hero: {fileID: 143193642}
+  follower: {fileID: 1900861847}
+--- !u!114 &903601670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903601667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d4c168d25407b74ba1341a93003815d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.Sounds
+  voices: {fileID: 903601671}
+  run: {fileID: 891590759}
+  flow: {fileID: 891590761}
+  hero: {fileID: 143193642}
+  heroLook: {fileID: 1500883999}
+  giantsLight: {fileID: 1147231989}
+  follower: {fileID: 1900861847}
+  lostNight: {fileID: 1295048403}
+  bus: {fileID: 587354167}
+  houses:
+  - {fileID: 723175003}
+  - {fileID: 1400074143}
+  - {fileID: 832666850}
+  - {fileID: 1733290631}
+  - {fileID: 1240415382}
+  - {fileID: 1526875619}
+  - {fileID: 163370939}
+  - {fileID: 1256993865}
+  bridges:
+  - {fileID: 1186746326}
+  wood:
+  - {fileID: 1621244103}
+  - {fileID: 1739421188}
+  - {fileID: 2033081496}
+  - {fileID: 318397622}
+  - {fileID: 2106313619}
+  - {fileID: 1164006035}
+  - {fileID: 1781470808}
+  - {fileID: 989444030}
+  - {fileID: 1453037311}
+  - {fileID: 555209674}
+  - {fileID: 1062935374}
+  - {fileID: 88859376}
+  - {fileID: 199237268}
+  - {fileID: 1133368532}
+  - {fileID: 1198512834}
+  - {fileID: 2096475643}
+  - {fileID: 1435410534}
+  - {fileID: 1200366560}
+  - {fileID: 1088616199}
+  - {fileID: 381714011}
+  - {fileID: 2130786148}
+  - {fileID: 840068349}
+  - {fileID: 1302217630}
+  - {fileID: 1375599909}
+  - {fileID: 1888720757}
+  - {fileID: 433791365}
+  - {fileID: 1051997549}
+  - {fileID: 1068947292}
+  - {fileID: 256919095}
+  - {fileID: 1086275788}
+  - {fileID: 1676232896}
+  - {fileID: 513844175}
+  - {fileID: 1233429386}
+  - {fileID: 107043075}
+  - {fileID: 813018774}
+  - {fileID: 1898042732}
+  - {fileID: 1563978632}
+  - {fileID: 437313810}
+  - {fileID: 527522767}
+  - {fileID: 1710406434}
+  - {fileID: 1597093427}
+  - {fileID: 874757631}
+  - {fileID: 506612764}
+  - {fileID: 394811934}
+  - {fileID: 1577917964}
+  - {fileID: 671190662}
+  - {fileID: 1829002406}
+  - {fileID: 1085958226}
+  - {fileID: 942082809}
+  - {fileID: 1193952375}
+  - {fileID: 1229609317}
+  - {fileID: 1547040482}
+  - {fileID: 1601382473}
+  - {fileID: 548240852}
+  - {fileID: 1963699857}
+  - {fileID: 2104855}
+  - {fileID: 812177898}
+  - {fileID: 1036577525}
+  - {fileID: 1417461203}
+  - {fileID: 1358757287}
+  - {fileID: 73637006}
+  - {fileID: 1676270013}
+  - {fileID: 867789932}
+  - {fileID: 1628447717}
+  - {fileID: 1390176309}
+  - {fileID: 1272293469}
+  - {fileID: 1539685454}
+  - {fileID: 1280406907}
+  - {fileID: 2001114176}
+  - {fileID: 1733989313}
+  - {fileID: 729882740}
+  - {fileID: 2120343241}
+  - {fileID: 1231130699}
+  - {fileID: 2127694103}
+  - {fileID: 1552520212}
+  - {fileID: 1133258069}
+  - {fileID: 1862164227}
+  - {fileID: 505128112}
+  - {fileID: 828291622}
+  - {fileID: 960492370}
+  - {fileID: 953813667}
+  - {fileID: 296122232}
+  - {fileID: 908113320}
+  - {fileID: 183263666}
+  - {fileID: 949911314}
+  - {fileID: 30744236}
+  - {fileID: 1071192480}
+  - {fileID: 1538648642}
+  - {fileID: 79870778}
+  - {fileID: 1991928071}
+  - {fileID: 761573021}
+  - {fileID: 1802785792}
+  - {fileID: 1551100506}
+  - {fileID: 1387697259}
+  - {fileID: 1946813548}
+  - {fileID: 1357720113}
+  - {fileID: 1857475823}
+  - {fileID: 1810780282}
+  - {fileID: 347403777}
+  - {fileID: 1766837958}
+  - {fileID: 111195194}
+  - {fileID: 2040836012}
+  - {fileID: 1936279833}
+  - {fileID: 1845753630}
+  - {fileID: 1725720286}
+  - {fileID: 1825276011}
+  - {fileID: 523328136}
+  - {fileID: 348984673}
+  - {fileID: 1738954053}
+  - {fileID: 808451330}
+  - {fileID: 2108224125}
+  - {fileID: 1975780090}
+  - {fileID: 1489664455}
+  - {fileID: 544543267}
+  - {fileID: 1470244502}
+  - {fileID: 14282247}
+  - {fileID: 1919065981}
+  - {fileID: 2006077974}
+  - {fileID: 1789934687}
+  - {fileID: 264982950}
+  - {fileID: 1842592582}
+  - {fileID: 1521110151}
+  - {fileID: 1348751968}
+  - {fileID: 1917368153}
+  - {fileID: 1181464956}
+  - {fileID: 529661843}
+  - {fileID: 867845214}
+  - {fileID: 94981929}
+  - {fileID: 1382398568}
+  - {fileID: 646811266}
+  - {fileID: 1224597255}
+  - {fileID: 1234420857}
+  - {fileID: 703168471}
+  - {fileID: 727406862}
+  - {fileID: 84439616}
+  - {fileID: 1043399260}
+  - {fileID: 894596969}
+  - {fileID: 1300620033}
+  - {fileID: 1226286595}
+  - {fileID: 1637436860}
+  - {fileID: 1789114559}
+  - {fileID: 696656410}
+  stone:
+  - {fileID: 479418003}
+  - {fileID: 638241536}
+  - {fileID: 1744208462}
+  - {fileID: 1656427287}
+  - {fileID: 277273695}
+  - {fileID: 891686365}
+  - {fileID: 122257039}
+  - {fileID: 80575954}
+  - {fileID: 1457708991}
+  - {fileID: 1826754110}
+  - {fileID: 192502563}
+  - {fileID: 285252537}
+  - {fileID: 228118974}
+  - {fileID: 2086948785}
+  - {fileID: 199055977}
+  - {fileID: 115813787}
+  - {fileID: 2101613450}
+  - {fileID: 191208201}
+  - {fileID: 1679931763}
+  - {fileID: 618616404}
+  - {fileID: 243248758}
+  - {fileID: 1804117071}
+  - {fileID: 907587000}
+  - {fileID: 537509783}
+  - {fileID: 140297850}
+  - {fileID: 174514420}
+  - {fileID: 1247365493}
+  - {fileID: 846731329}
+  - {fileID: 2041702708}
+  - {fileID: 2136492894}
+  - {fileID: 223290715}
+  - {fileID: 1229488490}
+  - {fileID: 881008247}
+  - {fileID: 620055743}
+  - {fileID: 78589365}
+  - {fileID: 777182301}
+  - {fileID: 666798242}
+  - {fileID: 830226989}
+  - {fileID: 828316000}
+  - {fileID: 1286463327}
+  - {fileID: 1160874083}
+  - {fileID: 1287185986}
+  - {fileID: 1318558345}
+  - {fileID: 2099165898}
+  - {fileID: 725160704}
+  - {fileID: 180227451}
+  - {fileID: 1380194776}
+  - {fileID: 592952354}
+  - {fileID: 1327256285}
+  - {fileID: 447240345}
+  - {fileID: 2130394455}
+  - {fileID: 1386857834}
+  - {fileID: 1403708557}
+  - {fileID: 809628846}
+  - {fileID: 1247468334}
+  - {fileID: 129579460}
+  - {fileID: 999269740}
+  - {fileID: 1996933229}
+  - {fileID: 115043904}
+  - {fileID: 136361316}
+  - {fileID: 692921248}
+  - {fileID: 940303812}
+  - {fileID: 17688061}
+  - {fileID: 1218624527}
+  - {fileID: 1235851729}
+  - {fileID: 2069833544}
+  - {fileID: 819676348}
+  - {fileID: 205782963}
+  - {fileID: 713535442}
+  - {fileID: 975979968}
+  - {fileID: 2143399402}
+  - {fileID: 579142406}
+  - {fileID: 1764210294}
+  - {fileID: 1933958049}
+  - {fileID: 2010279111}
+  - {fileID: 941902730}
+  - {fileID: 303342086}
+  - {fileID: 1699853368}
+  - {fileID: 2055795606}
+  - {fileID: 496016177}
+  - {fileID: 1975918010}
+  - {fileID: 1129644839}
+  - {fileID: 282953135}
+  - {fileID: 743490993}
+  - {fileID: 2131904927}
+  - {fileID: 327693840}
+  - {fileID: 2006496006}
+  - {fileID: 734268883}
+  - {fileID: 69936019}
+  - {fileID: 300394225}
+  - {fileID: 1602457378}
+  - {fileID: 325277108}
+  - {fileID: 1767053031}
+  - {fileID: 900796218}
+  - {fileID: 206940876}
+  - {fileID: 1270947232}
+  - {fileID: 182192421}
+  - {fileID: 2091320198}
+  - {fileID: 717359414}
+  - {fileID: 537264437}
+  - {fileID: 240210184}
+  - {fileID: 1532613953}
+  - {fileID: 1291502700}
+  - {fileID: 1958816553}
+  - {fileID: 1242496057}
+  - {fileID: 730240536}
+  - {fileID: 1560490995}
+  - {fileID: 148083800}
+  - {fileID: 516820522}
+  - {fileID: 888932768}
+  - {fileID: 1951008776}
+  - {fileID: 2106538280}
+  - {fileID: 1991298412}
+  - {fileID: 627582587}
+  - {fileID: 2004920041}
+  - {fileID: 1459805454}
+  - {fileID: 1533276}
+  - {fileID: 530000523}
+  - {fileID: 456672757}
+  - {fileID: 891899346}
+  - {fileID: 100763473}
+  - {fileID: 1644245573}
+  - {fileID: 506598119}
+  - {fileID: 1955215617}
+  - {fileID: 1168429285}
+  - {fileID: 257316991}
+  - {fileID: 415653519}
+  - {fileID: 1322762726}
+  - {fileID: 1430928112}
+  - {fileID: 920353576}
+  - {fileID: 2004885635}
+  - {fileID: 1742394702}
+  - {fileID: 2067339523}
+--- !u!114 &903601671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903601667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06d2d76b15c82fa41b729a3f473e9c24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.Voices
+  bank: {fileID: 11400000, guid: 5a551ecb16931b741bc9d45b21e02759, type: 2}
+  hero: {fileID: 143193642}
+  view: {fileID: 1091075353}
+  ears: {fileID: 891022484}
+--- !u!4 &903601672
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 903601667}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 891022484}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &903904395
 GameObject:
   m_ObjectHideFlags: 0
@@ -240227,12 +240215,12 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 692136103}
-  - {fileID: 858434028}
-  - {fileID: 765637113}
-  - {fileID: 1186630535}
-  - {fileID: 650614479}
-  - {fileID: 1162570669}
+  - {fileID: 2142845061}
+  - {fileID: 150179653}
+  - {fileID: 327038250}
+  - {fileID: 2018381337}
+  - {fileID: 1847800774}
+  - {fileID: 90427053}
   m_Father: {fileID: 1839540267}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &925637877
@@ -241711,6 +241699,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 929512588}
   m_Mesh: {fileID: 1191465834}
+--- !u!1 &929837812
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 929837813}
+  - component: {fileID: 929837814}
+  m_Layer: 0
+  m_Name: 'Sound: gorge_flags'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &929837813
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 929837812}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -20.563831, y: 32.685436, z: 226.13986}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1419620758}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &929837814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 929837812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: gorge_flags
+  when: 0
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 1.08
 --- !u!43 &930329854
 Mesh:
   m_ObjectHideFlags: 0
@@ -250176,60 +250218,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 961283636}
   m_Mesh: {fileID: 5414665255243626737, guid: 47b1840c51f3d38459cf5762554868fc, type: 2}
---- !u!1 &961289205
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 961289206}
-  - component: {fileID: 961289207}
-  m_Layer: 0
-  m_Name: 'Sound: village_bell'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &961289206
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 961289205}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -26.4, y: 62, z: 101}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 487304177}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &961289207
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 961289205}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: village_bell
-  when: 1
-  every: {x: 18, y: 40}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 1.07
 --- !u!1 &961394430
 GameObject:
   m_ObjectHideFlags: 0
@@ -259143,63 +259131,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1467727791}
+  - {fileID: 364407684}
   m_Father: {fileID: 1082270070}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &993353907
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 993353908}
-  - component: {fileID: 993353909}
-  m_Layer: 0
-  m_Name: 'Sound: village_bell'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &993353908
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 993353907}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.7, y: 29.5, z: 269.4}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1419620758}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &993353909
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 993353907}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: village_bell
-  when: 1
-  every: {x: 7, y: 16}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 0.95
 --- !u!1 &994115277
 GameObject:
   m_ObjectHideFlags: 0
@@ -274354,6 +274288,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1054306547}
   m_Mesh: {fileID: 5571730530149396627, guid: 25a01e552592d85448a6d321af48389c, type: 3}
+--- !u!1 &1054341459
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1054341460}
+  - component: {fileID: 1054341461}
+  m_Layer: 0
+  m_Name: 'Sound: waterfall_far'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1054341460
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1054341459}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -42, y: 28, z: 262}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1419620758}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1054341461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1054341459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: waterfall_far
+  when: 0
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 1.01
 --- !u!1 &1054703144
 GameObject:
   m_ObjectHideFlags: 0
@@ -279752,6 +279740,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1075264183}
   m_Mesh: {fileID: 184887721}
+--- !u!1 &1075345292
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1075345293}
+  - component: {fileID: 1075345294}
+  m_Layer: 0
+  m_Name: 'Sound: village_washing'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1075345293
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1075345292}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -14.404141, y: 52.821884, z: 72.6528}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 487304177}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1075345294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1075345292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: village_washing
+  when: 1
+  every: {x: 3, y: 9}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 1.0600001
 --- !u!1 &1075549756
 GameObject:
   m_ObjectHideFlags: 0
@@ -299097,6 +299139,60 @@ Transform:
   - {fileID: 80883921}
   m_Father: {fileID: 1508885541}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1133845143
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1133845144}
+  - component: {fileID: 1133845145}
+  m_Layer: 0
+  m_Name: 'Sound: mill_sail'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1133845144
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1133845143}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -15, y: 41.5, z: 192.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1419620758}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1133845145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1133845143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: mill_sail
+  when: 3
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 80194168}
+  armAt: 70
+  volume: 1
+  pitch: 1.04
 --- !u!1 &1133847961
 GameObject:
   m_ObjectHideFlags: 0
@@ -307345,6 +307441,60 @@ MonoBehaviour:
   m_EditorClassIdentifier: Rei::Rei.Glow
   color: {r: 1.5, g: 1.0588236, b: 0.40588236, a: 1.5}
   reach: 5.5
+--- !u!1 &1146610121
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1146610122}
+  - component: {fileID: 1146610123}
+  m_Layer: 0
+  m_Name: 'Sound: village_washing'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1146610122
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1146610121}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.32191086, y: 62.098713, z: 14.6550045}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 487304177}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1146610123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1146610121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: village_washing
+  when: 1
+  every: {x: 3, y: 9}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 0.99
 --- !u!43 &1146947056
 Mesh:
   m_ObjectHideFlags: 0
@@ -310905,60 +311055,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1 &1158131496
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1158131497}
-  - component: {fileID: 1158131498}
-  m_Layer: 0
-  m_Name: 'Sound: gorge_flags'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1158131497
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1158131496}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -20.563831, y: 32.685436, z: 226.13986}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1419620758}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1158131498
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1158131496}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: gorge_flags
-  when: 0
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 1.08
 --- !u!1 &1158172403
 GameObject:
   m_ObjectHideFlags: 0
@@ -311765,60 +311861,6 @@ Transform:
   - {fileID: 246871493}
   m_Father: {fileID: 1028299034}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1162570668
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1162570669}
-  - component: {fileID: 1162570670}
-  m_Layer: 0
-  m_Name: 'Sound: cave_mushroom'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1162570669
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1162570668}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -26.2, y: 3.88, z: 372.6}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 925109179}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1162570670
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1162570668}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: cave_mushroom
-  when: 0
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 1.03
 --- !u!1 &1162591142
 GameObject:
   m_ObjectHideFlags: 0
@@ -313501,6 +313543,60 @@ Transform:
   - {fileID: 2111096257}
   m_Father: {fileID: 2015394948}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1172686791
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1172686792}
+  - component: {fileID: 1172686793}
+  m_Layer: 0
+  m_Name: 'Sound: lamp_flicker'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1172686792
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1172686791}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -6.6, y: 6.004445, z: 431.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 511298397}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1172686793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1172686791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: lamp_flicker
+  when: 4
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 700339185}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 0.93
 --- !u!1 &1173017131
 GameObject:
   m_ObjectHideFlags: 0
@@ -316615,60 +316711,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1186378456}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1186630534
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1186630535}
-  - component: {fileID: 1186630536}
-  m_Layer: 0
-  m_Name: 'Sound: cave_mushroom'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1186630535
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1186630534}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -20, y: -1.1199999, z: 364.2}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 925109179}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1186630536
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1186630534}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: cave_mushroom
-  when: 0
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 1.0600001
 --- !u!1 &1186700545
 GameObject:
   m_ObjectHideFlags: 0
@@ -344505,6 +344547,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1284537632}
   m_Mesh: {fileID: -1750644112641371116, guid: 9dc844d256ccb5d4ead51bfab88db1ba, type: 3}
+--- !u!1 &1284590007
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1284590008}
+  - component: {fileID: 1284590009}
+  m_Layer: 0
+  m_Name: 'Sound: village_shutter'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1284590008
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1284590007}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15.2, y: 54.985714, z: 29.4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 487304177}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1284590009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1284590007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: village_shutter
+  when: 1
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 1.03
 --- !u!43 &1284975386
 Mesh:
   m_ObjectHideFlags: 0
@@ -367993,60 +368089,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1382398565}
   m_Mesh: {fileID: 746684811}
---- !u!1 &1383991542
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1383991543}
-  - component: {fileID: 1383991544}
-  m_Layer: 0
-  m_Name: 'Sound: village_shutter'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1383991543
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1383991542}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 17.6, y: 54, z: 53.6}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 487304177}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1383991544
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1383991542}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: village_shutter
-  when: 1
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 0.93
 --- !u!1 &1384168648
 GameObject:
   m_ObjectHideFlags: 0
@@ -376549,13 +376591,13 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 796732295}
-  - {fileID: 1465865457}
-  - {fileID: 1437036484}
-  - {fileID: 1158131497}
-  - {fileID: 1705226019}
-  - {fileID: 52443997}
-  - {fileID: 993353908}
+  - {fileID: 1133845144}
+  - {fileID: 2025041771}
+  - {fileID: 1054341460}
+  - {fileID: 929837813}
+  - {fileID: 27744093}
+  - {fileID: 356152081}
+  - {fileID: 1997522854}
   m_Father: {fileID: 851724623}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1419669761
@@ -381099,60 +381141,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1436992322}
   m_Mesh: {fileID: -1545530308014089684, guid: a2eae281cdc31b6459e17c106aa33e91, type: 3}
---- !u!1 &1437036483
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1437036484}
-  - component: {fileID: 1437036485}
-  m_Layer: 0
-  m_Name: 'Sound: waterfall_far'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1437036484
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1437036483}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -42, y: 28, z: 262}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1419620758}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1437036485
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1437036483}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: waterfall_far
-  when: 0
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 1.01
 --- !u!43 &1437765986
 Mesh:
   m_ObjectHideFlags: 0
@@ -387028,60 +387016,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 726573128}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1465865456
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1465865457}
-  - component: {fileID: 1465865458}
-  m_Layer: 0
-  m_Name: 'Sound: mill_inside'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1465865457
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1465865456}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -15, y: 39, z: 200}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1419620758}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1465865458
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1465865456}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: mill_inside
-  when: 0
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 0.94
 --- !u!1 &1466311226
 GameObject:
   m_ObjectHideFlags: 0
@@ -387565,60 +387499,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1467626335}
   m_Mesh: {fileID: -4804491886891840966, guid: eaeeb54b1b961a44888a99ae15bd3036, type: 3}
---- !u!1 &1467727790
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1467727791}
-  - component: {fileID: 1467727792}
-  m_Layer: 0
-  m_Name: 'Sound: swing'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1467727791
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1467727790}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -19.5, y: 45.65, z: 148.4}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 992472467}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1467727792
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1467727790}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: swing
-  when: 2
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 0.97
 --- !u!1 &1468046818
 GameObject:
   m_ObjectHideFlags: 0
@@ -390889,60 +390769,6 @@ Transform:
   - {fileID: 2034174714}
   m_Father: {fileID: 1028299034}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1483885528
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1483885529}
-  - component: {fileID: 1483885530}
-  m_Layer: 0
-  m_Name: 'Sound: village_shutter'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1483885529
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1483885528}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 15.2, y: 54.985714, z: 29.4}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 487304177}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1483885530
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1483885528}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: village_shutter
-  when: 1
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 1.03
 --- !u!43 &1484286183
 Mesh:
   m_ObjectHideFlags: 0
@@ -413329,60 +413155,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1 &1559957167
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1559957168}
-  - component: {fileID: 1559957169}
-  m_Layer: 0
-  m_Name: 'Sound: village_washing'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1559957168
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1559957167}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -14.404141, y: 52.821884, z: 72.6528}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 487304177}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1559957169
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1559957167}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: village_washing
-  when: 1
-  every: {x: 3, y: 9}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 1.0600001
 --- !u!1 &1560490993
 GameObject:
   m_ObjectHideFlags: 0
@@ -450811,60 +450583,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1704804822}
   m_Mesh: {fileID: 307932397113619405, guid: a28556679b722164fb5a186ec4b5541c, type: 3}
---- !u!1 &1705226018
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1705226019}
-  - component: {fileID: 1705226020}
-  m_Layer: 0
-  m_Name: 'Sound: gorge_flags'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1705226019
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1705226018}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -30.374258, y: 29.885397, z: 249.19408}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1419620758}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1705226020
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1705226018}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: gorge_flags
-  when: 0
-  every: {x: 8, y: 25}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 0.98
 --- !u!1 &1705611083
 GameObject:
   m_ObjectHideFlags: 0
@@ -487120,6 +486838,60 @@ Transform:
   - {fileID: 552839504}
   m_Father: {fileID: 1028299034}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1847800773
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1847800774}
+  - component: {fileID: 1847800775}
+  m_Layer: 0
+  m_Name: 'Sound: cave_mushroom'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1847800774
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1847800773}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -4, y: 5.88, z: 372}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 925109179}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1847800775
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1847800773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: cave_mushroom
+  when: 0
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 0.96000004
 --- !u!1 &1848027359
 GameObject:
   m_ObjectHideFlags: 0
@@ -500469,6 +500241,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1904799682}
   m_Mesh: {fileID: 1926873562805703783, guid: 5ebd33bbb6f17684db1f371e2b871bec, type: 3}
+--- !u!1 &1904816151
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1904816152}
+  - component: {fileID: 1904816153}
+  m_Layer: 0
+  m_Name: 'Sound: village_shutter'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1904816152
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904816151}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 11, y: 50, z: 78}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 487304177}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1904816153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1904816151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: village_shutter
+  when: 1
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 1
 --- !u!1 &1904839843
 GameObject:
   m_ObjectHideFlags: 0
@@ -519154,46 +518980,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1987145650}
   m_Mesh: {fileID: -4374387922499511046, guid: 8357fc25981930f4cb1889f099030e0f, type: 3}
---- !u!1 &1987601921
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1987601922}
-  - component: {fileID: 1987601923}
-  m_Layer: 0
-  m_Name: Ears
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1987601922
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1987601921}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 259883590}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!81 &1987601923
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1987601921}
-  m_Enabled: 1
 --- !u!1 &1988305520
 GameObject:
   m_ObjectHideFlags: 0
@@ -520892,6 +520678,60 @@ MonoBehaviour:
     drag: 0.06
     wind: 0.3
     weight: 0.8
+--- !u!1 &1997522853
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1997522854}
+  - component: {fileID: 1997522855}
+  m_Layer: 0
+  m_Name: 'Sound: village_bell'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1997522854
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1997522853}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -10.7, y: 29.5, z: 269.4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1419620758}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1997522855
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1997522853}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: village_bell
+  when: 1
+  every: {x: 7, y: 16}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 0.95
 --- !u!1 &1997951642
 GameObject:
   m_ObjectHideFlags: 0
@@ -527977,6 +527817,60 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &2018381336
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2018381337}
+  - component: {fileID: 2018381338}
+  m_Layer: 0
+  m_Name: 'Sound: cave_mushroom'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2018381337
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2018381336}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -20, y: -1.1199999, z: 364.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 925109179}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2018381338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2018381336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: cave_mushroom
+  when: 0
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 1.0600001
 --- !u!1 &2018399252
 GameObject:
   m_ObjectHideFlags: 0
@@ -529632,6 +529526,114 @@ Transform:
   - {fileID: 248614502}
   m_Father: {fileID: 641503934}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2024401158
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2024401159}
+  - component: {fileID: 2024401160}
+  m_Layer: 0
+  m_Name: 'Sound: village_washing'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2024401159
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2024401158}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 16.986155, y: 52.224247, z: 79.99423}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 487304177}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2024401160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2024401158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: village_washing
+  when: 1
+  every: {x: 3, y: 9}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 0.96000004
+--- !u!1 &2025041770
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2025041771}
+  - component: {fileID: 2025041772}
+  m_Layer: 0
+  m_Name: 'Sound: mill_inside'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2025041771
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2025041770}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -15, y: 39, z: 200}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1419620758}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2025041772
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2025041770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: mill_inside
+  when: 0
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 0.94
 --- !u!1 &2025194430
 GameObject:
   m_ObjectHideFlags: 0
@@ -554043,60 +554045,6 @@ Transform:
   - {fileID: 1742019717}
   m_Father: {fileID: 1002950544}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2120254590
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2120254591}
-  - component: {fileID: 2120254592}
-  m_Layer: 0
-  m_Name: 'Sound: village_washing'
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2120254591
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2120254590}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.32191086, y: 62.098713, z: 14.6550045}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 487304177}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2120254592
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2120254590}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Rei::Rei.SoundSpot
-  voices: {fileID: 259883589}
-  sound: village_washing
-  when: 1
-  every: {x: 3, y: 9}
-  swing: 3
-  lamp: {fileID: 0}
-  wheel: {fileID: 0}
-  armAt: 0
-  volume: 1
-  pitch: 0.99
 --- !u!1 &2120343239
 GameObject:
   m_ObjectHideFlags: 0
@@ -559494,6 +559442,60 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2141697824}
   m_Mesh: {fileID: 41236923}
+--- !u!1 &2142845060
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2142845061}
+  - component: {fileID: 2142845062}
+  m_Layer: 0
+  m_Name: 'Sound: cave_mushroom'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2142845061
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2142845060}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -14.9, y: 20.98, z: 340}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 925109179}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2142845062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2142845060}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90205332b43c25f489168498ce9729fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Rei::Rei.SoundSpot
+  voices: {fileID: 903601671}
+  sound: cave_mushroom
+  when: 0
+  every: {x: 8, y: 25}
+  swing: 3
+  lamp: {fileID: 0}
+  wheel: {fileID: 0}
+  armAt: 0
+  volume: 1
+  pitch: 1.02
 --- !u!1 &2143399400
 GameObject:
   m_ObjectHideFlags: 0
@@ -560844,4 +560846,4 @@ SceneRoots:
   - {fileID: 832510684}
   - {fileID: 427130472}
   - {fileID: 739811724}
-  - {fileID: 259883590}
+  - {fileID: 903601672}

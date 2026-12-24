@@ -29,6 +29,7 @@ namespace Rei
         [SerializeField] LostNight lostNight;
         [SerializeField] Transform bus;
         [Tooltip("In the order in which they go dark.")] [SerializeField] Transform[] houses;
+        [SerializeField] OldBridge[] bridges;
         [Tooltip("What sounds like wood under a foot, and what in the village sounds like stone. Everything else there is earth.")] [SerializeField] Collider[] wood, stone;
 
         readonly HashSet<Collider> planks = new HashSet<Collider>(), slabs = new HashSet<Collider>();
@@ -67,6 +68,8 @@ namespace Rei
             Gate.Opens += OnGateOpens;
             heroLook.Stepped += OnFoot;
             heroLook.Landed += OnLanded;
+            heroLook.ShookOff += OnShookOff;
+            foreach (OldBridge bridge in bridges) bridge.Creaked += OnCreak;
             hero.Teleported += OnPutBack;
             lostNight.LastWindowDied += OnLastWindow;
             Screens.Touched += OnTouched;
@@ -90,6 +93,8 @@ namespace Rei
             Gate.Opens -= OnGateOpens;
             heroLook.Stepped -= OnFoot;
             heroLook.Landed -= OnLanded;
+            heroLook.ShookOff -= OnShookOff;
+            foreach (OldBridge bridge in bridges) bridge.Creaked -= OnCreak;
             hero.Teleported -= OnPutBack;
             lostNight.LastWindowDied -= OnLastWindow;
             Screens.Touched -= OnTouched;
@@ -186,7 +191,18 @@ namespace Rei
         {
             if (Hiding.IsGrassAt(at)) return; // the grass is louder
             voices.Play("step_" + Ground(at), Mathf.Lerp(0.55f, 1f, strength));
+            if (IsInRain) voices.Play("step_wet", Mathf.Lerp(0.5f, 1f, strength)); // cloth on wet ground
         }
+
+        static readonly int Inside = Shader.PropertyToID("_ReiInside");
+
+        // Under the open sky everything is wet. In the mountain the ground is dry.
+        static bool IsInRain => Shader.GetGlobalFloat(Inside) < 0.5f;
+
+        void OnShookOff(Vector3 at) { if (flow.Now == GameFlow.State.Playing) voices.Play("scarf"); }
+
+        // The old rope bridge gives under a foot.
+        void OnCreak(Vector3 at, float strength) => voices.PlayAt("bridge_creak", at, Mathf.Lerp(0.6f, 1f, strength));
 
         string Ground(Vector3 feet)
         {
@@ -197,14 +213,17 @@ namespace Rei
 
         void OnLanded(Vector3 at, float strength, bool onBelly)
         {
-            if (flow.Now == GameFlow.State.Playing) voices.Play("land", Mathf.Lerp(0.45f, 1f, strength));
+            if (flow.Now != GameFlow.State.Playing) return;
+            voices.Play("land", Mathf.Lerp(0.45f, 1f, strength));
+            if (strength > 0.25f) voices.Play("key", Mathf.Lerp(0.5f, 1f, strength), 1f, 0.05f); // the brass key on its ribbon lands a moment later
+            if (IsInRain) voices.Play("step_wet", 1f);
         }
 
         void Hero()
         {
             bool mayMove = flow.Now == GameFlow.State.Playing || flow.Now == GameFlow.State.Opening;
             Vector3 speed = hero.Velocity;
-            if (mayMove && wasGrounded && !hero.IsGrounded && speed.y > 1f) voices.Play("jump");
+            if (mayMove && wasGrounded && !hero.IsGrounded && speed.y > 1f) { voices.Play("jump"); voices.Play("scarf", 0.7f); }
             wasGrounded = hero.IsGrounded;
 
             bool glides = mayMove && hero.IsGliding;

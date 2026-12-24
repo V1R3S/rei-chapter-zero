@@ -1060,3 +1060,103 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 6a95a4602cb109f4cb25617f074d9dc6, type: 3}
     gains:
     - 0.19054608
+  - name: rain_open
+    group: 1
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 16
+    clips:
+    - {fileID: 8300000, guid: 9f25cf80009909444a4d78647e893dc6, type: 3}
+    gains:
+    - 0.2818383
+  - name: rain_roof
+    group: 1
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 12
+    clips:
+    - {fileID: 8300000, guid: 51c215b057851db47946e7ae81107094, type: 3}
+    gains:
+    - 0.22387213
+  - name: step_wet
+    group: 2
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 1
+    waits: 0
+    seconds: 0.16
+    clips:
+    - {fileID: 8300000, guid: a5caee99793b54a40bacb90afc0f63c5, type: 3}
+    - {fileID: 8300000, guid: 247fa2cae88731f4ab8415602dcc115f, type: 3}
+    - {fileID: 8300000, guid: 68923b9d6e37f984189e9f6428330286, type: 3}
+    - {fileID: 8300000, guid: e0decf89e8b5eea4793d6b37fcde70ed, type: 3}
+    - {fileID: 8300000, guid: 9bf5cd9c5355906428c56cf661c4c974, type: 3}
+    gains:
+    - 0.056234132
+    - 0.056234132
+    - 0.056234132
+    - 0.056234132
+    - 0.056234132
+  - name: key
+    group: 2
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 1
+    waits: 0
+    seconds: 0.32
+    clips:
+    - {fileID: 8300000, guid: 1462bfa2bf335a14f985980be1dcfd08, type: 3}
+    - {fileID: 8300000, guid: 2eb03a4cf309e974cb58eed6490eac06, type: 3}
+    - {fileID: 8300000, guid: ad4c7f85492ac9f45b4431a2c90c1dd9, type: 3}
+    gains:
+    - 0.031622775
+    - 0.031622775
+    - 0.031622775
+  - name: scarf
+    group: 2
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 1
+    waits: 0
+    seconds: 0.3
+    clips:
+    - {fileID: 8300000, guid: fc53cfb42e8ca6f4daf94838d6b578b9, type: 3}
+    - {fileID: 8300000, guid: de466d63964e21f41ae442197b3d756f, type: 3}
+    - {fileID: 8300000, guid: 3351a3a33e4aff2418d16555cc554f03, type: 3}
+    gains:
+    - 0.031622775
+    - 0.031622775
+    - 0.031622775
+  - name: bridge_creak
+    group: 6
+    loops: 0
+    inSpace: 1
+    far: 22
+    full: 0
+    varies: 1
+    waits: 0
+    seconds: 1.1
+    clips:
+    - {fileID: 8300000, guid: 8413e1a1424aa3448893ead0f24a5861, type: 3}
+    - {fileID: 8300000, guid: 59ef67f291185004091ee65b39b1434f, type: 3}
+    - {fileID: 8300000, guid: 7e3aabc087231554fbb76e8d3b985132, type: 3}
+    - {fileID: 8300000, guid: c263fda64e121fa48b3b7e12a50dee90, type: 3}
+    gains:
+    - 0.11220185
+    - 0.11220185
+    - 0.11220185
+    - 0.11220185
