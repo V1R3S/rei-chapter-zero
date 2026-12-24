@@ -90,6 +90,7 @@ Material:
     - _Fog: 1
     - _GlossinessSource: 0
     - _GlowPower: 1.25
+    - _Gone: 0
     - _Painted: 0
     - _PatternSize: 4
     - _PatternStrength: 0.3

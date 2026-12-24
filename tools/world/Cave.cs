@@ -8,7 +8,7 @@ public static partial class Map
 
     public static readonly P[] CaveWay =
     {
-        new P(-20f, 326.6f), new P(-20f, 332.2f), new P(-20.6f, 338.2f, 0, 'j'), new P(-27.5f, 342f), new P(-27.5f, 352.4f), new P(-12.6f, 352.4f), new P(-12.4f, 362f), new P(-10f, 366.7f), new P(-8.5f, 373f, 0, 'j'), new P(-9.3f, 374f), new P(-13.5f, 379.2f, 0, 'j'), new P(-14.5f, 378.8f), new P(-20f, 376.6f, 0, 'j'), new P(-20.6f, 377.6f), new P(-23.6f, 382.8f, 0, 'j'),
+        new P(-20f, 326.6f), new P(-20f, 332.2f), new P(-20.6f, 338.2f, 0, 'j'), new P(-27.5f, 342f), new P(-27.5f, 352.4f), new P(-12.6f, 352.4f), new P(-12.4f, 362f), new P(-10f, 366.7f), new P(-8.5f, 373f, 0, 'j'), new P(-9.3f, 374f), new P(-13.5f, 379.2f, 0, 'j'), new P(-14.5f, 378.8f), new P(-20f, 376.6f, 0, 'j'), new P(-20.6f, 377.2f), new P(-22.8f, 383f, 0, 'j'),
         new P(-25f, 385f), new P(-25f, 397.4f), new P(-15.4f, 397.5f), new P(-9.8f, 397f), new P(-6f, 398.4f), new P(-2.5f, 400.8f), new P(-2.5f, 411f)
     };
     // The small pillar: one throw less, and no time for a look back
@@ -104,13 +104,13 @@ public static partial class Map
     static void CaveMouth()
     {
         var m = T("Mouth", blocks); var a = T("Rock walls", T("Mouth", art)); GameObject Rk(string n, float x0, float x1, float y0, float y1, float z0 = 314f, float z1 = 325f, string mat = "Grey_Rock", int layer = Cover) => B(n, m, x0, x1, y0, y1, z0, z1, mat, layer);
-        Hide(Rk("Cliff left of the mouth", -60f, -22.5f, -30f, 36f)); Hide(Rk("Cliff right of the mouth", -17.5f, 26f, -30f, 36f)); Hide(Rk("Cliff over the mouth", -22.5f, -17.5f, 25f, 36f)); Rk("Floor of the mouth", -22.5f, -17.5f, 17f, 20f, 314f, 325f, "Grey_Low", Ground); Rk("Cliff under the mouth", -22.5f, -17.5f, -30f, 17f);
+        Hide(Rk("Cliff left of the mouth", -60f, -22.5f, -30f, 36f)); Hide(Rk("Cliff right of the mouth", -17.5f, -12.5f, -30f, 36f)); Hide(Rk("Cliff in the notch", -12.5f, 0.5f, -30f, 28.4f)); Hide(Rk("Cliff right of the notch", 0.5f, 26f, -30f, 36f)); /* through the notch the light still reaches the last jump */ Hide(Rk("Cliff over the mouth", -22.5f, -17.5f, 25f, 36f)); Rk("Floor of the mouth", -22.5f, -17.5f, 17f, 20f, 314f, 325f, "Grey_Low", Ground); Rk("Cliff under the mouth", -22.5f, -17.5f, -30f, 17f);
         Unseen("Top of the tongue", m, new Vector3(-20f, 19.3f, 309.3f), new Vector3(6f, 1.4f, 9.4f), Ground); Put("Cave_Mouth", a, new Vector3(-20f, 20f, 314f)); // the mountain has lips, teeth and a tongue
         // Inside it is dark, also when you look in from outside
         foreach (float x in new[] { -22.46f, -17.54f }) B("Dark wall of the mouth", a, x - 0.05f, x + 0.05f, 19.9f, 25f, 315f, 325f, "Grey_Giant", NoCollider); B("Dark ceiling of the mouth", a, -22.5f, -17.5f, 24.92f, 25.02f, 315f, 325f, "Grey_Giant", NoCollider); B("Dark floor of the mouth", a, -22.5f, -17.5f, 19.96f, 20.03f, 317f, 325f, "Grey_Cave", NoCollider);
-        int n = 7410; foreach (var (x, w, y0, y1, out_) in new[] { (-29f, 14f, -30f, 38f, 0f), (-41f, 17f, -30f, 43f, 6f), (-55f, 20f, -30f, 50f, 4f), (-11f, 12f, -30f, 34f, 0f), (-3.5f, 11f, -30f, 40f, 2f), (5f, 13f, -30f, 40f, 5f), (15f, 18f, -30f, 38.5f, 3f), (28f, 18f, -30f, 33f, 0f), (-20f, 16f, 27f, 42f, -4f), (-70f, 22f, -30f, 42f, 0f) }) Crag("Cliff", a, x, 317f - out_ * 0.5f, w, 12f + out_, y0, y1, 0.66f, n++, "Grey_Rock", NoCollider);
+        int n = 7410; foreach (var (x, w, y0, y1, out_) in new[] { (-29f, 14f, -30f, 38f, 0f), (-41f, 17f, -30f, 43f, 6f), (-55f, 20f, -30f, 50f, 4f), (-13.4f, 8f, -30f, 34f, 0f), (-8.4f, 9f, -30f, 28.6f, 1f), (-2.6f, 9f, -30f, 27.4f, 0f), (5f, 13f, -30f, 40f, 5f), (15f, 18f, -30f, 38.5f, 3f), (28f, 18f, -30f, 33f, 0f), (-20f, 16f, 27f, 42f, -4f), (-70f, 22f, -30f, 42f, 0f) }) Crag("Cliff", a, x, 317f - out_ * 0.5f, w, 12f + out_, y0, y1, 0.66f, n++, "Grey_Cliff", NoCollider);
         // The mountain above: high on the left, and lower and lower to the giant, with gaps where you see the sky
-        foreach (var (x, z, w, y0, y1, lean) in new[] { (-72f, 326f, 26f, 30f, 72f, 0.24f), (-58f, 322f, 17f, 38f, 60f, 0.3f), (-49f, 324f, 15f, 34f, 71f, 0.2f), (-39f, 321f, 13f, 34f, 55f, 0.34f), (-31f, 323f, 14f, 30f, 63f, 0.22f), (-22.5f, 320f, 11f, 34f, 51f, 0.38f), (-14f, 321f, 13f, 30f, 47f, 0.3f), (-5f, 320f, 9f, 34f, 45f, 0.36f), (4f, 321f, 12f, 32f, 43.5f, 0.38f), (15f, 321f, 13f, 32f, 41.5f, 0.38f), (27f, 322f, 15f, 24f, 40f, 0.3f), (39f, 324f, 18f, 14f, 35f, 0.3f) }) Crag("Top of the cliff", a, x, z, w, w * 0.8f, y0, y1, lean, n++, "Grey_Rock", NoCollider);
+        foreach (var (x, z, w, y0, y1, lean) in new[] { (-72f, 326f, 26f, 30f, 72f, 0.24f), (-58f, 322f, 17f, 38f, 60f, 0.3f), (-49f, 324f, 15f, 34f, 71f, 0.2f), (-39f, 321f, 13f, 34f, 55f, 0.34f), (-31f, 323f, 14f, 30f, 63f, 0.22f), (-22.5f, 320f, 11f, 34f, 51f, 0.38f), (-15.4f, 321f, 8f, 26f, 45f, 0.3f), (5.4f, 321f, 11f, 28f, 46f, 0.34f), (15f, 321f, 13f, 32f, 41.5f, 0.38f), (27f, 322f, 15f, 24f, 40f, 0.3f), (39f, 324f, 18f, 14f, 35f, 0.3f) }) Crag("Top of the cliff", a, x, z, w, w * 0.8f, y0, y1, lean, n++, "Grey_Cliff", NoCollider);
         Sign("Sign at the mouth", -18f, 20f, 311.4f, -20f);
         // The throat: roots that found a way in, stones that fell, and the first small light of the cave
         foreach (var (x, y, z, w, h, s) in new[] { (-22.5f, 19.6f, 316.4f, 1.5f, 3.4f, 1), (-17.5f, 19.6f, 318.2f, 1.7f, 2.5f, 2), (-22.6f, 19.6f, 320.4f, 1.7f, 4.4f, 3), (-17.4f, 19.6f, 322.4f, 1.5f, 3.8f, 4) }) Crag("Rock in the throat", a, x, z, w, w * 1.3f, y, y + h, 0.6f, 7460 + s, "Grey_Cave", NoCollider);
@@ -157,8 +157,8 @@ public static partial class Map
     static void DeepHall()
     {
         var g = T("Ground", blocks); var a = T("Deep hall", art); B("Ledge into the deep hall", g, -17.5f, -5f, -8f, 12f, 362.5f, 367.5f, "Grey_Low", Ground); B("Ledge out of the deep hall", g, -27.5f, -20.6f, -8f, 12f, 381f, 385f, "Grey_Low", Ground); B("Bottom of the deep hall", g, -27.5f, -2.5f, -9f, -7.6f, 362.5f, 385f, "Grey_Giant", Ground); FallInto("Fall into the deep hall", -15f, 0f, 373.75f, 25f, 7f, 22.5f);
-        void Pillar(string n, float x, float z, float size, string model, float yaw) { Unseen(n, g, new Vector3(x, 10.7f, z), new Vector3(size, 2.6f, size), Ground); Put(model, a, new Vector3(x, 12f, z), yaw); }
-        Pillar("Broken pillar", -8.5f, 373f, 3.1f, "Pillar_a", 0f); Pillar("Broken pillar", -13.5f, 379.2f, 3f, "Pillar_b", 90f); Pillar("Broken pillar", -20f, 376.6f, 3f, "Pillar_c", 0f); Pillar("Small broken pillar", -16.7f, 372f, 1.8f, "Pillar_d", 0f);
+        void Pillar(string n, float x, float z, float size, string model, float yaw, float own = 1f) { Unseen(n, g, new Vector3(x, 10.7f, z), new Vector3(size, 2.6f, size), Ground); Put(model, a, new Vector3(x, 12f, z), Quaternion.Euler(0f, yaw, 0f), new Vector3(own, 1f, own)); }
+        Pillar("Broken pillar", -8.5f, 373f, 3.1f, "Pillar_a", 0f); Pillar("Broken pillar", -13.5f, 379.2f, 3f, "Pillar_b", 90f); Pillar("Broken pillar", -20f, 376.6f, 3f, "Pillar_c", 0f); Pillar("Small broken pillar", -16.7f, 372f, 2.3f, "Pillar_d", 0f, 2.3f / 1.8f);
         EdgeOfHole(a, -17.5f, -5f, 12f, 367.5f, 0f, 5); EdgeOfHole(a, -27.5f, -20.6f, 12f, 381f, 180f, 9);
         LitSign("Sign across the deep hall", -22f, 12f, 384.2f, 8f);
         // Their upper halves still hang from the ceiling

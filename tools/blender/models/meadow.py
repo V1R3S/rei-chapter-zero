@@ -560,7 +560,7 @@ VIEWS["Pond"] = [(30, 28), (-60, 20)]
 def Hay_Ball():
     """The roll that somebody pushed down here and never came back for. 2.4 m on every side, it has sunk a little."""
     m = Model("Hay_Ball", 51)
-    straw, dark = mix("hay", "wall2", 0.22), mix("hay", "wood2", 0.45)
+    straw, dark = mix("hay", "stitch", 0.55), mix("hay", "rust", 0.72)  # warm and dull like old straw, never orange
     n, half = 16, 1.17
     def rim(k, grow=1.0):
         a = k * 2 * math.pi / n + 0.2
@@ -596,10 +596,14 @@ def Hay_Ball():
             m.log((x + 0.03 * math.sin(k), y0, z0), (x + 0.03 * math.sin(k + 1), y1, z1), 0.035, "wood2", sides=4, bevel=0, vary=0.04)
     for x, z, w in ((-0.95, -1.18, -1), (0.2, -1.2, -1), (1.1, -0.9, -1), (-1.15, 0.6, 1), (0.7, 1.18, 1)):
         spikes(m, (x, 0.02, z), (m.r(-0.6, 0.6), 0.35, w * 0.8), 5, 0.30, straw, spread=0.6, thick=0.04)
-    for i in range(15):
-        k = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 1, 0, 15][i]
-        y, z = rim(k + 0.5, 0.99)
-        spikes(m, (m.r(-1.0, 1.0), y, z), (m.r(-0.8, 0.8), (y - 1.2) * 0.7 - 0.25, z * 0.7), 3, 0.24, straw if i % 3 else dark, spread=0.55, thick=0.045)
+    # nothing on it is straight: tufts stick out everywhere, most of them at both rims
+    for i in range(64):
+        a = i * 2.399
+        y, z = rim(a / (2 * math.pi) * n, 0.985)
+        if y < 0.12:
+            continue
+        x = (1 if i % 2 else -1) * (half - 0.05) if i % 3 else m.r(-0.9, 0.9)
+        spikes(m, (x, y, z), ((0.9 if x > 0 else -0.9) if i % 3 else m.r(-0.5, 0.5), (y - 1.2) * 0.8 - 0.30, z * 0.8), 4, m.r(0.22, 0.38), straw if i % 4 else dark, spread=0.6, thick=0.05)
     # his fork still sticks in it
     m.log((0.86, 2.02, -1.10), (1.02, 1.05, -1.42), 0.03, "wood2", sides=5, bevel=0)
     m.occlude(reach=0.8, rays=20, ground=0.0)
@@ -709,6 +713,24 @@ VIEWS["Broken_Fence"] = [(60, 14)]
 
 # ---------------------------------------------------------------- walls
 CHALK = mix("cloth", "wall", 0.45)
+
+
+def Warning_Board():
+    """The beekeeper wrote no words on it. A stone falls, and below it there is nothing. The front is +z."""
+    m = Model("Warning_Board", 133)
+    m.log((0, -0.3, -0.04), (0.05, 1.62, -0.02), 0.065, "wood", r1=0.055, sides=6, bevel=0.015, cut="wood2")
+    m.push((0.03, 1.24, 0.05), (0, 0, -6))
+    m.planks(-0.52, 0.52, -0.33, 0.33, 0.0, "wood2", 2, thick=0.06, gap=0.02, upright=False)
+    pale = mix("hay", "cloth", 0.5)
+    for x, y, w, h, turned in ((-0.29, 0.06, 0.38, 0.05, 0), (-0.10, -0.10, 0.05, 0.34, 0), (0.17, 0.12, 0.035, 0.12, 0), (0.17, -0.06, 0.035, 0.09, 0)):
+        m.box((x, y, 0.036), (w, h, 0.02), pale, rot=(0, 0, turned), bevel=0, crooked=0.006, vary=0)
+    m.rock((0.17, -0.20, 0.036), (0.17, 0.15, 0.03), pale, points=9, bevel=0)
+    m.pop()
+    m.occlude(reach=0.5, ground=0.0)
+    return m
+
+
+VIEWS["Warning_Board"] = [(200, 8)]
 
 
 def Broken_Wall():
@@ -1204,5 +1226,5 @@ VIEWS["Scarecrow_6"] = [(195, 6), (100, 6)]
 for n in ("Grass_a", "Grass_b", "Grass_c", "Grass_low"):
     VIEWS[n] = [(20, 25)]
 
-MODELS = [Grass_a, Grass_b, Grass_c, Grass_low, Empty_Stake, Straw, Scarecrow_1, Scarecrow_2, Scarecrow_3, Scarecrow_4, Scarecrow_5, Scarecrow_6,
+MODELS = [Grass_a, Grass_b, Grass_c, Grass_low, Empty_Stake, Straw, Warning_Board, Scarecrow_1, Scarecrow_2, Scarecrow_3, Scarecrow_4, Scarecrow_5, Scarecrow_6,
           Swing_Tree, Pond, Hay_Ball, Broken_Cart, Hive_a, Hive_b, Hive_c, Broken_Fence, Broken_Wall, Terrace_Wall_a, Terrace_Wall_b, Terrace_Wall_c, Mill, Mill_Shed, Mill_Sails, Mill_Inside]

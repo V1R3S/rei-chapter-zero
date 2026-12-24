@@ -59,7 +59,7 @@ public static partial class Map
             var root = T("Gate", place.transform); float mid = (g.x0 + g.x1) / 2f, wide = g.x1 - g.x0;
             Transform Door(string name, string model, float y, float z)
             {
-                var d = T(name, root, new Vector3(mid, y, z)); float tall = g.y1 + g.tall - y; var solid = Box("Door", d, new Vector3(0f, tall / 2f, 0f), new Vector3(wide, tall, 0.35f), stone ? "Grey_Cave" : "Grey_Wood", Cover); solid.isStatic = false; Hide(solid); Loose(Put(model, d, Vector3.zero)); return d;
+                var d = T(name, root, new Vector3(mid, y, z)); float tall = g.y1 + g.tall - y; var solid = Box("Door", d, new Vector3(0f, tall / 2f, 0f), new Vector3(wide, tall, 0.35f), stone ? "Grey_Cave" : "Grey_Wood", Cover); solid.isStatic = false; Hide(solid); Loose(Put(model, d, Vector3.zero)); Loose(Put(model, d, new Vector3(0f, 0f, 0.04f), 180f)); return d; // boards on both sides: you also look back at it
             }
             float Floor(float z) => Mathf.Lerp(g.y0, g.y1, (z - g.z0) / (g.z1 - g.z0)); string first = place.number == 5 ? "Mine_Door_a" : stone ? "Stone_Door" : place.number == 3 ? "Gate_Door_3" : "Gate_Door_2a", second = place.number == 5 ? "Mine_Door_b" : stone ? "Stone_Door" : place.number == 3 ? "Gate_Door_3" : "Gate_Door_2b"; var entry = Door("Door behind you", first, Floor(g.z0 + 0.35f), g.z0 + 0.35f); var exit = Door("Door in front of you", second, Floor(g.z1 - 0.75f), g.z1 - 0.75f);
             root.gameObject.layer = ZoneLayer; var zone = root.gameObject.AddComponent<BoxCollider>(); zone.isTrigger = true; zone.center = new Vector3(mid, (g.y0 + g.y1) / 2f + g.tall / 2f, g.z1 - 2.6f); zone.size = new Vector3(wide, g.tall + 2f, 1.6f);
@@ -101,17 +101,18 @@ public static partial class Map
     public static string LookPoints()
     {
         var light = GameObject.Find("World").transform.Find("Place_1_Village/Light");
-        MakeLooks(light, VillageLooks, 3.4f);
+        MakeLooks(light, VillageLooks, 3.4f, 2f);
         EditorSceneManager.MarkSceneDirty(light.gameObject.scene);
         return light.GetComponent<LightPath>().parts.Length + " parts";
     }
 
-    static void MakeLooks(Transform light, Looks[] all, float halfWidth)
+    // patience: times 0.5 s until you are caught. Village 1 s, high grass 0.9, gorge 0.8, road 0.6
+    static void MakeLooks(Transform light, Looks[] all, float halfWidth, float patience)
     {
         var old = light.Find("Look points"); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject);
         var root = T("Look points", light); Physics.SyncTransforms();
         var path = light.GetComponent<LightPath>(); if (!path) path = light.gameObject.AddComponent<LightPath>();
-        path.halfWidth = halfWidth; path.hidingPlaces = light.Find("Hiding places");
+        path.halfWidth = halfWidth; path.patience = patience; path.hidingPlaces = light.Find("Hiding places");
         path.parts = all.Select(l =>
         {
             var group = T(l.name, root);
@@ -165,7 +166,7 @@ public static partial class Map
         AssetDatabase.Refresh(); Materials(); MakeLight("Light_Lamp", "#d9cdf5"); LampGlass().sharedMaterial = Mat("Light_Lamp");
         MakeMat("Window_Dark", "#2c2160", 3, 3f, 0.1f);
         var hero = UnityEngine.Object.FindAnyObjectByType<HeroMove>(); var game = GameObject.Find("_Game"); var world = GameObject.Find("World").transform; var light = GameObject.Find("_Light").transform; var village = world.Find("Place_1_Village/Light");
-        MakeLooks(village, VillageLooks, 3.4f);
+        MakeLooks(village, VillageLooks, 3.4f, 2f);
         // The camera may stand 20 cm beside a wall. What is nearer than this is cut away, and you would look through the wall
         var follows = UnityEngine.Object.FindObjectsByType<CinemachineCamera>(FindObjectsInactive.Include).First(c => c.name == "Follow camera"); follows.Lens.NearClipPlane = 0.1f; EditorUtility.SetDirty(follows);
 
@@ -199,7 +200,7 @@ public static partial class Map
         string shine = Root + "Art/Materials/Light_Halo.mat"; var glow = AssetDatabase.LoadAssetAtPath<Material>(shine); if (!glow) { glow = new Material(Shader.Find("Rei/Halo") ?? throw new Exception("Shader Rei/Halo is missing")); AssetDatabase.CreateAsset(glow, shine); } var warm = Hex("#ffb02e"); warm.a = 0.85f; glow.SetColor("_BaseColor", warm); EditorUtility.SetDirty(glow);
         var shown = halo.GetComponent<MeshRenderer>(); shown.sharedMaterial = glow; shown.shadowCastingMode = ShadowCastingMode.Off; shown.receiveShadows = false; Loose(bus); var far = Get<FarBus>(bus.gameObject); Set(far, ("lit", Mat("Light_Window")), ("halo", shown)); var speed = new SerializedObject(flow); speed.FindProperty("busWindowTime").floatValue = 0.2f; speed.ApplyModifiedPropertiesWithoutUndo(); SetList(far, "windows", bus.GetComponentsInChildren<Renderer>().Where(r => r.name.StartsWith("Bus window") || r.name == "Open door" || r.name == "Lamp of the bus"));
         var last = T("Test: last metres", world.Find("Place_5_Road/Zones")); last.position = new Vector3(RoadX, RoadY(456f), 456f); Set(keys, ("lastMetres", last)); Set(screens, ("flow", flow), ("run", run), ("style", sheet)); Set(hints, ("flow", flow), ("hero", hero), ("follower", follower), ("input", actions)); Set(ending, ("run", run), ("veil", veil), ("follower", UnityEngine.Object.FindAnyObjectByType<Follower>(FindObjectsInactive.Include)));
-        if (!world.Find("Far/Stand-in 1")) FarVillage(world.Find("Far")); var farHouses = world.Find("Far/Stand-in 1"); var farther = Get<Houses>(farHouses.gameObject); Set(farther, ("run", run), ("dark", Mat("Window_Dark"))); SetList(farther, "houses", Enumerable.Range(1, 8).Select(i => (UnityEngine.Object)farHouses.Find("House " + i))); SetList(flow, "hutWindows", windows);
+        FarVillage(world.Find("Far")); var farHouses = world.Find("Far/Stand-in 1"); var farther = Get<Houses>(farHouses.gameObject); Set(farther, ("run", run), ("dark", Mat("Window_Dark"))); SetList(farther, "houses", Enumerable.Range(1, 8).Select(i => (UnityEngine.Object)farHouses.Find("House " + i))); SetList(flow, "hutWindows", windows);
         var places = MakePlaces(world); SetList(flow, "places", places); MakeGates(world, places, run, flow, hero); if (world.Find("Place_5_Road")) RoadRules(world.Find("Place_5_Road"), hero, brain, flow);
         Set(sounds, ("run", run), ("hero", hero), ("giantsLight", brain), ("searching", Clip("light_search")), ("suspicious", Clip("light_suspicious")), ("seen", Clip("light_seen")), ("lost", Clip("light_lost")), ("caught", Clip("caught")), ("houseDies", Clip("house_dies")), ("follower", follower), ("step", Clip("follower_step")), ("stands", Clip("follower_stands")), ("listener", Camera.main.transform), ("flow", flow), ("ending", ending), ("honk", Clip("bus_honk")), ("busDoor", Clip("bus_door")), ("engine", Clip("bus_engine")), ("guestSits", Clip("guest_sits")), ("gateFalls", Clip("gate_falls")), ("feather", Clip("feather")), ("grass", Clip("grass_rustle")), ("waitingBus", world.Find("Bus")));
 

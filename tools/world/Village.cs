@@ -378,6 +378,6 @@ public static partial class Map
             if (way[i].how == 'j') y = Height(way[i].x, way[i].z, y + 2.2f); else Walk2(new Vector3(way[i - 1].x, 0f, way[i - 1].z), new Vector3(way[i].x, 0f, way[i].z), ref y, ignore, "");
             if (way[i].hide > 0 && way[i].hide != GateMouth) T("Hide " + way[i].hide, hides, new Vector3(way[i].x, y, way[i].z));
         }
-        MakeLooks(lightGroup, VillageLooks, 3.4f);
+        MakeLooks(lightGroup, VillageLooks, 3.4f, 2f);
     }
 }

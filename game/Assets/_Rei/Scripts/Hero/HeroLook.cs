@@ -22,7 +22,8 @@ namespace Rei
         [Tooltip("How far the light is from the hero when it starts to duck, in metres from the edge of the light.")] [SerializeField] float lightIsClose = 7f;
         [Tooltip("From here on the hero trembles because of the follower.")] [SerializeField] float followerIsClose = 9f;
 
-        static readonly int HeroId = Shader.PropertyToID("_ReiHero");
+        static readonly int HeroId = Shader.PropertyToID("_ReiHero"), InGrassId = Shader.PropertyToID("_ReiInGrass");
+        const float GrassTime = 0.12f, LooksThrough = 4f; // seconds; metres towards the camera in which grass can stand in front of the hero
         const float Middle = 0.55f;     // metres above the feet: the point that must stay visible
         const float Lying = 84f;        // degrees from standing to the belly
         const float BellyDown = 0.24f;  // metres the middle of the body sinks when it lies
@@ -55,6 +56,19 @@ namespace Rei
 
         void OnDisable() => Shader.SetGlobalVector(HeroId, Vector4.zero);
 
+        float inGrass; // 0 to 1: how much of the hero shines through the grass
+
+        // Grass around the hero, or between it and the camera.
+        static bool BehindGrass(Vector3 middle)
+        {
+            Camera eye = Camera.main;
+            if (!eye) return false;
+            Vector3 way = (eye.transform.position - middle).normalized;
+            for (float far = 0f; far < LooksThrough; far += 1f)
+                if (Hiding.IsGrassAt(middle + way * far)) return true;
+            return false;
+        }
+
         void LateUpdate()
         {
             // World.shader makes things see-through that stand in front of this point.
@@ -62,6 +76,8 @@ namespace Rei
             Shader.SetGlobalVector(HeroId, new Vector4(middle.x, middle.y, middle.z, 1f));
             float time = Mathf.Min(Time.deltaTime, 0.05f);
             if (time <= 0f) return;
+            inGrass = Mathf.MoveTowards(inGrass, BehindGrass(middle) ? 1f : 0f, time / GrassTime);
+            Shader.SetGlobalFloat(InGrassId, inGrass);
 
             Vector3 speed = hero.enabled ? hero.Velocity : Vector3.zero;
             float flat = new Vector2(speed.x, speed.z).magnitude, run = Mathf.Clamp01(flat / hero.Settings.runSpeed);

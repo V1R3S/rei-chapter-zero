@@ -1,6 +1,6 @@
 # References
 
-What we take from the 35 games, 2 trailers and 1 soundtrack that Khaled collected. The pictures are only on his PC, in `art/references/`, and must never be committed. Nobody played the games for these notes: they come from pictures, store texts and player comments. "Test" is an idea from ChatGPT that is worth keeping.
+What we take from the 35 games, 2 trailers and 1 soundtrack that Khaled collected. The pictures are only on Khaled's PC, in `art/references/`, and must never be committed. Nobody played the games for these notes: they come from pictures, store texts and player comments. "Test" is an idea from ChatGPT that is worth keeping.
 
 ## House rules
 

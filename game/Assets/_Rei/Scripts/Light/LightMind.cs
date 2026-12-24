@@ -24,11 +24,13 @@ namespace Rei
     /// Decides where the giant's light looks. It has no body and no scene, so a test can run it.
     /// Fair by design: it never asks where the hero is. It only knows what it saw itself, and in which part of the
     /// place somebody is. When it has lost you, it searches where it saw you last and where you were running.
+    /// One exception: who stands in the open for seconds is noticed. It comes to look, slowly enough to run away from.
     /// </summary>
     public class LightMind
     {
         const float Arrived = 0.4f; // metres
         const float Running = 2f;   // metres per second. Slower than this it does not guess a direction
+        const float LooksHere = 0.8f; // seconds it looks at the place where it noticed something
         const float Steady = 0.5f;  // seconds. It never changes its mind faster, or it would flicker at the edge of the light
 
         readonly LightSettings settings;
@@ -57,6 +59,8 @@ namespace Rei
         int turnedAway;       // how often it had to look away
         float held, counter;  // seconds
         Vector3 speed, lastRun;
+        Vector3 noticed;
+        bool hasNoticed;
 
         public LightMind(LightSettings settings) => this.settings = settings;
 
@@ -88,6 +92,7 @@ namespace Rei
         {
             if (next == round) return;
             round = next;
+            hasNoticed = false;
             look = Help < 1f ? FarAway() : 0;
             held = 0f;
         }
@@ -147,8 +152,27 @@ namespace Rei
             }
         }
 
+        /// <summary>Something stands in the open there. The light comes to look, then it goes on with its round.</summary>
+        public void ComeAndLook(Vector3 point)
+        {
+            if (State != LightState.Search || hasNoticed) return;
+            noticed = point;
+            hasNoticed = true;
+            held = 0f;
+        }
+
         void Search(float time)
         {
+            if (hasNoticed)
+            {
+                Move(noticed, round.speed, time);
+                if ((Aim - noticed).sqrMagnitude > Arrived * Arrived) return;
+                held += time;
+                if (held < LooksHere) return;
+                held = 0f;
+                hasNoticed = false;
+                return;
+            }
             LookAt now = round.looks[look];
             Move(now.point, round.speed, time);
             if ((Aim - now.point).sqrMagnitude > Arrived * Arrived) return;
@@ -253,7 +277,7 @@ namespace Rei
             Go(LightState.Search);
         }
 
-        void Go(LightState next) { State = next; Since = 0f; }
+        void Go(LightState next) { State = next; Since = 0f; if (next != LightState.Search) hasNoticed = false; }
 
         void Move(Vector3 to, float fastest, float time) =>
             Aim = Vector3.SmoothDamp(Aim, to, ref speed, settings.softness, fastest * Help, time);

@@ -6,7 +6,8 @@ namespace Rei
     /// <summary>
     /// The thing that follows, in the scene. FollowerMind decides. This script asks if the hero looks at it: it is in the
     /// picture AND in front of the hero. The camera stands far behind the hero, so when it comes close you see it creep
-    /// into the picture from behind. It only stops when you turn around. This script also remembers the hero's way, and shows it. Each time it has walked it stands in another pose.
+    /// into the picture from behind. It only stops when you turn around. You never see it move, not even there: with every
+    /// step it is simply somewhere else, in another pose. This script also remembers the hero's way, and shows it.
     /// </summary>
     [DefaultExecutionOrder(200)] // after the camera has moved, so "seen" is what this picture shows
     public class Follower : MonoBehaviour
@@ -15,6 +16,7 @@ namespace Rei
         const float Head = 0.9f, Middle = 0.5f; // parts of its height
         const float Wide = 0.45f;               // metres from its middle to its side
         const float Above = 0.6f, Below = 6f;   // metres: here it looks for the ground under its feet
+        const float Hop = 1.9f;                 // metres it is nearer every time
         const float Taller = 0.035f;            // for every lost house. With one house left it is a quarter taller
 
         [SerializeField] HeroMove hero;
@@ -40,7 +42,6 @@ namespace Rei
 
         FollowerState last;
         int blocks;
-        float walked;
         bool isStatue, isLeft;
 
         void Awake()
@@ -114,8 +115,9 @@ namespace Rei
         {
             if (IsHeld || isStatue || Time.deltaTime <= 0f) return;
             if (hero.IsGrounded) Trail.Add(hero.transform.position);
-            bool inPicture = CanSee(Mind.Position);
-            IsSeen = inPicture && InFront(Mind.Position);
+            Vector3 at = look.gameObject.activeSelf ? transform.position : Mind.Position;
+            bool inPicture = CanSee(at);
+            IsSeen = inPicture && InFront(at);
             // It must never pop up in the picture, not even behind the hero.
             Mind.Step(Time.deltaTime, Mind.State == FollowerState.Hidden ? inPicture : IsSeen, hero.transform.position);
             Show();
@@ -159,16 +161,17 @@ namespace Rei
         void Show()
         {
             bool visible = Mind.State == FollowerState.Walks || Mind.State == FollowerState.Stands;
+            bool appears = visible && !look.gameObject.activeSelf;
             if (look.gameObject.activeSelf != visible) look.gameObject.SetActive(visible);
-            if (!visible || Mind.State == FollowerState.Stands) return; // while you look, not even the head moves
+            if (!visible || (Mind.State == FollowerState.Stands && !appears)) return; // while you look, not even the head moves
 
-            Vector3 before = transform.position, to = hero.transform.position - Mind.Position;
-            transform.position = OnGround(Mind.Position);
+            // Between two steps it stands like a doll that somebody puts down, again and again.
+            Vector3 place = OnGround(Mind.Position);
+            if (!appears && !Mind.Caught && Vector3.Distance(transform.position, place) < Hop) return;
+            transform.position = place;
+            Vector3 to = hero.transform.position - Mind.Position;
             to.y = 0f;
             if (to.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(to);
-            walked += Vector3.Distance(before, transform.position);
-            if (walked < settings.stepLength) return;
-            walked = 0f;
             Pose();
         }
     }

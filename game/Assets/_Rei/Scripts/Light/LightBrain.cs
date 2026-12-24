@@ -17,12 +17,14 @@ namespace Rei
         const float WidthTime = 0.12f, ColorTime = 0.08f; // seconds, about
         const float HeadTurn = 0.4f;
         const float FirstPatience = 5f; // times longer until it is sure, in the first seconds of a game
-        const float VillagePatience = 2f; // the same for the rest of the first place
+        const float Noticed = 4f; // seconds in the open until it comes to look
         const float PassesNear = 9f, LearnedAfter = 0.7f, FirstPart = 41f; // metres from the edge of the light, seconds, metres along the street
         const float LampWide = 0.42f; // width of the beam at the lamp, as a part of its width on the ground
         const float HazeAtLamp = 0.62f, HazeAtEnd = 0.22f; // how bright the beam is in the air
         const float HazeIndoors = 0.3f; // under a roof you look out into the beam, you are not in it
         const int Feelers = 6; // rays that ask where the beam ends
+        const float HazeAround = 0.4f; // when the camera is in the beam itself: you still see the place
+        const float HazeLost = 0.05f;  // when the lamp is behind a rock and the beam points at you: a loose disc on the rock says nothing
         const float RoofAt = 14f; // metres
         const float EndTime = 0.15f, RoofTime = 0.3f; // seconds
 
@@ -49,7 +51,7 @@ namespace Rei
         public float HalfWidth => path.halfWidth * width;
         public bool HasFollower { set => Mind.HasFollower = value; }
         /// <summary>The first place of a game: the light needs much longer to be sure, until the hero has let it pass once from the dark.</summary>
-        public bool IsNew { set { isNew = value; hiddenFor = 0f; Mind.Patience = value ? FirstPatience : 1f; if (value) Mind.StartFar(hero.transform.position); } }
+        public bool IsNew { set { isNew = value; hiddenFor = 0f; Mind.Patience = value ? FirstPatience : path.patience; if (value) Mind.StartFar(hero.transform.position); } }
         public bool NeedsHelp { set => Mind.Help = value ? settings.helpSpeed : 1f; }
 
         public event Action<LightState> Changed;
@@ -58,12 +60,12 @@ namespace Rei
         MaterialPropertyBlock block;
         bool looksAtOnePoint, isNew;
         float beamPower = 1f;
-        float hiddenFor;
+        float hiddenFor, inTheOpen;
         Vector3 chaseEdge, chaseEnd;
         float chaseSpeed;
         LightState last;
         int cover, solid;
-        float beamEnd, endSpeed, indoors, indoorsSpeed;
+        float beamEnd, endSpeed, indoors, indoorsSpeed, clear = 1f, clearSpeed;
         float width = 1f, widthSpeed, red, redSpeed, breath = 1f, breathSpeed;
 
         void Awake()
@@ -90,6 +92,8 @@ namespace Rei
             looksAtOnePoint = false;
             beamPower = 1f;
             Mind.Begin(path.At(hero.transform.position, false), path.HidingPlaces());
+            Mind.Patience = isNew ? FirstPatience : path.patience;
+            inTheOpen = 0f;
             if (isNew) Mind.StartFar(hero.transform.position);
         }
 
@@ -151,7 +155,10 @@ namespace Rei
             Vector3 feet = hero.transform.position;
             IsLit = State != LightState.Off && !IsBlind && LightSight.Sees(Lamp, Mind.Aim, HalfWidth, feet, cover) && !Hiding.InGrass(feet, hero.Velocity);
             if (isNew) Learn(feet);
-            if (!looksAtOnePoint && State != LightState.Off) Mind.GoTo(path.At(feet, CouldSee(feet)));
+            bool open = CouldSee(feet);
+            if (!looksAtOnePoint && State != LightState.Off) Mind.GoTo(path.At(feet, open));
+            inTheOpen = open && !isNew && !IsBlind && !looksAtOnePoint && State == LightState.Search ? inTheOpen + Time.deltaTime : 0f;
+            if (inTheOpen > Noticed) { inTheOpen = 0f; Mind.ComeAndLook(feet); }
             if (State == LightState.Chase) RunAfter();
             Mind.Step(Time.deltaTime, IsLit, feet, hero.Velocity);
             Show();
@@ -167,7 +174,7 @@ namespace Rei
             if (hiddenFor > LearnedAfter || feet.z > FirstPart)
             {
                 isNew = false;
-                Mind.Patience = VillagePatience;
+                Mind.Patience = path.patience;
             }
         }
 
@@ -236,12 +243,25 @@ namespace Rei
             indoors = Mathf.SmoothDamp(indoors, roof ? 1f : 0f, ref indoorsSpeed, RoofTime);
 
             float behind = far * LampWide / (1f - LampWide), side = HalfWidth / (far + behind), cos2 = 1f / (1f + side * side);
-            float strong = beamPower * Mathf.Lerp(1f, HazeIndoors, indoors);
             Vector3 tip = Lamp - way * behind;
+            clear = Mathf.SmoothDamp(clear, view ? Clear(view.transform.position, tip, way, side) : 1f, ref clearSpeed, RoofTime);
+            float strong = beamPower * Mathf.Lerp(1f, HazeIndoors, indoors) * clear;
             Shader.SetGlobalVector(HazeTip, new Vector4(tip.x, tip.y, tip.z, cos2));
             Shader.SetGlobalVector(HazeWay, new Vector4(way.x, way.y, way.z, side * 2f));
             Shader.SetGlobalVector(HazeRange, new Vector4(behind, behind + beamEnd, HazeAtLamp * strong, HazeAtEnd * strong));
             Shader.SetGlobalVector(HazeColor, new Vector4(linear.r, linear.g, linear.b, 1f));
+        }
+
+        // How strong the beam is for a camera that stands in it or looks into it.
+        float Clear(Vector3 from, Vector3 tip, Vector3 way, float side)
+        {
+            float along = Vector3.Dot(from - tip, way);
+            if (along <= 0f) return 1f;
+            float aside = (from - tip - way * along).magnitude / (along * side); // 1 is the skin of the beam
+            float inside = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.7f, 1.4f, aside));
+            bool lost = Physics.Linecast(from, Lamp, solid, QueryTriggerInteraction.Ignore);
+            float towards = lost ? 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(1.2f, 2.6f, aside)) : 0f;
+            return Mathf.Min(Mathf.Lerp(1f, HazeAround, inside), Mathf.Lerp(1f, HazeLost, towards));
         }
     }
 }

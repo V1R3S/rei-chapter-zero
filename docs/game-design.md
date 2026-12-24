@@ -8,7 +8,7 @@ Khaled decided: the village on top of the mountain, five connected places that a
 
 ## Khaled’s rules
 
-His own words from 2026-12-22. Every gate is judged against them. If a change breaks one of them, stop and tell him.
+Khaled's own words from 2026-12-22. Every gate is judged against them. If a change breaks one of them, stop and tell Khaled.
 
 | His rule | How the game keeps it | Tested at |
 |---|---|---|
@@ -31,8 +31,8 @@ His own words from 2026-12-22. Every gate is judged against them. If a change br
 ## Rules
 
 - **Goal:** get down the mountain and into the bus.
-- **The light in front:** half a second in it and you are caught.
-- **The thing behind:** it walks exactly where you walked. It stands still while you see it. If it touches you, you are caught.
+- **The light in front:** about a second in it and you are caught. In every place the time gets a little shorter: 1 s in the village, 0.6 s on the road. Whoever stands in the open for 4 s draws it closer.
+- **The thing behind:** it walks exactly where you walked. It stands still while you see it, and you never see it move: every time you look, it stands closer, in another pose. If it touches you, you are caught.
 - **Hiding helps only against the light.** While you hide, the other one comes closer. So nobody can wait for ever.
 - **Caught:** a round eye closes around you, a small sign shows who it was (the lamp or the torn rabbit), one house in the village goes dark, and within two seconds you are back at your last safe place.
 - **Eight houses are your score.** If all eight are dark, the night wins and the place you are in starts again with four lights.
@@ -99,7 +99,7 @@ Starting values. Tune them in the settings asset while playing, then correct the
 |---|---|---|
 | Hero | 1 m tall, 0.7 m wide | Houses are 5 to 6 m, the lamp is 36 m above the ground where the giant sits |
 | Run | 6 m/s, full speed after 0.12 s, stops in 0.08 s |  |
-| Throw: a jump with a direction | 8.5 m/s forward, 1.8 m high, lands after 6.2 m. In the air you steer only a fifth as well. Pulling back lands it after 3.8 m | You throw your whole body. It is a decision, not a hop |
+| Throw: a jump with a direction | 8.5 m/s forward, 1.8 m high, lands after 6.2 m. In the air you steer only a fifth as well. Pulling back lands it after 3.8 m | You throw your whole body. It is a decision, not a hop. After the landing you slide a little on your belly, but never into a hole deeper than 4 m |
 | Getting up | 0.35 s on the belly, slides 1.5 m. No jump until you stand. A press in that time is remembered | Without it, jumping would always beat running. Throw after throw is about 7.3 m/s, so good players get a little more speed |
 | Jump without a direction | Straight up, 1.8 m | For ledges |
 | Limits for building | Gaps up to 5 m are easy, 6 m is hard, from 7.5 m on impossible. Ledges up to 1.4 m are easy, from 2.3 m on impossible | Measured: 6.75 m and 2.1 m are the most |
@@ -107,9 +107,10 @@ Starting values. Tune them in the settings asset while playing, then correct the
 | Glide | Falls 1.6 m/s, flies 8 m/s | 5 m forward for every metre down |
 | Warm air | Columns with 2.5 m radius, lift you at 7 m/s | You need them in the gorge |
 | Light | A real cone, 3 to 4.5 m to each side. It falls flat, so the spot is about four times as long. Holds 0.3 to 0.8 s, then moves 12 to 18 m/s with a soft start and stop | It searches the part where you are |
-| Caught by the light | After 0.5 s in it. In the dark the counter empties twice as fast | In the first 0.2 s it is only suspicious: that is your warning. In the first part of the village both times are 5 times as long, until the light has once passed near you while you stood still in the dark. In the rest of the village they are twice as long. Only the ground under you counts: where it is dark you are safe, also when your ears look over the wall |
+| Caught by the light | Village 1 s, high grass 0.9 s, gorge 0.8 s, road 0.6 s. In the dark the counter empties twice as fast | The first 40% of that time it is only suspicious: that is your warning. In the first part of the village everything takes 2.5 s, until the light has once passed near you while you stood still in the dark. Only the ground under you counts: where it is dark you are safe, also when your ears look over the wall |
+| Standing in the open | After 4 s the light comes to look at that spot, then it goes on with its round | Nobody waits for ever in the middle of a path |
 | It has lost you | It looks where it saw you last, where you ran, and at two hiding places beside it. 2.5 s, with the follower 1.5 s | You can stay in the dark or double back |
-| Follower | 5 m/s, in the grass 3.75 m/s. Starts 15 m behind you, catches at 1.2 m | You can stand still for about 3 s |
+| Follower | 5 m/s, in the grass 3.75 m/s. Starts 15 m behind you, catches at 1.2 m. You see it only in steps of 1.9 m, each with a new pose | You can stand still for about 3 s |
 | Grass | Hides you when you are slower than 0.5 m/s. Islands of 5 to 7 m, 1.4 to 1.8 m high | Taller than you, so you see that it can hide you |
 | Clouds | 10 m wide, 6 m high, drift 5 to 6 m to each side at 2 to 3 m/s. They hide you inside and behind them | The gorge is also fair without a single cloud (measured) |
 | Wagons | 3 m long, 2.2 m high, roll at 4 m/s | Slower than you run, so you have to wait beside them |

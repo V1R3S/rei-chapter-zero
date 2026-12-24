@@ -71,8 +71,8 @@ You always go down and always forward, about 500 m. You never go back. When you 
 - **The fourth and fifth tower are not towers.** They are the fingers of a huge stone hand that sticks out of the mist. You land on its palm. So there was another giant once.
 - On the left a waterfall drops into the mist. You never hear it hit the ground.
 
-**How you hide:** in the clouds, while you fly. When the cloud drifts away, you are visible.
-**The fast way:** down low, close to the mist, through the fingers of the hand.
+**How you hide:** in the clouds, while you fly. When the cloud drifts away, you are visible. On the towers behind a rock, a bed sheet that somebody has stretched, the wall of the temple, a finger, a nail.
+**The fast way:** from the first tower straight to the temple, over the warm air and through a cloud, and then past the hand. Whoever flies there is in the open for longer.
 **Colors and ground:** deep blue, pale violet clouds, rock in clear layers like a cake.
 **Sound:** wide wind, flags, your ears in the air. This is the place for the most beautiful music.
 **The end:** the opposite wall of rock has a mouth with stone teeth. You land on its tongue and go in.

@@ -214,33 +214,58 @@ def ledge(m, at, wide, pines, turned=0.0):
     m.pop()
 
 
+def boulder(m, seed, at, size, rot=(0, 0, 0), cuts=8, deep=(0.70, 0.88), crack=None, soft=0.42, keep=(), flat=None):
+    """One of the big stones that the giant is made of, struck by a chisel, with worn light edges.
+    crack: (point, normal, gap) in parts of its half size. The stone is broken there, and you look into the dark.
+    flat: (point, normal) in metres from its middle: one more straight cut."""
+    b = chiseled(random.Random(seed), cuts, deep, keep)
+    half = Vector((size[0] / 2, size[1] / 2, size[2] / 2))
+    grow_to = lambda v: Vector((v.x * half.x, v.y * half.y, v.z * half.z))
+    pieces = [(b, Vector((0, 0, 0)))]
+    if crack:
+        point, normal, gap = Vector(crack[0]), Vector(crack[1]).normalized(), crack[2]
+        other = b.copy()
+        cut(b, point, normal)
+        cut(other, point, -normal)
+        pieces = [(b, -normal * gap / 2), (other, normal * gap / 2)]
+    m.push(at, rot)
+    for piece, off in pieces:
+        if flat:
+            cut(piece, Vector((flat[0][0] / half.x, flat[0][1] / half.y, flat[0][2] / half.z)), Vector(flat[1]))
+        pts = tidy([grow_to(v.co) + off for v in piece.verts], min(size) * 0.07)
+        m.hull(pts, GIANT, bevel=soft * 0.8, light=0.26, vary=0.04, facevary=0.05, tone=moonlit)
+        piece.free()
+    if crack:  # the dark inside
+        m.box((0, 0, 0), (size[0] * 0.72, size[1] * 0.72, size[2] * 0.72), DEEP, bevel=0, crooked=0, vary=0, facevary=0)
+    m.pop()
+
+
 def Giant():
-    """A mountain that has sat down: few round masses, heavy arms, big hands on its knees, the head sunk in between the shoulders."""
+    """A mountain that has sat down: cut boulders with worn edges, heavy arms, big hands on its knees, one round lamp for a head."""
     m = Model("Giant", 21)
-    road = lambda p: np.maximum(np.abs(p[..., 0]) - 4.3, p[..., 1] - 56.2)  # the bus drives through here: below zero nothing may be
-    free = lambda far: lambda p: np.maximum(far(p), -road(p))
-    least = lambda *shapes: lambda p: np.minimum.reduce([f(p) for f in shapes])
-    body = free(clay(6.0, egg((0, 65.5, 17), (15.5, 9.5, 13)), egg((0, 76.5, 14.5), (18.0, 12.5, 14.0)), egg((0.8, 82.0, 26.5), (20.0, 15.0, 13.0)),
-                     egg((-16.4, 82.4, 18.5), (10.2, 9.0, 11.0)), egg((16.6, 83.2, 19), (10.2, 9.2, 11.0)), egg((-13.4, 55, 19), (9.0, 11, 13)), egg((13.4, 55, 19), (9.0, 11, 13))))
-    legs = [free(clay(5.0, egg((s * 15.8, 55.5, -1.5), (11.0, 13.5, 11.4)), egg((s * 15.4, 62.5, -3.0), (9.8, 8.2, 9.6)), limb((s * 14.6, 61.5, 2, 8.4), (s * 12, 61, 16, 8.8)))) for s in (-1, 1)]
-    knead(m, body, (-32, 43, -4), (32, 99, 42), 1.1, 1580, moonlit, lumps=0.9, inside=least(*legs))
-    for s, leg in zip((-1, 1), legs):
-        knead(m, leg, (s * 15 - 15, 41, -16), (s * 15 + 15, 74, 26), 1.1, 700, moonlit, lumps=1.0, inside=body)
-        toes = least(*[egg((s * x, y, z), (r, r, r * 1.2)) for x, y, z, r in ((8.6, 49.0, -16.2, 3.3), (13.4, 48.7, -17.6, 2.9), (17.9, 48.4, -17.0, 2.6), (21.8, 48.1, -15.0, 2.3))])
-        foot = lambda p, toes=toes, s=s: grow(egg((s * 15.0, 49.4, -8.6), (9.6, 7.0, 9.2))(p), toes(p), 1.0)
-        knead(m, foot, (s * 15 - 12, 41, -23), (s * 15 + 12, 58, 2), 0.7, 600, moonlit, lumps=0.35, inside=leg)
-        # the arm hangs from the shoulder over the elbow to the knee. Right hand flat, left hand a little curled
-        arm = clay(4.0, limb((s * 20.0, 81.5, 17.5, 7.6), (s * 22.4, 70.0, 11.5, 6.8), (s * 18.6, 72.8, 0.5, 5.4)))
-        palm = egg((s * 15.6, 72.0 if s > 0 else 72.9, -4.8), (8.6, 4.4, 7.2))
-        fingers = []
-        for i, (x, long, out) in enumerate(((8.7, 0.84, 0.2), (13.2, 1.0, -0.8), (17.7, 0.95, -0.7), (22.0, 0.76, 0.8))):
-            x, spread = s * x, s * (i - 1.4) * 0.35
-            if s > 0:
-                fingers.append(limb((x, 72.6, -8.6 + out, 2.35), (x + spread * 0.5, 69.2, -12.6 + out, 2.4), (x + spread, 69.2 - 7.8 * long, -13.7 + out, 2.15)))
-            else:
-                fingers.append(limb((x, 73.6, -8.6 + out, 2.4), (x + spread * 0.5, 72.2, -13.6 + out, 2.5), (x + spread, 72.2 - 6.0 * long, -15.0 + out, 2.3), (x + spread, 72.2 - 7.6 * long, -13.0 + out, 2.1)))
-        hand = lambda p, a=arm, b=palm, c=least(*fingers): grow(grow(a(p), b(p), 3.5), c(p), 1.2)
-        knead(m, hand, (s * 18 - 14, 56, -20), (s * 18 + 14, 92, 27), 0.62, 1200, moonlit, lumps=0.3, inside=least(body, leg))
+    # The bus drives through here at the end: between the legs, up to 4.3 m to each side and 56.2 m high, there may be nothing
+    boulder(m, 1, (0, 65.5, 18), (31, 17.5, 25), (4, 5, 0), 7, keep=((1, -1),))
+    boulder(m, 2, (0.6, 79.0, 15.5), (35, 21, 26), (-7, -3, 2), 8, (0.68, 0.84), crack=((0.20, 0, 0), (0.92, 0.34, 0.1), 0.95))
+    boulder(m, 3, (1.0, 84.0, 28.0), (38, 19, 21), (9, 4, -3), 8)
+    for s in (-1, 1):
+        k = 0 if s < 0 else 40  # the two sides are not the same stones
+        boulder(m, 10 + k, (s * 14.6, 57.0, 20), (18, 21, 25), (0, s * 6, 0), 6, keep=((0, -s),))  # hips
+        boulder(m, 11 + k, (s * 15.4, 63.4, 5.5), (16.5, 13.5, 24), (6, s * -5, s * 3), 8)  # thigh
+        boulder(m, 12 + k, (s * 16.4, 55.6, -3.6), (16.5, 24, 16.5), (-5, s * 4, s * -2), 9, crack=((0.05, -0.1, 0), (0.80, s * 0.55 if s > 0 else 0.9, 0.0), 0.8) if s > 0 else None)  # shin and knee
+        boulder(m, 13 + k, (s * 16.2, 47.2, -8.2), (19, 10.5, 21), (9, s * 3, 0), 7, (0.66, 0.82))  # foot
+        for i, (x, w, z, tall) in enumerate(((8.9, 4.9, -18.6, 7.2), (13.7, 4.3, -20.0, 6.7), (18.1, 4.0, -19.7, 6.2), (22.2, 3.7, -18.0, 5.7))):
+            boulder(m, 20 + i + k, (s * x, 42.4 + tall / 2, z), (w, tall, 7.4), (4, s * (i - 1.5) * -5, 0), 7, (0.74, 0.88), soft=0.36)
+        boulder(m, 14 + k, (s * 20.6, 85.0, 18.5), (20, 16, 21), (0, s * 12, s * -17), 9, (0.66, 0.84))  # shoulder
+        boulder(m, 15 + k, (s * 26.0, 76.6, 13.5), (13.5, 17, 15), (-14, 0, s * 9), 8, (0.68, 0.86))  # upper arm
+        boulder(m, 16 + k, (s * 23.2, 71.6, 3.8), (13.5, 12, 17), (8, s * -32, s * 5), 8, (0.68, 0.86))  # lower arm
+        # The hands lie on the knees. The right one is flat, the left one holds on
+        boulder(m, 17 + k, (s * 16.6, 72.4, -7.6), (17.5, 8.4, 13.5), (17, s * -8, s * -3), 7, (0.72, 0.88), keep=((1, -1),))
+        for i, (x, long, w) in enumerate(((10.9, 9.6, 4.7), (16.0, 10.8, 4.9), (21.0, 9.4, 4.5))):
+            lean = (-6 if s > 0 else 9) + i * 2
+            boulder(m, 30 + i + k, (s * x, 70.4 - long / 2 + 1.6, -14.6 + 0.5 * i + (0.6 if s < 0 else 0)), (w, long, 5.0), (lean, s * (i - 1) * -5, s * (i - 1) * 3), 7, (0.76, 0.90), soft=0.36)
+        boulder(m, 34 + k, (s * 7.6, 69.6, -8.2), (4.6, 7.8, 6.4), (-12, s * 12, s * 16), 7, (0.74, 0.88), soft=0.36)  # thumb
+    # The collar in which the head turns
+    m.lathe((-1.9, 87.6, 11.5), [(8.4, -4.0), (10.2, -3.4), (10.6, 0.0), (10.0, 0.9), (8.2, 1.0), (7.6, 0.0)], mix(GIANT, GIANT2, 0.35), sides=22, bevel=0, smooth=False, vary=0)
     # What it sits on: a heap of rock that goes down into the clouds. On the road it is under the ground
     for i, (x, y, z, w, h, d, yaw) in enumerate(((-15, 38.4, -7, 27, 15, 29, 6), (16, 38.2, -6, 25, 15.4, 31, -8), (0.5, 33.5, 4, 24, 15, 30, 12), (-14, 39, 21, 24, 13.6, 22, -14), (14, 39, 22, 25, 13.4, 21, 9), (-29, 33.5, 5, 17, 14, 24, 20), (29.5, 34, 3, 18, 14, 22, -18))):
         b = chiseled(random.Random(400 + i), 7, (0.62, 0.86))
@@ -249,27 +274,41 @@ def Giant():
         b.free()
         m.pop()
     # Grass and trees have come while it sat still. Nobody knows for how long
-    for x, z, wide, pines, turned in ((18.6, 15.0, 5.4, ((0.35, 0.1, 5.4), (-0.4, -0.25, 4.2), (0.1, 0.55, 3.4)), 0), (-21.0, 14.0, 4.4, ((-0.2, 0.0, 5.2), (0.45, -0.3, 3.4)), 40)):
+    for x, z, wide, pines, turned in ((21.6, 17.0, 5.4, ((0.35, 0.1, 5.4), (-0.4, -0.25, 4.2), (0.1, 0.55, 3.4)), 0), (-23.0, 16.0, 4.4, ((-0.2, 0.0, 5.2), (0.45, -0.3, 3.4)), 40)):
         p = m.skin((x, 120, z), (0, -1, 0), 90.0)[0]
         ledge(m, (p[0], p[1] - 0.2, p[2]), wide, pines, turned)
     p = m.skin((70, 58.0, -4.5), (-1, 0, 0), 90.0)[0]
     ledge(m, (p[0] - 1.6, p[1], p[2]), 4.6, ((0.35, -0.2, 5.2), (0.45, 0.45, 3.2)))
-    # few cracks, but big ones
-    crack_line(m, [(-3.0, 79.0, -40), (-1.4, 77.0, -40), (-2.8, 74.6, -40), (0.2, 72.2, -40), (-0.4, 70.2, -40), (2.4, 67.0, -40)], (0, 0, 1), 0.60, lift=0.12)
-    crack_line(m, [(-23.0, 62.6, -40), (-20.8, 60.6, -40), (-21.6, 59.0, -40), (-18.2, 57.6, -40)], (0, 0, 1), 0.55, lift=0.12)
 
     # Between its legs it is only dark. The bus drives through here: the ending switches this part off
     m.part("Belly", (0, 0, 0))
     m.box((0, 51.2, 14.5), (9.4, 11.4, 2.0), DEEP, bevel=0, crooked=0, vary=0)
 
-    # ---- the head: one round dome with one round eye. It turns around the point where the light comes from
+    # ---- the head: a round stone with one round eye. It turns around the point where the light comes from
     m.part("Head", (-2, 96, 0))
-    dome = clay(6.0, egg((-1.8, 95.4, 11.8), (11.4, 11.6, 11.0)), egg((-1.7, 86.0, 13.0), (12.6, 11.0, 11.8)))
-    dome = lambda p, d=dome, brow=egg((-2, 96, 5.6), (8.6, 8.6, 5.4)): grow(d(p), brow(p), 3.0)
-    hole = lambda p: np.maximum(np.hypot(p[..., 0] + 2, p[..., 1] - 96) - 4.6, p[..., 2] - 2.6)
-    knead(m, lambda p: np.maximum(dome(p), -hole(p)), (-18, 72, -2), (15, 109, 28), 0.8, 1200, moonlit, lumps=0.5)
-    m.lathe((-2, 96, 0), [(6.5, -2.6), (6.7, -1.3), (6.3, -0.3), (5.6, 0.25), (4.8, 0.35), (4.1, 0.0), (3.76, -0.6), (3.72, -2.0)], mix(GIANT, GIANT2, 0.75), sides=24, rot=(-90, 0, 0), smooth=True, vary=0, tone=lambda p, n: DEEP if p.z > 1.9 else None)
-    crack_line(m, [(2.4, 104.2, -40), (4.0, 103.0, -40), (3.7, 101.9, -40), (5.7, 100.6, -40), (5.4, 99.3, -40), (6.9, 97.0, -40)], (0, 0, 1), 0.44, lift=0.16)
+    rnd, pts = random.Random(77), []
+    for ring, (up, wide, n, turned) in enumerate(((0.97, 0.30, 5, 0.3), (0.62, 0.80, 8, 0.0), (0.08, 1.02, 9, 0.35), (-0.50, 0.87, 8, 0.1), (-0.93, 0.44, 6, 0.5))):
+        for i in range(n):
+            a = 2 * math.pi * (i + turned) / n + rnd.uniform(-0.10, 0.10)
+            r = wide * rnd.uniform(0.96, 1.03)
+            pts.append(Vector((math.cos(a) * r * 12.4, (up + rnd.uniform(-0.03, 0.03)) * 12.6, math.sin(a) * r * 12.4)))
+    whole = bmesh.new()
+    for p in pts:
+        whole.verts.new(p)
+    bmesh.ops.convex_hull(whole, input=whole.verts)
+    bmesh.ops.delete(whole, geom=[v for v in whole.verts if not v.link_faces], context="VERTS")
+    middle = Vector((-2, 96.3, 11.0))
+    cut(whole, Vector((0, 0, 2.2 - middle.z)), Vector((0, 0, -1)))  # the flat side with the eye
+    for side in (1, -1):  # broken once, a long time ago
+        half, way = whole.copy(), Vector((0.86, -0.50, 0.10)).normalized() * side
+        cut(half, Vector((3.4, 5.6, 0)), way)
+        m.push(tuple(middle - way * 0.30), (0, 0, 0))
+        m.hull(tidy([v.co for v in half.verts], 1.0), GIANT, bevel=0.34, light=0.26, vary=0.0, facevary=0.05, tone=moonlit)
+        m.pop()
+        half.free()
+    whole.free()
+    m.ball(tuple(middle), (10.4, 10.6, 8.2), DEEP, detail=2, vary=0)
+    m.lathe((-2, 96, 0), [(8.0, -2.6), (8.1, -0.2), (7.5, 0.5), (5.9, 0.9), (5.0, 0.7), (4.2, 0.1), (3.76, -0.6), (3.72, -2.0)], mix(GIANT, GIANT2, 0.75), sides=28, rot=(-90, 0, 0), smooth=True, vary=0, tone=lambda p, n: DEEP if p.z > 1.9 else None)
     # The head turns: a shadow of the shoulders painted on it would turn with it, so it only gets its own
     face_part = m.parts["Head"]
     clean, every = face_part["bm"].copy(), m.parts

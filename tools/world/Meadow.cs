@@ -34,9 +34,9 @@ public static partial class Map
         var scene = EditorSceneManager.GetActiveScene(); if (scene.path != ScenePath) return "Open " + ScenePath + " first";
         Materials(); mats.Clear(); meshes.Clear(); var world = GameObject.Find("World").transform;
         foreach (string p in new[] { "Blocks", "Art" }) { var o = world.Find("Place_1_Village/" + p + "/Village gate"); if (o) UnityEngine.Object.DestroyImmediate(o.gameObject); } foreach (Transform s in world.Find("Place_1_Village").GetComponentsInChildren<Transform>().Where(t => t.name == "Bus sign over the gate" || t.name.StartsWith("Timetable,")).ToArray()) UnityEngine.Object.DestroyImmediate(s.gameObject);
-        Group(world, "Place_2_Grass"); VillageGate(); Terraces(); GrassIslands(); Scarecrows(); SwingTree(); LowerTerraces(); FallInto("Fall beside the terraces", -16f, 14f, 156f, 130f, 10f, 100f);
+        Group(world, "Place_2_Grass"); VillageGate(); Terraces(); GrassIslands(); Scarecrows(); SwingTree(); LowerTerraces(); FallInto("Fall beside the terraces", -16f, 14f, 156f, 130f, 10f, 100f); FallsBeside();
         var hides = T("Hiding places", lightGroup); Physics.SyncTransforms(); foreach (var p in GrassWay.Where(p => p.hide > 0)) T("Hide " + p.hide, hides, new Vector3(p.x, Height(p.x, p.z, 47.5f), p.z));
-        MakeLooks(lightGroup, GrassLooks, 4.5f);
+        MakeLooks(lightGroup, GrassLooks, 4.5f, 1.8f);
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
         return $"grass built: {blocks.GetComponentsInChildren<Collider>().Length} colliders, {place.GetComponentsInChildren<MeshRenderer>().Length} things, {place.GetComponentsInChildren<MeshFilter>().Sum(m => m.sharedMesh.triangles.Length / 3)} triangles";
     }
@@ -49,7 +49,7 @@ public static partial class Map
         var g = T("Ground", blocks); var a = T("Terraces", art);
         for (int i = 0; i < 6; i++)
         {
-            float y = 45.5f - i * 2f, z0 = Edges[i], z1 = Edges[i + 1], left = i == 5 ? -17.4f : -30f; B("Terrace " + (i + 1), g, left, 0f, y - 6f, y, z0, i == 5 ? 188.6f : z1, "Grey_Ground", Ground); if (i == 5) { B("Terrace 6, beside the ramp", g, -10f, 0f, y - 6f, y, 188.6f, z1, "Grey_Ground", Ground); Ramp("Ramp to the mill", g, left, -10f, 188.6f, y, z1, 33.5f, 4f, "Grey_Ground", Ground); }
+            float y = 45.5f - i * 2f, z0 = Edges[i], z1 = Edges[i + 1], left = i == 5 ? -17.4f : -30f; B("Terrace " + (i + 1), g, left, 0f, y - 6f, y, z0, i == 5 ? 188.75f : z1, "Grey_Ground", Ground); if (i == 5) { B("Terrace 6, beside the ramp", g, -10f, 0f, y - 6f, y, 188.6f, z1, "Grey_Ground", Ground); Ramp("Ramp to the mill", g, left, -10f, 188.6f, y, z1, 33.5f, 4f, "Grey_Ground", Ground); }
             if (i < 5) for (int k = 0; k < 3; k++) Put("Terrace_Wall_" + WallPieces[i][k], a, new Vector3(-30f + k * 10f, y, z1));
             else for (int k = 0; k < 3; k++) Put("Terrace_Wall_" + "acb"[k], a, new Vector3(-10f, y - k * 2.1f, z1 - k * 0.03f)); // the last one is as high as three: you see it from the gorge
         }
@@ -83,7 +83,7 @@ public static partial class Map
             foreach (int i in m.triangles) tris.Add(first + i);
         }
         var all = new Mesh { name = name, indexFormat = points.Count > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16 }; all.SetVertices(points); all.SetNormals(normals); all.SetColors(colors); all.SetTriangles(tris, 0); all.RecalculateBounds();
-        var go = Show(all, name, on, foot, Quaternion.identity, NoCollider, Mat("Paint_Wind")); go.isStatic = false; return go;
+        var go = Show(all, name, on, foot, Quaternion.identity, NoCollider, Mat("Paint_Grass")); go.isStatic = false; return go;
     }
     static Plant Grass(string model, float x, float z, System.Random rnd, float size, float shade = 1f, Vector3 lean = default) => new Plant { model = model, at = new Vector3(x, -0.03f, z), rot = Quaternion.FromToRotation(Vector3.up, (Vector3.up + lean).normalized) * Quaternion.Euler(0f, R(rnd, 0f, 360f), 0f), size = size, shade = shade };
 
@@ -147,11 +147,20 @@ public static partial class Map
     // A part of a model that a script turns or swings. Road.cs uses it too.
     static TScript Loose<TScript>(Transform part) where TScript : Component => Loose(part).gameObject.AddComponent<TScript>();
 
+    // It goes away as one thing when it stands in front of the hero. See WholeFade.cs
+    static Transform Whole(Transform tree) { Loose(tree).gameObject.AddComponent<WholeFade>(); foreach (var r in tree.GetComponentsInChildren<MeshRenderer>()) r.sharedMaterial = Mat("Paint_Whole"); return tree; }
+
     // One tree in the middle, and a swing that moves although nobody sits on it
     static void SwingTree()
     {
         const float X = -22f, Z = 148.4f; float y = Step(Z); Hide(Cyl("Trunk of the tree", T("Tree with the swing", blocks), new Vector3(X, y + 2.3f, Z), 0.62f, 4.8f, 8, "Grey_Wood", Cover));
-        var tree = Put("Swing_Tree", art, new Vector3(X, y, Z)); Loose<Sway>(tree.Find("Swing"));
+        var tree = Put("Swing_Tree", art, new Vector3(X, y, Z)); Whole(tree); Loose<Sway>(tree.Find("Swing"));
+    }
+
+    // One zone for every terrace, right below its edge: the picture closes before you see where the rocks end.
+    static void FallsBeside()
+    {
+        for (float from = 112f; from < 206f;) { float to = from + 0.5f; while (to < 206f && Mathf.Abs(Step(to) - Step(from + 0.25f)) < 0.3f) to += 0.5f; float top = Step(from + 0.25f) - 4.5f; FallInto("Fall beside " + (int)from, -16f, top - 5f, (from + to) / 2f, 130f, 10f, to - from); from = to; }
     }
 
     static void LowerTerraces()
@@ -168,5 +177,7 @@ public static partial class Map
         foreach (var (x, z, yaw) in new[] { (-5.4f, 123.2f, 30f), (-5.9f, 125f, 70f), (-3.1f, 127.2f, 15f), (-2.7f, 130.4f, 200f), (-3.4f, 133.4f, 340f) }) { var straw = Put("Straw", art, new Vector3(x, Step(z), z), yaw); }
         // The left half of the last terrace has slid into the gorge
         var r = T("Rock walls", art); foreach (var (x, z, w, top, s) in new[] { (-20.4f, 181f, 8f, 30.6f, 1), (-25f, 186f, 11f, 27f, 2), (-20f, 189f, 8f, 28.6f, 3), (-29f, 181.4f, 9f, 31f, 4) }) Crag("Slipped ground", r, x, z, w, w, -28f, top, 0.8f, 2240 + s, "Grey_Mountain", NoCollider); foreach (float z in new[] { 179.6f, 182.4f, 185.4f, 188.6f, 191.4f }) Box("Broken edge", art, new Vector3(-17.2f, 35.2f, z), new Vector3(1.1f, 0.8f, 1.9f), "Grey_Low", NoCollider, Quaternion.Euler(0f, z * 37f % 30f - 15f, -12f)); Put("Broken_Fence", art, new Vector3(-17.5f, 35.5f, 184.4f));
+        // Whoever goes straight down here has nothing under the feet. The beekeeper has put up a fence, and a board with a warning.
+        Fence(-29.6f, 177.3f, -22.6f, 177.3f, Step(177f), Step(177f)); Put("Broken_Fence", art, new Vector3(-20.4f, Step(177f), 177.4f), 90f); Put("Warning_Board", art, new Vector3(-22f, Step(176.6f), 176.7f), 176f);
     }
 }

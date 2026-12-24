@@ -50,13 +50,14 @@ Checked in commit 65cd725.
 ## How the look is made
 
 1. **Blocks.** `tools/world/` places invisible boxes. They carry you and hide you. All measured ways and shadows are true for them.
-2. **Models.** `tools/blender/models/*.py` builds every model from code, and `tools/blender/build.py` exports it to `Art/Models` with a picture of each one in `builds/check/models/`. `Put("Well", art, ...)` in `tools/world/` sets it on its block. The colors sit on the corners of the mesh, so all models share the material `Paint` (`Paint_Wind` bends, `Paint_Ground` never becomes see-through, `Paint_Giant` stays dark in the distance).
+2. **Models.** `tools/blender/models/*.py` builds every model from code, and `tools/blender/build.py` exports it to `Art/Models` with a picture of each one in `builds/check/models/`. `Put("Well", art, ...)` in `tools/world/` sets it on its block. The colors sit on the corners of the mesh, so all models share the material `Paint` (`Paint_Wind` bends, `Paint_Ground` and `Paint_Solid` never become see-through, `Paint_Grass` opens only right at the camera, `Paint_Whole` goes away as one thing, `Paint_Giant` stays dark in the distance).
 3. **Crafted meshes.** What must fit a block exactly is computed from it: `Craft.cs` makes stone walls, cobbles, asphalt, cliffs and the grass that hangs over an edge, `CaveRock.cs` the walls and ceilings of the cave. They are saved in `Art/Craft/` (`MeshShelf.cs`, binary files).
 4. **Colors.** `Paints.cs` is the only place with material colors. They come from `art/palette.json`, the reasons are in `docs/art-bible.md`.
 5. **Night.** `Night.cs` sets sky, moon, fog, vignette and bloom, and bakes `GroundShade.exr`: the soft dark under things. Tone mapping is off, because it would change the chosen colors.
 6. **Shaders.** `World.shader` for everything, `Sky.shader`, `Water.shader` for river, waterfall and pond, `Cloud.shader` for the clouds of the gorge, `Mist.shader` for the sea of mist, `Beam.shader` for the warm air, `Shadow.shader` for the dark spot under the hero, `Speck.shader` for dust, sparks and smoke.
 7. **The giant's beam** is not an object. `Haze.hlsl` computes for every pixel how much of the lit air lies between the camera and what you see there. So the beam never cuts through a wall with a hard edge. `LightBrain.ShowBeam()` tells it where the lamp is and where the beam ends (six feeler rays). A new shader that should lie behind the beam needs the line with `Haze(...)`.
-8. **See-through.** `World.shader` cuts a fine pattern of holes into what stands between the camera and the hero. `CameraRig` decides: over a house, through it (`mayLookThrough` in the row of that place), or closer. Under a roof (`Roof.cs`: market hall, tree house) nothing is cut: the camera ducks to 2.1 m and looks out from below. The code of the holes is `SeeThrough.hlsl`, `Water.shader` uses it too.
+8. **See-through.** `World.shader` cuts a fine pattern of holes into what stands between the camera and the hero. `CameraRig` decides: over a house, through it (`mayLookThrough` in the row of that place), or closer. Under a roof (`Roof.cs`: market hall, tree house) nothing is cut: the camera ducks to 2.1 m and looks out from below. The code of the holes is `SeeThrough.hlsl`, `Water.shader` uses it too. A tree that stands alone fades as a whole (`WholeFade.cs`, `Map.Whole()`), because a crown without a trunk looks broken.
+9. **The hero in the grass.** `Through.shader` draws the hero a second time, only where grass stands in front of it (`HeroLook` tells it how much). So you always know where you are, and you still see that you are hidden.
 
 `Map.Look("name", "x,z,height; ...", "yaw,yaw", "Village")` takes pictures through the camera of the game without playing. The last word is `Village`, `Grass`, `Gorge`, `Cave` or `Road`. `Map.At(x, z)` says what is at a spot. `tools/sheet.py` puts many pictures on one page.
 
@@ -131,9 +132,9 @@ Only the place you are in and the next one are active. A `Gate` switches them, m
 | State | Where it looks | Color | Changes when |
 |---|---|---|---|
 | Opening | At the empty hut, whose window dies after 1.6 s. It sees nobody | Pale green | After 3 s |
-| Search | From point to point in the part of the place where the hero is | Pale green, a soft hum | The hero is in the cone, the ray reaches the ground under its feet (so dark ground is always safe), and no grass or cloud hides it → Suspicious |
-| Suspicious | Stops. If the hero is gone, it comes back to the place where it saw something | Pale green, narrower, it trembles. Two notes | 0.2 s of light → Seen (times `Patience`: 5 in the first 41 m of the village, until it has passed near a hidden hero, then 2 until the gate, see `LightBrain`). 0.8 s of nothing → Search |
-| Seen | Follows the hero at 5 m/s | Red, a rising tone | 0.5 s of light → Caught. Dark → Lost, but not before 0.5 s |
+| Search | From point to point in the part of the place where the hero is | Pale green, a soft hum | The hero is in the cone, the ray reaches the ground under its feet (so dark ground is always safe), and no grass or cloud hides it → Suspicious. It also comes to a spot where somebody has stood in the open for 4 s, and looks there for 0.8 s (`LightMind.ComeAndLook`) |
+| Suspicious | Stops. If the hero is gone, it comes back to the place where it saw something | Pale green, narrower, it trembles. Two notes | 0.2 s of light → Seen, times `Patience`. It is 5 in the first 41 m of the village, until the light has passed near a hidden hero. After that every place has its own (`LightPath.patience`): village 2, high grass 1.8, gorge 1.6, road 1.2. 0.8 s of nothing → Search |
+| Seen | Follows the hero at 5 m/s | Red, a rising tone | 0.5 s of light in all, times `Patience` → Caught. Dark → Lost, but not before 0.5 s |
 | Lost | The last place, then 6 m on in the direction the hero ran, then up to two hiding places near it | The red breathes and fades. A falling tone | Light → Seen. After 2.5 s, or 1.5 s where something follows the hero → Search |
 | Away (after a catch) | The next look point, two ahead or more, that is at least 22 m from the catch. It cannot see anybody | Pale green | After 1.5 s → Search |
 | Last sprint | Starts 12 m behind the hero at z 464 and comes along the road at 5.8 m/s | Red | The hero is in the bus |
@@ -141,14 +142,14 @@ Only the place you are in and the next one are active. A `Gate` switches them, m
 
 The light turns to the next part of a place only while the hero is hidden (`LightPath.At`). The light never asks where the hero is. It knows the part of the place somebody is in, and what it saw itself. No state lasts less than half a second, so nothing flickers. `LightMind` decides and has no scene, so its promises are Edit Mode tests. `LightBrain` shows it. The visible cone, the shadow and the rule are the same cone.
 
-`Map.Fair()` in `tools/world/` plays every open stretch against this light and says how long you wait. `Map.Careful("safe")` does it for a player who watches. `Map.Tune()` moves the look points until it is fair and prints them for the builder. Choose the place first: `Map.In(3) + Map.Fair("gorge")`. The names of the ways: safe, fast, forest, grass, gorge, air, cave, road, wagons.
+`Map.Fair()` in `tools/world/` plays every open stretch against this light and says how long you wait. `Map.Careful("safe")` does it for a player who watches. `Map.Tune()` moves the look points until it is fair and prints them for the builder. Choose the place first: `Map.In(3) + Map.Fair("gorge")`. Clouds and turning sails do not count there: nobody can rely on them. `Map.Tune("gorge", 900, 2.2f, 0.3f, 4f, "air")` also looks after a second way. The names of the ways: safe, fast, forest, grass, gorge, air, cave, road, wagons.
 
 ## The follower, state by state
 
 | State | What it does | Changes when |
 |---|---|---|
 | Off | Is not there | The place says so |
-| Walks | 5 m/s along the trail, turned to the hero, steps you can hear | It is seen → Stands. Nearer than 1.2 m → Caught |
+| Walks | 5 m/s along the trail, turned to the hero, steps you can hear. What you see moves only in hops of 1.9 m, each with a new pose, so nobody ever sees it walk (`Follower.Hop`) | It is seen → Stands. Nearer than 1.2 m → Caught |
 | Stands | Does not move at all, not even its head. Silence | It is not seen any more → Walks |
 | Caught | Goes back to 15 m behind the hero on the trail, 1.5 s of silence | After 1.5 s → Walks |
 

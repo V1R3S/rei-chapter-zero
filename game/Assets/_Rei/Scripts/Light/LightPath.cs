@@ -25,6 +25,7 @@ namespace Rei
         }
 
         [Tooltip("Metres to each side that the light reaches.")] public float halfWidth = 4f;
+        [Tooltip("Times longer than in the settings until you are caught. The further you are in the game, the less time you have.")] public float patience = 1f;
         public Part[] parts;
         [Tooltip("The light looks here when it has lost somebody near them.")] public Transform hidingPlaces;
 

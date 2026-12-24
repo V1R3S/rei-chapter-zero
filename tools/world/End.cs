@@ -9,7 +9,8 @@ public static partial class Map
         var old = far.Find("Stand-in 1"); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject); var root = T("Stand-in 1", far); var rock = T("Rock", root); var rnd = new System.Random(8);
         void Step(float x0, float x1, float y, float z0, float z1) => B("Terrace", rock, x0, x1, 40f, y, z0, z1, "Grey_Mountain", NoCollider);
         Step(-42, 26, 61, 62, 92); Step(-44, 24, 69, 38, 64); Step(-46, 20, 77.5f, 14, 40); Step(-46, 12, 87, -12, 16);
-        for (int i = 0; i < 9; i++) Crag("Edge of the terrace", rock, -44f + i * 8.4f, 92f - i % 2 * 2f, 13f, 9f, 34f, 59f + R(rnd, -2f, 1.4f), 0.6f, 6200 + i, "Grey_Mountain", NoCollider);
+        // The rock under the lowest houses: from the high grass you look up at it. Nine pieces, no two of one height
+        foreach (var (x, z, w, d, top, taper) in new[] { (-42f, 90f, 15f, 12f, 60f, 0.6f), (-33f, 92f, 12f, 10f, 56f, 0.5f), (-25f, 91f, 13f, 13f, 59.6f, 0.7f), (-16f, 93f, 14f, 10f, 53f, 0.36f), (-7f, 91.5f, 12f, 12f, 60f, 0.66f), (1.5f, 94f, 11f, 9f, 50f, 0.3f), (7f, 91f, 13f, 12f, 58.6f, 0.62f), (15.5f, 93.5f, 12f, 11f, 54.6f, 0.34f), (23f, 90f, 13f, 14f, 60f, 0.56f) }) Crag("Edge of the terrace", rock, x, z, w, d, 30f, top, taper, 6200 + (int)(x + 50f), "Grey_Mountain", NoCollider);
         void Home(int number, string shape, float x, float y, float z, float w, float tall, float yaw)
         {
             var h = T(number > 0 ? "House " + number : "Dark house", root, new Vector3(x, y, z), Quaternion.Euler(0f, yaw, 0f)); var body = number > 0 ? T("Walls of house " + number, root, h.position, h.rotation) : h;
@@ -42,7 +43,7 @@ public static partial class Map
     public static string End()
     {
         var scene = EditorSceneManager.GetActiveScene(); if (scene.path != ScenePath) return "Open " + ScenePath + " first"; Materials(); mats.Clear(); meshes.Clear(); MakeMat("Grey_Follower", "#2c2160", 3, 3f, 0.12f, false, null, 0f, 0f, false); MakeLight("Light_Eyes", "#d9cdf5");
-        var world = GameObject.Find("World").transform; FarVillage(world.Find("Far")); var old = world.Find("Ending"); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject);
+        var world = GameObject.Find("World").transform; var old = world.Find("Ending"); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject);
         var root = T("Ending", world); var stage = T("Stage", root); var ending = root.gameObject.AddComponent<Ending>();
         var points = T("Way of the bus", stage); var way = WayOut.Select((p, i) => T("Point " + (i + 1), points, p)).ToArray();
         var tunnel = T("Tunnel", stage, Mouth); void Tu(string n, float x0, float x1, float y0, float y1, float z0, float z1, string mat = "Grey_Giant") => B(n, tunnel, x0, x1, y0, y1, z0, z1, mat, NoCollider);

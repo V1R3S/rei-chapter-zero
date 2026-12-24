@@ -19,9 +19,9 @@ public static partial class Map
     // The way as the hero runs it: one point for each tick, with the time for throws and getting up.
     public static List<(int hide, List<Moment> run)> Crossings(P[] way)
     {
-        // The shadows of the turning sails are somewhere else a moment later. Nobody can count on them.
-        var turning = UnityEngine.Object.FindObjectsByType<Turn>().SelectMany(t => t.GetComponentsInChildren<Collider>()).Where(c => c.enabled).ToArray(); foreach (var c in turning) c.enabled = false; Physics.SyncTransforms();
-        try { return CrossingsNow(way); } finally { foreach (var c in turning) c.enabled = true; Physics.SyncTransforms(); }
+        // The shadows of the turning sails and the clouds that drift are somewhere else a moment later. Nobody can count on them.
+        var turning = UnityEngine.Object.FindObjectsByType<Turn>().SelectMany(t => t.GetComponentsInChildren<Collider>()).Where(c => c.enabled).ToArray(); foreach (var c in turning) c.enabled = false; var clouds = UnityEngine.Object.FindObjectsByType<Hiding>().Where(h => h.name == "Drifting cloud" && !Application.isPlaying /* while you play, look where they are */).Select(h => h.gameObject).ToArray(); foreach (var c in clouds) c.SetActive(false); Physics.SyncTransforms();
+        try { return CrossingsNow(way); } finally { foreach (var c in turning) c.enabled = true; foreach (var c in clouds) c.SetActive(true); Physics.SyncTransforms(); }
     }
 
     static List<(int hide, List<Moment> run)> CrossingsNow(P[] way)
@@ -84,10 +84,11 @@ public static partial class Map
 
     // Moves the look points a little, many times, and keeps what is fairer. Prints them for the list in the builder.
     // best: how many per cent of blind runs should be caught. longest: seconds somebody may have to wait.
-    public static string Tune(string which, int tries, float longest = 2.2f, float best = 0.4f, float reach = 5f)
+    // also: a second way through the same place, for example "air". Half of its blind runs should be caught.
+    public static string Tune(string which, int tries, float longest = 2.2f, float best = 0.4f, float reach = 5f, string also = null)
     {
         Physics.SyncTransforms(); var path = GameObject.Find("World").transform.Find(Here + "/Light").GetComponent<LightPath>(); var settings = Asset<LightSettings>("LightSettings"); var hiding = path.HidingPlaces(); var rnd = new System.Random(tries);
-        var runs = Crossings(Named(which)); if (which == "road") runs.RemoveAt(runs.Count - 1); int warm = Mathf.RoundToInt(2f / Tick), step = 6, starts = Mathf.RoundToInt(20f / Tick / step);
+        var runs = Crossings(Named(which)); if (which == "road") runs.RemoveAt(runs.Count - 1); int warm = Mathf.RoundToInt(2f / Tick), step = 6, starts = Mathf.RoundToInt(20f / Tick / step); var second = also == null ? null : Crossings(Named(also));
         float Bad()
         {
             float bad = 0f;
@@ -96,6 +97,7 @@ public static partial class Map
                 var ok = Enumerable.Range(0, starts).Select(k => Try(path, settings, hiding, runs[c].run, warm + k * step) >= 0f).ToArray(); int wait = 0, most = 0; foreach (bool o in ok) { wait = o ? 0 : wait + 1; most = Mathf.Max(most, wait); } float caught = ok.Count(o => !o) / (float)starts, w = most * step * Tick;
                 if (c == 0) bad += caught * 40f; else { bad += Mathf.Abs(caught - best) * 6f; } bad += Mathf.Max(0f, w - longest) * 8f + w * 0.3f;
             }
+            if (second != null) foreach (var (_, run) in second) { var ok = Enumerable.Range(0, starts).Select(k => Try(path, settings, hiding, run, warm + k * step) >= 0f).ToArray(); int wait = 0, most = 0; foreach (bool o in ok) { wait = o ? 0 : wait + 1; most = Mathf.Max(most, wait); } bad += Mathf.Max(0f, ok.Count(o => !o) / (float)starts - 0.5f) * 20f + Mathf.Max(0f, most * step * Tick - 3f) * 2f; }
             return bad;
         }
         float now = Bad(), first = now; var watch = System.Diagnostics.Stopwatch.StartNew(); int done = 0;
@@ -105,7 +107,7 @@ public static partial class Map
             var p = was + new Vector3(R(rnd, -reach, reach), 0f, R(rnd, -reach, reach)); float y = Height(p.x, p.z, was.y + 6f); if (!float.IsNaN(y)) p.y = y; part.points[i].position = p; part.holds[i] = Mathf.Clamp(held + R(rnd, -0.4f, 0.4f), 0.2f, 1.6f);
             float then = Bad(); if (then < now) now = then; else { part.points[i].position = was; part.holds[i] = held; }
         }
-        return $"{done} tries, from {first:0.0} to {now:0.0} (smaller is fairer)\n" + string.Join("\n", path.parts.Select(p => p.name + ": " + string.Join(", ", p.points.Select((t, i) => $"({t.position.x:0.0}f, {t.position.z:0.0}f, {p.holds[i]:0.0}f)"))));
+        return $"{done} tries, from {first:0.0} to {now:0.0} (smaller is fairer)\n" + string.Join("\n", path.parts.Select(p => p.name + ": " + string.Join(", ", p.points.Select((t, i) => $"({t.position.x:0.0}f, {t.position.z:0.0}f, {p.holds[i]:0.0}f)")))) + "\n";
     }
 
     // The ways without planned hiding places: many runs without looking at the light, each with other small pauses.

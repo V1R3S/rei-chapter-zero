@@ -4,9 +4,9 @@ Written by Claude on 2026-12-24 from Khaled's own words, pictures and picks. Eve
 
 ## The feeling
 
-- A small soft creature in a big dark place. His first vibe pick is Skittering Pines, his third is Sheepy. (R)
-- Creepy and cute at the same time. He wants goosebumps: a creepy lullaby, "cinematic and scary". (D)
-- "It needs to look cool, also with cheap tricks." (G, his rules)
+- A small soft creature in a big dark place. Khaled's first vibe pick is Skittering Pines, the third is Sheepy. (R)
+- Creepy and cute at the same time. Khaled wants goosebumps: a creepy lullaby, "cinematic and scary". (D)
+- "It needs to look cool, also with cheap tricks." (G, the rules in it)
 - "Unique art that is so simple, yet calling you." (R)
 - It must look as if a human artist designed it. Finished, professional, never a prototype. (P)
 - A smaller finished game beats a big half-finished one. (P)
@@ -27,7 +27,7 @@ Written by Claude on 2026-12-24 from Khaled's own words, pictures and picks. Eve
 - Dark is a color, not black. One color speaks, the rest is quiet. The hero is the brightest and simplest shape. (R)
 - Every area has its own family of colors, so you always know where you are. (R, from A Short Hike)
 - Dark shapes in front, light fog behind. (R, from Sheepy and Joggernauts)
-- No flat grey light. "Kinda cheap nowadays" is what he said about grid walls. (R)
+- No flat grey light. "Kinda cheap nowadays" is what Khaled said about grid walls. (R)
 
 ## The play
 
@@ -39,7 +39,7 @@ Written by Claude on 2026-12-24 from Khaled's own words, pictures and picks. Eve
 - Losing means losing the city. Without something to lose a game is pointless. (G)
 - The village may not be crowded, and hiding may not be too easy. (D)
 - It is a real mountain: the summit behind you, clouds below you. (D)
-- It is fun without understanding the story. (G, his rules)
+- It is fun without understanding the story. (G, the rules in it)
 
 ## The places
 
@@ -52,8 +52,8 @@ Written by Claude on 2026-12-24 from Khaled's own words, pictures and picks. Eve
 
 ## The interface and the page
 
-- Menus that belong to the world of the game. He liked score cards that look like cut cardboard. (R)
-- He guides the player with a picture, like the map of Hedgerow, not with much text. (R)
+- Menus that belong to the world of the game. Khaled liked score cards that look like cut cardboard. (R)
+- Khaled guides the player with a picture, like the map of Hedgerow, not with much text. (R)
 - "The words are really enjoyable": the store page may be funny, with bullets that come from the game. (R)
 - "As a complete presentation, this game wins": one mood from the page to the last screen. (R, about CHORDOSIS)
 - English perfect, Simplified Chinese and Arabic only if they show correctly. (P)
@@ -62,7 +62,7 @@ Written by Claude on 2026-12-24 from Khaled's own words, pictures and picks. Eve
 
 - Grey cubes, default fonts, default sky, default light. (P, D)
 - Too many houses, too much cover, anything only decorative that blocks the way. (D)
-- New sounds tonight: he brings them himself. (P)
-- 2D drawings instead of models. He wants it fully 3D. (G, his rules)
+- New sounds tonight: Khaled brings them. (P)
+- 2D drawings instead of models. Khaled wants it fully 3D. (G, the rules in it)
 - A hero that everybody knows already, for example a hooded figure with a scarf. (G)
 - Claims that nobody checked. (P)

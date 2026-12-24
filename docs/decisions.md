@@ -26,7 +26,7 @@
 | 2026-12-23 | Test first, then commit: nothing is final before its gate | Khaled’s rule. We have seven gates, and each one tests something before we build on it |
 | 2026-12-23 | The game is fully 3D. Hero and giant are 3D models, never 2D drawings | Khaled’s first rule. A flat picture also throws a wrong shadow in a game about shadows |
 | 2026-12-23 | No keys and no locked gate | A key hunt would lose the rule from RE:RUN that every prize sends you back |
-| 2026-12-23 | The six story answers are proposals until gate 3 | Khaled chose to keep the cubes and to test before he decides |
+| 2026-12-23 | The six story answers are proposals until gate 3 | Khaled chose to keep the cubes and to test before deciding |
 | 2026-12-23 | Working title: Lampshy (replaced, see the line about the name Don't Look Away) | Khaled asked for an invented name from two words. Two searches found no game with this name. Final at gate 7 |
 | 2026-12-23 | A pixel filter gets one test in step 10 | A Short Hike does it and it is one setting. Khaled decides from two captures |
 | 2026-12-23 | Footprints from earlier runs are optional and the first thing to cut | From Moss Moss: your path stays visible |
@@ -72,7 +72,7 @@
 | 2026-12-24 | Nobody can be caught while a gate closes | You woke up on the wrong side of the door, once even without a way out |
 | 2026-12-24 | Small parts are put together into few meshes while the game is built | With the processor made four times slower the browser shows about 100 pictures per second instead of 38. The scene in the Editor stays as it is |
 | 2026-12-24 | The lanterns in the bus really shine | The more lights you save, the warmer the ride home. It says the same as the score |
-| 2026-12-24 | The look follows Khaled's five concept pictures. Colors were measured there and are in `art/palette.json` | Decided by Claude overnight, Khaled can change it. His pictures show clearly what he wants, and measuring beats guessing |
+| 2026-12-24 | The look follows Khaled's five concept pictures. Colors were measured there and are in `art/palette.json` | Decided by Claude overnight, Khaled can change it. The pictures show clearly what Khaled wants, and measuring beats guessing |
 | 2026-12-24 | The follower is a big old rabbit that somebody lost | Decided by Claude overnight, Khaled can change it. It looks like the hero, so "Don't look away" is a threat and a wish at the same time |
 | 2026-12-24 | The story answers are the ones proposed in `docs/pitch.md` | Decided by Claude overnight, Khaled can change it. They fit what the game already does and need no text |
 | 2026-12-24 | The cubes stay as invisible bodies. Painted models stand exactly on them | Decided by Claude overnight, Khaled can change it. All measured ways, hiding places and shadows stay true, and a model can be swapped without breaking the game |
@@ -97,7 +97,7 @@
 | 2026-12-24 | The bus grows with the distance, up to 2.4 times, and has a warm shine. From 150 m on it is as big as it is | Decided by Claude overnight, Khaled can change it. The way out is half a kilometre away. It was a row of 20 pixels at the start, now you see it |
 | 2026-12-24 | The light goes from green to red through the dark | Decided by Claude overnight, Khaled can change it. In between lay a yellow, and yellow means home |
 | 2026-12-24 | Only the ground under your feet decides if the light sees you | Decided by Claude overnight, Khaled can change it. A critic stood on dark ground and was caught because its head looked over a wall. "Dark is safe" must have no exception |
-| 2026-12-24 | In the rest of the village the light needs 1 s to catch you, after that 0.5 s | Decided by Claude overnight, Khaled can change it. From the first street to the market it went from 2.5 s to 0.5 s from one step to the next |
+| 2026-12-24 | In the rest of the village the light needs 1 s to catch you, after that less in every place: 0.9, 0.8, 0.6 s | Decided by Claude overnight, Khaled can change it. From the first street to the market it went from 2.5 s to 0.5 s from one step to the next |
 | 2026-12-24 | Behind the result you see the village, with the lights that you have saved, and the giant's light searches far away | Decided by Claude overnight, Khaled can change it. Before it was an empty blue picture, and the lights are what you played for |
 | 2026-12-24 | After a catch the light is already somewhere else when the picture opens | Decided by Claude overnight, Khaled can change it. It lay at your feet for half a second and looked like the next catch |
 | 2026-12-24 | The first meeting with the follower is safe: it waits 4.5 m behind you until you look back, at most 8 seconds | Decided by Claude overnight, Khaled can change it. A critic was caught 5.9 seconds after the start of the high grass and did not know by what. Learn it in safety, then use it in danger |
@@ -105,3 +105,10 @@
 | 2026-12-24 | The gorge starts beside the door of the mill, and the door frames the view | Decided by Claude overnight, Khaled can change it. Boards and sacks covered the most beautiful picture of the game |
 | 2026-12-24 | The feather answers with a warm swelling light, sparks and open ears | Decided by Claude overnight, Khaled can change it. It is the only new power in the game, and nothing happened when you took it |
 | 2026-12-24 | The roofs of the village stay a way that needs good timing, and the forest stays slow | Decided by Claude overnight, Khaled can change it. A critic wanted both easier or faster. But they are choices: roofs for the brave, forest for the careful, and the street works for everybody |
+| 2026-12-24 | The light comes to look at whoever stands in the open for 4 seconds | Decided by Claude overnight, Khaled can change it. A critic stood on the open path of the high grass and nothing ever happened. The game's name is a warning, so standing still in the open must feel wrong |
+| 2026-12-24 | Nobody ever sees the follower move. It only stands closer, in another pose | Decided by Claude overnight, Khaled can change it. A critic saw it slide through the picture. What you do not see is worse, and it fits "Don't look away" |
+| 2026-12-24 | The hero shines a little through high grass | Decided by Claude overnight, Khaled can change it. Hidden, it was a dark dot in a dark spot. You must always know where you are |
+| 2026-12-24 | The giant is built from cut boulders with worn edges | Decided by Claude overnight, Khaled can change it. It is closer to Khaled's picture of the giant. Before, it was one soft lump |
+| 2026-12-24 | The rock on the far side of the gorge is bluer, and every tower you can land on has a green edge | Decided by Claude overnight, Khaled can change it. The last third of the gorge was one violet. Now you see at once where you can land |
+| 2026-12-24 | Through a gap in the cliff the light also reaches the last glide of the gorge | Decided by Claude overnight, Khaled can change it. From the hand on nothing could happen to you any more |
+| 2026-12-24 | On the second tower a stretched bed sheet hides you instead of the same boulder as on the first | Decided by Claude overnight, Khaled can change it. Somebody waited there for the wind: a cold fire, two cups, seventeen marks on a pole |

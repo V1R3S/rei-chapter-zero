@@ -42,6 +42,16 @@ namespace Rei.Tests
         }
 
         [Test]
+        public void ItComesToWhoStandsInTheOpen()
+        {
+            var spot = new Vector3(-9f, 0f, 14f); // no point of the round is near
+            mind.ComeAndLook(spot);
+            Assert.Greater(Run(4f, false, () => (mind.Aim - spot).magnitude < 1f), 0.8f); // it needs time to get there
+            Run(2f, false);
+            Assert.Greater((mind.Aim - spot).magnitude, 1f); // then it goes on
+        }
+
+        [Test]
         public void InTheDarkNobodyIsEverCaught()
         {
             Assert.AreEqual(-1f, Run(60f, false, () => mind.Caught || mind.Danger > 0f));

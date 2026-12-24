@@ -15,6 +15,7 @@ namespace Rei
         const float LongAgo = 1000f;
         const float SteepWall = 0.2f;     // how much a surface looks up: 1 is a floor, 0 a wall. Below this nobody can stand
         const float AwayFromWall = 0.03f; // metres
+        const float DeepFall = 4f;        // metres: the ground is so far down that nobody wants to slide there
 
         [SerializeField] MoveSettings settings;
         [SerializeField] InputActionAsset input;
@@ -142,7 +143,10 @@ namespace Rei
             if (getUp > 0f)
             {
                 flat = Vector3.MoveTowards(flat, wish * settings.getUpSpeed, settings.throwSpeed / settings.getUpTime * time);
-                return (before + flat) / 2f * time;
+                Vector3 slide = (before + flat) / 2f * time;
+                if (!EndsInAFall(slide)) return slide;
+                flat = Vector3.zero;
+                return Vector3.zero;
             }
             Vector3 target = wish * (IsGliding ? settings.glideForward : settings.runSpeed);
             bool slowing = wish == Vector3.zero || Vector3.Dot(target, flat) < 0f;
@@ -152,6 +156,10 @@ namespace Rei
             flat = Vector3.MoveTowards(flat, target, change * time);
             return (before + flat) / 2f * time;
         }
+
+        // Whoever lies on the belly cannot steer. So a throw that landed never slides on into a deep hole.
+        bool EndsInAFall(Vector3 slide) => IsGrounded && !Physics.Raycast(transform.position + slide + slide.normalized * 0.1f + Vector3.up * 0.5f,
+            Vector3.down, DeepFall + 0.5f, ~(1 << gameObject.layer), QueryTriggerInteraction.Ignore);
 
         float UpAndDown(float time)
         {

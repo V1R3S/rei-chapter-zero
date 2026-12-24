@@ -18,11 +18,11 @@ public static partial class Map
 
     static readonly Looks[] GorgeLooks =
     {
-        new Looks("Mill door and first tower", -60, 30, 200, 224, 16f, (-3.8f, 228.8f, 0.9f), (-16.6f, 241.8f, 1.5f), (-26.0f, 236.0f, 0.4f), (-4.3f, 231.8f, 0.7f)),
-        new Looks("First to second tower", -60, 30, 224, 245.5f, 16f, (-9.3f, 233.9f, 0.6f), (-24.4f, 240.0f, 0.6f), (-29.0f, 250.0f, 0.7f), (-9.2f, 241.4f, 0.2f)),
-        new Looks("Second tower to the temple", -60, 30, 245.5f, 263.5f, 16f, (-32.7f, 250.6f, 0.2f), (-22.4f, 257.3f, 0.2f), (-10.0f, 267.0f, 0.7f), (-16.4f, 270.4f, 0.2f)),
+        new Looks("Mill door and first tower", -60, 30, 200, 224, 16f, (4.4f, 234.6f, 1.2f), (-13.8f, 240.4f, 1.6f), (-16.7f, 232.1f, 0.4f), (-8.6f, 229.1f, 0.7f)),
+        new Looks("First to second tower", -60, 30, 224, 245.5f, 16f, (-18.0f, 232.5f, 0.4f), (-24.4f, 240.0f, 0.6f), (-30.0f, 250.0f, 0.8f), (-17.0f, 246.0f, 0.2f)),
+        new Looks("Second tower to the temple", -60, 30, 245.5f, 263.5f, 16f, (-22.4f, 257.3f, 0.2f), (-32.7f, 250.6f, 0.3f), (-16.4f, 270.4f, 0.3f), (-9.0f, 266.0f, 0.7f)),
         new Looks("Temple to the hand", -60, 30, 263.5f, 277f, 16f, (-14.6f, 269.9f, 0.3f), (-17.9f, 279.6f, 0.2f), (-21.9f, 285.4f, 0.5f), (-10.0f, 278.0f, 0.4f)),
-        new Looks("Hand to the mouth", -60, 30, 277f, 330f, 16f, (-20.0f, 281.0f, 0.5f), (-12.0f, 291.0f, 0.6f), (-19.0f, 306.0f, 0.7f), (-14.0f, 299.0f, 0.4f)),
+        new Looks("Hand to the mouth", -60, 30, 277f, 330f, 16f, (-16.2f, 279.5f, 0.6f), (-11.5f, 295.2f, 0.7f), (-20.6f, 308.2f, 0.7f), (-9.4f, 297.4f, 0.3f)),
     };
 
     public static string Gorge()
@@ -31,7 +31,7 @@ public static partial class Map
         Materials(); Colors(); mats.Clear(); meshes.Clear(); var world = GameObject.Find("World").transform; Group(world, "Place_3_Gorge");
         Mill(); Towers(); Temple(); StoneHand(); Air(); FallInto("Fall into the mist", -15f, 4f, 262f, 260f, 9f, 190f);
         var hides = T("Hiding places", lightGroup); Physics.SyncTransforms(); foreach (var p in GorgeWay.Where(p => p.hide > 0)) T("Hide " + p.hide, hides, new Vector3(p.x, Height(p.x, p.z, 40f), p.z));
-        MakeLooks(lightGroup, GorgeLooks, 4.4f);
+        MakeLooks(lightGroup, GorgeLooks, 4.4f, 1.6f);
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
         return $"gorge built: {blocks.GetComponentsInChildren<Collider>().Length} colliders, {place.GetComponentsInChildren<MeshRenderer>().Length} things";
     }
@@ -75,18 +75,18 @@ public static partial class Map
 
     static void Towers()
     {
-        Tower("First tower", "Rock_Tower_1", -17f, 226f, 30.5f, 5.4f, 811); Boulder(-17.6f, 30.5f, 227.6f, 2.3f, 41); Put("Bent_Tree_a", art, new Vector3(-13.6f, 30.5f, 224.4f), -75f); Flag("Wind_Flags_a", -20.6f, 30.5f, 224f, 1f, 0f);
-        Tower("Second tower", "Rock_Tower_2", -27f, 248f, 27.5f, 5f, 822); Boulder(-27.6f, 27.5f, 249f, 2.4f, 42); Flag("Wind_Flags_b", -30.4f, 27.5f, 247.4f, 1f, 0.3f); Put("Bent_Tree_b", art, new Vector3(-24f, 27.5f, 245f), -100f);
+        Tower("First tower", "Rock_Tower_1", -17f, 226f, 30.5f, 5.4f, 811); Boulder(-17.6f, 30.5f, 227.6f, 2.3f, 41); Whole(Put("Bent_Tree_a", art, new Vector3(-13.6f, 30.5f, 224.4f), -75f)); Flag("Wind_Flags_a", -20.6f, 30.5f, 224f, 1f, 0f);
+        Tower("Second tower", "Rock_Tower_2", -27f, 248f, 27.5f, 5f, 822); Unseen("Lean-to", blocks, new Vector3(-27.6f, 28.5f, 248.9f), new Vector3(3.4f, 2.1f, 0.5f), Cover, Quaternion.Euler(-14f, 8f, 0f)); Put("Lean_To", art, new Vector3(-27.6f, 27.5f, 248.9f), 8f); Flag("Wind_Flags_b", -30.4f, 27.5f, 247.4f, 1f, 0.3f); Whole(Put("Bent_Tree_b", art, new Vector3(-24f, 27.5f, 245f), -100f));
         // Somebody camped here and waited for a friend who had no feather
-        Put("Camp", art, new Vector3(-30f, 27.5f, 250.6f));
+        Put("Camp", art, new Vector3(-29.6f, 27.5f, 246.2f), 200f, 1.15f);
         // The rope bridge from the mill has torn. It hangs down the first tower.
         Put("Rope_Bridge", art, new Vector3(-17f, 30.5f, 221.8f)); Put("Rope_Bridge_End", art, new Vector3(-14.4f, 33.5f, 210f));
         // Rocks out in the mist, far from the way. Their heads are sharp: nobody can land there.
         foreach (var (model, x, y, z, yaw, size) in new[] { ("Rock_Tower_4", 12f, 23f, 292f, -12f, 1f), ("Rock_Needle_a", 2f, 19f, 240f, 30f, 1f), ("Rock_Needle_b", -41f, 21f, 258f, 0f, 1f), ("Rock_Needle_a", -40f, 17f, 292f, 160f, 1.2f), ("Rock_Needle_b", 21f, 24f, 270f, 70f, 1.1f) }) Put(model, art, new Vector3(x, y, z), yaw, size);
         // The waterfall on the left drops into the mist. The walls break off at different heights, no two tops are the same.
         var far = T("Rock walls", art); foreach (var (x, z, w, top, s) in new[] { (-62f, 236f, 34f, 48f, 1), (-66f, 268f, 36f, 44f, 2), (-60f, 298f, 34f, 41f, 3) }) Crag("Left wall of the gorge", far, x, z, w, 38f, -30f, top, 0.62f, 8110 + s, "Grey_Rock", NoCollider); foreach (var (x, z, w, top, s) in new[] { (38f, 226f, 34f, 34f, 1), (44f, 262f, 36f, 27f, 2) }) Crag("Right wall of the gorge", far, x, z, w, 36f, -30f, top, 0.6f, 8120 + s, "Grey_Rock", NoCollider);
-        foreach (var (x, z, w, y0, top, s) in new[] { (-58f, 228f, 20f, 40f, 60f, 1), (-66f, 244f, 24f, 40f, 71f, 2), (-55f, 262f, 13f, 38f, 47f, 3), (-68f, 276f, 22f, 36f, 58f, 4), (-58f, 291f, 17f, 34f, 49f, 5), (-52f, 304f, 13f, 32f, 43f, 6), (36f, 222f, 18f, 28f, 45f, 7), (46f, 240f, 20f, 20f, 38f, 8), (42f, 268f, 18f, 20f, 36f, 9) }) Crag("Broken top", far, x, z, w, w * 0.9f, y0 - 6f, top, 0.3f, 8140 + s, "Grey_Rock", NoCollider);
-        Curtain("Waterfall", T("Waterfall", art), new Vector3(-46.4f, 40f, 262f), new Vector3(1f, 0f, 0f), 5f, 34f, 1.6f); Put("Waterfall_Lip", art, new Vector3(-46.4f, 40f, 262f));
+        foreach (var (x, z, w, y0, top, s) in new[] { (-58f, 228f, 20f, 40f, 60f, 1), (-66f, 244f, 24f, 40f, 71f, 2), (-55f, 262f, 13f, 38f, 47f, 3), (-68f, 276f, 22f, 36f, 58f, 4), (-58f, 291f, 17f, 34f, 49f, 5), (-52f, 304f, 13f, 32f, 43f, 6), (36f, 222f, 18f, 28f, 45f, 7), (46f, 240f, 20f, 20f, 38f, 8), (42f, 268f, 18f, 20f, 36f, 9) }) Crag("Broken top", far, x, z, w * 1.5f, w * 1.35f, 0f, top, 0.24f, 8140 + s, "Grey_Rock", NoCollider);
+        Curtain("Waterfall", T("Waterfall", art), new Vector3(-46.4f, 40f, 262f), new Vector3(1f, 0f, 0f), 5f, 34f, 1.6f); Put("Waterfall_Lip", art, new Vector3(-46.4f, 40f, 262f)); Crag("Rock under the spring", far, -51.6f, 262f, 11f, 13f, -30f, 39f, 0.8f, 8160, "Grey_Rock", NoCollider);
     }
 
     static void Temple()
@@ -94,7 +94,7 @@ public static partial class Map
         const float Y = 25f; Tower("Temple tower", "Rock_Tower_3", -12f, 266f, Y, 6.4f, 833); var b = T("Temple", blocks); Hide(B("Floor of the temple", b, -15.6f, -8.6f, Y - 0.1f, Y + 0.24f, 263.6f, 270.2f, "Grey_Stone", Ground));
         foreach (var (x, z, h) in new[] { (-14.8f, 269.4f, 4.4f), (-9.4f, 269.4f, 4.4f), (-9.4f, 264.4f, 2.9f), (-14.8f, 264.4f, 1.5f), (-12.1f, 269.4f, 4.4f) }) Hide(Cyl("Column", b, new Vector3(x, Y + 0.2f + h / 2f, z), 0.42f, h, 9, "Grey_Pale", Cover));
         // Half of the roof is still there: its shadow is the hiding place
-        Hide(Box("Beam of the temple", b, new Vector3(-12.1f, Y + 4.84f, 269.4f), new Vector3(7f, 0.6f, 1.1f), "Grey_Stone", Cover)); Hide(B("Back wall of the temple", b, -14.4f, -11.2f, Y + 0.2f, Y + 3.1f, 268.9f, 269.3f, "Grey_Stone", Cover)); Hide(Box("Fallen part of the roof", b, new Vector3(-8f, Y + 0.7f, 267.4f), new Vector3(2.6f, 0.5f, 1.4f), "Grey_Stone", Cover, Quaternion.Euler(0f, 24f, -28f)));
+        Hide(Box("Beam of the temple", b, new Vector3(-12.1f, Y + 4.84f, 269.4f), new Vector3(7f, 0.6f, 1.1f), "Grey_Stone", Cover)); Hide(B("Back wall of the temple", b, -14.75f, -11.2f, Y + 0.2f, Y + 3.1f, 268.9f, 269.3f, "Grey_Stone", Cover)); Hide(Box("Fallen part of the roof", b, new Vector3(-8f, Y + 0.7f, 267.4f), new Vector3(2.6f, 0.5f, 1.4f), "Grey_Stone", Cover, Quaternion.Euler(0f, 24f, -28f)));
         var temple = Put("Temple", art, new Vector3(-12f, Y, 266f)); Give(Loose<Sway>(temple.Find("Bell")), ("angle", new Vector3(7f, 0f, 3f))); Flag("Wind_Flags_a", -8.5f, Y, 262.8f, 0.95f, 0.5f);
     }
 
@@ -120,7 +120,7 @@ public static partial class Map
             var beam = T("Dust", g); beam.rotation = Quaternion.LookRotation(Vector3.up); beam.localScale = new Vector3(2.5f, 2.5f, h); beam.gameObject.AddComponent<MeshFilter>().sharedMesh = BeamMesh(); var r = beam.gameObject.AddComponent<MeshRenderer>(); r.sharedMaterial = Mat("Light_WarmAir"); r.shadowCastingMode = ShadowCastingMode.Off;
         }
         // Clouds that drift. Inside and behind them the light cannot see you.
-        int n = 0; foreach (var (x, y, z, dx, speed) in new[] { (-20f, 30.6f, 234.4f, 6f, 2.6f), (-24f, 28.8f, 241f, -5f, 2.2f), (-19f, 27.4f, 257f, 6.4f, 2.8f), (-17.6f, 25.4f, 274f, 5f, 2.3f), (-16.4f, 24f, 285.4f, -5f, 2.5f), (-16f, 23.4f, 299f, 6f, 2.7f) })
+        int n = 0; foreach (var (x, y, z, dx, speed) in new[] { (-20f, 30.6f, 234.4f, 6f, 2.6f), (-24f, 28.8f, 241f, -5f, 2.2f), (-19f, 27.4f, 257f, 6.4f, 2.8f), (-17.6f, 25.4f, 274f, 5f, 2.3f), (-16.4f, 24f, 285.4f, -5f, 2.5f), (-16f, 23.4f, 299f, 6f, 2.7f), (-13.4f, 26.6f, 247f, 3.6f, 2f) }) // the last one is for those who fly straight to the temple
         {
             var c = T("Drifting cloud", zones, new Vector3(x, y, z)); var hide = c.gameObject.AddComponent<Hiding>(); hide.size = new Vector3(10f, 6.4f, 7.6f); var rnd = new System.Random(860 + n);
             // What you see: a flat foot, a thick middle and a crown of smaller balls, every cloud with another one. It stays inside the ball that hides you.

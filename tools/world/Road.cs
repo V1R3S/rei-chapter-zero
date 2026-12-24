@@ -36,7 +36,7 @@ public static partial class Map
         var hero = UnityEngine.Object.FindAnyObjectByType<HeroMove>();
         var hides = T("Hiding places", lightGroup); Physics.SyncTransforms();
         foreach (var p in RoadWay.Where(p => p.hide > 0)) T("Hide " + p.hide, hides, new Vector3(p.x, Height(p.x, p.z, 4f), p.z));
-        MakeLooks(lightGroup, RoadLooks, RoadHalf);
+        MakeLooks(lightGroup, RoadLooks, RoadHalf, 1.2f);
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
         return $"road built: {blocks.GetComponentsInChildren<Collider>().Length} colliders, {place.GetComponentsInChildren<MeshRenderer>().Length} things";
     }

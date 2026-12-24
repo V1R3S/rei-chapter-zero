@@ -338,7 +338,8 @@ def Stone_Finger():
     m = Model("Stone_Finger", 861)
     pale, mid = mix("stone", "rock", 0.30), mix("rock", "stone", 0.35)
     tip = star(2.6, 8)
-    cells(m, [(x * 0.99, z * 0.99) for x, z in tip], [(-1.7, -1.5), (0.6, -2.0), (2.3, -0.2), (-0.5, 0.2), (-2.3, 1.3), (0.9, 1.9)], -0.55, 0.0, "stone", bevel=0.06, gap=0.08, light=0.28)
+    turf(m, [(x * 0.99, z * 0.99) for x, z in tip], drop=(0.35, 0.95))  # grass has grown over the tip, like on every tower you can land on
+    patches(m, ((-1.5, -1.3, 0.9), (1.9, -0.7, 0.7), (-1.9, 1.3, 0.6)))
     stack(m, [[(x * 0.90, -1.9, z * 0.90) for x, z in tip], [(x * 0.985, -1.0, z * 0.985) for x, z in tip], [(x * 0.96, -0.30, z * 0.96) for x, z in tip]], mid, bevel=0.12, vary=0.02)
     # long bones, thick knuckles with folds, like a finger that points up
     cake(m, [(-1.8, -5.2, 2.95, 0.0, 0, 4), (-5.2, -5.8, 2.6, 0.05, 0, 3), (-5.8, -7.4, 3.25, 0.1, 0, 5), (-7.4, -8.0, 2.75, 0.1, 0, 3), (-8.0, -13.0, 3.05, 0.25, 0.1, 4), (-13.0, -13.7, 2.8, 0.35, 0.1, 3), (-13.7, -15.4, 3.55, 0.4, 0.1, 5), (-15.4, -24.0, 3.6, 0.6, 0.2, 5)], first=0)
@@ -396,9 +397,15 @@ def Temple():
     m.masonry(-2.4, 0.8, 0.2, 3.1, 2.9, 3.3, "stone", row=0.72, bevel=0.05, loose=0.02)
     cut = mix("stone2", "cloth", 0.10)
     m.push((-0.8, 1.72, 2.87))
-    for x, h, tilt in ((-0.36, 0.62, 9), (-0.13, 0.78, 3), (0.11, 0.74, -3), (0.33, 0.56, -10)):
-        m.box((x - math.sin(math.radians(tilt)) * h * 0.5, 0.32 + h / 2, 0), (0.17, h, 0.10), cut, rot=(0, 0, tilt), bevel=0.03, crooked=0.01)
-    m.box((0.0, 0.02, 0), (0.96, 0.72, 0.10), cut, bevel=0.05, crooked=0.02).box((-0.62, 0.14, 0), (0.17, 0.56, 0.10), cut, rot=(0, 0, 38), bevel=0.03).box((0.0, -0.62, 0), (0.62, 0.62, 0.10), cut, bevel=0.04, crooked=0.02)
+    # cut out of the wall in the same way as the big hand below: square fingers in three pieces, bent at the tip, the thumb apart
+    for x, h, tilt, w in ((-0.42, 0.70, 8, 0.23), (-0.15, 0.92, 2, 0.25), (0.13, 0.84, -3, 0.25), (0.39, 0.60, -9, 0.22)):
+        m.push((x, 0.36, 0), (0, 0, tilt))
+        for k, (y0, y1, out) in enumerate(((0.0, 0.42, 0.0), (0.42, 0.76, -0.015), (0.76, 1.0, -0.05))):
+            m.box((0, (y0 + y1) / 2 * h, out), (w - 0.012 * k, (y1 - y0) * h - 0.025, 0.12 + k * 0.03), cut, bevel=0.035, crooked=0.008, light=0.3)
+        m.pop()
+    m.box((-0.24, 0.05, 0), (0.50, 0.58, 0.11), cut, bevel=0.05, crooked=0.02, light=0.3).box((0.27, 0.06, 0), (0.48, 0.56, 0.11), cut, bevel=0.05, crooked=0.02, light=0.3)
+    m.box((-0.62, 0.10, 0), (0.24, 0.34, 0.12), cut, rot=(0, 0, 30), bevel=0.04, light=0.3).box((-0.80, 0.38, -0.02), (0.21, 0.30, 0.14), cut, rot=(0, 0, 18), bevel=0.04, light=0.3)
+    m.box((0.02, -0.46, 0), (0.74, 0.40, 0.11), cut, bevel=0.05, crooked=0.02, light=0.3).box((0.02, -0.80, 0), (0.86, 0.22, 0.15), cut, bevel=0.05, crooked=0.02, light=0.3)
     m.lathe((0, 0.06, -0.04), [(0.27, 0.0), (0.27, 0.05), (0.18, 0.05), (0.16, 0.0), (0.0, 0.0)], "stone", sides=10, rot=(-90, 0, 0), bevel=0.012)
     m.pop()
     # what people brought here: a bowl, three candles that burned down, a button like an eye
@@ -562,6 +569,52 @@ def Camp():
     return m
 
 
+def Lean_To():
+    """The roof of somebody who waited for the wind: two forked poles, a bed sheet with patches, and stones that hold it down. -z is the side where one sleeps.
+    It fills a slanting block of 3.4 x 2.1 x 0.5 m that hides you from the light. The marks on the pole are nights."""
+    m = Model("Lean_To", 68)
+    sheet_, back = mix("plum", "wall2", 0.35), mix("plum", "shadow", 0.45)
+    m.push((0, 0, 0.0), (-14, 0, 0))
+    for x, lean, tall in ((-1.62, 3, 2.42), (1.60, -4, 2.30)):
+        top = (x + math.tan(math.radians(lean)) * tall * -1, tall, 0.02)
+        m.log((x, -0.25, 0.0), top, 0.085, "wood", r1=0.065, sides=6, bevel=0.015, cut="wood2")
+        for s in (-1, 1):
+            m.log((top[0], top[1] - 0.12, 0.02), (top[0] + s * 0.13, top[1] + 0.16, 0.02), 0.05, "wood", r1=0.035, sides=5, bevel=0.01, cut="wood2")
+    m.log((-2.02, 2.22, 0.0), (1.98, 2.12, 0.0), 0.075, "wood2", sides=6, bevel=0.015, cut="hay", rings=3, bend=-0.05)
+    # the sheet hangs over the pole and is stretched to the ground
+    def cloth(off):
+        return lambda u, v: (-1.72 + 3.44 * u + 0.05 * math.sin(v * 5), 2.26 - 0.10 * u - v * 2.34 + (0.05 * math.sin(u * 11) if v > 0.9 else 0), off + 0.10 * math.sin(math.pi * v) * (0.6 + 0.4 * math.sin(u * 7)) - 0.03 * math.cos(u * 14) * v)
+    m.sheet(cloth(0.10), 14, 8, sheet_, thick=0.03)
+    m.sheet(cloth(0.05), 14, 8, back, thick=0.02)
+    m.sheet(lambda u, v: (-1.70 + 3.40 * u, 2.27 - 0.10 * u - v * (0.42 + 0.10 * (int(u * 6.99) % 2)), -0.10 - 0.03 * math.sin(u * 13) * v), 14, 2, sheet_, thick=0.03)
+    for x, y, w, h, c, turned in ((-0.92, 1.45, 0.52, 0.46, mix("tree", "wall2", 0.45), 8), (0.74, 0.86, 0.60, 0.50, mix("hay", "wall2", 0.4), -7), (0.32, 1.72, 0.34, 0.30, mix("rust", "wall2", 0.4), 14)):
+        for z in (0.215, -0.005):
+            m.box((x, y, z), (w, h, 0.03), c, rot=(0, 0, turned), bevel=0.008, crooked=0.02)
+            for s in (-1, 1):
+                for i in range(3):
+                    m.box((x + s * w * 0.46, y - h * 0.3 + i * h * 0.3, z), (0.09, 0.022, 0.045), "hay", rot=(0, 0, turned), bevel=0, vary=0)
+    m.pop()
+    for i, x in enumerate((-1.75, -1.18, -0.45, 0.30, 1.02, 1.70)):  # stones on the hem
+        m.rock((x, 0.14, 0.62 - 0.05 * (i % 2)), (m.r(0.42, 0.64), m.r(0.32, 0.46), m.r(0.36, 0.48)), "stone" if i % 2 else "rock", points=12, rot=(0, i * 40, 0))
+    # seventeen nights
+    m.push((1.60, 0.95, -0.24), (-14, 0, -4))
+    for i in range(17):
+        k = i // 5
+        if i % 5 == 4:
+            m.box((0, 0.30 - k * 0.24, -0.085), (0.13, 0.018, 0.02), "hay", rot=(0, 0, 40), bevel=0, vary=0)
+        else:
+            m.box((-0.045 + (i % 5) * 0.03, 0.30 - k * 0.24, -0.085), (0.014, 0.13, 0.02), "hay", bevel=0, vary=0)
+    m.pop()
+    # a line with one sock
+    m.log((-1.95, 2.10, -0.52), (-2.85, 1.02, -0.9), 0.012, STRAW, sides=4, bevel=0).log((-2.85, -0.2, -0.9), (-2.85, 1.1, -0.9), 0.045, "wood", sides=5, bevel=0.01, cut="wood2")
+    m.box((-2.35, 1.40, -0.70), (0.13, 0.32, 0.05), mix("rust", "cloth", 0.35), bevel=0.02, crooked=0.02).box((-2.30, 1.24, -0.76), (0.13, 0.12, 0.20), mix("rust", "cloth", 0.35), bevel=0.02, crooked=0.02)
+    m.occlude(reach=0.8, rays=20, ground=0.0)
+    return m
+
+
+VIEWS["Lean_To"] = [(-24, 14), (200, 14)]
+
+
 def Flour_Sacks():
     """The last delivery stands at the edge, nobody came for it. Together they fill a block of 3.3 x 1.7 x 0.9 m."""
     m = Model("Flour_Sacks", 71)
@@ -630,10 +683,10 @@ def Waterfall_Lip():
     m.hull([(-4.5, -0.25, -2.4), (-4.5, -0.25, 2.4), (0.35, -0.30, -2.2), (0.35, -0.30, 2.2), (0.6, -0.8, -1.8), (0.6, -0.8, 1.8), (-0.6, -2.8, -2.0), (-0.6, -2.8, 2.0), (-4.5, -3.0, -2.4), (-4.5, -3.0, 2.4)], "rock2", bevel=0.2)
     m.box((-2.2, -0.16, 0), (4.6, 0.12, 3.4), "water", bevel=0.03, crooked=0.05)
     for s, tall in ((-1, 3.4), (1, 2.3)):
-        for i in range(3):
-            y1, r = tall - i * 2.0, 2.0 + i * 0.35
-            layer(m, (-1.9 - 0.1 * i, s * (3.6 + 0.2 * i)), y1 - 1.95, y1, r, 3, ROCKS[(i + 2) % 5], rz=r * 0.82, bevel=0.15)
-        core(m, [(-2.0, -5.0, s * 3.9, 1.6), (-1.9, tall - 0.2, s * 3.6, 1.4)])
+        for i in range(9 if s < 0 else 8):  # they stand on the wall: block on block, down to the ledge
+            y1, r = tall - i * 2.0, 2.0 + min(i, 2) * 0.32 + 0.12 * (i % 3 == 1)
+            layer(m, (-1.9 - 0.16 * i, s * (3.6 + 0.22 * i)), y1 - 1.95, y1, r, 3, ROCKS[(i + 2) % 5], rz=r * 0.82, bevel=0.15)
+        core(m, [(-3.0, -13.0, s * 5.2, 1.6), (-1.9, tall - 0.2, s * 3.6, 1.4)])
         turf(m, [(-1.9 + math.cos(a * 0.785) * 2.0, s * 3.6 + math.sin(a * 0.785) * 1.66) for a in range(8)], y=tall + 0.06, drop=(0.35, 0.9), rim=0.3, step=0.5)
         tuft(m, -1.2, tall + 0.06, s * 3.4, 0.8, 5), tuft(m, -2.4, tall + 0.06, s * 4.2, 0.6, 4)
     m.rock((0.1, -0.15, -1.55), (1.1, 1.0, 0.9), "rock", points=13).rock((0.05, -0.25, 0.75), (0.7, 0.6, 0.6), "rock", points=12).rock((0.15, -0.2, 1.75), (0.9, 0.9, 0.7), "rock2", points=12)
@@ -737,5 +790,5 @@ def Cave_Mouth():
 
 VIEWS["Cave_Mouth"] = [(0, 10), (35, 16)]
 
-MODELS = [Rock_Tower_1, Rock_Tower_2, Rock_Tower_3, Rock_Tower_4, Stone_Hand, Stone_Finger, Temple, Bent_Tree_a, Bent_Tree_b, Wind_Flags_a, Wind_Flags_b, Rope_Bridge, Rope_Bridge_End, Camp, Flour_Sacks,
+MODELS = [Rock_Tower_1, Rock_Tower_2, Rock_Tower_3, Rock_Tower_4, Stone_Hand, Stone_Finger, Temple, Bent_Tree_a, Bent_Tree_b, Wind_Flags_a, Wind_Flags_b, Rope_Bridge, Rope_Bridge_End, Camp, Lean_To, Flour_Sacks,
           Mill_Cliff, Waterfall_Lip, Rock_Needle_a, Rock_Needle_b, Cave_Mouth]

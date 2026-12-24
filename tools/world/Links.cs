@@ -2,7 +2,7 @@
 public static partial class Map
 {
     // These may be empty: a place without a light, a stand-in or a follower, and marks that need nothing.
-    static readonly HashSet<string> MayBeEmpty = new HashSet<string> { "Place.looks", "Place.lamp", "Place.standIn", "Place.also" };
+    static readonly HashSet<string> MayBeEmpty = new HashSet<string> { "Place.looks", "Place.lamp", "Place.also" };
 
     public static string Links()
     {

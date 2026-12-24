@@ -20,7 +20,8 @@ Shader "Rei/World"
         [Toggle] _Painted("Colors come from the points of the model", Float) = 0
         _GlowPower("How bright a glowing spot is", Float) = 1.25
         _Fog("How much of the blue distance it takes on", Range(0, 1)) = 1
-        [Toggle] _SeeThrough("See-through in front of the hero", Float) = 1
+        _Gone("Goes away as a whole", Range(0, 1)) = 0
+        _SeeThrough("See-through: 1 in front of the hero, 0.5 only right at the lens, 0 never", Float) = 1
     }
     SubShader
     {
@@ -38,6 +39,7 @@ Shader "Rei/World"
             half4 _Emission;
             float _Wind;
             float _SeeThrough;
+            float _Gone;
             float _Painted;
             float _GlowPower;
             float _Fog;
@@ -115,7 +117,8 @@ Shader "Rei/World"
 
             half4 frag(Varyings input) : SV_Target
             {
-                if (_SeeThrough > 0.5) SeeThrough(input.positionWS, input.positionCS);
+                if (_Gone > 0.0) Fade(input.positionCS, _Gone);
+                if (_SeeThrough > 0.1) SeeThrough(input.positionWS, input.positionCS, step(0.75, _SeeThrough));
                 half3 normal = normalize(input.normalWS);
                 float3 side = abs(normal);
                 float2 world = side.y > 0.6 ? input.positionWS.xz : side.x > side.z ? input.positionWS.zy : input.positionWS.xy;
