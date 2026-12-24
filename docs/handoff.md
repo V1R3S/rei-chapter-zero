@@ -1,36 +1,35 @@
 # Handoff
 
-**Updated:** 2026-12-24, evening. For a new session in Claude Code or Codex: read `AGENTS.md`, then this page.
+**Updated:** 2026-12-24, late evening. For a new session in Claude Code or Codex: read `AGENTS.md`, then this page.
 
 ## Goal right now
-Khaled found the finished game "really good, but the design can get way better" and ordered a new look: **Midnight Rain** (the order and the target pictures are private, in `builds/next-level/`). It is built on the branch `midnight-rain`. Every part of the order has a first version in the game. The look does not reach the target pictures yet.
+Khaled ordered a new look, **Midnight Rain** (the order and the target pictures are private, in `builds/next-level/`). It is built on the branch `midnight-rain`. Khaled now judges pictures and says what is wrong: his word overrides every critic. The look comes first, place by place beside its target picture, also what stands where.
 
 ## State
-- **Look:** a rainy teal night. One shader paints the world from 24 real materials, with wet ground, puddles, lamp streaks, mist and drifting dark banks, rain, a golden beam over the bus. How it is made: `docs/tech-spec.md`, "How the look is made".
-- **Rabbit, twin, giant:** the rabbit has a skeleton, a run with weight, a softer jump (1.35 m) and twelve small acts when it stands or hides. What follows you is its dark twin in ten poses. The giant moves head, lids, shoulders and fingers. All three are stand-ins built by scripts.
-- **All five places** have had their pass: houses, lanterns, shadow plays and the rope bridge in the village, dark grass and a red mill, fog banks and island lanterns in the gorge, a blue cave with amber lanterns, a wet road.
-- **Menus, display, ending, sound:** menus of stitched cloth and wet boards, lanterns for the eight lights, a logo that swings, the drive out as a film in three pictures that can be skipped, rain and wet steps.
-- **Models for Tripo:** `docs/tripo-list.md` has the eight models with prompts, sizes and bone names. No Tripo model is in the game.
-- Khaled's downloads are in `new-assets/` (not in Git). None is used: all need a credit (CC BY), see `docs/decisions.md`.
+- **Look:** a rainy teal night from 24 real materials, wet ground with lamp streaks, low fog banks you see drift, lighter rain, dark clouds with volume in the gorge, a golden beam over the bus.
+- **Models of other makers** are in the game with their own painted pictures and our weather on top (`tools/blender/foreign.py`, `foreign_list.py`, `World.shader` `_Textured`): well, cave mushrooms, crystals, mine cart, pines, spruces, a dead tree, boulders. All CC BY 4.0, credited in `LICENSE-ASSETS.md`, README, `docs/asset-log.csv`, the credits in the game and `submission/credits-to-paste.md`.
+- **Rabbit:** rebuilt after "it looks like a snowman": beige hessian weave, thick hanging ears, big button eyes. Still a stand-in for the Tripo model (`docs/tripo-list.md`).
+- **Title:** logo in the middle that wobbles like in the README, a lit start board, settings (with how fine the picture is), credits with the AI disclosure in three languages, "Team Rei" with the seal.
+- **Website and logo files** are in the new colors: dark teal night, ivory, gold.
+- **Builds:** the Windows download build is the main one (`builds/windows/`, starts on the same picture settings as the web build), the web build stays.
 
 ## Not done yet
-- **The look is not at the target.** Three fresh critics, one after the other, compared every place with its target picture. "Professional" out of 10 in the three rounds: village 5, 6, 5; high grass 4, 5, 4; gorge 4, 4, 3; cave 3, 3, 3; road 3, 4, 4; menus 5. The first round of repairs helped, the second did not move the numbers. What all three name: objects that are still flat-shaded shapes (trees, cliffs, far mountains, the giant, mill sails, petrol station, the inside of the bus), a village street that is too open, a cave where a wall beside the camera fills a third of the picture, too few things on the market and the road. That needs new models, not more tuning: the Tripo models and a pass with real meshes for trees and rock.
-- The beam of the giant in the air was a flat wedge for all three critics. It was built again with another method after the third round (bright along its middle line, nothing at its skin).
-- The critics judged pictures. No critic has played it.
-- Clock tower with the moon face, the market and the bus got new colors and materials, no new shapes.
-- Nobody has listened to the new sounds. Nobody has tried it on an ordinary laptop, with a gamepad, or read the Arabic and the Chinese.
+- Khaled has not answered the two picture sets (`builds/next-level/progress/set-1`, `set-2`): fog amount, rain, rabbit, eyes, clouds, credits wording.
+- Downloaded but not in the game: market stalls and cart, the medieval house, the phone box, an oak, cliffs. Houses, trees with a swing, bus and giant are still our own shapes.
+- No fresh hunter for cheap-looking things has run. Places are not yet moved closer to the layout of their target pictures.
+- The itch.io pictures (`media/itch/`), the banner and the share picture still show the violet look. Khaled changes the itch.io page himself from a step list that is not written yet.
+- The other documents are not all carried over (game design, tech spec, map, steps, skills). Devlog 008 is not written.
+- `AGENTS.md` and `CLAUDE.md` still say "Web target" and "paper-and-ink look" for the site: Khaled changes rules files himself.
 
 ## Checked
-- `node tools/check.mjs game` and `web` pass. The web build has 56.2 MB (limit 95). All 43 rule tests pass.
-- In the browser on a strong computer: 280 pictures per second, and 61 to 69 in three runs with the processor four times slower, with single pictures that take longer than a sixtieth of a second (measured in the village only, not in the other places). That is at the limit, not safely over it. `Quality.cs` makes the picture coarser by itself when a computer is too slow.
-- The virtual player finishes the whole game carefully from the first street to the bus (2:29.8, 8 lights, no catch), the fast way over the roofs (27.5 s) and the way through the forest. Camera: never closer than 5 m, the hero never leaves the picture.
-- The rain lies 31 dB under the steps behind you where they sound (160 to 900 Hz): measured, not listened to.
+- `node tools/check.mjs game` passes. The virtual player finished the whole game after the new models went in.
+- The Windows build starts and ran half a minute on Direct3D 12 with no error in its log. **Nobody has looked at it or measured its speed.**
+- The web build was last built and measured before this second phase (56.2 MB, 61 to 69 pictures per second with the processor four times slower). The new fog costs more: **measure again**.
 
 ## Open for Khaled
-- Play it and say what is still wrong: `node tools/serve-web-build.mjs`, then http://localhost:8123 (or press Play in Unity).
-- Make the Tripo models from `docs/tripo-list.md`, the rabbit first.
-- Decide about the fonts (a finer type is proposed in the art bible) and about the models in `new-assets/`.
-- Everything only a person can judge: fun, fear, sound.
+- Look at the picture sets and answer. Play the Windows build: `builds/windows/DontLookAway.exe`.
+- Paste the credits from `submission/credits-to-paste.md` where Claude cannot reach.
+- Tripo models, the rabbit first.
 
 ## Next step
-Khaled plays it and says what matters most. Then: the Tripo rabbit into the game, new trees and rock in the style of the houses, the cave camera. After each part: pictures beside the target, a fresh critic, check, commit, push `midnight-rain`.
+Khaled's answers first. Then: look at the Windows build and measure both builds, the market pack and the house into the village beside target 01 and 02, the hunter, the itch pictures with a step list, and every document.
