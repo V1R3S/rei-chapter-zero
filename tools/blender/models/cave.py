@@ -18,7 +18,7 @@ def hull(m, pts, color, bevel=0.06, **more):
 
 
 # ---------------------------------------------------------------- mushrooms
-def mushroom(m, x, z, tall, wide, lean=(0.0, 0.0), sides=12, hat="tree", dots=5, y=0.0, droop=0.30):
+def mushroom(m, x, z, tall, wide, lean=(0.0, 0.0), sides=12, hat="teal", dots=5, y=0.0, droop=0.30):
     """A fat stem that bends, a wide hat, gills that glow. lean: how far its head stands beside its foot."""
     top = Vector((x + lean[0], y + tall * 0.80, z + lean[1]))
     foot = Vector((x, y - 0.05, z))
@@ -42,9 +42,9 @@ def mushroom(m, x, z, tall, wide, lean=(0.0, 0.0), sides=12, hat="tree", dots=5,
     tilt = (math.degrees(math.atan(lean[1] / tall)) * 0.8 + m.r(-4, 4), m.r(0, 360), -math.degrees(math.atan(lean[0] / tall)) * 0.8 + m.r(-4, 4))
     m.push(tuple(top), (tilt[0], 0, tilt[2]))
     h = wide * 0.62
-    c0, c1 = hat, mix(hat, "mushroom", 0.30)
+    c0, c1 = mix(hat, "mushroom", 0.35), mix(hat, "mushroom", 0.80)  # the hat glows from inside, most where it looks up: the mushrooms are the lamps of the cave
     m.lathe((0, 0, 0), [(fat * 0.6, wide * 0.13), (wide * 0.60, wide * 0.06), (wide * 0.92, -droop * wide * 0.55), (wide, -droop * wide * 0.40), (wide * 0.97, -droop * wide * 0.05), (wide * 0.78, h * 0.42), (wide * 0.45, h * 0.80), (wide * 0.15, h * 0.97), (0, h)], c0, sides=sides, wobble=0.035,
-            bevel=0.0, vary=0.04, facevary=0.04, tone=lambda p, nrm, c0=c0, c1=c1: mix(c0, c1, max(0, min(1, nrm.y))) if nrm.y > 0.1 else None)
+            glow=0.26, bevel=0.0, vary=0.04, facevary=0.04, tone=lambda p, nrm, c0=c0, c1=c1: mix(c0, c1, max(0, min(1, nrm.y))) if nrm.y > 0.1 else None)
     # below: gills. They are the lamp
     m.lathe((0, 0, 0), [(fat * 0.6, wide * 0.09), (wide * 0.60, wide * 0.02), (wide * 0.93, -droop * wide * 0.50), (wide * 0.60, -droop * wide * 0.10), (fat * 0.6, wide * 0.04)], "mushroom", sides=sides, glow=0.85, vary=0, facevary=0.0)
     ribs = sides if tall > 0.9 else 0
@@ -86,7 +86,7 @@ def Mushroom_b():
     """Two that lean on each other."""
     m = Model("Mushroom_b", 5)
     mushroom(m, -0.42, 0.05, 2.35, 1.02, (0.05, 0.02), sides=13, dots=6)
-    mushroom(m, 0.78, -0.10, 1.62, 0.80, (-0.22, 0.02), sides=12, dots=5, hat="tree2")
+    mushroom(m, 0.78, -0.10, 1.62, 0.80, (-0.22, 0.02), sides=12, dots=5, hat="teal")
     mushroom(m, 0.30, -0.62, 0.40, 0.20, (0.05, -0.05), sides=7, dots=2)
     m.occlude(reach=0.9, strength=0.45, rays=18, ground=0.0)
     return m
@@ -95,7 +95,7 @@ def Mushroom_b():
 def Mushroom_c():
     """A family: two big ones, and two small ones between them."""
     m = Model("Mushroom_c", 8)
-    mushroom(m, -0.55, 0.20, 1.85, 0.78, (0.05, -0.02), sides=12, dots=5, hat="tree2")
+    mushroom(m, -0.55, 0.20, 1.85, 0.78, (0.05, -0.02), sides=12, dots=5, hat="teal")
     mushroom(m, 0.62, 0.12, 1.50, 0.70, (-0.05, -0.03), sides=12, dots=4)
     mushroom(m, 0.02, -0.38, 0.82, 0.36, (-0.05, -0.05), sides=9, dots=3)
     mushroom(m, 0.44, -0.55, 0.52, 0.24, (-0.09, 0.0), sides=8, dots=2)
@@ -115,7 +115,7 @@ def Mushroom_d():
 def Mushroom_e():
     m = Model("Mushroom_e", 14)
     for x, z, t, w, l in ((0, 0, 0.58, 0.27, (0.03, 0.0)), (0.32, -0.16, 0.42, 0.21, (0.08, -0.03)), (-0.30, -0.10, 0.36, 0.18, (-0.07, -0.02)), (0.12, -0.40, 0.25, 0.13, (0.0, -0.04)), (-0.22, 0.28, 0.46, 0.20, (-0.05, 0.05))):
-        mushroom(m, x, z, t, w, l, sides=8, dots=2 if t > 0.4 else 0, hat="tree" if x >= 0 else "tree2")
+        mushroom(m, x, z, t, w, l, sides=8, dots=2 if t > 0.4 else 0, hat="teal")
     m.occlude(reach=0.5, strength=0.45, rays=18, ground=0.0)
     return m
 

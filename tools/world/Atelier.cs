@@ -3,7 +3,7 @@ public static partial class Map
 {
     // One material for all models, one for what bends in the wind.
     // Rock made of slabs: seen from behind its wall it is not there (World.shader, _Slabs)
-    static void SlabPaint() { MakeMat("Paint_Slabs", "#ffffff", L.Rock, 1f, 1f); var m = Load<Material>("Art/Materials/Paint_Slabs.mat"); m.SetFloat("_Painted", 1f); m.SetFloat("_Slabs", 1f); EditorUtility.SetDirty(m); mats.Clear(); }
+    static void SlabPaint() { MakeMat("Paint_Slabs", "#ffffff", L.Rock, 0.36f, 1f); /* the rock repeats every two metres: at six a wall right beside the camera was one blurred stain */ var m = Load<Material>("Art/Materials/Paint_Slabs.mat"); m.SetFloat("_Painted", 1f); m.SetFloat("_Slabs", 1f); EditorUtility.SetDirty(m); mats.Clear(); }
 
     public static string Paints()
     {

@@ -45,7 +45,8 @@ float3 Haze(float3 eye, float3 at)
     // The rain and the mist are not even: soft veils drift through the beam.
     float3 inBeam = eye + way * ((in1 + out1) * 0.5);
     float veil = SAMPLE_TEXTURE2D_LOD(_ReiNoise, sampler_ReiNoise, inBeam.xz * 0.021 + inBeam.y * 0.013 + _Time.y * float2(0.012, 0.005), 0).r;
-    return _ReiHazeColor.rgb * ((1.0 - exp(-1.7 * thick * thick)) * lerp(_ReiHazeRange.z, _ReiHazeRange.w, down) * (0.42 + 0.36 * veil));
+    // Bright along its middle and soft at its rim: a beam in wet air, not a cut-out shape.
+    return _ReiHazeColor.rgb * (0.9 * pow(saturate(thick), 2.3) * lerp(_ReiHazeRange.z, _ReiHazeRange.w, down) * (0.42 + 0.36 * veil));
 }
 
 // ---------------------------------------------------------------- mist and banks

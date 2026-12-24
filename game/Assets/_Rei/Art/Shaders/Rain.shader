@@ -97,7 +97,7 @@ Shader "Rei/Rain"
                     // Far away a streak would be thinner than a pixel and flicker. It gets wider and fainter instead.
                     float wide = max(_Long.y, far * 0.0007);
                     alive *= saturate((far - 1.5 - _ReiRainFrom) * 0.4) * (_Long.y / wide) * saturate((_Box.z * 0.5 - distance(p.xz, middle.xz)) * 0.25);
-                    output.color = Lit(p) * (0.6 + 0.8 * chance);
+                    output.color = Lit(p) * (0.45 + 0.6 * chance);
                     p += fall * (corner.y * 0.5 * _Long.x * (0.7 + 0.6 * chance)) + side * (corner.x * wide);
                 }
                 else
