@@ -20,3 +20,4 @@ game/Assets/_Rei/UI/Fonts/Rei_Latin.asset,font,Made in Unity from BalooBhaijaan2
 game/Assets/_Rei/UI/Fonts/Rei_Chinese.asset,font,Made in Unity from ZCOOLKuaiLe.ttf,SIL Open Font License 1.1,yes,2026-12-24,Chinese texts,Only the letters we use
 game/Assets/_Rei/UI/Fonts/Rei_Arabic.asset,font,Made in Unity from BalooBhaijaan2.ttf,SIL Open Font License 1.1,yes,2026-12-24,Arabic texts,The bold inside the same font file
 art/concept/key-image.png,image,Picture from the running game,Own work,yes,2026-12-24,Target for the look (docs/art-bible.md),Taken through the camera of the player
+media/itch/,image,"Pictures from our game, its models and the logo, arranged by a script written with Claude",Own work and ChatGPT Plus (logo),TODO-FILL,2026-12-24,itch.io page,Made by media/itch/build.mjs. Commercial use of the logo still to confirm. Font: Baloo Bhaijaan 2 (SIL OFL)

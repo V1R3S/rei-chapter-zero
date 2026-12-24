@@ -11,7 +11,7 @@ The night is over: the whole game stands in its real look and with its sounds, f
 - `tools/world/all.sh` builds everything again in two minutes. Changes made by hand in the scene are lost.
 - Target for the look: `art/concept/key-image.png`, a picture from the game. What Khaled likes: `docs/khaled-taste.md`.
 - Texts in English, Arabic and Simplified Chinese. The last two need a native reader.
-- **Where the work happened:** in `builds/night`, a full copy of the project with its own Unity window, because the window on the main folder froze (a test helper was called without `await`, the helper adds it now). Everything is pushed from the copy. The main folder is older: bring it to the pushed state before you work there.
+- **Where the work happened:** in `builds/night`, a full copy of the project with its own Unity window, because the window on the main folder froze (a test helper was called without `await`, the helper adds it now). Everything was pushed from the copy, and since 2026-12-24 the main folder has the same state. Work in the main folder again. `builds/night` is no longer needed once Unity has opened the main folder without a problem.
 - **Critics:** three rounds for the village, three for high grass and gorge, four for cave, road and ending, one for the menus. Every serious finding was fixed. Then Khaled asked to finish: the fourth round for high grass and gorge and the two rounds over the whole game were not done.
 - Decisions of this night are in `docs/decisions.md`, marked "Decided by Claude overnight, Khaled can change it".
 
