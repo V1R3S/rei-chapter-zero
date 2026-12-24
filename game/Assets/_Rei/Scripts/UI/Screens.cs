@@ -261,7 +261,7 @@ namespace Rei
 
         static void Slide(VisualElement parent, string text, float low, float high, float value, System.Action<float> changed)
         {
-            var slider = Add(parent, new Slider(text, low, high) { value = value, inverted = Texts.Language == Language.Arabic }, "slide");
+            var slider = Add(parent, new Slider(text, low, high) { value = value, inverted = Texts.Language == Language.Arabic, fill = true }, "slide"); // the thread is golden up to the button: you read how loud it is
             slider.RegisterValueChangedCallback(change => changed(change.newValue));
         }
 

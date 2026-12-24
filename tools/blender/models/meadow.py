@@ -561,7 +561,7 @@ VIEWS["Pond"] = [(30, 28), (-60, 20)]
 def Hay_Ball():
     """The roll that somebody pushed down here and never came back for. 2.4 m on every side, it has sunk a little."""
     m = Model("Hay_Ball", 51)
-    straw, dark = mix("hay", "stitch", 0.55), mix("hay", "rust", 0.72)  # warm and dull like old straw, never orange
+    straw, dark = mix("hay", "cloth", 0.30), mix("hay", "rust", 0.45)  # straw yellow, so the roll is the warm thing on the last terrace
     n, half = 16, 1.17
     def rim(k, grow=1.0):
         a = k * 2 * math.pi / n + 0.2

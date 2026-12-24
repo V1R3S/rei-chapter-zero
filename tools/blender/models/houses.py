@@ -310,7 +310,7 @@ def W(face, along, y=2.4, w=1.1, h=1.3):
 
 # No two alike: every house has its own wall, roof, frame and trim. Sizes, windows and doors are the ones of tools/world/Village.cs and must stay.
 spec("Hut", 4, 4, 2.7, False, "#8c8f86", [W("N", -0.9, 1.6, 0.9, 0.9)], [("N", 0.9, 0.0, True)], seed=2, roof="#5a4a3a", roof_mat="wood", patch=3, wall_mat="wood", frame=False, trim="wood", lamp=False, mended=5)
-spec("House_1", 7, 8, 4.4, True, "#c9b07c", [W("N", 0.9, 2.7), W("E", -2.2, 2.5), W("E", 2.0, 2.0), W("S", -1.3, 2.6)], [("E", 0.0, 0.0, False)], [(-1.8, 1.6)], seed=5, roof="roof", trim="#7a2d3a", lattice=True, mended=2)
+spec("House_1", 7, 8, 4.4, True, "#8f7a52", [W("N", 0.9, 2.7), W("E", -2.2, 2.5), W("E", 2.0, 2.0), W("S", -1.3, 2.6)], [("E", 0.0, 0.0, False)], [(-1.8, 1.6)], seed=5, roof="roof", trim="#7a2d3a", lattice=True, mended=2)
 spec("House_2", 6, 6, 3.9, False, "#4f8580", [W("N", -1.3, 2.7), W("N", 1.4, 2.7), W("W", 0.9, 2.2), W("S", 1.0, 2.3)], [("W", -1.2, 0.2, False)], [(1.7, -1.5)], seed=9, roof="#7a3a30", wall_mat="plaster2", trim="#d9c9a3", chimney="brick", mended=4)
 spec("House_3", 5, 5.5, 6.6, False, "#b9a98c", [W("N", 0, 5.0), W("E", -1.0, 5.0), W("E", 1.2, 2.4), W("S", -0.5, 4.7)], [("E", -1.0, 0.2, False)], [(1.4, 1.2)], seed=13, patch=9, roof="slate", roof_mat="slates", trim="#3d5364", lattice=True, mended=3)
 spec("House_4", 7.5, 5.5, 3.2, False, "#8a8f8a", [W("W", 0, 2.0), W("N", -1.8, 2.0), W("N", 1.6, 2.0), W("S", 1.5, 1.9)], [("N", 0.0, 0.0, False)], [(2.4, 1.2)], seed=17, roof="#6a5a34", roof_mat="thatch", wall_mat="stone", frame=False, trim="wood2", mended=2)

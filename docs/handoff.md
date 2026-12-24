@@ -14,14 +14,15 @@ Khaled found the finished game "really good, but the design can get way better" 
 - Khaled's downloads are in `new-assets/` (not in Git). None is used: all need a credit (CC BY), see `docs/decisions.md`.
 
 ## Not done yet
-- **The look is not at the target.** Two fresh critics compared every place with its target picture. Second round, "professional" out of 10: village 6, high grass 5, gorge 4, road 4, cave 3, menus 5. Their lists are the next work: the beam of the giant in the air, objects that still look like boxes (trees, petrol station, bus inside, passengers), the cave walls close to the camera, more things on the market and the road, sliders without a filled part.
+- **The look is not at the target.** Three fresh critics, one after the other, compared every place with its target picture. "Professional" out of 10 in the three rounds: village 5, 6, 5; high grass 4, 5, 4; gorge 4, 4, 3; cave 3, 3, 3; road 3, 4, 4; menus 5. The first round of repairs helped, the second did not move the numbers. What all three name: objects that are still flat-shaded shapes (trees, cliffs, far mountains, the giant, mill sails, petrol station, the inside of the bus), a village street that is too open, a cave where a wall beside the camera fills a third of the picture, too few things on the market and the road. That needs new models, not more tuning: the Tripo models and a pass with real meshes for trees and rock.
+- The beam of the giant in the air was a flat wedge for all three critics. It was built again with another method after the third round (bright along its middle line, nothing at its skin).
 - The critics judged pictures. No critic has played it.
 - Clock tower with the moon face, the market and the bus got new colors and materials, no new shapes.
 - Nobody has listened to the new sounds. Nobody has tried it on an ordinary laptop, with a gamepad, or read the Arabic and the Chinese.
 
 ## Checked
 - `node tools/check.mjs game` and `web` pass. The web build has 56.2 MB (limit 95). All 43 rule tests pass.
-- In the browser on a strong computer: 280 pictures per second, 69 with the processor four times slower (measured in the village only, not in the other places). `Quality.cs` makes the picture coarser by itself when a computer is too slow.
+- In the browser on a strong computer: 280 pictures per second, and 61 to 69 in three runs with the processor four times slower, with single pictures that take longer than a sixtieth of a second (measured in the village only, not in the other places). That is at the limit, not safely over it. `Quality.cs` makes the picture coarser by itself when a computer is too slow.
 - The virtual player finishes the whole game carefully from the first street to the bus (2:29.8, 8 lights, no catch), the fast way over the roofs (27.5 s) and the way through the forest. Camera: never closer than 5 m, the hero never leaves the picture.
 - The rain lies 31 dB under the steps behind you where they sound (160 to 900 Hz): measured, not listened to.
 
@@ -32,4 +33,4 @@ Khaled found the finished game "really good, but the design can get way better" 
 - Everything only a person can judge: fun, fear, sound.
 
 ## Next step
-Work down the list of the second critic, the giant's beam and the cave first, then show the pictures to a new critic. After each part: check, commit, push `midnight-rain`.
+Khaled plays it and says what matters most. Then: the Tripo rabbit into the game, new trees and rock in the style of the houses, the cave camera. After each part: pictures beside the target, a fresh critic, check, commit, push `midnight-rain`.

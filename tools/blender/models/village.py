@@ -658,7 +658,7 @@ def Well():
                 slip = 0.14 if s < 0 and row == 0 and -0.3 < x < 0.45 else 0
                 u = 0.30 + row * 0.52 + (0.06 if row else 0)
                 m.push((x + w / 2, 3.78 - u * 0.60 + (0.05 if row == 0 else 0), s * u * 0.98), (s * 31, 0, m.r(-1.5, 1.5)))
-                m.box((0, 0, s * slip), (w - 0.03, 0.10, 0.76), "roof", bevel=0.03, crooked=0.015, vary=0.12)
+                m.box((0, 0, s * slip), (w - 0.03, 0.10, 0.76), "slate" if m.rnd.random() < 0.8 else "moss", bevel=0.03, crooked=0.015, vary=0.12)  # dark mossy shingles: a bright red roof was the loudest thing on the market
                 m.pop()
                 x += w
     m.box((0, 3.80, 0), (3.2, 0.17, 0.32), "roof2", rot=(0, 0, 1), bevel=0.05, crooked=0.03)

@@ -261,7 +261,7 @@ Only inside `#if DEBUG`. Never F5, F11, F12 or Ctrl, because the browser uses th
 
 Starting targets. Step 14 measures the real numbers.
 
-**Measured again on the evening of 2026-12-24 with Midnight Rain** (rain, mist, 24 materials, the rabbit with bones): 280 pictures per second and 69 with the processor four times slower, 56.2 MB. Only the village was measured. `REI_PROFILE=1 node tools/browser-check.mjs` shows where the processor time goes: it is spread evenly, no single part stands out. `Quality.cs` makes the picture coarser by itself when a computer is too slow. The older numbers follow.
+**Measured again on the evening of 2026-12-24 with Midnight Rain** (rain, mist, 24 materials, the rabbit with bones): 280 pictures per second and 61 to 69 in three runs with the processor four times slower, 56.2 MB. That is at the limit of 60, not safely over it. Only the village was measured. `REI_PROFILE=1 node tools/browser-check.mjs` shows where the processor time goes: it is spread evenly, no single part stands out. `Quality.cs` makes the picture coarser by itself when a computer is too slow. The older numbers follow.
 
 **Measured on 2026-12-24 with all models** on one strong computer (RTX 3080), with `node tools/browser-check.mjs` in the village: 280 pictures per second (1.6 ms of processor work for each), and 92 to 94 in four runs with the processor made four times slower. The build has 39.1 MB and loads in 1.3 s from the same computer. Without the sounds it had 29.8 MB. Unpacked in memory the sounds of the first place take 80 MB. With the cubes it was 14.5 MB and about as fast. A hidden browser window shows only 1 or 2 pictures per second: that is the browser saving power, not the game. An ordinary laptop is still not tested.
 
