@@ -40,13 +40,26 @@ namespace Rei
 
         void Update()
         {
+            // The player may choose in the settings: always fine, or always fast.
+            int wish = Options.Picture;
+            if (wish != 0)
+            {
+                int wanted = wish == 1 ? 0 : fine.Length - 1;
+                if (wanted != Step) Set(wanted);
+                return;
+            }
             float took = Time.unscaledDeltaTime;
             // A pause, a window in the background or one long picture while something loads say nothing about speed.
             if (Time.timeScale <= 0f || !Application.isFocused || took > 0.25f || Step >= fine.Length - 1) { slowFor = 0f; return; }
             usual = Mathf.Lerp(usual, took, 0.06f);
             slowFor = usual > 1f / slowest ? slowFor + took : 0f;
             if (slowFor < patience) return;
-            Step++;
+            Set(Step + 1);
+        }
+
+        void Set(int step)
+        {
+            Step = step;
             slowFor = 0f;
             usual = 1f / 60f;
             if (pipeline) pipeline.renderScale = fullScale * fine[Step];

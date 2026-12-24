@@ -21,6 +21,9 @@ namespace Rei
         Button goOn, again;
         bool overLanguages;  // a click on a language does not start the game
         bool languageByKeys; // then the new menu has the same button in the focus
+        [Tooltip("The logo in the colors of the night (UI/Pieces/Logo_Night.png). It is drawn as a grid of points, so it can wobble.")] [SerializeField] Texture2D logo;
+        VisualElement sheet;
+        int openSheet;       // over the title: 0 nothing, 1 the settings, 2 who made what
 
         void OnEnable()
         {
@@ -63,6 +66,14 @@ namespace Rei
             VisualElement maker = Add(title, new VisualElement { pickingMode = PickingMode.Ignore }, "maker");
             Add(maker, new VisualElement { pickingMode = PickingMode.Ignore }, "seal");
             Add(maker, new Label("Team Rei") { pickingMode = PickingMode.Ignore }, "maker-name");
+            // Under the start: the settings, and who made what and how AI was used.
+            VisualElement more = Add(title, new VisualElement(), "title-more");
+            Small(more, Texts.Settings, () => Open(1));
+            Small(more, Texts.Credits, () => Open(2));
+            more.RegisterCallback<PointerEnterEvent>(_ => overLanguages = true);
+            more.RegisterCallback<PointerLeaveEvent>(_ => overLanguages = false);
+            sheet = Screen(all, "sheet");
+            Open(flow.Now == GameFlow.State.Title ? openSheet : 0); // a new language builds everything again: what was open stays open
 
             pause = Screen(all, "pause");
             Hang(pause, true);
@@ -109,7 +120,7 @@ namespace Rei
             VisualElement strings = Add(hanger, new VisualElement { pickingMode = PickingMode.Ignore }, "strings");
             Add(strings, new VisualElement { pickingMode = PickingMode.Ignore }, "string");
             Add(strings, new VisualElement { pickingMode = PickingMode.Ignore }, "string");
-            Add(hanger, new VisualElement { pickingMode = PickingMode.Ignore }, "logo");
+            Add(hanger, new Wobbly(logo), "logo");
             hangers.Add(hanger);
         }
 
@@ -196,12 +207,60 @@ namespace Rei
 
         void Update()
         {
-            if (flow.Now == GameFlow.State.Title && (Clicked() && !overLanguages || PressedStart() && !(all.focusController?.focusedElement is Button))) flow.Begin();
+            if (flow.Now == GameFlow.State.Title && openSheet == 0 && (Clicked() && !overLanguages || PressedStart() && !(all.focusController?.focusedElement is Button))) flow.Begin();
             if (clock.style.display == DisplayStyle.Flex) clock.text = Result.Clock(run.Seconds);
             Swing();
             float held = flow.SkipHeld;
             skip.EnableInClassList("skip--on", held > 0.02f);
             skipFill.style.width = Length.Percent(held * 100f);
+        }
+
+        void Small(VisualElement parent, string text, System.Action action)
+        {
+            Button button = Add(parent, new Button(() => { Pressed?.Invoke(); action(); }) { text = text }, "language");
+            button.RegisterCallback<FocusEvent>(_ => { if (Time.unscaledTime > quietUntil) Touched?.Invoke(); });
+        }
+
+        // The settings, or who made what. They lie over the title.
+        void Open(int which)
+        {
+            openSheet = which;
+            sheet.Clear();
+            Switch(sheet, which != 0);
+            if (which == 0) { overLanguages = false; return; }
+            VisualElement panel = Add(sheet, new VisualElement(), "panel");
+            Text(panel, which == 1 ? Texts.Settings : Texts.Credits, "headline");
+            if (which == 1)
+            {
+                Slide(panel, Texts.Sound, 0f, 1f, Options.Sound, value => Options.Sound = value);
+                Slide(panel, Texts.Music, 0f, 1f, Options.Music, value => Options.Music = value);
+                Slide(panel, Texts.MouseSpeed, 0.3f, 2f, Options.MouseSpeed, value => Options.MouseSpeed = value);
+                Button fine = null;
+                fine = Press(panel, Texts.Picture + Texts.Dot + Texts.PictureIs(Options.Picture), () =>
+                {
+                    Options.Picture = (Options.Picture + 1) % 3;
+                    fine.text = Texts.Picture + Texts.Dot + Texts.PictureIs(Options.Picture);
+                    Texts.Direct(fine);
+                });
+                fine.AddToClassList("press--small");
+                Languages(panel);
+            }
+            else
+            {
+                panel.AddToClassList("panel--wide");
+                ScrollView list = Add(panel, new ScrollView(ScrollViewMode.Vertical), "credits");
+                Text(list, Texts.MadeBy, "credit");
+                Text(list, Texts.AiHead, "credit-head");
+                Text(list, Texts.AiUse, "credit");
+                Text(list, Texts.OthersHead, "credit-head");
+                Text(list, Texts.OthersUse, "credit");
+                foreach (var (name, maker, link) in Texts.Others) Text(list, "“" + name + "”  –  " + maker + "  –  " + link, "credit-line");
+                Text(list, Texts.RestHead, "credit-head");
+                Text(list, Texts.RestUse, "credit");
+            }
+            Button back = Press(panel, Texts.Back, () => Open(0));
+            back.AddToClassList("press--small");
+            Choose(back);
         }
 
         static bool Clicked() => Mouse.current?.leftButton.wasPressedThisFrame ?? false;

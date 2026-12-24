@@ -25,12 +25,12 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _FadeEnd: 0.3
+    - _FadeEnd: 0.1
     - _FadeStart: 1
     - _Rise: 0.5
-    - _Soft: 0.7
-    - _Strength: 0.62
+    - _Soft: 1.4
+    - _Strength: 0.16
     m_Colors:
-    - _BaseColor: {r: 1, g: 0.7607843, b: 0.2901961, a: 1}
+    - _BaseColor: {r: 0.8117647, g: 0.7647059, b: 0.6509804, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

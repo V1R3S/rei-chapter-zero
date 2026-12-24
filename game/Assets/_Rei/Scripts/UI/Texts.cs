@@ -13,6 +13,19 @@ namespace Rei
     {
         static readonly string[]
             start = { "Click to start", "انقر للبدء", "点击开始" }, skip = { "Hold to skip", "اضغط مطولًا للتخطي", "长按跳过" },
+            settings = { "Settings", "الإعدادات", "设置" }, credits = { "Credits", "الشكر والمصادر", "制作人员" }, back = { "Back", "رجوع", "返回" },
+            picture = { "Picture", "الصورة", "画面" }, pictureAuto = { "Chooses by itself", "تلقائي", "自动" }, pictureFine = { "Fine", "دقيقة", "精细" }, pictureFast = { "Fast", "سريعة", "流畅" },
+            madeBy = { "A game by Team Rei, made for Tripothon S1.5.", "لعبة من فريق Rei، صُنعت لمسابقة Tripothon S1.5.", "Team Rei 为 Tripothon S1.5 制作的游戏。" },
+            aiHead = { "How AI was used", "كيف استُخدم الذكاء الاصطناعي", "AI 的使用" },
+            aiUse = { "The idea, the story and every decision are ours. The code, the shaders and the programs that build our own models were written with Claude (Anthropic). The logo and the concept pictures were made with ChatGPT. No Tripo model is in the game yet.",
+                "الفكرة والقصة وكل القرارات لنا. الشيفرة والمظللات والبرامج التي تبني نماذجنا كُتبت بمساعدة Claude (Anthropic). الشعار وصور التصوّر صُنعت بواسطة ChatGPT. لا يوجد نموذج من Tripo في اللعبة بعد.",
+                "创意、故事和所有决定都出自我们。代码、着色器和生成自制模型的程序由 Claude (Anthropic) 协助编写。标志和概念图由 ChatGPT 制作。游戏中还没有 Tripo 模型。" },
+            othersHead = { "Models by other makers", "نماذج من صنّاع آخرين", "其他作者的模型" },
+            othersUse = { "Used under CC BY 4.0 and changed by Team Rei: size, fewer triangles, smaller pictures, new colors.", "مستخدمة بموجب CC BY 4.0 وعدّلها فريق Rei: الحجم، مثلثات أقل، صور أصغر، ألوان جديدة.", "依据 CC BY 4.0 使用，并由 Team Rei 修改：尺寸、更少的三角形、更小的贴图、新的颜色。" },
+            restHead = { "Textures, sounds, letters", "الخامات والأصوات والخطوط", "贴图、声音、字体" },
+            restUse = { "Textures: Poly Haven, CC0. Sounds: 56 recordings from freesound.org, all CC0. Letters: Baloo Bhaijaan 2 and ZCOOL KuaiLe, SIL Open Font License. Made with Unity and Blender.",
+                "الخامات: Poly Haven، ‏CC0. الأصوات: 56 تسجيلًا من freesound.org، كلها CC0. الخطوط: Baloo Bhaijaan 2 و ZCOOL KuaiLe، رخصة SIL Open Font. صُنعت باستخدام Unity و Blender.",
+                "贴图：Poly Haven，CC0。声音：来自 freesound.org 的 56 段录音，均为 CC0。字体：Baloo Bhaijaan 2 和 ZCOOL KuaiLe，SIL 开放字体许可。使用 Unity 和 Blender 制作。" },
             move = { "Move", "تحرّك", "移动" }, jump = { "Jump", "اقفز", "跳跃" }, look = { "Look around", "انظر حولك", "环顾四周" }, glide = { "Hold to glide", "اضغط مطولًا لتحلّق", "按住滑翔" }, behind = { "Look behind you", "انظر خلفك", "看看身后" },
             space = { "Space", "المسافة", "空格" }, mouse = { "Mouse", "الفأرة", "鼠标" },
             paused = { "Paused", "توقف مؤقت", "已暂停" }, goOn = { "Continue", "متابعة", "继续" }, startAgain = { "Start again", "ابدأ من جديد", "重新开始" }, sure = { "Sure? Press again", "متأكد؟ اضغط مرة أخرى", "确定吗？再按一次" }, pause = { "Pause", "إيقاف مؤقت", "暂停" },
@@ -51,6 +64,25 @@ namespace Rei
 
         public static string Start => In(start);
         public static string Skip => In(skip);
+        public static string Settings => In(settings);
+        public static string Credits => In(credits);
+        public static string Back => In(back);
+        public static string Picture => In(picture);
+        public static string PictureIs(int wish) => In(wish == 1 ? pictureFine : wish == 2 ? pictureFast : pictureAuto);
+        public static string MadeBy => In(madeBy);
+        public static string AiHead => In(aiHead);
+        public static string AiUse => In(aiUse);
+        public static string OthersHead => In(othersHead);
+        public static string OthersUse => In(othersUse);
+        public static string RestHead => In(restHead);
+        public static string RestUse => In(restUse);
+        /// <summary>The models of other makers that are in the game: title, maker. The same list as LICENSE-ASSETS.md. Names stay as their makers wrote them.</summary>
+        public static readonly (string title, string maker, string link)[] Others =
+        {
+            ("Stylized Well", "misiek13 (Michał Solarek)", "sketchfab.com/misiek13"), ("Stylized Mushroom (2)", "a_wilczek (Agata Wilczek)", "sketchfab.com/a_wilczek"),
+            ("Stylized Minecart", "Skylar Muffin", "sketchfab.com/boopdesignstudio"), ("Stylized Crystals", "Citron Legacy", "sketchfab.com/CitronLegacy"),
+            ("Handpainted Tree Pack", "rudolfs", "sketchfab.com/rudolfs"), ("Stylized Rocks and Cliffs Pack", "3dmarkus.art", "sketchfab.com/3dmarkus.art"),
+        };
         public static string Move => In(move);
         public static string Jump => In(jump);
         public static string Look => In(look);

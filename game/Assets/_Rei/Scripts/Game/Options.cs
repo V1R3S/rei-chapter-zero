@@ -5,7 +5,14 @@ namespace Rei
     /// <summary>What the player has chosen in the pause menu. The browser remembers it.</summary>
     public static class Options
     {
-        const string SoundKey = "vol_sound", MusicKey = "vol_music", MouseKey = "mouse_speed", LanguageKey = "language";
+        const string SoundKey = "vol_sound", MusicKey = "vol_music", MouseKey = "mouse_speed", LanguageKey = "language", PictureKey = "picture";
+
+        /// <summary>How fine the picture is: 0 the game chooses by how fast the computer is (Quality.cs), 1 always fine, 2 always fast.</summary>
+        public static int Picture
+        {
+            get => Mathf.Clamp(PlayerPrefs.GetInt(PictureKey, 0), 0, 2);
+            set => PlayerPrefs.SetInt(PictureKey, value);
+        }
 
         /// <summary>0 to 1.</summary>
         public static float Sound

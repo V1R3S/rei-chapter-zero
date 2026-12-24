@@ -12,20 +12,22 @@
 .strings { flex-direction: row; justify-content: space-between; width: 420px; height: 64px; }
 .string { width: 12px; height: 100%; background-image: url("Pieces/String.png"); background-size: 12px 128px; background-repeat: repeat-y; }
 /* The picture is 836 x 542. It is never drawn bigger than that on a screen with 1080 lines. */
-.logo { width: 700px; height: 454px; margin-top: -14px; background-image: url("Pieces/Logo_Night.png"); background-size: contain; background-position: center; background-repeat: no-repeat; }
+.logo { width: 700px; height: 454px; margin-top: -14px; } /* Wobbly.cs draws the picture: every point of it drifts, like the logo in the README */
 .hanger--small > .strings { width: 190px; height: 34px; }
 .hanger--small > .logo { width: 300px; height: 195px; margin-top: -8px; }
 
 /* ---- title */
 /* Khaled likes the title as it was laid out: the logo over the living village in the middle, the start under it */
 .title { justify-content: flex-start; }
-.start { margin-top: 30px; min-width: 560px; height: 128px; padding: 0 90px 8px 90px; font-size: 56px; color: #e6d9bd; -unity-text-align: middle-center; text-shadow: 0 3px 0 rgba(10, 6, 2, 0.6);
-    background-image: url("Pieces/Board.png"); -unity-slice-left: 40; -unity-slice-right: 40; -unity-slice-top: 30; -unity-slice-bottom: 34; -unity-slice-scale: 1px; rotate: -1.1deg;
-    transition-property: translate, rotate, color; transition-duration: 0.16s; transition-timing-function: ease-out-back; }
-.start:hover { background-image: url("Pieces/Board_Lit.png"); color: #ffe9b8; text-shadow: 0 3px 0 rgba(10, 6, 2, 0.6); translate: 0 -5px; rotate: 0.6deg; }
-.maker { position: absolute; left: 30px; bottom: 22px; flex-direction: row; align-items: center; }
+.start { margin-top: 30px; min-width: 560px; height: 128px; padding: 0 90px 8px 90px; font-size: 56px; color: #ffe9b8; -unity-text-align: middle-center; text-shadow: 0 3px 0 rgba(10, 6, 2, 0.6);
+    background-image: url("Pieces/Board_Lit.png"); -unity-slice-left: 40; -unity-slice-right: 40; -unity-slice-top: 30; -unity-slice-bottom: 34; -unity-slice-scale: 1px; rotate: -1.1deg;
+    transition-property: translate, rotate, color; transition-duration: 0.16s; transition-timing-function: ease-out-back; } /* a lantern always shines on the start: it is the one thing to press */
+.start:hover { color: #fff6dc; translate: 0 -7px; rotate: 0.8deg; }
+.start:active { translate: 0 4px; rotate: 0deg; }
+.maker { position: absolute; left: 30px; bottom: 20px; flex-direction: row; align-items: center; padding: 6px 26px 8px 14px; rotate: 1.2deg;
+    background-image: url("Pieces/Tag.png"); -unity-slice-left: 28; -unity-slice-right: 28; -unity-slice-top: 28; -unity-slice-bottom: 28; -unity-slice-scale: 0.8px; } /* a pale label: the dark ink of the seal needs it */
 .seal { width: 62px; height: 63px; background-image: url("Pieces/Seal.png"); background-size: contain; rotate: -6deg; }
-.maker-name { margin-left: 10px; font-size: 26px; color: #e6d9bd; text-shadow: 0 2px 0 rgba(4, 14, 18, 0.7); -unity-font-definition: url("Fonts/Rei_Latin.asset"); -unity-text-generator: standard; }
+.maker-name { margin-left: 8px; font-size: 26px; color: #3a2a1c; -unity-font-definition: url("Fonts/Rei_Latin.asset"); -unity-text-generator: standard; }
 
 .languages { flex-direction: row; justify-content: center; margin-top: 24px; }
 .languages--title { position: absolute; right: 30px; bottom: 22px; margin-top: 0; }
@@ -124,3 +126,18 @@
 .film--on > .skip--on { opacity: 1; translate: 0 0; }
 .skip-fill { position: absolute; left: 0; bottom: 5px; height: 4px; width: 0; background-color: #8a1f26; }
 .arabic .skip { right: auto; left: 34px; }
+
+/* ---- under the start: settings and credits. Their sheets lie over the title */
+.title-more { flex-direction: row; justify-content: center; margin-top: 20px; }
+.title-more > .language { height: 62px; padding: 0 30px 4px 30px; font-size: 25px; margin: 0 9px; }
+.sheet { background-color: rgba(3, 12, 16, 0.74); }
+.panel--wide { width: 1060px; }
+.press--small { height: 78px; font-size: 28px; }
+.credits { max-height: 560px; margin: 4px 0 12px 0; }
+.credit { font-size: 23px; color: #e6d9bd; white-space: normal; margin: 0 0 8px 0; padding: 0; }
+.credit-head { font-size: 29px; color: #ffc24a; margin: 14px 0 4px 0; padding: 0; text-shadow: 0 2px 0 rgba(4, 14, 18, 0.5); }
+.credit-line { font-size: 21px; color: #cfc3a6; white-space: normal; margin: 0 0 3px 0; padding: 0; -unity-font-definition: url("Fonts/Rei_Latin.asset"); -unity-text-generator: standard; }
+.credits .unity-scroller--vertical { width: 14px; }
+.credits #unity-dragger { background-color: #b8923a; border-width: 0; border-radius: 6px; }
+.credits #unity-tracker { background-color: rgba(4, 14, 18, 0.5); border-width: 0; }
+.credits .unity-repeat-button { display: none; }
