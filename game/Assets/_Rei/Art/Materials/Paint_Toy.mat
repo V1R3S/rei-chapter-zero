@@ -39,7 +39,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Bump: 1.7
+    - _Bump: 2.7
     - _Cull: 2
     - _Cut: 0
     - _DstBlend: 0
@@ -48,20 +48,20 @@ Material:
     - _GlowPower: 1.25
     - _GlowTaken: 0.6
     - _Gone: 0
-    - _Lift: 0.2
+    - _Lift: 0.15
     - _Mat: 18
     - _Moss: 0
     - _Painted: 1
     - _PatternSize: 1.2
     - _PatternStrength: 0.05
     - _Rest: 1
-    - _Scale: 0.8
+    - _Scale: 2.3
     - _SeeThrough: 0
     - _Slabs: 0
     - _SrcBlend: 1
     - _Stamp: 4
     - _Textured: 0
-    - _Wet: 0.4
+    - _Wet: 0.12
     - _Wind: 0
     - _WorldPattern: 0
     m_Colors:
