@@ -77,8 +77,8 @@ Needs: the last way, wide and empty. The world of people is over, but the bus st
 |---|---|---|
 | Landmark | Petrol_Station with Petrol_Sign, Loading_Station with a crane | 2 |
 | Cover | Three wagons, Car, broken walls, moving boxes |  |
-| Stories | Family_Sign with a scratched face, Phone_Box with a hanging receiver, one shoe, suitcases, Bus_Stop |  |
-| Road | Slabs, cracks, white lines, lamps (one flickers), poles with wires, dead bushes |  |
+| Stories | Family_Sign with a scratched face, Phone_Box with a hanging receiver, one shoe, suitcases, Bus_Stop, Cold_Fire, Chalk_Game. Luggage_Heap_a and _b close the way past the bus |  |
+| Road | Slabs, cracks, white lines, lamps (one flickers, Street_Lamp_e has fallen across the road), poles with wires, dead bushes |  |
 
 ## Not models
 

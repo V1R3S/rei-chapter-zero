@@ -185,9 +185,10 @@ The narrow lens has a price: in the gorge and on the road you do not always see 
 ## Screens
 
 - **While you play:** eight small windows in the top left corner. They go dark with the houses. Key pictures appear only the first time.
-- **Title:** the living village, the logo (a picture, the same in every language), “Click to start”, the language, sound.
+- **Title:** the living village, the logo (a picture, the same in every language), “Click to start”, the language. The sound slider is in the pause menu.
 - **Pause:** continue, start again, sound, mouse speed, language. The camera never shakes and nothing flashes, so there is no switch for it. Music gets its own slider together with the music.
-- **End:** the bus from behind, lights saved, time, best result, “Play again”.
+- **All lights lost:** the last window of the village. Its light dies, and somebody else looks out of it. Then you are back in your place with four lights.
+- **End:** the village from above with the lights that still burn, and a card: lights saved, one sentence about the seats in the bus, time, best result, “Play again”.
 
 ## Texts
 
@@ -207,6 +208,8 @@ The Arabic and Chinese were written by Claude and still need a native reader.
 | startAgain | Start again | 重新开始 | ابدأ من جديد |
 | sound | Sound | 声音 | الصوت |
 | mouseSpeed | Mouse speed | 鼠标速度 | سرعة الفأرة |
+| sure | Sure? Press again | 确定吗？再按一次 | متأكد؟ اضغط مرة أخرى |
+| pause | Pause | 暂停 | إيقاف مؤقت |
 | nightWon | The night won | 黑夜赢了 | انتصر الليل |
 | everyWindowDark | Every window is dark | 所有的窗户都黑了 | كل النوافذ مظلمة |
 | everyoneThere (8 lights) | Everyone is on the bus | 大家都上车了 | الجميع في الحافلة |

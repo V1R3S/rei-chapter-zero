@@ -13,13 +13,14 @@ namespace Rei
     {
         [SerializeField] GameFlow flow;
         [SerializeField] RunState run;
+        [SerializeField] LostNight lostNight;
         [SerializeField] StyleSheet style;
 
         VisualElement all, title, pause, night, end, windows;
         Label clock, saved, seats, time, best;
-        NightPicture picture;
         Button goOn, again;
-        bool overLanguages; // a click on a language does not start the game
+        bool overLanguages;  // a click on a language does not start the game
+        bool languageByKeys; // then the new menu has the same button in the focus
 
         void OnEnable()
         {
@@ -32,6 +33,7 @@ namespace Rei
 
             flow.Changed += Show;
             flow.PausedChanged += ShowPause;
+            lostNight.LastWindowDied += ShowNight;
             Texts.Changed += Build;
         }
 
@@ -56,15 +58,15 @@ namespace Rei
             VisualElement panel = Add(pause, new VisualElement(), "panel");
             Text(panel, Texts.Paused, "headline");
             goOn = Press(panel, Texts.Continue, () => flow.SetPaused(false));
-            Press(panel, Texts.StartAgain, flow.StartAgain);
+            PressTwice(panel, Texts.StartAgain, flow.StartAgain);
             Slide(panel, Texts.Sound, 0f, 1f, Options.Sound, value => Options.Sound = value);
             Slide(panel, Texts.MouseSpeed, 0.3f, 2f, Options.MouseSpeed, value => Options.MouseSpeed = value);
             Languages(panel);
 
             night = Screen(all, "night");
-            picture = Add(night, new NightPicture(), "picture");
-            Text(night, Texts.NightWon, "headline");
-            Text(night, Texts.EveryWindowDark, "seats");
+            VisualElement plate = Add(night, new VisualElement { pickingMode = PickingMode.Ignore }, "plate");
+            Text(plate, Texts.NightWon, "headline");
+            Text(plate, Texts.EveryWindowDark, "seats");
 
             end = Screen(all, "end");
             VisualElement card = Add(end, new VisualElement(), "card");
@@ -79,6 +81,8 @@ namespace Rei
             Show(flow.Now);
             ShowPause(flow.IsPaused);
             Texts.Direct(all);
+            if (languageByKeys && flow.IsPaused) pause.Q<Button>(className: "language--on").Focus();
+            languageByKeys = false;
         }
 
         VisualElement Languages(VisualElement parent)
@@ -87,7 +91,13 @@ namespace Rei
             foreach (Language one in System.Enum.GetValues(typeof(Language)))
             {
                 Language chosen = one;
-                var button = Add(row, new Button(() => Texts.Language = chosen) { text = Texts.NameOf(one) }, "language");
+                var button = Add(row, new Button { text = Texts.NameOf(one) }, "language");
+                button.clickable.clickedWithEventInfo += press =>
+                {
+                    languageByKeys = !(press is IPointerEvent) && !(press is IMouseEvent);
+                    Texts.Language = chosen;
+                    if (flow.Now == GameFlow.State.Title) button.Blur(); // the next Enter starts the game
+                };
                 button.AddToClassList(Texts.ClassOf(one));
                 button.EnableInClassList("language--on", one == Texts.Language);
             }
@@ -100,6 +110,7 @@ namespace Rei
         {
             flow.Changed -= Show;
             flow.PausedChanged -= ShowPause;
+            lostNight.LastWindowDied -= ShowNight;
             Texts.Changed -= Build;
             all.RemoveFromHierarchy();
         }
@@ -112,7 +123,7 @@ namespace Rei
             // The first game has no clock: nobody should hurry before they know the way.
             bool plays = state == GameFlow.State.Opening || state == GameFlow.State.Playing || state == GameFlow.State.Caught;
             Switch(clock, plays && Result.GamesFinished > 0);
-            if (state == GameFlow.State.NightWon) picture.Play();
+            night.RemoveFromClassList("night--on");
             if (state == GameFlow.State.End) ShowResult();
         }
 
@@ -120,13 +131,15 @@ namespace Rei
         {
             Result now = flow.Last, record = Result.Best;
             for (int i = 0; i < windows.childCount; i++) windows[i].EnableInClassList("window--dark", i < RunState.AllLights - now.lights);
-            saved.text = $"{Texts.LightsSaved}  {now.lights} / {RunState.AllLights}";
+            saved.text = $"{Texts.LightsSaved}  {Texts.OutOf(now.lights, RunState.AllLights)}";
             seats.text = Texts.Seats(now.lights);
             time.text = $"{Texts.Time}  {Result.Clock(now.seconds)}";
-            best.text = flow.LastWasBest ? Texts.NewBest : $"{Texts.Best}  {record.lights} / {RunState.AllLights}  ·  {Result.Clock(record.seconds)}";
+            best.text = flow.LastWasBest ? Texts.NewBest : $"{Texts.Best}  {Texts.OutOf(record.lights, RunState.AllLights)}{Texts.Dot}{Result.Clock(record.seconds)}";
             best.EnableInClassList("best--new", flow.LastWasBest);
             again.Focus();
         }
+
+        void ShowNight() => night.AddToClassList("night--on");
 
         void ShowPause(bool isPaused)
         {
@@ -137,11 +150,14 @@ namespace Rei
 
         void Update()
         {
-            if (flow.Now == GameFlow.State.Title && !overLanguages && PressedStart()) flow.Begin();
+            if (flow.Now == GameFlow.State.Title && (Clicked() && !overLanguages || PressedStart() && !(all.focusController?.focusedElement is Button))) flow.Begin();
             if (clock.style.display == DisplayStyle.Flex) clock.text = Result.Clock(run.Seconds);
         }
 
-        static bool PressedStart() => (Mouse.current?.leftButton.wasPressedThisFrame ?? false) || (Gamepad.current?.buttonSouth.wasPressedThisFrame ?? false)
+        static bool Clicked() => Mouse.current?.leftButton.wasPressedThisFrame ?? false;
+
+        // Not while a language has the focus: then the same key picks it.
+        static bool PressedStart() => (Gamepad.current?.buttonSouth.wasPressedThisFrame ?? false)
             || (Keyboard.current != null && (Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.enterKey.wasPressedThisFrame));
 
         // ------------------------------------------------------------ small helpers
@@ -162,11 +178,32 @@ namespace Rei
 
         static Label Text(VisualElement parent, string text, string className) => Add(parent, new Label(text) { pickingMode = PickingMode.Ignore }, className);
 
-        static Button Press(VisualElement parent, string text, System.Action action) => Add(parent, new Button(action) { text = text }, "press");
+        // Only the focus is orange. The mouse takes it when it really moves, so there is never more than one.
+        static Button Press(VisualElement parent, string text, System.Action action)
+        {
+            Button button = Add(parent, new Button(action) { text = text }, "press");
+            button.RegisterCallback<PointerMoveEvent>(_ => button.Focus());
+            return button;
+        }
+
+        // For what cannot be taken back: the first press only asks.
+        static void PressTwice(VisualElement parent, string text, System.Action action)
+        {
+            Button button = null;
+            bool asked = false;
+            void Ask(bool on)
+            {
+                asked = on;
+                button.text = on ? Texts.Sure : text;
+                Texts.Direct(button);
+            }
+            button = Press(parent, text, () => { if (asked) action(); else Ask(true); });
+            button.RegisterCallback<BlurEvent>(_ => Ask(false));
+        }
 
         static void Slide(VisualElement parent, string text, float low, float high, float value, System.Action<float> changed)
         {
-            var slider = Add(parent, new Slider(text, low, high) { value = value }, "slide");
+            var slider = Add(parent, new Slider(text, low, high) { value = value, inverted = Texts.Language == Language.Arabic }, "slide");
             slider.RegisterValueChangedCallback(change => changed(change.newValue));
         }
 

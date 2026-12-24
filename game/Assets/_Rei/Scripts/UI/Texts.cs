@@ -15,7 +15,7 @@ namespace Rei
             start = { "Click to start", "انقر للبدء", "点击开始" },
             move = { "Move", "تحرّك", "移动" }, jump = { "Jump", "اقفز", "跳跃" }, look = { "Look around", "انظر حولك", "环顾四周" }, glide = { "Hold to glide", "اضغط مطولًا لتحلّق", "按住滑翔" }, behind = { "Look behind you", "انظر خلفك", "看看身后" },
             space = { "Space", "المسافة", "空格" }, mouse = { "Mouse", "الفأرة", "鼠标" },
-            paused = { "Paused", "توقف مؤقت", "已暂停" }, goOn = { "Continue", "متابعة", "继续" }, startAgain = { "Start again", "ابدأ من جديد", "重新开始" },
+            paused = { "Paused", "توقف مؤقت", "已暂停" }, goOn = { "Continue", "متابعة", "继续" }, startAgain = { "Start again", "ابدأ من جديد", "重新开始" }, sure = { "Sure? Press again", "متأكد؟ اضغط مرة أخرى", "确定吗？再按一次" }, pause = { "Pause", "إيقاف مؤقت", "暂停" },
             sound = { "Sound", "الصوت", "声音" }, mouseSpeed = { "Mouse speed", "سرعة الفأرة", "鼠标速度" },
             nightWon = { "The night won", "انتصر الليل", "黑夜赢了" },
             everyWindowDark = { "Every window is dark", "كل النوافذ مظلمة", "所有的窗户都黑了" },
@@ -60,6 +60,12 @@ namespace Rei
         public static string Paused => In(paused);
         public static string Continue => In(goOn);
         public static string StartAgain => In(startAgain);
+        /// <summary>Five of eight. With spaces an Arabic line would turn it into eight of five.</summary>
+        public static string OutOf(int some, int all) => Language == Language.Arabic ? $"{some}/{all}" : $"{some} / {all}";
+        /// <summary>Between two numbers in one line.</summary>
+        public static string Dot => Language == Language.Arabic ? " \u200F–\u200F " : "  ·  ";
+        public static string Sure => In(sure);
+        public static string Pause => In(pause);
         public static string Sound => In(sound);
         public static string MouseSpeed => In(mouseSpeed);
         public static string NightWon => In(nightWon);

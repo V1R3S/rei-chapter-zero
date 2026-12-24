@@ -2519,10 +2519,10 @@ for _k in "abc":
     MODELS.append(_f)
 
 
-@family(["Shade_1", "Shade_2", "Shade_3", "Shade_4", "Shade_5", "Shade_6", "Shade_7", "Shade_8"], (0, 0))
+@family(["Shade_1", "Shade_2", "Shade_3", "Shade_4", "Shade_5", "Shade_6", "Shade_7", "Shade_8", "Shade_9"], (0, 0))
 def shade(m, who):
-    """The inhabitants of the eight houses as shadows behind their windows: flat, dark, with eyes. The same ones who sit in the bus at the end (Guest_1 to 8 in big.py)."""
-    dark, z = "shadow", 0.012
+    """The inhabitants of the eight houses as shadows behind their windows: flat, dark, with eyes. The same ones who sit in the bus at the end (Guest_1 to 8 in big.py). Number 9 lives nowhere. It looks out of the last window when the night has won."""
+    dark, z = "shadow" if who != "9" else mix("shadow", "giant2", 0.62), 0.012
 
     def disc(x, y, rx, ry, rot=0, color=dark):
         m.ball((x, y, 0), (rx, ry, z), color, detail=2, vary=0, rot=(0, 0, rot))
@@ -2534,10 +2534,18 @@ def shade(m, who):
         for s in (-1, 1):
             m.ball((s * x, y, -z), (r, r * 1.15, 0.006), "accent", detail=1, vary=0, glow=0.95)
 
-    big = {"1": 1.0, "2": 0.78, "3": 1.04, "4": 0.94, "5": 1.04, "6": 1.02, "7": 0.80, "8": 0.98}[who]
+    big = {"1": 1.0, "2": 0.78, "3": 1.04, "4": 0.94, "5": 1.04, "6": 1.02, "7": 0.80, "8": 0.98, "9": 1.0}[who]
     m.push(scale=big)
     flat([(-0.27, 0), (0.27, 0), (0.24, 0.18), (0.12, 0.27), (-0.12, 0.27), (-0.24, 0.18)])  # shoulders
-    if who == "1":  # the mole with its hat
+    if who == "9":  # the one who follows you: long torn ears, one bent, and an eye on its thread
+        disc(0, 0.40, 0.165, 0.18)
+        flat([(-0.14, 0.50), (-0.04, 0.55), (-0.07, 0.80), (-0.17, 0.79)]), flat([(-0.17, 0.79), (-0.07, 0.80), (-0.20, 0.71), (-0.33, 0.60), (-0.36, 0.67)])
+        flat([(0.04, 0.55), (0.14, 0.50), (0.21, 0.76), (0.15, 0.83), (0.08, 0.80)])
+        m.box((0.075, 0.375, -z - 0.004), (0.010, 0.11, 0.004), "cloth", bevel=0)
+        for x, y, r in ((-0.070, 0.43, 0.052), (0.080, 0.315, 0.057)):
+            m.ball((x, y, -z), (r, r, 0.008), "cloth", detail=2, vary=0, glow=0.9)
+            m.ball((x + 0.004, y - 0.008, -z - 0.008), (r * 0.36, r * 0.36, 0.005), "shadow", detail=1, vary=0)
+    elif who == "1":  # the mole with its hat
         disc(0, 0.40, 0.19, 0.17); disc(0, 0.34, 0.07, 0.06)
         flat([(-0.27, 0.50), (0.27, 0.52), (0.26, 0.55), (-0.26, 0.53)]); flat([(-0.15, 0.52), (0.16, 0.53), (0.13, 0.70), (-0.11, 0.69)])
         eyes(0.075, 0.42, 0.030)

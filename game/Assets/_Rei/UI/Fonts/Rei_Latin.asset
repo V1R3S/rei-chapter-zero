@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Rei_Latin
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.TextCore.Text.FontAsset
   m_Version: 1.1.0
-  m_Material: {fileID: 408437405565607386}
+  m_Material: {fileID: 3435684021029845891}
   m_SourceFontFileGUID: 
   m_ShowObsoleteProperties: 0
   m_fontAssetCreationEditorSettings:
@@ -46,12 +46,12 @@ MonoBehaviour:
     m_PointSize: 72
     m_Scale: 1
     m_UnitsPerEM: 1000
-    m_LineHeight: 123.264
-    m_AscentLine: 77.759995
+    m_LineHeight: 93.6
+    m_AscentLine: 68.714066
     m_CapLine: 45
     m_MeanLine: 36
     m_Baseline: 0
-    m_DescentLine: -45.503998
+    m_DescentLine: -24.885937
     m_SuperscriptOffset: 77.759995
     m_SuperscriptSize: 0.5
     m_SubscriptOffset: -45.503998
@@ -321,9 +321,9 @@ MonoBehaviour:
     m_Metrics:
       m_Width: 21.359375
       m_Height: 44.859375
-      m_HorizontalBearingX: 0.8125
+      m_HorizontalBearingX: 8.59375
       m_HorizontalBearingY: 44.28125
-      m_HorizontalAdvance: 27.640625
+      m_HorizontalAdvance: 43.203125
     m_GlyphRect:
       m_X: 9
       m_Y: 451
@@ -336,9 +336,9 @@ MonoBehaviour:
     m_Metrics:
       m_Width: 31.703125
       m_Height: 44.796875
-      m_HorizontalBearingX: 2.578125
+      m_HorizontalBearingX: 5.4921875
       m_HorizontalBearingY: 44.796875
-      m_HorizontalAdvance: 37.375
+      m_HorizontalAdvance: 43.203125
     m_GlyphRect:
       m_X: 9
       m_Y: 514
@@ -351,9 +351,9 @@ MonoBehaviour:
     m_Metrics:
       m_Width: 32.234375
       m_Height: 45.890625
-      m_HorizontalBearingX: 1.921875
+      m_HorizontalBearingX: 4.984375
       m_HorizontalBearingY: 44.828125
-      m_HorizontalAdvance: 37.078125
+      m_HorizontalAdvance: 43.203125
     m_GlyphRect:
       m_X: 9
       m_Y: 576
@@ -366,9 +366,9 @@ MonoBehaviour:
     m_Metrics:
       m_Width: 39.09375
       m_Height: 44.84375
-      m_HorizontalBearingX: 2.15625
+      m_HorizontalBearingX: 2.5546875
       m_HorizontalBearingY: 44.265625
-      m_HorizontalAdvance: 42.40625
+      m_HorizontalAdvance: 43.203125
     m_GlyphRect:
       m_X: 49
       m_Y: 451
@@ -381,9 +381,9 @@ MonoBehaviour:
     m_Metrics:
       m_Width: 32.109375
       m_Height: 44.875
-      m_HorizontalBearingX: 3.625
+      m_HorizontalBearingX: 6.2890625
       m_HorizontalBearingY: 43.78125
-      m_HorizontalAdvance: 37.875
+      m_HorizontalAdvance: 43.203125
     m_GlyphRect:
       m_X: 61
       m_Y: 376
@@ -396,9 +396,9 @@ MonoBehaviour:
     m_Metrics:
       m_Width: 34.59375
       m_Height: 45.890625
-      m_HorizontalBearingX: 2.84375
+      m_HorizontalBearingX: 4.4296875
       m_HorizontalBearingY: 44.796875
-      m_HorizontalAdvance: 40.03125
+      m_HorizontalAdvance: 43.203125
     m_GlyphRect:
       m_X: 100
       m_Y: 279
@@ -411,9 +411,9 @@ MonoBehaviour:
     m_Metrics:
       m_Width: 31.875
       m_Height: 44.3125
-      m_HorizontalBearingX: 1.515625
+      m_HorizontalBearingX: 5.984375
       m_HorizontalBearingY: 43.78125
-      m_HorizontalAdvance: 34.265625
+      m_HorizontalAdvance: 43.203125
     m_GlyphRect:
       m_X: 59
       m_Y: 514
@@ -426,9 +426,9 @@ MonoBehaviour:
     m_Metrics:
       m_Width: 35.375
       m_Height: 46.109375
-      m_HorizontalBearingX: 2.71875
+      m_HorizontalBearingX: 4.0859375
       m_HorizontalBearingY: 44.90625
-      m_HorizontalAdvance: 40.46875
+      m_HorizontalAdvance: 43.203125
     m_GlyphRect:
       m_X: 106
       m_Y: 439
@@ -441,9 +441,9 @@ MonoBehaviour:
     m_Metrics:
       m_Width: 34.59375
       m_Height: 45.890625
-      m_HorizontalBearingX: 2.625
+      m_HorizontalBearingX: 4.171875
       m_HorizontalBearingY: 44.796875
-      m_HorizontalAdvance: 40.109375
+      m_HorizontalAdvance: 43.203125
     m_GlyphRect:
       m_X: 111
       m_Y: 343
@@ -1964,7 +1964,7 @@ MonoBehaviour:
     m_GlyphIndex: 145
     m_Scale: 1
   m_AtlasTextures:
-  - {fileID: 3300267450086995715}
+  - {fileID: 8690248981299232933}
   m_AtlasTextureIndex: 0
   m_IsMultiAtlasTexturesEnabled: 1
   m_GetFontFeatures: 1
@@ -2738,7 +2738,7 @@ MonoBehaviour:
   m_BoldStyleSpacing: 7
   m_ItalicStyleSlant: 35
   m_TabMultiple: 10
---- !u!21 &408437405565607386
+--- !u!21 &3435684021029845891
 Material:
   serializedVersion: 8
   m_ObjectHideFlags: 0
@@ -2762,7 +2762,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _MainTex:
-        m_Texture: {fileID: 3300267450086995715}
+        m_Texture: {fileID: 8690248981299232933}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
@@ -2795,7 +2795,7 @@ Material:
     - _UnderlayColor: {r: 0, g: 0, b: 0, a: 0.5}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
---- !u!28 &3300267450086995715
+--- !u!28 &8690248981299232933
 Texture2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

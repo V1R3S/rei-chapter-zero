@@ -14,7 +14,6 @@ namespace Rei
         public enum State { Title, Opening, Playing, Caught, NightWon, Bus, End }
 
         const float Freeze = 0.15f, FadeOut = 0.25f, FadeIn = 0.25f; // seconds. Together with the sign of who it was under two seconds
-        const float NightTime = 2.8f; // seconds the night stays when it has won: the last window goes dark, and somebody looks out of it
         const int LightsAfterNight = 4;
         const float OpeningBeam = 2.4f; // times brighter, so everybody sees who puts out the first light
 
@@ -27,6 +26,7 @@ namespace Rei
         [SerializeField] SafePlace safePlace;
         [SerializeField] Veil veil;
         [SerializeField] Ending ending;
+        [SerializeField] LostNight lostNight;
         [Tooltip("All places in the order of the way.")] [SerializeField] Place[] places;
         [Tooltip("Off in a test room: it starts at once.")] [SerializeField] bool hasTitle = true;
 
@@ -49,7 +49,7 @@ namespace Rei
         public event Action BusWokeUp, FeatherTaken;
 
         InputAction pause;
-        bool hadMouse, isFalling;
+        bool hadMouse, isFalling, hasSeenLostNight;
 
         void Awake()
         {
@@ -137,6 +137,7 @@ namespace Rei
             SetPaused(false);
             Cursor.lockState = CursorLockMode.Locked; // the end screen had set it free
             ending.Clear();
+            lostNight.Clear();
             foreach (Renderer window in busWindows) window.sharedMaterial = lit;
             foreach (Renderer window in hutWindows) window.sharedMaterial = dark;
             hero.gameObject.SetActive(true);
@@ -245,10 +246,17 @@ namespace Rei
             run.Catch(hero.transform.position, by);
             if (run.Lights == 0)
             {
+                bool canSkip = hasSeenLostNight;
+                hasSeenLostNight = true;
+                Place back = Here;
+                hero.gameObject.SetActive(false);
+                Enter(places[0]);
+                giantsLight.IsHeld = false;
+                giantsLight.IsBlind = true;
                 Go(State.NightWon);
-                yield return new WaitForSeconds(NightTime);
+                yield return lostNight.Play(() => canSkip && PressedAnything());
                 run.SetLights(LightsAfterNight);
-                StartAt(Here); // ends this
+                StartAt(back); // ends this
                 yield break;
             }
             yield return veil.ShowSign(by);

@@ -8,12 +8,13 @@ Everything you do gets an answer you can see within 0.1 s. The sounds follow in 
 
 | Action | See | Camera |
 |---|---|---|
-| Throw yourself | A stretch, dust behind you | A little wider |
-| Land after a long fall | Squash, dust ring | 2 cm down, 0.1 s |
+| Throw yourself | A stretch, dust behind you | 3° wider |
+| Land after a long fall | Squash, dust ring | 1.6° closer for a moment |
 | Glide | The ears open, lines of air | Follows softly |
 | Hidden | The hero ducks and gets darker, the light passes over you | Still |
-| The light sees you | Red light, the hero shakes | A little closer |
-| Caught | An eye closes around you. A sign shows who it was, and a window goes dark | Still |
+| The light sees you | Red light, the hero shakes | 4.5° closer |
+| Caught | An eye closes around you. A sign shows who it was (a red lamp, or two eyes), and a window goes dark | Still |
+| The last light lost | The last window of the village dies, and somebody else looks out of it | Its own view |
 | The feather | It bursts, and the ears open for the first time | Pulls back |
 | The bus | You throw yourself in, the door closes, it drives | Goes to the seats |
 

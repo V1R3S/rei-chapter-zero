@@ -40,6 +40,16 @@ public static partial class Map
         Box("Dark in the tunnel", g, Mouth + new Vector3(0f, 3f, 1f), new Vector3(5.2f, 6.6f, 0.1f), "Grey_Giant", NoCollider);
     }
 
+    // "The night won": the last window of the village, seen from the street. Somebody sits behind it, and then somebody else.
+    static LostNight MakeLostNight(Transform world, Veil veil, Houses houses)
+    {
+        var old = world.Find("Lost night"); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject); var root = T("Lost night", world); var lost = root.gameObject.AddComponent<LostNight>(); var stage = T("Stage", root);
+        var eye = T("Camera of the lost night", stage, new Vector3(6.1f, 48.95f, 90.6f)).gameObject.AddComponent<CinemachineCamera>(); eye.Lens = LensSettings.Default; eye.Lens.FieldOfView = 34f; eye.Lens.NearClipPlane = 0.1f; eye.Lens.FarClipPlane = 1200f; eye.Priority = 100; eye.transform.LookAt(new Vector3(9.9f, 48.75f, 95.5f)); eye.transform.Rotate(0f, 0f, 1.6f, Space.Self);
+        var home = world.Find("Village lights/House 8"); var lives = home.GetComponentsInChildren<Dweller>(true).FirstOrDefault() ?? throw new Exception("nobody lives in house 8: Map.Effects() first");
+        Transform Shade(string model, string name, float size) { var s = Put(model, stage, lives.transform.position, lives.transform.eulerAngles.y); s.name = name; s.localScale *= size; foreach (var r in s.GetComponentsInChildren<MeshRenderer>()) r.shadowCastingMode = ShadowCastingMode.Off; Loose(s); return s; }
+        Set(lost, ("veil", veil), ("houses", houses), ("stage", stage.gameObject), ("lives", Shade("Shade_8", "Who lives here", 1.3f)), ("looksOut", Shade("Shade_9", "Who does not", 1.24f))); stage.gameObject.SetActive(false); return lost;
+    }
+
     public static string End()
     {
         var scene = EditorSceneManager.GetActiveScene(); if (scene.path != ScenePath) return "Open " + ScenePath + " first"; Materials(); mats.Clear(); meshes.Clear(); MakeMat("Grey_Follower", "#2c2160", 3, 3f, 0.12f, false, null, 0f, 0f, false); MakeLight("Light_Eyes", "#d9cdf5");

@@ -15,7 +15,7 @@ namespace Rei
         const int Corners = 56;
 
         [SerializeField] HeroMove hero;
-        [SerializeField] Color color = new Color32(0x2c, 0x1c, 0x4e, 0xff), lamp = new Color32(0xcb, 0xee, 0xc6, 0xff), eye = new Color32(0xf8, 0xe9, 0xdd, 0xff);
+        [SerializeField] Color color = new Color32(0x2c, 0x1c, 0x4e, 0xff), seen = new Color32(0xff, 0x4d, 0x5e, 0xff), ring = new Color32(0x57, 0x50, 0x98, 0xff), eye = new Color32(0xf8, 0xe9, 0xdd, 0xff);
 
         VisualElement sheet;
         Vector2 middle = new Vector2(0.5f, 0.5f); // of the hole, in parts of the picture
@@ -106,9 +106,12 @@ namespace Rei
             float unit = all.height / 1080f * signSize;
             if (sign == CaughtBy.Light)
             {
-                Disc(pen, centre, 118f * unit, new Color(lamp.r, lamp.g, lamp.b, 0.14f));
-                Disc(pen, centre, 86f * unit, new Color(lamp.r, lamp.g, lamp.b, 0.3f));
-                Disc(pen, centre, 60f * unit, lamp);
+                // The lamp of the giant as it looks at you: its heavy ring, and in it the red light
+                Disc(pen, centre, 150f * unit, new Color(seen.r, seen.g, seen.b, 0.12f));
+                Rough(pen, centre, 112f * unit, ring);
+                Rough(pen, centre, 82f * unit, Color.Lerp(color, ring, 0.35f));
+                Disc(pen, centre, 66f * unit, seen);
+                Disc(pen, centre + new Vector2(-6f, -7f) * unit, 34f * unit, Color.Lerp(seen, eye, 0.55f));
                 return;
             }
             Vector2 fast = centre + new Vector2(72f, -26f) * unit, loose = centre + new Vector2(-70f, 40f) * unit;
@@ -123,6 +126,22 @@ namespace Rei
                 Disc(pen, one, 36f * unit, eye);
                 Disc(pen, one, 9f * unit, color);
             }
+        }
+
+        // Cut from stone, not from a circle
+        static void Rough(Painter2D pen, Vector2 at, float radius, Color color)
+        {
+            const int Edges = 11;
+            pen.fillColor = color;
+            pen.BeginPath();
+            for (int i = 0; i < Edges; i++)
+            {
+                float angle = i * Mathf.PI * 2f / Edges + 0.2f, r = radius * (1f + 0.045f * Mathf.Sin(i * 2.4f));
+                var point = at + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * r;
+                if (i == 0) pen.MoveTo(point); else pen.LineTo(point);
+            }
+            pen.ClosePath();
+            pen.Fill();
         }
 
         static void Disc(Painter2D pen, Vector2 at, float radius, Color color)

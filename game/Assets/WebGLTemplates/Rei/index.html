@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{{ PRODUCT_NAME }}}</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="TemplateData/icon.svg">
+    <meta name="theme-color" content="#2c2160">
     <style>
       /* The colors are from art/palette.json */
       html, body { margin: 0; height: 100%; overflow: hidden; background: #2c2160; }
@@ -13,7 +14,9 @@
       #loading { grid-auto-flow: column; gap: 14px; }
       #loading i { width: 22px; height: 30px; border-radius: 3px; background: #463b80; transition: background 0.4s; }
       #loading i.on { background: #ffb347; }
-      #message { display: none; color: #fff3df; background: #2c2160; font: 18px/1.5 system-ui, sans-serif; text-align: center; padding: 24px; }
+      #message { display: none; color: #fff3df; background: #2c2160; font: 18px/1.5 system-ui, sans-serif; text-align: center; padding: 24px; justify-items: center; gap: 18px; }
+      #message p { margin: 0; max-width: 26em; }
+      #message button { font: inherit; font-weight: 700; color: #2c1c4e; background: #ffb02e; border: 0; border-bottom: 5px solid #dc6b22; border-radius: 14px 11px 10px 16px; padding: 10px 22px; cursor: pointer; }
     </style>
   </head>
   <body>
@@ -25,10 +28,13 @@
       const canvas = document.querySelector("#unity-canvas");
       const loading = document.querySelector("#loading");
       const say = text => {
-        const message = document.querySelector("#message");
-        message.textContent = text;
+        const message = document.querySelector("#message"), line = document.createElement("p");
+        line.textContent = text;
+        line.dir = "auto";
+        message.replaceChildren(line);
         message.style.display = "grid";
         loading.style.display = "none";
+        return message;
       };
 
       // For about a second after Esc a browser refuses to catch the mouse again. That is no error: the next click
@@ -66,7 +72,26 @@
         .then(() => { loading.style.display = "none"; canvas.focus(); })
         .catch(() => say("The game could not start in this browser. Please try it in a new version of Chrome, Edge or Firefox."));
       script.onerror = () => say("The game could not be loaded. Please check your connection and load the page again.");
-      document.body.appendChild(script);
+      const start = () => document.body.appendChild(script);
+
+      // A phone has no W, A, S and D. Better to say so before it loads 29 megabytes for nothing.
+      const words = {
+        en: ["You need a keyboard and a mouse to run away. Please open the game on a computer.", "Try it anyway"],
+        ar: ["تحتاج إلى لوحة مفاتيح وفأرة لكي تهرب. افتح اللعبة على حاسوب من فضلك.", "جرّبها على أي حال"],
+        zh: ["逃跑需要键盘和鼠标。请在电脑上打开游戏。", "还是试一试"]
+      };
+      if (matchMedia("(any-pointer: fine)").matches) start();
+      else {
+        const [text, anyway] = words[(navigator.language || "en").slice(0, 2)] || words.en;
+        const button = document.createElement("button");
+        button.textContent = anyway;
+        button.onclick = () => {
+          document.querySelector("#message").style.display = "none";
+          loading.style.display = "grid";
+          start();
+        };
+        say(text).append(button);
+      }
     </script>
   </body>
 </html>

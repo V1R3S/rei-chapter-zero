@@ -36,7 +36,7 @@ namespace Rei
         void Update()
         {
             Vector3 toHero = hero.transform.position - transform.position;
-            if (toHero.sqrMagnitude > Seen * Seen)
+            if (!hero.gameObject.activeInHierarchy || toHero.sqrMagnitude > Seen * Seen)
             {
                 if (up > 0f) Hide(); // nobody is left when the last picture shows the village again
                 return;

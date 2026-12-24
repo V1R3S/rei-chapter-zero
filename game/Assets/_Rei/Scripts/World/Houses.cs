@@ -47,6 +47,15 @@ namespace Rei
             run.LightsCameBack -= ComeBack;
         }
 
+        /// <summary>Only for the scene of the lost night.</summary>
+        public void LightUp(int house)
+        {
+            StopAllCoroutines(); // it may still be dying from the catch
+            Switch(house, true);
+        }
+
+        public void GoOut(int house) => StartCoroutine(Die(house));
+
         void GoDark(int house, int left) => StartCoroutine(Die(house));
 
         // The houses that are already dark stay dark. The others burn.

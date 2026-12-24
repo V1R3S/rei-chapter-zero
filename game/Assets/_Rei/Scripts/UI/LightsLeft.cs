@@ -7,8 +7,9 @@ namespace Rei
     [RequireComponent(typeof(UIDocument))]
     public class LightsLeft : MonoBehaviour
     {
-        const float Wide = 22f, High = 29f, Gap = 9f, FromEdge = 30f, Frame = 4f, Round = 8f; // for a picture 1080 pixels high
-        const float DieTime = 0.5f, Swell = 1.5f; // seconds, and how big a window gets for a moment before it dies
+        const float Wide = 32f, High = 41f, Gap = 9f, FromEdge = 28f, Frame = 5f, Round = 11f, Bar = 4f; // for a picture 1080 pixels high
+        const float DieTime = 0.5f, Swell = 1.4f; // seconds, and how big a window gets for a moment before it dies
+        const float BackAfter = 0.35f, BackEvery = 0.22f, BackTime = 0.3f; // seconds: after a lost night they burn again one by one
 
         [SerializeField] RunState run;
         [SerializeField] GameFlow flow;
@@ -16,8 +17,9 @@ namespace Rei
 
         readonly VisualElement[] windows = new VisualElement[RunState.AllLights];
         VisualElement row;
-        int dying = -1;
-        float dyingFor;
+        int dying = -1, shown = RunState.AllLights;
+        float dyingFor, backFor = -1f;
+        int firstBack; // the windows from here on come back
 
         void OnEnable()
         {
@@ -34,12 +36,18 @@ namespace Rei
                 w.style.borderTopWidth = w.style.borderBottomWidth = w.style.borderLeftWidth = w.style.borderRightWidth = Frame;
                 w.style.borderTopColor = w.style.borderBottomColor = w.style.borderLeftColor = w.style.borderRightColor = frame;
                 w.style.borderTopLeftRadius = w.style.borderTopRightRadius = Round;
+                w.style.alignItems = Align.Center;
+                var bar = new VisualElement { pickingMode = PickingMode.Ignore };
+                bar.style.width = Bar;
+                bar.style.height = Length.Percent(100f);
+                bar.style.backgroundColor = frame;
+                w.Add(bar);
                 row.Add(w);
             }
             Layers.Put(GetComponent<UIDocument>().rootVisualElement, row, Layers.Lights); // over the veil: you see your light go out
             Paint(run.Lights);
             run.HouseWentDark += Die;
-            run.LightsCameBack += Paint;
+            run.LightsCameBack += ComeBack;
             flow.Changed += Show;
             Show(flow.Now);
         }
@@ -47,15 +55,27 @@ namespace Rei
         void OnDisable()
         {
             run.HouseWentDark -= Die;
-            run.LightsCameBack -= Paint;
+            run.LightsCameBack -= ComeBack;
             flow.Changed -= Show;
         }
 
         // Not over the title and not in the bus: there you see the lights themselves.
         void Show(GameFlow.State state) => row.style.display = state == GameFlow.State.Title || state == GameFlow.State.Bus || state == GameFlow.State.End ? DisplayStyle.None : DisplayStyle.Flex;
 
+        // After a lost night, but not when a new game begins with all of them
+        void ComeBack(int lights)
+        {
+            bool oneByOne = shown == 0 && lights < RunState.AllLights;
+            Paint(oneByOne ? 0 : lights);
+            firstBack = windows.Length - lights;
+            backFor = oneByOne ? 0f : -1f;
+            shown = lights;
+        }
+
         void Paint(int lights)
         {
+            shown = lights;
+            backFor = -1f;
             dying = -1;
             for (int i = 0; i < windows.Length; i++)
             {
@@ -67,12 +87,24 @@ namespace Rei
         void Die(int house, int left)
         {
             Paint(left + 1);
+            shown = left;
             dying = house;
             dyingFor = 0f;
         }
 
         void Update()
         {
+            if (backFor >= 0f)
+            {
+                if (flow.Now != GameFlow.State.NightWon) backFor += Time.deltaTime;
+                for (int i = firstBack; i < windows.Length; i++)
+                {
+                    float on = Mathf.Clamp01((backFor - BackAfter - (i - firstBack) * BackEvery) / BackTime);
+                    windows[i].style.backgroundColor = on > 0f ? burning : dark;
+                    windows[i].style.scale = new Scale(Vector2.one * (on > 0f ? Mathf.Lerp(Swell, 1f, on) : 1f));
+                    if (i == windows.Length - 1 && on >= 1f) backFor = -1f;
+                }
+            }
             if (dying < 0) return;
             dyingFor += Time.deltaTime;
             float t = Mathf.Clamp01(dyingFor / DieTime);

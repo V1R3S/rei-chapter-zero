@@ -2,60 +2,69 @@
    Everything is cut a little crooked, like the wood and the cloth in the game. */
 .latin { -unity-font-definition: url("Fonts/Rei_Latin.asset"); -unity-text-generator: standard; }
 .chinese { -unity-font-definition: url("Fonts/Rei_Chinese.asset"); -unity-text-generator: standard; }
-.arabic { -unity-font-definition: url("Fonts/BalooBhaijaan2.ttf"); -unity-text-generator: advanced; -unity-font-style: bold; }
+.arabic { -unity-font-definition: url("Fonts/Rei_Arabic.asset"); -unity-text-generator: advanced; }
 
 .screen { position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; color: #f8e9dd; }
 /* The picture is 836 x 542. It is never drawn bigger than that on a screen with 1080 lines. */
 .logo { width: 740px; height: 480px; margin-bottom: 10px; background-image: url("Logo.png"); background-size: contain; background-position: center; background-repeat: no-repeat; }
 .logo--small { width: 330px; height: 214px; margin-bottom: 12px; }
 .title { justify-content: flex-start; padding-top: 60px; }
-.start { font-size: 46px; color: #ffb02e; padding: 8px 44px 12px 44px; border-top-left-radius: 22px; border-top-right-radius: 16px; border-bottom-left-radius: 14px; border-bottom-right-radius: 24px; background-color: #2c1c4e; border-bottom-width: 7px; border-bottom-color: #1d1238; rotate: -1.2deg; }
+.start { font-size: 46px; color: #ffb02e; height: 84px; padding: 0 44px; -unity-text-align: middle-center; border-top-left-radius: 22px; border-top-right-radius: 16px; border-bottom-left-radius: 14px; border-bottom-right-radius: 24px; background-color: #2c1c4e; border-bottom-width: 7px; border-color: #1d1238; rotate: -1.2deg; }
 .maker { position: absolute; left: 34px; bottom: 26px; font-size: 22px; color: #d9cdf5; -unity-font-definition: url("Fonts/Rei_Latin.asset"); -unity-text-generator: standard; }
 
 .languages { flex-direction: row; justify-content: center; margin-top: 26px; }
 .languages--title { position: absolute; right: 28px; bottom: 20px; margin-top: 0; }
-.language { height: 46px; padding: 0 18px 2px 18px; margin: 0 4px; border-width: 0; border-radius: 14px; background-color: rgba(44, 28, 78, 0.82); color: #d9cdf5; font-size: 22px; transition-property: background-color, translate; transition-duration: 0.12s; }
-.language:hover, .language:focus { background-color: #553c93; color: #f8e9dd; translate: 0 -2px; }
+.language { height: 50px; padding: 0 16px; margin: 0 4px; border-width: 3px; border-color: rgba(44, 28, 78, 0); border-radius: 15px; background-color: rgba(44, 28, 78, 0.82); color: #d9cdf5; font-size: 22px; transition-property: background-color, translate; transition-duration: 0.12s; }
+.language:hover { background-color: #553c93; color: #f8e9dd; translate: 0 -2px; }
+.language:focus { border-color: #f8e9dd; color: #f8e9dd; }
 .language--on { background-color: #8b66c1; color: #f8e9dd; }
 
 .pause { background-color: rgba(35, 22, 66, 0.74); }
 .panel { width: 640px; padding: 26px 54px 34px 54px; background-color: #3f2f78; border-top-left-radius: 34px; border-top-right-radius: 24px; border-bottom-left-radius: 22px; border-bottom-right-radius: 38px; border-bottom-width: 10px; border-bottom-color: #2c1c4e; align-items: stretch; }
-.headline { font-size: 58px; -unity-text-align: middle-center; margin-bottom: 14px; color: #f8e9dd; }
-.press { height: 78px; margin: 7px 0; padding: 0 30px 4px 30px; border-width: 0; border-bottom-width: 7px; border-bottom-color: #49347f; border-top-left-radius: 20px; border-top-right-radius: 15px; border-bottom-left-radius: 14px; border-bottom-right-radius: 22px; background-color: #6649a4; color: #f8e9dd; font-size: 34px; transition-property: background-color, translate, border-bottom-width; transition-duration: 0.1s; }
-.press:hover, .press:focus { background-color: #ffb02e; border-bottom-color: #dc6b22; color: #2c1c4e; translate: 0 -2px; }
+.headline { height: 84px; padding: 0; -unity-text-align: middle-center; font-size: 58px; margin-bottom: 14px; color: #f8e9dd; }
+.press { height: 78px; margin: 7px 0; padding: 0 30px; border-width: 0; border-bottom-width: 7px; border-color: #49347f; border-top-left-radius: 20px; border-top-right-radius: 15px; border-bottom-left-radius: 14px; border-bottom-right-radius: 22px; background-color: #6649a4; color: #f8e9dd; font-size: 34px; transition-property: translate, border-bottom-width; /* no soft color: Unity forgets the corners then */ transition-duration: 0.1s; }
+.press:hover { background-color: #6649a4; color: #f8e9dd; }
+.press:focus, .press:focus:hover { background-color: #ffb02e; border-color: #dc6b22; color: #2c1c4e; translate: 0 -2px; }
 .press:active { translate: 0 4px; border-bottom-width: 3px; }
 .slide { height: 52px; margin: 12px 0 0 0; font-size: 26px; color: #f8e9dd; }
 .slide > .unity-base-field__label { min-width: 210px; color: #d9cdf5; }
 .slide #unity-tracker { height: 12px; border-width: 0; border-radius: 6px; background-color: #2c1c4e; }
-.slide #unity-dragger { width: 30px; height: 30px; margin-top: -9px; border-width: 0; border-top-left-radius: 14px; border-top-right-radius: 11px; border-bottom-left-radius: 11px; border-bottom-right-radius: 15px; background-color: #ffb02e; }
+.slide #unity-dragger { width: 30px; height: 30px; margin-top: -11px; border-width: 0; border-top-left-radius: 14px; border-top-right-radius: 11px; border-bottom-left-radius: 11px; border-bottom-right-radius: 15px; background-color: #ffb02e; }
 .slide #unity-dragger-border { display: none; }
+.slide:focus > .unity-base-field__label { color: #f8e9dd; }
+.slide:focus #unity-dragger { border-width: 4px; border-color: #f8e9dd; }
+.slide:focus #unity-tracker { background-color: #553c93; }
 
-.night { background-color: #2c1c4e; }
+/* The scene behind it is the last window of the village. The words come when its light has died. */
+.night { justify-content: flex-end; padding-bottom: 54px; }
+.plate { align-items: center; padding: 12px 58px 16px 58px; background-color: #2c1c4e; border-width: 0; border-bottom-width: 8px; border-color: #1d1238; border-top-left-radius: 26px; border-top-right-radius: 18px; border-bottom-left-radius: 17px; border-bottom-right-radius: 28px; rotate: -0.8deg; opacity: 0; translate: 0 16px; transition-property: opacity, translate; transition-duration: 0.3s; }
+.night--on > .plate { opacity: 1; translate: 0 0; }
+.plate > .headline { margin-bottom: 0; }
+.plate > .seats { margin-bottom: 4px; }
 
 .end { align-items: flex-end; justify-content: center; padding-right: 96px; }
-.card { align-items: center; padding: 30px 64px 34px 64px; background-color: #3f2f78; border-bottom-width: 12px; border-bottom-color: #2c1c4e; rotate: -0.8deg; border-top-left-radius: 38px; border-top-right-radius: 26px; border-bottom-left-radius: 24px; border-bottom-right-radius: 42px; }
+.card { align-items: center; padding: 30px 64px 34px 64px; background-color: #3f2f78; border-bottom-width: 12px; border-color: #2c1c4e; rotate: -0.8deg; border-top-left-radius: 38px; border-top-right-radius: 26px; border-bottom-left-radius: 24px; border-bottom-right-radius: 42px; }
 .windows { flex-direction: row; margin-bottom: 16px; }
 .window { width: 56px; height: 74px; margin: 0 9px; border-width: 7px; border-color: #64407c; border-top-left-radius: 20px; border-top-right-radius: 16px; border-bottom-left-radius: 4px; border-bottom-right-radius: 6px; background-color: #ffb02e; align-items: center; }
 .window--dark { background-color: #2c1c4e; }
 .bars { width: 6px; height: 100%; background-color: #64407c; }
-.saved { font-size: 54px; color: #f8e9dd; margin-bottom: -4px; }
+.saved { height: 76px; padding: 0; -unity-text-align: middle-center; font-size: 54px; color: #f8e9dd; }
 /* One sentence about the bus, or about the night */
-.seats { font-size: 30px; color: #d9cdf5; margin-bottom: 14px; }
-.picture { width: 960px; height: 340px; margin-bottom: 26px; }
-.time { font-size: 36px; color: #f8e9dd; }
-.best { font-size: 28px; color: #d9cdf5; margin-bottom: 14px; }
+.seats { height: 50px; padding: 0; -unity-text-align: middle-center; font-size: 30px; color: #d9cdf5; margin-bottom: 8px; }
+.time { height: 56px; padding: 0; -unity-text-align: middle-center; font-size: 36px; color: #f8e9dd; }
+.best { height: 46px; padding: 0; -unity-text-align: middle-center; font-size: 28px; color: #d9cdf5; margin-bottom: 12px; }
 .best--new { color: #ffb02e; }
 .card > .press { width: 400px; }
 
 /* On a dark plate: the giant with its lamp can stand right behind it */
-.clock { position: absolute; right: 30px; top: 24px; padding: 4px 20px 6px 20px; font-size: 30px; color: #f8e9dd; background-color: rgba(44, 28, 78, 0.72); border-top-left-radius: 16px; border-top-right-radius: 12px; border-bottom-left-radius: 11px; border-bottom-right-radius: 18px; }
+.clock { -unity-font-definition: url("Fonts/Rei_Latin.asset"); -unity-text-generator: standard; -unity-text-align: middle-center; position: absolute; right: 30px; top: 24px; width: 148px; height: 50px; padding: 0; font-size: 30px; color: #f8e9dd; background-color: rgba(44, 28, 78, 0.72); border-top-left-radius: 16px; border-top-right-radius: 12px; border-bottom-left-radius: 11px; border-bottom-right-radius: 18px; }
 
 /* In the corner, because the hero stands in the middle */
 .hints { position: absolute; left: 34px; bottom: 34px; flex-direction: column; align-items: flex-start; }
 .hint { flex-direction: row; align-items: center; margin: 7px 0; padding: 10px 24px 12px 14px; border-top-left-radius: 20px; border-top-right-radius: 15px; border-bottom-left-radius: 14px; border-bottom-right-radius: 22px; background-color: rgba(44, 28, 78, 0.86); opacity: 0; transition-property: opacity, translate; transition-duration: 0.5s; translate: 0 14px; }
 .hint--on { opacity: 1; translate: 0 0; }
 .keys { flex-direction: row; }
-.key { min-width: 48px; height: 50px; padding: 0 10px 3px 10px; margin: 0 3px; border-radius: 12px; border-bottom-width: 7px; border-bottom-color: #a383cb; background-color: #f8e9dd; color: #2c1c4e; font-size: 25px; -unity-text-align: middle-center; }
+.key { min-width: 48px; height: 50px; padding: 0 10px; margin: 0 3px; border-radius: 12px; border-bottom-width: 7px; border-color: #a383cb; background-color: #f8e9dd; color: #2c1c4e; font-size: 25px; -unity-text-align: middle-center; }
 .key--wide { padding-left: 20px; padding-right: 20px; }
 .hint-text { font-size: 28px; margin-left: 12px; margin-right: 4px; color: #f8e9dd; }
 

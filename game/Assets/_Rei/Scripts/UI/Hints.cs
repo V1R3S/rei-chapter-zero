@@ -14,6 +14,7 @@ namespace Rei
         const float MoveFor = 0.6f, GlideFor = 0.5f; // seconds until we believe that you know it
         const float LookFor = 40f; // degrees
         const float ShowFor = 8f; // seconds a hint stays once you have started to walk
+        const float PauseAfter = 20f, PauseFor = 5f; // seconds: when all other hints have gone
         const float BehindYou = 9f; // metres
         const long FadeTime = 550; // milliseconds, a little longer than in Screens.uss
 
@@ -23,14 +24,14 @@ namespace Rei
         [SerializeField] InputActionAsset input;
         [Tooltip("Where a jump is needed for the first time: z from, z to, x, metres to each side.")] [SerializeField] Vector4 atGap = new Vector4(56f, 66f, -4.5f, 5f);
 
-        static bool knowsMove, knowsJump, knowsLook, knowsGlide;
+        static bool knowsMove, knowsJump, knowsLook, knowsGlide, knowsPause;
 
-        VisualElement row, move, jump, look, glide, behind;
-        float moved, glided, jumpShown, lookShown, glideShown;
+        VisualElement row, move, jump, look, glide, behind, rest;
+        float moved, glided, jumpShown, lookShown, glideShown, walked;
         InputAction jumpKey;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Forget() => knowsMove = knowsJump = knowsLook = knowsGlide = false;
+        static void Forget() => knowsMove = knowsJump = knowsLook = knowsGlide = knowsPause = false;
 
         void OnEnable()
         {
@@ -56,6 +57,7 @@ namespace Rei
             look = Hint(row, Texts.Look, Texts.Mouse);
             glide = Hint(row, Texts.Glide, Texts.Space);
             behind = Hint(row, Texts.Behind, Texts.Mouse);
+            rest = Hint(row, Texts.Pause, "Esc");
         }
 
         static VisualElement Hint(VisualElement row, string what, params string[] keys)
@@ -91,6 +93,9 @@ namespace Rei
                 knowsLook |= Mathf.Abs(hero.ViewAngle) > LookFor;
                 knowsGlide |= glided > GlideFor;
             }
+            knowsPause |= flow.IsPaused;
+            if (plays && knowsMove) walked += Time.deltaTime;
+            Show(rest, plays && !knowsPause && walked > PauseAfter && walked < PauseAfter + PauseFor);
             Show(move, plays && !knowsMove);
             // Each one says its thing and goes. The jump comes back where the bridge is broken and you need it.
             if (plays && knowsMove) { jumpShown += Time.deltaTime; lookShown += Time.deltaTime; }
