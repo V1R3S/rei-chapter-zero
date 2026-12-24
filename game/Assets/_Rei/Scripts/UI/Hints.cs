@@ -20,13 +20,15 @@ namespace Rei
         [SerializeField] Follower follower; // not used any more: the card for looking back is gone
         [SerializeField] InputActionAsset input;
         
-        static bool knowsGlide;
+        static bool knowsGlide, knowsLookBack;
+        const float LookBackFor = 8f; // seconds the card for the key that looks behind stays
 
-        VisualElement row, glide;
-        float glided, glideShown;
+        VisualElement row, glide, lookBack;
+        float glided, glideShown, lookedBack, lookBackUntil = -1f;
+        MouseLook view;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Forget() => knowsGlide = false;
+        static void Forget() => knowsGlide = knowsLookBack = false;
 
         void OnEnable()
         {
@@ -34,12 +36,15 @@ namespace Rei
             row.AddToClassList("hints");
             Layers.Put(GetComponent<UIDocument>().rootVisualElement, row, Layers.Hints);
             Texts.Changed += Write;
+            view = FindAnyObjectByType<MouseLook>(FindObjectsInactive.Include);
+            flow.Noticing += Noticed;
             Write();
         }
 
         void OnDisable()
         {
             Texts.Changed -= Write;
+            flow.Noticing -= Noticed;
             row.RemoveFromHierarchy();
         }
 
@@ -47,6 +52,13 @@ namespace Rei
         {
             row.Clear();
             glide = Hint(row, Texts.Glide, Texts.Space);
+            lookBack = Hint(row, Texts.LookBack, "Q");
+        }
+
+        // The game has just shown you what follows you. Now, once, the key that looks over your shoulder without turning the rabbit around.
+        void Noticed(bool on)
+        {
+            if (!on && !knowsLookBack) lookBackUntil = Time.time + LookBackFor;
         }
 
         static VisualElement Hint(VisualElement row, string what, params string[] keys)
@@ -79,6 +91,9 @@ namespace Rei
             knowsGlide |= glided > GlideFor;
             if (plays && hero.canGlide && hero.IsGrounded) glideShown += Time.deltaTime;
             Show(glide, plays && hero.canGlide && !knowsGlide && (!hero.IsGrounded || glideShown < ShowFor));
+            if (plays && view && view.LooksBack) lookedBack += Time.deltaTime;
+            knowsLookBack |= lookedBack > 0.4f;
+            Show(lookBack, plays && !knowsLookBack && Time.time < lookBackUntil);
         }
 
         // A hint that is off takes no room, so the others stay together.

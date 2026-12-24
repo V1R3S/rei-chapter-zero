@@ -29,6 +29,7 @@ Go through the pictures in order. At each one answer from what is on the screen 
 - What did my last action do? Did the game answer?
 - If I fail here, do I know why, and what I would do differently?
 - What do I want to do here that does not work?
+- No card explains walking, jumping, looking or what follows you any more, only the glide has one. Do I still understand it?
 
 Then the hard questions: where is nothing to decide for longer than 5 s? Which moment would nobody miss? Where does the camera, a wall or the dark take the decision away from me?
 

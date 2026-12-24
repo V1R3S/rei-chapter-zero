@@ -141,6 +141,7 @@ namespace Rei
         }
 
         const float NoticeAt = 13f; // metres behind you when you turn around
+        const float TurnToIt = 0.26f; // seconds the view needs to swing round to what has caught you from behind
 
         // The rabbit stops, the view turns to what stands behind it, holds, and turns back. Nothing can catch it meanwhile.
         IEnumerator Notice()
@@ -286,6 +287,14 @@ namespace Rei
         {
             Go(State.Caught);
             Hold(true);
+            if (by == CaughtBy.Follower)
+            {
+                // It came from behind: the view swings round to it, so you see what has caught you (Khaled). A quarter of a second, still under two in all.
+                Vector3 to = follower.transform.position - hero.transform.position;
+                float from = look.Turn.x, towards = Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg;
+                for (float t = 0f; t < TurnToIt; t += Time.deltaTime) { look.Face(Mathf.LerpAngle(from, towards, Mathf.SmoothStep(0f, 1f, t / TurnToIt))); yield return null; }
+                look.Face(towards);
+            }
             yield return new WaitForSeconds(Freeze);
             yield return veil.Fade(1f, FadeOut);
             hero.Teleport(safePlace.Point);

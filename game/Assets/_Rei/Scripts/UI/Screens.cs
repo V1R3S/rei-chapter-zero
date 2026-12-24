@@ -64,16 +64,7 @@ namespace Rei
             // It answers the mouse, although a click anywhere starts the game: a board that does not react looks dead.
             start = Add(title, new Label(Texts.Start), "start");
             Languages(title).AddToClassList("languages--title");
-            // Only the name of the team and its seal.
-            VisualElement makers = Add(title, new VisualElement { pickingMode = PickingMode.Ignore }, "makers");
-            VisualElement maker = Add(makers, new VisualElement { pickingMode = PickingMode.Ignore }, "maker");
-            Add(maker, new VisualElement { pickingMode = PickingMode.Ignore }, "seal");
-            Add(maker, new Label("Team Rei") { pickingMode = PickingMode.Ignore }, "maker-name");
-            // And the jam it was made for. A name, like the team's: it is the same in every language.
-            VisualElement jam = Add(makers, new VisualElement { pickingMode = PickingMode.Ignore }, "jam");
-            Add(jam, new Label("Made for") { pickingMode = PickingMode.Ignore }, "jam-small");
-            Add(jam, new Label("Tripothon S1.5") { pickingMode = PickingMode.Ignore }, "jam-name");
-            Add(jam, new Label("Chapter Zero") { pickingMode = PickingMode.Ignore }, "jam-small");
+            // No name of the team or of the jam here (Khaled): both stand in the credits.
             // Under the start: the settings, and who made what and how AI was used.
             VisualElement more = Add(title, new VisualElement(), "title-more");
             Small(more, Texts.Settings, () => Open(1));
@@ -88,6 +79,9 @@ namespace Rei
             Hang(pause, true);
             VisualElement panel = Add(pause, new VisualElement(), "panel");
             Text(panel, Texts.Paused, "headline");
+
+            Add(panel, new VisualElement { pickingMode = PickingMode.Ignore }, "seam");
+            Cross(panel, () => flow.SetPaused(false));
             goOn = Press(panel, Texts.Continue, () => flow.SetPaused(false));
             PressTwice(panel, Texts.StartAgain, flow.StartAgain);
             PressTwice(panel, Texts.ToTitle, flow.ToTitle).AddToClassList("press--small"); // the settings for the picture, the credits and the way out are there
@@ -99,11 +93,14 @@ namespace Rei
             night = Screen(all, "night");
             VisualElement plate = Add(night, new VisualElement { pickingMode = PickingMode.Ignore }, "plate");
             Text(plate, Texts.NightWon, "headline");
+
+            Add(plate, new VisualElement { pickingMode = PickingMode.Ignore }, "seam");
             Text(plate, Texts.EveryWindowDark, "seats");
 
             end = Screen(all, "end");
             VisualElement card = Add(end, new VisualElement(), "card");
             // Simple (Khaled): how fast you were, stars for it, and again. No count of lights. The sentence about the seats is said in the bus.
+            Cross(card, flow.ToTitle);
             windows = Add(card, new VisualElement(), "windows");
             for (int i = 0; i < Result.Stars(0f); i++) Add(windows, new Star(), "star");
             time = Text(card, "", "saved");
@@ -111,6 +108,7 @@ namespace Rei
             again = Press(card, Texts.PlayAgain, flow.StartAgain);
             Press(card, Texts.ToTitle, flow.ToTitle).AddToClassList("press--small");
             Text(card, Texts.ComingSoon, "seats");
+            Text(card, Texts.Tease, "tease");
 
             Show(flow.Now);
             ShowPause(flow.IsPaused);
@@ -253,6 +251,9 @@ namespace Rei
             if (which == 0) { overLanguages = false; return; }
             VisualElement panel = Add(sheet, new VisualElement(), "panel");
             Text(panel, which == 1 ? Texts.Settings : Texts.Credits, "headline");
+
+            Add(panel, new VisualElement { pickingMode = PickingMode.Ignore }, "seam");
+            Cross(panel, () => Open(0));
             if (which == 1)
             {
                 Slide(panel, Texts.Sound, 0f, 1f, Options.Sound, value => Options.Sound = value);
@@ -291,6 +292,7 @@ namespace Rei
                 var makers = new System.Collections.Generic.List<string>();
                 foreach (var (name, maker, link) in Texts.Others) makers.Add(maker.Split('(')[0].Trim());
                 Text(list, Texts.ModelsBy + string.Join(", ", makers) + ".", "credit");
+                if (Texts.TripoModels.Length > 0) Text(list, Texts.MadeWithTripo + string.Join(", ", Texts.TripoModels) + ".", "credit");
                 Text(list, Texts.RestShort, "credit");
                 Text(list, Texts.MoreAt, "credit");
                 Text(list, "github.com/V1R3S/rei-chapter-zero", "credit-line");
@@ -336,6 +338,14 @@ namespace Rei
         }
 
         // Only the focus is orange. The mouse takes it when it really moves, so there is never more than one.
+        // Every sheet has a red cross-stitch in its upper right corner. People click a cross to close: so it closes.
+        static void Cross(VisualElement sheetOfCloth, System.Action close)
+        {
+            var cross = new Button(close) { focusable = false };
+            cross.AddToClassList("cross");
+            sheetOfCloth.Add(cross);
+        }
+
         static Button Press(VisualElement parent, string text, System.Action action)
         {
             Button button = Add(parent, new Button(() => { Pressed?.Invoke(); action(); }) { text = text }, "press");

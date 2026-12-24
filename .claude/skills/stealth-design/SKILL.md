@@ -22,15 +22,15 @@ The village on 2026-12-23: 23% of the open ground is dark, the safe way is in th
 
 ## Every hiding place: five questions
 
-1. Is it dark at the feet, the middle and the head? The game tests these three points in the middle of the body, so behind a trunk thinner than 0.7 m you count as hidden while your sides are lit. Low cover works only close to it. The shade for a whole hero reaches (height of the thing − 1 m) × distance to the lamp ÷ height of the lamp above you. For 1.3 m that is about 1.3 m at the start and half a metre at the tower.
+1. Is it dark at the feet, the middle and the head? The game itself only asks if the ground under the feet is dark (`LightSight.IsOpen`), in the middle of the body, so behind a trunk thinner than 0.7 m you count as hidden while your sides are lit. Low cover works only close to it. The shade for a whole hero reaches (height of the thing − 1 m) × distance to the lamp ÷ height of the lamp above you. For 1.3 m that is about 1.3 m at the start and half a metre at the tower.
 2. **Does it look like what it is?** Whatever looks like cover must hide, whatever does not hide must not look like cover. The hero is 1 m tall: things on the layer `Cover` are 1.3 m or higher, decoration stays under 0.5 m. List every object that breaks this. A model of another maker never adds cover: it replaces the look of a thing whose block already stands there, or it stands where nobody can go.
 3. From inside, can you see the spot of the light and the next dark place?
 4. Does the camera stay at least 5 m behind the hero?
-5. What makes you leave? Where the follower is active, it gains 5 m every second and starts 15 m behind you: three seconds. In the village only the wish to go on does it, so the spots there must be further apart.
+5. What makes you leave? Where the follower is active, it gains 4.5 m every second (4.0 in the high grass) and starts 15 m behind you: three seconds. In the village only the wish to go on does it, so the spots there must be further apart.
 
 ## Every open stretch: one row
 
-| From, to | Metres | Seconds: metres ÷ 6, plus 0.35 for each throw | Free time the light gives | Wait before it | Verdict |
+| From, to | Metres | Seconds: metres ÷ 5.4, plus 0.35 for each throw | Free time the light gives | Wait before it | Verdict |
 |---|---|---|---|---|---|
 
 Fair means: free time is longer than the crossing, nobody waits more than 3 s, and the first crossing of the game is always safe. As long as the light does not run in the scene, write "needs the light" in the last three columns. A guess there is worse than an empty cell.
@@ -46,7 +46,7 @@ Fair means: free time is longer than the crossing, nobody waits more than 3 s, a
 
 After each change run `Map.Shade` and `Map.Check` again and give the numbers before and after.
 
-Each place hides you in its own way, and a new spot has to follow it: village behind things, grass inside it while standing still, gorge in clouds, cave nowhere, road beside rolling wagons.
+Each place hides you in its own way, and a new spot has to follow it: village behind things, grass inside it while standing still, gorge behind what stands on the islands (nothing hides you in the air), cave nowhere, road beside rolling wagons.
 
 ## Result
 

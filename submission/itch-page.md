@@ -14,14 +14,14 @@ Build it at gate 7. The first reviewers judge only the build.
 
 **Three lines:**
 
-- Eight houses, eight lights. Every time you are caught, one window goes dark.
+- Eight houses, eight lives. Every time you are caught, one window goes dark.
 - What follows you is very polite. It stands perfectly still while you look at it.
 - The bus is waiting. It has a seat for everyone who still has a light on.
 
 **Three blocks, each with one picture:**
 
 1. **The giant only wants to look at you.** It never stands up. It has one lamp for a face, and that is quite enough. Walls hide you. So does high grass, if you can stand still.
-2. **You have ears. Use them.** There is no weapon and no map. You run, you throw yourself, and one golden feather later you glide.
+2. **You have ears. Use them.** There is no weapon and no map. You run, you throw yourself, and where the ground ends, you glide.
 3. **Five places, one night.** A village, a field, a gorge, a cave and a road. Each one hides you in another way, and one of them does not hide you at all.
 
 **Stuck?** (to be tested with players, smallest hint first)

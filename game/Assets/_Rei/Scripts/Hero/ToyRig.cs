@@ -145,6 +145,17 @@ namespace Rei
         static Vector3 Abs(Vector3 v) => new Vector3(Mathf.Abs(v.x), Mathf.Abs(v.y), Mathf.Abs(v.z));
 
         /// <summary>After a jump through space: nothing swings on.</summary>
+        /// <summary>Under a roof: no wind and no rain reach what hangs on the toy. Only the restless air is left, and little of it.</summary>
+        public bool IsInside { get; set; }
+
+        /// <summary>The toy rides in something that moves, and moved this far since the last frame: what hangs on it goes along with it.
+        /// Without this the ears of a toy in the bus were torn behind it and jumped at every cut. Call it before Sway.</summary>
+        public void RideAlong(Vector3 moved)
+        {
+            if (points == null) return;
+            for (int i = 0; i < points.Length; i++) { points[i].now += moved; points[i].before += moved; }
+        }
+
         public void Settle()
         {
             if (points == null) return;
@@ -177,6 +188,7 @@ namespace Rei
             float blow = gust.z * (0.35f + 0.65f * Mathf.Pow(Mathf.Sin(clock * 0.7f) * 0.5f + 0.5f, 2f)) + 0.12f;
             Vector3 wind = new Vector3(gust.x, 0f, gust.y) * blow * 2.2f;
             wind += new Vector3(Mathf.Sin(clock * 2.3f), Mathf.Sin(clock * 3.1f + 1f) * 0.4f, Mathf.Cos(clock * 1.9f)) * 0.5f + Air * 0.55f;
+            if (IsInside) wind = new Vector3(Mathf.Sin(clock * 2.3f), 0f, Mathf.Cos(clock * 1.9f)) * 0.15f;
 
             const float Step = 1f / 90f;
             left = Mathf.Min(left + time, Step * 5f);

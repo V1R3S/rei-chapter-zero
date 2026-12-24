@@ -79,7 +79,7 @@ def save(image, path, size, change=None, flat=None):
     return True
 
 
-def one_sheet(whole, size, name):
+def one_sheet(whole, size, name, gap=0.006):
     """Many materials with many pictures become one: the colors and the bumps are painted again onto one new sheet.
     The makers' layout stays the one their pictures are read through, a new layout is the one that is painted on."""
     scene = bpy.context.scene
@@ -96,7 +96,8 @@ def one_sheet(whole, size, name):
     bpy.context.view_layer.objects.active = whole
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.006, area_weight=0.0, correct_aspect=True, scale_to_bounds=False)
+    bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=gap,  # "gap" in the entry: room between the pieces on the sheet. Too little, and far away a pale piece bleeds into its dark neighbour as a bright line
+                              area_weight=0.0, correct_aspect=True, scale_to_bounds=False)
     bpy.ops.object.mode_set(mode="OBJECT")
     made = {}
     for kind in ("color", "normal"):
@@ -201,7 +202,7 @@ def make(entry):
             mod.ratio = entry["tris"] / now
             bpy.ops.object.modifier_apply(modifier=mod.name)
     if entry.get("sheet"):
-        one_sheet(whole, entry["sheet"], entry["name"])
+        one_sheet(whole, entry["sheet"], entry["name"], entry.get("gap", 0.006))
     # one piece for each material that has faces
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")

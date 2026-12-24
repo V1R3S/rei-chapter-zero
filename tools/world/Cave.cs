@@ -34,6 +34,7 @@ public static partial class Map
     public static string Cave()
     {
         var scene = EditorSceneManager.GetActiveScene(); if (scene.path != ScenePath) return "Open " + ScenePath + " first";
+        foreach (var stray in scene.GetRootGameObjects().Where(g => g.name == "Glow").ToArray()) UnityEngine.Object.DestroyImmediate(stray); // glows of signs that are gone: they lay at the middle of the world
         Materials(); mats.Clear(); meshes.Clear(); var world = GameObject.Find("World").transform; Group(world, "Place_4_Cave");
         CaveMouth(); CaveRock(); Shell(); CaveFloors(); MushroomHall(); DeepHall(); Mine(); HallOfPillars();
         // Gold comes in from the exit: the way out is the one warm thing you see across the last hall.
@@ -186,7 +187,7 @@ public static partial class Map
     static void DeepHall()
     {
         var g = T("Ground", blocks); var a = T("Deep hall", art); B("Ledge into the deep hall", g, -17.5f, -5f, -8f, 12f, 362.5f, 367.5f, "Grey_Low", Ground); B("Ledge out of the deep hall", g, -27.5f, -20.6f, -8f, 12f, 381f, 385f, "Grey_Low", Ground); B("Bottom of the deep hall", g, -27.5f, -2.5f, -9f, -7.6f, 362.5f, 385f, "Grey_Giant", Ground); FallInto("Fall into the deep hall", -15f, 0f, 373.75f, 25f, 7f, 22.5f);
-        void Pillar(string n, float x, float z, float size, string model, float yaw, float own = 1f) { Unseen(n, g, new Vector3(x, 10.7f, z), new Vector3(size, 2.6f, size), Ground); Put(model, a, new Vector3(x, 12f, z), Quaternion.Euler(0f, yaw, 0f), new Vector3(own, 1f, own)); }
+        void Pillar(string n, float x, float z, float size, string model, float yaw, float own = 1f) { Unseen(n, g, new Vector3(x, 10.7f, z), new Vector3(size, 2.6f, size), Ground); Unseen(n + ", its shaft", g, new Vector3(x, 0.2f, z), new Vector3(size * 0.86f, 18.4f, size * 0.86f), Cover); /* the whole pillar is stone you bump into: Khaled fell straight through its shaft */ Put(model, a, new Vector3(x, 12f, z), Quaternion.Euler(0f, yaw, 0f), new Vector3(own, 1f, own)); }
         Pillar("Broken pillar", -8.5f, 373f, 3.1f, "Pillar_a", 0f); Pillar("Broken pillar", -13.5f, 379.2f, 3f, "Pillar_b", 90f); Pillar("Broken pillar", -20f, 376.6f, 3f, "Pillar_c", 0f); Pillar("Small broken pillar", -16.7f, 372f, 2.3f, "Pillar_d", 0f, 2.3f / 1.8f);
         EdgeOfHole(a, -17.5f, -5f, 12f, 367.5f, 0f, 5); EdgeOfHole(a, -27.5f, -20.6f, 12f, 381f, 180f, 9);
         LitSign("Sign across the deep hall", -22f, 12f, 384.2f, 8f);
@@ -221,7 +222,7 @@ public static partial class Map
     // In the dark a sign is also a small lamp: the only warm spot, so everybody goes there.
     static void LitSign(string name, float x, float y, float z, float yaw, int way = 0)
     {
-        Sign(name, x, y, z, yaw, way); Shine(art.Find(name), new Vector3(0f, 1.9f, -0.7f), "#ffb445", 1.1f, 5f);
+        Sign(name, x, y, z, yaw, way); // no glow any more: without the sign it hung in the air at the middle of the world, a new one with every build
     }
 
     // Sometimes the camera stands in the rock and looks along a wall. Rock has no back, so it would see the sky and the valley. This dark skin around the whole mountain

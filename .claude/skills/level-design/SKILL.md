@@ -55,7 +55,7 @@ reports, then dress.
 - **Metrics from formulas only.** The ideal arc overstates or understates the real reach
   depending on the step, fall gravity and collider. Measure the real controller.
 - **Validating connectivity but not order.** A flood fill says every room is connected while
-  the key still sits behind its own door. Our only key is the feather in the mill.
+  the key still sits behind its own door. We have no key: the glide comes when you enter the gorge.
 - **Flat pacing.** Wall-to-wall combat or wall-to-wall calm numbs players. Alternate, and put a
   rest and a save before the climax.
 - **Testing a mechanic before teaching it.** The first meeting with a hazard should be safe.

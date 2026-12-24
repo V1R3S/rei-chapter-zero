@@ -20,6 +20,7 @@ namespace Rei
         ToyRig rig;
         float since;
         bool isFresh;
+        Vector3 was; // where it was in the last frame
 
         void Awake() => rig = GetComponent<ToyRig>();
 
@@ -29,7 +30,12 @@ namespace Rei
         {
             since += Time.deltaTime;
             Pose();
-            if (isFresh) { rig.Settle(); isFresh = false; } // it was put here this moment: nothing swings yet
+            // It sits in a bus that drives: its ears ride along. A jump (the film cuts to another place) is no ride: then they settle.
+            Vector3 moved = transform.position - was;
+            was = transform.position;
+            rig.IsInside = true;
+            if (isFresh || moved.sqrMagnitude > 4f) { rig.Settle(); isFresh = false; } // it was put here this moment: nothing swings yet
+            else rig.RideAlong(moved);
             rig.Posed();
             rig.Sway(Time.deltaTime);
         }

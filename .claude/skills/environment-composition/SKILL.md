@@ -28,7 +28,8 @@ Good sentence: "Somebody packed in a hurry": an open chest, two bags, one shoe o
 - **A repeated thing needs a reason to be in a row:** a fence, graves, a washing line. Then break the row once: one leans, one is missing, one is bigger. Otherwise the same object appears at most twice in one view.
 - **Uneven distances.** Full corners, empty middle. About a third of every picture stays quiet: ground, sky or a plain wall.
 - **Life is movement:** one or two slow things in a view (cloth, swing, water, smoke) do more than twenty objects.
-- **Gold is not decoration.** It means goal and way: the beam over the bus, the bus signs, the feather, the exit of the cave. A warm window or lantern is its softer sister and needs a reason: somebody lives here, or the way goes on. More of it makes the bus weaker. For all colors use `art-director`.
+- **Things without a meaning go.** On 2026-12-25 Khaled had these taken away, do not bring them back: bus signs, lantern posts in the cave and on the road, crystals on bare walls, loose flower pots, copies of the far house, firs on stone cubes, pale flat plates on grass.
+- **Gold is not decoration.** It means goal and way: the beam over the bus and the exit of the cave. A warm window or lantern is its softer sister and needs a reason: somebody lives here, or the way goes on. More of it makes the bus weaker. For all colors use `art-director`.
 - **A thing of another maker brings no new cover.** It replaces the look of a thing that already stands there, or it stands where nobody can go. The market stall keeps our own wide cloth roof, because that roof is the hiding place.
 
 ## 3. Protect the game

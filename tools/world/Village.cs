@@ -357,7 +357,7 @@ public static partial class Map
         Hide(B("Broken end of the wall", b, -5f, -3.7f, 40, 54.6f, 104.7f, 113, "Grey_Stone", Cover)); Hide(B("Broken end of the wall", b, -3.7f, -2.6f, 40, 50.6f, 105.2f, 112.4f, "Grey_Stone", Cover));
         Hide(B("Roof of the passage", b, -14, -10, 52.1f, 59.4f, 104, 114, "Grey_Stone", Cover)); Put("Village_Gate", a, new Vector3(-12f, 47.5f, 104f));
         // Meadow() looks for these two names when it builds the gate again.
-        Put("Timetable", signs, new Vector3(-8.45f, 49.55f, 103.92f)).name = "Timetable, the one bus that is left"; Put("Gate_Board", signs, new Vector3(-12f, 53.75f, 103.92f)).name = "Bus sign over the gate";
+        Put("Timetable", signs, new Vector3(-8.45f, 49.55f, 103.92f)).name = "Timetable, the one bus that is left"; // the lit board with the bus over the gate is gone with all bus signs (Khaled). The timetable stays: it tells of the one bus, it does not point
     }
 
     // Tall pines on the right side, a camp of the woodcutter in the middle. The path stays free.

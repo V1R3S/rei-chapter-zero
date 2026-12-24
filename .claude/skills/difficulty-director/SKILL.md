@@ -35,17 +35,17 @@ Look for these mistakes:
 - A thing is tested before it was met in safety.
 - More than two tense parts follow each other without rest.
 - A place does not ask for more than the one before it, apart from the gorge.
-- Losing houses makes the next part harder, so a weak start can never be saved.
+- Losing lives makes the next part harder, so a weak start can never be saved.
 
 ## 3. Change one knob, the cheapest first
 
 1. What the light looks at, how long it holds, and how fast it moves in this place.
 2. Where and when the follower starts.
 3. Cover: move it, then take some away, then add some.
-4. Length of the open stretches and the gaps. Since the lower jump of 2026-12-24 (1.35 m): a gap is easy up to 4.5 m and hard from 5.5 m on, and a throw on flat ground lands after about 6 m. A ledge is easy up to 1.0 m and impossible from 1.3 m on.
+4. Length of the open stretches and the gaps. Since the slower throw of 2026-12-25 (8.0 m/s, 1.35 m high): a gap is easy up to 4.2 m and hard from 5.2 m on, and a throw on flat ground lands after about 5.8 m (computed, measure before you rely on it). A ledge is easy up to 1.0 m and impossible from 1.3 m on.
 5. The place itself.
 
-**These stay the same in all places,** because the player has learned them: run, throw, dark is safe, looking stops the follower. Two numbers have a base and a value for each place, and that is on purpose: the light catches after 0.5 s times the patience of the place (village 1 s, high grass 0.9, gorge 0.8, road 0.6), and the follower walks 5 m/s (4.4 in the grass, 6.2 in the cave). A rule that quietly changes feels like cheating. The help after three catches (15% slower) stays invisible.
+**These stay the same in all places,** because the player has learned them: run, throw, dark is safe, looking stops the follower. Two numbers have a base and a value for each place, and that is on purpose: the light catches after 0.5 s times the patience of the place (village 1 s, high grass 0.9, gorge 0.8, road 0.6), and the follower walks 4.5 m/s (4.0 in the grass, 5.6 in the cave). The hero runs 5.4 m/s. Hero, follower and `LightSettings.pace` hang together: change one, and the others have to move with it, or the measured ways are no longer fair. A rule that quietly changes feels like cheating. The help after three catches (15% slower) stays invisible.
 
 Put the number into its settings asset and into the table in `docs/game-design.md`. Then measure the same row again.
 

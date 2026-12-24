@@ -2275,6 +2275,12 @@ def Village_Gate():
         m.push(at, (0, yaw, 0))
         relief(m, w, y0, y1, 1.38, "stone", bevel=0.12, out=0.08, lay=1.65)
         m.pop()
+    # The two sides of the passage: the same stones as outside. Without them you walked between bare smooth blocks, right beside
+    # worked stone: "two kinds of bricks in one view feel like two games" (Khaled).
+    for at, yaw in (((-2.12, 0, 0), -90), ((2.12, 0, 10), 90)):
+        m.push(at, (0, yaw, 0))
+        relief(m, 10, -2.8, 4.75, 1.3, "stone", bevel=0.12, out=0.06)
+        m.pop()
     m.push((7.0, 0, 0), (0, -90, 0))  # where the wall broke, above the first step
     relief(m, 10, 6.2, 10.0, 1.3, "stone", bevel=0.12, out=0.06)
     m.pop()

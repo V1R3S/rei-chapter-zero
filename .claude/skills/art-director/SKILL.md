@@ -11,7 +11,7 @@ One rainy night, one hand. `docs/art-bible.md` decides the look and `art/palette
 
 | Color | Says | Only for |
 |---|---|---|
-| Gold `gold` | Goal and way | The beam over the bus, the bus signs, the feather, the exit of the cave |
+| Gold `gold` | Goal and way | The beam over the bus (thin and calm), the exit of the cave |
 | Warm `accent` | Somebody lives here | Windows and lanterns: the softer sisters of the gold. They lead the way |
 | Pale green `search` | The giant is searching | Its lamp, beam and spot. Nothing else is this green or this bright |
 | Glowing red `seen` | It sees you | The same light, while it sees you |
@@ -31,7 +31,7 @@ Go down this list and stop at the first step that is enough. Say which step you 
 5. Movement, slow and only there.
 6. Light: a lantern or a window that has a reason. Between the lights it stays dark.
 
-A lantern is a `Glow` (the shader shows the eight nearest), warm, small, and it mirrors on the wet ground. It is never pale green, so nobody takes it for the giant's spot. Only the giant's light has shadows.
+A lantern is a `Glow` (the shader shows the eight nearest), warm, small, and on wet stone it leaves only a short soft smear. It is never pale green, so nobody takes it for the giant's spot. Only the giant's light has shadows.
 
 In each view one thing wins. Ask what it wins against: near the end, nothing may compete with the bus.
 
@@ -41,7 +41,7 @@ Put it beside the hero and one house in the same picture, from the normal camera
 
 - **Shape:** thick, a little crooked, designed by hand, and you know it as a black outline. Not a box with a lid.
 - **Size:** right beside a hero of 1 m.
-- **Surface:** one of the materials of `docs/art-bible.md` (a layer in `tools/blender/kit.py`, `mat=`), never one flat color. Round wood wears bark, never planks. Wet where the sky is open, but a reflection never competes with a light that means something. Our own models have no texture of their own.
+- **Surface:** one of the materials of `docs/art-bible.md` (a layer in `tools/blender/kit.py`, `mat=`), never one flat color. Round wood wears bark, never planks. Stone under the open sky is wet and glints a little, wood, cloth and grass are mostly matte. "Everything wet and shiny" is no longer wanted: a reflection never competes with a light that means something, and no lamp or window lies on the ground as a line. Our own models have no texture of their own.
 - **A model of another maker** keeps the picture its maker painted (`tools/blender/foreign.py`), and our shader lays wetness, moss, lamps and mist over it. Take the best-looking one. Allowed: CC0, CC BY, CC BY-NC. Not allowed: NoDerivatives, "Editorial", no clear license, or a license that forbids passing the files on. It replaces the look of a thing that already stands there, or stands where nobody can go: it never adds cover.
 - **Detail:** the same amount as its neighbours. A detailed thing between simple ones looks wrong, even when it is prettier.
 - **Color:** palette names only.

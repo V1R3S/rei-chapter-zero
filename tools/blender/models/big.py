@@ -684,9 +684,11 @@ VIEWS["Bus"] = [(-6, 6), (24, 10)]
 def tufted(m, x, z, color="giant2", patch=None):
     """One seat for two small people. x, z: like in End.cs; you sit at a height of 1.02 and look to +z."""
     c = lambda k: mix(color, "shadow", k)
+    was, m.mat = m.mat, "leather"  # the cushions: their grey stood for rock, and they looked like blocks of marble (Khaled: the bus looks glitchy inside)
     for i in (-1, 0, 1):
         m.box((x + i * 0.25, 1.385, z - 0.385), (0.245, 0.62, 0.15), c(0.10 + 0.05 * abs(i)), bevel=0.05, crooked=0.008, vary=0.03, glow=0.08, edge=mix(color, "#a2b1b8", 0.45))
         m.box((x + i * 0.25, 0.945, z - 0.03), (0.245, 0.15, 0.62), c(0.05 * abs(i)), bevel=0.05, crooked=0.008, vary=0.03, glow=0.08, edge=mix(color, "#a2b1b8", 0.45))
+    m.mat = was
     m.box((x, 1.37, z - 0.455), (0.74, 0.66, 0.04), "wood2", bevel=0, crooked=0.004, glow=0.08)
     m.box((x, 1.715, z - 0.40), (0.80, 0.06, 0.13), "wood2", bevel=0.02, crooked=0.004, glow=0.08)
     tube(m, [(x - 0.20, 1.73, z - 0.40), (x - 0.18, 1.80, z - 0.40), (x + 0.18, 1.80, z - 0.40), (x + 0.20, 1.73, z - 0.40)], 0.018, "metal", sides=5)
@@ -842,6 +844,7 @@ def sewn(m, a, b, color="hay", start=1.0, wide=0.007, high=0.008):
 def sitting(name, seed, coat, fur, tall, paws=None, body=(0.25, 0.31, 0.215), fine=False):
     """The part all of them share: a cloth body on a seat, short legs that do not reach the floor, arms around the lantern. fine: it sits next to the camera."""
     m, limb = Model(name, seed), 2 if fine else 1
+    m.mat = "cloth"  # all of it is sewn cloth, whatever its color: a green coat was "leaf", a pale one "plaster", and they looked like stone
     m.push(scale=tall)
     m.ball((0, 0.29, -0.05), body, coat, detail=3 if fine else 2, vary=0, shape=lambda p: (p.x * (1 - 0.20 * p.y), max(p.y, -0.9), p.z * (1 - 0.16 * p.y)))
     seam(m, (0, 0.30, -0.05), 200, 130, 3, color="hay", wide=0.008)
@@ -855,6 +858,7 @@ def sitting(name, seed, coat, fur, tall, paws=None, body=(0.25, 0.31, 0.215), fi
 
 def finish(m, tall, high=0.375):
     m.pop()
+    m.mat = None  # the lantern is metal and glass again
     lantern(m, (0, high * tall, 0.345 * tall), max(0.9, tall))
     m.occlude(reach=0.16, strength=0.42, rays=24, ignore=("Lantern_glass",))
     return m

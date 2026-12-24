@@ -15,11 +15,17 @@ namespace Rei
         [SerializeField] CameraSettings settings;
 
         /// <summary>Degrees: x to the right, y down. 0 looks towards the giant.</summary>
-        public Vector2 Turn => turn;
+        public Vector2 Turn => new Vector2(turn.x + 180f * Mathf.SmoothStep(0f, 1f, back), turn.y);
+
+        /// <summary>True while the player holds the key that looks behind.</summary>
+        public bool LooksBack => back > 0.5f;
+
+        const float BackTime = 0.16f; // seconds until the view has swung round, and back again
 
         InputAction look;
         Vector2 goal;            // where the mouse wants the view
         Vector2 turn, turnSpeed; // where the view is
+        float back;              // 0 to 1: how far the view has swung round to look behind
 
         void Awake() => look = input.FindAction("Hero/Look", true);
         void OnEnable() => hero.Teleported += LookAtGiant;
@@ -27,6 +33,7 @@ namespace Rei
         void OnDisable()
         {
             hero.Teleported -= LookAtGiant;
+            back = 0f;
             Cursor.lockState = CursorLockMode.None;
         }
 
@@ -36,6 +43,7 @@ namespace Rei
         public void Face(float yaw)
         {
             goal = turn = new Vector2(Mathf.DeltaAngle(0f, yaw), 0f);
+            back = 0f;
             turnSpeed = Vector2.zero;
             hero.ViewAngle = turn.x;
         }
@@ -52,6 +60,10 @@ namespace Rei
             goal.x += mouse.x;
             goal.y = Mathf.Clamp(goal.y - mouse.y, -settings.lookUp, settings.lookDown);
             turn = Vector2.SmoothDamp(turn, goal, ref turnSpeed, settings.lookSoftness);
+            // One look over the shoulder (Khaled: a key to look back). Hold it and the view swings round; let go and it swings back.
+            // The rabbit keeps running where it ran: only the view turns, so you never run back into what follows you.
+            bool held = (Keyboard.current?.qKey.isPressed ?? false) || (Mouse.current?.rightButton.isPressed ?? false) || (Gamepad.current?.leftShoulder.isPressed ?? false);
+            back = Mathf.MoveTowards(back, held ? 1f : 0f, Time.deltaTime / BackTime);
             hero.ViewAngle = turn.x;
         }
     }

@@ -50,7 +50,7 @@ The details are in `docs/pitch.md`, `docs/art-bible.md` and `docs/game-design.md
 - Few mechanics. A new place combines what you know in a new way. It does not bring a new button.
 - Dark always hides you from the light, and what looks like cover really is cover. A player who is caught knows why, and is back within two seconds.
 - Learn it in safety, then use it in danger. Harder means less time to think, not secret rules.
-- Between the short opening and the ending, never take the camera or the controls away from the player.
+- Between the short opening and the ending, never take the camera or the controls away from the player. One exception, ordered by Khaled: the first time something follows you, for about two seconds, and nothing can catch you meanwhile.
 
 **Quality**
 - Ask of every part: would a stranger believe that this is a finished game somebody paid for? Small and finished beats big and half done.
