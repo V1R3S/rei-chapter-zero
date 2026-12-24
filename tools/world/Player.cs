@@ -88,7 +88,7 @@ public static class Player
     static IEnumerator ToBus()
     {
         var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); var run = UnityEngine.Object.FindAnyObjectByType<RunState>();
-        yield return Press(Key.Digit6); yield return Wait(0.4f); if (part == "bus5") run.SetLights(5); stick = Vector2.up; float t = 0f; while (flow.Now != GameFlow.State.Bus && t < 12f) { yield return null; t += Dt; } stick = Vector2.zero;
+        yield return Press(Key.Digit6); yield return Wait(0.4f); if (part == "bus5") run.SetLights(5); var legs = UnityEngine.Object.FindAnyObjectByType<HeroMove>(); float t = 0f; while (flow.Now != GameFlow.State.Bus && t < 12f) { float z = legs.transform.position.z, x = z > 463f && z < 477.5f ? 1.2f : -2.5f; /* around the fallen lamp */ stick = new Vector2(Mathf.Clamp((x - legs.transform.position.x) * 0.8f, -0.6f, 0.6f), 1f); yield return null; t += Dt; } stick = Vector2.zero;
         if (flow.Now != GameFlow.State.Bus) { Fail("did not reach the bus, " + flow.Now); yield break; } log.AppendLine($"  reached the bus after {t:0.0} s with {run.Lights} lights"); yield return DriveOut(flow);
     }
 

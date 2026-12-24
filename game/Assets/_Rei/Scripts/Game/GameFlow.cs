@@ -14,7 +14,7 @@ namespace Rei
         public enum State { Title, Opening, Playing, Caught, NightWon, Bus, End }
 
         const float Freeze = 0.15f, FadeOut = 0.25f, FadeIn = 0.25f; // seconds. Together with the sign of who it was under two seconds
-        const float NightTime = 2f; // seconds the night stays when it has won
+        const float NightTime = 2.8f; // seconds the night stays when it has won: the last window goes dark, and somebody looks out of it
         const int LightsAfterNight = 4;
         const float OpeningBeam = 2.4f; // times brighter, so everybody sees who puts out the first light
 

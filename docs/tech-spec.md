@@ -110,10 +110,10 @@ Only the place you are in and the next one are active. A `Gate` switches them, m
 | Title | The living village, the logo, "Click to start". No sound and no caught mouse before the click | The first click |
 | Opening | 4 s. The windows of the bus switch on far below, then the light looks at the empty hut and its window dies. The hero cannot be caught | After 4 s, or any key from the second game on |
 | Playing | The five places | The hero is in the bus, all houses are dark, or pause |
-| Night won | The screen "The night won". The place starts again with four lights | 2 s |
+| Night won | The eight houses: the last window goes dark, and somebody looks out of it (`NightPicture`). The place starts again with four lights | 2.8 s |
 | Bus | The door closes, the bus drives out between the giant’s feet. The clock has ended | After about 15 s, or any key from the second game on |
 | Ending | The view out of the back window and the seats. Khaled’s answer 6 decides the details | After the last seat |
-| End screen | The bus from behind, lights saved, time, best, "Play again" | "Play again" |
+| End screen | The village from above, and on a card the lights saved, one sentence about the seats, time, best, "Play again" | "Play again" |
 | Paused | Over Playing only. Time scale 0, sound quieter, the mouse is free. Also when the tab loses focus or the browser gives the mouse back | "Continue" |
 
 ## What is on in each place
@@ -138,7 +138,7 @@ Only the place you are in and the next one are active. A `Gate` switches them, m
 | Seen | Follows the hero at 5 m/s | Red, a rising tone | 0.5 s of light in all, times `Patience` → Caught. Dark → Lost, but not before 0.5 s |
 | Lost | The last place, then 6 m on in the direction the hero ran, then up to two hiding places near it | The red breathes and fades. A falling tone | Light → Seen. After 2.5 s, or 1.5 s where something follows the hero → Search |
 | Away (after a catch) | The next look point, two ahead or more, that is at least 22 m from the catch. It cannot see anybody | Pale green | After 1.5 s → Search |
-| Last sprint | Starts 12 m behind the hero at z 464 and comes along the road at 5.8 m/s | Red | The hero is in the bus |
+| Last sprint | Starts 2.2 m behind the hero at z 464. While you run, its edge stays 1.6 to 2.7 m behind you, so you see it. When you stop, it comes at 4.6 m/s | Red | The hero is in the bus |
 | Off | In the gates and in the cave | | The next place begins |
 
 The light turns to the next part of a place only while the hero is hidden (`LightPath.At`). The light never asks where the hero is. It knows the part of the place somebody is in, and what it saw itself. No state lasts less than half a second, so nothing flickers. `LightMind` decides and has no scene, so its promises are Edit Mode tests. `LightBrain` shows it. The visible cone, the shadow and the rule are the same cone.

@@ -18,6 +18,8 @@ namespace Rei
             paused = { "Paused", "توقف مؤقت", "已暂停" }, goOn = { "Continue", "متابعة", "继续" }, startAgain = { "Start again", "ابدأ من جديد", "重新开始" },
             sound = { "Sound", "الصوت", "声音" }, mouseSpeed = { "Mouse speed", "سرعة الفأرة", "鼠标速度" },
             nightWon = { "The night won", "انتصر الليل", "黑夜赢了" },
+            everyWindowDark = { "Every window is dark", "كل النوافذ مظلمة", "所有的窗户都黑了" },
+            everyoneThere = { "Everyone is on the bus", "الجميع في الحافلة", "大家都上车了" }, emptySeat = { "An empty seat never stays empty", "المقعد الفارغ لا يبقى فارغًا", "空座位不会一直空着" }, mostDark = { "Most of the windows are dark", "معظم النوافذ مظلمة", "大多数窗户都黑了" },
             playAgain = { "Play again", "العب مرة أخرى", "再玩一次" }, lightsSaved = { "Lights saved", "الأضواء التي أنقذتها", "留住的灯光" }, time = { "Time", "الوقت", "时间" },
             best = { "Best", "الأفضل", "最佳" }, newBest = { "Your best so far", "أفضل نتيجة لك حتى الآن", "你的最好成绩" },
             names = { "English", "العربية", "中文" };
@@ -61,6 +63,9 @@ namespace Rei
         public static string Sound => In(sound);
         public static string MouseSpeed => In(mouseSpeed);
         public static string NightWon => In(nightWon);
+        public static string EveryWindowDark => In(everyWindowDark);
+        /// <summary>One sentence about the seats in the bus.</summary>
+        public static string Seats(int lights) => In(lights == RunState.AllLights ? everyoneThere : lights > 3 ? emptySeat : mostDark);
         public static string PlayAgain => In(playAgain);
         public static string LightsSaved => In(lightsSaved);
         public static string Time => In(time);

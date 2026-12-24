@@ -99,7 +99,7 @@ Do step 3 from docs/steps/2-grey-box.md. First make the Web quality level and pr
 - Spot angle = 2 x atan(r / distance), in degrees. Intensity = base x (distance / 100)², recalculated every frame.
 - `LightBrain` gets the look points from the place the hero is in. Time for one move = max(0.45 s, distance / speed), eased with smoothstep.
 - Seen or not: the angle between (hero middle - lamp) and the light direction is smaller than half the spot angle, and a ray reaches the ground under the hero (first it was one of three rays up to the head, changed on 2026-12-24: dark ground must be safe), and no grass or cloud hides it. The rays test only the layer `Cover`.
-- Counter: + time while lit, - 2 x time while not lit, caught at 0.5 s. While it counts, the light follows the hero at 3 m/s.
+- Counter: + time while lit, - 2 x time while not lit, caught at 0.5 s (today times the patience of the place: 1 s in the village, 0.6 s on the road, see `docs/game-design.md`). While it counts, the light follows the hero at 3 m/s.
 - Only objects on `Cover` cast shadows. A tree next to the path either gets a simple collider on `Cover` or casts no shadow.
 - Last safe place = the last point on the ground where the light could not see the hero for 0.5 s.
 - Caught: freeze 0.15 s, fade out 0.25 s, move the hero, fade in 0.25 s. The light jumps two look points ahead and stays away for 1.5 s.

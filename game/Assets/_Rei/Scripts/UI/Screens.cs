@@ -16,7 +16,8 @@ namespace Rei
         [SerializeField] StyleSheet style;
 
         VisualElement all, title, pause, night, end, windows;
-        Label clock, saved, time, best;
+        Label clock, saved, seats, time, best;
+        NightPicture picture;
         Button goOn, again;
         bool overLanguages; // a click on a language does not start the game
 
@@ -61,13 +62,16 @@ namespace Rei
             Languages(panel);
 
             night = Screen(all, "night");
+            picture = Add(night, new NightPicture(), "picture");
             Text(night, Texts.NightWon, "headline");
+            Text(night, Texts.EveryWindowDark, "seats");
 
             end = Screen(all, "end");
             VisualElement card = Add(end, new VisualElement(), "card");
             windows = Add(card, new VisualElement(), "windows");
             for (int i = 0; i < RunState.AllLights; i++) Add(Add(windows, new VisualElement(), "window"), new VisualElement(), "bars");
             saved = Text(card, "", "saved");
+            seats = Text(card, "", "seats");
             time = Text(card, "", "time");
             best = Text(card, "", "best");
             again = Press(card, Texts.PlayAgain, flow.StartAgain);
@@ -108,6 +112,7 @@ namespace Rei
             // The first game has no clock: nobody should hurry before they know the way.
             bool plays = state == GameFlow.State.Opening || state == GameFlow.State.Playing || state == GameFlow.State.Caught;
             Switch(clock, plays && Result.GamesFinished > 0);
+            if (state == GameFlow.State.NightWon) picture.Play();
             if (state == GameFlow.State.End) ShowResult();
         }
 
@@ -116,6 +121,7 @@ namespace Rei
             Result now = flow.Last, record = Result.Best;
             for (int i = 0; i < windows.childCount; i++) windows[i].EnableInClassList("window--dark", i < RunState.AllLights - now.lights);
             saved.text = $"{Texts.LightsSaved}  {now.lights} / {RunState.AllLights}";
+            seats.text = Texts.Seats(now.lights);
             time.text = $"{Texts.Time}  {Result.Clock(now.seconds)}";
             best.text = flow.LastWasBest ? Texts.NewBest : $"{Texts.Best}  {record.lights} / {RunState.AllLights}  ·  {Result.Clock(record.seconds)}";
             best.EnableInClassList("best--new", flow.LastWasBest);
