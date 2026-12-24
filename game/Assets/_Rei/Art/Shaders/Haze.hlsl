@@ -63,27 +63,33 @@ float4 _ReiMistBank;   // rgb: color of a bank, a: how much a bank hides at most
 float4 _ReiMistShape;  // x: 1 / metres of one bank, y: how much of the sky is bank (0 to 1), z: clear radius around the hero, w: metres over which it comes in
 float4 _ReiMistWind;   // xy: metres per second, z: mist begins this far from the eye, w: the most the thin mist ever hides
 
-// How much of the air between the eye and a point is bank: 0 none, 1 a wall. Two looks into a soft picture.
-float Bank(float3 at, float moved)
-{
-    float2 uv = (at.xz + _ReiMistWind.xy * _Time.y) * _ReiMistShape.x;
-    float big = SAMPLE_TEXTURE2D_LOD(_ReiNoise, sampler_ReiNoise, uv + moved, 0).r;
-    float small = SAMPLE_TEXTURE2D_LOD(_ReiNoise, sampler_ReiNoise, uv * 2.7 - _Time.y * 0.004 + 0.37, 0).r;
-    float cover = big * 0.72 + small * 0.28;
-    return smoothstep(1.0 - _ReiMistShape.y - 0.09, 1.0 - _ReiMistShape.y + 0.09, cover);
-}
-
-// rgb: the color of the air in front of the point, a: how much of the point it hides.
 half4 Mist(float3 eye, float3 at)
 {
     float far = distance(eye, at);
-    half thin = min((1.0 - exp(-max(far - _ReiMistWind.z, 0.0) * _ReiMistThin.a)), _ReiMistWind.w);
-    // A bank only counts where it is far from the hero: the next step and the edge of a cliff stay readable.
-    float3 middle = lerp(eye, at, 0.6);
-    float fromHero = min(distance(at.xz, _ReiHeroAt.xz), distance(middle.xz, _ReiHeroAt.xz) + 4.0);
-    half room = smoothstep(_ReiMistShape.z, _ReiMistShape.z + _ReiMistShape.w, fromHero) * saturate((far - 6.0) / 14.0);
+    // The mist lies low: it is thickest at the feet of things and thins out above the roofs. So it reads as fog, not as a paler picture.
+    half low = saturate(1.0 - (at.y - _ReiHeroAt.y - 3.0) / 30.0);
+    half thin = min((1.0 - exp(-max(far - _ReiMistWind.z, 0.0) * _ReiMistThin.a * (0.35 + 0.65 * low * low))), _ReiMistWind.w);
+    // Banks: walk along the look in five steps and count how much fog lies in the way. So a bank stands in the air between the houses,
+    // it slides over what is behind it when you walk, and it opens again. Around the hero the air is clear: the next step and
+    // the edge of a cliff stay readable.
     half bank = 0.0;
-    if (room > 0.0 && _ReiMistBank.a > 0.0) bank = max(Bank(at, 0.0), Bank(middle, 0.0) * 0.8) * room * _ReiMistBank.a;
+    if (_ReiMistBank.a > 0.0 && far > 6.0)
+    {
+        float3 way = at - eye;
+        half through = 1.0;
+        float piece = min(far, 220.0) / 5.0;
+        for (int i = 0; i < 5; i++)
+        {
+            float3 p = eye + way * ((i + 0.5) / 5.0 * min(1.0, 220.0 / far));
+            half room = smoothstep(_ReiMistShape.z, _ReiMistShape.z + _ReiMistShape.w, distance(p.xz, _ReiHeroAt.xz));
+            half lies = saturate(1.0 - (p.y - _ReiHeroAt.y - 1.0) / 16.0); // a bank is a low cloud, about 16 m high
+            float2 uv = (p.xz + _ReiMistWind.xy * _Time.y) * _ReiMistShape.x + p.y * 0.004;
+            float cover = SAMPLE_TEXTURE2D_LOD(_ReiNoise, sampler_ReiNoise, uv, 0).r * 0.72 + SAMPLE_TEXTURE2D_LOD(_ReiNoise, sampler_ReiNoise, uv * 2.7 - _Time.y * 0.004 + 0.37, 0).r * 0.28;
+            half thick = smoothstep(1.0 - _ReiMistShape.y - 0.12, 1.0 - _ReiMistShape.y + 0.12, cover) * room * lies;
+            through *= 1.0 - saturate(thick * piece * 0.045);
+        }
+        bank = min(1.0 - through, _ReiMistBank.a);
+    }
     half hidden = thin + (1.0 - thin) * bank;
     half3 color = lerp(_ReiMistThin.rgb, _ReiMistBank.rgb, saturate(bank * 1.2));
     return half4(color, hidden);

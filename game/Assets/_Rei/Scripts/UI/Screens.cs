@@ -59,7 +59,10 @@ namespace Rei
             // It answers the mouse, although a click anywhere starts the game: a board that does not react looks dead.
             start = Add(title, new Label(Texts.Start), "start");
             Languages(title).AddToClassList("languages--title");
-            Text(title, "Team Rei  ·  Tripothon S1.5", "maker");
+            // Only the name of the team and its seal.
+            VisualElement maker = Add(title, new VisualElement { pickingMode = PickingMode.Ignore }, "maker");
+            Add(maker, new VisualElement { pickingMode = PickingMode.Ignore }, "seal");
+            Add(maker, new Label("Team Rei") { pickingMode = PickingMode.Ignore }, "maker-name");
 
             pause = Screen(all, "pause");
             Hang(pause, true);

@@ -58,3 +58,6 @@ __pycache__/
 
 # The original textures: 80 MB, and every one can be downloaded again (art/textures/sources.csv, tools/get-textures.mjs)
 /art/textures/raw/
+
+# Khaled's downloads: 2 GB of other people's models, never in this public repository
+/new-assets/

@@ -134,7 +134,8 @@ Shader "Rei/Rain"
                 {
                     // A thin ring that fades while it grows.
                     float far = length(at);
-                    shape = smoothstep(0.76, 0.9, far) * smoothstep(1.0, 0.93, far) * 0.3;
+                    // Soft and uneven, brighter on the side that catches the light: a drawn circle looks like a stamp.
+                    shape = smoothstep(0.5, 0.86, far) * smoothstep(1.0, 0.86, far) * (0.07 + 0.11 * saturate(at.y * 0.8 + 0.4));
                 }
                 else
                 {
