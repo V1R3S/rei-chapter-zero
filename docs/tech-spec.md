@@ -29,8 +29,9 @@ Checked in commit 65cd725.
 | Input | Input System 1.20.1. Our own map is `game/Assets/_Rei/Settings/Hero.inputactions` with Move, Jump, Look and Pause. `game/Assets/InputSystem_Actions.inputactions` is Unity’s sample |
 | Web template | `game/Assets/WebGLTemplates/` is ours. Keep it |
 | Our folder | `game/Assets/_Rei/` with `Art`, `Audio`, `Prefabs`, `Scenes`, `Scripts`, `Settings`, `UI`. `Scenes/Test_Move.unity` is the first test room |
-| Web quality | WebGL and the Editor use our own level "Web" (`Web_RPAsset`, `Web_Renderer`): shadows for one extra light, map 2048, distance 140 m, none from the moon, HDR, MSAA 2x. Unity’s level "Mobile" would drop the shadows of the giant’s light |
-| Tools | `tools/check.mjs` (repo, game, web), `tools/serve-web-build.mjs`, `tools/protect-unity-files.mjs`, the skills in `.claude/skills/` (list in `AGENTS.md`), the agent `art-reviewer` |
+| Builds | Since 2026-12-24 the Windows download build is the main one (`builds/windows/`, checked by `node tools/windows-check.mjs`). The web build stays and must keep working (`node tools/check.mjs web`, `node tools/browser-check.mjs`) |
+| Picture settings | Windows, WebGL and the Editor all use our own level "Web" (`Web_RPAsset`, `Web_Renderer`): shadows for one extra light, map 2048, distance 140 m, none from the moon, HDR, MSAA 2x. Unity’s level "Mobile" would drop the shadows of the giant’s light, and Unity first gave a Windows player another level: now every build has the look of the pictures Khaled judges. `Quality.cs` makes the picture coarser by itself on a slow computer, or as the player sets it on the title ("Picture") |
+| Tools | `tools/check.mjs` (repo, game, web), `tools/windows-check.mjs`, `tools/browser-check.mjs`, `tools/serve-web-build.mjs`, `tools/protect-unity-files.mjs`, the skills in `.claude/skills/` (list in `AGENTS.md`), the agent `art-reviewer` |
 
 ## Packages
 
@@ -50,17 +51,18 @@ Checked in commit 65cd725.
 ## How the look is made
 
 1. **Blocks.** `tools/world/` places invisible boxes. They carry you and hide you. All measured ways and shadows are true for them.
-2. **Models.** `tools/blender/models/*.py` builds every model from code, and `tools/blender/build.py` exports it to `Art/Models` with a picture of each one in `builds/check/models/`. `Put("Well", art, ...)` in `tools/world/` sets it on its block. The colors sit on the corners of the mesh, so all models share the material `Paint` (`Paint_Wind` bends, `Paint_Ground` and `Paint_Solid` never become see-through, `Paint_Grass` opens only right at the camera, `Paint_Whole` goes away as one thing, `Paint_Giant` stays dark in the distance). Since Midnight Rain every corner also says which of 24 material layers it is made of (`mat=` in `kit.py`, or by its color name; stored in uv). The rabbit and its twin are built with a skeleton (`models/toys.py`, `build.py` exports them rigged).
+2. **Models.** `tools/blender/models/*.py` builds every model from code, and `tools/blender/build.py` exports it to `Art/Models` with a picture of each one in `builds/check/models/`. `Put("Well", art, ...)` in `tools/world/` sets it on its block. The colors sit on the corners of the mesh, so all models share the material `Paint` (`Paint_Wind` bends, `Paint_Ground` and `Paint_Solid` are never cut away at the lens, `Paint_Whole` goes away as one thing when it stands alone between camera and hero, `Paint_Giant` stays dark in the distance). Since Midnight Rain every corner also says which of 24 material layers it is made of (`mat=` in `kit.py`, or by its color name; stored in uv). Round wood (trunks, branches, poles, logs) wears bark, never planks, and a mixed color keeps the material of what it was mixed from (`kit.py`). The rabbit and its twin are built with a skeleton (`models/toys.py`, `build.py` exports them rigged as `Rabbit.fbx` and `Twin.fbx`).
+   **Models of other makers** (`Art/Models/Foreign_*.fbx`, list and credits in `LICENSE-ASSETS.md`) come in through `tools/blender/foreign.py` and `foreign_list.py`: each keeps the picture its maker painted, shrunk to 1024 points, and `sheet` paints the many pictures of one model again onto one. `PutForeign` in `tools/world/Foreign.cs` sets them into a place, with a material of `World.shader` that has `_Textured` on. They replace the look of something that already stands there or stand where nobody can go: they never add cover.
 3. **Crafted meshes.** What must fit a block exactly is computed from it: `Craft.cs` makes stone walls, cobbles, asphalt, cliffs and the grass that hangs over an edge, `CaveRock.cs` the walls and ceilings of the cave. Up to 3.1 m above the floor its slabs stand out by 27 cm at most, so hero and camera never sink into them. They are saved in `Art/Craft/` (`MeshShelf.cs`, binary files).
 4. **Colors.** `Paints.cs` is the only place with material colors. They come from `art/palette.json`, the reasons are in `docs/art-bible.md`.
-5. **Night and weather.** `Night.cs` sets the teal sky with rain clouds, the moon, the thin mist and the dark drifting banks (clear around the hero), vignette and bloom, and bakes `GroundShade.exr`: the soft dark under things. `Weather.cs` makes the rain (one mesh: streaks, rings and small crowns, `Rain.shader`), the golden beam over the bus (`GoldBeam.shader`, and `GoldBeam.cs` tells the world where it stands so wet ground mirrors it) and a soft shine around every lamp (`Shine.shader`). Tone mapping is Neutral.
-6. **Shaders.** `World.shader` for everything: it lays one of 24 real materials on every surface from three sides (two texture arrays, `Art/Textures/Layers_Color.png` and `Layers_Shape.png`, made by `tools/blender/textures.py` from CC0 sets of Poly Haven), tinted by the color of the corner, and adds wetness, puddles with rings, moss, the mirror of the sky, the eight nearest lamps and the giant’s light. `Sky.shader`, `Water.shader` for river, waterfall and pond, `Cloud.shader` for the fog banks of the gorge, `Mist.shader` for the sea of mist, `Beam.shader` for the warm air, `Shadow.shader` for the dark spot under the hero, `Speck.shader` for dust, sparks and smoke, `Rain.shader`, `GoldBeam.shader`, `Shine.shader`, `Ghost.shader`.
+5. **Night and weather.** `Night.cs` sets the teal sky with rain clouds, the moon, the thin mist and the dark drifting banks (clear around the hero), vignette and bloom, and bakes `GroundShade.exr`: the soft dark under things. `Weather.cs` makes the rain (one mesh: 3000 streaks and small crowns where a drop lands, `Rain.shader`; no drawn rings and no specks around the camera any more; no rain falls under a roof, because `GroundShade` knows where the sky is open), the golden beam over the bus (`GoldBeam.shader`, and `GoldBeam.cs` tells the world where it stands so wet ground mirrors it) and a soft shine around every lamp (`Shine.shader`). Tone mapping is Neutral.
+6. **Shaders.** `World.shader` for everything: it lays one of 24 real materials on every surface from three sides (two texture arrays, `Art/Textures/Layers_Color.png` and `Layers_Shape.png`, made by `tools/blender/textures.py` from CC0 sets of Poly Haven), tinted by the color of the corner, and adds wetness, puddles with rings (only under the open sky and never on grass), moss, the mirror of the sky, the eight nearest lamps and the giant’s light. `Sky.shader`, `Water.shader` for river, waterfall and pond, `Cloud.shader` for the fog banks of the gorge, `Mist.shader` for the sea of mist, `Updraft.shader` for the storm column that lifts you in the gorge (pale and dark bands that wind upwards and a thread of gold; the rule behind it is still called `WarmAir`), `Shadow.shader` for the dark spot under the hero, `Speck.shader` for dust at the feet, sparks and chimney smoke, `Rain.shader`, `GoldBeam.shader`, `Shine.shader`, `Ghost.shader`.
 7. **The giant's beam** is not an object. `Haze.hlsl` computes for every pixel how much of the lit air lies between the camera and what you see there. So the beam never cuts through a wall with a hard edge. `LightBrain.ShowBeam()` tells it where the lamp is and where the beam ends (six feeler rays). A new shader that should lie behind the beam needs the line with `Haze(...)`.
-8. **What covers the hero.** Nothing dissolves into dots any more. `Ghost.shader` draws the hero as a pale shape through whatever stands in front of it, and `SeeThrough.hlsl` only opens rock cleanly in a circle of 0.85 m around the line of sight. `CameraRig` still decides: over a house, or closer. Under a roof (`Roof.cs`: market hall, tree house) the camera ducks to 2.1 m and looks out from below it.
+8. **What covers the hero.** Nothing dissolves into dots any more. `Ghost.shader` draws the hero as a pale shape through whatever stands in front of it, and `SeeThrough.hlsl` only cuts away what hangs within 0.85 m of the lens, with one clean edge (never the ground you stand on), and the face of thick rock the camera looks out of. `CameraRig` still decides: over a house, or closer. Under a roof (`Roof.cs`: market hall, tree house) the camera ducks to 2.1 m and looks out from below it.
 9. **The hero behind grass and edges.** `Through.shader` marks where grass or the ground covers the hero, empties the depth there, and after the hero lays a little blue over it (three materials, set up in `Actors.cs`; `HeroLook` tells it how much). So you always know where you are, and you still see that you are hidden.
 10. **Walls that move** (wagons, sails, doors) have a kinematic body, added at the end of `Map.Rules()`. Never switch colliders off and on many times a second, also not in a test: the physics lost the floor of the cave that way. `HeroMove.HoldUp` carries the hero for a second at every gate, `FallZone` brings back whoever falls more than 40 m, and `Player.Run("switches")` tests 600 changes.
 11. **The lens answers.** `CameraFeel.cs` runs after `CameraRig` and only changes the angle of the lens: while the light sees you it closes by 2.5°. A jump, a glide or a landing no longer change it. The camera itself never shakes.
-12. **Slabs of rock.** The rock of the cave (`CaveRock.cs`) and the cliffs of the road (`Cracked()` in `Craft.cs`) are thick slabs with dark cracks between them. Every point of a slab knows where its slab looks to and how far out its front is (`Clay.wall`, stored as uv, material `Paint_Slabs`). `World.shader` draws a slab only when the camera is in front of it, so you never see the thin sides of slabs from behind. `MergeSmallParts.cs` keeps this number for `Paint_Slabs` and throws it away for everything else. Around the mountain lies a dark skin (`Shell()` in `Cave.cs`, material `Paint_Shell`), and what lies behind the rock the camera stands in is painted in one dark violet (`BehindTheRock` in `SeeThrough.hlsl`), so you never look out of the world.
+12. **Slabs of rock.** The rock of the cave (`CaveRock.cs`) and the cliffs of the road (`Cracked()` in `Craft.cs`) are thick slabs with dark cracks between them. Every point of a slab knows where its slab looks to and how far out its front is (`Clay.wall`, stored as uv, material `Paint_Slabs`). `World.shader` draws a slab only when the camera is in front of it, so you never see the thin sides of slabs from behind. `MergeSmallParts.cs` keeps this number for `Paint_Slabs` and throws it away for everything else. Around the mountain lies a dark skin (`Shell()` in `Cave.cs`, material `Paint_Shell`), and what lies behind the rock the camera stands in is painted in the one dark color the far end of the cave fades into (`BehindTheRock` in `SeeThrough.hlsl`, `_ReiInsideFog`), so you never look out of the world.
 13. **The camera and thick rock.** In the cave `CameraRig` tests a wide line to the hero, lifts itself in two steps at most and never cuts holes into rock. With a wall right behind the hero it steps back **into the rock**: rock is painted only on its outside, so from the inside you look through it (`CameraRig.IsInRock`). `LooksOutOfRock` asks if the way to the hero and both sides of the picture come out of the rock into the same room, `CutRock` tells the shader which face to cut away (`_ReiRockA`, `_ReiRockB` in `SeeThrough.hlsl`), or you would see the sides of its slabs. The list of rocks is written by `Map.Rules()`. `Map.Rock()` prints for every distance what the camera would see. `Follower.FindPlace` lets the follower stand only on ground, never nearer than 2.6 m to the lens.
 14. **The camera knows what comes.** `CameraRig` looks where the hero will be in 0.75 seconds and starts to move before a wall is in the way. It comes closer softly (0.26 s) and only jumps when something has been in front of the hero for more than 0.1 s. It leaves the picture alone as soon as the hero is in the bus (`HeroMove.IsInside`).
 15. **Close to a wall** `HeroNear.cs` takes the hero out of the picture (only its shadow stays) as soon as the camera is nearer than 1.45 m to its head, so nobody looks into it from inside. A door of a gate always counts as a wall for the camera, however narrow it is. `Player.Run("grid1")` to `grid5` stand on every spot of a place, look in four directions and count the bad views.
@@ -85,7 +87,7 @@ Checked in commit 65cd725.
 | `Cover` | Every box that hides the hero | The ray of the light tests only this layer. Only these objects cast shadows |
 | `Ground` | Ground, ledges, stairs, rock towers | You can stand on it. It does not hide you |
 | `Hero` | The hero | Never hit by its own rays |
-| `Zone` | Triggers: warm air, falls, gates, the feather | Triggers only |
+| `Zone` | Triggers: storm columns (`WarmAir`), falls, gates, the feather | Triggers only |
 
 Grass and clouds have no collider. `Hiding` measures them itself: a cloud stops the rays of the light like a wall, grass hides only who stands still in it.
 
@@ -105,7 +107,7 @@ Game
 │  ├─ Place_1_Village … Place_5_Road     each one with:
 │  │     Blocks   the cubes: colliders, Cover and Ground. They stay for ever
 │  │     Art      models on top of the blocks. No colliders
-│  │     Zones    grass, clouds, warm air, falls
+│  │     Zones    grass, clouds, storm columns, falls
 │  │     Light    the look points and the place of the lamp
 │  ├─ Gates       four Gate objects between the places
 │  ├─ Village lights   eight House objects, and their small lights for the view from far away
@@ -122,7 +124,7 @@ Only the place you are in and the next one are active. A `Gate` switches them, m
 
 | State | What happens | Ends when |
 |---|---|---|
-| Title | The living village, the logo, "Click to start". No sound and no caught mouse before the click | The first click |
+| Title | The living village, the logo, "Click to start", settings and credits, in the Windows build also "Quit". No sound and no caught mouse before the click | The first click |
 | Opening | 4 s. The windows of the bus switch on far below, then the light looks at the empty hut and its window dies. The hero cannot be caught | After 4 s, or any key from the second game on |
 | Playing | The five places | The hero is in the bus, all houses are dark, or pause |
 | Night won | The last window of the village (`LostNight`): the light dies, and somebody else looks out. The place starts again with four lights, they come back one by one | 4.4 s, from the second time on a key skips it |
@@ -165,9 +167,9 @@ The light turns to the next part of a place only while the hero is hidden (`Ligh
 | State | What it does | Changes when |
 |---|---|---|
 | Off | Is not there | The place says so |
-| Walks | 5 m/s along the trail, turned to the hero, steps you can hear. It has **no body** while nobody looks, so nobody ever sees it walk: only its footprints (`FollowerSteps`), and an edge of the picture that darkens from 8 m on, a little more with every step (`Dread`, the vignette) | It is seen → Stands. Nearer than 1.2 m → Caught |
+| Walks | 5 m/s along the trail, turned to the hero, steps you can hear. It has **no body** while nobody looks, so nobody ever sees it walk: only its footprints (`FollowerSteps`), and an edge of the picture that darkens from 12 m on, a little more with every step (`Dread`, the vignette) | It is seen → Stands. Nearer than 1.2 m → Caught |
 | Stands | Has its body again after 0.08 s, in a new pose. Does not move at all, not even its head. Silence | It is not seen any more → Walks |
-| Caught | Goes back to `Place.followerRoom` behind the hero on the trail (15 m, in the cave 9 m), 1.5 s of silence | After 1.5 s → Walks |
+| Caught | Goes back to `Place.followerRoom` behind the hero on the trail (15 m, in the cave 10.5 m), 1.5 s of silence. The trail is cut back to where the hero was put (`Trail.CutBack`), so it always starts on the way the hero came, never in front or beside | After 1.5 s → Walks |
 
 Seen means: the hero looks towards it (the camera is turned to its side of the hero), it is inside the camera’s view with 5% room at the edges, and a ray from the camera or from the eyes of the hero reaches at least two of four points: its middle, its head and both sides. As soon as it is seen, one point is enough, so it does not flicker behind a post. The second ray is there for the moment when a hay ball stands between you and the camera. `Place.followerPace` makes it slower in one place.
 
@@ -222,13 +224,16 @@ Scripts in `Scripts/Sound/`. They only listen: no rule of the game knows about t
 
 - The clock starts with the first key press and ends when the hero is in the bus. Show it as minutes, seconds and tenths.
 - A result is better when it has more lights. With the same lights, the shorter time wins.
-- `PlayerPrefs` keys: `best_lights`, `best_time_ms`, `games_finished`, sound, music, mouse speed and language in `Options.cs`. Call `Save()` when the end screen appears and when a setting changes.
+- `PlayerPrefs` keys: `best_lights`, `best_time_ms`, `games_finished`, sound, music, mouse speed, language and how fine the picture is in `Options.cs`. Call `Save()` when the end screen appears and when a setting changes.
 - The clock is on the screen only when `games_finished` is 1 or more.
 
 ## Falls and the edges of the map
 
 - One fall zone below the gorge, one in every crack of the cave and one under the whole world: `Fell`, fade, back to the last safe place after 1 s. No house is lost.
 - The sides of every place are cliffs, rock or deep mist. Nobody leaves the path, except over the shortcuts we want.
+- `HeroMove.Teleport` puts the hero somewhere else (a catch, a fall, a test key). A jump that was just beginning ends there, and `Teleported` tells the follower to cut its trail back.
+- `GameFlow` sets `Time.maximumDeltaTime` to 0.05: on a slow computer or in a long picture everything slows down together, so the light and the follower never gain on the hero.
+- A catch by the follower during the last sprint also ends the red chase of the light.
 - A gate closes behind you. Nobody goes back, and the follower comes in with you only where the table says so.
 
 ## Test keys
@@ -252,14 +257,23 @@ Only inside `#if DEBUG`. Never F5, F11, F12 or Ctrl, because the browser uses th
 
 - **Level:** the menu command `Rei/Check Level` compares the scene with `level.json` (0.1 m) and tests every hiding place with rays to the legs, the middle and the head, on the layer `Cover`. That is stricter than the game, where only the ground under the feet counts.
 - **Smoke test:** in Play mode, go through the five places and into the bus with the test keys. The end screen must appear and the console must stay empty.
-- **Every change in the game:** `node tools/check.mjs game`.
+- **Every change in the game:** `node tools/check.mjs game`. It also fails when more than 2% of the play picture is Unity's pink error color: a whole set of pictures was once taken with a broken shader.
+- **The Windows build:** `node tools/windows-check.mjs` (add `build` to build it first). Started with `-rei-check FOLDER`, the exe begins the game, goes to the start of each of the five places, stands, runs forward with a virtual gamepad and writes pictures and `result.txt` (`Scripts/Game/BuildCheck.cs`; it sleeps for every player). The script reads the speed, the log and the share of pink, and copies the pictures to `builds/check/windows-*.png`. Open them: a script cannot judge them.
+- **The whole map in pictures:** `Map.Sweep(n)` (`tools/world/Sweep.cs`) photographs place n through the player's camera, a spot every 6 m on every way, in four directions: sheets `builds/check/look-sweepN-NN.png` and `sweepN.txt`. `Map.Portraits("name", "Thing;Thing", "Village")` (`tools/world/Portrait.cs`) shows one thing from four sides. Fresh reviewers judge these, not only chosen views.
 - **Tests in Play mode** (`tools/world/`): `Stuck.AtGate(5)` is caught at a closing gate, `Stuck.Again()` plays again and pauses, `See.Bus()` counts the bus windows you see right now, `Cost.Count()` counts what every place costs to draw. `clumsy1` to `clumsy5` play a place like somebody who never looks: also that player has to get through.
 - **Speed:** `node tools/browser-check.mjs` plays a few seconds of the web build in a real browser with the real graphics card, also with a processor made four times slower.
 - **Web:** after every gate, `node tools/check.mjs web`, open the build with `node tools/serve-web-build.mjs`, and look at the browser console.
 
-## Speed in the browser
+## Speed and size
 
-Starting targets. Step 14 measures the real numbers.
+**Numbers of 2026-12-24, late evening, on one strong computer (RTX 3080). They will be measured once more at the end.**
+
+| Build | Size | Speed | Notes |
+|---|---|---|---|
+| Windows (main) | 255 MB unpacked, **109.7 MB zipped** (level0 75 MB, Managed 35 MB) | 450 to 830 pictures per second at 1920 x 1080, measured by the exe itself in all five places | No error in its log. The zip is over the jam's 100 MB if that limit counts for a download: an open point for Khaled |
+| Web | 63.1 MB | 280 pictures per second, 64 with the processor four times slower (14.8 ms of work for each picture) | At the limit of 60, not safely over it. Only a few seconds of play are measured |
+
+The old goal "web build under 60 MB" is cancelled: the limits are the ones in `AGENTS.md` (95 MB zipped). An ordinary laptop is still not tested, and no stranger has played either build. The older numbers follow.
 
 **Measured again on the evening of 2026-12-24 with Midnight Rain** (rain, mist, 24 materials, the rabbit with bones): 280 pictures per second and 61 to 69 in three runs with the processor four times slower, 56.2 MB. That is at the limit of 60, not safely over it. Only the village was measured. `REI_PROFILE=1 node tools/browser-check.mjs` shows where the processor time goes: it is spread evenly, no single part stands out. `Quality.cs` makes the picture coarser by itself when a computer is too slow. The older numbers follow.
 
@@ -267,21 +281,21 @@ Starting targets. Step 14 measures the real numbers.
 
 **What helped most:** the browser gets one order for every thing it draws, and the village had 1669 of them for one picture. `Scripts/Editor/MergeSmallParts.cs` makes one mesh out of all parts that stand close together and have the same material: 396 orders. It works on the copy of the scene that is built or played, so in the Editor every plank stays a thing of its own. What a script moves, switches or paints stays separate. Raise the number in `BuildCallbackVersion` when you change that file.
 
-- One shader for the world, so the SRP Batcher can do its work. One palette material for all models, plus one repeating ground texture for each place. At most 10 materials for the models: at the moment four.
+- One shader for the world (`World.shader`), so the SRP Batcher can do its work. Our own models share a few materials of it, and every model of another maker has one material with its one picture.
 - The places have many models (`docs/assets-wanted.md`). Copies of the same model are drawn with GPU instancing, and small things disappear at a distance. Measure the frame rate in the browser after every place, not at the end.
 - Only the active place and the next one are switched on.
 - World objects are static. Trees and rocks use GPU instancing, or one combined mesh for each place.
 - One light with shadows. Only `Cover` objects cast them. At most two more real lights, near the hero.
 - Effects are made once and reused. Nothing is created or destroyed while you play.
 - No `Find`, no `GetComponent` and no new lists inside `Update`.
-- Textures: the palette picture, one soft sprite, the sky. Models need no texture of their own.
+- Textures: the two arrays with the 24 material layers, the ground shade, noise, and one picture of 1024 points for each model of another maker. Our own models need no texture of their own.
 
 ## Who can do what
 
 | You can do it alone | Khaled must do it |
 |---|---|
 | Code, scenes, cubes, shaders, menus, settings | Play and say how it feels |
-| Web builds, captures, `look-check`, the level check | Find five strangers and watch them play |
+| Windows and web builds, captures, `look-check`, the level check | Find five strangers and watch them play |
 | Cut, mix and build in sounds from recordings | Choose recordings and music, and listen: a script cannot hear |
 | Run the Blender script on a model, import it | Make pictures in ChatGPT and models in Tripo, and say yes or no to each |
 | Draft the store page, the devlog and the texts | Answer the six questions, approve the key image and the name |
@@ -296,9 +310,9 @@ Starting targets. Step 14 measures the real numbers.
 ## Nobody has tested this yet
 
 - Only the movement and the camera numbers are measured in Unity. All others in this file and in `docs/game-design.md` are starting values.
-- The five places, the follower, the last sprint and the clock are reasoning. A virtual player gets through all of it, no person has played it.
+- The five places, the follower, the last sprint and the clock are reasoning. A virtual player gets through all of it, and Khaled once (2026-12-24).
 - Whether the places take 3 to 5 minutes together. The lengths are an estimate.
-- Whether five places run smoothly in a browser.
+- Whether five places run smoothly in a browser on an ordinary laptop, and how the Windows build plays: only its own check has run it.
 - Whether a throw or a glide can skip a gate. Try it in step 5 from every roof and every tower. A quick line is a shortcut for experts. A way around a gate is a hole: make the side higher.
 - `tools/blender/prepare_model.py` has run on a model made to look like AI output, not on a real Tripo file.
 - The Chinese and Arabic texts have not been read by a native reader.

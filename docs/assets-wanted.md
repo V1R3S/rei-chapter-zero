@@ -1,13 +1,13 @@
 # What each place needs
 
-For the five places in `docs/map.md`. In the night to 2026-12-24 Claude built every model on this list in Blender, so the game has no grey cubes any more. Khaled can replace any of them later, for example with Tripo.
+For the five places in `docs/map.md`. In the night to 2026-12-24 Claude built every model on this list in Blender, so the game has no grey cubes any more. Khaled can replace any of them later, for example with Tripo (`docs/tripo-list.md`). Since the evening of 2026-12-24 some of them are replaced by models of other makers: see "Models of other makers" below.
 
 **How to replace a model**
 
 1. The new file gets the same name, for example `Mill.fbx`, and goes into `game/Assets/_Rei/Art/Models/`.
 2. It has the same size, the same middle point and the same names for parts that move (they are in the last column). The invisible block behind it stays: it hides you and carries you, so what looks like cover is still cover.
-3. It needs our colors: either painted on the corners of the model like ours, or one texture in the colors of `art/palette.json`.
-4. Write source, maker, license and date into `docs/asset-log.csv` first. Then run `tools/world/all.sh` and look at the place.
+3. It needs our night: either colors and materials painted on the corners of the model like ours (`tools/blender/kit.py`), or its own painted picture, which `tools/blender/foreign.py` shrinks and pulls into our colors. The shader lays wetness, moss, lamps and mist over both.
+4. Write source, maker, license and date into `docs/asset-log.csv` first. A model of another maker is also credited in `LICENSE-ASSETS.md`, the README, the credits in the game, the website and `submission/credits-to-paste.md`. Then run `tools/world/all.sh` and look at the place.
 
 Our own models are made by scripts in `tools/blender/models/`. Change the script, run `tools/blender/build.py`, and the model is new.
 
@@ -17,9 +17,9 @@ Our own models are made by scripts in `tools/blender/models/`. Change the script
 
 | Model | From Khaled | Built by | Tripo later | Parts that move or matter |
 |---|---|---|---|---|
-| Hero, a white cloth rabbit, 1 m | `concept-view`, `concept-assets` | `hero.py` | 1 | Body, head, two ears (they become the wings), arms, legs |
+| Hero, a rabbit of worn ivory cloth with a crimson scarf and a key, 1 m (`Rabbit.fbx`) | The target picture `00-new-rabbit` (private) | `toys.py`, with a real skeleton | 1 | The bones in `docs/tripo-list.md`: ears, scarf, key and tail hang on springs (`ToyRig.cs`) |
 | Giant, sits, lamp at 96 m | `concept-giant` | `big.py` | 1 | Giant, Belly (breathes), Head (turns) |
-| What follows you, 2.2 m | Its idea is in `docs/pitch.md` | `hero.py` | 1 | Body, two button eyes |
+| What follows you, the dark twin of the rabbit, 2.2 m (`Twin.fbx`) | Khaled asked for the twin on 2026-12-24 | `toys.py`, the same skeleton | 1 | The same bones. It stands in one of ten poses |
 | Bus, 9 m, outside and inside | `concept-bus` | `big.py` | 1 | Door_glass, Lamp_glass, Window_1_glass to Window_5_glass |
 | Stone hand, 25 m | `concept-hand` | `gorge.py` | 1 | None |
 | Eight guests in the bus |  | `big.py` | 2 | One figure for each lost house |
@@ -34,7 +34,7 @@ Needs: a warm home that you leave. One long street down to a gate, and a table t
 | Landmarks | Clock_Tower with a stopped clock, Old_Tree with tree house and swing, Village_Gate | 2 |
 | Cover | Stone_Gate, Well, three stalls, Log_Pile, Hay_Wagon, Turned_Wagon, Statue, Cart, Old_Bridge |  |
 | Stories | Table_for_Eight, Toy_Rabbit on the stairs, Statue_Head, Tent and Campfire in the forest, Chapel and graves, cable car, Timetable |  |
-| Small things | Barrels, crates, pots, fences, vegetable beds, beehives, washing, water channel, pines |  |
+| Small things | Barrels, crates, pots, fences, vegetable beds, beehives, washing, water channel, trees |  |
 
 ## 2. The high grass
 
@@ -56,7 +56,7 @@ Needs: height, wind and long glides from rock to rock.
 | Rocks to land on | Four rock towers, two needles, the stone hand |  |
 | Landmarks | Temple with a broken roof, Cave_Mouth like an open mouth | 1 |
 | Stories | Camp of somebody who waited, with a stretched bed sheet (Lean_To) that hides you, Stone_Finger, torn Rope_Bridge, Flour_Sacks, Wind_Flags |  |
-| Nature | Bent trees, waterfall, clouds and warm air (made in Unity) |  |
+| Nature | Bent trees, waterfall, dark torn clouds and the storm columns that lift you (made in Unity) |  |
 
 ## 4. The cave
 
@@ -80,9 +80,18 @@ Needs: the last way, wide and empty. The world of people is over, but the bus st
 | Stories | Family_Sign with a scratched face, Phone_Box with a hanging receiver, one shoe, suitcases, Bus_Stop, Cold_Fire, Chalk_Game. Luggage_Heap_a and _b close the way past the bus |  |
 | Road | Slabs, cracks, white lines, lamps (one flickers, Street_Lamp_e has fallen across the road), poles with wires, dead bushes |  |
 
+## Models of other makers
+
+In the game since 2026-12-24, all under CC BY 4.0 and changed by Team Rei. The list with makers, links and files is `LICENSE-ASSETS.md`: the well on the market, the big mushrooms, the crystals and the mine cart of the cave, pines, spruces, oaks and a dead tree, boulders and cliffs, the goods on the counter of the moon stall, barrels, crates, sacks, bottles, a hand cart and a cart wheel, and three far houses above the village.
+
+- They replace the look of a thing that already stands there, or stand where nobody can go. No new cover appears.
+- Of the downloaded market stall only the goods are used. The counter and the wide cloth roof over it are ours, because the roof is the hiding place.
+- The downloaded phone box is not used: it is a modern grey kiosk with a company logo on every side.
+- No two mushrooms, crystals, spruces or rocks have the same shape (`Map.Own`).
+
 ## Not models
 
-Sky, clouds, light, mist, warm air, water, dust, smoke and the ground are made in Unity. The village walls, cobbles and cliffs are computed by `tools/world/Craft.cs` from the blocks, so they always fit.
+Sky, clouds, rain, light, mist, the storm columns, water, dust, smoke and the ground are made in Unity. The village walls, cobbles and cliffs are computed by `tools/world/Craft.cs` from the blocks, so they always fit.
 
 ## Reference pictures for Tripo
 
@@ -92,7 +101,7 @@ Khaled’s pictures from ChatGPT, private in `art/references/`: `concept-bus.web
 |---|---|---|
 | Giant | The feet stand far apart, so the bus fits between them. The head sits on a ring, so it can be cut off and turned | Nothing. Use it as it is |
 | Stone hand | Flat finger tips and a flat palm to land on. The layers look like the cliffs | Nothing. Use it as it is |
-| Bus | Round, old, orange, recognizable from far away. The door is on the side that faces the player | One simpler picture: windows as plain orange areas without seats behind them, door closed, no wipers, no mirrors, a thicker roof rack. Tripo cannot build glass with a room behind it and paints it onto the wall. Inside, seats and the open door are made separately |
+| Bus | Round, old, orange in this picture of the old look (the bus wanted for Midnight Rain is described in `docs/tripo-list.md`), recognizable from far away. The door is on the side that faces the player | One simpler picture: windows as plain orange areas without seats behind them, door closed, no wipers, no mirrors, a thicker roof rack. Tripo cannot build glass with a room behind it and paints it onto the wall. Inside, seats and the open door are made separately |
 
 ## Collections
 
@@ -131,7 +140,7 @@ ChatGPT says that these are CC0. **We have not checked them.** Read the license 
 
 ## Ground textures
 
-From ambientCG, as a start. We read the license of the first one: CC0. They look realistic, so they need less detail and our colors before they fit.
+**Not used.** Since Midnight Rain the 24 materials of the world come from Poly Haven (CC0, `art/textures/sources.csv`). This was the first idea: from ambientCG, as a start. We read the license of the first one: CC0.
 
 [Paving Stones 068](https://ambientcg.com/view?id=PavingStones068) for the village, [Ground 109](https://ambientcg.com/view?id=Ground109) for the high grass, [Rock 023](https://ambientcg.com/view?id=Rock023) for the gorge, [Rock 021](https://ambientcg.com/view?id=Rock021) for the cave, [Asphalt 026A](https://ambientcg.com/view?id=Asphalt026A) for the road.
 

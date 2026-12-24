@@ -13,7 +13,7 @@ Written by Claude on 2026-12-24 from Khaled's own words, pictures and picks. Eve
 
 ## The look
 
-**On 2026-12-24 Khaled replaced this look by Midnight Rain** (the order in `builds/next-level/PROMPT.md`, written down in `docs/art-bible.md`): a rainy dark teal night, real worn materials on crooked toy shapes, gold for the goal, pale green and red for the giant, ivory cloth for the rabbit. The newer one wins: the colors in the points below (violet, lilac, plum, orange) describe the old target and are kept only as history. The shapes and the feeling still hold.
+**On 2026-12-24 Khaled replaced this look by Midnight Rain** (the order in `builds/next-level/PROMPT.md`, written down in `docs/art-bible.md`): a rainy dark teal night, real worn materials on crooked toy shapes, gold for the goal, pale green and red for the giant, ivory cloth for the rabbit. The newer one wins: the colors in the points below (violet, lilac, plum, orange) and the matte clay surfaces without shine describe the old target and are kept only as history. The shapes and the feeling still hold. What Khaled said about Midnight Rain itself is in the section "Midnight Rain, in Khaled's words" below.
 
 - **"Colorful and simple"** wins "by a huge margin". Not grey, not muddy, not photo-real. (R)
 - The target is `concept-view`: blue-violet sky, violet ground, lilac walls, plum roofs, teal pines, orange windows, one pale green beam with a clear edge and a clear spot. (C)
@@ -30,6 +30,33 @@ Written by Claude on 2026-12-24 from Khaled's own words, pictures and picks. Eve
 - Every area has its own family of colors, so you always know where you are. (R, from A Short Hike)
 - Dark shapes in front, light fog behind. (R, from Sheepy and Joggernauts)
 - No flat grey light. "Kinda cheap nowadays" is what Khaled said about grid walls. (R)
+
+## Midnight Rain, in Khaled's words
+
+From 2026-12-24. The source of every point is `docs/decisions.md` (D).
+
+- The purple cut-paper night looked cheap. Wanted: creepy AND colorful, rich, between toy and real. (D)
+- "I want the game to look as perfect as possible": every place is judged beside its target picture, also what stands where. (D)
+- Take the best-looking model, whoever made it: "credit them properly and everywhere". (D)
+- "Don't reuse the same house everywhere ... I don't want it to look AI however I will disclose the AI usage." (D)
+- "Keep both, the download build is the main one." (D)
+- Fog must be seen at once, and the rain was very heavy for him: it is lighter and slower now. (D)
+- Clouds "feel 2D in a 3D world" and should be dark. (D)
+- The rabbit "looks like snowman ... add more details". (D)
+- Nothing may dissolve into dots, and the lens may not zoom when the rabbit jumps. (D)
+- From his screenshots in the evening: tree trunks may not look like towers of planks, the lift in the gorge should be a storm, no rain rings on grass, no dots in the air that look like dirt on the lens. (D)
+- "Make the critic judge pictures from all over the map", not only chosen views. (D)
+
+**After playing it from start to end (2026-12-24, late evening).** This is the newest word and wins against the points above. What of it is built stands in `docs/handoff.md`. (D)
+
+- **Clear beats impressive.** Too many effects make the game harder to understand. Reflections are far too strong: wet, yes, but no street mirrors like glass. Not everything shines: dull mud, rough stone, dry patches (this part is ChatGPT's view, which Khaled passed on).
+- **Natural beats clever.** Rising air is just air. Water drops look like water. A window does not lie on the ground as a bright line.
+- **One level of detail.** Two kinds of brick in one view, or one flat thing beside a detailed one, feel like two different games.
+- **Depth without black.** Mountains far away are layers of fog, not black shapes (also from ChatGPT, passed on by Khaled).
+- **Less on the screen.** Only what the player needs right now. No long texts, no sentence that means nothing where it stands.
+- **Everything on the map has a meaning,** or it goes. Things without one look machine-made.
+- **The rabbit moves like something small,** and you see its feet.
+- **What the player must understand has to be simple:** lives are lives.
 
 ## The play
 

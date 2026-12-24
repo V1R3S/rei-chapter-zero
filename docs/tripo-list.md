@@ -1,6 +1,6 @@
 # Models for Tripo
 
-Everything in the game today is a stand-in built by a Blender script. None of it is a Tripo model. This list says what Khaled should make with Tripo, in this order, and how a new model takes the place of its stand-in.
+The things on this list are stand-ins built by a Blender script. None of them is a Tripo model, and no Tripo model is in the game yet (2026-12-24): only Khaled can make them. Some smaller things are models of other makers since that day (`LICENSE-ASSETS.md`): they are not on this list. This list says what Khaled should make with Tripo, in this order, and how a new model takes the place of its stand-in.
 
 **How to swap a model:** export it as FBX with the same name into `game/Assets/_Rei/Art/Models/`, at the same size, standing on the ground at its zero point, looking the same way. For the rabbit and its twin the bones must have the same names (see below). Then run `tools/world/all.sh`. A model with its own texture needs its own material: say so, and Claude adds it.
 

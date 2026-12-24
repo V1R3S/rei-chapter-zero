@@ -26,11 +26,11 @@ A light that hunts better has this shape: **search → suspicious → seen → l
 
 ## Limits that keep it fair
 
-- The player gets 0.5 s in the light. A warning counts inside this time, so it comes within the first 0.2 s and must be seen and heard at once. All states outside this half second last at least 0.3 s.
+- The player gets 0.5 s in the light, times the patience of the place: 1 s in the village, 0.9 in the high grass, 0.8 in the gorge, 0.6 on the road. A warning counts inside this time, so it comes within the first 0.2 s (times the same patience) and must be seen and heard at once. All states outside this half second last at least 0.3 s.
 - Going into a state and out of it have different limits, so nothing flickers.
-- The hero runs 6 m/s. Whatever hunts is slower, today 5.8 m/s at most.
+- The hero runs 6 m/s. Whatever hunts is slower, today 5.8 m/s at most. One exception, decided on 2026-12-24: in the cave the follower walks 6.2 m/s, because there it is the only danger and looking back stops it.
 - Every movement starts and stops softly. The giant never walks, and nothing appears or jumps inside the picture.
-- **Count the price at the follower.** The two dangers work together: each second the light keeps you in the dark brings the follower 5 m closer, and it starts at 15 m. More than 2.5 s of extra waiting near a hiding place needs a way out.
+- **Count the price at the follower.** The two dangers work together: each second the light keeps you in the dark brings the follower 5 m closer, and it starts at 15 m (in the cave 10.5 m). After a catch it always starts behind the hero on the way the hero came (`Trail.CutBack`). More than 2.5 s of extra waiting near a hiding place needs a way out.
 
 ## Whose decision is it?
 

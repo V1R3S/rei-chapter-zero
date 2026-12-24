@@ -41,13 +41,14 @@ Put it beside the hero and one house in the same picture, from the normal camera
 
 - **Shape:** thick, a little crooked, designed by hand, and you know it as a black outline. Not a box with a lid.
 - **Size:** right beside a hero of 1 m.
-- **Surface:** one of the materials of `docs/art-bible.md` (a layer in `tools/blender/kit.py`, `mat=`), never one flat color. Wet where the sky is open. No texture of its own, except hero assets.
+- **Surface:** one of the materials of `docs/art-bible.md` (a layer in `tools/blender/kit.py`, `mat=`), never one flat color. Round wood wears bark, never planks. Wet where the sky is open, but a reflection never competes with a light that means something. Our own models have no texture of their own.
+- **A model of another maker** keeps the picture its maker painted (`tools/blender/foreign.py`), and our shader lays wetness, moss, lamps and mist over it. Take the best-looking one. Allowed: CC0, CC BY, CC BY-NC. Not allowed: NoDerivatives, "Editorial", no clear license, or a license that forbids passing the files on. It replaces the look of a thing that already stands there, or stands where nobody can go: it never adds cover.
 - **Detail:** the same amount as its neighbours. A detailed thing between simple ones looks wrong, even when it is prettier.
 - **Color:** palette names only.
 - **Repaired:** where it fits, it shows a mend: a staple, an odd plank, a patch, a stitch.
 - **Reason:** it belongs to this place and its story in `docs/map.md`.
 
-Something fails: fix the thing, not the art bible. Then `docs/asset-log.csv`.
+Something fails: fix the thing, not the art bible. Then `docs/asset-log.csv`. A model of another maker is also credited in `LICENSE-ASSETS.md`, the README, the credits in the game (`Texts.cs`), the website and `submission/credits-to-paste.md`.
 
 ## Five places, one world
 

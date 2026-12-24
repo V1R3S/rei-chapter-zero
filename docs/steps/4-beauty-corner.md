@@ -4,7 +4,7 @@ Made from the build guide on 2026-12-23. In these files "you" is Khaled. Inside 
 
 ## Step 8. Find and make the models
 
-**State 2026-12-24:** the corner is the village, and all its models are made by Claude in Blender (`tools/blender/`, list in `docs/assets-wanted.md`). The way below is for the models that Khaled wants to make in Tripo later. A Tripo model replaces ours when it has the same name and size.
+**State 2026-12-24:** the corner is the village. Most of its models are made by Claude in Blender (`tools/blender/`, list in `docs/assets-wanted.md`). Since the evening of that day the best-looking free models of other makers are in the game too, each with the picture its maker painted and with credit everywhere (`LICENSE-ASSETS.md`, `tools/blender/foreign.py`). No Tripo model is in the game yet. The way below is for the models that Khaled wants to make in Tripo later. A Tripo model replaces ours when it has the same name and size.
 
 **Test this first.** Make one small rock with Smart Mesh in Tripo and try to export it. [Tripo’s fact sheet](https://www.tripo3d.ai/blog/tripo-fact-sheet-models-features-export-integrations) says that the free plan can export only H2.5 models. Our asset log says you have the free plan with jam credits. If the export is locked, use H2.5. Our script below brings those models down to a small size as well.
 
@@ -14,7 +14,7 @@ Made from the build guide on 2026-12-23. In these files "you" is Khaled. Inside 
 2. **ChatGPT draws it again as a color code:** roof red, walls yellow, wood blue, stone green, windows white. Tripo can paint shadows into the texture. With a color code our script still finds every part.
 3. **Tripo makes the model** from the color code. For the hero and the giant give it 2 to 4 views.
 4. **The script shows the parts,** you or Claude Code say which part gets which color, and it saves a small clean model: right size, pivot at the feet, only our colors.
-5. **Unity** gets the clean file. Every model uses the same material.
+5. **Unity** gets the clean file. Our own models share the materials of one shader. A model that keeps its own painted picture gets one material of its own.
 
 - `art/references/guide-model-before.jpg`: Before: 103,000 triangles, dirty texture
 - `art/references/guide-model-groups.jpg`: The script finds the parts
@@ -57,12 +57,12 @@ There is a new model in art/models/raw/. Do step 8 from docs/steps/4-beauty-corn
 
 **Free models**
 
-Good for stand-ins, grass and small things. The hero, the giant, the houses and the prizes must be ours, or this could be anybody’s game. The script gives free models our colors too.
+Khaled's rule since 2026-12-24: the best-looking model is taken, whoever made it, and credited everywhere (`docs/decisions.md`). CC0, CC BY and CC BY-NC count the same. Not allowed: NoDerivatives, "Editorial", no clear license, or a license that forbids passing the files on. The hero, the giant, the twin and the bus stay ours or come from Tripo, or this could be anybody’s game. A model of another maker keeps its painted picture, and our shader lays the rain, the moss and the night over it. It replaces the look of a thing that already stands there, or stands where nobody can go: it never adds cover.
 
 | Where | Good for | License |
 |---|---|---|
 | [Kenney](https://kenney.nl/support), [Quaternius](https://quaternius.com), [KayKit](https://kaylousberg.itch.io) | Simple shapes that fit our style | CC0: free, no credit needed. Check the license file in each pack |
-| Poly Haven, ambientCG | Realistic textures. We need almost none | CC0 |
+| Poly Haven, ambientCG | Realistic textures. Since Midnight Rain the 24 materials of the whole world come from Poly Haven (`art/textures/sources.csv`) | CC0 |
 | [Mixamo](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html) | Movements, only if your hero has two legs and two arms | Free in games, but you may not share the raw files. Our repo is public, so they must never be committed |
 
 **Details for Claude Code**
@@ -86,15 +86,16 @@ Good for stand-ins, grass and small things. The hero, the giant, the houses and 
 
 ## Step 9. Color
 
-**Built on 2026-12-24.** One material and no pictures: the color sits on the corners of the models, and one shader paints them in four calm steps.
+**Built on 2026-12-24, and rebuilt the same day as Midnight Rain.** The first version was one material without pictures, matte like clay, in a violet night with orange as the accent. That look is cancelled. Now the color still sits on the corners of our models, but every corner also says which of 24 real materials it is made of, and one shader (`World.shader`) paints them wet in the rain. The rules are the ones in `docs/art-bible.md`:
 
-- **Orange means home, prize or way out.** Less than 5% of the picture.
-- **The hero is the lightest shape.**
-- **Dark is violet, never black.**
-- **The path is lighter than the ground, raised ground is green.** That is our arrow.
+- **Gold means goal and way.** Warm windows and lanterns are its softer sisters.
+- **Pale green: the giant searches. Glowing red: it sees you.** Nothing else has these colors.
+- **The hero is ivory cloth** and the shape you find first.
+- **Dark is deep teal, never pure black** on large areas near the player.
+- **Ground under the open sky is wet.** Puddles lie in the low spots, never on grass and never under a roof. Khaled finds the reflections far too strong (2026-12-24): a light that means something must always win against its mirror.
 - **Trees and rocks are quiet,** so nobody looks at them first.
 
-To change a color everywhere: models in `art/palette.json` and `tools/blender/kit.py`, ground and walls in `tools/world/Paints.cs`. Then run `tools/world/all.sh`.
+To change a color everywhere: models in `art/palette.json` and `tools/blender/kit.py` (round wood wears bark there, and a mixed color keeps its material), ground and walls in `tools/world/Paints.cs`. Then run `tools/world/all.sh`.
 
 **Done when**
 
@@ -107,7 +108,8 @@ To change a color everywhere: models in `art/palette.json` and `tools/blender/ki
 
 - **Only the giant’s light throws hard shadows.** A dark patch must mean "here you are safe".
 - **The giant stays darker than the fog behind it.** Otherwise it disappears.
-- **Tone mapping is off.** The project had it on without saying so, and it washed out every color.
+- **Tone mapping is Neutral since Midnight Rain.** Lamps and wet glitter are far brighter than the night, and the curve brings them back into the picture. (In the first look it was off: the project had another one on without saying so, and it washed out every color.)
+- **Rain, mist and fog banks** belong to this step now: low banks that are lighter than the night and drift, a thin mist at the feet of things, clear air around the hero. No rain under a roof. No specks around the camera.
 - **No pixel filter.** Khaled’s pictures are smooth, and small letters and far windows would suffer.
 
 **Done when**
@@ -117,15 +119,15 @@ To change a color everywhere: models in `art/palette.json` and `tools/blender/ki
 
 ## Step 11. Animation
 
-**Built on 2026-12-24.** Simple shapes moved by code, without a skeleton: `HeroLook.cs`, `Follower.cs`, `Breath.cs`, `Flicker.cs`.
+**Built on 2026-12-24.** Moved by code, without animation files. Since Midnight Rain the rabbit and its twin have a real skeleton (`Rabbit.fbx`, `Twin.fbx`): `ToyRig.cs` turns the bones, ears, scarf, key and tail hang on springs, `HeroLook.cs` makes the run, the jump and the landing, `ToyActs.cs` the small things the rabbit does when you leave it alone, `Follower.cs` the ten poses of the twin. `Breath.cs` and `Flicker.cs` move the world.
 
 | Hero | What it does |
 |---|---|
-| Idle | Breathes, the ears follow a little late |
+| Idle | Breathes, the ears follow a little late. Left alone it hugs its scarf, looks at its key, pulls its ear, shivers or shakes off the rain |
 | Run | Small hops, leans forward and into turns |
-| Jump | Presses down, stretches, lands on its belly |
+| Jump | Crouches for a moment, stretches, lands on its belly |
 | Glide | The ears open like wings, the body tilts |
-| Hide | Ducks when the light is near |
+| Hide | Ducks when the light is near, peeks, hides its eyes, makes itself small or listens |
 | Seen | Shakes |
 
 The world moves too: sails, washing, clouds, smoke, water, grass, the head and the breath of the giant. The follower never moves while you look, but it stands in another pose when you look again.
@@ -137,7 +139,7 @@ The world moves too: sails, washing, clouds, smoke, water, grass, the head and t
 
 ## Step 12. Effects
 
-**Built on 2026-12-24.** Dust at the feet, a ring when you land, air along the ears, the beam with dust in it, a window that dies with a puff, an eye that closes when you are caught, and a sign that shows who caught you. Few particles, all in our colors.
+**Built on 2026-12-24.** Dust at the feet, a ring when you land, air along the ears, the beam of the giant, the storm columns of the gorge with leaves and a few sparks of gold, a window that dies with a puff, an eye that closes when you are caught, and a sign that shows who caught you. Few particles, all in our colors.
 
 **Done when**
 
@@ -169,7 +171,7 @@ Silence feels broken. The first corner already needs sound.
 | `land` | You come down on your belly | A small cushion falls on a wooden floor. Soft, with a little weight | A heavy body, pain | 0.3 s | 2 | in |
 | `ears_open` | You start to glide | Two pieces of cloth snap open, like a small umbrella | A parachute, a bird | 0.25 s | 2 | in |
 | `glide` | While you glide | Air along soft ears. Louder and higher the faster you fly. Free and calm | A storm, an aircraft | 6 s loop | 2 | in |
-| `warm_air` | Inside a column of warm air | A low, round, warm breath from below that carries you | Fire, a machine | 4 s loop | 2 | in |
+| `warm_air` | Inside a storm column of the gorge (the file keeps its old name) | A low, round, warm breath from below that carries you | Fire, a machine | 4 s loop | 2 | in |
 | `breath` | In the cave, faster when the follower is near | Your own small breath through the nose, very close. Scared, but trying to be quiet | Panting, crying, a grown-up | 4 s loop | 2 | in |
 | `thrown_back` | You are put back after a catch or a fall | A cloth whoosh played backwards that ends in a soft stop | A sci-fi rewind, tape noise | 0.4 s | 2 | in |
 
@@ -282,14 +284,16 @@ Silence feels broken. The first corner already needs sound.
 - [x] Every sound of the tables is in the game and plays at its moment. Checked by a script that writes down what sounds in a whole run
 - [ ] With closed eyes you know when the light is close, when you are safe and when you won something. **Waiting for Khaled and players**
 
-## Step 14. Does it run in a browser?
+## Step 14. Does it run, as a download and in a browser?
 
-**Measured on 2026-12-24** with `node tools/check.mjs web` and `node tools/browser-check.mjs`:
+Since 2026-12-24 the Windows download build is the main one, and the web build stays and must keep working. **Numbers of 2026-12-24, late evening, with Midnight Rain. They will be measured once more at the end.** Tools: `node tools/windows-check.mjs` (the exe photographs and times itself in all five places), `node tools/check.mjs web`, `node tools/browser-check.mjs`.
 
 | Limit | Good | Stop and fix | Now |
 |---|---|---|---|
-| Download | Under 30 MB | 60 MB. The jam allows 100 | 39.1 MB, 10 of them are sounds |
-| Pictures per second, processor 4 times slower | 60 | Under 30 | 94 |
+| Web download | Under 95 MB zipped | The jam allows 100 | 63.1 MB. The old goal of 30 and the stop at 60 are cancelled |
+| Windows download | Under 100 MB zipped, if the jam's limit counts for a download: **open for Khaled** | | 109.7 MB zipped, 255 MB unpacked |
+| Web: pictures per second, processor 4 times slower | 60 | Under 30 | 64, at the limit (14.8 ms of work for each picture) |
+| Windows: pictures per second at 1920 x 1080, RTX 3080 | 60 | Under 30 | 450 to 830, no error in its log |
 | Lights with shadows | 1 | 2 | 1 |
 | Laptop without a graphics card | 60 | Under 30 | **Not tested** |
 

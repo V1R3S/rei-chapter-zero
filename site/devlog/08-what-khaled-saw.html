@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 What Khaled saw · Team Rei devlog</title>
+<meta name="description" content="Trees like towers of planks, rings on grass, a lift made of storm, and what one evening of playing found.">
+<!-- TODO-FILL: remove this line at launch so search engines can list the page -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2a33">
+<meta property="og:title" content="08 What Khaled saw · Team Rei devlog">
+<meta property="og:description" content="Trees like towers of planks, rings on grass, a lift made of storm, and what one evening of playing found.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://v1r3s.github.io/rei-chapter-zero/devlog/08-what-khaled-saw.html">
+<meta property="og:image" content="https://v1r3s.github.io/rei-chapter-zero/assets/share.jpg">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<!-- A devlog entry. To write the next one, copy this file, then link it from the devlog list in ../index.html -->
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../" aria-label="Team Rei, home"><img src="../assets/seal.webp" width="220" height="224" alt=""><span>Team Rei</span></a>
+    <nav aria-label="Main">
+      <a href="../#devlog" data-for="devlog" aria-current="true">Devlog</a>
+      <a href="../#game" data-for="game about">Game</a>
+      <a href="https://khaled-alkhawaldeh.itch.io/dont-look-away">itch.io <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <a href="https://github.com/V1R3S/rei-chapter-zero">GitHub <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <img class="brush" src="../assets/underline.webp" width="300" height="51" alt="">
+    </nav>
+  </div>
+</div>
+
+<main>
+  <article class="entry">
+    <header>
+      <p class="num">08</p>
+      <h1>What Khaled saw</h1>
+      <p class="date"><time datetime="2026-12-24">24 December 2026</time></p>
+    </header>
+    <div class="body">
+      <p class="lead">The rainy look was built in one afternoon. In the evening Khaled looked at it, then played it from start to end and recorded the run. This is what he saw, what was behind it, and what is still weak.</p>
+      <figure class="pair">
+        <img src="../assets/devlog/08-street-before.jpg" width="1280" height="720" alt="The village street in the rain: a narrow path of wet cobbles between two dark lawns, a cloth rabbit with a red scarf, a washing line, a pile of logs, a golden bus sign, and behind the houses a stone giant with a green lamp and a golden beam">
+        <img src="../assets/devlog/08-street-after.jpg" width="1280" height="720" alt="The same street later: wide wet cobbles that mirror the lanterns, the cloth rabbit, the washing line, the pile of logs, the golden bus sign, and the green light of the giant behind a roof">
+        <figcaption>The first street at 18:20 and at 20:44. Both pictures are from the running game. The second one is cut a little closer.</figcaption>
+      </figure>
+      <h2>What he said, and what changed</h2>
+      <ul>
+        <li><b>The trees looked like towers of planks.</b> Now every round piece of wood wears bark: trunks, branches, poles and logs.</li>
+        <li><b>Rings of rain lay on grass.</b> The game drew a ring wherever a drop could land. Now rings only show inside real puddles, under the open sky. And no rain falls under a roof any more.</li>
+        <li><b>Dots floated in the air.</b> They were meant as specks in the night. Khaled read them as dirt on the lens. They are gone.</li>
+        <li><b>The lift in the gorge.</b> Columns of air carry you up while you glide. Khaled asked for a storm, so each one became bands of rain that wind upwards, with leaves and a thread of gold. After his run he wants it simpler: plain rising air. That comes next.</li>
+        <li><b>Too wet and too shiny.</b> No street in real life mirrors its lamps like that. The water is dark night water now. The strong mirrors in the streets are not repaired yet.</li>
+      </ul>
+      <p>He also ordered that reviewers judge pictures from all over the map, not only views that the builder had chosen. A new tool walks every way of a place, stops every six metres and takes a picture in four directions.</p>
+      <h2>Three causes that were one line each</h2>
+      <ul>
+        <li><b>The planks.</b> Our models are built by a program. In it, one line gave every color with the name “wood” the plank material. That is right for a door and wrong for a trunk.</li>
+        <li><b>The plain stones.</b> A color that was mixed from two others stood for no material at all, so pale stone and mixed bark came out plain. Now a mixed color remembers what it was mixed from.</li>
+        <li><b>The pale storm.</b> The dark bands of the storm came out pale. A small flag on their color told Unity to skip the step that turns a color into light.</li>
+      </ul>
+      <p>Each repair was made in one place, and every tree, pole, stone and column changed with it.</p>
+      <h2>It could start in front of you</h2>
+      <p>The rule of this game is simple: the thing that follows you comes from behind. An audit of the whole code found a case where that was not true. If you were caught at a hiding place beside the way, it could begin in front of you. Now the way is cut at the place where the rabbit wakes up, and a small test proves it every time.</p>
+      <h2>Things from other makers</h2>
+      <figure class="pair">
+        <img src="../assets/devlog/08-market-before.jpg" width="1280" height="720" alt="The market: a stone well, a stall with a striped roof and few things on its counter, a cloth rabbit, and the green light of the giant on the cobbles">
+        <img src="../assets/devlog/08-market-after.jpg" width="1280" height="720" alt="The market later: a stall with a dark red cloth roof, its counter full of goods with a pale crescent moon on it, a cart wheel that leans on it, jars on the ground, a well with a crooked roof and a house with a lit window">
+        <figcaption>The market at 18:20 and at 20:44.</figcaption>
+      </figure>
+      <p>Khaled’s rule: take the best-looking model, whoever made it, and credit it properly everywhere. New are the goods on the moon stall, barrels, crates, sacks, bottles, a hand cart and a cart wheel, all from the <a href="https://sketchfab.com/3d-models/medieval-market-asset-pack-006ffc4ac5f34a1782f567b07e6605f2">Medieval Market Asset Pack</a> by vmatthew. Three tall houses on the rocks above the village are the <a href="https://sketchfab.com/3d-models/stylized-medieval-house-free-92cedcbac4f84083b04e10a6df6ef0f3">Stylized Medieval House | FREE</a> by Sem. Both are under CC BY 4.0, and we changed them: the size, smaller pictures, and colors pulled into our night.</p>
+      <p>The cloth roof over the stall is our own, because that roof hides you from the light, and what looks like cover must be cover. One download was not used at all: a phone box that turned out to be a modern grey kiosk with a company logo on it. Every maker and link is in <a href="https://github.com/V1R3S/rei-chapter-zero/blob/main/LICENSE-ASSETS.md">the full list on GitHub</a>.</p>
+      <h2>The download measured itself</h2>
+      <p>Since today the download for Windows is the main version, and the browser version stays. Nobody had measured the download yet. Now it does that itself: started with one extra word, it goes to each of the five places, runs forward, and writes down pictures and its speed. These numbers are from one evening on one fast machine. They will be measured again at the end.</p>
+      <ul>
+        <li><b>Windows:</b> 450 to 830 pictures per second with a fast graphics card (RTX 3080), and no error in its log. Zipped it has 110 MB. The jam allows 100 MB, and we do not know yet if that counts for a download.</li>
+        <li><b>Browser:</b> 63.1 MB, and 64 pictures per second with the processor made four times slower. That is at our limit of 60, not safely over it.</li>
+        <li><b>Pink.</b> Once a whole set of pictures was taken while one piece of drawing code was broken, and the road came out pink. Now the check fails when more than 2 percent of a picture is pink.</li>
+      </ul>
+      <h2>What is still weak</h2>
+      <ul>
+        <li>The look does not reach the paintings it aims for. AI reviewers who saw it for the first time gave the village 5 points of 10, the high grass 6 and the gorge 4. Cave and road are not reviewed yet.</li>
+        <li>After his run Khaled wrote down 35 points. The work on them has begun, and none of it is in this entry.</li>
+        <li>Only Khaled, programs and AI reviewers have judged the game. No stranger has played it, and nobody has tried it on an ordinary laptop.</li>
+        <li>This is a jam about models made with Tripo, and no Tripo model is in the game yet.</li>
+      </ul>
+      <h2>Who made what</h2>
+      <p>Khaled chose the look, played, said what was wrong, and decides what stays. Claude Code with the model Fable 5.2 wrote the game code, the drawing programs, the tools and the Blender scripts that build our models. Claude Code with the model Opus 5.6 wrote this page. The reviewers and the audit were Claude too, started fresh, without knowing what we hoped for. So AI wrote the code and AI wrote the reviews: that is why Khaled’s eyes count more than any score. The game runs in Unity 6. The textures are from Poly Haven, the new models by vmatthew and Sem, the earlier ones by six more makers in <a href="../#credits">the credits</a>.</p>
+    </div>
+  </article>
+  <a class="strip" href="07-midnight-rain.html"><span class="num">07</span><b>Midnight Rain</b><span class="aside">Previous entry</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+</main>
+
+<footer>
+  <img src="../assets/seal.webp" width="220" height="224" alt="" loading="lazy">
+  <p>© 2026 Team Rei. The code is free to reuse; the art is not.</p>
+  <!-- TODO-FILL: add Steam and social pages here once they exist -->
+  <p class="links"><a href="https://khaled-alkhawaldeh.itch.io/dont-look-away">itch.io</a><a href="https://github.com/V1R3S/rei-chapter-zero">GitHub</a></p>
+</footer>
+
+<script src="../page.js"></script>
+</body>
+</html>

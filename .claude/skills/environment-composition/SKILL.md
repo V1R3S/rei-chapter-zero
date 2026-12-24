@@ -11,7 +11,8 @@ Rich means more to discover, not more things. Every group of things answers one 
 
 1. `bash tools/world/run.sh 'Map.Look("before", "x,z;x,z;x,z", "0,90,180,270")'` with three points on the way. Open `builds/check/look-before.png`. If the Editor is closed or not yours, use the newest `builds/check/look-*.png` and say so.
 2. For each view write down: the big thing, the place where the eye rests, and what appears twice.
-3. Read the place in `docs/map.md`. It already has small stories, for example eight plates and nobody there. Build a missing one before you invent a new one.
+3. For the whole place instead of three points: `bash tools/world/run.sh 'Map.Sweep(1)' 300` (place 1 to 5) photographs every way every 6 m in four directions.
+4. Read the place in `docs/map.md`. It already has small stories, for example eight plates and nobody there. Build a missing one before you invent a new one.
 
 ## 2. Plan groups, not objects
 
@@ -27,7 +28,8 @@ Good sentence: "Somebody packed in a hurry": an open chest, two bags, one shoe o
 - **A repeated thing needs a reason to be in a row:** a fence, graves, a washing line. Then break the row once: one leans, one is missing, one is bigger. Otherwise the same object appears at most twice in one view.
 - **Uneven distances.** Full corners, empty middle. About a third of every picture stays quiet: ground, sky or a plain wall.
 - **Life is movement:** one or two slow things in a view (cloth, swing, water, smoke) do more than twenty objects.
-- **Orange is not decoration.** It means home, prize or way out, and it stays under 5% of the picture. More of it makes the bus and the houses weaker. For all colors use `art-director`.
+- **Gold is not decoration.** It means goal and way: the beam over the bus, the bus signs, the feather, the exit of the cave. A warm window or lantern is its softer sister and needs a reason: somebody lives here, or the way goes on. More of it makes the bus weaker. For all colors use `art-director`.
+- **A thing of another maker brings no new cover.** It replaces the look of a thing that already stands there, or it stands where nobody can go. The market stall keeps our own wide cloth roof, because that roof is the hiding place.
 
 ## 3. Protect the game
 

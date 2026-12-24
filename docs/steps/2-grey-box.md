@@ -228,7 +228,7 @@ Do step 5a from docs/steps/2-grey-box.md. Only this place. At the end play it fr
 
 - Read `docs/tech-spec.md` before this step. It has the scene, the layers, the game states, the events, the settings assets and the rules for clock, score and falls.
 - `tools/level-check/` still has the old valley. In 5a, put the village into `level.mjs` and change the check: every hiding place is dark, the first crossing is safe, nobody waits longer than 3 s. The old rules for the river, the bridge and the dash go out.
-- Gaps and ledges: use the limits from the numbers table. 5 m and 1.4 m on the normal way, up to 6 m on a shortcut.
+- Gaps and ledges: use the limits from the numbers table in `docs/game-design.md`. Since the lower jump of 2026-12-24 (1.35 m instead of 1.8 m): ledges up to 1.0 m and gaps up to 4.5 m on the normal way, up to 5.5 m on a shortcut.
 - Try to skip every gate by gliding or throwing yourself over the side. If it works, tell Khaled: it is either a shortcut for experts or a hole.
 - A good player must never have to stop. Look for one line through every place that needs no waiting, and tell Khaled where it is.
 - If all eight houses are dark: screen `The night won`, then the current place starts again with four lights.
@@ -237,4 +237,4 @@ Do step 5a from docs/steps/2-grey-box.md. Only this place. At the end play it fr
 
 - [ ] A stranger finishes in 3 to 5 minutes without help. Waiting for Khaled.
 - [ ] Five people say, without being asked, that the places are different. Waiting for Khaled.
-- [ ] The web build runs from the title to “Play again” without errors.
+- [ ] The Windows build and the web build run from the title to “Play again” without errors.

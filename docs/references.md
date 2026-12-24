@@ -8,9 +8,11 @@ What we take from the 35 games, 2 trailers and 1 soundtrack that Khaled collecte
 2. **Dark is a color, not black.** On the cover, in the first minute and in every store picture, near-black stays under a third of the picture.
 3. **The hero is the simplest and most different shape.** Fill the hero in black. You must still know who it is.
 4. **Small on purpose.** Finish one place before you start a second one.
-5. **A smooth browser game is rare.** A web build that simply runs well is already an advantage.
+5. **A smooth browser game is rare.** A web build that simply runs well is already an advantage. That is why the web build stays, although the Windows download is the main version since 2026-12-24.
 
 ## Used in our game
+
+The column "What is good" describes the other game, not ours. Our own colors changed on 2026-12-24 (Midnight Rain, `docs/art-bible.md`): the night is dark teal, gold means goal and way, and the step numbers in "Where" point to the first look.
 
 | Game | What is good | Leave | Where | Test | Picture |
 |---|---|---|---|---|---|

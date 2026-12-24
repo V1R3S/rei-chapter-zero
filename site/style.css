@@ -132,6 +132,7 @@ ol .now .num { color: var(--violet); }
 .side { display: grid; gap: 72px; align-content: start; }
 .about h2 { margin-bottom: 24px; }
 .side .slot { margin-top: 34px; margin-inline: 12px; }
+.side p + p { margin-top: 18px; }
 .facts { border-top: var(--line); }
 .facts > div { display: grid; grid-template-columns: 1fr 1.7fr; gap: 4px 24px; padding: 12px 0; border-bottom: 1px solid #efe6cf33; align-items: center; }
 .facts dt { color: var(--pencil); }
@@ -152,6 +153,8 @@ footer img { width: 60px; }
 .body h2 { margin: 52px 0 12px; font-size: 32px; }
 .body p + p { margin-top: 18px; }
 .body ul { padding-left: 1.1em; }
+.body p + ul { margin-top: 14px; }
+.body ul + p { margin-top: 18px; }
 .body li { padding: 4px 0; }
 .body li::marker { color: var(--violet); }
 .body figure { margin: 40px 0; }

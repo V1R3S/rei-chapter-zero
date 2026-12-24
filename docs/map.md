@@ -1,12 +1,12 @@
 # The map in words
 
-A walk from the first house to the bus. Written on 2026-12-23 for Khaled, for ChatGPT, and for whoever builds the places. Left and right are always seen by someone who walks down the mountain. The exact numbers are in `docs/game-design.md`, the models in `docs/assets-wanted.md`, the picture prompts in `prompts/chatgpt-images.md`. Claude’s proposal: nobody has played it, and Khaled can change every line.
+A walk from the first house to the bus. Written on 2026-12-23 for Khaled, for ChatGPT, and for whoever builds the places. The colors, the rain and the things of other makers were carried over to Midnight Rain on 2026-12-24: `docs/art-bible.md` decides the look. Left and right are always seen by someone who walks down the mountain. The exact numbers are in `docs/game-design.md`, the models in `docs/assets-wanted.md`, the picture prompts of the old violet look in `prompts/chatgpt-images.md`. Claude’s proposal: Khaled played it once (2026-12-24), and he can change every line.
 
 ## The whole mountain
 
 Imagine one big mountain at night, cut like a cake, so you see everything from top to bottom.
 
-- **On the top**, right under a white summit, lies a small village with eight warm houses. On its right side stands a forest. Below its edges you see only clouds and the tops of other mountains.
+- **On the top**, right under a white summit, lies a small village with eight warm houses. It is night, and it rains everywhere under the open sky. On its right side stands a forest. Below its edges you see only clouds and the tops of other mountains.
 - **Below it** the slope is cut into six wide steps, like stairs for a giant. High grass grows on them. At the edge of the last step stands a mill.
 - **Behind the mill the mountain breaks off.** A deep gorge full of mist. Tall rock towers stick out of it like broken columns.
 - **On the other side of the gorge** is a hole in the rock, like an open mouth. A cave leads down through the inside of the mountain.
@@ -15,29 +15,29 @@ Imagine one big mountain at night, cut like a cake, so you see everything from t
 
 You always go down and always forward, about 500 m. You never go back. When you turn around, you see the village high above you, smaller each time. Every light that went out is missing there.
 
-**What connects the places:** in every place stands the same small sign with a bus on it, lit in orange. Orange always means home or the way out. Between two places is always a narrow, dark passage. The door behind you closes, you hear only your own steps, and on the other side the color of the world has changed.
+**What connects the places:** in every place stands the same small sign with a bus on it, lit in gold. Gold always means the goal or the way: a tall golden beam stands over the bus, and wet ground mirrors it as a line. Warm windows and lanterns are its softer sisters. Between two places is always a narrow, dark passage. The door behind you closes, you hear only your own steps, and on the other side the color of the world has changed.
 
 **Two ways through every place:** a safe one on the ground, from hiding place to hiding place. And a fast one higher up, for players who throw themselves from thing to thing and never stop.
 
 ## 1. The village on the mountain
 
-**The first look.** You stand under half of an old stone gate, its other half has fallen. A street goes down between crooked houses with heavy roofs that hang too low. Left behind the roofs a clock tower, right a dark forest, and above everything rocks with snow. Behind the last roof is only air. Clouds lie below you, and far down in the dark burns one tiny row of orange windows: the bus. The giant sits across from you on its own mountain, and its green light walks slowly over the roofs.
+**The first look.** You stand under half of an old stone gate, its other half has fallen. A street of wet stone, 7.2 m wide, goes down between crooked houses with heavy roofs that hang too low. Left behind the roofs a clock tower, right a dark forest, and above everything rocks with snow. On the left, where no way leads, stand two oaks, and three tall houses up on the rocks. Behind the last roof is only air. Clouds lie below you, and far down in the dark burns one tiny row of warm windows under a golden beam: the bus. The giant sits across from you on its own mountain, and its pale green light walks slowly over the roofs.
 
 **The way**
 - **The first street.** A house on the left, an empty hut on the right, a pile of wood in the middle. Behind the hut lies a garden with cabbages, and beehives stand under the rocks.
-- **The market.** The street opens into a wide, nearly empty square. A well, three stalls far apart from each other, and a big old tree with a round bench, a swing and a tree house. Under the roof of the market hall stands the table for eight. Whoever wants to cross has to run through the open.
+- **The market.** The street opens into a wide, nearly empty square. A well, three stalls far apart from each other (the moon stall has a counter full of goods under a wide cloth roof, with barrels, crates, sacks, bottles, a hand cart and a cart wheel around the square), and a big old tree with a round bench, a swing and a tree house. Under the roof of the market hall stands the table for eight. Whoever wants to cross has to run through the open.
 - **The ravine.** A crack goes through the whole mountain. A waterfall drops into it, and clouds lie inside. The stone bridge has lost its middle: here everybody throws themselves for the first time.
 - **The lower village.** Houses on both sides with a lot of space between them, a wagon that fell over, a low garden wall. On the right a small graveyard with a chapel without a roof.
 - **The tower square.** Stairs go down to it. The clock tower is the highest thing up here, and its clock has stopped. In the middle stands an old statue without a head. Then there is nothing to hide behind until the gate.
 - **The old cable car** hangs at the edge on the right. Its rope still goes down into the dark, but the cabin is crooked and empty.
 
-**The forest on the right.** Tall pines, tree stumps, a woodcutter’s camp with a tent, big stones you can climb, and a lookout with a bench over the clouds. At its end a fallen tree lies over the ravine.
+**The forest on the right.** Tall pines and spruces with bark you can see, tree stumps, a woodcutter’s camp with a tent, big stones you can climb, and a lookout with a bench over the clouds. At its end a fallen tree lies over the ravine.
 
 **How you hide:** behind houses, the wood pile, the well, the stalls, the old tree and wagons. In the forest behind trunks that are hardly wider than you.
 **The fast way:** over the first house to the wooden water channel, the roof of the market hall and the tree house, over the ravine, and along two more roofs. Nearly always in the light.
 **Small things that tell the story:** eight plates on the table and nobody there. A door that is still open. A toy on the stairs. Smoke from only one chimney.
-**Colors and ground:** purple walls, dark plum roofs, round grey-violet stones, warm windows, blue-green pines, pale snow far above.
-**Sound:** wind, a loose shutter, one bell that never finishes its ring.
+**Colors and ground:** a dark teal night. Wet cobbles that mirror every lantern, plaster and mossy stone walls, roofs of red and dark tiles, warm windows, dark bluish-green trees and lawns.
+**Sound:** rain, wind, a loose shutter, one bell that never finishes its ring.
 **The end:** the village gate, a dark passage of ten metres. On the wall hangs the timetable: only one bus is left. The door falls shut. Then you hear steps that are not yours.
 
 ## 2. The high grass
@@ -61,19 +61,19 @@ You always go down and always forward, about 500 m. You never go back. When you 
 
 ## 3. The gorge
 
-**The first look.** You stand in the open door of the mill, and below you is a sea of mist, lit by the moon. Rock towers rise from it, one behind the other, each a little lower. Clouds drift between them. It is quiet. Nothing follows you here, because it cannot fly.
+**The first look.** You stand in the open door of the mill, and below you is a sea of mist, lit by the moon. Rock towers rise from it, one behind the other, each a little lower, with earth and grass on top. Dark, torn clouds drift between them. It is quiet. Nothing follows you here, because it cannot fly.
 
 **The way**
 - You jump, open your ears and glide to the first tower. A torn rope bridge hangs from it.
 - On the towers grow bent trees, and long cloth flags show you the wind.
-- Pale dust rises in four places. That is warm air, and it lifts you up again.
+- In four places a storm column stands in the air: pale and dark bands of rain that wind upwards, with leaves and a thread of gold in them. It lifts you up again.
 - On the third tower stands a small temple with a broken roof.
 - **The fourth and fifth tower are not towers.** They are the fingers of a huge stone hand that sticks out of the mist. You land on its palm. So there was another giant once.
 - On the left a waterfall drops into the mist. You never hear it hit the ground.
 
 **How you hide:** in the clouds, while you fly. When the cloud drifts away, you are visible. On the towers behind a rock, a bed sheet that somebody has stretched, the wall of the temple, a finger, a nail.
-**The fast way:** from the first tower straight to the temple, over the warm air and through a cloud, and then past the hand. Whoever flies there is in the open for longer.
-**Colors and ground:** deep blue, pale violet clouds, rock in clear layers like a cake.
+**The fast way:** from the first tower straight to the temple, through a storm column and a cloud, and then past the hand. Whoever flies there is in the open for longer.
+**Colors and ground:** deep teal and blue, dark torn clouds that are still lighter than the night behind them, wet rock held by brass staples, islands of earth with grass.
 **Sound:** wide wind, flags, your ears in the air. This is the place for the most beautiful music.
 **The end:** the opposite wall of rock has a mouth with stone teeth. You land on its tongue and go in.
 
@@ -90,7 +90,7 @@ You always go down and always forward, about 500 m. You never go back. When you 
 
 **How you hide:** you cannot. You can only look at it.
 **The fast way:** through the deep hall on the smaller pillars at the side, without one look back.
-**Colors and ground:** dark indigo, wet black-violet stone, blue-green mushrooms, pale violet crystals.
+**Colors and ground:** nearly black teal, wet black stone with puddles, cyan mushrooms, violet crystals (only here), and gold through the cracks near the exit. It does not rain in here, it drips.
 **Sound:** drops, echo, your breath, its steps. No music.
 **The end:** a double door of old wood and iron. It hears you coming and creeps up, slowly, while something comes closer behind you. You turn round and stare at it. The only thing that tells you when to run is the warm light that grows on the pillars.
 
@@ -109,7 +109,7 @@ You always go down and always forward, about 500 m. You never go back. When you 
 
 **How you hide:** beside the rolling wagons, on the dark side, as fast as they roll. Later behind the walls and the car.
 **The fast way:** over the wagons, from roof to roof.
-**Colors and ground:** cracked grey-violet road, rust, cold fog, and at the end the warmest light of the whole game.
+**Colors and ground:** wet slabs and cracked asphalt that mirror the lamps, rust, cold mist, and at the end the golden beam and the warmest light of the whole game.
 **Sound:** rails, wires, a motor that runs and waits for you.
 **The end:** the light comes after you, and the steps too. You run, you throw yourself, and you land on your belly between the seats. The door closes.
 

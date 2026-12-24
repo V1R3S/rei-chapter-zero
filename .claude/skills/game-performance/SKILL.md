@@ -5,7 +5,7 @@ description: Use when the game stutters, runs under 60 frames per second, gets s
 
 # Game Performance
 
-> **In this project:** Judge a web build in a browser on an ordinary laptop, never the Editor. Unity’s own `optimize-web` guide (Unity plugin) owns the settings and the size of the build, this file finds the bottleneck. Our limits: one light with shadows, two places switched on at a time, web build under 60 MB. The render scale for test A is in `game/Assets/Settings/Web_RPAsset.asset`, changed through the Editor and set back afterwards.
+> **In this project:** The Windows download build is the main one since 2026-12-24 and the web build stays: judge both outside the Editor, the Windows build with `node tools/windows-check.mjs`, the web build in a browser (`node tools/browser-check.mjs`), and best on an ordinary laptop. Unity’s own `optimize-web` guide (Unity plugin) owns the settings and the size of the build, this file finds the bottleneck. Our limits: one light with shadows, two places switched on at a time, the zipped web build under 95 MB (the old goal of 60 MB is cancelled), 60 pictures per second with the processor slowed down four times. The render scale for test A is in `game/Assets/Settings/Web_RPAsset.asset`, changed through the Editor and set back afterwards.
 
 Systematic methodology for diagnosing and fixing game performance problems. Profile first, fix the root cause, leave headroom.
 

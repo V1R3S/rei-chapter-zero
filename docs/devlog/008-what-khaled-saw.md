@@ -1,0 +1,33 @@
+# Devlog 008: What Khaled saw
+
+- **Date:** 2026-12-24
+- **Gate:** 3 to 6 again (the look), second round. Nothing here is approved yet.
+- **What happened:** The rainy look was built in the afternoon. In the evening Khaled looked at it, sent two screenshots, then played the game from start to end and recorded the run (3 minutes 58 seconds). He saw trees like towers of planks, rings of rain on grass, dots in the air, a lift in the gorge that should be a storm, and a world that is too wet and too shiny.
+- **What changed:**
+  - Every round piece of wood wears bark: trunks, branches, poles, logs.
+  - The lift in the gorge became a storm column: bands of rain that wind upwards, leaves, a thread of gold.
+  - Rings only show inside real puddles under the open sky. No rain falls under a roof. The dots are gone. Water is dark, like the night over it.
+  - The village street is wet stone from terrace to terrace, 7.2 m wide.
+  - Models of other makers: the goods on the moon stall, barrels, crates, sacks, bottles, a hand cart, a wheel, and three far houses.
+  - The Windows build has Quit, Back to the title and a switch for the full screen.
+  - New tools: `Map.Sweep` photographs every way of a place every 6 m in four directions, `node tools/windows-check.mjs` lets the download photograph and time itself.
+- **What went wrong, and how we fixed it:**
+  - **Planks.** One line in the program that builds our models (`tools/blender/kit.py`) gave every color named "wood" the plank material, also on a round trunk. And a color mixed from two others had no material at all, so pale stone and mixed bark came out plain. Now round wood wears bark, and a mixed color keeps the material of what it was mixed from.
+  - **The pale storm.** The dark bands of the column came out pale. The cause was a flag on its color: with it, Unity skips the step that turns a color from the palette into light. The flag is gone.
+  - **It could start in front of you.** An audit of the whole code found it: after a catch at a hiding place beside the way, the thing that follows you could begin in front of the rabbit. Now the way is cut where the rabbit wakes up, and a test proves it (`Trail.CutBack`).
+  - **A pink road.** A whole set of pictures was taken with a broken shader. The checks now fail when more than 2% of a picture is pink.
+  - **Not everything fits.** A downloaded phone box was a modern grey kiosk with a company logo: not used. Of the downloaded market stall only the goods are used, on our own counter under our own cloth roof, because that roof is a hiding place.
+- **Measured on 2026-12-24, to be measured once more at the end:** Windows, for the first time, on an RTX 3080 at 1920 x 1080: 450 to 830 pictures per second, no error in its log, 110 MB zipped (the jam allows 100 MB: open if that counts for a download). Web: 63.1 MB, 64 pictures per second with the processor four times slower, which is at the limit of 60.
+- **AI tools or outside assets used:**
+  - Claude Code with Claude Fable 5.2: the game code, the shaders, the tools, and the Blender scripts that build our models. Claude Code with Claude Opus 5.6: this entry, the documents and the website.
+  - Fresh Claude agents reviewed the pictures and the code. AI wrote the code and the reviews. Khaled decides.
+  - Unity 6 and Blender. Textures from Poly Haven (CC0). No new sounds.
+  - New outside models from Sketchfab, both CC BY 4.0 and changed by Team Rei: "Medieval Market Asset Pack" by vmatthew and "Stylized Medieval House | FREE" by Sem. All makers and links: `LICENSE-ASSETS.md`.
+- **Still weak:**
+  - The look does not reach the target paintings. Fresh AI reviewers gave the village 5, the high grass 6 and the gorge 4 of 10. The review of the cave and the road is not finished.
+  - The storm column got 3 of 10, and Khaled wants it simpler: plain rising air.
+  - Khaled's list after his run has 35 points. The work on them has begun and is not in this entry.
+  - Only Khaled, scripts and AI reviewers have judged this version. No stranger has played it, and an ordinary laptop is not tested.
+  - No Tripo model is in the game, and this is a Tripo jam.
+- **Screenshot or clip:** `site/assets/devlog/08-street-before.jpg`, `08-street-after.jpg`, `08-market-before.jpg`, `08-market-after.jpg` (before: 18:20, after: 20:44)
+- **Post link:** https://v1r3s.github.io/rei-chapter-zero/devlog/08-what-khaled-saw.html

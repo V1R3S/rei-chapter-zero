@@ -6,15 +6,15 @@ Made from the build guide on 2026-12-23. In these files "you" is Khaled. Inside 
 
 The first round judges only the build. So this comes last, but it must be ready.
 
-**Prepared on 2026-12-24, nothing is submitted:** the text of the page in `submission/itch-page.md`, the trailer in `media/trailer/plan.md`, screenshots in `media/screenshots/`.
+**Prepared on 2026-12-24, nothing is submitted:** the text of the page in `submission/itch-page.md`, its pictures in the colors of Midnight Rain in `media/itch/` with a step list for Khaled in `submission/itch-steps.md`, the credits to paste in `submission/credits-to-paste.md`, the trailer in `media/trailer/plan.md`. The screenshots in `media/screenshots/` still show the old violet look.
 
 **What the jam wants**
 
-- A link to the game in the browser, and a ZIP under 100 MB.
+- A link to the game in the browser, and a ZIP under 100 MB. Since 2026-12-24 our main version is the Windows download and the web build stays. On that day the web ZIP had 63.1 MB and the Windows ZIP 109.7 MB: if the jam form wants one file under 100 MB, it is the web ZIP. **Open for Khaled:** does the limit count for a download?
 - A gameplay video under 100 MB. Real play only.
 - Name, cover, track (Action & Adventure), description, main actions, who it is for.
 - Devlog with the tools and outside files you used.
-- Proof for Tripo: the links from the asset log.
+- Proof for Tripo: the links from the asset log. **No Tripo model is in the game yet.** Only Khaled can make them: the list and the prompts are in `docs/tripo-list.md`.
 - The trailer, 30 to 90 seconds, with labels for gameplay and concept.
 - Everything before January 31, 7:59 PM.
 

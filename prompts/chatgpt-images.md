@@ -2,6 +2,8 @@
 
 Use them inside the ChatGPT project, so the art bible and the key image are always there.
 
+**Old look.** These prompts paint the violet night from before 2026-12-24. For Midnight Rain use `docs/picture-prompts.md`.
+
 ## The key image
 
 **With the cube screenshot attached**

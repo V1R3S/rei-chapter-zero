@@ -18,7 +18,7 @@ If Unity is closed, or another session uses it, or you may not run it: write **N
 1. `node tools/check.mjs game`: it compiles, runs and logs no errors.
 2. Start Play mode: from `game/`, `unity command editor.playmode start`, then `unity command editor set_auto_tick --enabled true`. Afterwards stop Play mode and set auto tick back to false.
 3. Let the virtual player go: `bash tools/world/run.sh 'await Player.Run("safe")'`, then `"fast"`, `"forest"`, `"falls"`, `"camera"`, and `"wild", 60, <new number>, 2`. Always run the parts that did not change too. Write down times, falls, "stuck" and camera numbers beside the old ones.
-4. Take a row of pictures from the player's camera while it moves (`"shots"`, `"shots2"`): the first look, the first crossing, the changed part, the end. Open them. For the final word before a gate, play the web build in a browser.
+4. Take a row of pictures from the player's camera while it moves (`"shots"`, `"shots2"`): the first look, the first crossing, the changed part, the end. Open them. For the final word before a gate, run the Windows build, which is the main version (`node tools/windows-check.mjs`, then open its pictures), and play the web build in a browser.
 
 ## 3. Judge as somebody who has never seen it
 

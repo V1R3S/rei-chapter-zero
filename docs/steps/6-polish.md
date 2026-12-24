@@ -8,11 +8,11 @@ Everything you do gets an answer you can see within 0.1 s. The sounds are in as 
 
 | Action | See | Camera |
 |---|---|---|
-| Throw yourself | A stretch, dust behind you | 3° wider |
-| Land after a long fall | Squash, dust ring | 1.6° closer for a moment |
+| Throw yourself | A short crouch, a stretch, dust behind you | Still: the lens never changes for a jump, a glide or a landing (Khaled saw it as an ugly zoom) |
+| Land after a long fall | Squash, dust ring | Still |
 | Glide | The ears open, lines of air | Follows softly |
 | Hidden | The hero ducks and gets darker, the light passes over you | Still |
-| The light sees you | Red light, the hero shakes | 4.5° closer |
+| The light sees you | Red light, the hero shakes | 2.5° closer, slowly |
 | Caught | An eye closes around you. A sign shows who it was (a red lamp, or two eyes), and a window goes dark | Still |
 | The last light lost | The last window of the village dies, and somebody else looks out of it | Its own view |
 | The feather | It bursts, and the ears open for the first time | Pulls back |
@@ -51,10 +51,11 @@ You cannot see your own game any more. They can.
 
 After the deadline only technical fixes are allowed.
 
-- Play from start to end in Chrome, Edge and Firefox.
+- Play the Windows download build from start to end, and run `node tools/windows-check.mjs`. It is the main version since 2026-12-24.
+- Play the web build from start to end in Chrome, Edge and Firefox.
 - Play on the laptop, once with a slow internet connection.
 - No red line in the browser console.
-- The ZIP is under 100 MB, and `index.html` is at the top level of it.
+- The web ZIP is under 100 MB (63.1 MB on 2026-12-24), and `index.html` is at the top level of it. The Windows ZIP had 109.7 MB on 2026-12-24: Khaled has to find out if the jam's limit counts for a download, or it must get smaller.
 - Search the repo for `TODO-FILL`. Nothing may be left.
 - Download the uploaded version again and play that one.
 

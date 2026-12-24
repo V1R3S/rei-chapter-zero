@@ -1,36 +1,39 @@
 # Handoff
 
-**Updated:** 2026-12-24, late evening. For a new session in Claude Code or Codex: read `AGENTS.md`, then this page.
+**Updated:** 2026-12-24, night. For a new session in Claude Code or Codex: read `AGENTS.md`, then this page.
 
 ## Goal right now
-Khaled ordered a new look, **Midnight Rain** (the order and the target pictures are private, in `builds/next-level/`). It is built on the branch `midnight-rain`. Khaled now judges pictures and says what is wrong: his word overrides every critic. The look comes first, place by place beside its target picture, also what stands where.
+Khaled ordered a new look, **Midnight Rain** (the order and the target pictures are private, in `builds/next-level/`). It is built on the branch `midnight-rain`. **Late on 2026-12-24 Khaled played the whole game, recorded it and wrote 35 points. They come before every older list** (short in the last lines of `docs/decisions.md`, complete in the private `builds/next-level/problems/video-2026-12-24/KHALED.md`). His word overrides every critic.
 
 ## State
-- **Look:** a rainy teal night from 24 real materials, wet ground with lamp streaks, low fog banks you see drift, lighter rain, dark clouds with volume in the gorge, a golden beam over the bus.
-- **Models of other makers** are in the game with their own painted pictures and our weather on top (`tools/blender/foreign.py`, `foreign_list.py`, `World.shader` `_Textured`): well, cave mushrooms, crystals, mine cart, pines, spruces, a dead tree, boulders. All CC BY 4.0, credited in `LICENSE-ASSETS.md`, README, `docs/asset-log.csv`, the credits in the game and `submission/credits-to-paste.md`.
-- **Rabbit:** rebuilt after "it looks like a snowman": beige hessian weave, thick hanging ears, big button eyes. Still a stand-in for the Tripo model (`docs/tripo-list.md`).
-- **Title:** logo in the middle that wobbles like in the README, a lit start board, settings (with how fine the picture is), credits with the AI disclosure in three languages, "Team Rei" with the seal.
-- **Website and logo files** are in the new colors: dark teal night, ivory, gold.
-- **Builds:** the Windows download build is the main one (`builds/windows/`, starts on the same picture settings as the web build), the web build stays.
+- **Look:** a rainy teal night from 24 real materials, wet ground with lamp streaks, low fog banks, lighter rain, dark torn clouds in the gorge, a golden beam over the bus.
+- **Second round after Khaled's complaints:** every round piece of wood wears bark (`tools/blender/kit.py`), the lift in the gorge is a storm column with a thread of gold (`Updraft.shader`, in the code still `WarmAir`), rings only inside real puddles under the open sky, no rain under a roof, no specks around the camera, the village street is 7.2 m wide.
+- **Models of eight other makers** are in the game, all CC BY 4.0 (`LICENSE-ASSETS.md`). New: the goods on the moon stall, barrels, crates, sacks, bottles, a hand cart, a wheel, three far houses. Credited in the game, the README, `docs/asset-log.csv`, the website and `submission/credits-to-paste.md`.
+- **Rules fixed after an audit:** after a catch the follower always starts behind the hero on the way the hero came (`Trail.CutBack`, with a test), a jump does not survive a teleport, a catch by the follower ends the red chase of the last sprint, and on a slow computer everything slows down together.
+- **Builds:** the Windows download is the main one, the web build stays. Numbers of 2026-12-24, to be measured once more at the end: Windows 450 to 830 pictures per second (RTX 3080, 1920 x 1080), no error in its log, 109.7 MB zipped. Web 63.1 MB, 64 pictures per second with the processor four times slower: at the limit.
+- **Checks:** `node tools/check.mjs game` and `node tools/windows-check.mjs` fail when more than 2% of a picture is pink. `Map.Sweep(n)` photographs a whole place, `Map.Portraits(...)` one thing from four sides.
+- **Documents** are carried over to Midnight Rain, also the skills. The README is new. The devlog has an index and all entries from 00 to 08 (`docs/devlog/README.md`), each with a page on the website. The website has the new colors everywhere, also in the drawing on the front page and the share picture, and credits. Links to every used asset: `docs/asset-links.md`. Prompts for painted pictures: `docs/picture-prompts.md`. Two lists for Khaled: `docs/for-khaled.md`.
+- **itch.io:** the pictures are recolored in `media/itch/`, with a step list for Khaled in `submission/itch-steps.md`.
 
 ## Not done yet
-- Khaled has not answered the two picture sets (`builds/next-level/progress/set-1`, `set-2`): fog amount, rain, rabbit, eyes, clouds, credits wording.
-- Downloaded but not in the game: market stalls and cart, the medieval house, the phone box, an oak, cliffs. Houses, trees with a swing, bus and giant are still our own shapes.
-- No fresh hunter for cheap-looking things has run. Places are not yet moved closer to the layout of their target pictures.
-- New complaints of Khaled from two screenshots, not started: tree trunks carry the plank material and crowns are flat cones; the warm air that lifts you must look like a storm updraft; the ruin in the gorge has untextured parts; rain rings lie on grass; white dots float in the air. He wants a sweep of the whole map from the player's camera, judged by fresh agents for glitches only. The details are in the private notes (`builds/next-level/progress/NOTES.md`).
-- The itch.io pictures (`media/itch/`), the banner and the share picture still show the violet look. Khaled changes the itch.io page himself from a step list that is not written yet.
-- The other documents are not all carried over (game design, tech spec, map, steps, skills). Devlog 008 is not written.
-- `AGENTS.md` and `CLAUDE.md` still say "Web target" and "paper-and-ink look" for the site: Khaled changes rules files himself.
+- **Khaled's 35 points.** They change rules that the documents still describe the old way: the eight lights, the hint cards, the bus signs, the feather, the storm columns and clouds of the gorge, jump and speed, end card and credits. When one is built, correct `docs/game-design.md`, `docs/tech-spec.md`, `docs/map.md`, `docs/art-bible.md`, `media/trailer/plan.md` and `submission/itch-page.md` with it.
+- Fresh reviewers judged sweeps of the map: village 5, high grass 6, gorge 4 of 10. Not all findings are worked in, and nobody has reviewed the cave and the road.
+- The look does not reach the target pictures. Our own trees with flat crowns still look like paper. Houses, bus and giant are our own shapes.
+- No new key image: `art/concept/key-image.png` and `media/screenshots/` still show the violet look.
+- `AGENTS.md` and `CLAUDE.md` still say "Web target", "free 3D web game" and "paper-and-ink look": Khaled changes rules files himself, the lines are proposed.
+- `tools/check.mjs web` still warns about "our own goal 60 MB", which is cancelled.
 
 ## Checked
-- `node tools/check.mjs game` passes. The virtual player finished the whole game after the new models went in.
-- The Windows build starts and ran half a minute on Direct3D 12 with no error in its log. **Nobody has looked at it or measured its speed.**
-- The web build was last built and measured before this second phase (56.2 MB, 61 to 69 pictures per second with the processor four times slower). The new fog costs more: **measure again**.
+- By scripts: `node tools/check.mjs game`, the virtual player through the whole game, the Windows build by its own check, the web build in a browser.
+- **By a person:** Khaled played the whole game once, late on 2026-12-24. No stranger has played it, nobody has said a word about the sound, and an ordinary laptop is not tested.
 
 ## Open for Khaled
-- Look at the picture sets and answer. Play the Windows build: `builds/windows/DontLookAway.exe`.
-- Paste the credits from `submission/credits-to-paste.md` where Claude cannot reach.
-- Tripo models, the rabbit first.
+- **Tripo:** this is a Tripo jam, and no Tripo model is in the game. Only Khaled can make them: the prompts are in `docs/tripo-list.md`, the rabbit first.
+- **The Windows zip has 110 MB.** Does the jam's limit of 100 MB count for a download?
+- **Four questions:** a key to hold for looking back, a camera turn to the twin on a catch, "Team Rei" on the title during the blind round, a tease line on the end card.
+- Listen to the game: his 35 points say nothing about the sound.
+- Paint the pictures from `docs/picture-prompts.md`, and choose from the voice lines in `docs/for-khaled.md`.
+- Paste the credits from `submission/credits-to-paste.md`, and do the itch.io page from `submission/itch-steps.md`.
 
 ## Next step
-Khaled's answers first. Then: look at the Windows build and measure both builds, the market pack and the house into the village beside target 01 and 02, the hunter, the itch pictures with a step list, and every document.
+Khaled's 35 points first, in his order. Then the biggest difference to the target pictures, place by place, and both builds measured once more at the end.

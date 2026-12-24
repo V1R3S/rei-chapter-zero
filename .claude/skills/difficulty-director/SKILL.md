@@ -42,10 +42,10 @@ Look for these mistakes:
 1. What the light looks at, how long it holds, and how fast it moves in this place.
 2. Where and when the follower starts.
 3. Cover: move it, then take some away, then add some.
-4. Length of the open stretches and the gaps. Easy up to 5 m, hard at 6 m, impossible from 7.5 m on.
+4. Length of the open stretches and the gaps. Since the lower jump of 2026-12-24 (1.35 m): a gap is easy up to 4.5 m and hard from 5.5 m on, and a throw on flat ground lands after about 6 m. A ledge is easy up to 1.0 m and impossible from 1.3 m on.
 5. The place itself.
 
-**These stay the same in all places,** because the player has learned them: run, throw, 0.5 s until caught, follower 5 m/s, dark is safe, looking stops the follower. A rule that quietly changes feels like cheating. The help after three catches (15% slower) stays invisible.
+**These stay the same in all places,** because the player has learned them: run, throw, dark is safe, looking stops the follower. Two numbers have a base and a value for each place, and that is on purpose: the light catches after 0.5 s times the patience of the place (village 1 s, high grass 0.9, gorge 0.8, road 0.6), and the follower walks 5 m/s (4.4 in the grass, 6.2 in the cave). A rule that quietly changes feels like cheating. The help after three catches (15% slower) stays invisible.
 
 Put the number into its settings asset and into the table in `docs/game-design.md`. Then measure the same row again.
 

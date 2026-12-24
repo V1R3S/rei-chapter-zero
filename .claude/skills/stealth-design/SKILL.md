@@ -23,7 +23,7 @@ The village on 2026-12-23: 23% of the open ground is dark, the safe way is in th
 ## Every hiding place: five questions
 
 1. Is it dark at the feet, the middle and the head? The game tests these three points in the middle of the body, so behind a trunk thinner than 0.7 m you count as hidden while your sides are lit. Low cover works only close to it. The shade for a whole hero reaches (height of the thing − 1 m) × distance to the lamp ÷ height of the lamp above you. For 1.3 m that is about 1.3 m at the start and half a metre at the tower.
-2. **Does it look like what it is?** Whatever looks like cover must hide, whatever does not hide must not look like cover. The hero is 1 m tall: things on the layer `Cover` are 1.3 m or higher, decoration stays under 0.5 m. List every object that breaks this.
+2. **Does it look like what it is?** Whatever looks like cover must hide, whatever does not hide must not look like cover. The hero is 1 m tall: things on the layer `Cover` are 1.3 m or higher, decoration stays under 0.5 m. List every object that breaks this. A model of another maker never adds cover: it replaces the look of a thing whose block already stands there, or it stands where nobody can go.
 3. From inside, can you see the spot of the light and the next dark place?
 4. Does the camera stay at least 5 m behind the hero?
 5. What makes you leave? Where the follower is active, it gains 5 m every second and starts 15 m behind you: three seconds. In the village only the wish to go on does it, so the spots there must be further apart.
