@@ -1,4 +1,5 @@
-// A cloud made of soft balls. Its edge is thin air, so nothing is cut by dots: near the camera and in front of the hero it opens.
+// A cloud made of balls of fog (Khaled: the old ones felt 2D and white). Each ball is as dense as the way your look takes through it,
+// noise eats its edge, and it is dark like a storm cloud. Near the camera and in front of the hero it opens.
 Shader "Rei/Cloud"
 {
     Properties
@@ -34,43 +35,56 @@ Shader "Rei/Cloud"
             float4 _ReiHero, _ReiLampPos, _ReiLampDir, _ReiLampColor;
 
             struct Attributes { float4 positionOS : POSITION; };
-            struct Varyings { float4 positionCS : SV_POSITION; float3 positionWS : TEXCOORD0; float3 normalWS : TEXCOORD1; };
+            struct Varyings { float4 positionCS : SV_POSITION; float3 positionWS : TEXCOORD0; float3 positionOS : TEXCOORD1; float3 eyeOS : TEXCOORD2; };
 
             Varyings vert(Attributes input)
             {
                 Varyings output;
                 output.positionWS = TransformObjectToWorld(input.positionOS.xyz);
                 output.positionCS = TransformWorldToHClip(output.positionWS);
-                output.normalWS = TransformObjectToWorldNormal(normalize(input.positionOS.xyz)); // every point of a ball looks straight out
+                output.positionOS = input.positionOS.xyz;
+                output.eyeOS = TransformWorldToObject(_WorldSpaceCameraPos);
                 return output;
             }
 
             half4 frag(Varyings input) : SV_Target
             {
-                float3 normal = normalize(input.normalWS), to = _WorldSpaceCameraPos - input.positionWS;
-                float far = length(to), facing = saturate(dot(normal, to / far));
-                // Slow waves in the edge, so it is not a ball.
-                float3 p = input.positionWS * 0.9 + float3(0.0, _Time.y * 0.12, _Time.y * 0.08);
-                float wave = sin(p.x * 1.7 + sin(p.y * 2.3)) * sin(p.y * 1.9 + sin(p.z * 1.6)) * sin(p.z * 2.1 + p.x);
-                float alpha = smoothstep(0.04, _Edge, facing + wave * 0.12) * _Thick;
+                // A puff is a ball of fog, not a disc with a soft rim: how much you see of it is how much of it your look passes through.
+                // So it is thick in its middle and thin air at its edge from every side, and several of them melt into one cloud.
+                float3 from = input.eyeOS, look = normalize(input.positionOS - input.eyeOS);
+                float b = dot(from, look), h = b * b - (dot(from, from) - 0.44 * 0.44); // the ball lies just inside the mesh
+                if (h <= 0.0) discard;
+                float root = sqrt(h), through = min(2.0 * root, max(root - b, 0.0)) / 0.88; // 0 at the edge, 1 through the middle
+                float3 middleOS = from - look * b, middle = TransformObjectToWorld(middleOS);
+                float3 normal = normalize(TransformObjectToWorldNormal(normalize(from + look * (-b - root))));
+                // Two soft pictures of noise drift through it and eat its edge: no two looks at it are the same.
+                float2 drift = _Time.y * float2(0.011, 0.006);
+                half big = SAMPLE_TEXTURE2D_LOD(_ReiNoise, sampler_ReiNoise, middle.xz * 0.045 + middle.y * 0.031 + drift, 0).r;
+                half fine = SAMPLE_TEXTURE2D_LOD(_ReiNoise, sampler_ReiNoise, input.positionWS.xz * 0.16 + input.positionWS.y * 0.11 - drift * 2.3, 0).r;
+                float thick = saturate(through * (1.25 + 0.5 * _Edge) - (1.0 - big) * 0.5 - (1.0 - fine) * 0.22);
+                float alpha = (1.0 - exp(-4.2 * thick * thick)) * _Thick;
 
-                half3 color = lerp(_Low.rgb, _BaseColor.rgb, smoothstep(-0.75, 0.75, normal.y + 0.25 * wave));
+                // A storm cloud: lit from above by the moon, dark in its belly. (Light edges around a dark middle looked like rings.)
+                half3 color = lerp(_Low.rgb, _BaseColor.rgb, saturate(0.42 + 0.6 * normal.y)) * (1.0 - 0.22 * thick);
+                color *= 0.82 + 0.36 * fine;
                 if (_ReiLampPos.w > 0.0)
                 {
-                    float3 toLamp = normalize(_ReiLampPos.xyz - input.positionWS);
+                    float3 toLamp = normalize(_ReiLampPos.xyz - middle);
                     float inside = smoothstep(_ReiLampDir.w, _ReiLampColor.w, dot(-toLamp, _ReiLampDir.xyz));
-                    color = lerp(color, _ReiLampColor.rgb * 0.62, inside * (0.25 + 0.6 * saturate(dot(normal, toLamp) * 0.7 + 0.3)));
+                    color = lerp(color, _ReiLampColor.rgb * 0.5, inside * (0.2 + 0.5 * saturate(dot(normal, toLamp) * 0.7 + 0.3)));
                 }
 
                 // It opens between the camera and the hero, and in front of the lens.
+                float3 to = _WorldSpaceCameraPos - input.positionWS;
+                float far = length(to);
                 float3 way = _ReiHero.xyz - _WorldSpaceCameraPos;
                 float ahead = length(way); way /= max(ahead, 0.001);
                 float along = dot(-to, way), aside = length(-to - way * along);
                 float open = (1.0 - smoothstep(1.4, 3.6, aside)) * smoothstep(ahead + 1.5, ahead - 1.0, along) * _ReiHero.w;
                 alpha *= (1.0 - 0.94 * open) * smoothstep(1.5, 7.0, far);
 
-                float fog = max(far - 8.0, 0.0);
-                color = lerp(color, unity_FogColor.rgb, (1.0 - exp(-fog * unity_FogParams.y * 0.6931)) * 0.86);
+                half4 mist = Mist(_WorldSpaceCameraPos, input.positionWS);
+                color = lerp(color, mist.rgb, mist.a * 0.7);
                 color += Haze(_WorldSpaceCameraPos, input.positionWS);
                 return half4(color, alpha);
             }
