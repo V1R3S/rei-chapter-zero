@@ -87,7 +87,7 @@ namespace Rei
                 // Something follows: one look over the shoulder, again and again. Longer while resting, short while running.
                 bool near = follower.isActiveAndEnabled && follower.HasBody && follower.Mind.State != FollowerState.Off && follower.Mind.Behind < 13f;
                 bool rests = there || resting; // also while it sways on soft sand: it stays where it is, so it can watch
-                float every = rests ? 1.3f : 2.2f, hold = rests ? 1.05f : 0.5f;
+                float every = rests ? 4f : 2.2f, hold = rests ? 3.8f : 0.5f; // while it waits it keeps its eyes on what follows, as anybody would
                 if (near && !(storm && storm.Blows)) back = Time.time % every < hold;
             }
             else does = "waits";
@@ -107,7 +107,7 @@ namespace Rei
             if (rows.Length > 0 && me.z < rows[rows.Length - 1].transform.position.z + 2f)
             {
                 int mine = -1;
-                for (int i = 0; i < rows.Length; i++) if (Mathf.Abs(me.z - (rows[i].transform.position.z - inShade)) < 2.2f) mine = i;
+                for (int i = 0; i < rows.Length; i++) if (Mathf.Abs(me.z - (rows[i].transform.position.z - inShade)) < 2.4f) mine = i;
                 int next = mine + 1;
                 if (mine < 0) { next = 0; for (int i = 0; i < rows.Length; i++) if (rows[i].transform.position.z - inShade < me.z) next = i + 1; }
                 if (mine >= 0)
@@ -132,8 +132,8 @@ namespace Rei
                 Vector3 pin = hand.transform.position;
                 if (hand.Done >= 0.999f && goal) { does = "runs for the gate"; return GateOrGoal(me); }
                 Vector3 along = Quaternion.Euler(0f, hand.Angle, 0f) * Vector3.forward;
-                Vector3 inIts = pin + along * onHand + Vector3.back * 2.4f; inIts.y = me.y;
-                does = hand.Ticks ? "runs with the tick" : "rests in the shadow of the hand"; mayRest = !hand.Ticks;
+                Vector3 onIt = pin + along * onHand, inIts = onIt + Flat(onIt - giantsLight.Lamp).normalized * 2.4f; inIts.y = me.y; // behind it, as the lamp sees it
+                does = hand.Ticks ? "runs with the tick" : "rests in the shadow of the hand"; mayRest = !hand.Ticks; resting = !hand.Ticks;
                 return inIts;
             }
             // ---- shade that stands: from one to the next when nobody watches the way between them
@@ -174,7 +174,7 @@ namespace Rei
             foreach (Transform camel in row.transform)
             {
                 float x = camel.position.x + row.Now * ahead, far = Mathf.Abs(x - me.x);
-                if (far < near) { near = far; best = new Vector3(x, me.y, camel.position.z - inShade); }
+                if (far < near) { near = far; Vector3 away = Flat(camel.position - giantsLight.Lamp).normalized * inShade; best = new Vector3(x + away.x, me.y, camel.position.z + away.z); } // behind it, as the lamp sees it
             }
             return best;
         }

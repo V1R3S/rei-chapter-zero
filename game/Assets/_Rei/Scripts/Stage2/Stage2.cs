@@ -43,7 +43,7 @@ namespace Rei
             flow.StartAt(places[0]);
             VisualElement root = FindAnyObjectByType<UIDocument>().rootVisualElement;
             note = new Label { pickingMode = PickingMode.Ignore };
-            note.style.position = Position.Absolute; note.style.left = 34; note.style.bottom = 26; note.style.fontSize = 21;
+            note.style.position = Position.Absolute; note.style.right = 34; note.style.bottom = 26; note.style.fontSize = 21; // right: the hints of the game come in on the left
             note.style.color = new Color(0.9f, 0.85f, 0.74f, 0.85f);
             root.Add(note);
             card = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -81,6 +81,7 @@ namespace Rei
             if (keys != null && keys.rKey.wasPressedThisFrame && card != null)
             {
                 ended = false; card.style.display = DisplayStyle.None; card.RemoveFromClassList("in");
+                foreach (Follower one in FindObjectsByType<Follower>(FindObjectsInactive.Include)) one.IsHeld = false;
                 flow.StartAt(places[0]);
             }
             if (flow.Now != GameFlow.State.Playing || ended) return;
@@ -94,6 +95,9 @@ namespace Rei
         {
             ended = true;
             hero.enabled = false;
+            // The stage is over: nothing may catch a rabbit that can no longer run. (Without this the twin walked up and caught it under the last sheet.)
+            foreach (Follower one in FindObjectsByType<Follower>(FindObjectsInactive.Include)) one.IsHeld = true;
+            foreach (LightBrain one in FindObjectsByType<LightBrain>(FindObjectsInactive.Include)) one.IsHeld = true;
             card.style.display = DisplayStyle.Flex;
             yield return null;
             card.AddToClassList("in"); // the mouse stays caught: a free mouse is "pause" to the game, and this sheet has nothing to click

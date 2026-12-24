@@ -14,6 +14,7 @@ namespace Rei
         [Tooltip("Seconds you may stand before you begin to sink.")] public float holds = 0.6f;
         [Tooltip("Seconds from then until the sand has you.")] public float swallows = 3f;
         [Tooltip("Metres the rabbit is under the sand at the end.")] public float deep = 0.75f;
+        [Tooltip("Off: it only sinks this deep and stays. The first patch is like that: you learn it in safety.")] public bool putsBack = true;
         [SerializeField] HeroMove hero;
         [SerializeField] GameFlow flow;
 
@@ -51,7 +52,7 @@ namespace Rei
             bool stands = hero.IsGrounded && new Vector2(hero.Velocity.x, hero.Velocity.z).magnitude < 0.8f && flow.Now == GameFlow.State.Playing;
             stood = stands ? stood + Time.deltaTime : Mathf.MoveTowards(stood, 0f, Time.deltaTime * 4f);
             if (Sunk > 0f) body.position += Vector3.down * (Sunk * Sunk * deep);
-            if (Sunk >= 1f) { stood = 0f; flow.Fell(cameIn + Vector3.up * 0.1f); }
+            if (Sunk >= 1f && putsBack) { stood = 0f; flow.Fell(cameIn + Vector3.up * 0.1f); }
         }
     }
 }

@@ -76,7 +76,7 @@ public static partial class Map
             if (z > 110f && x > -70f && x < 40f && (z < 215f || Mathf.Abs(x) < size * 0.98f + 10f) && z < 560f) continue;
             Cloud(z > 330f && Mathf.Abs(x) < 190f ? low : sea, x, R(rnd, 14f, 24f), z, size, 1000 + i);
         }
-        foreach (var (x, y, z, s) in new[] { (86f, 43f, 62f, 22f), (72f, 38f, 108f, 26f), (104f, 47f, 18f, 24f), (24f, 34f, 136f, 20f), (-70f, 40f, 130f, 22f) }) Cloud(sea, x, y, z, s, (int)(x + z));
+        /* no clouds at the height of your eyes any more: from the high grass they hung there like dark saucers */ foreach (var (x, y, z, s) in new (float, float, float, float)[0]) Cloud(sea, x, y, z, s, (int)(x + z));
 
         // The bus stands across the road, its windows towards the mountain.
         var bus = T("Bus", world, Bus);

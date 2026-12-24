@@ -26,6 +26,7 @@ namespace Rei
         VisualElement row, glide, lookBack;
         float glided, glideShown, lookedBack, lookBackUntil = -1f;
         MouseLook view;
+        bool sawIt; // the moment in which the rabbit sees what follows it has begun
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Forget() => knowsGlide = knowsLookBack = false;
@@ -58,7 +59,10 @@ namespace Rei
         // The game has just shown you what follows you. Now, once, the key that looks over your shoulder without turning the rabbit around.
         void Noticed(bool on)
         {
-            if (!on && !knowsLookBack) lookBackUntil = Time.time + LookBackFor;
+            // Only after the moment itself. The game also says "it is over" at every start, and then the card came up every time you began.
+            if (on) { sawIt = true; return; }
+            if (sawIt && !knowsLookBack) lookBackUntil = Time.time + LookBackFor;
+            sawIt = false;
         }
 
         static VisualElement Hint(VisualElement row, string what, params string[] keys)

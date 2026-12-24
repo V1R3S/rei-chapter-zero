@@ -36,7 +36,7 @@ public static partial class Map
         foreach (string p in new[] { "Blocks", "Art" }) { var o = world.Find("Place_1_Village/" + p + "/Village gate"); if (o) UnityEngine.Object.DestroyImmediate(o.gameObject); } foreach (Transform s in world.Find("Place_1_Village").GetComponentsInChildren<Transform>().Where(t => t.name == "Bus sign over the gate" || t.name.StartsWith("Timetable,")).ToArray()) UnityEngine.Object.DestroyImmediate(s.gameObject);
         Group(world, "Place_2_Grass"); VillageGate(); Terraces(); GrassIslands(); Scarecrows(); SwingTree(); LowerTerraces(); FallInto("Fall beside the terraces", -16f, 14f, 156f, 130f, 10f, 100f); FallsBeside();
         // One lantern at every edge, beside the way and never at a hiding place: you see from above where the terraces lead.
-        LanternPosts((x, z) => Step(z), (-10.2f, 117.6f, 200f, 'a'), (-12.4f, 125f, 160f, 'b'), (-13.6f, 138f, 200f, 'c'), (-18.6f, 151f, 150f, 'a'), (-17.6f, 164f, 210f, 'b'), (-10.4f, 177f, 170f, 'c'), (-11.8f, 190.6f, 200f, 'a'));
+        LanternPosts((x, z) => Step(z), (-10.2f, 117.6f, 200f, 'a'), (-12.4f, 125f, 160f, 'b'), (-13.6f, 138f, 200f, 'c'), (-18.6f, 151f, 150f, 'a'), (-17.6f, 164f, 210f, 'b'), (-10.4f, 177f, 170f, 'c'), (-15.6f, 190.6f, 200f, 'a')); /* further from the way: the camera flew through its lantern */
         var hides = T("Hiding places", lightGroup); Physics.SyncTransforms(); foreach (var p in GrassWay.Where(p => p.hide > 0)) T("Hide " + p.hide, hides, new Vector3(p.x, Height(p.x, p.z, 47.5f), p.z));
         MakeLooks(lightGroup, GrassLooks, 4.5f, 1.8f);
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
@@ -96,7 +96,7 @@ public static partial class Map
         for (int a = -1; a <= Mathf.CeilToInt(2f * wx / Apart); a++) for (int b = -1; b <= Mathf.CeilToInt(2f * wz / Apart); b++)
         {
             float px = -wx + (a + 0.5f + (b & 1) * 0.5f) * Apart + R(rnd, -0.24f, 0.24f), pz = -wz + (b + 0.5f) * Apart + R(rnd, -0.24f, 0.24f), turn = Mathf.Atan2(pz, px);
-            float rim = 1.14f + 0.16f * Mathf.Sin(turn * 3f + seed) + 0.12f * Mathf.Sin(turn * 7f + seed * 2f), edge = (Mathf.Pow(Mathf.Abs(px) / wx, 5f) + Mathf.Pow(Mathf.Abs(pz) / wz, 5f)) / rim; if (edge > 1f) continue;
+            /* rounder and more ragged than before: with the fifth power every island was a box with soft corners, and nine boxes in a row read as machine-made (Khaled: "too rectangular and even") */ float rim = 1.2f + 0.24f * Mathf.Sin(turn * 3f + seed) + 0.17f * Mathf.Sin(turn * 7f + seed * 2f) + 0.08f * Mathf.Sin(turn * 13f + seed * 5f), edge = (Mathf.Pow(Mathf.Abs(px) / wx, 3.1f) + Mathf.Pow(Mathf.Abs(pz) / wz, 3.1f)) / rim; if (edge > 1f) continue;
             edge = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.35f, 1f, edge)); float wave = Mathf.PerlinNoise((cx + px) * 0.33f + 40f, (cz + pz) * 0.33f + 7f) - 0.5f; double pick = rnd.NextDouble();
             float size = Mathf.Max(0.80f, (1.08f - 0.26f * edge) * (1f + 0.28f * wave) * R(rnd, 0.94f, 1.06f)); // never lower than somebody who hides in it
             plants.Add(Grass(pick < 0.10 * (1f - edge) ? "Grass_c" : pick < 0.55 ? "Grass_a" : "Grass_b", px, pz, rnd, size, 1f + 0.34f * wave, new Vector3(px / wx, 0f, pz / wz) * 0.24f * edge));

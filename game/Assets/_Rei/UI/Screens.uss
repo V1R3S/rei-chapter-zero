@@ -19,6 +19,7 @@
 .logo { width: 700px; height: 454px; margin-top: -14px; } /* Wobbly.cs draws the picture: every point of it drifts, like the logo in the README */
 .hanger--small > .strings { width: 190px; height: 14px; }
 .hanger--small > .logo { width: 236px; height: 153px; margin-top: -6px; margin-bottom: 4px; }
+.pause > .hanger--small { display: none; } /* the sheet is tall: the small logo over it was squeezed against the edge of the screen */
 
 /* ---- title: the logo over the living village in the middle, the start under it (Khaled likes this layout) */
 .title { justify-content: flex-start; }
@@ -130,6 +131,7 @@
 .arabic .hint-text { margin-left: 4px; margin-right: 14px; }
 .arabic .hints { left: auto; right: 30px; align-items: flex-end; }
 .arabic .slide { flex-direction: row-reverse; }
+.arabic .title-more { flex-direction: row-reverse; } /* read from the right: settings first */
 .arabic .slide > .unity-base-field__label { -unity-text-align: middle-right; }
 
 /* ---- the drive out is a film: two dark bars close in. Hold a key and a small ticket shows how long until it is skipped */

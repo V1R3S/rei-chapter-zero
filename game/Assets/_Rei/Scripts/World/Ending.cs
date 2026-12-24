@@ -148,6 +148,9 @@ namespace Rei
                 roadEye = roadView.transform.localPosition; backEye = backWindow.transform.localPosition; seatsEye = seatsView.transform.localPosition;
             }
             roadView.transform.localPosition = roadEye; backWindow.transform.localPosition = backEye; seatsView.transform.localPosition = seatsEye;
+            // The golden ray stood over the bus that waited. That bus drives now: a ray left behind over an empty road ended in mid-air.
+            if (!goldRay) { GoldBeam ray = FindAnyObjectByType<GoldBeam>(); if (ray) goldRay = ray.gameObject; }
+            if (goldRay) goldRay.SetActive(false);
             stage.SetActive(true);
             // First you see it from outside: the bus that waited is the one that drives. Its inside comes with the next picture.
             isOnRoad = true;
@@ -179,6 +182,8 @@ namespace Rei
         }
 
         /// <summary>The bus waits on the road again.</summary>
+        GameObject goldRay;
+
         public void Clear()
         {
             drives = false;
@@ -187,6 +192,7 @@ namespace Rei
             if (knowsHome) waitingBus.transform.SetPositionAndRotation(busStood, busLooked);
             Block(true);
             stage.SetActive(false);
+            if (goldRay) goldRay.SetActive(true);
             waitingBus.SetActive(true);
         }
 
