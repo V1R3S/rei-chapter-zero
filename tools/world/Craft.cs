@@ -162,7 +162,7 @@ public static partial class Map
     }
 
     // Raised ground is green, the ground you walk on beside the street is dark earth. So you see at once what is above you.
-    const string Meadow1 = "#3a6e48";
+    const string Meadow1 = "#3f7f4a";
     static bool IsGreen(string name) => name.StartsWith("Terrace of") || name.StartsWith("Forest floor") || name.StartsWith("Graveyard") || name.StartsWith("Lower garden");
 
     static readonly Dictionary<string, int> craftLayers = new Dictionary<string, int> { { "Grey_Rock", L.Rock }, { "Grey_Cliff", L.Rock }, { "Grey_Cave", L.Rock }, { "Grey_Mountain", L.Rock }, { "Grey_Stone", L.Stone }, { "Grey_Low", L.Earth }, { "Grey_Ground", L.Earth }, { "Grey_Paving", L.Slab }, { "Grey_Cloud", L.Plain }, { "Grey_Wall", L.Plaster }, { "Grey_Wall2", L.Plaster2 } };

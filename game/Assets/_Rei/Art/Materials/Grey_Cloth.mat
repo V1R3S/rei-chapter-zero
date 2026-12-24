@@ -81,6 +81,7 @@ Material:
     - _GlowPower: 1.25
     - _GlowTaken: 1
     - _Gone: 0
+    - _Lift: 0
     - _Mat: 6
     - _Moss: 0.5
     - _Painted: 0
@@ -88,6 +89,7 @@ Material:
     - _PatternStrength: 0.12
     - _QueueOffset: 0
     - _ReceiveShadows: 1
+    - _Rest: 0
     - _Scale: 1
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _SeeThrough: 1

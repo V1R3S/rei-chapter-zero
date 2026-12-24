@@ -2591,3 +2591,42 @@ def shade(m, who):
         eyes(0.060, 0.40, 0.025)
     m.pop()
     done(m, reach=0.01, strength=0.0)
+
+
+@family(["Lantern_Post_a", "Lantern_Post_b", "Lantern_Post_c"], (20, 8), (200, 8))
+def lantern_post(m, k):
+    """A crooked post with an iron arm and a lantern that hangs on a chain. Each one was mended in its own way.
+    The lantern hangs at (0.62, 2.55, 0): the code puts its light there."""
+    tall = {"a": 3.3, "b": 3.0, "c": 3.5}[k]
+    lean = {"a": (2, 0, -3), "b": (-3, 0, 2), "c": (1, 0, 4)}[k]
+    m.push((0, 0, 0), lean)
+    m.log((0, -0.2, 0), (0.03, tall * 0.55, 0), 0.105, BARK, r1=0.09, sides=7, bevel=0.02)
+    m.log((0.03, tall * 0.55, 0), (0, tall, 0), 0.09, BARK, r1=0.075, sides=7, bevel=0.02)
+    for i in range(3):  # stones hold its foot
+        a = i * 2.1 + 0.4
+        m.rock((math.cos(a) * 0.19, 0.07, math.sin(a) * 0.19), (0.26, 0.20, 0.24), "stone", points=9)
+    if k == "a":   # a splint of two odd planks and rope around a crack
+        m.box((0.10, tall * 0.5, 0.02), (0.05, 0.62, 0.13), "wood2", rot=(0, 0, 3), bevel=0.012, mat="wood")
+        m.box((-0.09, tall * 0.52, -0.03), (0.05, 0.5, 0.12), "teal", rot=(0, 0, -4), bevel=0.012, mat="paint")
+        for y in (tall * 0.5 - 0.2, tall * 0.5 + 0.18):
+            m.lathe((0.0, y, 0), [(0.135, -0.03), (0.15, 0), (0.135, 0.03)], "cloth", sides=8, mat="cloth")
+    elif k == "b":  # brass staples over a split
+        for y in (1.2, 1.45, 1.7):
+            m.box((0, y, -0.10), (0.20, 0.035, 0.03), "brass", rot=(0, 0, m.r(-10, 10)), bevel=0.008, crooked=0, mat="metal")
+    else:           # a bandage of cloth
+        m.lathe((0.01, 1.9, 0), [(0.10, -0.16), (0.115, -0.05), (0.11, 0.06), (0.10, 0.16)], "cloth", sides=8, mat="cloth")
+    arm_y = tall - 0.28
+    m.box((0.33, arm_y, 0), (0.72, 0.05, 0.05), IRON, bevel=0.012, crooked=0.004, mat="metal")
+    m.box((0.22, arm_y - 0.20, 0), (0.05, 0.50, 0.05), IRON, rot=(0, 0, -48), bevel=0.012, crooked=0.004, mat="metal")
+    m.lathe((0.70, arm_y, 0), [(0.02, -0.02), (0.05, 0), (0.02, 0.02)], IRON, sides=6, rot=(0, 0, 90), mat="metal")
+    m.pop()
+    # the lantern hangs straight down, whatever the post does
+    x, top = 0.62 + lean[2] * -0.05, 2.90
+    m.log((x, arm_y - 0.03, 0), (x, top, 0), 0.012, IRON, sides=4, bevel=0, mat="metal")
+    m.lathe((x, top - 0.12, 0), [(0.16, 0), (0.09, 0.07), (0.03, 0.10), (0.04, 0.14), (0, 0.15)], "brass", sides=6, mat="metal")
+    m.lathe((x, top - 0.52, 0), [(0.08, 0), (0.13, 0.03), (0.125, 0.08)], "brass", sides=6, mat="metal")
+    for i in range(6):
+        a = i * math.pi / 3
+        m.box((x + math.cos(a) * 0.115, top - 0.28, math.sin(a) * 0.115), (0.022, 0.34, 0.022), "brass", bevel=0.005, crooked=0, mat="metal")
+    m.lathe((x, top - 0.44, 0), [(0.10, 0), (0.108, 0.16), (0.10, 0.32)], "#ffb445", sides=6, glow=1.0, vary=0)
+    done(m, reach=0.3, strength=0.4)

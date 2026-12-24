@@ -113,6 +113,8 @@ Shader "Rei/World"
             half4 _ReiSkyLow;        // what a wet surface mirrors of the sky near the horizon
             half4 _ReiSkyTop;        // and straight above
             half4 _ReiMossColor;     // rgb, a: how much moss the world has
+            float4 _ReiGold;         // xyz: the foot of the golden beam over the bus, w: how tall it is, 0: there is none
+            half4 _ReiGoldColor;     // what wet ground mirrors of it
             float4 _ReiRain;         // x: how wet the world is (0 to 1), y: how much of flat ground is puddle, z: how strong the rings of the drops are, w: quality (1 full, 0 simple)
             TEXTURE2D_ARRAY(_ReiLayersColor); SAMPLER(sampler_ReiLayersColor);
             TEXTURE2D_ARRAY(_ReiLayersShape); SAMPLER(sampler_ReiLayersShape);
@@ -121,9 +123,9 @@ Shader "Rei/World"
             // 0 cobble 1 stone 2 rock 3 plaster 4 wood 5 tiles 6 cloth 7 metal 8 earth 9 bark 10 paint 11 thatch 12 mossrock 13 slab 14 knit 15 slates 16 asphalt 17 mud 18 plain 19 leaf 20 paintmetal 21 leather 22 plaster2 23 brick
             #define LAYERS 24
             static const float LayerSize[LAYERS] = { 2.6, 3.2, 6.0, 4.2, 2.0, 4.6, 0.55, 2.2, 3.2, 1.8, 2.0, 2.4, 4.5, 3.2, 0.4, 2.6, 3.4, 3.4, 2.0, 1.6, 2.4, 0.8, 3.4, 2.2 }; // metres until it repeats
-            static const float LayerSoak[LAYERS] = { 0.8, 0.7, 0.7, 0.6, 0.9, 0.5, 0.9, 0.1, 1.0, 0.9, 0.3, 0.8, 0.8, 0.7, 0.9, 0.5, 0.6, 1.0, 0.2, 0.5, 0.2, 0.7, 0.6, 0.6 }; // how much darker it gets when wet
-            static const float LayerPool[LAYERS] = { 1.0, 0.6, 0.5, 0.0, 0.5, 0.0, 0.0, 0.3, 0.7, 0.0, 0.3, 0.0, 0.5, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.2, 0.0, 0.0, 0.3 }; // can a puddle lie on it
-            static const float LayerShine[LAYERS] = { 1.0, 0.8, 0.8, 0.35, 0.6, 0.55, 0.15, 1.0, 0.3, 0.4, 0.7, 0.2, 0.5, 1.0, 0.1, 0.8, 1.0, 0.8, 0.8, 0.45, 1.0, 0.5, 0.35, 0.6 }; // how much it shines when wet
+            static const float LayerSoak[LAYERS] = { 0.8, 0.7, 0.7, 0.6, 0.9, 0.5, 0.9, 0.1, 0.45, 0.9, 0.3, 0.8, 0.8, 0.7, 0.9, 0.5, 0.6, 1.0, 0.2, 0.5, 0.2, 0.7, 0.6, 0.6 }; // how much darker it gets when wet
+            static const float LayerPool[LAYERS] = { 1.0, 0.6, 0.5, 0.0, 0.5, 0.0, 0.0, 0.3, 0.25, 0.0, 0.3, 0.0, 0.5, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.2, 0.0, 0.0, 0.3 }; // can a puddle lie on it
+            static const float LayerShine[LAYERS] = { 1.0, 0.8, 0.8, 0.35, 0.6, 0.55, 0.15, 1.0, 0.12, 0.4, 0.7, 0.2, 0.5, 1.0, 0.1, 0.8, 1.0, 0.8, 0.8, 0.45, 1.0, 0.5, 0.35, 0.6 }; // how much it shines when wet
             static const float LayerMoss[LAYERS] = { 0.5, 1.0, 1.0, 0.3, 0.7, 0.9, 0.0, 0.0, 0.0, 1.0, 0.2, 0.8, 0.0, 0.7, 0.0, 0.9, 0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.9 }; // does moss grow on it
 
             struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 uv : TEXCOORD0; float3 rest : TEXCOORD1; float3 restNormal : TEXCOORD2; half4 color : COLOR; };
@@ -310,6 +312,17 @@ Shader "Rei/World"
                 warm *= _GlowTaken;
                 color += warm * min(1.0, 1.1 / max(max(warm.r, max(warm.g, warm.b)), 0.001)); // many small lights together never burn a hole into the picture
                 color += glitter * (shine * (0.25 + 1.75 * max(wet * LayerShine[layer], pool)) * _GlowTaken * open);
+                // ---- the golden beam of the goal lies in every wet street as a long line that points to the way out
+                half mirrors = shine * max(wet * LayerShine[layer], pool) * open * outside;
+                if (_ReiGold.w > 0.0 && mirrors > 0.02 && back.y > 0.0)
+                {
+                    float2 to = _ReiGold.xz - input.positionWS.xz, way = back.xz;
+                    float far = length(to), along = max(length(way), 0.001);
+                    float miss = abs(to.x * way.y - to.y * way.x) / along; // metres the mirrored look passes beside the beam
+                    float high = input.positionWS.y + back.y / along * far - _ReiGold.y; // and how high up the beam it arrives
+                    half hit = exp(-pow(miss / (far * 0.0028 + 0.7), 2.0)) * step(0.0, dot(to, way)) * smoothstep(0.0, 25.0, high) * smoothstep(_ReiGold.w, _ReiGold.w * 0.55, high);
+                    color += _ReiGoldColor.rgb * (hit * mirrors);
+                }
                 color = lerp(color, input.color.rgb * _GlowPower, input.color.a);
                 color += _Emission.rgb + albedo * _Lift;
                 color = lerp(color, _ReiMist.rgb, _ReiMist.a * _ReiInside * _Fog * smoothstep(_ReiMistHeight.y, _ReiMistHeight.x, input.positionWS.y)); // only in the mountain: the glow over the lake

@@ -36,11 +36,13 @@ Material:
     - _GlowPower: 1.25
     - _GlowTaken: 1
     - _Gone: 0
+    - _Lift: 0
     - _Mat: 18
     - _Moss: 0.5
     - _Painted: 0
     - _PatternSize: 2
     - _PatternStrength: 0
+    - _Rest: 0
     - _Scale: 1
     - _SeeThrough: 1
     - _Slabs: 0

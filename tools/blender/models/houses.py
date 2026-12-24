@@ -19,8 +19,83 @@ def on_wall(m, w, d, face, along, y, out=0.0):
     return m.push((-w / 2 - out, y, along), (0, 90, 0))
 
 
-def house(name, w, d, wall_h, ridge_z, color, windows, doors, chimneys=(), seed=1, roof="roof", extras=None, foot=3.0, patch=6):
-    """windows: (wall, metres along it, middle height, width, height). doors: (wall, along, bottom, open)."""
+def timber(m, w, d, wall_h, rise, ridge_z, blocked, wood="wood", low=1.05):
+    """A frame of old beams in front of the plaster: posts at the corners, a rail around the middle and one under the roof,
+    studs between them, and one brace in every wall that has room for it. No two beams are quite straight."""
+    t, out = 0.20, 0.035
+    for face, size in (("N", w), ("S", w), ("E", d), ("W", d)):
+        mid = low + (wall_h - low) * m.r(0.44, 0.5)
+        for sx in (-1, 1):
+            on_wall(m, w, d, face, sx * (size / 2 - t / 2 + 0.03), (low + wall_h) / 2).box((0, 0, -out), (t + 0.04, wall_h - low + 0.1, 0.16), wood, rot=(0, 0, m.r(-1.2, 1.2)), bevel=0.03, crooked=0.02, vary=0.10).pop()
+        for y, thick in ((low, t), (mid, t * 0.85), (wall_h - 0.12, t)):
+            x = -size / 2 + 0.1
+            while x < size / 2 - 0.15:
+                step = min(m.r(0.9, 1.6), size / 2 - 0.1 - x)
+                if not blocked(face, x + step / 2, y, -0.12) and step > 0.3:
+                    on_wall(m, w, d, face, x + step / 2, y).box((0, 0, -out), (step + 0.03, thick, 0.14), wood, rot=(0, 0, m.r(-0.8, 0.8)), bevel=0.03, crooked=0.015, vary=0.10).pop()
+                x += step
+        studs = max(1, round(size / 1.7))
+        braced = False
+        for i in range(1, studs):
+            x = -size / 2 + i * size / studs + m.r(-0.12, 0.12)
+            for y0, y1 in ((low, mid), (mid, wall_h - 0.12)):
+                y = (y0 + y1) / 2
+                if blocked(face, x, y, 0.0):
+                    continue
+                on_wall(m, w, d, face, x, y).box((0, 0, -out), (t * 0.8, y1 - y0, 0.13), wood, rot=(0, 0, m.r(-2, 2)), bevel=0.03, crooked=0.015, vary=0.10).pop()
+                # a brace leans against a stud where nothing is in its way: the house was pushed straight again
+                bx = x + (size / studs) * 0.5
+                if not braced and y0 == mid and not blocked(face, bx, y, 0.1) and abs(bx) < size / 2 - 0.5:
+                    on_wall(m, w, d, face, bx, y).box((0, 0, -out + 0.01), (t * 0.7, (y1 - y0) * 1.25, 0.12), wood, rot=(0, 0, m.r(32, 40) * (1 if i % 2 else -1)), bevel=0.03, crooked=0.015, vary=0.10).pop()
+                    braced = True
+        if (face in "NS") == ridge_z:
+            # the gable: a king post and two struts under the roof
+            if not blocked(face, 0, wall_h + rise * 0.45, 0.0):
+                on_wall(m, w, d, face, 0, wall_h + rise * 0.45).box((0, 0, -out), (t * 0.85, rise * 0.86, 0.13), wood, bevel=0.03, crooked=0.02, vary=0.10).pop()
+            for sx in (-1, 1):
+                if not blocked(face, sx * size * 0.2, wall_h + rise * 0.3, 0.0):
+                    on_wall(m, w, d, face, sx * size * 0.2, wall_h + rise * 0.30).box((0, 0, -out), (t * 0.7, rise * 0.62, 0.12), wood, rot=(0, 0, sx * -28), bevel=0.03, crooked=0.02, vary=0.10).pop()
+
+
+def lantern(m, g, w, d, face, along, y, brass="brass"):
+    """A small lantern on an iron arm beside the door. Its glass belongs to the lights of the house: it goes out with them."""
+    for q in (m, g):
+        on_wall(q, w, d, face, along, y, 0.02)
+    m.box((0, 0.30, -0.26), (0.06, 0.06, 0.52), "metal", bevel=0.015, crooked=0.005, mat="metal")
+    m.box((0, 0.16, -0.10), (0.05, 0.30, 0.05), "metal", rot=(38, 0, 0), bevel=0.012, crooked=0.005, mat="metal")
+    m.log((0, 0.30, -0.46), (0, 0.16, -0.46), 0.012, "metal", sides=4, bevel=0, mat="metal")
+    m.lathe((0, -0.20, -0.46), [(0.07, 0), (0.11, 0.03), (0.105, 0.07)], brass, sides=6, mat="metal")
+    m.lathe((0, 0.10, -0.46), [(0.13, 0), (0.07, 0.07), (0.02, 0.10), (0.03, 0.14), (0, 0.15)], brass, sides=6, mat="metal")
+    for k in range(4):
+        a = k * math.pi / 2 + math.pi / 4
+        m.box((math.cos(a) * 0.095, -0.03, -0.46 + math.sin(a) * 0.095), (0.022, 0.24, 0.022), brass, bevel=0.005, crooked=0, mat="metal")
+    g.lathe((0, -0.13, -0.46), [(0.085, 0), (0.092, 0.11), (0.085, 0.22)], "#ffb445", sides=6, glow=1.0, vary=0)
+    m.pop(), g.pop()
+
+
+def mends(m, w, d, wall_h, count, blocked, colors=("wood2", "#8a7a5a", "#6a5a4a", "teal", "plum")):
+    """Odd planks nailed over what broke: none fits the wall, every one has another color. The world is mended like the rabbit."""
+    for i in range(count):
+        face = "NSEW"[(i * 3 + m.rnd.randrange(4)) % 4]
+        size = w if face in "NS" else d
+        a, y = m.r(-size / 2 + 0.8, size / 2 - 0.8), m.r(1.3, wall_h - 0.5)
+        if blocked(face, a, y, 0.15):
+            continue
+        on_wall(m, w, d, face, a, y)
+        tilt = m.r(-24, 24)
+        for k in range(m.rnd.randrange(2, 4)):
+            long = m.r(0.55, 1.0)
+            m.box((m.r(-0.06, 0.06), (k - 1) * 0.19, -0.075 - 0.01 * k), (long, 0.16, 0.05), colors[(i + k) % len(colors)], rot=(0, 0, tilt + m.r(-7, 7)), bevel=0.015, crooked=0.01, vary=0.12, mat="wood" if k % 2 else "paint")
+            for sx in (-1, 1):
+                m.ball((sx * (long / 2 - 0.07), (k - 1) * 0.19, -0.11), (0.018, 0.018, 0.012), "brass", detail=1, vary=0, mat="metal")
+        m.pop()
+
+
+def house(name, w, d, wall_h, ridge_z, color, windows, doors, chimneys=(), seed=1, roof="roof", extras=None, foot=3.0, patch=6,
+          wall_mat=None, roof_mat="slab", frame=True, trim="plum", lamp=True, mended=3, chimney="stone", lattice=False):
+    """windows: (wall, metres along it, middle height, width, height). doors: (wall, along, bottom, open).
+    Every house is its own: color and material of its wall and roof, a timber frame or none, the color of its window frames,
+    how often it was mended. No two are alike."""
     m, g = Model(name, seed), Model(name + "_glass", seed)
     span, length = (w, d) if ridge_z else (d, w)
     rise = span / 2 * TAN
@@ -31,7 +106,7 @@ def house(name, w, d, wall_h, ridge_z, color, windows, doors, chimneys=(), seed=
     verts = [at(a + m.r(-0.03, 0.03), y, -length / 2) for a, y in sec] + [at(a + m.r(-0.03, 0.03), y, length / 2) for a, y in sec]
     # brighter near the top, a little dirt where it meets the ground
     clay = lambda p, n: mix(color, "#67757d", max(0.0, 0.45 - 0.5 * max(0, p.y))) if p.y < 0.9 else None
-    m.add(verts, [(0, 1, 2, 3, 4), (9, 8, 7, 6, 5), (0, 5, 6, 1), (1, 6, 7, 2), (2, 7, 8, 3), (3, 8, 9, 4), (4, 9, 5, 0)], color, bevel=0.09, segments=2, vary=0.03, tone=clay)
+    m.add(verts, [(0, 1, 2, 3, 4), (9, 8, 7, 6, 5), (0, 5, 6, 1), (1, 6, 7, 2), (2, 7, 8, 3), (3, 8, 9, 4), (4, 9, 5, 0)], color, bevel=0.09, segments=2, vary=0.03, tone=clay, mat=wall_mat or "plaster")
     # ---- foundation stones: big ones at the corners, a few between
     for sx in (-1, 1):
         for sz in (-1, 1):
@@ -59,18 +134,21 @@ def house(name, w, d, wall_h, ridge_z, color, windows, doors, chimneys=(), seed=
                 if m.rnd.random() < 0.6:
                     m.box((m.r(-0.25, 0.25), -0.32, 0), (m.r(0.35, 0.5), 0.25, 0.10), "stone", rot=(0, 0, m.r(-5, 5)), bevel=0.04, crooked=0.02)
                 m.pop()
-    # ---- roof: thick boards in rows, it hangs down in the middle and bends up at its ends
+    if frame:
+        timber(m, w, d, wall_h, rise, ridge_z, blocked)
+    mends(m, w, d, wall_h, mended, blocked)
+    # ---- roof: thick tiles in rows, every one a little different. It hangs down in the middle and bends up at its ends
     run = span / 2 + EAVE
     half = length / 2 + GABLE
-    rows = max(4, round(run / COS / 0.95))
+    rows = max(6, round(run / COS / 0.62))
     top = SLAB / COS + 0.02
     for s in (-1, 1):
         for i in range(rows):
             u0, u1 = i / rows, (i + 1) / rows + 0.05
-            boards = max(3, round(length / 1.7)) + (i % 2)
+            boards = max(5, round(length / 0.72)) + (i % 2)
             cuts = [0.0]
             for _ in range(boards):
-                cuts.append(cuts[-1] + m.r(0.75, 1.3))
+                cuts.append(cuts[-1] + m.r(0.55, 0.9))
             cuts = [-half + 2 * half * c / cuts[-1] for c in cuts]
             for l0, l1 in zip(cuts, cuts[1:]):
                 def pt(u, l, lift):
@@ -84,7 +162,10 @@ def house(name, w, d, wall_h, ridge_z, color, windows, doors, chimneys=(), seed=
                 k = m.r(-0.02, 0.09)
                 v = [pt(u0, g0, lift - low), pt(u1 + k / run, g0, lift + over - low), pt(u1 + k / run, g1, lift + over - low), pt(u0, g1, lift - low),
                      pt(u0, g0, lift - 0.03), pt(u1 + k / run, g0, lift + 0.09), pt(u1 + k / run, g1, lift + 0.09), pt(u0, g1, lift - 0.03)]
-                m.add(v, [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], roof, bevel=0.035, vary=0.11, light=0.20)
+                if m.rnd.random() < 0.035 and 0 < i < rows - 1:
+                    continue  # a tile is gone. Under it you see the dark boards
+                tile = roof if m.rnd.random() > 0.08 else ("moss" if m.rnd.random() < 0.5 else "wood2")  # some were replaced by what was at hand
+                m.add(v, [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], tile, bevel=0.03, vary=0.13, light=0.12, mat=roof_mat if tile == roof else "wood")
         # the underside, so nobody looks into the roof
         a = [at(s * run * u, wall_h + rise - run * u * TAN + top - 0.12 + (0.14 * max(0, u - 0.62) / 0.38), l) for u in (0, 1) for l in (-half + 0.08, half - 0.08)]
         b = [(p[0], p[1] - 0.12, p[2]) for p in a]
@@ -98,14 +179,14 @@ def house(name, w, d, wall_h, ridge_z, color, windows, doors, chimneys=(), seed=
                     return at(s * run * u, wall_h + rise - run * u * TAN + kick + dy, e * (half + dl))
                 u0, u1 = i / n * 1.02, (i + 1) / n * 1.02
                 v = [edge(u0, top - 0.46, -0.10), edge(u1, top - 0.44, -0.10), edge(u1, top - 0.44, 0.12), edge(u0, top - 0.46, 0.12), edge(u0, top + 0.10, -0.10), edge(u1, top + 0.10, -0.10), edge(u1, top + 0.10, 0.12), edge(u0, top + 0.10, 0.12)]
-                m.add(v, [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], "roof2", bevel=0.03, vary=0.03)
+                m.add(v, [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], mix(roof, "wood", 0.6), bevel=0.03, vary=0.05, mat="wood")
     ridge = wall_h + rise + top
     n = max(3, round(length / 1.3))
     for i in range(n):
         l = -half + (i + 0.5) * 2 * half / n
         sag = -0.13 * math.cos(l / half * math.pi / 2) * 0.55
         size = (0.66, 0.24, 2 * half / n + 0.06) if ridge_z else (2 * half / n + 0.06, 0.24, 0.66)
-        m.box(at(0, ridge + sag + 0.02, l), size, "roof2", rot=(m.r(-2, 2), m.r(-2, 2), m.r(-2, 2)), bevel=0.07, crooked=0.03, vary=0.08)
+        m.box(at(0, ridge + sag + 0.02, l), size, mix(roof, "wood", 0.35), rot=(m.r(-2, 2), m.r(-2, 2), m.r(-2, 2)), bevel=0.07, crooked=0.03, vary=0.08, mat=roof_mat)
     # ---- beams under the eaves: the heavy brackets of the key picture
     for s in (-1, 1):
         count = max(2, round(length / 2.6))
@@ -129,12 +210,18 @@ def house(name, w, d, wall_h, ridge_z, color, windows, doors, chimneys=(), seed=
         t = 0.19
         tilt = m.r(-1.5, 1.5)
         m.push((0, 0, 0), (0, 0, tilt))
-        m.box((-ww / 2 - t / 2, 0, -0.06), (t, hh + 0.1, 0.24), "plum", bevel=0.045, crooked=0.012)
-        m.box((ww / 2 + t / 2, 0, -0.06), (t, hh + 0.1, 0.24), "plum", bevel=0.045, crooked=0.012)
-        m.box((0, hh / 2 + t / 2, -0.07), (ww + 2 * t + 0.10, t + 0.02, 0.28), "plum", bevel=0.045, crooked=0.012)
-        m.box((0, -hh / 2 - t / 2, -0.10), (ww + 2 * t + 0.16, t, 0.36), "plum", bevel=0.045, crooked=0.012)
-        m.box((0, 0, -0.07), (0.10, hh, 0.10), "plum", bevel=0.02, crooked=0)
-        m.box((0, 0.02, -0.07), (ww, 0.10, 0.10), "plum", bevel=0.02, crooked=0)
+        m.box((-ww / 2 - t / 2, 0, -0.06), (t, hh + 0.1, 0.24), trim, bevel=0.045, crooked=0.012, mat="paint")
+        m.box((ww / 2 + t / 2, 0, -0.06), (t, hh + 0.1, 0.24), trim, bevel=0.045, crooked=0.012, mat="paint")
+        m.box((0, hh / 2 + t / 2, -0.07), (ww + 2 * t + 0.10, t + 0.02, 0.28), trim, bevel=0.045, crooked=0.012, mat="paint")
+        m.box((0, -hh / 2 - t / 2, -0.10), (ww + 2 * t + 0.16, t, 0.36), trim, bevel=0.045, crooked=0.012, mat="paint")
+        if lattice:
+            # small panes in lead, set on their corners
+            for k in range(-3, 4):
+                for lean in (-1, 1):
+                    m.box((k * ww / 5, 0, -0.07), (0.035, (hh + ww) * 0.75, 0.035), "metal", rot=(0, 0, lean * 40), bevel=0, crooked=0, mat="metal")
+        else:
+            m.box((0, 0, -0.07), (0.10, hh, 0.10), trim, bevel=0.02, crooked=0, mat="paint")
+            m.box((0, 0.02, -0.07), (ww, 0.10, 0.10), trim, bevel=0.02, crooked=0, mat="paint")
         m.box((0, 0, 0.0), (ww + 0.1, hh + 0.1, 0.04), "shadow", bevel=0, crooked=0)
         if i == seed % max(1, len(windows)):
             m.box((0, -hh / 2 - 0.36, -0.27), (ww + 0.1, 0.26, 0.32), "wood2", bevel=0.04)
@@ -191,11 +278,16 @@ def house(name, w, d, wall_h, ridge_z, color, windows, doors, chimneys=(), seed=
         while y < top_y - 0.05:
             h = min(m.r(0.55, 0.8), top_y - y)
             wide = 1.24 - 0.20 * (y - wall_h) / (top_y - wall_h)
-            m.box((cx + m.r(-0.03, 0.03), y + h / 2, cz + m.r(-0.03, 0.03)), (wide, h - 0.02, wide), "stone", rot=(0, m.r(-5, 5), 0), bevel=0.07, crooked=0.03, vary=0.08)
+            m.box((cx + m.r(-0.03, 0.03), y + h / 2, cz + m.r(-0.03, 0.03)), (wide, h - 0.02, wide), chimney, rot=(0, m.r(-5, 5), m.r(-1.5, 1.5)), bevel=0.07, crooked=0.03, vary=0.08)
+            if i % 2 == 1:  # a brass staple holds two stones together
+                m.box((cx, y + 0.02, cz - wide / 2 - 0.02), (0.34, 0.08, 0.05), "brass", rot=(0, 0, m.r(-8, 8)), bevel=0.015, crooked=0, mat="metal")
             y += h
             i += 1
         m.box((cx, top_y + 0.13, cz), (1.52, 0.30, 1.52), "stone2", rot=(0, m.r(-4, 4), m.r(-2, 2)), bevel=0.08, crooked=0.03)
         m.box((cx, top_y + 0.29, cz), (0.72, 0.06, 0.72), "shadow", bevel=0, crooked=0)
+    if lamp and doors:
+        face, a, b, _ = doors[0]
+        lantern(m, g, w, d, face, a + (1.25 if a < 0.3 else -1.25), b + 2.15)
     if extras:
         extras(m, g, w, d, wall_h, rise)
     m.split(1.9)
@@ -215,15 +307,16 @@ def W(face, along, y=2.4, w=1.1, h=1.3):
     return (face, along, y, w, h)
 
 
-spec("Hut", 4, 4, 2.7, False, "wall2", [W("N", -0.9, 1.6, 0.9, 0.9)], [("N", 0.9, 0.0, True)], seed=2, roof="roof2", patch=3)
-spec("House_1", 7, 8, 4.4, True, "wall", [W("N", 0.9, 2.7), W("E", -2.2, 2.5), W("E", 2.0, 2.0), W("S", -1.3, 2.6)], [("E", 0.0, 0.0, False)], [(-1.8, 1.6)], seed=5)
-spec("House_2", 6, 6, 3.9, False, "wall2", [W("N", -1.3, 2.7), W("N", 1.4, 2.7), W("W", 0.9, 2.2), W("S", 1.0, 2.3)], [("W", -1.2, 0.2, False)], [(1.7, -1.5)], seed=9, roof="roof2")
-spec("House_3", 5, 5.5, 6.6, False, "wall", [W("N", 0, 5.0), W("E", -1.0, 5.0), W("E", 1.2, 2.4), W("S", -0.5, 4.7)], [("E", -1.0, 0.2, False)], [(1.4, 1.2)], seed=13, patch=9)
-spec("House_4", 7.5, 5.5, 3.2, False, "wall", [W("W", 0, 2.0), W("N", -1.8, 2.0), W("N", 1.6, 2.0), W("S", 1.5, 1.9)], [("N", 0.0, 0.0, False)], [(2.4, 1.2)], seed=17, roof="roof2")
-spec("House_5", 7, 9, 4.8, True, "wall2", [W("N", 0.6, 3.0), W("E", 1.8, 2.6, 0.9, 1.1), W("E", -2.4, 2.4), W("S", 1.2, 2.8)], [("E", -0.3, 0.0, False)], [(-1.8, -1.2)], seed=21, patch=9)
-spec("House_6", 6.5, 6, 4.2, True, "wall", [W("N", 0.3, 2.9), W("W", -1.4, 2.6), W("W", 1.4, 2.0), W("S", -0.8, 2.4)], [("N", -1.7, 0.0, False)], [(1.5, 1.3)], seed=25, roof="roof2")
-spec("House_7", 6, 7, 4.4, True, "wall", [W("N", 1.2, 3.2), W("E", 0.9, 2.4), W("S", 1.2, 1.8)], [("E", -1.4, 0.0, False)], [(-1.7, 1.4)], seed=29)
-spec("House_8", 5.5, 5, 3.0, True, "wall2", [W("N", -1.2, 1.9), W("W", -0.9, 1.9), W("E", 0, 1.9), W("S", 0.9, 1.8)], [("N", 1.1, 0.0, False)], [(1.2, -1.0)], seed=33, roof="roof2", patch=3)
+# No two alike: every house has its own wall, roof, frame and trim. Sizes, windows and doors are the ones of tools/world/Village.cs and must stay.
+spec("Hut", 4, 4, 2.7, False, "#8c8f86", [W("N", -0.9, 1.6, 0.9, 0.9)], [("N", 0.9, 0.0, True)], seed=2, roof="#5a4a3a", roof_mat="wood", patch=3, wall_mat="wood", frame=False, trim="wood", lamp=False, mended=5)
+spec("House_1", 7, 8, 4.4, True, "#c9b07c", [W("N", 0.9, 2.7), W("E", -2.2, 2.5), W("E", 2.0, 2.0), W("S", -1.3, 2.6)], [("E", 0.0, 0.0, False)], [(-1.8, 1.6)], seed=5, roof="roof", trim="#7a2d3a", lattice=True, mended=2)
+spec("House_2", 6, 6, 3.9, False, "#4f8580", [W("N", -1.3, 2.7), W("N", 1.4, 2.7), W("W", 0.9, 2.2), W("S", 1.0, 2.3)], [("W", -1.2, 0.2, False)], [(1.7, -1.5)], seed=9, roof="#7a3a30", wall_mat="plaster2", trim="#d9c9a3", chimney="brick", mended=4)
+spec("House_3", 5, 5.5, 6.6, False, "#b9a98c", [W("N", 0, 5.0), W("E", -1.0, 5.0), W("E", 1.2, 2.4), W("S", -0.5, 4.7)], [("E", -1.0, 0.2, False)], [(1.4, 1.2)], seed=13, patch=9, roof="slate", roof_mat="slates", trim="#3d5364", lattice=True, mended=3)
+spec("House_4", 7.5, 5.5, 3.2, False, "#8a8f8a", [W("W", 0, 2.0), W("N", -1.8, 2.0), W("N", 1.6, 2.0), W("S", 1.5, 1.9)], [("N", 0.0, 0.0, False)], [(2.4, 1.2)], seed=17, roof="#6a5a34", roof_mat="thatch", wall_mat="stone", frame=False, trim="wood2", mended=2)
+spec("House_5", 7, 9, 4.8, True, "#b5805c", [W("N", 0.6, 3.0), W("E", 1.8, 2.6, 0.9, 1.1), W("E", -2.4, 2.4), W("S", 1.2, 2.8)], [("E", -0.3, 0.0, False)], [(-1.8, -1.2)], seed=21, patch=9, roof="#4a5a64", roof_mat="slates", wall_mat="plaster2", trim="#2f6e6a", chimney="brick", mended=5)
+spec("House_6", 6.5, 6, 4.2, True, "#d6cba8", [W("N", 0.3, 2.9), W("W", -1.4, 2.6), W("W", 1.4, 2.0), W("S", -0.8, 2.4)], [("N", -1.7, 0.0, False)], [(1.5, 1.3)], seed=25, roof="#8f3b30", trim="#5a4030", lattice=True, mended=3)
+spec("House_7", 6, 7, 4.4, True, "#8c4a38", [W("N", 1.2, 3.2), W("E", 0.9, 2.4), W("S", 1.2, 1.8)], [("E", -1.4, 0.0, False)], [(-1.7, 1.4)], seed=29, roof="#3d4a52", roof_mat="slates", wall_mat="brick", frame=False, trim="#d9c9a3", mended=4)
+spec("House_8", 5.5, 5, 3.0, True, "#7f9a78", [W("N", -1.2, 1.9), W("W", -0.9, 1.9), W("E", 0, 1.9), W("S", 0.9, 1.8)], [("N", 1.1, 0.0, False)], [(1.2, -1.0)], seed=33, roof="#7a4a2e", patch=3, wall_mat="plaster", trim="#7a2d3a", mended=6)
 
 
 def maker(name):

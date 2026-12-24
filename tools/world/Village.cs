@@ -55,6 +55,25 @@ public static partial class Map
     // ---------------------------------------------------------------- the village
     static Transform trees, treesArt;
 
+    // Warm lanterns lead the way: between them it is dark. A lantern is only a small light (Glow). It never throws a shadow and never shows you to the giant.
+    // x, z, the way its arm points, which of the three posts.
+    static readonly (float x, float z, float yaw, char kind)[] lanternPosts =
+    {
+        (-3.6f, 9.5f, 0f, 'a'), (3.7f, 20f, 180f, 'b'), (-3.7f, 31f, 0f, 'c'), (3.4f, 42.5f, 180f, 'a'),
+        (-9.5f, 50f, 20f, 'b'), (6.5f, 57f, 200f, 'c'), (-7.5f, 64.5f, 0f, 'a'), (1.5f, 86f, 150f, 'b'), (-8.5f, 97f, 30f, 'c'), (-15f, 101f, 60f, 'a'),
+    };
+
+    static void Lanterns()
+    {
+        var group = T("Lanterns", art);
+        foreach (var (x, z, yaw, kind) in lanternPosts)
+        {
+            float y = Height(x, z, 80f); if (float.IsNaN(y)) continue;
+            var post = Put("Lantern_Post_" + kind, group, new Vector3(x, y, z), yaw); post.name = $"Lantern at {x:0}, {z:0}";
+            var lamp = T("Glow", post); lamp.localPosition = new Vector3(0.62f, 2.55f, 0f); var glow = lamp.gameObject.AddComponent<Glow>(); glow.color = Hex("#ffb445") * 1.7f; glow.reach = 8.5f;
+        }
+    }
+
     public static string Build()
     {
         var scene = EditorSceneManager.GetActiveScene();
@@ -67,7 +86,7 @@ public static partial class Map
         lights = T("Village lights", world); lights.SetSiblingIndex(1);
         trees = T("Forest", blocks); treesArt = T("Forest", art);
 
-        GroundAndCliffs(); Paths(); StartGate(); UpperVillage(); Market(); Bridge(); LowerVillage(); Graveyard(); CableCar(); Forest(); ZonesAndLight();
+        GroundAndCliffs(); Paths(); StartGate(); UpperVillage(); Market(); Bridge(); LowerVillage(); Graveyard(); CableCar(); Forest(); Lanterns(); ZonesAndLight();
 
         var hero = UnityEngine.Object.FindAnyObjectByType<HeroMove>();
         if (hero) { hero.transform.position = Start; hero.canGlide = false; EditorUtility.SetDirty(hero); }

@@ -31,6 +31,8 @@ public static partial class Map
         P Get<P>() where P : VolumeComponent { if (!profile.TryGet<P>(out var c)) { c = profile.Add<P>(true); AssetDatabase.AddObjectToAsset(c, profile); } c.active = true; EditorUtility.SetDirty(c); return c; }
         var bloom = Get<UnityEngine.Rendering.Universal.Bloom>(); bloom.threshold.Override(1.0f); bloom.intensity.Override(0.9f); bloom.scatter.Override(0.72f); bloom.clamp.Override(8f); bloom.highQualityFiltering.Override(false); bloom.downscale.Override(UnityEngine.Rendering.Universal.BloomDownscaleMode.Quarter); bloom.maxIterations.Override(5);
         var edge = Get<UnityEngine.Rendering.Universal.Vignette>(); edge.color.Override(Hex("#02090d")); edge.intensity.Override(0.3f); edge.smoothness.Override(0.5f);
+        // The colors of the night are deep, not grey.
+        var grade = Get<UnityEngine.Rendering.Universal.ColorAdjustments>(); grade.postExposure.Override(0.35f); grade.contrast.Override(10f); grade.saturation.Override(22f);
         // Lamps and wet glitter are far brighter than the night. The curve brings them back into the picture without washing out the colors.
         Get<UnityEngine.Rendering.Universal.Tonemapping>().mode.Override(UnityEngine.Rendering.Universal.TonemappingMode.Neutral);
         EditorUtility.SetDirty(profile);

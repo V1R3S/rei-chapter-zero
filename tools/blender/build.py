@@ -31,7 +31,14 @@ def rigged(model):
     for ob in [ob for ob in obs if not ob.data.vertices]:  # the part every model begins with, if nothing was put into it
         obs.remove(ob)
         bpy.data.objects.remove(ob)
-    V = kit.V
+    # With bones Unity turns the file itself (ModelImport.cs), and that comes out half a turn away from what kit.V was made for.
+    # So a toy is turned around here: in Unity it then stands exactly as its numbers say, looking along +z, its left at -x. Checked in the running game.
+    for ob in obs:
+        ob.location.x, ob.location.y = -ob.location.x, -ob.location.y
+        for v in ob.data.vertices:
+            v.co.x, v.co.y = -v.co.x, -v.co.y
+        ob.data.update()
+    V = lambda p: Vector((p[0], p[2], p[1]))
     place = {name: (V(head), V(tail)) for name, parent, head, tail in spec["bones"]}
     for ob in obs:
         how = spec["bind"][ob.name]
