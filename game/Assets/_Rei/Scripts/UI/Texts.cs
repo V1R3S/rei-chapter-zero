@@ -21,6 +21,11 @@ namespace Rei
             aiUse = { "The idea, the story and every decision are ours. The code, the shaders and the programs that build our own models were written with Claude (Anthropic). The logo and the concept pictures were made with ChatGPT. No Tripo model is in the game yet.",
                 "الفكرة والقصة وكل القرارات لنا. الشيفرة والمظللات والبرامج التي تبني نماذجنا كُتبت بمساعدة Claude (Anthropic). الشعار وصور التصوّر صُنعت بواسطة ChatGPT. لا يوجد نموذج من Tripo في اللعبة بعد.",
                 "创意、故事和所有决定都出自我们。代码、着色器和生成自制模型的程序由 Claude (Anthropic) 协助编写。标志和概念图由 ChatGPT 制作。游戏中还没有 Tripo 模型。" },
+            creditsShort = { "Idea, story and every decision: Team Rei. Code and model programs were written with Claude, the logo and concept pictures with ChatGPT.", "الفكرة والقصة وكل قرار: فريق Rei. كُتب الكود وبرامج النماذج مع Claude، والشعار وصور الأفكار مع ChatGPT.", "创意、故事和每个决定：Team Rei。代码和模型程序用 Claude 编写，标志和概念图用 ChatGPT 制作。" },
+            modelsBy = { "3D models, CC BY 4.0, changed by us: ", "نماذج ثلاثية الأبعاد، CC BY 4.0، عدّلناها: ", "3D 模型，CC BY 4.0，经我们修改：" },
+            restShort = { "Textures: Poly Haven. Sounds: freesound.org. Both CC0.", "الخامات: Poly Haven. الأصوات: freesound.org. كلاهما CC0.", "贴图：Poly Haven。声音：freesound.org。均为 CC0。" },
+            moreAt = { "For everything in full, visit the GitHub repo, the itch.io page or the official page:", "لكل التفاصيل زر مستودع GitHub أو صفحة itch.io أو الصفحة الرسمية:", "完整内容请见 GitHub 仓库、itch.io 页面或官方页面：" },
+            comingSoon = { "Chapter Zero. More is coming.", "الفصل صفر. القادم أكثر.", "第零章。更多内容即将到来。" },
             othersHead = { "Models by other makers", "نماذج من صنّاع آخرين", "其他作者的模型" },
             othersUse = { "Used under CC BY 4.0 and changed by Team Rei: size, fewer triangles, smaller pictures, new colors.", "مستخدمة بموجب CC BY 4.0 وعدّلها فريق Rei: الحجم، مثلثات أقل، صور أصغر، ألوان جديدة.", "依据 CC BY 4.0 使用，并由 Team Rei 修改：尺寸、更少的三角形、更小的贴图、新的颜色。" },
             restHead = { "Textures, sounds, letters", "الخامات والأصوات والخطوط", "贴图、声音、字体" },
@@ -78,6 +83,11 @@ namespace Rei
         public static string AiHead => In(aiHead);
         public static string AiUse => In(aiUse);
         public static string OthersHead => In(othersHead);
+        public static string CreditsShort => In(creditsShort);
+        public static string ModelsBy => In(modelsBy);
+        public static string RestShort => In(restShort);
+        public static string MoreAt => In(moreAt);
+        public static string ComingSoon => In(comingSoon);
         public static string OthersUse => In(othersUse);
         public static string RestHead => In(restHead);
         public static string RestUse => In(restUse);

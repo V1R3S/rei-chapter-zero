@@ -50,6 +50,9 @@ namespace Rei
         public event Action<State> Changed;
         public event Action<bool> PausedChanged;
         public event Action BusWokeUp, GlideGiven;
+        /// <summary>True while the short moment runs in which the rabbit turns around and sees what follows it.</summary>
+        public event Action<bool> Noticing;
+        bool hasNoticed;
 
         InputAction pause;
         bool hadMouse, isFalling, hasSeenLostNight;
@@ -137,9 +140,34 @@ namespace Rei
             UnityEngine.SceneManagement.SceneManager.LoadScene(gameObject.scene.name);
         }
 
+        const float NoticeAt = 13f; // metres behind you when you turn around
+
+        // The rabbit stops, the view turns to what stands behind it, holds, and turns back. Nothing can catch it meanwhile.
+        IEnumerator Notice()
+        {
+            hasNoticed = true;
+            Noticing?.Invoke(true);
+            hero.enabled = look.enabled = false;
+            giantsLight.IsHeld = true;
+            bool wasHarmless = follower.IsHarmless;
+            follower.IsHarmless = true;
+            Vector3 to = follower.transform.position - hero.transform.position;
+            float from = hero.ViewAngle, back = Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg;
+            for (float t = 0f; t < 0.45f; t += Time.deltaTime) { look.Face(Mathf.LerpAngle(from, back, Mathf.SmoothStep(0f, 1f, t / 0.45f))); yield return null; }
+            look.Face(back);
+            yield return new WaitForSeconds(1.1f);
+            for (float t = 0f; t < 0.4f; t += Time.deltaTime) { look.Face(Mathf.LerpAngle(back, from, Mathf.SmoothStep(0f, 1f, t / 0.4f))); yield return null; }
+            look.Face(from);
+            follower.IsHarmless = wasHarmless;
+            giantsLight.IsHeld = false;
+            Hands(true);
+            Noticing?.Invoke(false);
+        }
+
         /// <summary>From the start of the village, with all lights and without the opening.</summary>
         public void StartAgain()
         {
+            hasNoticed = false;
             run.StartGame();
             StartAt(places[0]);
         }
@@ -148,6 +176,8 @@ namespace Rei
         public void StartAt(Place place)
         {
             StopAllCoroutines();
+            Noticing?.Invoke(false);
+            giantsLight.IsHeld = false;
             isFalling = false;
             SetPaused(false);
             Cursor.lockState = CursorLockMode.Locked; // the end screen had set it free
@@ -350,6 +380,9 @@ namespace Rei
             bool hasMouse = Cursor.lockState == CursorLockMode.Locked;
             // Esc gives the mouse back, and in a browser that is all we notice of it.
             if (!IsPaused && (pause.WasPressedThisFrame() || hadMouse && !hasMouse)) SetPaused(true);
+            // The first time something follows you, the game shows it once: two seconds, no card (Khaled: remove the "Look behind you" card).
+            if (!hasNoticed && !IsPaused && Now == State.Playing && Here && Here.hasFollower && follower.Mind.IsNew && follower.Mind.State == FollowerState.Walks
+                && hero.IsGrounded && follower.Mind.Behind < NoticeAt) StartCoroutine(Notice());
             else if (IsPaused && pause.WasPressedThisFrame()) SetPaused(false);
             hadMouse = hasMouse;
         }

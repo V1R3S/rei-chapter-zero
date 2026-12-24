@@ -12,7 +12,7 @@ public static partial class Map
             MakeMat(name, "#ffffff", L.Plain, 1f, 1f, true, null, 0f, wind); var m = Load<Material>("Art/Materials/" + name + ".mat"); m.SetFloat("_Painted", 1f); EditorUtility.SetDirty(m);
         }
         // High grass is not cut open: the hero shines through it
-        MakeMat("Paint_Grass", "#ffffff", L.Plain, 1f, 1f, true, null, 0f, 0.16f); var grass = Load<Material>("Art/Materials/Paint_Grass.mat"); grass.SetFloat("_Painted", 1f); grass.SetFloat("_SeeThrough", 0.5f); EditorUtility.SetDirty(grass);
+        MakeMat("Paint_Grass", "#ffffff", L.Plain, 1f, 1f, true, null, 0f, 0.16f); var grass = Load<Material>("Art/Materials/Paint_Grass.mat"); grass.SetFloat("_Painted", 1f); grass.SetFloat("_Stamp", 4f) /* tall grass counts as "you see the rabbit here": inside it the rabbit is hidden by blades, not turned into a pale ghost (Khaled) */; grass.SetFloat("_SeeThrough", 0.5f); EditorUtility.SetDirty(grass);
         // Trees that stand alone go away as a whole (WholeFade.cs)
         MakeMat("Paint_Whole", "#ffffff", L.Plain, 1f, 1f, true, null, 0f, 0f); var alone = Load<Material>("Art/Materials/Paint_Whole.mat"); alone.SetFloat("_Painted", 1f); alone.SetFloat("_SeeThrough", 0.5f); alone.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha); alone.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha); alone.renderQueue = 3000; /* it fades softly as a whole, without dots */ EditorUtility.SetDirty(alone);
         // What must never be cut open, also not between the camera and the hero

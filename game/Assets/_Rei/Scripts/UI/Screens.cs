@@ -35,6 +35,7 @@ namespace Rei
             Build();
 
             flow.Changed += Show;
+            flow.Noticing += Notice;
             flow.PausedChanged += ShowPause;
             lostNight.LastWindowDied += ShowNight;
             Texts.Changed += Build;
@@ -55,6 +56,7 @@ namespace Rei
             film = Add(all, new VisualElement { pickingMode = PickingMode.Ignore }, "film");
             Add(film, new VisualElement { pickingMode = PickingMode.Ignore }, "bar");
             Add(film, new VisualElement { pickingMode = PickingMode.Ignore }, "bar").AddToClassList("bar--low");
+            said = Add(film, new Label("") { pickingMode = PickingMode.Ignore }, "film-line"); // the one sentence of the ending, where it matters: in the bus
             skip = Add(film, new Label(Texts.Skip) { pickingMode = PickingMode.Ignore }, "skip");
             skipFill = Add(skip, new VisualElement { pickingMode = PickingMode.Ignore }, "skip-fill");
             title = Screen(all, "title");
@@ -95,14 +97,14 @@ namespace Rei
 
             end = Screen(all, "end");
             VisualElement card = Add(end, new VisualElement(), "card");
+            // Simple (Khaled): how fast you were, stars for it, and again. No count of lights. The sentence about the seats is said in the bus.
             windows = Add(card, new VisualElement(), "windows");
-            for (int i = 0; i < RunState.AllLights; i++) Add(windows, new VisualElement(), "lamp");
-            saved = Text(card, "", "saved");
-            seats = Text(card, "", "seats");
-            time = Text(card, "", "time");
+            for (int i = 0; i < Result.Stars(0f); i++) Add(windows, new Star(), "star");
+            time = Text(card, "", "saved");
             best = Text(card, "", "best");
             again = Press(card, Texts.PlayAgain, flow.StartAgain);
             Press(card, Texts.ToTitle, flow.ToTitle).AddToClassList("press--small");
+            Text(card, Texts.ComingSoon, "seats");
 
             Show(flow.Now);
             ShowPause(flow.IsPaused);
@@ -113,7 +115,9 @@ namespace Rei
 
         // The logo hangs on two strings and swings softly, like cloth on a line: in the title, and small over the pause menu.
         readonly System.Collections.Generic.List<VisualElement> hangers = new System.Collections.Generic.List<VisualElement>();
-        Label start, skip;
+        Label start, skip, said;
+        bool noticing; // the two seconds in which the rabbit sees what follows it: the dark bars of a film
+        float inBus;
         VisualElement film, skipFill;
 
         void Hang(VisualElement parent, bool small)
@@ -168,6 +172,7 @@ namespace Rei
         void OnDisable()
         {
             flow.Changed -= Show;
+            flow.Noticing -= Notice;
             flow.PausedChanged -= ShowPause;
             lostNight.LastWindowDied -= ShowNight;
             Texts.Changed -= Build;
@@ -179,7 +184,7 @@ namespace Rei
             Switch(title, state == GameFlow.State.Title);
             Switch(night, state == GameFlow.State.NightWon);
             Switch(end, state == GameFlow.State.End);
-            film.EnableInClassList("film--on", state == GameFlow.State.Bus);
+            film.EnableInClassList("film--on", state == GameFlow.State.Bus || noticing);
             // The first game has no clock: nobody should hurry before they know the way.
             bool plays = state == GameFlow.State.Opening || state == GameFlow.State.Playing || state == GameFlow.State.Caught;
             Switch(clock, plays && Result.GamesFinished > 0);
@@ -187,14 +192,19 @@ namespace Rei
             if (state == GameFlow.State.End) ShowResult();
         }
 
+        void Notice(bool on)
+        {
+            noticing = on;
+            film.EnableInClassList("film--on", on || flow.Now == GameFlow.State.Bus);
+        }
+
         void ShowResult()
         {
             Result now = flow.Last, record = Result.Best;
-            for (int i = 0; i < windows.childCount; i++) windows[i].EnableInClassList("lamp--dark", i < RunState.AllLights - now.lights);
-            saved.text = $"{Texts.LightsSaved}  {Texts.OutOf(now.lights, RunState.AllLights)}";
-            seats.text = Texts.Seats(now.lights);
+            int stars = Result.Stars(now.seconds);
+            for (int i = 0; i < windows.childCount; i++) ((Star)windows[i]).IsLit = i < stars;
             time.text = $"{Texts.Time}  {Result.Clock(now.seconds)}";
-            best.text = flow.LastWasBest ? Texts.NewBest : $"{Texts.Best}  {Texts.OutOf(record.lights, RunState.AllLights)}{Texts.Dot}{Result.Clock(record.seconds)}";
+            best.text = flow.LastWasBest ? Texts.NewBest : $"{Texts.Best}  {Result.Clock(record.seconds)}";
             best.EnableInClassList("best--new", flow.LastWasBest);
             Choose(again);
         }
@@ -215,6 +225,9 @@ namespace Rei
             Swing();
             float held = flow.SkipHeld;
             skip.EnableInClassList("skip--on", held > 0.02f);
+            inBus = flow.Now == GameFlow.State.Bus ? inBus + Time.deltaTime : 0f;
+            if (inBus > 0f && said.text.Length == 0) { said.text = Texts.Seats(run.Lights); Texts.Direct(said); }
+            said.EnableInClassList("film-line--on", inBus > 8.5f && inBus < 14.5f);
             skipFill.style.width = Length.Percent(held * 100f);
         }
 
@@ -266,14 +279,16 @@ namespace Rei
             {
                 panel.AddToClassList("panel--wide");
                 ScrollView list = Add(panel, new ScrollView(ScrollViewMode.Vertical), "credits");
+                // Short and neat (Khaled: "too much data"). Every maker is named here, the titles, links and licenses are one click away.
                 Text(list, Texts.MadeBy, "credit");
-                Text(list, Texts.AiHead, "credit-head");
-                Text(list, Texts.AiUse, "credit");
-                Text(list, Texts.OthersHead, "credit-head");
-                Text(list, Texts.OthersUse, "credit");
-                foreach (var (name, maker, link) in Texts.Others) Text(list, "“" + name + "”  –  " + maker + "  –  " + link, "credit-line");
-                Text(list, Texts.RestHead, "credit-head");
-                Text(list, Texts.RestUse, "credit");
+                Text(list, Texts.CreditsShort, "credit");
+                var makers = new System.Collections.Generic.List<string>();
+                foreach (var (name, maker, link) in Texts.Others) makers.Add(maker.Split('(')[0].Trim());
+                Text(list, Texts.ModelsBy + string.Join(", ", makers) + ".", "credit");
+                Text(list, Texts.RestShort, "credit");
+                Text(list, Texts.MoreAt, "credit");
+                Text(list, "github.com/V1R3S/rei-chapter-zero", "credit-line");
+                Text(list, "v1r3s.github.io/rei-chapter-zero", "credit-line");
             }
             Button back = Press(panel, Texts.Back, () => Open(0));
             back.AddToClassList("press--small");

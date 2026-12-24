@@ -38,6 +38,12 @@ public static partial class Map
         EditorUtility.SetDirty(profile);
 
         var root = GameObject.Find("_Light").transform; var volume = Child(root, "Look").gameObject; var v = volume.GetComponent<Volume>(); if (!v) v = volume.AddComponent<Volume>(); v.isGlobal = true; v.sharedProfile = profile;
+        // The title: the world behind the logo is soft and sways (Khaled: blur the background and keep it moving, never static). TitleView.cs clears it at the start.
+        string blurPath = Root + "Settings/TitleBlur.asset"; var soft = AssetDatabase.LoadAssetAtPath<VolumeProfile>(blurPath); if (!soft) { soft = ScriptableObject.CreateInstance<VolumeProfile>(); AssetDatabase.CreateAsset(soft, blurPath); }
+        if (!soft.TryGet<UnityEngine.Rendering.Universal.DepthOfField>(out var depth)) { depth = soft.Add<UnityEngine.Rendering.Universal.DepthOfField>(true); AssetDatabase.AddObjectToAsset(depth, soft); }
+        depth.active = true; depth.mode.Override(UnityEngine.Rendering.Universal.DepthOfFieldMode.Gaussian); depth.gaussianStart.Override(0.5f); depth.gaussianEnd.Override(7f); depth.gaussianMaxRadius.Override(1.4f); depth.highQualitySampling.Override(false); EditorUtility.SetDirty(depth); EditorUtility.SetDirty(soft);
+        var blurObject = Child(root, "Title blur").gameObject; var blurVolume = blurObject.GetComponent<Volume>(); if (!blurVolume) blurVolume = blurObject.AddComponent<Volume>(); blurVolume.isGlobal = true; blurVolume.priority = 5f; blurVolume.sharedProfile = soft; blurVolume.weight = 1f;
+        var titleView = blurObject.GetComponent<Rei.TitleView>(); if (!titleView) titleView = blurObject.AddComponent<Rei.TitleView>(); Set(titleView, ("flow", UnityEngine.Object.FindAnyObjectByType<GameFlow>(FindObjectsInactive.Include)), ("view", UnityEngine.Object.FindAnyObjectByType<MouseLook>(FindObjectsInactive.Include)), ("blur", blurVolume));
         var night = volume.GetComponent<Rei.Night>(); if (!night) night = volume.AddComponent<Rei.Night>();
         Give(night, ("rim", Hex("#16323b")), ("insideFog", Hex("#071318")), ("mist", new Color(0.08f, 0.27f, 0.46f, 0.9f)) /* the mist on the cave floor is deep blue, not green */, ("mistHeight", new Vector2(-1.8f, 3.9f)),
             ("layersColor", Load<Texture2DArray>("Art/Textures/Layers_Color.png") ?? throw new Exception("Layers_Color.png is missing: tools/blender/textures.py makes it")), ("layersShape", Load<Texture2DArray>("Art/Textures/Layers_Shape.png")), ("noise", MakeNoise()),

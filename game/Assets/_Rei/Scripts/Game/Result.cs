@@ -14,7 +14,11 @@ namespace Rei
 
         public Result(int lights, float seconds) { this.lights = lights; this.seconds = seconds; }
 
-        public bool IsBetterThan(Result other) => lights != other.lights ? lights > other.lights : seconds < other.seconds;
+        /// <summary>Faster is better. (It was "more lights first". Khaled: the timer is for racing friends, nobody understood the lights.)</summary>
+        public bool IsBetterThan(Result other) => other.seconds <= 0f || seconds < other.seconds;
+
+        /// <summary>Three stars under two minutes, two under three, one for arriving. With 0 seconds: how many stars there are.</summary>
+        public static int Stars(float seconds) => seconds <= 0f || seconds < 120f ? 3 : seconds < 180f ? 2 : 1;
 
         /// <summary>1:02.4</summary>
         public static string Clock(float seconds)
