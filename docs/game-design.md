@@ -32,7 +32,7 @@ Khaled's own words from 2026-12-22. Every gate is judged against them. If a chan
 
 - **Goal:** get down the mountain and into the bus.
 - **The light in front:** about a second in it and you are caught. In every place the time gets a little shorter: 1 s in the village, 0.6 s on the road. Whoever stands in the open for 4 s draws it closer.
-- **The thing behind:** it walks exactly where you walked. What you can see of it never moves: it has a body only while you look at it. Look away and it is gone, and only its footprints come closer, left and right, with a little dust. From 8 m on the edge of the picture darkens, a little more with every step, so you also notice it without sound. Every time you look back it stands nearer, in another pose. If it touches you, you are caught.
+- **The thing behind:** it walks exactly where you walked. What you can see of it never moves: it has a body only while you look at it. Look away and it is gone, and only its footprints come closer, left and right, with a little dust. From 12 m on the edge of the picture darkens, a little more with every step, so you also notice it without sound. Every time you look back it stands nearer, in another pose. If it touches you, you are caught.
 - **Hiding helps only against the light.** While you hide, the other one comes closer. So nobody can wait for ever.
 - **Caught:** a round eye closes around you, a small sign shows who it was (the lamp or the torn rabbit), one house in the village goes dark, and within two seconds you are back at your last safe place.
 - **Eight houses are your score.** If all eight are dark, the night wins and the place you are in starts again with four lights.

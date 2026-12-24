@@ -8,17 +8,18 @@ public static partial class Map
     class Clay
     {
         public readonly List<Vector3> p = new List<Vector3>(), n = new List<Vector3>(); public readonly List<Color32> c = new List<Color32>(); public readonly List<int> t = new List<int>();
-        public int Point(Vector3 at, Vector3 normal, Color color) { p.Add(at); n.Add(normal); c.Add(new Color(Mathf.Clamp01(color.r), Mathf.Clamp01(color.g), Mathf.Clamp01(color.b), 0f)); return p.Count - 1; }
+        public Vector4 wall; /* where the next slab looks to, and how far out it comes */ readonly List<Vector4> walls = new List<Vector4>(); public bool HasSlabs;
+        public int Point(Vector3 at, Vector3 normal, Color color) { walls.Add(wall); HasSlabs |= wall != Vector4.zero; p.Add(at); n.Add(normal); c.Add(new Color(Mathf.Clamp01(color.r), Mathf.Clamp01(color.g), Mathf.Clamp01(color.b), 0f)); return p.Count - 1; }
         public void Tri(int a, int b, int d) { t.Add(a); t.Add(b); t.Add(d); }
         // Corners in the order in which you see them clockwise from outside.
         public void Quad(Vector3 a, Vector3 b, Vector3 d, Vector3 e, Color color, Vector3 soft = default) { var m = Vector3.Cross(b - a, d - a).normalized; if (soft != default) m = (m + soft).normalized; int i = Point(a, m, color); Point(b, m, color); Point(d, m, color); Point(e, m, color); Tri(i, i + 1, i + 2); Tri(i, i + 2, i + 3); }
-        public Mesh Bake(string name) { var m = new Mesh { name = name, indexFormat = p.Count > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 }; m.SetVertices(p); m.SetNormals(n); m.SetColors(c); m.SetTriangles(t, 0); m.RecalculateBounds(); return m; }
+        public Mesh Bake(string name) { var m = new Mesh { name = name, indexFormat = p.Count > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16 }; m.SetVertices(p); m.SetNormals(n); m.SetColors(c); if (HasSlabs) m.SetUVs(0, walls); m.SetTriangles(t, 0); m.RecalculateBounds(); return m; }
     }
 
     static Color Tone(Color c, float k) => new Color(c.r * k * (k < 1f ? 0.9f + 0.1f * k : 1f), c.g * k * (k < 1f ? 0.86f + 0.14f * k : 1f), c.b * Mathf.Lerp(1f, k, 0.8f), 0f);
 
     // Any shape with flat sides: a soft lighter border on every edge that sticks out.
-    static void Soften(Clay clay, Vector3[] v, int[] tri, Color color, System.Random dice, float border, bool slabs = false, Color? top = null, bool ground = false)
+    static void Soften(Clay clay, Vector3[] v, int[] tri, Color color, System.Random dice, float border, bool slabs = false, Color? top = null, bool ground = false, Func<Vector3, Vector3, bool> cracked = null)
     {
         var id = new Dictionary<Vector3Int, int>(); var pts = new List<Vector3>(); int Weld(Vector3 a) { var k = Vector3Int.RoundToInt(a * 200f); if (!id.TryGetValue(k, out int i)) { id[k] = i = pts.Count; pts.Add(a); } return i; }
         var f = new List<(int a, int b, int c, Vector3 n)>(); for (int i = 0; i < tri.Length; i += 3) { int a = Weld(v[tri[i]]), b = Weld(v[tri[i + 1]]), c = Weld(v[tri[i + 2]]); if (a == b || b == c || c == a) continue; var n = Vector3.Cross(pts[b] - pts[a], pts[c] - pts[a]); if (n.sqrMagnitude < 1e-9f) continue; f.Add((a, b, c, n.normalized)); }
@@ -38,7 +39,8 @@ public static partial class Map
             foreach (var r in rim) { var into = Vector3.Cross(n, (pts[r.b] - pts[r.a]).normalized); foreach (int q in new[] { r.a, r.b }) push[q] = push.TryGetValue(q, out var old) ? old + into : into; }
             Vector3 Inner(int q) { if (!push.TryGetValue(q, out var d) || d.sqrMagnitude < 0.02f) return pts[q]; float k = d.magnitude; return pts[q] + d / k * (w * Mathf.Min(2f / k, 1.6f)); }
             Color At(Vector3 q, float k) => Tone(paint, own * k * (ground && n.y > 0.6f ? 1f : Mathf.Lerp(0.8f, 1.04f, Mathf.Clamp01((q.y - low) / Mathf.Max(high - low, 0.01f) * 1.6f))));
-            if (slabs && Mathf.Abs(n.y) < 0.5f) { var ends = rim.SelectMany(r => new[] { r.a, r.b }).Distinct().ToArray(); if (ends.Length == 4) Slabs(clay, ends.Select(q => pts[q]).ToArray(), n, Tone(color, own), dice); }
+            bool broken = cracked != null && Mathf.Abs(n.y) < 0.8f && cracked(side.Aggregate(Vector3.zero, (a, i) => a + pts[f[i].a]) / side.Count(), n) && Cracked(clay, rim.Select(r => (pts[r.a], pts[r.b])).ToList(), n, Tone(paint, own), dice); if (broken) own *= 0.7f; // the joints are deep and dark
+            if (slabs && !broken && Mathf.Abs(n.y) < 0.5f) { var ends = rim.SelectMany(r => new[] { r.a, r.b }).Distinct().ToArray(); if (ends.Length == 4) Slabs(clay, ends.Select(q => pts[q]).ToArray(), n, Tone(color, own), dice); }
             var made = new Dictionary<int, int>(); int In(int q) { if (!made.TryGetValue(q, out int i)) made[q] = i = clay.Point(Inner(q), n, At(pts[q], 1f)); return i; }
             foreach (int i in side) clay.Tri(In(f[i].a), In(f[i].b), In(f[i].c));
             foreach (var r in rim)
@@ -48,6 +50,14 @@ public static partial class Map
                 int a = clay.Point(pts[r.a], soft, At(pts[r.a], k)), b = clay.Point(pts[r.b], soft, At(pts[r.b], k)), c = clay.Point(Inner(r.b), n, At(pts[r.b], 1f)), d = clay.Point(Inner(r.a), n, At(pts[r.a], 1f)); clay.Tri(a, b, c); clay.Tri(a, c, d);
             }
         }
+    }
+
+    // The same broken rock as in the cave, on one flat side of any size. Slabs() is in CaveRock.cs
+    static bool Cracked(Clay clay, List<(Vector3 a, Vector3 b)> rim, Vector3 n, Color color, System.Random dice)
+    {
+        var u = Vector3.Cross(n, Vector3.up).normalized; var v = Vector3.Cross(u, n); if (v.y < 0f) v = -v; var o = n * Vector3.Dot(rim[0].a, n); Vector2 On(Vector3 q) => new Vector2(Vector3.Dot(q, u), Vector3.Dot(q, v)); var ends = rim.Select(r => On(r.a)).ToArray(); var mid = ends.Aggregate(Vector2.zero, (a, b) => a + b) / ends.Length;
+        var face = Rect.MinMaxRect(ends.Min(q => q.x), ends.Min(q => q.y), ends.Max(q => q.x), ends.Max(q => q.y)); if (face.width < 2.2f || face.height < 2.2f) return false; var edges = rim.Select(r => { Vector2 a = On(r.a), b = On(r.b); var out_ = new Vector2((b - a).y, (a - b).x).normalized; if (Vector2.Dot(out_, mid - a) > 0f) out_ = -out_; return (out_, Vector2.Dot(out_, a) - 0.04f); }).ToList(); float own = Roll(dice, 0f, 90f), big = Mathf.Clamp(face.height / 9f, 0.7f, 1.5f);
+        return Slabs(clay, dice, color, o, u, v, n, face, new Vector2(2.5f, 3.6f) * big, (x, y) => 0.07f + 0.19f * big * Mathf.Clamp01(Mathf.PerlinNoise(x * 0.23f + own, y * 0.19f + own) * 1.2f - 0.1f), (x, y) => 0.94f + 0.12f * Mathf.InverseLerp(face.yMin, face.yMax, y), (x, y) => (o + u * x + v * y).y < 3.1f ? 0.27f : 9f, null, edges) > 0;
     }
 
     static float Roll(System.Random dice, float a, float b) => a + (float)dice.NextDouble() * (b - a);
@@ -168,10 +178,10 @@ public static partial class Map
             var filter = r.GetComponent<MeshFilter>(); if (!filter || !filter.sharedMesh) continue; var scale = r.transform.lossyScale; var v = filter.sharedMesh.vertices.Select(q => Vector3.Scale(q, scale)).ToArray(); var tri = filter.sharedMesh.triangles; string mat = r.sharedMaterial.name; var size = Vector3.Scale(filter.sharedMesh.bounds.size, scale); var clay = new Clay(); var c = Hex(color); bool green = IsGreen(r.name); bool floor = mat == "Grey_Ground" || mat == "Grey_Low" || mat == "Grey_Paving";
             bool box = v.Length == 24 && v.Select(q => Vector3Int.RoundToInt(q * 100f)).Distinct().Count() == 8 && v.All(q => Mathf.Abs(Mathf.Abs(q.x) - size.x / 2f) < 0.02f && Mathf.Abs(Mathf.Abs(q.y) - size.y / 2f) < 0.02f && Mathf.Abs(Mathf.Abs(q.z) - size.z / 2f) < 0.02f);
             if (mat == "Grey_Stone" && box && size.y > 0.45f && Mathf.Min(size.x, size.z) > 0.28f && Mathf.Max(size.x, size.z) > 1.1f) { Masonry(clay, size / 2f, c, dice); stones++; }
-            else { float big = size.magnitude; Soften(clay, v, tri, c, dice, floor ? (r.name.StartsWith("Terrace 6") ? 0.004f /* two pieces that must look like one */ : 0.09f) : Mathf.Clamp(big * 0.018f, 0.03f, 0.55f), mat == "Grey_Rock" || mat == "Grey_Mountain" || mat == "Grey_Cliff", green ? Hex(Meadow1) : (Color?)null, floor); if (floor) plates++; else rocks++; }
+            else { float big = size.magnitude; Soften(clay, v, tri, c, dice, floor ? (r.name.StartsWith("Terrace 6") ? 0.004f /* two pieces that must look like one */ : 0.09f) : Mathf.Clamp(big * 0.018f, 0.03f, 0.55f), mat == "Grey_Rock" || mat == "Grey_Mountain" || mat == "Grey_Cliff", green ? Hex(Meadow1) : (Color?)null, floor, placeName == "Place_5_Road" && mat == "Grey_Rock" && size.y > 4f && !r.name.StartsWith("Rock over the door") && !r.name.StartsWith("Rock over the rails") ? (at, n) => { Vector3 w = r.transform.position + r.transform.rotation * at, look = r.transform.rotation * n; return look.x * w.x < 0.3f * Mathf.Abs(w.x); } /* not the sides that nobody sees */ : null); if (floor) plates++; else rocks++; }
             var frame = Matrix4x4.TRS(r.transform.position, r.transform.rotation, Vector3.one); if (grass && floor && Mathf.Max(size.x, size.z) > 3f) tufts += Fringe(clay, v, tri, frame, green ? Tone(Hex(Meadow1), 1.14f) : Tone(Color.Lerp(c, Hex("#4a8a94"), 0.25f), 1.12f), Hex("#7a5bae"), !r.name.StartsWith("Forest") && !r.name.Contains("hill"), dice);
             if (clay.t.Count == 0) continue; var mesh = clay.Bake(r.name); all.Add(mesh); AssetDatabase.AddObjectToAsset(mesh, shelf); points += clay.p.Count;
-            var go = Show(mesh, "Crafted " + r.name, r.transform, Vector3.zero, Quaternion.identity, NoCollider, Mat(r.sharedMaterial.GetFloat("_SeeThrough") > 0.5f ? Paint : "Paint_Ground")); go.transform.SetPositionAndRotation(r.transform.position, r.transform.rotation); go.transform.localScale = new Vector3(1f / scale.x, 1f / scale.y, 1f / scale.z); go.isStatic = r.gameObject.isStatic; Hide(r.gameObject); if (r.gameObject.layer != Cover) r.enabled = false;
+            var go = Show(mesh, "Crafted " + r.name, r.transform, Vector3.zero, Quaternion.identity, NoCollider, Mat(clay.HasSlabs ? "Paint_Slabs" : r.sharedMaterial.GetFloat("_SeeThrough") > 0.5f ? Paint : "Paint_Ground")); go.transform.SetPositionAndRotation(r.transform.position, r.transform.rotation); go.transform.localScale = new Vector3(1f / scale.x, 1f / scale.y, 1f / scale.z); go.isStatic = r.gameObject.isStatic; Hide(r.gameObject); if (r.gameObject.layer != Cover) r.enabled = false;
         }
         var ways = new Floorplan(); var roads = place.GetComponentsInChildren<MeshRenderer>().Where(r => r.sharedMaterial && (r.sharedMaterial.name == "Grey_Path" || r.sharedMaterial.name == "Grey_Low") && r.GetComponent<MeshFilter>().sharedMesh.name == r.name && r.transform.position.y < 0.01f).ToArray(); int slabs = 0;
         void Lay(string name, Floorplan plan, Func<float, float, bool> free, float size, float worn, string color, Transform parent) { var clay = new Clay(); slabs += Cobbles(clay, plan, free, size, worn, Hex(color), dice); if (clay.t.Count == 0) return; var mesh = clay.Bake(name); all.Add(mesh); AssetDatabase.AddObjectToAsset(mesh, shelf); points += clay.p.Count; var old2 = parent.Find("Crafted " + name); if (old2) UnityEngine.Object.DestroyImmediate(old2.gameObject); var go = Show(mesh, "Crafted " + name, parent, Vector3.zero, Quaternion.identity, NoCollider, Mat("Paint_Ground")); go.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity); }

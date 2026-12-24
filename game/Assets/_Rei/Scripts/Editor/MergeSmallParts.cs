@@ -98,7 +98,7 @@ namespace Rei.EditorTools
         }
 
         // Half the size in memory and in the download: a color and a direction need one byte for each number.
-        public static void Pack(Mesh mesh)
+        public static void Pack(Mesh mesh, List<Vector4> slabs = null)
         {
             Vector3[] points = mesh.vertices, normals = mesh.normals;
             Color32[] colors = mesh.colors32;
@@ -109,7 +109,8 @@ namespace Rei.EditorTools
             var wanted = new List<VertexAttributeDescriptor> { new VertexAttributeDescriptor(VertexAttribute.Position, VertexAttributeFormat.Float32, 3, stream++) };
             if (normals.Length > 0) wanted.Add(new VertexAttributeDescriptor(VertexAttribute.Normal, VertexAttributeFormat.SNorm8, 4, stream++));
             if (colors.Length > 0) wanted.Add(new VertexAttributeDescriptor(VertexAttribute.Color, VertexAttributeFormat.UNorm8, 4, stream++));
-            if (uv.Length > 0) wanted.Add(new VertexAttributeDescriptor(VertexAttribute.TexCoord0, VertexAttributeFormat.Float16, 2, stream++));
+            if (slabs != null) wanted.Add(new VertexAttributeDescriptor(VertexAttribute.TexCoord0, VertexAttributeFormat.Float32, 4, stream++));
+            else if (uv.Length > 0) wanted.Add(new VertexAttributeDescriptor(VertexAttribute.TexCoord0, VertexAttributeFormat.Float16, 2, stream++));
 
             mesh.Clear();
             mesh.SetVertexBufferParams(points.Length, wanted.ToArray());
@@ -117,7 +118,8 @@ namespace Rei.EditorTools
             mesh.SetVertexBufferData(points, 0, 0, points.Length, stream++);
             if (normals.Length > 0) mesh.SetVertexBufferData(System.Array.ConvertAll(normals, Small), 0, 0, points.Length, stream++);
             if (colors.Length > 0) mesh.SetVertexBufferData(colors, 0, 0, points.Length, stream++);
-            if (uv.Length > 0) mesh.SetVertexBufferData(System.Array.ConvertAll(uv, u => new Half2 { x = Mathf.FloatToHalf(u.x), y = Mathf.FloatToHalf(u.y) }), 0, 0, points.Length, stream);
+            if (slabs != null) mesh.SetVertexBufferData(slabs, 0, 0, points.Length, stream);
+            else if (uv.Length > 0) mesh.SetVertexBufferData(System.Array.ConvertAll(uv, u => new Half2 { x = Mathf.FloatToHalf(u.x), y = Mathf.FloatToHalf(u.y) }), 0, 0, points.Length, stream);
             mesh.indexFormat = points.Length > 65535 ? IndexFormat.UInt32 : IndexFormat.UInt16;
             mesh.SetTriangles(triangles, 0);
             mesh.RecalculateBounds();
@@ -127,6 +129,25 @@ namespace Rei.EditorTools
 
         static Color32 Small(Vector3 n) => new Color32(Signed(n.x), Signed(n.y), Signed(n.z), 0);
         static byte Signed(float value) => unchecked((byte)(sbyte)Mathf.RoundToInt(Mathf.Clamp(value, -1f, 1f) * 127f));
+
+        // Every slab of a rock knows where it looks to and how far out it comes (World.shader). That turns with the part it belongs to.
+        static List<Vector4> Slabs(CombineInstance[] parts)
+        {
+            var all = new List<Vector4>();
+            var own = new List<Vector4>();
+            foreach (CombineInstance part in parts)
+            {
+                part.mesh.GetUVs(0, own);
+                for (int i = 0; i < part.mesh.vertexCount; i++)
+                {
+                    Vector3 look = i < own.Count ? (Vector3)own[i] : Vector3.zero;
+                    if (look == Vector3.zero) { all.Add(Vector4.zero); continue; }
+                    Vector3 turned = part.transform.MultiplyVector(look).normalized;
+                    all.Add(new Vector4(turned.x, turned.y, turned.z, Vector3.Dot(turned, part.transform.MultiplyPoint3x4(look * own[i].w))));
+                }
+            }
+            return all;
+        }
 
         static void Merge(Transform owner, List<MeshRenderer> parts)
         {
@@ -148,7 +169,7 @@ namespace Rei.EditorTools
             if (isLight || first.sharedMaterial.GetFloat("_Painted") < 0.5f) one.colors32 = null;
             if (isLight) one.normals = null;
             if (isLight || first.sharedMaterial.GetFloat("_WorldPattern") > 0.5f) one.uv = null;
-            Pack(one);
+            Pack(one, first.sharedMaterial.HasProperty("_Slabs") && first.sharedMaterial.GetFloat("_Slabs") > 0.5f ? Slabs(all) : null);
 
             var thing = new GameObject("Merged " + one.name) { layer = first.gameObject.layer };
             thing.transform.SetParent(owner, false);

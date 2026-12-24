@@ -90,3 +90,64 @@ public static partial class Map
         return text.ToString();
     }
 }
+// What stands between a hero at this place and a camera "behind" metres back and "above" metres up? yaw 0 looks at the giant
+public static partial class Map
+{
+    // What do I see at this spot of a picture? pose: the text behind PICTURE in the log. x, y: 0..1 from the left, from the top. Lists every side behind that spot, also those that you see from behind
+    public static string Pose() { var c = Camera.main; var p = c.transform; return FormattableString.Invariant($"{p.position.x:0.000},{p.position.y:0.000},{p.position.z:0.000},{p.eulerAngles.x:0.00},{p.eulerAngles.y:0.00},{c.fieldOfView:0.0},{c.aspect:0.000}"); }
+    public static string Pixel(string pose, float x, float y, float far = 30f, int rows = 9)
+    {
+        var v = pose.Split(',').Select(s => float.Parse(s, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); var eye = new Vector3(v[0], v[1], v[2]); float high = Mathf.Tan(v[5] * Mathf.Deg2Rad / 2f); var way = Quaternion.Euler(v[3], v[4], 0f) * new Vector3((x * 2f - 1f) * high * v[6], (1f - y * 2f) * high, 1f).normalized; var hits = new List<(float d, string what)>();
+        foreach (var r in UnityEngine.Object.FindObjectsByType<MeshRenderer>())
+        {
+            if (!r.enabled || r.shadowCastingMode == ShadowCastingMode.ShadowsOnly || !r.bounds.IntersectRay(new Ray(eye, way), out float box) || box > far) continue; var f = r.GetComponent<MeshFilter>(); if (!f || !f.sharedMesh || !f.sharedMesh.isReadable) continue;
+            var m = f.sharedMesh; var p = m.vertices; var t = m.triangles; var o = r.transform.InverseTransformPoint(eye); var d = r.transform.InverseTransformVector(way); var walls = new List<Vector4>(); m.GetUVs(0, walls);
+            for (int i = 0; i < t.Length; i += 3)
+            {
+                Vector3 a = p[t[i]], e1 = p[t[i + 1]] - a, e2 = p[t[i + 2]] - a, h = Vector3.Cross(d, e2); float det = Vector3.Dot(e1, h); if (Mathf.Abs(det) < 1e-9f) continue; var s = (o - a) / det; float u = Vector3.Dot(s, h); if (u < 0f || u > 1f) continue; var q = Vector3.Cross(s, e1); float w = Vector3.Dot(d, q); if (w < 0f || u + w > 1f) continue; float at = Vector3.Dot(e2, q); if (at < 0f || at > far) continue;
+                string wall = walls.Count == p.Length && (Vector3)walls[t[i]] != Vector3.zero ? $", slab {walls[t[i]]} camera {Vector3.Dot(eye - r.transform.TransformPoint((Vector3)walls[t[i]] * walls[t[i]].w), r.transform.TransformDirection(walls[t[i]])):0.00} m in front" : ""; hits.Add((at, $"{at:0.00} m {(det > 0f ? "front" : "BACK")} {r.name} ({r.sharedMaterial.name}) at {eye + way * at}{wall}"));
+            }
+        }
+        return string.Join("\n", hits.OrderBy(k => k.d).Take(rows).Select(k => k.what));
+    }
+
+    // Where on the picture of the end screen does each house show a lit window? (0..1 from the left and from the top)
+    public static string EndHouses()
+    {
+        var cam = UnityEngine.Object.FindObjectsByType<Camera>(FindObjectsInactive.Include).Where(c => c.name == "Camera of the end").Select(c => (c.transform, c.fieldOfView)).Concat(UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include).Where(t => t.name == "Camera of the end").Select(t => (t, 46f))).First(); Physics.SyncTransforms(); var eye = cam.Item1.position; var back = Quaternion.Inverse(cam.Item1.rotation); float high = Mathf.Tan(cam.Item2 * Mathf.Deg2Rad / 2f), wide = high * 16f / 9f;
+        return string.Join("\n", Enumerable.Range(1, 8).Select(i => "House " + i + ": " + string.Join("  ", Panes(i).Where(w => Vector3.Dot(eye - w.at, w.look) > 1f && !Physics.Linecast(eye, w.at + w.look * 0.3f, ~0, QueryTriggerInteraction.Ignore)).Select(w => { var p = back * (w.at - eye); return FormattableString.Invariant($"({p.x / p.z / wide * 0.5f + 0.5f:0.00}, {0.5f - p.y / p.z / high * 0.5f:0.00}) {p.z:0} m"); }))));
+    }
+
+    // Every pane of a house: where it is and where it looks to
+    static List<(Vector3 at, Vector3 look)> Panes(int house)
+    {
+        var all = new List<(Vector3 at, Vector3 look)>(); foreach (var f in GameObject.Find("World").transform.Find("Village lights/House " + house).GetComponentsInChildren<MeshFilter>(true).Where(f => f.name.EndsWith("_glass")))
+        {
+            var v = f.sharedMesh.vertices; var t = f.sharedMesh.triangles; for (int i = 0; i < t.Length; i += 3) { Vector3 a = f.transform.TransformPoint(v[t[i]]), b = f.transform.TransformPoint(v[t[i + 1]]), c = f.transform.TransformPoint(v[t[i + 2]]), n = Vector3.Cross(b - a, c - a); if (n.magnitude < 0.02f || Mathf.Abs(n.normalized.y) > 0.6f) continue; var at = (a + b + c) / 3f; if (!all.Any(p => (p.at - at).magnitude < 0.5f && Vector3.Dot(p.look, n.normalized) > 0.8f)) all.Add((at, n.normalized)); }
+        }
+        return all;
+    }
+
+    // From where do you see a lit window of all eight houses, left of the card on the end screen? Prints the best places for the camera
+    public static string EndEye(float right = 0.55f, int least = 8, float turn = 0f, float z0 = -24f, float z1 = 40f, params float[] lenses)
+    {
+        var houses = Enumerable.Range(1, 8).Select(i => Panes(i)).ToArray(); var found = new List<(float score, string text)>(); Physics.SyncTransforms();
+        for (float x = -34f; x <= 34f; x += 2f) for (float y = 62f; y <= 84f; y += 2f) for (float z = z0; z <= z1; z += 4f)
+        {
+            var eye = new Vector3(x, y, z); if (Physics.CheckSphere(eye, 1.5f, ~0, QueryTriggerInteraction.Ignore)) continue; var free = houses.Select(h => h.Where(w => Vector3.Dot(eye - w.at, w.look) > 1f && !Physics.Linecast(eye, w.at + w.look * 0.3f, ~0, QueryTriggerInteraction.Ignore)).Select(w => w.at).ToArray()).ToArray(); if (free.Count(f => f.Length > 0) < least) continue;
+            for (float yaw = -60f; yaw <= 60f; yaw += 5f) for (float pitch = 5f; pitch <= 45f; pitch += 5f) foreach (float lens in lenses)
+            {
+                var back = Quaternion.Inverse(Quaternion.Euler(pitch, yaw + turn, 0f)); float high = Mathf.Tan(lens * Mathf.Deg2Rad / 2f), wide = high * 16f / 9f; int count = 0; float near = 0f;
+                foreach (var f in free) { bool ok = false; foreach (var w in f) { var p = back * (w - eye); if (p.z < 1f) continue; float u = p.x / p.z / wide * 0.5f + 0.5f, v = 0.5f - p.y / p.z / high * 0.5f; if (u > 0.03f && u < right && v > 0.14f && v < 0.93f) { ok = true; near += 1f / p.z; break; } } if (ok) count++; }
+                if (count >= least) found.Add((count * 10f + near * 6f - pitch * 0.02f, FormattableString.Invariant($"{count} houses from ({x}, {y}, {z}) yaw {yaw + turn} pitch {pitch} lens {lens}")));
+            }
+        }
+        return found.Count + " places\n" + string.Join("\n", found.OrderByDescending(f => f.score).GroupBy(f => f.text.Substring(0, f.text.IndexOf("yaw"))).Take(7).Select(g => g.First().score.ToString("0.0") + " " + g.First().text));
+    }
+
+    public static string Between(float x, float y, float z, float yaw, float behind, float above, float ball = 0.35f)
+    {
+        var head = new Vector3(x, y + 1.5f, z); var to = new Vector3(x, y, z) + Quaternion.Euler(0f, yaw, 0f) * new Vector3(0f, above, -behind) - head;
+        return $"({x}, {z}) yaw {yaw}, {to.magnitude:0.0} m: " + string.Join(" | ", Physics.SphereCastAll(head, ball, to.normalized, to.magnitude, 1 << 8 | 1 << 9, QueryTriggerInteraction.Ignore).OrderBy(h => h.distance).Select(h => $"{h.distance:0.0} m {h.collider.name} {h.collider.bounds.min}..{h.collider.bounds.max}")) + "\n";
+    }
+}

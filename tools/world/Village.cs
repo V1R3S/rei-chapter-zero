@@ -167,6 +167,8 @@ public static partial class Map
         // Tall and narrow
         var h3 = MakeHouse("House 3", -19.5f, 28f, 5f, 5.5f, G(28f), 6.6f, false, 11f, 1f, "Grey_Wall");
         Chimney(h3, 1.4f, 1.2f); Window(h3, 'N', 0f, 5.0f); Window(h3, 'E', -1f, 5.0f); Window(h3, 'E', 1.2f, 2.4f); Door(h3, 'E', -1f, 0.2f); AtWall(h3, 'E', 0.35f, "Flower_Pot", "ab"); AtWall(h3, 'N', 1.6f, "Bush", "abc");
+        // Its roof hides its windows from above. So it has a lantern at the door: on the last picture you see a light of all eight houses
+        foreach (var (model, on) in new[] { ("Wall_Lantern", h3.a), ("Wall_Lantern_glass", h3.l) }) Put(model, on, new Vector3(2.5f, 2.75f, 0.2f), -90f);
 
         // The wood pile in the street: the first small hiding place without a house
         var w = T("Wood pile", blocks); Hide(Box("Pile", w, new Vector3(3.2f, G(15f) + 0.8f, 15f), new Vector3(3f, 2.1f, 1.1f), "Grey_Wood", Cover, Quaternion.Euler(0f, -6f, 0f))); Put("Log_Pile", art, new Vector3(3.2f, G(15f), 15f), -6f);

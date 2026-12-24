@@ -38,6 +38,7 @@ Material:
     - _PatternSize: 6
     - _PatternStrength: 0.12
     - _SeeThrough: 0
+    - _Slabs: 0
     - _Wind: 0
     - _WorldPattern: 1
     m_Colors:

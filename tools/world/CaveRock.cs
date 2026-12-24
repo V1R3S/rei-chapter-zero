@@ -8,7 +8,7 @@ public static partial class Map
     static void RockSkin(Transform on, Vector3 foot, float yaw, float tall, float deep, System.Random rnd, bool below = false) => panels.Add((foot, yaw, tall, deep, below));
 
     // Slabs on a flat face. o: a corner. u, v: the two directions along the face. n: out of the rock. at: how far a slab at this place comes out.
-    static int Slabs(Clay clay, System.Random dice, Color color, Vector3 o, Vector3 u, Vector3 v, Vector3 n, Rect face, Vector2 size, Func<float, float, float> at, Func<float, float, float> tone, Func<float, float, float> most = null, Func<float, Color> tint = null)
+    static int Slabs(Clay clay, System.Random dice, Color color, Vector3 o, Vector3 u, Vector3 v, Vector3 n, Rect face, Vector2 size, Func<float, float, float> at, Func<float, float, float> tone, Func<float, float, float> most = null, Func<float, Color> tint = null, List<(Vector2 way, float edge)> edges = null)
     {
         int made = 0, nu = Mathf.CeilToInt(face.width / size.x) + 1, nv = Mathf.CeilToInt(face.height / size.y) + 1; bool turned = Vector3.Dot(Vector3.Cross(u, v), n) < 0f; var seed = new Vector2?[nu + 6, nv + 6];
         for (int i = 0; i < nu + 6; i++) for (int k = 0; k < nv + 6; k++) if (dice.NextDouble() > 0.2) seed[i, k] = new Vector2(face.x + (i - 3 + (k % 2) * 0.5f + Roll(dice, -0.36f, 0.36f)) * size.x, face.y + (k - 3 + Roll(dice, -0.36f, 0.36f)) * size.y);
@@ -18,15 +18,15 @@ public static partial class Map
             var cell = new List<Vector2> { s + new Vector2(-2.2f * size.x, -2.2f * size.y), s + new Vector2(-2.2f * size.x, 2.2f * size.y), s + new Vector2(2.2f * size.x, 2.2f * size.y), s + new Vector2(2.2f * size.x, -2.2f * size.y) };
             void Cut(Vector2 way, float edge) { var cut = new List<Vector2>(); for (int q = 0; q < cell.Count; q++) { var p0 = cell[q]; var p1 = cell[(q + 1) % cell.Count]; float d0 = Vector2.Dot(p0, way) - edge, d1 = Vector2.Dot(p1, way) - edge; if (d0 <= 0f) cut.Add(p0); if (d0 < 0f != d1 < 0f && Mathf.Abs(d0 - d1) > 1e-5f) cut.Add(Vector2.Lerp(p0, p1, d0 / (d0 - d1))); } cell = cut; }
             for (int a = -2; a <= 2 && cell.Count > 2; a++) for (int b = -2; b <= 2 && cell.Count > 2; b++) { if (a == 0 && b == 0 || i + a < 0 || k + b < 0 || i + a >= nu + 6 || k + b >= nv + 6 || seed[i + a, k + b] == null) continue; var other = seed[i + a, k + b].Value; var way = (other - s).normalized; Cut(way, Vector2.Dot((other + s) / 2f, way) - Joint); }
-            if (cell.Count > 2) Cut(Vector2.right, face.xMax); if (cell.Count > 2) Cut(Vector2.left, -face.xMin); if (cell.Count > 2) Cut(Vector2.up, face.yMax); if (cell.Count > 2) Cut(Vector2.down, -face.yMin);
+            if (cell.Count > 2) Cut(Vector2.right, face.xMax); if (cell.Count > 2) Cut(Vector2.left, -face.xMin); if (cell.Count > 2) Cut(Vector2.up, face.yMax); if (cell.Count > 2) Cut(Vector2.down, -face.yMin); if (edges != null) foreach (var (way, edge) in edges) if (cell.Count > 2) Cut(way, edge);
             for (int q = cell.Count - 1; q >= 0 && cell.Count > 2; q--) if ((cell[q] - cell[(q + 1) % cell.Count]).magnitude < 0.12f) cell.RemoveAt(q); if (cell.Count < 3) continue;
             var mid = cell.Aggregate(Vector2.zero, (a, b) => a + b) / cell.Count; float d = at(mid.x, mid.y), leanU = Roll(dice, -0.11f, 0.11f), leanV = Roll(dice, -0.09f, 0.09f), t = tone(mid.x, mid.y) * Roll(dice, 0.86f, 1.12f); var paint = tint == null ? color : tint(mid.y); int count = cell.Count;
             float Deep(Vector2 p) => Mathf.Min(Mathf.Clamp(d + (p.x - mid.x) * leanU + (p.y - mid.y) * leanV, d * 0.35f, d * 1.45f), most == null ? 9f : most(p.x, p.y));
             Vector3 P(Vector2 p, float deep) => o + u * p.x + v * p.y + n * deep; var front = new List<Vector3>(); var rim = new List<Vector3>(); var foot = new List<Vector3>();
             foreach (var p in cell) { var q = Vector2.MoveTowards(p, mid, Mathf.Min(Chamfer, (p - mid).magnitude * 0.4f)); front.Add(P(q, Deep(q))); rim.Add(P(p, Mathf.Max(Deep(p) - Chamfer * 0.8f, 0.01f))); foot.Add(P(p, -0.12f)); }
             if (Vector3.Dot(Vector3.Cross(front[1] - front[0], front[2] - front[0]), n) < 0f) { front.Reverse(); rim.Reverse(); foot.Reverse(); }
-            var flat = Vector3.zero; for (int q = 1; q + 1 < count; q++) flat += Vector3.Cross(front[q] - front[0], front[q + 1] - front[0]); flat = flat.normalized; int f0 = clay.p.Count; foreach (var p in front) clay.Point(p, flat, Tone(paint, t)); for (int q = 1; q + 1 < count; q++) clay.Tri(f0, f0 + q, f0 + q + 1);
-            for (int q = 0; q < count; q++) { int w = (q + 1) % count; clay.Quad(rim[q], rim[w], front[w], front[q], Tone(paint, t * 1.1f), flat * 0.5f); clay.Quad(foot[q], foot[w], rim[w], rim[q], Tone(paint, t * 0.72f)); } made++;
+            var flat = Vector3.zero; for (int q = 1; q + 1 < count; q++) flat += Vector3.Cross(front[q] - front[0], front[q + 1] - front[0]); flat = flat.normalized; clay.wall = new Vector4(n.x, n.y, n.z, front.Min(q => Vector3.Dot(q, n))); int f0 = clay.p.Count; foreach (var p in front) clay.Point(p, flat, Tone(paint, t)); for (int q = 1; q + 1 < count; q++) clay.Tri(f0, f0 + q, f0 + q + 1);
+            for (int q = 0; q < count; q++) { int w = (q + 1) % count; clay.Quad(rim[q], rim[w], front[w], front[q], Tone(paint, t * 1.1f), flat * 0.5f); clay.Quad(foot[q], foot[w], rim[w], rim[q], Tone(paint, t * 0.72f)); } clay.wall = Vector4.zero; made++;
         }
         return made;
     }
@@ -37,7 +37,7 @@ public static partial class Map
     static string CaveRock(Transform skin)
     {
         const string path = Root + "Art/Craft/Cave_Rock.asset"; Directory.CreateDirectory(Root + "Art/Craft"); AssetDatabase.DeleteAsset(path); var shelf = ScriptableObject.CreateInstance<MeshShelf>(); AssetDatabase.CreateAsset(shelf, path); var all = new List<Mesh>(); var dice = new System.Random(77); var color = Hex("#58468f"); int slabs = 0, points = 0;
-        void Keep(Clay clay, string name) { if (clay.t.Count == 0) return; var mesh = clay.Bake(name); all.Add(mesh); AssetDatabase.AddObjectToAsset(mesh, shelf); points += clay.p.Count; Show(mesh, name, skin, Vector3.zero, Quaternion.identity, NoCollider, Mat("Paint")); }
+        void Keep(Clay clay, string name) { if (clay.t.Count == 0) return; var mesh = clay.Bake(name); all.Add(mesh); AssetDatabase.AddObjectToAsset(mesh, shelf); points += clay.p.Count; Show(mesh, name, skin, Vector3.zero, Quaternion.identity, NoCollider, Mat("Paint_Slabs")); }
         // Neighbours on the same wall belong together
         foreach (var wall in panels.GroupBy(p => { var n = Quaternion.Euler(0f, p.yaw, 0f) * Vector3.back; return (Mathf.RoundToInt(p.yaw / 90f) & 3, Mathf.RoundToInt(Vector3.Dot(p.foot, n) * 10f), p.below); }))
         {

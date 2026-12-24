@@ -395,6 +395,7 @@ def tube(m, pts, r, color, sides=6, closed=False, **more):
 TIN, TIN2, TRIM = rgb("bus"), rgb("plum"), mix("cream", "#b58fa6", 0.30)
 DOOR0, DOOR1 = -3.23, -1.87
 GLOWING = "#ffb02e"
+from road import round_
 
 
 def Bus():
@@ -502,15 +503,39 @@ def Bus():
         for sx, sw, sh in seats:
             x0, x1, low = max(-w / 2, sx - sw / 2), min(w / 2, sx + sw / 2), -h / 2
             plate(m, [(x0, low), (x0, low + sh - 0.10), (x0 + 0.05, low + sh - 0.02), (x0 + 0.14, low + sh), (x1 - 0.14, low + sh), (x1 - 0.05, low + sh - 0.02), (x1, low + sh - 0.10), (x1, low)], -0.030, "#7a3a3f", glow=0.25)
+
+    def rider(n, x, y, r, kind):
+        """Somebody from house n already sits there: only a dark shape in the light. Each one is a part of its own (BusRiders.cs)."""
+        m.part(f"Rider_{n}")
+        z, c = -0.026, "#4d2447"
+        plate(m, [(x - r * 1.25, -0.56), (x - r * 1.2, y - r * 1.5), (x - r * 0.6, y - r * 0.9), (x + r * 0.6, y - r * 0.9), (x + r * 1.3, y - r * 1.5), (x + r * 1.4, -0.56)], z, c)
+        plate(m, round_(x, y, r, r * 0.96, 12), z, c), plate(m, round_(x - r * 0.95, y - r * 0.2, r * 0.28, r * 0.24, 7), z, c)  # they look to the front
+        if kind == "hat":
+            plate(m, [(x - r * 1.7, y + r * 0.55), (x - r * 0.8, y + r * 0.75), (x - r * 0.7, y + r * 1.6), (x + r * 0.7, y + r * 1.7), (x + r * 0.85, y + r * 0.75), (x + r * 1.6, y + r * 0.5), (x, y + r * 0.35)], z, c)
+        elif kind == "round":
+            plate(m, round_(x - r * 0.35, y + r * 0.95, r * 0.36, r * 0.36, 9), z, c), plate(m, round_(x + r * 0.7, y + r * 0.8, r * 0.36, r * 0.36, 9), z, c)
+        elif kind == "long":
+            plate(m, round_(x + r * 0.1, y + r * 1.55, r * 0.26, r * 0.9, 9, 8), z, c), plate(m, round_(x + r * 0.8, y + r * 1.25, r * 0.26, r * 0.85, 9, -28), z, c)
+        elif kind == "pointed":
+            plate(m, [(x - r * 0.75, y + r * 0.5), (x - r * 0.35, y + r * 1.75), (x + r * 0.15, y + r * 0.8)], z, c), plate(m, [(x + r * 0.2, y + r * 0.8), (x + r * 0.75, y + r * 1.65), (x + r * 0.9, y + r * 0.3)], z, c)
+        elif kind == "bobble":
+            plate(m, [(x - r * 1.02, y + r * 0.2), (x - r * 0.75, y + r * 1.0), (x + r * 0.1, y + r * 1.5), (x + r * 0.85, y + r * 0.9), (x + r * 1.02, y + r * 0.15)], z, c), plate(m, round_(x + r * 0.15, y + r * 1.62, r * 0.3, r * 0.3, 8), z, c)
+        elif kind == "bun":
+            plate(m, round_(x + r * 0.95, y + r * 0.6, r * 0.45, r * 0.42, 9), z, c)
+        m.part("Bus")
     pane("Window_2_glass", -0.86, 1.24, [(-0.36, 0.40, 0.40), (0.34, 0.42, 0.36)])
+    rider(1, -0.33, 0.02, 0.155, "hat"), rider(2, 0.33, -0.09, 0.125, "round")
     m.pop()
     pane("Window_3_glass", 0.84, 1.24, [(-0.10, 0.44, 0.38), (0.62, 0.40, 0.40)])
+    rider(3, -0.12, 0.05, 0.15, "bun"), rider(4, 0.42, 0.0, 0.145, "pointed")
     for a in (38, -46):  # somebody has mended the crack with two strips
         m.box((0.26, 0.20, -0.045), (0.62, 0.085, 0.015), "stone2", rot=(0, 0, a), bevel=0, crooked=0.006)
     m.pop()
     pane("Window_4_glass", 2.54, 1.24, [(0.12, 0.44, 0.37)])
+    rider(5, -0.36, 0.06, 0.15, "long"), rider(6, 0.16, 0.05, 0.16, "hat")
     m.pop()
     pane("Window_5_glass", 4.29, 1.42, [(-0.30, 0.42, 0.40)])
+    rider(7, -0.24, -0.08, 0.125, "bobble"), rider(8, 0.24, 0.03, 0.15, "round")
     for s, reach in ((-1, 0.24), (1, 0.40)):
         x = s * 0.71
         plate(m, [(x, 0.55), (x - s * reach, 0.56), (x - s * reach * 0.9, 0.2), (x - s * reach * 0.45, -0.18), (x - s * reach * 0.6, -0.34), (x, -0.40)], -0.034, "#8c4a72", glow=0.15)

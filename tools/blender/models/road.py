@@ -1354,13 +1354,17 @@ def Chalk_Game():
 
 
 def Street_Lamp_e():
-    """The last lamp has fallen across the road. You have to throw yourself over it, or go around its broken head. Lies along x, 5 m."""
+    """The last lamp has fallen across the road, onto a broken block. You have to throw yourself over it, or go around its broken head. Lies along x, 5 m."""
     m = Model("Street_Lamp_e", 47)
+    for x, w, h, turn_ in ((-1.35, 0.62, 0.36, 12), (1.05, 0.78, 0.50, -9)):  # what it fell on
+        m.box((x, h / 2 - 0.05, 0.04), (w, h + 0.1, 0.72), "stone" if x > 0 else "stone2", rot=(0, turn_, 0), bevel=0.07, crooked=0.05)
+    m.push((-2.6, 0.02, 0), (0, 0, 5.2)), m.push((2.6, 0, 0))
     m.push((-2.55, 0.27, 0), (0, 0, -90)), m.lathe((0, 0, 0), [(0.34, -0.10), (0.34, 0.14), (0.22, 0.22), (0.17, 0.26)], IRON, sides=8), m.pop()
     tube(m, [(-2.40, 0.27, 0.0), (-1.2, 0.26, 0.05), (0.2, 0.25, 0.02), (1.4, 0.24, -0.04), (2.0, 0.24, -0.16), (2.35, 0.23, -0.46)], 0.125, IRON, sides=8)
     m.box((2.42, 0.20, -0.72), (0.52, 0.34, 0.60), OLD, rot=(0, 20, 8), bevel=0.08, crooked=0.05)
     for x in (-0.55, 0.75):
         m.lathe((x, 0.255, 0.02), [(0.0, -0.05), (0.16, -0.05), (0.16, 0.05), (0.0, 0.05)], OLD, sides=8)
+    m.pop(), m.pop()
     for x, z, s in ((2.9, -1.05, 0.12), (2.62, -1.22, 0.09), (3.05, -0.72, 0.07), (2.2, -1.15, 0.06)):
         m.rock((x, 0.015, z), (s, 0.03, s * 0.7), mix("hay", "cream", 0.4), points=6)
     m.rock((-2.75, 0.02, 0.38), (0.5, 0.22, 0.4), "stone", points=10), m.rock((-2.98, 0.0, -0.32), (0.34, 0.16, 0.3), "stone2", points=9)

@@ -13,7 +13,7 @@ public static partial class Map
         new P(RoadX, 410.5f), new P(RoadX, 416f), new P(-4.6f, 427.2f, 1), new P(-1.6f, 427.6f), new P(-0.9f, 443.6f, 2), new P(1.4f, 444.4f), new P(3.5f, 455.2f, 3), new P(2.1f, 457f), new P(RoadX, 466f), new P(1.2f, 475f), new P(1.2f, 478f), new P(RoadX, 487f), new P(RoadX, 502.4f)
     };
     // Over the roof of the petrol station: car, canopy, billboard. Faster, and nearly always in the light.
-    public static readonly P[] RoadWagonWay = { new P(RoadX, 410.5f), new P(RoadX, 415.5f), new P(2.4f, 420f), new P(5.5f, 424f), new P(5.5f, 456f), new P(2.1f, 457f), new P(RoadX, 466f), new P(1.2f, 475f), new P(1.2f, 478f), new P(RoadX, 487f), new P(RoadX, 502.4f) };
+    public static readonly P[] RoadWagonWay = { new P(RoadX, 410.5f), new P(RoadX, 415.5f), new P(2.4f, 420f), new P(5.5f, 424f), new P(5.5f, 456f), new P(2.1f, 457f), new P(RoadX, 466f), new P(RoadX, 474.6f), new P(RoadX, 479f, 0, 'j') /* over the fallen lamp */, new P(RoadX, 487f), new P(RoadX, 502.4f) };
 
     static readonly Looks[] RoadLooks =
     {
@@ -85,7 +85,7 @@ public static partial class Map
         B("Board over the door", a, -4.5f, -0.5f, 7.42f, 7.82f, 413.5f, 413.59f, "Grey_Cave", NoCollider); B("Floor of the wagon hole", a, 3.72f, 7.28f, 1.7f, 2f, 410.4f, 413.6f, "Grey_Giant", NoCollider);
         Put("Mine_Door_Frame_b", a, new Vector3(-2.5f, y, 413.6f)); Put("Rail_Hole_Frame", a, new Vector3(RailX, y, 413.6f));
         // Helmets of the miners on their hooks: they went home without them. One took his along
-        Put("Helmet_Board", a, new Vector3(1.8f, 3.75f, 413.6f));
+        Put("Helmet_Board", a, new Vector3(1.8f, 3.75f, 414.02f));
         Sign("Sign at the mine", 0.7f, RoadY(417f), 417f, -18f);
     }
 
@@ -101,6 +101,8 @@ public static partial class Map
         Wall("Rock left in the passage", new Vector3(-4.5f, 0f, 0f), Vector3.forward, Vector3.up, Vector3.right, Rect.MinMaxRect(403.9f, 1.6f, 413.6f, 8f), 0.24f); Wall("Rock right in the passage", new Vector3(-0.5f, 0f, 0f), Vector3.forward, Vector3.up, Vector3.left, Rect.MinMaxRect(403.9f, 1.6f, 413.6f, 8f), 0.24f); Wall("Rock over the passage", new Vector3(0f, 7.8f, 0f), Vector3.right, Vector3.forward, Vector3.down, Rect.MinMaxRect(-4.6f, 403.9f, -0.4f, 413.6f), 0.5f);
         shelf.shapes = all.ToArray(); EditorUtility.SetDirty(shelf); AssetDatabase.SaveAssets();
         float Low(float z) => 4f - (z - 404f) / 5f; Put("Mine_Support_b", a, new Vector3(-2.5f, Low(407.4f), 407.4f), Quaternion.identity, new Vector3(0.96f, 1.04f, 1f)); Put("Mine_Support_a", a, new Vector3(-2.5f, Low(411f), 411f), Quaternion.Euler(0f, 180f, 0f), new Vector3(0.97f, 1.1f, 1f));
+        // Its light falls out under the old door (Rules.cs)
+        Put("Lit_Lamp", a, new Vector3(-3.95f, 4f, 405.3f), Quaternion.Euler(0f, 25f, 0f), Vector3.one * 1.25f);
         // Somebody had to run here, and could not carry it any more
         Put("Moving_Box_a", a, new Vector3(-0.98f, Low(409.2f) - 0.02f, 409.2f), Quaternion.Euler(11.3f, 0f, 0f) * Quaternion.Euler(0f, 24f, 0f), Vector3.one * 0.8f);
     }
@@ -191,7 +193,7 @@ public static partial class Map
         foreach (var (model, x, z, yaw) in new[] { ("Suitcase_a", -5.1f, 455f, 24f), ("Suitcase_b", 0.3f, 468f, -30f), ("Shoe", -3.4f, 474.3f, 160f), ("Suitcase_a", -4.7f, 478.4f, 68f), ("Suitcase_b", 0.4f, 488f, 130f), ("Suitcase_a", 1.6f, 489.6f, -18f) }) OnRoad(model, a, x, z, yaw);
         var bus = B("Bus, solid", T("Bus", blocks), Bus.x - 5.5f, Bus.x + 5.5f, 0f, 3.6f, 503.6f, 506.4f, "Grey_Cloth", Cover); bus.GetComponent<MeshRenderer>().enabled = false;
         // The last lamp has fallen across the road: throw yourself over it, or run around its head. You see it from far away
-        float ly = RoadY(476.5f); Put("Street_Lamp_e", a, new Vector3(-3.4f, ly + 0.02f, 476.5f), 4f); Unseen("Fallen lamp", blocks, new Vector3(-3.6f, ly + 0.2f, 476.5f), new Vector3(5.6f, 0.44f, 0.3f), Ground, Quaternion.Euler(0f, 4f, 0f));
+        float ly = RoadY(476.5f); Put("Street_Lamp_e", a, new Vector3(-3.4f, ly + 0.02f, 476.5f), 4f); Unseen("Fallen lamp", blocks, new Vector3(-3.55f, ly + 0.27f, 476.5f), new Vector3(5.6f, 0.86f, 0.36f), Ground, Quaternion.Euler(0f, 4f, 0f));
         // They have waited here for many nights: a cold fire on one side, a game in chalk on the other
         OnRoad("Cold_Fire", a, 5.0f, 483.4f, 205f, 0f); OnRoad("Chalk_Game", a, -4.1f, 481.6f, 6f, 0.055f);
         foreach (var (x, z, size, n) in new[] { (-9.4f, 477.4f, 1.7f, 61), (-8.7f, 479.6f, 0.9f, 62), (7.7f, 470.2f, 1.4f, 63), (7.3f, 491.2f, 1.9f, 64), (6.5f, 493.1f, 0.9f, 65), (-8.4f, 492.2f, 1.2f, 66) }) Boulder(x, RoadY(z) - 0.1f, z, size, n);

@@ -85,8 +85,8 @@ You always go down and always forward, about 500 m. You never go back. When you 
 - **The mushroom hall.** Mushrooms as big as umbrellas, puddles that shine, drops from the ceiling. The first crack in the ground, easy to cross.
 - A crooked corridor. Behind every corner you lose sight of it, and then it walks.
 - **The deep hall.** The floor is gone. Broken pillars stand in the black, and you throw yourself from one to the next. You must look forward to jump. And you know what is behind you. Far below lies a still lake. It glows, and the walls and pillars sink into that glow, so you see how deep it is.
-- An old mine corridor with wooden supports, lamps that no longer burn, and the first rails.
-- **The hall of pillars.** Stone pillars stand close together like a forest, with pale crystals growing out of them. Every pillar hides it for a moment. Each time you see it again, it is closer.
+- An old mine corridor with wooden supports, lamps that no longer burn, and the first rails. Between its two doors one lantern still burns: the first warm light after the cave.
+- **The hall of pillars.** Stone pillars stand close together like a forest, with pale crystals growing out of them. They are not all the same: rabbits on one side, eyes on the other, on some somebody scratched the rabbits out, and one is broken. Every pillar hides it for a moment. Each time you see it again, it is closer.
 
 **How you hide:** you cannot. You can only look at it.
 **The fast way:** through the deep hall on the smaller pillars at the side, without one look back.
@@ -104,7 +104,7 @@ You always go down and always forward, about 500 m. You never go back. When you 
 - A small, dead petrol station with a roof on thin pillars. A telephone box. Its receiver hangs down and swings.
 - A big faded sign with a happy family and the name of the village.
 - Two broken walls, a car without wheels, and cracks in the road where grass grows.
-- **Then almost nothing.** Forty metres of empty road. One street lamp has fallen across it, with a cold fire and a chalk game beside it: somebody waited here for the bus. The red edge of the light runs right behind you.
+- **Then almost nothing.** Forty metres of empty road. One street lamp has fallen across it and lies on broken blocks: jump over it or run around it. Beside it a cold fire and a chalk game: somebody waited here for the bus. The red edge of the light runs right behind you.
 - Luggage stands in two heaps left and right of the bus, so the only way is the open door.
 
 **How you hide:** beside the rolling wagons, on the dark side, as fast as they roll. Later behind the walls and the car.

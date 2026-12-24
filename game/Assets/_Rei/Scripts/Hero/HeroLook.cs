@@ -83,7 +83,7 @@ namespace Rei
         {
             // World.shader makes things see-through that stand in front of this point.
             Vector3 middle = hero.transform.position + Vector3.up * Middle;
-            Shader.SetGlobalVector(HeroId, new Vector4(middle.x, middle.y, middle.z, 1f));
+            Shader.SetGlobalVector(HeroId, new Vector4(middle.x, middle.y, middle.z, hero.IsInside ? 0f : 1f));
             float time = Mathf.Min(Time.deltaTime, 0.05f);
             if (time <= 0f) return;
             inGrass = Mathf.MoveTowards(inGrass, BehindGrass(middle) || BelowAnEdge(middle) ? 1f : 0f, time / GrassTime);

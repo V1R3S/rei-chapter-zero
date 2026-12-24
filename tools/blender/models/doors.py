@@ -73,4 +73,26 @@ def Stone_Door():
     return m
 
 
-MODELS = [Gate_Door_2a, Gate_Door_2b, Gate_Door_3, Stone_Door]
+def Wall_Lantern():
+    """A lantern on an arm of wood beside a front door. The wall is at z = 0, it sticks out to -z. Its glass is a model of its own, because it is switched with the house."""
+    m = Model("Wall_Lantern", 21)
+    m.box((0, -0.05, -0.04), (0.20, 0.95, 0.10), "wood2", bevel=0.03, crooked=0.02)
+    m.box((0, 0.30, -0.62), (0.12, 0.13, 1.20), "wood2", rot=(-4, 0, 0), bevel=0.03, crooked=0.02)
+    m.log((0, -0.32, -0.08), (0, 0.24, -0.66), 0.05, "wood2", sides=5, bevel=0.01)
+    tube(m, [(0, 0.27, -1.06), (0, 0.06, -1.06)], 0.02, IRON, sides=4)
+    m.lathe((0, -0.10, -1.06), [(0.20, 0), (0.25, 0.04), (0.10, 0.17), (0.04, 0.20)], IRON, sides=8)
+    m.lathe((0, -0.52, -1.06), [(0.13, 0), (0.17, 0.03), (0.17, 0.08), (0.12, 0.10)], IRON, sides=8)
+    for k in range(4):
+        a = math.radians(45 + 90 * k)
+        m.log((math.cos(a) * 0.15, -0.46, -1.06 + math.sin(a) * 0.15), (math.cos(a) * 0.19, -0.08, -1.06 + math.sin(a) * 0.19), 0.018, IRON, sides=4, bevel=0)
+    m.occlude(reach=0.4, strength=0.4, rays=16)
+    return m
+
+
+def Wall_Lantern_glass():
+    m = Model("Wall_Lantern_glass", 22)
+    m.lathe((0, -0.44, -1.06), [(0.12, 0), (0.15, 0.14), (0.165, 0.32), (0.10, 0.36)], "#ffb02e", sides=8, vary=0, glow=1.0)
+    return m
+
+
+MODELS = [Gate_Door_2a, Gate_Door_2b, Gate_Door_3, Stone_Door, Wall_Lantern, Wall_Lantern_glass]

@@ -23,6 +23,7 @@ Shader "Rei/World"
         _Fog("How much of the blue distance it takes on", Range(0, 1)) = 1
         _Gone("Goes away as a whole", Range(0, 1)) = 0
         _SeeThrough("See-through: 1 in front of the hero, 0.5 only right at the lens, 0 never", Float) = 1
+        [Toggle] _Slabs("Slabs on a rock: uv says where they look to, and how far out they come", Float) = 0
     }
     SubShader
     {
@@ -40,6 +41,7 @@ Shader "Rei/World"
             half4 _Emission;
             float _Wind;
             float _SeeThrough;
+            float _Slabs;
             float _Gone;
             float _Painted;
             float _GlowPower;
@@ -98,13 +100,14 @@ Shader "Rei/World"
             half4 _ReiMist;          // color of the mist that lies in the deep, a: how thick
             float4 _ReiMistHeight;   // x: up to this height it is full, y: gone from this height on
 
-            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; half4 color : COLOR; };
+            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 uv : TEXCOORD0; half4 color : COLOR; };
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
                 float3 positionWS : TEXCOORD0;
                 float3 normalWS : TEXCOORD1;
                 float2 uv : TEXCOORD2;
+                float inFront : TEXCOORD3;
                 half4 color : COLOR;
             };
 
@@ -114,7 +117,9 @@ Shader "Rei/World"
                 output.positionWS = Bend(input.positionOS.xyz, TransformObjectToWorld(input.positionOS.xyz));
                 output.positionCS = TransformWorldToHClip(output.positionWS);
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
-                output.uv = input.uv;
+                output.uv = input.uv.xy;
+                // The camera may stand in thick rock and look out of it. Rock has no back, but its slabs have sides: from behind its front a slab is not there.
+                output.inFront = _Slabs > 0.5 && any(input.uv.xyz != 0.0) ? dot(_WorldSpaceCameraPos - TransformObjectToWorld(input.uv.xyz * input.uv.w), TransformObjectToWorldNormal(input.uv.xyz)) : 1.0;
                 output.color = _Painted > 0.5 ? half4(SRGBToLinear(input.color.rgb), input.color.a) : half4(1, 1, 1, 0);
                 return output;
             }
@@ -124,6 +129,7 @@ Shader "Rei/World"
 
             half4 frag(Varyings input) : SV_Target
             {
+                if (input.inFront < 0.0) discard;
                 if (_Gone > 0.0) Fade(input.positionCS, _Gone);
                 if (_SeeThrough > 0.1) SeeThrough(input.positionWS, input.positionCS, step(0.75, _SeeThrough));
                 half3 normal = normalize(input.normalWS);
@@ -187,12 +193,14 @@ Shader "Rei/World"
                 color += warm * min(1.0, 0.62 / max(max(warm.r, max(warm.g, warm.b)), 0.001)); // many small lights together never burn a hole into the picture
                 color = lerp(color, input.color.rgb * _GlowPower, input.color.a);
                 color += _Emission.rgb;
-                color = lerp(color, _ReiMist.rgb, _ReiMist.a * _ReiInside * smoothstep(_ReiMistHeight.y, _ReiMistHeight.x, input.positionWS.y)); // only in the mountain: the glow over the lake
+                color = lerp(color, _ReiMist.rgb, _ReiMist.a * _ReiInside * _Fog * smoothstep(_ReiMistHeight.y, _ReiMistHeight.x, input.positionWS.y)); // only in the mountain: the glow over the lake
                 // Far things turn blue. That is what makes the night deep.
                 float far = max(distance(_WorldSpaceCameraPos, input.positionWS) - 8.0, 0.0);
                 half blue = (1.0 - exp(-far * unity_FogParams.y * 0.6931)) * 0.86 * _Fog;
                 color = lerp(color, lerp(unity_FogColor.rgb, _ReiInsideFog.rgb, _ReiInside), blue);
                 color += Haze(_WorldSpaceCameraPos, input.positionWS);
+                // In the mountain the camera may look out of the rock (SeeThrough.hlsl). What is not in the room in front of it is rock: just dark.
+                if (_Fog <= 0.0 || _ReiInside > 0.5 && BehindTheRock(input.positionWS)) color = _ReiInsideFog.rgb * _ReiInsideFog.rgb;
                 return half4(color, 1.0);
             }
             ENDHLSL

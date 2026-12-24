@@ -15,6 +15,9 @@ void Fade(float4 positionCS, float open)
 // Two planes, for a corner: xyz points into the room, w is how far out the cut goes. All zero: the camera is not in the rock.
 float4 _ReiRockA, _ReiRockB;
 
+// Not in the room that the camera looks into, but behind its wall. False when the camera is not in the rock.
+bool BehindTheRock(float3 positionWS) { return dot(positionWS, _ReiRockA.xyz) < _ReiRockA.w - 0.45 && dot(positionWS, _ReiRockB.xyz) < _ReiRockB.w; }
+
 // round: 0 for grass. There the hero shines through instead (Through.shader), and only what hangs in front of the lens goes.
 void SeeThrough(float3 positionWS, float4 positionCS, float round)
 {

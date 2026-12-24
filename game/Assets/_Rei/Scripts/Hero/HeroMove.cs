@@ -30,6 +30,8 @@ namespace Rei
         public bool IsThrown { get; private set; }
         /// <summary>In the last leap of the game. Nobody steers it.</summary>
         public bool IsLeaping { get; private set; }
+        /// <summary>It has leapt into the bus. Nothing between it and the camera gets a hole any more, and the camera stays where it is.</summary>
+        public bool IsInside { get; private set; }
         /// <summary>1 on the belly right after a throw, 0 when the hero stands again.</summary>
         public float GettingUp => getUp / settings.getUpTime;
         /// <summary>Metres per second that the hero wants to go. Walls are not subtracted.</summary>
@@ -211,7 +213,7 @@ namespace Rei
             flat = Vector3.zero;
             speedUp = getUp = 0f;
             sincePress = sinceGround = LongAgo;
-            IsGrounded = IsGliding = IsThrown = IsLeaping = canCutJump = false;
+            IsGrounded = IsGliding = IsThrown = IsLeaping = IsInside = canCutJump = false;
             warmAir = null;
             ViewAngle = 0f;
             Teleported?.Invoke();
@@ -226,7 +228,7 @@ namespace Rei
             body.enabled = false;
             flat = new Vector3(way.x, 0f, way.z);
             if (flat != Vector3.zero) Facing = flat.normalized;
-            IsLeaping = IsThrown = true;
+            IsLeaping = IsInside = IsThrown = true;
             IsGrounded = IsGliding = false;
             getUp = 0f;
             for (float t = 0f; t < 1f; t += Time.deltaTime / seconds)

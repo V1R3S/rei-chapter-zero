@@ -27,12 +27,25 @@ public static class Player
     static Vector2 stick; static bool jump; static bool failed; static float clock; static bool shots; static string part, filmName; static bool gates; static int gate; static float nextGate; static bool InGate() { float z = Pos.z; return z > 101f && z < 119f || z > 189f && z < 209f || z > 309f && z < 328f || z > 401f && z < 418f; } static string otherWay; static int film = -1; static Follower traced; public static float traceFrom = -99f;
     static Vector3 Pos => hero.transform.position;
     static float Dt => 1f / fps;
+    // A moment picture by picture: from, every, how many. (Player.Series = new Vector3(10.2f, 0.05f, 16f)) == default ? "" : await Player.Run("careful4")   -> builds/check/series-00.png ...
+    public static Vector3 Series; static int serie;
+
+    // Says where the camera suddenly comes closer or goes away while the hero just runs: more than 13 m/s for its distance to the head
+    static float jumpLast, jumpFrom, jumpTime; static Vector3 jumpHero, jumpEye; static string jumpWhy; static bool jumping;
+    static void Jumps(string what)
+    {
+        if (!what.StartsWith("careful") && !what.StartsWith("only") && !what.StartsWith("whole") || !Camera.main) return;
+        float far = Vector3.Distance(Camera.main.transform.position, Pos + Vector3.up * 0.95f), speed = Mathf.Abs(far - jumpLast) / Dt; bool same = (Pos - jumpHero).magnitude < 0.5f; jumpHero = Pos;
+        if (same && speed > 13f && !jumping) { jumping = true; jumpFrom = jumpLast; jumpTime = clock; var head = Pos + Vector3.up * 1.6f; jumpWhy = string.Join(", ", Physics.SphereCastAll(head, 0.3f, (jumpEye - head).normalized, (jumpEye - head).magnitude, 1 << 8 | 1 << 9, QueryTriggerInteraction.Ignore).OrderBy(h => h.distance).Select(h => $"{h.distance:0.0} m {h.collider.name} x {h.collider.bounds.min.x:0.0}..{h.collider.bounds.max.x:0.0} z {h.collider.bounds.min.z:0.0}..{h.collider.bounds.max.z:0.0}")); }
+        else if (jumping && (speed < 13f || !same)) { jumping = false; if (same && Mathf.Abs(jumpFrom - jumpLast) > 0.7f) log.AppendLine($"  CAMERA JUMP at {jumpTime:0.0} s: {jumpFrom:0.0} m -> {jumpLast:0.0} m in {clock - jumpTime:0.00} s, hero {Pos}, camera {Camera.main.transform.position}, in the way: {jumpWhy}"); }
+        jumpLast = far; jumpEye = Camera.main.transform.position;
+    }
     static Vector2 Flat(Vector3 v) => new Vector2(v.x, v.z);
 
     public static async Task<string> Run(string what, int framesPerSecond = 60, int luck = 1, int gameMinutes = 2, float trace = -99f)
     {
         otherWay = what.Contains(" ") ? what.Substring(what.IndexOf(' ') + 1) : null; if (otherWay != null) what = what.Substring(0, what.IndexOf(' ')); bool bare = what.StartsWith("photo"); if (bare) what = "film" + what.Substring(5); foreach (var ui in UnityEngine.Object.FindObjectsByType<UnityEngine.UIElements.UIDocument>()) if (ui.rootVisualElement != null) ui.rootVisualElement.style.opacity = bare ? 0f : 1f; fps = framesPerSecond; seed = luck; minutes = gameMinutes;
-        if (!Application.isPlaying) return "Start Play mode first"; traceFrom = trace;
+        if (!Application.isPlaying) return "Start Play mode first"; traceFrom = trace; serie = 0;
         hero = UnityEngine.Object.FindAnyObjectByType<HeroMove>(FindObjectsInactive.Include); log = new StringBuilder(); stick = Vector2.zero; jump = false; failed = false; clock = 0f; shots = what.StartsWith("shots"); part = what; gates = what == "gates"; gate = 0; nextGate = 0f; if (gates) what = "whole"; film = what.StartsWith("film") ? 0 : -1; if (film == 0) what = "careful" + what.Substring(4); filmName = what.Substring(what.Length - 1);
         var set = InputSystem.settings; var oldBack = set.backgroundBehavior; var oldEd = set.editorInputBehaviorInPlayMode; bool oldRun = Application.runInBackground;
         set.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus; set.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView; Application.runInBackground = true;
@@ -44,7 +57,7 @@ public static class Player
         Action tick = () =>
         {
             if (InputState.currentUpdateType != InputUpdateType.Dynamic || Time.frameCount == last || done.Task.IsCompleted) return;
-            last = Time.frameCount; Film.Tick(clock); if (what == "falls" || what.StartsWith("camera")) UnityEngine.Object.FindAnyObjectByType<LightBrain>().IsBlind = true; /* this one is about edges, not about the light */ if (flow && flow.IsPaused) { flow.SetPaused(false); log.AppendLine($"  {clock:0.0} s: the game paused because its window lost the mouse. Continued"); } clock += Dt; if (traced && Time.frameCount % 12 == 0 && clock > traceFrom && clock < traceFrom + 6f) log.AppendLine($"   t {clock:0.0} hero {Pos} way {traced.Mind.State} behind {traced.Mind.Behind:0.0} at {traced.Mind.Position} seen {traced.IsSeen} yaw {Camera.main.transform.eulerAngles.y:0}"); if (gates && clock >= nextGate && InGate()) { log.AppendLine($"   gate {gate:00}: hero {Pos}, camera {Camera.main.transform.position}{(InWall() ? " INSIDE A WALL" : "")}"); ScreenCapture.CaptureScreenshot($"../builds/check/gate-{gate++:00}.png"); nextGate = clock + 0.55f; } if (film >= 0 && clock >= film * 1.5f) { log.AppendLine($"   film {film:00}: hero {Pos}, camera {Camera.main.transform.position}"); ScreenCapture.CaptureScreenshot($"../builds/check/film{filmName}-{film++:00}.png"); }
+            last = Time.frameCount; Film.Tick(clock); Jumps(what); if (Series.z > 0f && clock >= Series.x) { Debug.Log($"PICTURE {serie:00} at {clock:0.00} s: {Map.Pose()}"); ScreenCapture.CaptureScreenshot($"../builds/check/series-{serie++:00}.png"); Series += new Vector3(Series.y, 0f, -1f); } if (what == "falls" || what.StartsWith("camera")) UnityEngine.Object.FindAnyObjectByType<LightBrain>().IsBlind = true; /* this one is about edges, not about the light */ if (flow && flow.IsPaused) { flow.SetPaused(false); log.AppendLine($"  {clock:0.0} s: the game paused because its window lost the mouse. Continued"); } clock += Dt; if (traced && Time.frameCount % 12 == 0 && clock > traceFrom && clock < traceFrom + 6f) log.AppendLine($"   t {clock:0.0} hero {Pos} way {traced.Mind.State} behind {traced.Mind.Behind:0.0} at {traced.Mind.Position} seen {traced.IsSeen} yaw {Camera.main.transform.eulerAngles.y:0}"); if (gates && clock >= nextGate && InGate()) { log.AppendLine($"   gate {gate:00}: hero {Pos}, camera {Camera.main.transform.position}{(InWall() ? " INSIDE A WALL" : "")}"); ScreenCapture.CaptureScreenshot($"../builds/check/gate-{gate++:00}.png"); nextGate = clock + 0.55f; } if (film >= 0 && clock >= film * 1.5f) { log.AppendLine($"   film {film:00}: hero {Pos}, camera {Camera.main.transform.position}"); ScreenCapture.CaptureScreenshot($"../builds/check/film{filmName}-{film++:00}.png"); }
             try
             {
                 while (true)
@@ -157,7 +170,7 @@ public static class Player
         jump = false; stick = Vector2.zero; log.AppendLine($"  glide: {from:0.0} m to {Pos.y:0.0} m high, {t:0.0} s, landed {(to - Flat(Pos)).magnitude:0.0} m from the mark"); yield return null;
     }
 
-    static IEnumerator Shot(string kind, string name) { ScreenCapture.CaptureScreenshot("../builds/check/" + name + ".png"); yield return null; yield return null; yield return null; var eye = Camera.main.transform; log.AppendLine($"  {name}: hero {Pos}, camera {eye.position}, {(eye.position - (Pos + Vector3.up * 0.8f)).magnitude:0.0} m"); }
+    static IEnumerator Shot(string kind, string name) { ScreenCapture.CaptureScreenshot("../builds/check/" + name + ".png"); yield return null; yield return null; yield return null; var eye = Camera.main.transform; log.AppendLine($"  {name}: hero {Pos}, camera {eye.position}, {(eye.position - (Pos + Vector3.up * 0.8f)).magnitude:0.0} m, pose {Map.Pose()}"); }
 
     static IEnumerator Shot(string name)
     {

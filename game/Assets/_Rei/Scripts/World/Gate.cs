@@ -24,7 +24,7 @@ namespace Rei
         [Header("The old, heavy door")]
         [Tooltip("Metres per second. 0: the way in stands open from the start.")] [SerializeField] float creeps;
         [Tooltip("Metres. When the hero is as near as this, the door begins to move.")] [SerializeField] float wakes = 14.5f;
-        [Tooltip("The light behind it. It gets as strong as the door is open.")] [SerializeField] Glow glow;
+        [Tooltip("The lantern behind it. Its light falls out as far as the door is open.")] [SerializeField] Glow glow;
 
         const float Slit = 1.55f, Fast = 2.6f; // metres: from here on there is room for the hero, and the door goes faster (metres per second)
         const float Shiver = 0.012f;           // metres
@@ -93,7 +93,7 @@ namespace Rei
             Shine();
         }
 
-        void Shine() { if (glow) glow.color = light * (isPassed ? 0f : Mathf.Clamp01(height / Slit)); }
+        void Shine() { if (glow) glow.color = light * (isPassed ? 1f : Mathf.Clamp01(height / Slit)); }
 
         void OnTriggerEnter(Collider other)
         {

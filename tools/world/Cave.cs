@@ -35,7 +35,7 @@ public static partial class Map
     {
         var scene = EditorSceneManager.GetActiveScene(); if (scene.path != ScenePath) return "Open " + ScenePath + " first";
         Materials(); mats.Clear(); meshes.Clear(); var world = GameObject.Find("World").transform; Group(world, "Place_4_Cave");
-        CaveMouth(); CaveRock(); CaveFloors(); MushroomHall(); DeepHall(); Mine(); HallOfPillars();
+        CaveMouth(); CaveRock(); Shell(); CaveFloors(); MushroomHall(); DeepHall(); Mine(); HallOfPillars();
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
         return $"cave built: {blocks.GetComponentsInChildren<Collider>().Length} colliders, {place.GetComponentsInChildren<MeshRenderer>().Length} things";
     }
@@ -166,7 +166,7 @@ public static partial class Map
         LitSign("Sign behind the crack", -24.1f, 20f, 341.5f, -8f, -1);
         // The corridors: one light at every corner. Three black eyes lie in a row on a stone
         Shroom(a, 'd', -29.1f, 346.4f, 10f, 0.95f, true, CaveFloor(-29.1f, 346.4f) - 0.08f); Shroom(a, 'c', -29.0f, 353.8f, 48f, 0.8f); Put("Lost_Buttons", a, new Vector3(-27.5f, 17f, 354.3f), 14f); Shroom(a, 'e', -20.1f, 354.2f, 0f, 1.25f, true, CaveFloor(-20.1f, 354.2f) - 0.13f);
-        Gem(a, 'c', -21.2f, CaveFloor(-21.2f, 348f) + 1f, 347.9f, 180f, 1.05f); Shroom(a, 'b', -10.9f, 350.2f, -70f, 0.72f); Shroom(a, 'd', -14.3f, 360.4f, -14f, 1.1f, true, CaveFloor(-14.3f, 360.4f) - 0.08f);
+        Gem(a, 'c', -21.2f, CaveFloor(-21.2f, 348f) + 1f, 348.08f, 180f, 1.05f); Shroom(a, 'b', -10.9f, 350.2f, -70f, 0.72f); Shroom(a, 'd', -14.3f, 360.4f, -14f, 1.1f, true, CaveFloor(-14.3f, 360.4f) - 0.08f);
     }
 
     static void DeepHall()
@@ -210,13 +210,31 @@ public static partial class Map
         Sign(name, x, y, z, yaw, way); Shine(art.Find(name), new Vector3(0f, 1.9f, -0.7f), "#ffb02e", 1.1f, 5f);
     }
 
+    // Sometimes the camera stands in the rock and looks along a wall. Rock has no back, so it would see the sky and the valley. This dark skin around the whole mountain
+    // is only there from the inside. It has two holes: the ways in and out.
+    static void Shell()
+    {
+        const float X0 = -36f, X1 = 9f, Z0 = 320.1f, Z1 = 404f, Y0 = -12f, Y1 = 37f; var clay = new Clay(); var dark = Tone(Hex("#58468f"), 0.5f);
+        void Side(Vector3 a, Vector3 b, Vector3 look) { var p = new[] { new Vector3(a.x, Y0, a.z), new Vector3(a.x, Y1, a.z), new Vector3(b.x, Y1, b.z), new Vector3(b.x, Y0, b.z) }; Flat(p, look); }
+        void Flat(Vector3[] p, Vector3 look) { if (Vector3.Dot(Vector3.Cross(p[1] - p[0], p[2] - p[0]), look) < 0f) Array.Reverse(p); clay.Quad(p[0], p[1], p[2], p[3], dark); }
+        void Ends(float z, Vector3 look, float x0, float x1, float y0, float y1) { Side(new Vector3(X0, 0f, z), new Vector3(x0, 0f, z), look); Side(new Vector3(x1, 0f, z), new Vector3(X1, 0f, z), look); Flat(new[] { new Vector3(x0, y1, z), new Vector3(x0, Y1, z), new Vector3(x1, Y1, z), new Vector3(x1, y1, z) }, look); Flat(new[] { new Vector3(x0, Y0, z), new Vector3(x0, y0, z), new Vector3(x1, y0, z), new Vector3(x1, Y0, z) }, look); }
+        Side(new Vector3(X0, 0f, Z0), new Vector3(X0, 0f, Z1), Vector3.right); Side(new Vector3(X1, 0f, Z0), new Vector3(X1, 0f, Z1), Vector3.left); Ends(Z0, Vector3.forward, -22.5f, -17.5f, 20f, 26f); Ends(Z1, Vector3.back, -5f, 0f, 4f, 9f);
+        void Under(float x0, float x1, float z0, float z1, float y) => Flat(new[] { new Vector3(x0, y, z0), new Vector3(x0, y, z1), new Vector3(x1, y, z1), new Vector3(x1, y, z0) }, Vector3.up); Under(-31f, X1, 386.5f, Z1, 3.2f); // below the lowest halls lies the mist of the lake
+        void Behind(float x0, float x1, float z, float y0, float y1) => Flat(new[] { new Vector3(x0, y0, z), new Vector3(x0, y1, z), new Vector3(x1, y1, z), new Vector3(x1, y0, z) }, Vector3.forward); Behind(-14.6f, X1, 386.6f, 0f, 20f); // and behind their wall the deep hall
+        Flat(new[] { new Vector3(X0, Y1, Z0), new Vector3(X0, Y1, Z1), new Vector3(X1, Y1, Z1), new Vector3(X1, Y1, Z0) }, Vector3.down); Flat(new[] { new Vector3(X0, Y0, Z0), new Vector3(X0, Y0, Z1), new Vector3(X1, Y0, Z1), new Vector3(X1, Y0, Z0) }, Vector3.up);
+        const string path = Root + "Art/Craft/Cave_Shell.asset"; AssetDatabase.DeleteAsset(path); var mesh = clay.Bake("Dark around the mountain"); AssetDatabase.CreateAsset(mesh, path); Show(mesh, mesh.name, art, Vector3.zero, Quaternion.identity, NoCollider, Mat("Paint_Shell"));
+    }
+
     static void HallOfPillars()
     {
         var a = T("Hall of pillars", art); LitSign("Sign at the door", -5.75f, 4f, 401.7f, -6f, 1);
-        // A forest of pillars. Their carved ring is as high as your eyes: a round eye, and the small ones with long ears
-        int n = 7600; foreach (var (x, z, s) in new[] { (-12.6f, 393.4f, 2.4f), (-11.6f, 400.4f, 2.2f), (-7.9f, 400.9f, 2f), (-8f, 394.6f, 2.5f), (-3.4f, 396.4f, 2.3f), (-9.6f, 390f, 2.3f), (-4.4f, 391.2f, 2.5f), (0.6f, 392.6f, 2.3f), (0.4f, 399.4f, 2.4f) })
+        // A forest of pillars. a: the whole ring at the height of your eyes, a round eye and the small ones with long ears. b: somebody has scratched the small ones out.
+        // c: only the eye, high up, it looks down on the way. d: it has snapped, and somebody has scratched out the eye
+        int n = 7600; foreach (var (x, z, s, kind, yaw) in new[] { (-12.6f, 393.4f, 2.4f, 'a', 0f), (-11.6f, 400.4f, 2.2f, 'c', 45f), (-7.9f, 400.9f, 2f, 'd', 180f), (-8f, 394.6f, 2.5f, 'b', 90f), (-3.4f, 396.4f, 2.3f, 'c', 225f), (-9.6f, 390f, 2.3f, 'd', 45f), (-4.4f, 391.2f, 2.5f, 'a', 135f), (0.6f, 392.6f, 2.3f, 'b', 315f), (0.4f, 399.4f, 2.4f, 'a', 270f) })
         {
-            Hide(Crag("Stone pillar", blocks, x, z, s, s, 3.4f, 16f, 0.86f, n, "Grey_Cave", Cover)); Put(n % 3 == 0 ? "Hall_Pillar_a" : n % 3 == 1 ? "Hall_Pillar_b" : "Hall_Pillar_c", a, new Vector3(x, 4f, z), Quaternion.Euler(0f, n * 45f % 360f, 0f), new Vector3(s / 2.05f, 1f, s / 2.05f)); Whole(a.GetChild(a.childCount - 1)).GetComponent<WholeFade>().slim = 0.9f; /* a pillar with a hole in it looks broken */ n++;
+            // It goes away as one thing when it is in the way: a pillar with a hole in it looks broken. Its foot stays, so you still know that it is there
+            Hide(Crag("Stone pillar", blocks, x, z, s, s, 3.4f, 16f, 0.86f, n++, "Grey_Cave", Cover)); var turn = Quaternion.Euler(0f, yaw, 0f); var wide = new Vector3(s / 2.05f, 1f, s / 2.05f); Put("Hall_Foot_" + kind, a, new Vector3(x, 4f, z), turn, wide);
+            var pillar = Whole(Put("Hall_Pillar_" + kind, a, new Vector3(x, 4f, z), turn, wide)); pillar.GetComponent<WholeFade>().slim = 0.9f; foreach (var r in pillar.GetComponentsInChildren<MeshRenderer>()) r.sharedMaterial = Mat("Paint_Solid");
         }
         foreach (var (kind, x, z, yaw, size) in new[] { ('a', -13.8f, 395.3f, 20f, 0.8f), ('b', -9.8f, 401.2f, 200f, 1f), ('a', -6.3f, 394.9f, 130f, 0.95f), ('b', -1.8f, 397.6f, 60f, 1.05f), ('a', 1.5f, 397.3f, 250f, 1.05f), ('a', -7f, 388.9f, 310f, 1.15f), ('a', 1.2f, 389.3f, 75f, 0.9f) }) Gem(a, kind, x, 3.98f, z, yaw, size);
         Put("Puddle_a", a, new Vector3(-6.1f, 4.01f, 392.7f), 35f); Put("Puddle_b", a, new Vector3(-10.4f, 4.01f, 398.9f), 80f);

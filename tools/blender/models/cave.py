@@ -166,8 +166,8 @@ def Crystal_b():
 
 def Crystal_c():
     """It grows out of a wall or a pillar: its back is at z = 0 and it points to -z."""
-    m = crystals("Crystal_c", 12, [((0, 0.30, 0.10), (0.15, 0.55, -1), 0.16, 0.95), ((0.18, 0.12, 0.08), (0.75, 0.10, -1), 0.12, 0.66), ((-0.16, 0.20, 0.08), (-0.65, 0.45, -1), 0.11, 0.70), ((0.0, 0.50, 0.08), (-0.1, 1.2, -0.7), 0.10, 0.58)], ())
-    m.rock((0, 0.30, 0.10), (0.75, 0.80, 0.30), CAVE2, points=12, bevel=0.04)
+    m = crystals("Crystal_c", 12, [((0, 0.30, 0.10), (0.15, 0.55, -1), 0.16, 0.95), ((0.12, 0.22, 0.0), (0.62, 0.02, -1), 0.13, 0.62), ((-0.14, 0.24, 0.0), (-0.65, 0.45, -1), 0.12, 0.66), ((0.02, 0.44, 0.0), (-0.1, 1.2, -0.7), 0.11, 0.58)], ())
+    m.rock((0, 0.28, 0.10), (0.92, 0.88, 0.52), mix(CAVE2, "crystal", 0.22), points=13, bevel=0.05)
     return m
 
 
@@ -367,37 +367,72 @@ def Pillar_Upper_a(): return upper("Pillar_Upper_a", 4, 1.35, 5.6)
 def Pillar_Upper_b(): return upper("Pillar_Upper_b", 9, 1.25, 4.4)
 
 
-def hall_pillar(name, seed, lean, crack_):
-    """1 m thick, 12.6 m high, on a floor at y = 0. A forest of these stands before the door."""
+def scratched(m, y, z):
+    """Somebody did not want to see this sign any more: four long scratches where it was."""
+    for i, (x, tall, lean_) in enumerate(((-0.20, 0.52, 9), (-0.07, 0.66, 12), (0.07, 0.60, 7), (0.21, 0.44, 14))):
+        a = math.radians(lean_)
+        stroke(m, [(x - math.sin(a) * tall / 2, y + tall / 2), (x + math.sin(a) * tall / 2, y - tall / 2)], 0.045, z, DARK, deep=0.02)
+
+
+def hall_pillar(name, seed, lean, signs, ring=1.62, first=1.75, bands=(0, 3), broken=0.0):
+    """1 m thick, 12.6 m high, on a floor at y = 0. A forest of these stands before the door. Its foot is a model of its own.
+    signs: one letter for each side. e: the eye, r: the small one with ears, x: scratched out, -: nothing. broken: here it has snapped, and the upper part hangs over it"""
     m = Model(name, seed)
-    drum(m, -0.5, 0.42, 1.10, CUT, bevel=0.08), drum(m, 0.40, 0.72, 1.02, mix(CUT, CAVE2, 0.4), bevel=0.05)
+    drum(m, 0.40, 0.72, 1.02, mix(CUT, CAVE2, 0.4), bevel=0.05)
     y, i = 0.70, 0
     c = mix(CUT, CAVE2, 0.55)
     at = lambda y: (lean[0] * y, lean[1] * y)
     while y < 12.2:
-        t = 1.75 if i == 0 else m.r(1.3, 2.4)
+        t = first if i == 0 else m.r(1.3, 2.4)
         t = min(t, 12.6 - y)
-        drum(m, y, y + t - 0.02, 0.96 * m.r(0.96, 1.02), c if i % 2 else mix(c, CAVE2, 0.5), at=at(y), turn_=m.r(-5, 5) if i else 0)
+        color = c if i % 2 else mix(c, CAVE2, 0.5)
+        if broken and y < broken < y + t:
+            drum(m, y, broken, 0.96, color, at=at(y), turn_=2, broken=0.5)
+            y = broken + 2.6
+            drum(m, y, y + 1.5, 0.96, mix(c, CAVE2, 0.5), at=at(y), turn_=-3, broken=-0.6)
+            y += 1.48
+            i += 1
+            continue
+        drum(m, y, y + t - 0.02, 0.96 * m.r(0.96, 1.02), color, at=at(y), turn_=m.r(-5, 5) if i else 0)
         y += t
-        if i in (0, 3):
+        if i in bands:
             drum(m, y, y + 0.30, 1.05, CUT, at=at(y), bevel=0.05)
             y += 0.30
         i += 1
-    for f in range(8):  # the carved ring at the height of your eyes
-        m.push((0, 1.62, 0), (0, f * 45, 0))
-        (sign_eye if f % 2 else sign_ears)(m, 0, 0, 0.92, -0.925, mix(CUT, "wall", 0.25))
-        m.pop()
-    if crack_:  # a piece has broken out of the ring at its foot
-        m.push((0, 0, 0), (0, crack_, 0))
-        m.rock((0.35, 0.05, -1.25), (0.62, 0.30, 0.42), c, points=10), m.rock((-0.2, 0.0, -1.38), (0.3, 0.2, 0.26), CUT, points=8)
+    for f, sign in enumerate(signs):  # the carved ring
+        m.push((0, ring, 0), (0, f * 45, 0))
+        if sign == "x":
+            scratched(m, 0, -0.93)
+        elif sign != "-":
+            (sign_eye if sign == "e" else sign_ears)(m, 0, 0, 0.92, -0.925, mix(CUT, "wall", 0.25))
         m.pop()
     m.occlude(reach=1.0, strength=0.5, rays=18, ground=0.0)
     return m
 
 
-def Hall_Pillar_a(): return hall_pillar("Hall_Pillar_a", 3, (0.010, 0.0), 0)
-def Hall_Pillar_b(): return hall_pillar("Hall_Pillar_b", 7, (-0.012, 0.008), 200)
-def Hall_Pillar_c(): return hall_pillar("Hall_Pillar_c", 12, (0.0, -0.012), 120)
+def hall_foot(name, seed, crack_, rubble=False):
+    """It stays when the pillar goes away in front of the camera. So you still see that something stands there."""
+    m = Model(name, seed)
+    drum(m, -0.5, 0.42, 1.10, CUT, bevel=0.08)
+    c = mix(CUT, CAVE2, 0.55)
+    if crack_:  # a piece has broken out
+        m.push((0, 0, 0), (0, crack_, 0))
+        m.rock((0.35, 0.05, -1.25), (0.62, 0.30, 0.42), c, points=10), m.rock((-0.2, 0.0, -1.38), (0.3, 0.2, 0.26), CUT, points=8)
+        m.pop()
+    if rubble:  # what fell down when it snapped
+        m.rock((1.42, 0.12, 0.35), (0.62, 0.46, 0.55), c, rot=(12, 30, 20), points=10), m.rock((1.75, 0.02, -0.25), (0.36, 0.26, 0.32), CUT, points=8), m.rock((0.95, 0.02, 1.15), (0.44, 0.30, 0.4), c, rot=(0, 60, 14), points=9)
+    m.occlude(reach=0.8, strength=0.45, rays=18, ground=0.0)
+    return m
+
+
+def Hall_Pillar_a(): return hall_pillar("Hall_Pillar_a", 3, (0.010, 0.0), "rererere")
+def Hall_Pillar_b(): return hall_pillar("Hall_Pillar_b", 7, (-0.012, 0.008), "xexe-exe", bands=(0, 2))
+def Hall_Pillar_c(): return hall_pillar("Hall_Pillar_c", 12, (0.0, -0.012), "e---e---", ring=2.75, first=3.2, bands=(1, 4))
+def Hall_Pillar_d(): return hall_pillar("Hall_Pillar_d", 17, (0.006, 0.006), "-r-xr--r", first=2.1, bands=(0,), broken=5.2)
+def Hall_Foot_a(): return hall_foot("Hall_Foot_a", 3, 0)
+def Hall_Foot_b(): return hall_foot("Hall_Foot_b", 7, 200)
+def Hall_Foot_c(): return hall_foot("Hall_Foot_c", 12, 120)
+def Hall_Foot_d(): return hall_foot("Hall_Foot_d", 17, 0, True)
 
 
 # ---------------------------------------------------------------- water, roots, moss
@@ -515,9 +550,9 @@ def Mine_Support_a():
     return m
 
 
-def lantern(m, y, glass=mix(DARK, "metal", 0.35)):
+def lantern(m, y, glass=mix(DARK, "metal", 0.35), glow=0.0):
     """Old and empty. y: its foot."""
-    m.lathe((0, y, 0), [(0.15, 0), (0.17, 0.05), (0.12, 0.08)], OLD, sides=8), m.lathe((0, y + 0.07, 0), [(0.10, 0), (0.115, 0.12), (0.09, 0.22)], glass, sides=8)
+    m.lathe((0, y, 0), [(0.15, 0), (0.17, 0.05), (0.12, 0.08)], OLD, sides=8), m.lathe((0, y + 0.07, 0), [(0.10, 0), (0.115, 0.12), (0.09, 0.22)], glass, sides=8, glow=glow)
     m.lathe((0, y + 0.28, 0), [(0.13, 0), (0.17, 0.03), (0.08, 0.12), (0.04, 0.14)], OLD, sides=8)
     for k in range(3):
         a = k * 2.094 + 0.4
@@ -661,6 +696,14 @@ def Old_Lamp():
     return m
 
 
+def Lit_Lamp():
+    """The only one that still burns: whoever ran to the bus last has put it down behind the door."""
+    m = Model("Lit_Lamp", 6)
+    lantern(m, 0.0, "#ffb02e", 1.0), tube(m, [(-0.10, 0.40, 0), (-0.09, 0.52, 0), (0.0, 0.57, 0), (0.09, 0.52, 0), (0.10, 0.40, 0)], 0.018, IRON, sides=4)
+    m.occlude(reach=0.3, strength=0.3, rays=16, ground=0.0)
+    return m
+
+
 # ---------------------------------------------------------------- the door between the mountain and the road
 def door_frame(name, seed, tall, wide=4.0, outside=False):
     """Timber around a hole of 4 m. (0, 0, 0) is the middle of the threshold; the wood stands at -z of it (outside: at +z)."""
@@ -762,9 +805,9 @@ def Mine_Door_b(): return mine_door("Mine_Door_b", 7, 5.60)
 
 MODELS = [Mushroom_a, Mushroom_b, Mushroom_c, Mushroom_d, Mushroom_e, Mushroom_f, Crystal_a, Crystal_b, Crystal_c,
           Stalactite_a, Stalactite_b, Stalactite_c, Stalagmite_a, Stalagmite_b, Stalagmite_c, Cave_Wall_a, Cave_Wall_b, Cave_Wall_c, Cave_Ceiling_a, Cave_Ceiling_b, Cave_Ceiling_c,
-          Crack_Edge_a, Crack_Edge_b, Crack_Edge_c, Pillar_a, Pillar_b, Pillar_c, Pillar_d, Pillar_Upper_a, Pillar_Upper_b, Hall_Pillar_a, Hall_Pillar_b, Hall_Pillar_c,
+          Crack_Edge_a, Crack_Edge_b, Crack_Edge_c, Pillar_a, Pillar_b, Pillar_c, Pillar_d, Pillar_Upper_a, Pillar_Upper_b, Hall_Pillar_a, Hall_Pillar_b, Hall_Pillar_c, Hall_Pillar_d, Hall_Foot_a, Hall_Foot_b, Hall_Foot_c, Hall_Foot_d,
           Puddle_a, Puddle_b, Root_a, Root_b, Lost_Ear, Lost_Buttons, Old_Bridge_a, Old_Bridge_b,
-          Mine_Support_a, Mine_Support_b, Rails_Old, Rails_Old_End, Mine_Cart, Miner_Lunch, Pickaxe, Bucket, Old_Lamp,
+          Mine_Support_a, Mine_Support_b, Rails_Old, Rails_Old_End, Mine_Cart, Miner_Lunch, Pickaxe, Bucket, Old_Lamp, Lit_Lamp,
           Mine_Door_Frame_a, Mine_Door_Frame_b, Rail_Hole_Frame, Helmet_Board, Mine_Door_a, Mine_Door_b]
 VIEWS.update({"Cave_Ceiling_a": [(25, -30), (120, -30)], "Cave_Ceiling_b": [(25, -30), (120, -30)], "Cave_Ceiling_c": [(25, -30), (120, -30)], "Crack_Edge_a": [(200, 24)], "Crack_Edge_b": [(200, 24)], "Crack_Edge_c": [(200, 24)],
               "Mushroom_a": [(25, -10), (205, 25)], "Puddle_a": [(20, 40)], "Puddle_b": [(20, 40)], "Lost_Ear": [(20, 45)], "Lost_Buttons": [(20, 35)], "Mine_Door_Frame_b": [(200, 8)], "Rail_Hole_Frame": [(200, 8)], "Helmet_Board": [(200, 5)],

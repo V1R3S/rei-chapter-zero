@@ -11,7 +11,7 @@ namespace Rei
     [RequireComponent(typeof(Volume))]
     public class Dread : MonoBehaviour
     {
-        const float From = 8f, Full = 2.5f;  // metres of way behind the hero
+        const float From = 12f, Full = 2.5f;  // metres of way behind the hero
         const float Close = 0.15f, Beat = 0.09f; // how much stronger the dark edge gets: all the time, and at a step
         const float BeatTime = 0.24f, InTime = 0.25f, OutTime = 0.12f; // seconds
 
