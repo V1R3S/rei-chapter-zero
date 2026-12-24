@@ -244,7 +244,8 @@ public static partial class Map
         Hide(Ramp("Bridge, first half", blocks, -6.3f, -2.7f, 59.6f, 54f, 62.3f, 53.2f, 0.7f, "Grey_Stone", Ground)); Hide(Ramp("Bridge, second half", blocks, -6.3f, -2.7f, 65.3f, 52.1f, 71f, 50f, 0.7f, "Grey_Stone", Ground));
         Put("Bridge_Up", art, new Vector3(-4.5f, 54f, 59.6f)); Put("Bridge_Down", art, new Vector3(-4.5f, 50f, 71f));
         // The fallen tree in the forest
-        Hide(Ramp("Fallen tree over the ravine", blocks, 30.3f, 31.7f, 58.4f, 52.66f, 72.4f, 50.2f, 1.1f, "Grey_Wood", Ground)); Put("Fallen_Tree", art, new Vector3(31f, 51.43f, 65.4f), Quaternion.LookRotation(new Vector3(0f, 50.2f - 52.66f, 14f)), Vector3.one);
+        Hide(Ramp("Fallen tree over the ravine", blocks, 30.3f, 31.7f, 58.4f, 52.66f, 72.4f, 50.2f, 1.1f, "Grey_Wood", Ground)); var oldBridge = Put("Old_Bridge", art, new Vector3(31f, 51.43f, 65.4f), Quaternion.LookRotation(new Vector3(0f, 50.2f - 52.66f, 14f)), Vector3.one); Loose(oldBridge); Set(oldBridge.gameObject.AddComponent<OldBridge>(), ("hero", UnityEngine.Object.FindAnyObjectByType<HeroMove>(FindObjectsInactive.Include)));
+        foreach (var (z, x) in new[] { (-6.77f, 0.62f), (6.77f, -0.62f) }) { var lamp = T("Glow", oldBridge); lamp.localPosition = new Vector3(x, 1.5f, z); var glow = lamp.gameObject.AddComponent<Glow>(); glow.color = Hex("#ffb445") * 1.5f; glow.reach = 7f; }
         // The waterfall drops from the summit into the crack.
         var w = T("Waterfall", art); Crag("Lip of the waterfall", blocks, -28.8f, 63f, 6.4f, 7f, 40f, 60.4f, 0.66f, 72, "Grey_Rock", Cover); 
         Curtain("Water", w, new Vector3(-26.9f, 60.3f, 63f), new Vector3(1f, 0f, 0.05f), 3.4f, 27f, 1.6f);

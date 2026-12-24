@@ -14,7 +14,7 @@ public static partial class Player
     {
         string[] w = (otherWay ?? "run").Split(' '); string kind = w[0], view = w.Length > 2 ? w[2] : w.Length > 1 && !char.IsDigit(w[1][0]) ? w[1] : "side"; int act = w.Length > 1 && char.IsDigit(w[1][0]) ? int.Parse(w[1]) : -1;
         yield return ToStart(); yield return Wait(3.3f); UnityEngine.Object.FindAnyObjectByType<LightBrain>().IsBlind = true;
-        var look = UnityEngine.Object.FindAnyObjectByType<HeroLook>(); var rig = look.GetComponentInChildren<ToyRig>(); const int Size = 380, Cols = 6;
+        var look = UnityEngine.Object.FindAnyObjectByType<HeroLook>(); var rig = look.GetComponentInChildren<ToyRig>(); const int Size = 380; int Cols = (otherWay ?? "").StartsWith("window") ? 10 : 6;
         var go = new GameObject("Toy film") { hideFlags = HideFlags.HideAndDontSave }; var cam = go.AddComponent<Camera>(); cam.CopyFrom(Camera.main); cam.enabled = false; cam.fieldOfView = 17f; cam.nearClipPlane = 0.1f; var rt = new RenderTexture(Size, Size, 24, RenderTextureFormat.ARGB32); cam.targetTexture = rt;
         go.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>().renderPostProcessing = true; var tiles = new List<Color32[]>();
         Vector3 from = view == "back" ? new Vector3(0.5f, 0.9f, -3.6f) : view == "front" ? new Vector3(-0.5f, 0.8f, 3.6f) : view == "top" ? new Vector3(0f, 4.2f, -0.4f) : new Vector3(3.7f, 0.7f, 0.3f);
@@ -33,7 +33,20 @@ public static partial class Player
                 var old = RenderTexture.active; RenderTexture.active = rt; var tex = new Texture2D(Size, Size, TextureFormat.RGB24, false); tex.ReadPixels(new Rect(0, 0, Size, Size), 0, 0); RenderTexture.active = old; tiles.Add(tex.GetPixels32()); UnityEngine.Object.Destroy(tex);
             }
         }
-        if (kind == "run" || kind == "walk")
+        if (kind == "window")
+        {
+            // "toy window 3": the shadow play in the window of house 3, half a minute, two pictures a second. The rabbit stands in front of it.
+            var who = GameObject.Find("World").transform.Find("Village lights/House " + Mathf.Max(act, 1)).GetComponentInChildren<Dweller>(true); Vector3 out_ = -who.transform.forward, at = who.transform.position;
+            float ground = Map.Height(at.x + out_.x * 6f, at.z + out_.z * 6f, at.y + 3f); hero.Teleport(new Vector3(at.x + out_.x * 6f, (float.IsNaN(ground) ? at.y - 2f : ground) + 0.1f, at.z + out_.z * 6f)); yield return Wait(0.3f);
+            cam.fieldOfView = 26f; int n = Mathf.RoundToInt(30f * fps);
+            for (int i = 0; i < n; i++)
+            {
+                yield return null; if (i % 30 != 0) continue;
+                go.transform.position = at + out_ * 3.4f + Vector3.up * 0.5f; go.transform.LookAt(at + Vector3.up * 0.5f); cam.Render();
+                var old = RenderTexture.active; RenderTexture.active = rt; var tex = new Texture2D(Size, Size, TextureFormat.RGB24, false); tex.ReadPixels(new Rect(0, 0, Size, Size), 0, 0); RenderTexture.active = old; tiles.Add(tex.GetPixels32()); UnityEngine.Object.Destroy(tex);
+            }
+        }
+        else if (kind == "run" || kind == "walk")
         {
             push = kind == "walk" ? 0.4f : 1f; yield return Shoot(0.3f); stick = Vector2.up * push; yield return Shoot(kind == "walk" ? 1.6f : 0.9f, kind == "walk" ? 3 : 2); stick = Vector2.zero; yield return Shoot(0.5f, 2);
             log.AppendLine($"  a foot on the ground slid at most {worstSlide:0.00} m/s while the rabbit went up to {hero.Settings.runSpeed * push:0.0} m/s");

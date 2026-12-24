@@ -101,6 +101,7 @@ Material:
     - _SpecularHighlights: 0
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
+    - _Stamp: 0
     - _Surface: 0
     - _Wet: 1
     - _Wind: 0

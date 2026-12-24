@@ -32,7 +32,7 @@ Needs: a warm home that you leave. One long street down to a gate, and a table t
 |---|---|---|
 | Houses | Eight houses, each different, and the small empty hut. The glass is a model of its own, because it goes dark | 2 |
 | Landmarks | Clock_Tower with a stopped clock, Old_Tree with tree house and swing, Village_Gate | 2 |
-| Cover | Stone_Gate, Well, three stalls, Log_Pile, Hay_Wagon, Turned_Wagon, Statue, Cart, Fallen_Tree |  |
+| Cover | Stone_Gate, Well, three stalls, Log_Pile, Hay_Wagon, Turned_Wagon, Statue, Cart, Old_Bridge |  |
 | Stories | Table_for_Eight, Toy_Rabbit on the stairs, Statue_Head, Tent and Campfire in the forest, Chapel and graves, cable car, Timetable |  |
 | Small things | Barrels, crates, pots, fences, vegetable beds, beehives, washing, water channel, pines |  |
 

@@ -35,8 +35,14 @@ public static partial class Map
             }
         }
         if (best.score > 900f) return;
-        var shade = Put("Shade_" + who, house, house.InverseTransformPoint(best.at)); shade.name = "Dweller"; shade.localScale *= 1.3f; shade.rotation = Quaternion.LookRotation(-best.way); foreach (var r in shade.GetComponentsInChildren<MeshRenderer>()) r.shadowCastingMode = ShadowCastingMode.Off; Loose(shade);
-        var d = shade.gameObject.AddComponent<Dweller>(); Set(d, ("hero", hero), ("giantsLight", brain));
+        // A shadow play: from the side at their work (Play_N, a puppet with joints), and from the front when they look at you (Shade_N).
+        var shade = T("Dweller", house, house.InverseTransformPoint(best.at)); shade.localScale = Vector3.one * 1.3f; shade.rotation = Quaternion.LookRotation(-best.way);
+        var front = Put("Shade_" + who, shade, Vector3.zero); front.name = "Front"; var side = Put("Play_" + who, shade, Vector3.zero); side.name = "Side"; if (who[0] % 2 == 0) side.localScale = new Vector3(-1f, 1f, 1f); // not all look the same way
+        Transform body = side.Find("Body"), head = side.Find("Head"), arm = side.Find("Arm"), prop = side.Find("Prop"); head.SetParent(body, true); arm.SetParent(body, true);
+        // A shadow is dark, whatever lamp burns beside it. Only its eyes glow.
+        MakeMat("Paint_Puppet", "#ffffff", L.Plain, 1f, 0f, false, null, 0f, 0f, false); var paper = Load<Material>("Art/Materials/Paint_Puppet.mat"); paper.SetFloat("_Painted", 1f); paper.SetFloat("_GlowTaken", 0f); paper.SetFloat("_Wet", 0f); paper.SetFloat("_Moss", 0f); EditorUtility.SetDirty(paper);
+        foreach (var r in shade.GetComponentsInChildren<MeshRenderer>()) { r.shadowCastingMode = ShadowCastingMode.Off; r.sharedMaterial = paper; } Loose(shade);
+        var d = shade.gameObject.AddComponent<Dweller>(); Set(d, ("hero", hero), ("giantsLight", brain), ("work", who[0] - '1'), ("side", side), ("body", body), ("head", head), ("arm", arm), ("prop", prop), ("front", front));
     }
 
     // The follower has no body while you look away. Only its feet come down: a dark print and some dust.

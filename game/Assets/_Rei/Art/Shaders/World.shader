@@ -26,8 +26,11 @@ Shader "Rei/World"
         _GlowPower("How bright a glowing spot is", Float) = 1.25
         _GlowTaken("How much of the small lights around it falls on it", Range(0, 1)) = 1
         _Fog("How much of the mist it takes on", Range(0, 1)) = 1
-        _Gone("Goes away as a whole", Range(0, 1)) = 0
+        _Gone("Goes away as a whole, softly: only for a material that blends (Paint_Whole)", Range(0, 1)) = 0
         _SeeThrough("1: cut away right at the lens, 0: never", Float) = 1
+        [Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend("Blend: this", Float) = 1
+        [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend("Blend: over that", Float) = 0
+        _Stamp("Stencil bit it stamps where you see it. The rabbit: 4, so its outline behind walls knows where not to draw", Float) = 0
         [Toggle] _Slabs("Slabs on a rock: uv says where they look to, and how far out they come", Float) = 0
     }
     SubShader
@@ -86,6 +89,8 @@ Shader "Rei/World"
         {
             Name "ForwardLit"
             Tags { "LightMode" = "UniversalForward" }
+            Blend [_SrcBlend] [_DstBlend]
+            Stencil { Ref [_Stamp] WriteMask [_Stamp] Comp Always Pass Replace }
 
             HLSLPROGRAM
             #pragma vertex vert
@@ -179,7 +184,7 @@ Shader "Rei/World"
             half4 frag(Varyings input) : SV_Target
             {
                 if (input.inFront < 0.0) discard;
-                if (_Gone > 0.0) Fade(input.positionCS, _Gone);
+                if (_Gone > 0.97) discard;
                 if (_SeeThrough > 0.1) SeeThrough(input.positionWS, input.positionCS, step(0.75, _SeeThrough));
                 half3 flat = normalize(input.normalWS);
                 half3 view = normalize(_WorldSpaceCameraPos - input.positionWS);
@@ -332,7 +337,7 @@ Shader "Rei/World"
                 color += Haze(_WorldSpaceCameraPos, input.positionWS);
                 // In the mountain the camera may look out of the rock (SeeThrough.hlsl). What is not in the room in front of it is rock: just dark.
                 if (_Fog <= 0.0 || _ReiInside > 0.5 && BehindTheRock(input.positionWS)) color = _ReiInsideFog.rgb * _ReiInsideFog.rgb;
-                return half4(color, 1.0);
+                return half4(color, 1.0 - _Gone);
             }
             ENDHLSL
         }

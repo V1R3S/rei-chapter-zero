@@ -215,10 +215,11 @@ def house(name, w, d, wall_h, ridge_z, color, windows, doors, chimneys=(), seed=
         m.box((0, hh / 2 + t / 2, -0.07), (ww + 2 * t + 0.10, t + 0.02, 0.28), trim, bevel=0.045, crooked=0.012, mat="paint")
         m.box((0, -hh / 2 - t / 2, -0.10), (ww + 2 * t + 0.16, t, 0.36), trim, bevel=0.045, crooked=0.012, mat="paint")
         if lattice:
-            # small panes in lead, set on their corners
-            for k in range(-3, 4):
-                for lean in (-1, 1):
-                    m.box((k * ww / 5, 0, -0.07), (0.035, (hh + ww) * 0.75, 0.035), "metal", rot=(0, 0, lean * 40), bevel=0, crooked=0, mat="metal")
+            # small panes in lead: three across, four up
+            for k in (-1, 1):
+                m.box((k * ww / 6, 0, -0.105), (0.035, hh, 0.035), "metal", bevel=0, crooked=0, mat="metal")
+            for k in (-1, 0, 1):
+                m.box((0, k * hh / 4, -0.105), (ww, 0.035, 0.035), "metal", bevel=0, crooked=0, mat="metal")
         else:
             m.box((0, 0, -0.07), (0.10, hh, 0.10), trim, bevel=0.02, crooked=0, mat="paint")
             m.box((0, 0.02, -0.07), (ww, 0.10, 0.10), trim, bevel=0.02, crooked=0, mat="paint")

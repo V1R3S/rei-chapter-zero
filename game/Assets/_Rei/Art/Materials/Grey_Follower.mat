@@ -30,6 +30,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Bump: 0.12
+    - _DstBlend: 0
     - _Fog: 1
     - _GlowPower: 1.25
     - _GlowTaken: 1
@@ -44,6 +45,8 @@ Material:
     - _Scale: 3
     - _SeeThrough: 0
     - _Slabs: 0
+    - _SrcBlend: 1
+    - _Stamp: 0
     - _Wet: 1
     - _Wind: 0
     - _WorldPattern: 0

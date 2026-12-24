@@ -54,7 +54,7 @@ Shader "Rei/Through"
             half4 frag(float4 positionCS : SV_POSITION) : SV_Target
             {
                 clip(_ReiInGrass - 0.01);
-                if (_Mark > 7.5) Fade(positionCS, 1.0 - _ReiInGrass);
+                if (_Mark > 7.5 && _ReiInGrass < 0.5) discard; // no dots: it is there or it is not
                 return _Tint;
             }
             ENDHLSL

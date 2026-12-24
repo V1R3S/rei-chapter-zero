@@ -1216,44 +1216,6 @@ def Fallen_Trunk():
     return done(m, 0.7, 0.5)
 
 
-@model((60, 24), (150, 14))
-def Fallen_Tree():
-    """The bridge over the ravine. (0, 0, 0) is the middle of its flat top, 14.2 m along z, 1.4 m wide to walk on."""
-    m = Model("Fallen_Tree", 26)
-    sec = [(-0.70, 0.0), (0.70, 0.0), (0.90, -0.34), (0.84, -0.85), (0.42, -1.20), (-0.42, -1.22), (-0.86, -0.82), (-0.91, -0.34)]
-    rings, v, f, c = 7, [], [], []
-    n = len(sec)
-    for i in range(rings + 1):
-        z = -7.12 + 14.24 * i / rings
-        k = 1.06 - 0.16 * i / rings
-        for j, (x, y) in enumerate(sec):
-            v.append(((x * k if j > 1 else x) + m.r(-0.04, 0.04) * (j > 1), y * k + (m.r(-0.05, 0.05) if j > 1 else 0), z + (m.r(-0.1, 0.1) if 0 < i < rings else 0)))
-    top = mix(BARK2, "hay", 0.35)
-    for i in range(rings):
-        for j in range(n):
-            q = (j + 1) % n
-            f.append((i * n + j, i * n + q, (i + 1) * n + q, (i + 1) * n + j))
-            c.append(top if j == 0 else mix(BARK, BARK2, m.r(0, 0.6)))
-    f += [tuple(range(n)), tuple(range(rings * n, (rings + 1) * n))]
-    c += [CUT, CUT]
-    painted(m, v, f, c, facevary=0.05)
-    cut_end(m, (0, -0.58, -7.13), 0.66), cut_end(m, (0, -0.52, 7.13), 0.56, (0, 180, 0))
-    # somebody cut the top flat and nailed boards on it, so that the old people do not slip
-    z = -6.6
-    while z < 6.6:
-        if m.rnd.random() < 0.8:
-            m.box((m.r(-0.04, 0.04), 0.012, z), (m.r(1.28, 1.48), 0.06, 0.24), BARK2, rot=(0, m.r(-7, 7), 0), bevel=0.018, vary=0.14)
-        z += m.r(0.75, 1.15)
-    for z, s, l, d in ((-4.6, 1, 0.9, 0.25), (-2.2, -1, 1.5, -0.1), (0.8, 1, 1.9, 0.3), (2.6, -1, 1.1, 0.35), (4.4, 1, 1.3, -0.2)):  # what is left of its branches
-        m.log((s * 0.55, -0.55, z), (s * (0.85 + l * 0.6), -0.55 + d, z + l * 0.5), 0.17, BARK, r1=0.09, sides=6, bevel=0.015, cut=CUT)
-        if l > 1.4:
-            m.log((s * (0.85 + l * 0.4), -0.55 + d * 0.7, z + l * 0.35), (s * (1.2 + l * 0.6), -0.95 + d, z + l * 0.9), 0.09, BARK, r1=0.04, sides=5, bevel=0)
-    for z, w in ((-5.4, 1.6), (1.4, 1.8), (5.2, 1.2)):
-        s = 1 if z < 0 or z > 4 else -1
-        turf(m, [(s * 0.50, z), (s * 0.82, z), (s * 0.84, z + w), (s * 0.56, z + w)][:: s], -0.02, hang=0.42, thick=0.05, color=mix("grass", "tree", 0.35))
-    return done(m, 0.9, 0.5, ground=None)
-
-
 @model((16, 12), (-130, 14))
 def Tent():
     """The woodcutter has not slept here for a while. 3 x 2 x 3.4 m, like its block."""
@@ -2630,3 +2592,184 @@ def lantern_post(m, k):
         m.box((x + math.cos(a) * 0.115, top - 0.28, math.sin(a) * 0.115), (0.022, 0.34, 0.022), "brass", bevel=0.005, crooked=0, mat="metal")
     m.lathe((x, top - 0.44, 0), [(0.10, 0), (0.108, 0.16), (0.10, 0.32)], "#ffb445", sides=6, glow=1.0, vary=0)
     done(m, reach=0.3, strength=0.4)
+
+
+@family(["Play_1", "Play_2", "Play_3", "Play_4", "Play_5", "Play_6", "Play_7", "Play_8"], (0, 0))
+def shadow_play(m, who):
+    """The people of the eight houses at their evening work, seen from the side: shadow puppets behind the warm glass, cut out of dark paper,
+    with a joint at the neck and one at the shoulder. Dweller.cs moves them. The one who looks at you is Shade_1 to 8: the same person from the front.
+    (0, 0, 0) is the middle of the window sill, x runs along the window, the puppet looks to +x.
+    1 mole sews, 2 mouse rocks in its chair, 3 owl winds a clock, 4 hedgehog stirs a pot, 5 badger hammers a shoe, 6 fox cuts cloth, 7 frog reads, 8 sheep spins wool."""
+    dark, z = "shadow", 0.010
+
+    def flat(points, color=dark, depth=1.0):
+        m.hull([(x, y, s * z * depth) for x, y in points for s in (-1, 1)], color, bevel=0)
+
+    def disc(x, y, rx, ry=None, rot=0):
+        m.ball((x, y, 0), (rx, ry or rx, z), dark, detail=2, vary=0, rot=(0, 0, rot))
+
+    big = {"1": 1.0, "2": 0.80, "3": 1.0, "4": 0.92, "5": 1.04, "6": 1.02, "7": 0.82, "8": 0.98}[who]
+    seat = {"2": 0.0}.get(who, 0.0)
+    m.push((-0.10, seat, 0), scale=big)
+    # ---- the body: it sits bent over its work
+    m.part("Body", (-0.10, 0, 0))
+    flat([(-0.17, 0), (0.15, 0), (0.14, 0.14), (0.10, 0.27), (-0.02, 0.31), (-0.13, 0.27), (-0.19, 0.14)])
+    # ---- the head, on a neck joint
+    m.part("Head", (-0.10 + 0.03 * big, seat + 0.29 * big, 0))
+    hx, hy = 0.05, 0.43
+    disc(hx, hy, 0.15, 0.145)
+    if who == "1":    # mole: a long nose and its hat
+        flat([(0.15, 0.46), (0.33, 0.39), (0.16, 0.34)]); flat([(-0.14, 0.53), (0.24, 0.55), (0.24, 0.58), (-0.14, 0.56)]); flat([(-0.07, 0.55), (0.14, 0.56), (0.11, 0.72), (-0.05, 0.71)])
+    elif who == "2":  # mouse: one big round ear, a thin nose
+        disc(-0.03, 0.61, 0.105); flat([(0.15, 0.45), (0.30, 0.40), (0.16, 0.36)]); disc(0.30, 0.40, 0.018)
+    elif who == "3":  # owl: a small hooked beak and two tufts
+        flat([(0.17, 0.45), (0.25, 0.41), (0.19, 0.37)]); flat([(-0.06, 0.54), (-0.02, 0.68), (0.03, 0.56)]); flat([(0.07, 0.56), (0.14, 0.67), (0.15, 0.53)])
+    elif who == "4":  # hedgehog: a pointed nose, and spines all down its back
+        flat([(0.15, 0.47), (0.31, 0.42), (0.16, 0.35)])
+        for i in range(6):
+            a = math.radians(100 + i * 26)
+            bx, by = hx + math.cos(a) * 0.13, hy + math.sin(a) * 0.13
+            flat([(bx - math.sin(a) * 0.035, by + math.cos(a) * 0.035), (bx + math.cos(a) * 0.10, by + math.sin(a) * 0.10), (bx + math.sin(a) * 0.035, by - math.cos(a) * 0.035)])
+    elif who == "5":  # badger: a strong nose and a flat cap
+        flat([(0.14, 0.48), (0.31, 0.43), (0.31, 0.38), (0.15, 0.34)]); flat([(-0.12, 0.54), (0.20, 0.55), (0.30, 0.52), (0.30, 0.55), (0.12, 0.62), (-0.08, 0.61)])
+    elif who == "6":  # fox: a long fine nose, a tall ear
+        flat([(0.14, 0.48), (0.36, 0.40), (0.15, 0.35)]); flat([(-0.08, 0.53), (-0.02, 0.74), (0.08, 0.56)])
+    elif who == "7":  # frog: a wide mouth, an eye on top, the long cap hangs down its back
+        flat([(0.12, 0.47), (0.25, 0.44), (0.25, 0.39), (0.12, 0.35)]); disc(0.10, 0.575, 0.05)
+        flat([(-0.10, 0.50), (0.02, 0.57), (-0.16, 0.62), (-0.30, 0.50), (-0.33, 0.36), (-0.28, 0.36)]); disc(-0.31, 0.34, 0.035)
+    else:             # grandmother sheep: curls and a bun
+        for x, y, r in ((-0.06, 0.55, 0.08), (0.05, 0.58, 0.075), (0.13, 0.52, 0.06), (-0.12, 0.46, 0.07), (-0.15, 0.60, 0.055)):
+            disc(x, y, r)
+        flat([(0.16, 0.45), (0.27, 0.41), (0.27, 0.37), (0.16, 0.36)])
+    # ---- the arm, on a shoulder joint. It reaches forward to the work
+    m.part("Arm", (-0.10 + 0.06 * big, seat + 0.235 * big, 0))
+    flat([(0.03, 0.26), (0.10, 0.24), (0.27, 0.165), (0.31, 0.13), (0.27, 0.10), (0.20, 0.13), (0.04, 0.19)])
+    disc(0.30, 0.135, 0.04)
+    if who == "1":    # a needle in the hand
+        flat([(0.30, 0.13), (0.31, 0.13), (0.37, 0.27), (0.36, 0.27)])
+    elif who == "5":  # a hammer
+        flat([(0.29, 0.12), (0.32, 0.12), (0.37, 0.33), (0.34, 0.33)]); flat([(0.30, 0.31), (0.43, 0.34), (0.42, 0.40), (0.29, 0.37)])
+    elif who == "4":  # a long spoon
+        flat([(0.29, 0.14), (0.31, 0.14), (0.34, -0.06), (0.32, -0.06)])
+    m.pop()
+    # ---- what they work on. It has its own joint where it turns or swings
+    if who == "1":    # the cloth hangs from its lap, with the thread that runs up to the needle
+        m.part("Prop", (0.20, 0.08, 0))
+        flat([(0.02, 0.10), (0.30, 0.13), (0.34, -0.02), (0.22, -0.04), (0.12, 0.02), (0.00, -0.02)])
+    elif who == "2":  # the rocking chair: the mouse rocks with it
+        m.part("Prop", (-0.10, 0.0, 0))
+        flat([(-0.34, -0.02), (-0.20, 0.02), (0.02, 0.03), (0.16, -0.02), (0.14, 0.02), (-0.02, 0.07), (-0.22, 0.06)])
+        flat([(-0.30, 0.05), (-0.26, 0.05), (-0.31, 0.52), (-0.36, 0.52)]); flat([(-0.37, 0.52), (-0.28, 0.52), (-0.28, 0.56), (-0.37, 0.56)])
+    elif who == "3":  # a clock on the wall with a pendulum. Prop is the pendulum
+        m.part("Body")
+        m.ball((0.33, 0.50, 0), (0.12, 0.12, z), dark, detail=2, vary=0); flat([(0.26, 0.36), (0.40, 0.36), (0.40, 0.40), (0.26, 0.40)])
+        m.part("Prop", (0.33, 0.38, 0))
+        flat([(0.322, 0.38), (0.338, 0.38), (0.338, 0.16), (0.322, 0.16)]); m.ball((0.33, 0.14, 0), (0.04, 0.04, z), dark, detail=2, vary=0)
+    elif who == "4":  # a pot on three legs
+        m.part("Prop", (0.26, 0.0, 0))
+        flat([(0.12, 0.02), (0.40, 0.02), (0.43, 0.10), (0.41, 0.19), (0.11, 0.19), (0.09, 0.10)]); flat([(0.08, 0.19), (0.44, 0.19), (0.44, 0.215), (0.08, 0.215)])
+    elif who == "5":  # a shoe on its last
+        m.part("Prop", (0.30, 0.0, 0))
+        flat([(0.28, 0.0), (0.33, 0.0), (0.32, 0.07), (0.29, 0.07)]); flat([(0.20, 0.07), (0.44, 0.07), (0.45, 0.11), (0.38, 0.13), (0.32, 0.20), (0.24, 0.20), (0.21, 0.12)])
+    elif who == "6":  # scissors: Prop is the blade that moves, the other one stays in the hand
+        m.part("Arm")
+        m.push((-0.10, 0, 0), scale=big)
+        flat([(0.30, 0.125), (0.31, 0.145), (0.50, 0.19), (0.50, 0.175)])
+        m.pop()
+        m.part("Prop", (-0.10 + 0.31 * big, 0.135 * big, 0))
+        m.push((-0.10, 0, 0), scale=big)
+        flat([(0.30, 0.145), (0.31, 0.125), (0.50, 0.09), (0.50, 0.105)]); disc(0.275, 0.10, 0.028)
+        m.pop()
+    elif who == "7":  # a book. Prop is the page that turns
+        m.part("Body")
+        flat([(0.12, 0.10), (0.36, 0.17), (0.35, 0.20), (0.11, 0.13)])
+        m.part("Prop", (0.24, 0.15, 0))
+        flat([(0.235, 0.15), (0.245, 0.15), (0.30, 0.31), (0.29, 0.31)])
+    else:             # the spinning wheel
+        m.part("Prop", (0.36, 0.17, 0))
+        for i in range(8):
+            a = i * math.pi / 8
+            flat([(0.36 + math.cos(a) * 0.15 - math.sin(a) * 0.008, 0.17 + math.sin(a) * 0.15 + math.cos(a) * 0.008), (0.36 + math.cos(a) * 0.15 + math.sin(a) * 0.008, 0.17 + math.sin(a) * 0.15 - math.cos(a) * 0.008),
+                  (0.36 - math.cos(a) * 0.15 + math.sin(a) * 0.008, 0.17 - math.sin(a) * 0.15 - math.cos(a) * 0.008), (0.36 - math.cos(a) * 0.15 - math.sin(a) * 0.008, 0.17 - math.sin(a) * 0.15 + math.cos(a) * 0.008)])
+        for i in range(16):
+            a0, a1 = i * math.pi / 8, (i + 1) * math.pi / 8
+            flat([(0.36 + math.cos(a0) * 0.15, 0.17 + math.sin(a0) * 0.15), (0.36 + math.cos(a1) * 0.15, 0.17 + math.sin(a1) * 0.15), (0.36 + math.cos(a1) * 0.17, 0.17 + math.sin(a1) * 0.17), (0.36 + math.cos(a0) * 0.17, 0.17 + math.sin(a0) * 0.17)])
+        m.part("Body")
+        flat([(0.30, 0.0), (0.33, 0.0), (0.37, 0.17), (0.35, 0.17)]); flat([(0.39, 0.0), (0.42, 0.0), (0.37, 0.17), (0.35, 0.17)])
+    done(m, reach=0.01, strength=0.0)
+
+
+@model((60, 20), (150, 12), (20, 30))
+def Old_Bridge():
+    """The bridge over the ravine in the forest: old, crooked, and mended many times. Two halves of a fallen tree carry it,
+    odd planks lie across them, and two ropes hang between four posts as a rail. (0, 0, 0) is the middle of the way you walk on:
+    14.2 m along z, 1.4 m wide, flat (the block under it is flat, and feet must not sink in). OldBridge.cs lets it sway a little."""
+    m = Model("Old_Bridge", 61)
+    long, half = 14.24, 0.70
+    # ---- the two beams: a tree trunk, split, with its bark still on
+    for s in (-1, 1):
+        m.log((s * 0.56, -0.26, -long / 2 - 0.5), (s * 0.60, -0.24, long / 2 + 0.5), 0.21, BARK, r1=0.17, sides=8, bevel=0.03, bend=s * 0.05, rings=6, wobble=0.08)
+    # one beam is cracked in the middle: a splint of two boards, rope around it, and three brass staples
+    m.box((-0.80, -0.24, 0.6), (0.06, 0.30, 1.5), "wood2", rot=(0, 2, 0), bevel=0.015, mat="wood")
+    for z in (0.05, 0.6, 1.15):
+        m.box((-0.835, -0.24, z), (0.03, 0.36, 0.07), "brass", bevel=0.008, crooked=0, mat="metal")
+    for z in (-0.1, 1.3):
+        m.lathe((-0.58, -0.25, z), [(0.25, -0.04), (0.265, 0), (0.25, 0.04)], "cloth", sides=9, rot=(90, 0, 0), mat="cloth")
+    # ---- the planks: no two from the same house. A door, a shutter, a sign and a bed all ended here
+    kinds = ["wood", "wood2", "#6f6456", "#8a7a5a", "#5a4a3c", "teal", "#7a2d3a", "#8c8f86"]
+    z, i = -long / 2 + 0.05, 0
+    while z < long / 2 - 0.1:
+        deep = m.r(0.26, 0.46)
+        color = kinds[m.rnd.randrange(3)] if m.rnd.random() < 0.72 else kinds[3 + m.rnd.randrange(5)]
+        over = m.r(0.06, 0.26)
+        m.box((m.r(-0.05, 0.05), -0.034 + m.r(-0.006, 0.006), z + deep / 2), (2 * half + over, 0.068, deep - m.r(0.015, 0.045)), color, rot=(0, m.r(-3.5, 3.5), m.r(-0.6, 0.6)), bevel=0.014, crooked=0.01, vary=0.13,
+              mat="paint" if color in ("teal", "#7a2d3a") else "wood")
+        for s in (-1, 1):  # every plank is nailed down
+            m.ball((s * 0.57 + m.r(-0.03, 0.03), 0.004, z + deep / 2), (0.022, 0.012, 0.022), "metal", detail=1, vary=0, mat="metal")
+        if i in (9, 23):   # a plank broke: a short board lies across the crack
+            m.box((m.r(-0.3, 0.3), 0.012, z + deep / 2), (0.55, 0.035, deep + 0.22), "wood2", rot=(0, m.r(60, 80), 0), bevel=0.01, mat="wood")
+        z += deep
+        i += 1
+    # ---- four posts, each leaning its own way, with a bandage, a staple or a rope where they split
+    tops = {}
+    for e in (-1, 1):
+        for s in (-1, 1):
+            foot, tall = (s * 1.02, -0.5, e * (long / 2 - 0.35)), m.r(2.0, 2.45)
+            top = (foot[0] + m.r(-0.10, 0.10), tall, foot[2] + e * m.r(-0.05, 0.14))
+            m.log(foot, top, 0.115, BARK, r1=0.085, sides=7, bevel=0.02, bend=m.r(-0.05, 0.05))
+            m.lathe((top[0], top[1] - 0.02, top[2]), [(0.10, 0), (0.12, 0.03), (0.07, 0.09), (0, 0.11)], "wood2", sides=7, mat="wood")
+            tops[e, s] = top
+            if (e, s) == (-1, -1):
+                m.lathe((foot[0] + 0.02, 1.1, foot[2]), [(0.125, -0.12), (0.14, 0), (0.125, 0.12)], "cloth", sides=8, mat="cloth")
+            elif (e, s) == (1, 1):
+                for y in (0.8, 1.05):
+                    m.box((foot[0] + 0.10, y, foot[2]), (0.03, 0.05, 0.22), "brass", bevel=0.008, crooked=0, mat="metal")
+            # a strut holds each post against the beam
+            m.log((foot[0], 0.9, foot[2]), (s * 0.62, -0.18, foot[2] - e * 0.9), 0.05, BARK2, sides=5, bevel=0.01)
+    # ---- the rope rails: they sag between the posts, and short ropes hang down to the beams
+    def rope(a, b, sag, thick=0.028, parts=14, hang=True):
+        pts = [Vector(a).lerp(Vector(b), k / parts) - Vector((0, math.sin(k / parts * math.pi) * sag, 0)) for k in range(parts + 1)]
+        for p, q in zip(pts, pts[1:]):
+            m.log(tuple(p), tuple(q), thick, "cloth", sides=5, bevel=0, wobble=0.1, vary=0.1, mat="cloth")
+        if hang:
+            for k in range(2, parts - 1, 2):
+                p = pts[k]
+                m.log(tuple(p), (p.x * 0.60 / abs(p.x) if abs(p.x) > 0.01 else 0, -0.12, p.z + m.r(-0.08, 0.08)), 0.013, "cloth", sides=4, bevel=0, mat="cloth")
+                m.ball(tuple(p), (0.04, 0.035, 0.04), "cloth", detail=1, vary=0.1, mat="cloth")  # a knot
+    for s in (-1, 1):
+        a, b = tops[-1, s], tops[1, s]
+        rope((a[0], a[1] - 0.25, a[2]), (b[0], b[1] - 0.25, b[2]), 1.05)
+        rope((a[0], a[1] - 0.9, a[2]), (b[0], b[1] - 0.9, b[2]), 0.42, thick=0.02, parts=10, hang=False)
+    # ---- a lantern on the first post and one on the last, so you find the bridge in the dark and see where it ends
+    for e, s in ((-1, 1), (1, -1)):
+        x, y, z = tops[e, s]
+        m.box((x - s * 0.20, y - 0.30, z), (0.44, 0.045, 0.045), IRON, bevel=0.01, crooked=0.004, mat="metal")
+        lx = x - s * 0.40
+        m.log((lx, y - 0.31, z), (lx, y - 0.48, z), 0.011, IRON, sides=4, bevel=0, mat="metal")
+        m.lathe((lx, y - 0.56, z), [(0.14, 0), (0.08, 0.06), (0.03, 0.09), (0, 0.11)], "brass", sides=6, mat="metal")
+        m.lathe((lx, y - 0.86, z), [(0.07, 0), (0.115, 0.03), (0.11, 0.07)], "brass", sides=6, mat="metal")
+        m.lathe((lx, y - 0.80, z), [(0.09, 0), (0.097, 0.12), (0.09, 0.24)], "#ffb445", sides=6, glow=1.0, vary=0)
+    # ---- a rag is tied to one rope, and somebody hung a toy wheel on a post as a charm
+    m.box((0.98, 0.95, -1.2), (0.02, 0.34, 0.22), "#7a2d3a", rot=(0, 0, 8), bevel=0.006, crooked=0.02, mat="cloth")
+    m.lathe((tops[1, 1][0] + 0.02, 1.45, tops[1, 1][2] + 0.14), [(0.03, -0.02), (0.15, -0.02), (0.17, 0), (0.15, 0.02), (0.03, 0.02)], "teal", sides=10, rot=(90, 0, 0), mat="paint")
+    return done(m, 0.8, 0.45, ground=None)
