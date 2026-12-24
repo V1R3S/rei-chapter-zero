@@ -22,6 +22,14 @@ namespace Rei.Tests
             hero = Vector3.zero;
             mind = new FollowerMind(settings, trail);
             mind.Begin();
+            FirstSteps();
+        }
+
+        // It only comes when the hero has walked a little.
+        void FirstSteps()
+        {
+            hero += Vector3.forward * 1.2f;
+            trail.Add(hero);
         }
 
         [TearDown]
@@ -47,6 +55,17 @@ namespace Rei.Tests
             Assert.AreEqual(FollowerState.Hidden, mind.State);
             Run(0.4f, false, Vector3.zero);
             Assert.AreEqual(FollowerState.Walks, mind.State);
+        }
+
+        [Test]
+        public void WhoIsAwayAfterACatchLosesNothing()
+        {
+            trail.CutBack(hero);
+            mind.Begin();
+            Assert.AreEqual(-1f, Run(120f, false, Vector3.zero, () => mind.Caught));
+            Assert.AreEqual(FollowerState.Hidden, mind.State);
+            FirstSteps();
+            Assert.Greater(Run(10f, false, Vector3.zero, () => mind.Caught), 0f); // from the first step on it is as dangerous as always
         }
 
         [Test]

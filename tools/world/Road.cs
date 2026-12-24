@@ -10,10 +10,10 @@ public static partial class Map
 
     public static readonly P[] RoadWay =
     {
-        new P(RoadX, 410.5f), new P(RoadX, 416f), new P(-4.6f, 427.2f, 1), new P(-1.6f, 427.6f), new P(-0.9f, 443.6f, 2), new P(1.4f, 444.4f), new P(4.6f, 456.4f, 3), new P(2.1f, 457f), new P(RoadX, 466f), new P(RoadX, 502.4f)
+        new P(RoadX, 410.5f), new P(RoadX, 416f), new P(-4.6f, 427.2f, 1), new P(-1.6f, 427.6f), new P(-0.9f, 443.6f, 2), new P(1.4f, 444.4f), new P(4.6f, 456.4f, 3), new P(2.1f, 457f), new P(RoadX, 466f), new P(1.2f, 475f), new P(1.2f, 478f), new P(RoadX, 487f), new P(RoadX, 502.4f)
     };
     // Over the roof of the petrol station: car, canopy, billboard. Faster, and nearly always in the light.
-    public static readonly P[] RoadWagonWay = { new P(RoadX, 410.5f), new P(RoadX, 415.5f), new P(2.4f, 420f), new P(5.5f, 424f), new P(5.5f, 456f), new P(2.1f, 457f), new P(RoadX, 466f), new P(RoadX, 502.4f) };
+    public static readonly P[] RoadWagonWay = { new P(RoadX, 410.5f), new P(RoadX, 415.5f), new P(2.4f, 420f), new P(5.5f, 424f), new P(5.5f, 456f), new P(2.1f, 457f), new P(RoadX, 466f), new P(1.2f, 475f), new P(1.2f, 478f), new P(RoadX, 487f), new P(RoadX, 502.4f) };
 
     static readonly Looks[] RoadLooks =
     {
@@ -44,9 +44,9 @@ public static partial class Map
     static void RoadGround()
     {
         var g = T("Ground", blocks); var rnd = new System.Random(51);
-        Ramp("Valley floor", g, -44f, 40f, 413.5f, RoadY(413.5f), 504f, 0f, 6f, "Grey_Ground", Ground); B("Valley floor, flat", g, -44f, 40f, -6f, 0f, 503.6f, 566f, "Grey_Ground", Ground);
+        const float Under = 1.6f; Ramp("Valley floor", g, -44f, 40f, 413.5f, RoadY(413.5f), 504f + Under, -Under * RoadY(413.5f) / 90.5f, 6f, "Grey_Ground", Ground); /* it goes on a little under the flat part, or its edge draws a line across the road */ B("Valley floor, flat", g, -44f, 40f, -6f, 0f, 503.6f, 566f, "Grey_Ground", Ground);
         // The road is paint, so nobody stumbles. Its edge is broken and grown over.
-        Path("Path of the road", 6f, "Grey_Road", (RoadX, 413.6f), (RoadX, 440f), (RoadX, 470f), (RoadX, 499f)); Path("Path of the road behind the bus", 6f, "Grey_Road", (RoadX, 506f), (RoadX, 530f), (RoadX, 565f));
+        Path("Path of the road", 6f, "Grey_Road", (RoadX, 413.6f), (RoadX, 440f), (RoadX, 470f), (RoadX, 508f)); Path("Path of the road behind the bus", 6f, "Grey_Road", (RoadX, 506f), (RoadX, 530f), (RoadX, 565f));
         Path("Path to the pumps", 4.4f, "Grey_Road", (RoadX - 2f, 434f), (-9f, 438f), (-11f, 445f), (-9f, 451f), (RoadX - 2f, 456f));
         for (float z = 417f; z < 499f; z += z < SprintZ ? 7f : 4.4f) if (rnd.NextDouble() < 0.86) OnRoad(rnd.Next(2) == 0 ? "Road_Line_a" : "Road_Line_b", art, RoadX + R(rnd, -0.05f, 0.05f), z, rnd.Next(2) * 180f + R(rnd, -1.5f, 1.5f), 0.055f); // the line in the middle, closer together where you sprint
         // Rock on both sides, so there is only one way. It comes nearer towards the bus.
@@ -125,6 +125,7 @@ public static partial class Map
         B("Island of the pumps", b, -12.3f, -10.1f, y - 0.4f, y + 0.2f, 441.2f, 447.2f, "Grey_Low", Ground);
         foreach (float z in new[] { 442.6f, 445.8f }) B("Pump", b, -11.75f, -10.65f, y + 0.1f, y + 1.95f, z - 0.4f, z + 0.4f, "Grey_Cloth", Cover);
         Put("Petrol_Station", a, new Vector3(-11.2f, y, 444.2f)); Put("Petrol_Pump_a", a, new Vector3(-11.2f, y, 442.6f)); Put("Petrol_Pump_b", a, new Vector3(-11.2f, y, 445.8f));
+        LowRoof(new Vector3(-11.2f, y + 3.7f, 444.2f), 4.4f, 4.6f, 2.1f);
         // The little shop. Its door hangs open and it is dark inside.
         B("Shop", b, -20.4f, -16.4f, y - 1f, y + 3.4f, 440.4f, 447.6f, "Grey_Wall2", Cover); B("Roof of the shop", b, -20.8f, -16f, y + 3.4f, y + 3.75f, 440f, 448f, "Grey_Roof", Cover);
         B("Bench", b, -16.2f, -15.6f, y + 0.02f, y + 0.46f, 441.4f, 443.4f, "Grey_Wood", Ground); Put("Petrol_Shop", a, new Vector3(-18.4f, y, 444f)); Put("Old_Bench", a, new Vector3(-15.9f, y, 442.4f));
@@ -165,6 +166,14 @@ public static partial class Map
         // They ran to the bus and dropped what was heavy. Nothing here is higher than 0.3 m: nobody can hide behind it
         foreach (var (model, x, z, yaw) in new[] { ("Suitcase_a", -5.1f, 455f, 24f), ("Suitcase_b", 0.3f, 468f, -30f), ("Shoe", -3.4f, 474.3f, 160f), ("Suitcase_a", -4.7f, 478.4f, 68f), ("Suitcase_b", 0.4f, 488f, 130f), ("Suitcase_a", 1.6f, 489.6f, -18f) }) OnRoad(model, a, x, z, yaw);
         var bus = B("Bus, solid", T("Bus", blocks), Bus.x - 5.5f, Bus.x + 5.5f, 0f, 3.6f, 503.6f, 506.4f, "Grey_Cloth", Cover); bus.GetComponent<MeshRenderer>().enabled = false;
+        // The last lamp has fallen across the road: throw yourself over it, or run around its head. You see it from far away
+        float ly = RoadY(476.5f); Put("Street_Lamp_e", a, new Vector3(-3.4f, ly + 0.02f, 476.5f), 4f); Unseen("Fallen lamp", blocks, new Vector3(-3.6f, ly + 0.2f, 476.5f), new Vector3(5.6f, 0.44f, 0.3f), Ground, Quaternion.Euler(0f, 4f, 0f));
+        // They have waited here for many nights: a cold fire on one side, a game in chalk on the other
+        OnRoad("Cold_Fire", a, 5.0f, 483.4f, 205f, 0f); OnRoad("Chalk_Game", a, -4.1f, 481.6f, 6f, 0.055f);
+        foreach (var (x, z, size, n) in new[] { (-9.4f, 477.4f, 1.7f, 61), (-8.7f, 479.6f, 0.9f, 62), (7.7f, 470.2f, 1.4f, 63), (7.3f, 491.2f, 1.9f, 64), (6.5f, 493.1f, 0.9f, 65), (-8.4f, 492.2f, 1.2f, 66) }) Boulder(x, RoadY(z) - 0.1f, z, size, n);
+        // What did not fit into the bus closes both sides of it. So nobody runs past the bus into the empty valley
+        Put("Luggage_Heap_a", a, new Vector3(-9.7f, 0f, 503.4f), 14f); Put("Luggage_Heap_b", a, new Vector3(5.5f, 0f, 503.3f), 190f); Unseen("Heap of luggage", blocks, new Vector3(-9.8f, 0.9f, 503.5f), new Vector3(3.9f, 1.8f, 1.5f), Cover, Quaternion.Euler(0f, 14f, 0f)); Unseen("Loaded cart", blocks, new Vector3(5.4f, 0.9f, 503.3f), new Vector3(3.2f, 1.8f, 1.4f), Cover, Quaternion.Euler(0f, 10f, 0f));
+        Unseen("Nobody climbs over the luggage", blocks, new Vector3(-10.2f, 4f, 503.8f), new Vector3(5f, 9f, 0.6f), 2); Unseen("Nobody climbs over the luggage", blocks, new Vector3(5.8f, 4f, 503.8f), new Vector3(6f, 9f, 0.6f), 2);
         Sign("Sign before the bus", 1.3f, RoadY(461.6f), 461.6f, -14f);
     }
 }

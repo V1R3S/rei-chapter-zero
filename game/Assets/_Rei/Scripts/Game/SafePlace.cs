@@ -16,6 +16,7 @@ namespace Rei
 
         [SerializeField] HeroMove hero;
         [SerializeField] LightBrain giantsLight;
+        [Tooltip("Their rails are no place to wake up.")] [SerializeField] Wagons wagons;
 
         public Vector3 Point { get; private set; }
 
@@ -46,7 +47,7 @@ namespace Rei
                 if (feet.z > hide.z && hide.z > Point.z + 1f && Mathf.Abs(feet.y - hide.y) < 3f && Vector3.Distance(feet, hide) < Beside
                     && !giantsLight.CouldSeeStanding(hide) && IsSolid(hide, ground)) Point = hide;
             // You wake up standing, so grass counts even for somebody who runs through it now.
-            bool safe = hero.IsGrounded && !giantsLight.CouldSeeStanding(feet) && IsSolid(feet, ground);
+            bool safe = hero.IsGrounded && !(wagons && wagons.IsOnRails(feet)) && !giantsLight.CouldSeeStanding(feet) && IsSolid(feet, ground);
             darkTime = safe ? darkTime + Time.deltaTime : 0f;
             if (darkTime >= DarkFor) Point = feet;
         }

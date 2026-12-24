@@ -19,6 +19,7 @@ Shader "Rei/World"
         _Wind("Bends in the wind, metres at the tip", Float) = 0
         [Toggle] _Painted("Colors come from the points of the model", Float) = 0
         _GlowPower("How bright a glowing spot is", Float) = 1.25
+        _GlowTaken("How much of the small lights around it falls on it", Range(0, 1)) = 1
         _Fog("How much of the blue distance it takes on", Range(0, 1)) = 1
         _Gone("Goes away as a whole", Range(0, 1)) = 0
         _SeeThrough("See-through: 1 in front of the hero, 0.5 only right at the lens, 0 never", Float) = 1
@@ -42,6 +43,7 @@ Shader "Rei/World"
             float _Gone;
             float _Painted;
             float _GlowPower;
+            float _GlowTaken;
             float _Fog;
         CBUFFER_END
 
@@ -176,6 +178,7 @@ Shader "Rei/World"
                     warm += _ReiGlowColor[i].rgb * (albedo * 1.4 + 0.03) * (near * near * (0.45 + 0.55 * saturate(dot(normal, to / max(far, 0.01)) + 0.3)));
                 }
 
+                warm *= _GlowTaken;
                 color += warm * min(1.0, 0.62 / max(max(warm.r, max(warm.g, warm.b)), 0.001)); // many small lights together never burn a hole into the picture
                 color = lerp(color, input.color.rgb * _GlowPower, input.color.a);
                 color += _Emission.rgb;

@@ -42,13 +42,24 @@ public static partial class Map
     {
         const float Cell = 2.5f, Top = 34f; var g = T("Rock walls", blocks); var skin = T("Rock walls", art); var rnd = new System.Random(404); int I(float v) => Mathf.RoundToInt(v / Cell);
         Room? At(int ix, int iz) { float x = (ix + 0.5f) * Cell, z = (iz + 0.5f) * Cell; foreach (var r in Rooms) if (x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1) return r; return null; }
+        bool IsRock(int ix, int iz) { float xc = (ix + 0.5f) * Cell, zc = (iz + 0.5f) * Cell; if (At(ix, iz) != null || zc > 402.5f && xc > -5f && xc < 0f || zc < 325f && xc > -22.5f && xc < -17.5f) return false; for (int a = -1; a <= 1; a++) for (int b = -1; b <= 1; b++) if (At(ix + a, iz + b) != null) return true; return false; }
         // Where a wall begins: on the floor, or far below you where the ground is gone
         float Foot(Room r, float x, float z) => r.name == "Deep hall" ? (z < 367.5f && x > -17.5f && x < -5f || z > 380f && x < -20.6f ? 12f : -8f) : r.name == "Mushroom hall" && z > 332.5f && z < 337.5f ? 6.4f : Mathf.Min(r.from, r.to);
         float Turned(int a, int b) => a == 1 ? -90f : a == -1 ? 90f : b == 1 ? 180f : 0f; // looks into the room
         for (int iz = I(322.5f); iz < I(405f); iz++)
         {
             (float low, float high)? now = null; int from = 0;
-            void Close(int to) { if (now != null) B("Cave wall", g, from * Cell, to * Cell, now.Value.low - 1.5f, now.Value.high + 1f, iz * Cell, (iz + 1) * Cell, "Grey_Cave", Cover); now = null; }
+            void Close(int to)
+            {
+                if (now != null)
+                {
+                    var piece = B("Cave wall", g, from * Cell, to * Cell, now.Value.low - 1.5f, now.Value.high + 1f, iz * Cell, (iz + 1) * Cell, "Grey_Cave", Cover);
+                    // The camera looks through small things. A short piece of a long wall is not small: it goes on into the rock behind it
+                    int side = Enumerable.Range(from, to - from).All(x => IsRock(x, iz + 1)) ? 1 : Enumerable.Range(from, to - from).All(x => IsRock(x, iz - 1)) ? -1 : 0;
+                    if (to - from < 2 && side != 0) { var box = piece.GetComponent<BoxCollider>(); box.center += new Vector3(0f, 0f, side * 0.5f * box.size.z); box.size = Vector3.Scale(box.size, new Vector3(1f, 1f, 2f)); }
+                }
+                now = null;
+            }
             for (int ix = I(-32.5f); ix <= I(5f); ix++)
             {
                 (float, float)? mine = null; float zc = (iz + 0.5f) * Cell, xc = (ix + 0.5f) * Cell; bool door = zc > 402.5f && xc > -5f && xc < 0f, mouth = zc < 325f && xc > -22.5f && xc < -17.5f;
@@ -161,6 +172,10 @@ public static partial class Map
         Pillar("Broken pillar", -8.5f, 373f, 3.1f, "Pillar_a", 0f); Pillar("Broken pillar", -13.5f, 379.2f, 3f, "Pillar_b", 90f); Pillar("Broken pillar", -20f, 376.6f, 3f, "Pillar_c", 0f); Pillar("Small broken pillar", -16.7f, 372f, 2.3f, "Pillar_d", 0f, 2.3f / 1.8f);
         EdgeOfHole(a, -17.5f, -5f, 12f, 367.5f, 0f, 5); EdgeOfHole(a, -27.5f, -20.6f, 12f, 381f, 180f, 9);
         LitSign("Sign across the deep hall", -22f, 12f, 384.2f, 8f);
+        // Buttresses hold the walls. Each has its own width, and none stands in the middle between two others
+        foreach (var (x, z, w, d, top, n) in new[] { (-1.9f, 369.6f, 3f, 4.4f, 26f, 1), (-2.2f, 380.2f, 2.6f, 2.8f, 18f, 2), (-11.2f, 385.6f, 5f, 3f, 26f, 3), (-17.6f, 385.8f, 2.8f, 2.6f, 15f, 4), (-28.2f, 367.4f, 3.2f, 5f, 26f, 5), (-28f, 377.8f, 2.8f, 2.8f, 20f, 6) }) Crag("Buttress", a, x, z, w, d, -9f, top, 0.72f, 7560 + n, "Grey_Cave", NoCollider);
+        // Under everything lies a still lake. The rock comes out of it, and you see how deep it is
+        Pool("The still lake", a, new Vector3(-15f, -4.6f, 373.75f), 17f);
         // Their upper halves still hang from the ceiling
         foreach (var (model, x, z, yaw) in new[] { ("Pillar_Upper_a", -8.5f, 373f, 0f), ("Pillar_Upper_b", -13.5f, 379.2f, 90f), ("Pillar_Upper_a", -20f, 376.6f, 180f) }) Put(model, a, new Vector3(x, 25f, z), yaw);
         // Every place where you land has its own small light
@@ -175,7 +190,7 @@ public static partial class Map
     {
         var a = T("Mine", art); float F(float x, float z) => CaveFloor(x, z);
         Transform Frame(string model, float x, float z, float yaw) => Put(model, a, new Vector3(x, F(x, z), z), yaw);
-        var first = Frame("Mine_Support_a", -25f, 386.4f, 0f); Frame("Mine_Support_b", -25f, 390.4f, 0f); Frame("Mine_Support_a", -25f, 394.4f, 180f); Frame("Mine_Support_b", -21f, 397.5f, -90f); Frame("Mine_Support_a", -16.6f, 397.5f, 90f);
+        var first = Frame("Mine_Support_a", -25f, 386.4f, 0f); Frame("Mine_Support_b", -25f, 390.4f, 0f); Frame("Mine_Support_a", -25f, 394.4f, 180f); Frame("Mine_Support_b", -21f, 397.5f, -90f); Frame("Mine_Support_a", -16.6f, 397.5f, 90f); foreach (var support in a.GetComponentsInChildren<Transform>().Where(t => t.name.StartsWith("Mine_Support")).ToArray()) Whole(support).GetComponent<WholeFade>().slim = 1.05f; /* a beam that is cut in two looks broken */
         SetVector(Loose(first.Find("Lamp")).gameObject.AddComponent<Sway>(), "angle", new Vector3(5f, 0f, 3f)); // there is a draught: this way leads out
         // The first rails. They come up from the hall and end where the work stopped.
         var slope = Quaternion.Euler(Mathf.Atan(4.5f / 10f) * Mathf.Rad2Deg, 0f, 0f); foreach (float z in new[] { 387.85f, 392.4f }) Put("Rails_Old", a, new Vector3(-25f, F(-25f, z) + 0.02f, z), slope * Quaternion.Euler(0f, z < 390f ? 0f : 180f, 0f), Vector3.one); Put("Rails_Old_End", a, new Vector3(-25f, 12f, 384.4f), 180f);

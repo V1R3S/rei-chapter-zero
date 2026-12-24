@@ -8,8 +8,10 @@ namespace Rei
     /// </summary>
     public class WholeFade : MonoBehaviour
     {
-        const float Time0 = 0.18f, Before = 1f, Slim = 0.7f; // seconds; metres in front of the hero; the part of its box that counts
+        const float Time0 = 0.18f, Before = 1f; // seconds; metres in front of the hero
         static readonly int Gone = Shader.PropertyToID("_Gone");
+
+        [Tooltip("The part of its box that counts. A crown is thinner than its box, a frame of beams is not.")] public float slim = 0.7f;
 
         Renderer[] parts;
         Bounds box;
@@ -21,7 +23,7 @@ namespace Rei
             parts = GetComponentsInChildren<Renderer>();
             box = parts[0].bounds;
             foreach (Renderer part in parts) box.Encapsulate(part.bounds);
-            box.size = Vector3.Scale(box.size, new Vector3(Slim, 1f, Slim));
+            box.size = Vector3.Scale(box.size, new Vector3(slim, 1f, slim));
             block = new MaterialPropertyBlock();
         }
 

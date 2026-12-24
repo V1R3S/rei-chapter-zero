@@ -1241,7 +1241,118 @@ def Dead_Bush_a(): return bush("Dead_Bush_a", 3, ((10, 0.55, 0.42), (95, 0.35, 0
 def Dead_Bush_b(): return bush("Dead_Bush_b", 12, ((40, 1.0, 0.44), (150, 0.4, 0.36), (285, 0.8, 0.40)))
 
 
-MODELS = [Wagon_a, Wagon_b, Wagon_c, Rail_Straight_a, Rail_Straight_b, Rail_Curve, Rail_End, Broken_Wall_a, Broken_Wall_b, Car, Moving_Box_a, Moving_Box_b,
+# ---------------------------------------------------------------- the last metres: people have waited here, and then they ran
+def trunk(m, at, size, color, rot=(0, 0, 0), straps=2, band="wood2"):
+    """A suitcase that is closed. at: the middle of its underside."""
+    w, h, d = size
+    m.push(at, rot)
+    m.box((0, h / 2, 0), (w, h, d), color, bevel=0.05, crooked=0.025, segments=2, vary=0.03)
+    m.box((0, h * 0.62, 0), (w + 0.02, 0.035, d + 0.02), band, bevel=0, crooked=0.005)
+    for i in range(straps):
+        x = (i - (straps - 1) / 2) * w * 0.5
+        m.box((x, h / 2, 0), (0.07, h + 0.02, d + 0.03), band, bevel=0.012, crooked=0.006), m.box((x, h * 0.62, -d / 2 - 0.02), (0.10, 0.09, 0.03), "metal", bevel=0.01)
+    tube(m, [(-0.11, h * 0.5, -d / 2), (-0.10, h * 0.5, -d / 2 - 0.09), (0.10, h * 0.5, -d / 2 - 0.09), (0.11, h * 0.5, -d / 2)], 0.022, band, sides=5)
+    m.pop()
+
+
+def Luggage_Heap_a():
+    """What did not fit into the bus any more. 3.6 m wide, higher than you can jump."""
+    m = Model("Luggage_Heap_a", 31)
+    c = [mix("rust", "hay", 0.35), mix("plum", "hay", 0.3), mix("wall2", "rust", 0.25), mix("wood", "hay", 0.4), mix("cloth", "wood2", 0.35), mix("plum", "shadow", 0.3)]
+    for x, y, z, w, h, d, ry, rz, k in ((-1.25, 0, 0.05, 1.10, 0.62, 0.80, 8, 0, 0), (-0.05, 0, 0.0, 1.20, 0.72, 0.86, -5, 0, 1), (1.15, 0, 0.08, 1.05, 0.55, 0.78, 12, 0, 3), (-0.75, 0.62, 0.05, 1.00, 0.48, 0.70, -14, 1, 2), (0.42, 0.72, 0.0, 1.12, 0.44, 0.74, 6, 0, 5),
+                                       (1.32, 0.55, 0.05, 0.78, 0.40, 0.58, -20, -2, 0), (-0.55, 1.10, 0.05, 0.86, 0.40, 0.60, 10, 0, 4), (0.45, 1.16, 0.02, 0.80, 0.50, 0.56, -11, 2, 0), (-0.05, 1.58, 0.05, 0.72, 0.30, 0.50, 24, 5, 3), (-1.45, 0, -0.72, 0.80, 0.26, 0.54, 38, 0, 5), (0.70, 0, -0.80, 0.84, 0.24, 0.56, -28, 0, 2)):
+        trunk(m, (x, y, z), (w, h, d), c[k], rot=(0, ry, rz), straps=2 if w > 0.75 else 1, band="wood2" if k != 5 else "hay")
+    # A rolled carpet leans on it, an umbrella sticks out, and on top stands a birdcage. Its door is open
+    m.log((-1.72, 0.05, -0.35), (-1.30, 1.75, 0.02), 0.15, mix("rust", "plum", 0.5), sides=8, bevel=0.02), m.log((-1.40, 1.35, -0.07), (-1.36, 1.50, -0.03), 0.165, "hay", sides=8, bevel=0)
+    tube(m, [(1.05, 0.98, -0.20), (1.75, 1.42, -0.32)], 0.035, "wood2"), tube(m, [(1.75, 1.42, -0.32), (1.86, 1.47, -0.34), (1.88, 1.36, -0.36)], 0.028, "wood2")
+    m.push((0.62, 1.66, 0.02), (0, 20, 0))
+    m.lathe((0, 0, 0), [(0.21, 0.0), (0.21, 0.05), (0.0, 0.05)], "metal", sides=10)
+    for i in range(9):
+        a = i * 2 * math.pi / 9
+        if i != 6:
+            tube(m, [(math.cos(a) * 0.19, 0.04, math.sin(a) * 0.19), (math.cos(a) * 0.19, 0.34, math.sin(a) * 0.19), (math.cos(a) * 0.12, 0.47, math.sin(a) * 0.12), (0, 0.52, 0)], 0.013, "metal", sides=4)
+    m.ball((0, 0.55, 0), (0.035, 0.035, 0.035), "metal", detail=1)
+    m.pop()
+    m.occlude(reach=0.7, strength=0.5, rays=18, ground=0.0)
+    return m
+
+
+def Luggage_Heap_b():
+    """A handcart that somebody has pulled over the whole mountain, still loaded. 3.4 m long."""
+    m = Model("Luggage_Heap_b", 37)
+    m.box((0, 0.62, 0), (2.3, 0.12, 1.15), "wood", bevel=0.03, crooked=0.03)
+    for x in (-1.10, 1.10):
+        m.box((x, 0.86, 0), (0.09, 0.42, 1.10), "wood2", rot=(0, 0, -6 if x > 0 else 6), bevel=0.02, crooked=0.02)
+    for x, z in ((-0.65, 0.66), (0.65, 0.66), (-0.65, -0.66), (0.65, -0.66)):
+        m.push((x, 0.42, z), (90, 0, 0)), m.lathe((0, -0.05, 0), [(0.42, 0.0), (0.42, 0.10), (0.30, 0.10), (0.30, 0.0), (0.42, 0.0)], "wood2", sides=12)
+        for i in range(3):
+            m.box((0, 0, 0), (0.70, 0.06, 0.07), "wood", rot=(0, i * 60 + 12, 0), bevel=0.01)
+        m.pop(), m.ball((x, 0.42, z + (0.08 if z > 0 else -0.08)), (0.08, 0.08, 0.05), "metal", detail=1)
+    tube(m, [(-1.15, 0.56, 0.0), (-1.9, 0.30, 0.03), (-2.4, 0.06, 0.04)], 0.045, "wood2"), tube(m, [(-2.42, 0.06, -0.22), (-2.40, 0.06, 0.30)], 0.04, "wood2")
+    c = [mix("rust", "hay", 0.35), mix("plum", "hay", 0.3), mix("wood", "hay", 0.4), mix("cloth", "wood2", 0.35)]
+    for x, y, z, w, h, d, ry, rz, k in ((-0.55, 0.68, 0.05, 1.0, 0.55, 0.82, 4, 0, 1), (0.55, 0.68, -0.04, 1.05, 0.70, 0.86, -7, 0, 0), (-0.45, 1.23, 0.02, 0.86, 0.42, 0.62, -16, 0, 2), (0.50, 1.38, 0.02, 0.80, 0.36, 0.56, 13, 1, 3)):
+        trunk(m, (x, y, z), (w, h, d), c[k], rot=(0, ry, rz), straps=2)
+    # a clock that has stopped, tied on top
+    m.push((-0.42, 1.66, 0.0), (-12, 8, 84)), m.box((0, 0, 0), (0.34, 0.95, 0.26), "wood2", bevel=0.05, crooked=0.02), m.pop()
+    plate(m, round_(-0.10, 1.70, 0.12, 0.12, 12), -0.20, "cream", deep=0.03), stroke(m, [(-0.10, 1.70), (-0.10, 1.78)], 0.02, -0.225, "shadow"), stroke(m, [(-0.10, 1.70), (-0.04, 1.67)], 0.02, -0.225, "shadow")
+    tube(m, [(-0.75, 0.70, -0.62), (-0.60, 1.82, -0.24), (-0.52, 1.84, 0.24), (-0.62, 0.70, 0.62)], 0.022, "hay"), tube(m, [(0.70, 0.70, -0.62), (0.62, 1.76, -0.30), (0.62, 1.76, 0.30), (0.70, 0.70, 0.62)], 0.022, "hay")
+    m.occlude(reach=0.7, strength=0.5, rays=18, ground=0.0)
+    return m
+
+
+def Cold_Fire():
+    """They waited for many nights: a ring of stones, burnt wood, a pot, a blanket, two suitcases to sit on. Lower than 0.45 m."""
+    m = Model("Cold_Fire", 41)
+    lying(m, round_(0, 0, 0.52, 0.48, 12), -0.03, 0.02, mix("shadow", "rock", 0.3), vary=0)
+    for i in range(9):
+        a = i * 2 * math.pi / 9 + m.r(-0.12, 0.12)
+        m.rock((math.cos(a) * 0.60, 0.05, math.sin(a) * 0.56), (m.r(0.20, 0.30), m.r(0.15, 0.22), m.r(0.18, 0.26)), "stone" if i % 3 else "stone2", points=9, bevel=0.02)
+    for a in (20, 95, 160):
+        r = math.radians(a)
+        m.log((math.cos(r) * 0.34, 0.06, math.sin(r) * 0.34), (-math.cos(r) * 0.30, 0.13, -math.sin(r) * 0.30), 0.055, mix("shadow", "wood2", 0.35), sides=6, bevel=0)
+    m.push((0.92, 0, -0.55), (0, 30, 0)), m.lathe((0, 0, 0), [(0.13, 0.0), (0.16, 0.05), (0.16, 0.17), (0.18, 0.19), (0.13, 0.18), (0.12, 0.05), (0.0, 0.04)], "metal", sides=10), m.pop()
+    trunk(m, (-1.25, 0, 0.25), (0.80, 0.36, 0.52), mix("rust", "hay", 0.35), rot=(0, 72, 0)), trunk(m, (0.25, 0, 1.25), (0.86, 0.32, 0.56), mix("cloth", "wood2", 0.35), rot=(0, -12, 0))
+    lying(m, [(0.95, 0.35), (1.95, 0.10), (2.15, 1.05), (1.72, 1.30), (1.12, 1.18)], 0.0, 0.045, mix("plum", "hay", 0.35), bevel=0.02, vary=0.02), lying(m, [(1.02, 0.52), (2.0, 0.28), (2.03, 0.42), (1.05, 0.66)], 0.0, 0.055, "hay", vary=0)
+    m.occlude(reach=0.45, strength=0.5, rays=18, ground=0.0)
+    return m
+
+
+def Chalk_Game():
+    """Children waited too. A game to hop, in chalk, and at its end they have drawn the bus."""
+    m = Model("Chalk_Game", 43)
+    chalk = mix("cream", "stone2", 0.55)
+    def ring(pts):
+        for (ax, az), (bx, bz) in zip(pts, pts[1:] + pts[:1]):
+            dx, dz = bx - ax, bz - az; n = math.hypot(dx, dz); ux, uz = dx / n * 0.02, dz / n * 0.02
+            lying(m, [(ax - uz - ux, az + ux - uz), (ax + uz - ux, az - ux - uz), (bx + uz + ux, bz - ux + uz), (bx - uz + ux, bz + ux + uz)], 0.0, 0.008, chalk, vary=0.05)
+    j = lambda: m.r(-0.025, 0.025)
+    for cx, cz in ((0, 0), (0, 0.56), (-0.29, 1.12), (0.29, 1.12), (0, 1.68), (-0.29, 2.24), (0.29, 2.24)):
+        ring([(cx - 0.26 + j(), cz - 0.25 + j()), (cx + 0.26 + j(), cz - 0.25 + j()), (cx + 0.26 + j(), cz + 0.25 + j()), (cx - 0.26 + j(), cz + 0.25 + j())])
+    ring([(-0.62, 2.78), (0.50, 2.78), (0.62, 2.95), (0.58, 3.38), (-0.60, 3.38)])
+    for x in (-0.38, -0.08, 0.22):
+        ring([(x - 0.09, 3.08), (x + 0.10, 3.08), (x + 0.10, 3.27), (x - 0.09, 3.27)])
+    for x in (-0.34, 0.32):
+        ring([(x + math.cos(a) * 0.11, 2.74 + math.sin(a) * 0.11) for a in (i * math.pi / 4 for i in range(8))])
+    m.rock((0.05, 0.03, 0.62), (0.11, 0.05, 0.09), "stone2", points=8)  # the stone they threw
+    return m
+
+
+def Street_Lamp_e():
+    """The last lamp has fallen across the road. You have to throw yourself over it, or go around its broken head. Lies along x, 5 m."""
+    m = Model("Street_Lamp_e", 47)
+    m.push((-2.55, 0.27, 0), (0, 0, -90)), m.lathe((0, 0, 0), [(0.34, -0.10), (0.34, 0.14), (0.22, 0.22), (0.17, 0.26)], IRON, sides=8), m.pop()
+    tube(m, [(-2.40, 0.27, 0.0), (-1.2, 0.26, 0.05), (0.2, 0.25, 0.02), (1.4, 0.24, -0.04), (2.0, 0.24, -0.16), (2.35, 0.23, -0.46)], 0.125, IRON, sides=8)
+    m.box((2.42, 0.20, -0.72), (0.52, 0.34, 0.60), OLD, rot=(0, 20, 8), bevel=0.08, crooked=0.05)
+    for x in (-0.55, 0.75):
+        m.lathe((x, 0.255, 0.02), [(0.0, -0.05), (0.16, -0.05), (0.16, 0.05), (0.0, 0.05)], OLD, sides=8)
+    for x, z, s in ((2.9, -1.05, 0.12), (2.62, -1.22, 0.09), (3.05, -0.72, 0.07), (2.2, -1.15, 0.06)):
+        m.rock((x, 0.015, z), (s, 0.03, s * 0.7), mix("hay", "cream", 0.4), points=6)
+    m.rock((-2.75, 0.02, 0.38), (0.5, 0.22, 0.4), "stone", points=10), m.rock((-2.98, 0.0, -0.32), (0.34, 0.16, 0.3), "stone2", points=9)
+    m.occlude(reach=0.5, strength=0.5, rays=16, ground=0.0)
+    return m
+
+
+MODELS = [Luggage_Heap_a, Luggage_Heap_b, Cold_Fire, Chalk_Game, Street_Lamp_e, Wagon_a, Wagon_b, Wagon_c, Rail_Straight_a, Rail_Straight_b, Rail_Curve, Rail_End, Broken_Wall_a, Broken_Wall_b, Car, Moving_Box_a, Moving_Box_b,
           Petrol_Station, Petrol_Pump_a, Petrol_Pump_b, Petrol_Shop, Old_Bench, Petrol_Sign, Letter_E, Phone_Box,
           Street_Lamp_a, Street_Lamp_b, Street_Lamp_c, Street_Lamp_d, Wire_Pole_a, Wire_Pole_b, Wires, Family_Sign, Bus_Stop,
           Loading_Station, Crane, Road_Slab_a, Road_Slab_b, Road_Slab_c, Road_Crack_a, Road_Crack_b, Road_Line_a, Road_Line_b, Concrete_a, Concrete_b, Tyre_a, Tyre_b,

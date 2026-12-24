@@ -29,7 +29,7 @@ public static partial class Map
     // ---------------------------------------------------------------- the drive out
     // The giant sits on a tunnel. The bus goes between its feet and under it.
     static readonly Vector3 Mouth = new Vector3(-1f, 0f, 556.4f);
-    static readonly Vector3[] WayOut = { new Vector3(RoadX, 0f, 509f), new Vector3(RoadX, 0f, 520f), new Vector3(-1f, 0f, 542f), Mouth, new Vector3(-1f, 0f, 640f) };
+    static readonly Vector3[] WayOut = { new Vector3(RoadX, 0f, 509f), new Vector3(RoadX, 0f, 520f), new Vector3(-1f, 0f, 542f), Mouth, new Vector3(-1f, 0f, 608f) };
 
     // Belongs to the road: you see it behind the bus while you play.
     static void TunnelMouth(Transform art)

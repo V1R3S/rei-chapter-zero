@@ -23,6 +23,15 @@ namespace Rei
 
         public float Speed => speed;
 
+        /// <summary>Nobody may wake up here: the next wagon would push them away.</summary>
+        public bool IsOnRails(Vector3 point)
+        {
+            Vector3 rails = to.position - from.position, way = point - from.position;
+            way.y = rails.y = 0f;
+            float along = Vector3.Dot(way, rails.normalized);
+            return along > -size.z && along < rails.magnitude + size.z && (way - rails.normalized * along).magnitude < size.x / 2f + 2f * Near;
+        }
+
         void OnEnable() => Place(0f);
 
         void Update() => Place(speed * Time.deltaTime);

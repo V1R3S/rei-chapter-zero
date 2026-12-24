@@ -12,7 +12,7 @@ public static partial class Map
     public static string DressHero()
     {
         // The hero never becomes see-through, and it is a little brighter than everything else: first the hero, then the light, then the prize.
-        MakeMat("Paint_Toy", "#ffffff", 3, 1.2f, 0.05f, false, "#f8e9dd", 0.05f, 0f, false); var toy = Load<Material>("Art/Materials/Paint_Toy.mat"); toy.SetFloat("_Painted", 1f); toy.renderQueue = 2020; EditorUtility.SetDirty(toy); mats.Clear();
+        MakeMat("Paint_Toy", "#ffffff", 3, 1.2f, 0.05f, false, "#f8e9dd", 0.05f, 0f, false); var toy = Load<Material>("Art/Materials/Paint_Toy.mat"); toy.SetFloat("_Painted", 1f); toy.SetFloat("_GlowTaken", 0.45f); /* cream stays cream: beside mushrooms the hero must not turn into the green of the search light */ toy.renderQueue = 2020; EditorUtility.SetDirty(toy); mats.Clear();
         // The three steps of Through.shader: mark what is covered, empty its depth, and after the hero itself (2020) lay some grass over it
         Material Stage(string name, int queue, CompareFunction depth, int write, int channels, CompareFunction mark, StencilOp then, float far)
         {

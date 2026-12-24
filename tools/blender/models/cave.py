@@ -244,14 +244,16 @@ def Cave_Ceiling_c(): return ceiling("Cave_Ceiling_c", 15, ((-1.6, 0, 2.2, 5.2, 
 # ---------------------------------------------------------------- the edge of a hole: worked stones and moss that glows. The hole is on the side of +z
 def moss(m, x0, x1, z, down, seed_dots=5, y=0.0):
     """Hangs over an edge that runs along x. Its lower line is ragged like the grass in the key picture."""
-    n = max(4, round((x1 - x0) / 0.16))
+    # Thick round cushions, the biggest in the middle. From some of them a drop of moss hangs down.
+    n = max(3, round((x1 - x0) / 0.21))
     for i in range(n):
-        a, b = x0 + (x1 - x0) * i / n, x0 + (x1 - x0) * (i + 1) / n
         t = (i + 0.5) / n
-        d = down * (0.35 + 0.65 * math.sin(t * math.pi)) * (0.55 if i % 2 else 1.0) * m.r(0.75, 1.15)
-        back = 0.16 + 0.12 * math.sin(t * math.pi) * m.r(0.6, 1.3)
-        v = [(a - 0.01, y + 0.035, z - back), (b + 0.01, y + 0.035, z - back), (b + 0.01, y + 0.05, z + 0.035), (a - 0.01, y + 0.05, z + 0.035), ((a + b) / 2, y - d, z + 0.045), ((a + b) / 2, y - d * 0.4, z - 0.02)]
-        m.add(v, [(0, 1, 2, 3), (3, 2, 4), (0, 3, 4, 5), (1, 5, 4, 2), (0, 5, 1)], mix("mushroom", "tree", 0.30 + 0.35 * (i % 2)), glow=0.50, vary=0.06, facevary=0.0)
+        x, big = x0 + (x1 - x0) * t + m.r(-0.04, 0.04), 0.55 + 0.45 * math.sin(t * math.pi)
+        w = big * m.r(0.15, 0.21)
+        m.ball((x, y + 0.005, z - 0.06 - m.r(0.0, 0.07)), (w, w * m.r(0.42, 0.60), w * m.r(0.95, 1.25)), mix("mushroom", "tree", 0.25 + 0.4 * m.r(0, 1)), detail=1, glow=0.42, vary=0.05)
+        if i % 2 or n < 4:
+            d = down * big * m.r(0.55, 1.05)
+            m.ball((x + m.r(-0.03, 0.03), y - d * 0.42, z + 0.025), (w * 0.62, d * 0.62, 0.075), mix("mushroom", "tree", 0.45 + 0.25 * m.r(0, 1)), detail=1, glow=0.36, vary=0.05)
     for i in range(seed_dots):
         m.ball((m.r(x0, x1), y + 0.07, z - m.r(0.05, 0.30)), (0.035, 0.035, 0.035), mix("mushroom", "cloth", 0.3), detail=1, glow=0.9, vary=0)
 
@@ -385,9 +387,8 @@ def hall_pillar(name, seed, lean, crack_):
         m.push((0, 1.62, 0), (0, f * 45, 0))
         (sign_eye if f % 2 else sign_ears)(m, 0, 0, 0.92, -0.925, mix(CUT, "wall", 0.25))
         m.pop()
-    if crack_:  # a big flake has broken out and lies at its foot
+    if crack_:  # a piece has broken out of the ring at its foot
         m.push((0, 0, 0), (0, crack_, 0))
-        hull(m, [(-0.45, 2.9, -0.90), (0.38, 2.75, -0.93), (0.50, 3.7, -0.90), (-0.20, 4.1, -0.93), (-0.5, 3.4, -0.90), (0, 3.4, -0.6)], mix(CAVE, "shadow", 0.5), bevel=0)
         m.rock((0.35, 0.05, -1.25), (0.62, 0.30, 0.42), c, points=10), m.rock((-0.2, 0.0, -1.38), (0.3, 0.2, 0.26), CUT, points=8)
         m.pop()
     m.occlude(reach=1.0, strength=0.5, rays=18, ground=0.0)
@@ -402,10 +403,13 @@ def Hall_Pillar_c(): return hall_pillar("Hall_Pillar_c", 12, (0.0, -0.012), 120)
 # ---------------------------------------------------------------- water, roots, moss
 def puddle(name, seed, outline, stones):
     m = Model(name, seed)
+    for _ in range(2):  # water has no corners
+        outline = [p for (ax, az), (bx, bz) in zip(outline, outline[1:] + outline[:1]) for p in ((ax * 0.75 + bx * 0.25, az * 0.75 + bz * 0.25), (ax * 0.25 + bx * 0.75, az * 0.25 + bz * 0.75))]
     s = lambda f, dx=0, dz=0: [(x * f + dx, z * f + dz) for x, z in outline]
-    lying(m, s(1.06), -0.05, 0.012, mix(CAVE, "shadow", 0.4), vary=0), lying(m, s(1.0), -0.05, 0.020, mix("water", "tree2", 0.80), vary=0, facevary=0, glow=0.12)
-    lying(m, s(0.62, 0.10, -0.08), -0.05, 0.026, mix("water", "tree2", 0.45), vary=0, facevary=0, glow=0.18)
-    lying(m, s(0.20, -0.15, 0.10), -0.05, 0.032, mix("water", "mushroom", 0.4), vary=0, facevary=0, glow=0.30)  # the last drop
+    # A flat skin of water: the wet stone around it, the water, and the light of the mushrooms in it
+    for f, dx, dz, y, c, g in ((1.16, 0, 0, 0.004, mix(CAVE, "water", 0.16), 0.0), (1.0, 0, 0, 0.007, mix(CAVE, "water", 0.55), 0.10), (0.66, 0.10, -0.06, 0.010, mix(CAVE, "water", 0.72), 0.14), (0.26, 0.24, -0.12, 0.013, mix("water", "mushroom", 0.35), 0.22)):
+        o = s(f, dx, dz)
+        m.add([(x, y, z) for x, z in o], [tuple(range(len(o)))[::-1]], c, glow=g, vary=0, facevary=0)
     for x, z, q in stones:
         m.rock((x, q * 0.12, z), (q * 1.4, q * 0.6, q), CAVE2, points=9, bevel=0.02)
     return m

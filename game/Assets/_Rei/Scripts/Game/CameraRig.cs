@@ -28,7 +28,7 @@ namespace Rei
         const float FarEnough = 0.62f; // of its distance. With less room the camera tries to look from higher up
         const float OverGround = 1.3f; // metres the camera stays above what is below it, or an edge covers half the picture
         const float LiftStep = 9f;     // degrees. It tries one step after the other and takes the first one that is good
-        const int LiftSteps = 6;
+        const int LiftSteps = 6, LiftStepsInside = 2; // under rock it rather comes closer: from above you would not see what is behind you
         const float NearLens = 3.6f;   // metres. What stands nearer than this fills the picture, also with a hole in it
         const float Margin = 0.12f;    // metres more room than it needs, or it stops right at the edge of what it wants to look over
         const float KeepIn = 15f;      // degrees the hero may be above or below the middle of the picture. Half a picture is 20
@@ -40,6 +40,7 @@ namespace Rei
         const float LiftTime = 0.28f;  // seconds until it has risen, about
         const int Cover = 8, Ground = 9; // the layers of houses and walls, and of what carries you
         const float PushTime = 0.12f, LeaveTime = 0.35f; // seconds until the picture is out of a wall, and back at its place
+        const float BesideView = 0.45f; // metres of air it wants on both sides of its view under rock
         const float LensSize = 0.2f; // metres of free space around the camera, smaller than the hero, or a wall you lean on is missed
 
         static readonly RaycastHit[] hits = new RaycastHit[16];
@@ -198,7 +199,8 @@ namespace Rei
             float least = float.MaxValue;
             int best = 0;
             bool through = false, stuck = false, isSlow = new Vector2(hero.Velocity.x, hero.Velocity.z).sqrMagnitude < Slow * Slow;
-            for (int i = 0; i <= LiftSteps && i * LiftStep - Loyal < least; i++)
+            int steps = isOutside || duck > 0.5f ? LiftSteps : LiftStepsInside;
+            for (int i = 0; i <= steps && i * LiftStep - Loyal < least; i++)
             {
                 Vector3 offset = Quaternion.Euler(turn.y + i * LiftStep, turn.x, 0f) * straight;
                 float room = Free(Vector3.up * OverHead, offset, out bool isGround, Margin), cost = i * LiftStep - (i == chosen ? Loyal : 0f);
@@ -236,6 +238,8 @@ namespace Rei
         {
             Vector3 body = Vector3.up * Body;
             float goal = Free(Vector3.up * OverHead, offset) < 1f ? Free(body, offset) : 1f;
+            // Under rock it also comes closer when a wall is right beside its view, or that wall fills half the picture.
+            if (!isOutside) goal = Mathf.Min(goal, Free(body, offset, out _, BesideView, 1 << Cover));
             // It follows a little late, so the wall can also be where the camera still is.
             Vector3 late = cam.transform.position - hero.transform.position;
             // But when it hangs close to the hero already, it may always leave.
@@ -250,12 +254,14 @@ namespace Rei
         float Free(Vector3 from, Vector3 to) => Free(from, to, out _);
 
         // isGround: it was not a house or a wall, but the ground itself.
-        float Free(Vector3 from, Vector3 to, out bool isGround, float more = 0f)
+        float Free(Vector3 from, Vector3 to, out bool isGround, float more = 0f) => Free(from, to, out isGround, more, walls);
+
+        float Free(Vector3 from, Vector3 to, out bool isGround, float more, int layers)
         {
             isGround = false;
             Vector3 way = to - from;
             float far = way.magnitude, free = far;
-            int count = Physics.SphereCastNonAlloc(hero.transform.position + from, LensSize + more, way.normalized, hits, far, walls, QueryTriggerInteraction.Ignore);
+            int count = Physics.SphereCastNonAlloc(hero.transform.position + from, LensSize + more, way.normalized, hits, far, layers, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
             {
                 if (IsSmall(hits[i].collider, isOutside)) continue;

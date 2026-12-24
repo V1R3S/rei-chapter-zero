@@ -32,6 +32,7 @@ Material:
     m_Floats:
     - _Fog: 1
     - _GlowPower: 1.25
+    - _GlowTaken: 0.45
     - _Gone: 0
     - _Painted: 1
     - _PatternSize: 1.2

@@ -12,8 +12,8 @@ namespace Rei
         [SerializeField] LightBrain giantsLight;
         [SerializeField] GameFlow flow;
         [Tooltip("The light runs along here, to the door of the bus.")] [SerializeField] Transform door;
-        [Tooltip("Metres between the hero and the edge of the light when it starts.")] [SerializeField] float head = 3f;
-        [Tooltip("Metres per second. The hero runs 6.")] [SerializeField] float speed = 5.8f;
+        [Tooltip("Metres between the hero and the edge of the light when it starts.")] [SerializeField] float head = 2.2f;
+        [Tooltip("Metres per second when you stop. While you run it stays right behind you (LightBrain).")] [SerializeField] float speed = 4.6f;
 
         void OnTriggerEnter(Collider other)
         {

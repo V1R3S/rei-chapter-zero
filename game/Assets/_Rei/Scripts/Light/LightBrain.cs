@@ -107,6 +107,8 @@ namespace Rei
             looksAtOnePoint = true;
         }
 
+        const float Leash = 2.1f, Lick = 0.55f; // metres between its edge and the hero in the last sprint
+
         public void SwitchOff() => Mind.SwitchOff();
 
         /// <summary>The last sprint: the front edge of the light runs from here to there.</summary>
@@ -178,10 +180,13 @@ namespace Rei
             }
         }
 
+        // It never touches whoever runs straight on. But it stays right behind and licks at the heels, so you see it.
         void RunAfter()
         {
             chaseEdge = Vector3.MoveTowards(chaseEdge, chaseEnd, chaseSpeed * Mind.Help * Time.deltaTime);
             Vector3 way = (chaseEnd - chaseEdge).normalized;
+            float ahead = Vector3.Dot(hero.transform.position - chaseEdge, way), most = Leash + Lick * Mathf.Sin(Mind.Since * 3.4f);
+            if (ahead > most) chaseEdge += way * (ahead - most);
             Mind.Chase(chaseEdge - way * LightSight.HalfLength(Lamp, chaseEdge, HalfWidth));
         }
 

@@ -13,6 +13,7 @@ namespace Rei
         const float ShortCut = 1.5f; // metres
         const float FirstStop = 4.5f, Close = 12f; // metres
         const float FirstWait = 8f, Learned = 0.4f; // seconds
+        const float Awake = 1f; // metres the hero has to walk before it comes again: whoever puts the mouse down for a moment loses nothing
 
         readonly FollowerSettings settings;
         readonly Trail trail;
@@ -36,7 +37,7 @@ namespace Rei
         /// <summary>The first meeting is safe: until the player has once looked at it from near, it stops a little behind you and waits.</summary>
         public bool IsNew { get; set; }
 
-        float quiet, sinceStep, waited, seenFor;
+        float quiet, sinceStep, waited, seenFor, begun;
 
         public FollowerMind(FollowerSettings settings, Trail trail)
         {
@@ -50,6 +51,7 @@ namespace Rei
         {
             State = FollowerState.Hidden;
             quiet = settings.silence;
+            begun = trail.Length;
             Caught = false;
         }
 
@@ -68,7 +70,7 @@ namespace Rei
                 quiet -= time;
                 Metre = Mathf.Max(0f, trail.Length - Room);
                 // It never appears in the picture, and it waits until you are far enough ahead.
-                if (quiet > 0f || seen || Behind < Room - 0.5f) return;
+                if (quiet > 0f || seen || Behind < Room - 0.5f || trail.Length < begun + Awake) return;
                 State = FollowerState.Walks;
                 sinceStep = 0f;
             }

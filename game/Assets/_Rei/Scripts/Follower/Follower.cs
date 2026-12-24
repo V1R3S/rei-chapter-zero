@@ -17,6 +17,8 @@ namespace Rei
         const float Wide = 0.45f;               // metres from its middle to its side
         const float Above = 0.6f, Below = 6f;   // metres: here it looks for the ground under its feet
         const float Hop = 1.9f;                 // metres it is nearer every time
+        const float Back = 14f;                 // metres it looks back along the way for a place where it can stand
+        const float Lens = 2.6f, AtLens = 1.7f; // metres. It never steps right in front of the camera, and goes away when the camera comes to it
         const float Taller = 0.035f;            // for every lost house. With one house left it is a quarter taller
 
         [SerializeField] HeroMove hero;
@@ -41,6 +43,8 @@ namespace Rei
         public event Action Stepped, CaughtHero;
 
         FollowerState last;
+        Renderer[] skin;
+        float shownAt; // metres on the trail
         int blocks;
         bool isStatue, isLeft;
 
@@ -49,6 +53,7 @@ namespace Rei
             blocks = LayerMask.GetMask("Cover", "Ground");
             Trail = new Trail();
             Mind = new FollowerMind(settings, Trail);
+            skin = look.GetComponentsInChildren<Renderer>(true);
             look.gameObject.SetActive(false);
         }
 
@@ -82,6 +87,7 @@ namespace Rei
         {
             Mind.SwitchOff();
             isStatue = true;
+            foreach (Renderer part in skin) part.forceRenderingOff = false;
             look.gameObject.SetActive(true);
             transform.SetPositionAndRotation(place, Quaternion.LookRotation(new Vector3(at.x - place.x, 0f, at.z - place.z)));
         }
@@ -122,6 +128,8 @@ namespace Rei
             // It must never pop up in the picture, not even behind the hero.
             Mind.Step(Time.deltaTime, Mind.State == FollowerState.Hidden ? inPicture : IsSeen, hero.transform.position);
             Show();
+            bool atLens = !isStatue && FromLens(transform.position) < AtLens;
+            foreach (Renderer part in skin) part.forceRenderingOff = atLens;
             if (Mind.Stepped) Stepped?.Invoke();
             if (Mind.State != last) { last = Mind.State; Changed?.Invoke(last); }
             if (Mind.Caught && !IsHarmless) CaughtHero?.Invoke();
@@ -152,11 +160,27 @@ namespace Rei
             return IsFree(eye.transform.position, point) || IsFree(hero.transform.position + Vector3.up * Eyes, point);
         }
 
-        // You jumped from the terrace, and your way goes through the air. It does not jump, it is just down there.
-        Vector3 OnGround(Vector3 feet)
+        // Your way goes over holes and through the air. It never hangs there: it stands at the edge, and a moment later it is on
+        // the other side. So this is the last place on the way with ground under it that is not right in front of the camera.
+        bool FindPlace(float from, out Vector3 place, out float metre)
         {
-            if (Physics.Raycast(feet + Vector3.up * Above, Vector3.down, out RaycastHit hit, Above + Below, blocks, QueryTriggerInteraction.Ignore)) feet.y = hit.point.y;
-            return feet;
+            place = default;
+            for (metre = Mind.Metre; metre >= from && metre > Mind.Metre - Back; metre -= 0.5f)
+            {
+                place = Trail.At(metre);
+                if (!Physics.Raycast(place + Vector3.up * Above, Vector3.down, out RaycastHit hit, Above + Below, blocks, QueryTriggerInteraction.Ignore)) continue;
+                place.y = hit.point.y;
+                if (Mind.Caught || FromLens(place) > Lens) return true;
+            }
+            return false;
+        }
+
+        // Metres from the camera to its body, when it stands here.
+        float FromLens(Vector3 feet)
+        {
+            Vector3 lens = eye.transform.position;
+            lens.y -= Mathf.Clamp(lens.y - feet.y, 0f, settings.height * look.localScale.y);
+            return Vector3.Distance(lens, feet);
         }
 
         void Show()
@@ -167,9 +191,10 @@ namespace Rei
             if (!visible || (Mind.State == FollowerState.Stands && !appears)) return; // while you look, not even the head moves
 
             // Between two steps it stands like a doll that somebody puts down, again and again.
-            Vector3 place = OnGround(Mind.Position);
+            if (!FindPlace(appears ? 0f : shownAt, out Vector3 place, out float metre)) { if (!appears) return; place = Mind.Position; metre = Mind.Metre; }
             if (!appears && !Mind.Caught && Vector3.Distance(transform.position, place) < Hop) return;
             transform.position = place;
+            shownAt = metre;
             Vector3 to = hero.transform.position - Mind.Position;
             to.y = 0f;
             if (to.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(to);

@@ -37,7 +37,7 @@ public static partial class Map
         }
         if (world.Find("Place_4_Cave"))
         {
-            var p = MakePlace(world, "Place_4_Cave", 4, CaveStart, null, null, new[] { new Vector3(-20f, 20f, 306f), new Vector3(-20f, 20f, 314f), CaveStart }, false, CaveMarks); p.darkness = 1f; all.Insert(1, p);
+            var p = MakePlace(world, "Place_4_Cave", 4, CaveStart, null, null, new[] { new Vector3(-20f, 20f, 306f), new Vector3(-20f, 20f, 314f), CaveStart }, false, CaveMarks); p.darkness = 1f; p.followerPace = 1.24f; /* a little faster than you: one stumble, and you have to look back */ all.Insert(1, p);
         }
         if (world.Find("Place_3_Gorge")) all.Insert(1, MakePlace(world, "Place_3_Gorge", 3, GorgeStart, LooksOf(world, "Place_3_Gorge"), GorgeLamp, null, true));
         if (world.Find("Place_2_Grass"))
@@ -91,7 +91,7 @@ public static partial class Map
     {
         var root = world.Find(name) ?? throw new Exception("no " + name); var old = root.Find("Rules"); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject);
         var rules = T("Rules", root); var p = Get<Place>(root.gameObject);
-        p.number = number; p.start = T("Start", rules, start); p.looks = looks; p.lamp = lamp == null ? null : T("Lamp of the giant", rules, lamp.Value); p.canGlide = glide; p.followerPace = 1f; p.followerRoom = number == 4 ? 9f : 15f; /* in the cave it is at home */ p.hasFollower = way != null;
+        p.number = number; p.start = T("Start", rules, start); p.looks = looks; p.lamp = lamp == null ? null : T("Lamp of the giant", rules, lamp.Value); p.canGlide = glide; p.followerPace = 1f; p.followerRoom = number == 4 ? 10.5f : 15f; /* in the cave it is at home */ p.hasFollower = way != null;
         p.followerWay = (way ?? new Vector3[0]).Select((v, i) => T("The follower comes from here " + (i + 1), rules, v)).ToArray(); p.marks = (marks ?? new Vector3[0]).Select((v, i) => T("Mark " + (i + 1), rules, v)).ToArray(); EditorUtility.SetDirty(p); return p;
     }
 
@@ -190,7 +190,7 @@ public static partial class Map
 
         var run = Get<RunState>(game); var safe = Get<SafePlace>(game); var flow = Get<GameFlow>(game); var sounds = Get<Sounds>(game); var houses = Get<Houses>(world.Find("Village lights").gameObject);
         const string Style = Root + "UI/Screens.uss"; var sheet = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.StyleSheet>(Style); var screens = Get<Screens>(ui); var hints = Get<Hints>(ui); var keys = UnityEngine.Object.FindAnyObjectByType<TestKeys>(); var actions = AssetDatabase.LoadAssetAtPath<InputActionAsset>(Root + "Settings/Hero.inputactions"); var ending = UnityEngine.Object.FindAnyObjectByType<Ending>() ?? throw new Exception("Map.End() first");
-        Set(left, ("run", run), ("flow", flow)); Set(Get<Glows>(game), ("hero", hero), ("flow", flow)); Set(safe, ("hero", hero), ("giantsLight", brain));
+        Set(left, ("run", run), ("flow", flow)); Set(Get<Glows>(game), ("hero", hero), ("flow", flow)); Set(safe, ("hero", hero), ("giantsLight", brain), ("wagons", UnityEngine.Object.FindAnyObjectByType<Wagons>(FindObjectsInactive.Include)));
         Set(houses, ("run", run), ("dark", Mat("Window_Dark"))); SetList(houses, "houses", Enumerable.Range(1, 8).Select(i => (UnityEngine.Object)(world.Find("Village lights/House " + i) ?? throw new Exception("no House " + i))));
         var hut = world.Find("Village lights/Empty hut") ?? world.Find("Place_1_Village/Art/Empty hut"); var windows = hut.GetComponentsInChildren<Renderer>().Where(r => r.sharedMaterial == Mat("Light_Window") || r.name.EndsWith("_glass")).ToArray(); if (windows.Length == 0) throw new Exception("the hut has no window");
         var spotHut = village.Find("Empty hut"); if (!spotHut) spotHut = T("Empty hut", village); spotHut.position = windows[0].bounds.center;
@@ -206,10 +206,12 @@ public static partial class Map
 
         Set(UnityEngine.Object.FindAnyObjectByType<TestKeys>(), ("flow", flow), ("run", run), ("giantsLight", brain), ("safePlace", safe), ("follower", follower));
         DressHero(); Set(follower, ("run", run));
+        // The lens answers to a throw, a landing and the light
+        Set(Get<CameraFeel>(UnityEngine.Object.FindAnyObjectByType<CameraRig>().gameObject), ("hero", hero), ("look", UnityEngine.Object.FindAnyObjectByType<HeroLook>()), ("giantsLight", brain), ("cam", follows));
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
 
         // A wall that moves needs a body of its own. Without one the physics sorts all standing walls again in every frame, and can lose one.
-        foreach (var c in UnityEngine.Object.FindObjectsByType<Collider>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(c => !c.isTrigger && !c.attachedRigidbody && (c.GetComponentInParent<Turn>(true) || c.GetComponentInParent<Wagons>(true) || c.GetComponentInParent<Gate>(true)))) { var b = c.gameObject.AddComponent<Rigidbody>(); b.isKinematic = true; b.useGravity = false; }
+        foreach (var c in UnityEngine.Object.FindObjectsByType<Collider>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(c => !c.isTrigger && !c.attachedRigidbody && (c.GetComponentInParent<Turn>(true) || c.GetComponentInParent<Wagons>(true) || c.GetComponentInParent<Gate>(true)))) { var b = Get<Rigidbody>(c.gameObject); b.isKinematic = true; b.useGravity = false; }
         AssetDatabase.SaveAssets(); EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
         return $"rules are in: {village.GetComponent<LightPath>().parts.Length} parts, {windows.Length} hut windows";
     }
