@@ -65,9 +65,15 @@ namespace Rei
             start = Add(title, new Label(Texts.Start), "start");
             Languages(title).AddToClassList("languages--title");
             // Only the name of the team and its seal.
-            VisualElement maker = Add(title, new VisualElement { pickingMode = PickingMode.Ignore }, "maker");
+            VisualElement makers = Add(title, new VisualElement { pickingMode = PickingMode.Ignore }, "makers");
+            VisualElement maker = Add(makers, new VisualElement { pickingMode = PickingMode.Ignore }, "maker");
             Add(maker, new VisualElement { pickingMode = PickingMode.Ignore }, "seal");
             Add(maker, new Label("Team Rei") { pickingMode = PickingMode.Ignore }, "maker-name");
+            // And the jam it was made for. A name, like the team's: it is the same in every language.
+            VisualElement jam = Add(makers, new VisualElement { pickingMode = PickingMode.Ignore }, "jam");
+            Add(jam, new Label("Made for") { pickingMode = PickingMode.Ignore }, "jam-small");
+            Add(jam, new Label("Tripothon S1.5") { pickingMode = PickingMode.Ignore }, "jam-name");
+            Add(jam, new Label("Chapter Zero") { pickingMode = PickingMode.Ignore }, "jam-small");
             // Under the start: the settings, and who made what and how AI was used.
             VisualElement more = Add(title, new VisualElement(), "title-more");
             Small(more, Texts.Settings, () => Open(1));

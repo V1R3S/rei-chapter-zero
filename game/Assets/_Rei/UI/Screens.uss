@@ -24,10 +24,16 @@
     transition-property: translate, rotate, color; transition-duration: 0.16s; transition-timing-function: ease-out-back; } /* a lantern always shines on the start: it is the one thing to press */
 .start:hover { color: #fff6dc; translate: 0 -7px; rotate: 0.8deg; }
 .start:active { translate: 0 4px; rotate: 0deg; }
-.maker { position: absolute; left: 30px; bottom: 20px; flex-direction: row; align-items: center; padding: 6px 26px 8px 14px; rotate: 1.2deg;
-    background-image: url("Pieces/Tag.png"); -unity-slice-left: 28; -unity-slice-right: 28; -unity-slice-top: 28; -unity-slice-bottom: 28; -unity-slice-scale: 0.8px; } /* a pale label: the dark ink of the seal needs it */
-.seal { width: 62px; height: 63px; background-image: url("Pieces/Seal.png"); background-size: contain; rotate: -6deg; }
-.maker-name { margin-left: 8px; font-size: 26px; color: #3a2a1c; -unity-font-definition: url("Fonts/Rei_Latin.asset"); -unity-text-generator: standard; }
+.makers { position: absolute; left: 26px; bottom: 16px; flex-direction: row; align-items: center; }
+/* Dark cloth and ivory ink: on the pale label nobody could see the pale seal (Khaled). */
+.maker { flex-direction: row; align-items: center; padding: 12px 34px 14px 22px; rotate: 1.2deg;
+    background-image: url("Pieces/Cloth_Dark.png"); -unity-slice-left: 56; -unity-slice-right: 56; -unity-slice-top: 56; -unity-slice-bottom: 56; -unity-slice-scale: 0.55px; }
+.jam { margin-left: 10px; padding: 12px 30px 14px 30px; rotate: -0.8deg; align-items: center;
+    background-image: url("Pieces/Cloth_Dark.png"); -unity-slice-left: 56; -unity-slice-right: 56; -unity-slice-top: 56; -unity-slice-bottom: 56; -unity-slice-scale: 0.55px; }
+.jam-small { font-size: 17px; color: #a9c0c4; -unity-font-definition: url("Fonts/Rei_Latin.asset"); -unity-text-generator: standard; }
+.jam-name { font-size: 25px; color: #f0e6cf; margin: -2px 0 -2px 0; -unity-font-definition: url("Fonts/Rei_Latin.asset"); -unity-text-generator: standard; }
+.seal { width: 72px; height: 73px; background-image: url("Pieces/Seal.png"); background-size: contain; rotate: -6deg; }
+.maker-name { margin-left: 10px; font-size: 28px; color: #f0e6cf; -unity-font-definition: url("Fonts/Rei_Latin.asset"); -unity-text-generator: standard; }
 
 .languages { flex-direction: row; justify-content: center; margin-top: 24px; }
 .languages--title { position: absolute; right: 30px; bottom: 22px; margin-top: 0; }
