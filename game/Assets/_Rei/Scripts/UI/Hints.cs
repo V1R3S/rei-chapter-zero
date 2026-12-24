@@ -6,7 +6,7 @@ namespace Rei
 {
     /// <summary>
     /// Small pictures of the keys at the lower edge. Each one is there until the player has used it, and never again
-    /// in this visit. The one for gliding comes with the feather.
+    /// in this visit. The one for gliding comes with the feather, the one for looking back when somebody follows you for the first time.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public class Hints : MonoBehaviour
@@ -14,16 +14,19 @@ namespace Rei
         const float MoveFor = 0.6f, GlideFor = 0.5f; // seconds until we believe that you know it
         const float LookFor = 40f; // degrees
         const float ShowFor = 8f; // seconds a hint stays once you have started to walk
+        const float BehindYou = 9f; // metres
+        const long FadeTime = 550; // milliseconds, a little longer than in Screens.uss
 
         [SerializeField] GameFlow flow;
         [SerializeField] HeroMove hero;
+        [SerializeField] Follower follower;
         [SerializeField] InputActionAsset input;
         [Tooltip("Where a jump is needed for the first time: z from, z to, x, metres to each side.")] [SerializeField] Vector4 atGap = new Vector4(56f, 66f, -4.5f, 5f);
 
         static bool knowsMove, knowsJump, knowsLook, knowsGlide;
 
-        VisualElement row, move, jump, look, glide;
-        float moved, glided, jumpShown, lookShown;
+        VisualElement row, move, jump, look, glide, behind;
+        float moved, glided, jumpShown, lookShown, glideShown;
         InputAction jumpKey;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -52,6 +55,7 @@ namespace Rei
             jump = Hint(row, Texts.Jump, Texts.Space);
             look = Hint(row, Texts.Look, Texts.Mouse);
             glide = Hint(row, Texts.Glide, Texts.Space);
+            behind = Hint(row, Texts.Behind, Texts.Mouse);
         }
 
         static VisualElement Hint(VisualElement row, string what, params string[] keys)
@@ -94,9 +98,22 @@ namespace Rei
             bool atTheGap = z > atGap.x && z < atGap.y && Mathf.Abs(hero.transform.position.x - atGap.z) < atGap.w;
             Show(jump, plays && (knowsJump ? false : jumpShown < ShowFor || atTheGap));
             Show(look, plays && !knowsLook && lookShown < ShowFor);
-            Show(glide, plays && hero.canGlide && !hero.IsGrounded && !knowsGlide);
+            // It comes with the feather, before you need it, and again in the air until you have done it once.
+            if (plays && hero.canGlide && hero.IsGrounded) glideShown += Time.deltaTime;
+            Show(glide, plays && hero.canGlide && !knowsGlide && (!hero.IsGrounded || glideShown < ShowFor));
+            Show(behind, plays && follower.Mind.IsNew && follower.Mind.State == FollowerState.Walks && follower.Mind.Behind < BehindYou);
         }
 
-        static void Show(VisualElement hint, bool on) => hint.EnableInClassList("hint--on", on);
+        // A hint that is off takes no room, so the others stay together.
+        static void Show(VisualElement hint, bool on)
+        {
+            if (hint.userData is bool was && was == on) return;
+            bool first = hint.userData == null;
+            hint.userData = on;
+            if (on) hint.style.display = DisplayStyle.Flex;
+            else if (first) { hint.style.display = DisplayStyle.None; return; }
+            hint.schedule.Execute(() => hint.EnableInClassList("hint--on", hint.userData is true));
+            if (!on) hint.schedule.Execute(() => { if (hint.userData is false) hint.style.display = DisplayStyle.None; }).ExecuteLater(FadeTime);
+        }
     }
 }

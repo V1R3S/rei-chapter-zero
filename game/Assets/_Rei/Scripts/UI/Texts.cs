@@ -13,7 +13,7 @@ namespace Rei
     {
         static readonly string[]
             start = { "Click to start", "انقر للبدء", "点击开始" },
-            move = { "Move", "تحرّك", "移动" }, jump = { "Jump", "اقفز", "跳跃" }, look = { "Look around", "انظر حولك", "环顾四周" }, glide = { "Hold to glide", "اضغط مطولًا لتحلّق", "按住滑翔" },
+            move = { "Move", "تحرّك", "移动" }, jump = { "Jump", "اقفز", "跳跃" }, look = { "Look around", "انظر حولك", "环顾四周" }, glide = { "Hold to glide", "اضغط مطولًا لتحلّق", "按住滑翔" }, behind = { "Look behind you", "انظر خلفك", "看看身后" },
             space = { "Space", "المسافة", "空格" }, mouse = { "Mouse", "الفأرة", "鼠标" },
             paused = { "Paused", "توقف مؤقت", "已暂停" }, goOn = { "Continue", "متابعة", "继续" }, startAgain = { "Start again", "ابدأ من جديد", "重新开始" },
             sound = { "Sound", "الصوت", "声音" }, mouseSpeed = { "Mouse speed", "سرعة الفأرة", "鼠标速度" },
@@ -52,6 +52,7 @@ namespace Rei
         public static string Jump => In(jump);
         public static string Look => In(look);
         public static string Glide => In(glide);
+        public static string Behind => In(behind);
         public static string Space => In(space);
         public static string Mouse => In(mouse);
         public static string Paused => In(paused);

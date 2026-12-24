@@ -41,8 +41,10 @@ public static partial class Map
         C("Slope under the forest", 58, 20, 46, 100, 40, 0.5f); C("Slope right, lower", 78, 40, 60, 110, 24, 0.5f); C("Slope right, front", 56, 86, 50, 70, 32, 0.45f);
         // Stand-ins for the places 2 to 5. GameFlow switches them off when the real place is there.
         var own = far; far = T("Stand-in 2", own);
-        for (int i = 0; i < 6; i++) { M("Stand-in: grass terrace " + (i + 1), -62, -3, -30, 45.5f - i * 2f, 114 + i * 13.4f, 114 + (i + 1) * 13.4f); C("Edge of the terrace", -6 - i % 2 * 3, 120 + i * 13.4f, 16, 15, 43.6f - i * 2f, 0.6f); }
-        M("Stand-in: ground of the mill", -62, -4, -30, 33.5f, 194, 206); M("Stand-in: mill", -19, -11, 33.5f, 46.5f, 195, 203); Cone("Stand-in: roof of the mill", far, new Vector3(-15, 46.5f, 199), 6.5f, 6f, 6, "Grey_Mountain");
+        for (int i = 0; i < 6; i++) { M("Stand-in: grass terrace " + (i + 1), -34, -3, -30, 45.5f - i * 2f, 114 + i * 13.4f, 114 + (i + 1) * 13.4f); C("Edge of the terrace", -6 - i % 2 * 3, 120 + i * 13.4f, 16, 15, 43.6f - i * 2f, 0.6f); }
+        M("Stand-in: ground of the mill", -24, -4, -30, 33.5f, 194, 205);
+        // The slope beside the terraces and the rocks below the mill: from the gorge you look back at them
+        foreach (var (x, z, w, top, taper) in new[] { (-39f, 121f, 24f, 63f, 0.5f), (-41f, 137f, 26f, 57f, 0.5f), (-40f, 151f, 24f, 55f, 0.4f), (-42f, 165f, 27f, 51f, 0.5f), (-40f, 180f, 25f, 48f, 0.36f), (-62f, 138f, 38f, 70f, 0.18f), (-60f, 164f, 34f, 62f, 0.18f), (-32f, 197f, 22f, 39f, 0.4f), (-47f, 193f, 26f, 47f, 0.3f), (-62f, 199f, 26f, 41f, 0.36f), (6f, 190f, 24f, 31f, 0.36f), (14f, 172f, 26f, 37f, 0.3f) }) C("Stand-in: slope", x, z, w, w * 0.8f, top, taper); M("Stand-in: mill", -19, -11, 33.5f, 46.5f, 195, 203); Cone("Stand-in: roof of the mill", far, new Vector3(-15, 46.5f, 199), 6.5f, 6f, 6, "Grey_Mountain");
         for (int i = 0; i < 2; i++) Box("Stand-in: sail of the mill", far, new Vector3(-15, 44.5f, 194.4f), new Vector3(1.6f, 17f, 0.3f), "Grey_Mountain", NoCollider, Quaternion.Euler(0f, 0f, 30f + i * 90f));
         far = T("Stand-in 3", own); foreach (var (x, z, top, w) in new[] { (-17f, 226f, 30.5f, 12f), (-27f, 248f, 27f, 11f), (-13f, 272f, 24f, 11f), (-21f, 296f, 21f, 12f) }) C("Stand-in: rock tower", x, z, w, w, top, 0.6f);
         far = T("Stand-in 4", own); C("Stand-in: rock over the cave", -58, 338, 84, 70, 33, 0.5f); C("Stand-in: rock over the cave, lower", -54, 388, 76, 60, 20, 0.5f);

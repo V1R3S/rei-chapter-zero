@@ -93,7 +93,7 @@ public static partial class Map
         // Sparks rise where the warm air lifts you.
         int columns = 0; foreach (var air in world.GetComponentsInChildren<WarmAir>(true))
         {
-            var box = air.GetComponent<Collider>().bounds.size; float high = air.Top - air.transform.position.y; var sparks = Particles("Sparks", air.transform, Vector3.zero, "Air_Spark", false, 50, 11f, new Vector2(high / 5f, high / 4f), new Vector2(0.10f, 0.22f), "#ffb02e", fade);
+            var box = air.GetComponent<Collider>().bounds.size; float high = air.Top - air.transform.position.y; var sparks = Particles("Sparks", air.transform, Vector3.zero, "Air_Spark", false, 110, 24f, new Vector2(high / 5f, high / 4f), new Vector2(0.12f, 0.28f), "#ffb02e", fade);
             var s = sparks.shape; s.enabled = true; s.shapeType = ParticleSystemShapeType.Box; s.scale = new Vector3(Mathf.Min(box.x, 5f) * 0.8f, 0.2f, Mathf.Min(box.z, 5f) * 0.8f); var v = sparks.velocityOverLifetime; v.enabled = true; v.space = ParticleSystemSimulationSpace.World; v.x = v.z = new ParticleSystem.MinMaxCurve(-0.3f, 0.3f); v.y = new ParticleSystem.MinMaxCurve(4f, 5f); columns++;
         }
 

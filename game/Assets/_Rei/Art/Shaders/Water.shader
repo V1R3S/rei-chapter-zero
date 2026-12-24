@@ -8,7 +8,7 @@ Shader "Rei/Water"
         [MainColor] _BaseColor("Middle", Color) = (0.34, 0.59, 0.75, 1)
         _Foam("Foam", Color) = (0.75, 0.86, 0.95, 1)
         _Speed("Metres per second", Float) = 6
-        [Toggle] _Pool("A pool: rings instead of falling", Float) = 0
+        _Pool("0 falls, 1 is a pool with rings under a fall, 2 is a pond with rings around the hero", Float) = 0
         _Size("Metres: length of the fall, or radius of the pool", Float) = 6
     }
     SubShader
@@ -32,6 +32,7 @@ Shader "Rei/Water"
 
             float4 _ReiHero;
             #include "SeeThrough.hlsl"
+            #include "Haze.hlsl"
 
             float4 _ReiLampPos, _ReiLampDir, _ReiLampColor;
             half4 _ReiMist;
@@ -69,6 +70,14 @@ Shader "Rei/Water"
                     float ring = sin((round * 5.5 - _Time.y * 3.2)) * saturate(1.15 - r / _Size);
                     tone = 0.40 + 0.26 * ring;
                     foam = smoothstep(0.42, 0.24, r + 0.22 * (Noise(at * 5.0 + _Time.y * 1.7) - 0.5));
+                    if (_Pool > 1.5)
+                    {
+                        // Still water. Only who walks in it makes rings.
+                        float2 from = input.positionWS.xz - _ReiHero.xz;
+                        float d = length(from), near = saturate(1.0 - d / 2.8) * _ReiHero.w * step(abs(input.positionWS.y - _ReiHero.y), 1.8);
+                        tone = 0.24 + 0.30 * Noise(at * 0.8 + _Time.y * 0.12) + 0.42 * near * sin(d * 7.0 - _Time.y * 7.5 + Noise(at * 2.0));
+                        foam = 0.7 * near * smoothstep(0.62, 0.40, d + 0.1 * sin(atan2(from.y, from.x) * 5.0 + _Time.y * 4.0)) + 0.35 * smoothstep(_Size * 0.86, _Size * 0.96, r);
+                    }
                 }
                 else
                 {
@@ -91,6 +100,7 @@ Shader "Rei/Water"
                 color = lerp(color, _ReiMist.rgb, _ReiMist.a * smoothstep(_ReiMistHeight.y, _ReiMistHeight.x, input.positionWS.y));
                 float far = max(distance(_WorldSpaceCameraPos, input.positionWS) - 8.0, 0.0);
                 color = lerp(color, unity_FogColor.rgb, (1.0 - exp(-far * unity_FogParams.y * 0.6931)) * 0.86);
+                color += Haze(_WorldSpaceCameraPos, input.positionWS);
                 return half4(color, 1.0);
             }
             ENDHLSL

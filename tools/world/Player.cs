@@ -38,7 +38,7 @@ public static class Player
         Time.captureDeltaTime = Dt;
         var done = new TaskCompletionSource<bool>(); int last = -1;
         var stack = new Stack<IEnumerator>();
-        stack.Push(what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "whole" ? Whole() : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "stand" ? Stand() : what.StartsWith("camera") ? CameraWalk() : Shots());
+        stack.Push(what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "whole" ? Whole() : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "meet" ? Meet() : what == "feather" ? TakeFeather() : what.StartsWith("stand") ? Stand(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("camera") ? CameraWalk() : Shots());
         Action tick = () =>
         {
             if (InputState.currentUpdateType != InputUpdateType.Dynamic || Time.frameCount == last || done.Task.IsCompleted) return;
@@ -205,10 +205,31 @@ public static class Player
         for (int i = 0; i < 7; i++) { ScreenCapture.CaptureScreenshot($"../builds/check/light-opening-{i}.png"); yield return null; yield return Wait(1.4f); log.AppendLine($"  picture {i}: light {UnityEngine.Object.FindAnyObjectByType<LightBrain>().State}, looks at {UnityEngine.Object.FindAnyObjectByType<LightBrain>().Mind.Aim}"); }
     }
 
-    // "stand name x,z,yaw,pitch,fromHeight; ...": puts the hero there, looks that way and takes a picture stand-name-N.png. The light does not catch.
-    static IEnumerator Stand()
+    // "feather": runs into the mill and takes the feather. Pictures: village-feather-N.png
+    static IEnumerator TakeFeather()
     {
-        int gap = otherWay.IndexOf(' '), n = 0; string name = otherWay.Substring(0, gap); yield return ToStart(); yield return Wait(3.2f); UnityEngine.Object.FindAnyObjectByType<LightBrain>().IsBlind = true;
+        var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); Map.In(2); flow.StartAt(flow.PlaceNumber(2)); yield return Wait(1f); UnityEngine.Object.FindAnyObjectByType<LightBrain>().IsBlind = true; UnityEngine.Object.FindAnyObjectByType<Follower>().IsHarmless = true;
+        hero.Teleport(new Vector3(-15f, 33.6f, 194.6f)); yield return Wait(1f); stick = Vector2.up; float w = 0f; while (!hero.canGlide && w < 4f) { yield return null; w += Dt; } log.AppendLine($"  has the feather: {hero.canGlide}, after {w:0.0} s"); float from = clock;
+        foreach (float at in new[] { 0.08f, 0.26f, 0.4f, 0.7f, 1.1f }) { while (clock - from < at) yield return null; stick = clock - from > 0.2f ? Vector2.zero : Vector2.up; ScreenCapture.CaptureScreenshot("../builds/check/village-feather-" + Mathf.RoundToInt(at * 100f) + ".png"); yield return null; }
+    }
+
+    // "meet": the first meeting with the follower. The hero stands in the first grass and does nothing for 12 seconds, then turns around. Pictures: village-meet-N.png
+    static IEnumerator Meet()
+    {
+        var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); Map.In(2); flow.StartAt(flow.PlaceNumber(2)); yield return Wait(1f); UnityEngine.Object.FindAnyObjectByType<LightBrain>().IsBlind = true;
+        var who = UnityEngine.Object.FindAnyObjectByType<Follower>(); int caught = 0, n = 0; who.CaughtHero += () => caught++; var eye = UnityEngine.Object.FindAnyObjectByType<MouseLook>(); var goal = typeof(MouseLook).GetField("goal", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        yield return WalkTo(new Vector2(-13.4f, 118.8f)); yield return WalkTo(new Vector2(-17.6f, 121.8f)); stick = Vector2.zero; float from = clock; bool stood = false;
+        while (clock - from < 6f) { yield return null; if (!stood && who.Mind.IsNew && who.Mind.State == FollowerState.Walks && who.Mind.Behind < 4.6f) { stood = true; log.AppendLine($"  it stops {who.Mind.Behind:0.0} m behind the hero after {clock - from:0.0} s"); } }
+        yield return Shot("meet-" + n++); for (int i = 0; i < 70; i++) { goal.SetValue(eye, new Vector2(178f, 2f)); yield return null; } yield return Shot("meet-" + n++); log.AppendLine($"  the player has turned around: it {who.Mind.State}, new: {who.Mind.IsNew}, {Vector3.Distance(who.transform.position, Pos):0.0} m away, foot on the ground: {Mathf.Abs(Map.Height(who.transform.position.x, who.transform.position.z, who.transform.position.y + 1f) - who.transform.position.y) < 0.1f}");
+        for (int i = 0; i < 40; i++) { goal.SetValue(eye, new Vector2(178f, 2f)); yield return null; } from = clock; for (int i = 0; i < 400 && caught == 0; i++) { goal.SetValue(eye, new Vector2(0f, 0f)); yield return null; }
+        log.AppendLine($"  then he looks away and stands: caught {caught} times after {clock - from:0.0} s"); yield return Wait(0.25f); yield return Shot("meet-" + n++);
+    }
+
+    // "stand name x,z,yaw,pitch,fromHeight; ...": puts the hero there, looks that way and takes a picture stand-name-N.png. The light does not catch.
+    // "stand3 name ..." does it in place 3.
+    static IEnumerator Stand(int number)
+    {
+        int gap = otherWay.IndexOf(' '), n = 0; string name = otherWay.Substring(0, gap); if (number == 1) yield return ToStart(); else { var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); Map.In(number); flow.StartAt(flow.PlaceNumber(number)); } yield return Wait(number == 1 ? 3.2f : 1.2f); UnityEngine.Object.FindAnyObjectByType<LightBrain>().IsBlind = true;
         foreach (string one in otherWay.Substring(gap).Split(';'))
         {
             float[] v = one.Split(',').Select(s => float.Parse(s, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); float y = Map.Height(v[0], v[1], v.Length > 4 ? v[4] : 90f);

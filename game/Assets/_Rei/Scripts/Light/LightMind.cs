@@ -54,6 +54,7 @@ namespace Rei
         List<Vector3> hidingPlaces = new List<Vector3>();
         readonly List<Vector3> plan = new List<Vector3>(); // where it looks after it has lost you
         int look;             // number of the look point
+        int turnedAway;       // how often it had to look away
         float held, counter;  // seconds
         Vector3 speed, lastRun;
 
@@ -141,7 +142,7 @@ namespace Rei
 
                 case LightState.Away:
                     Move(round.looks[look].point, round.speed, time);
-                    if (Since >= settings.awayTime) Go(LightState.Search);
+                    if (Since >= settings.awayTime / Help) Go(LightState.Search);
                     break;
             }
         }
@@ -198,7 +199,9 @@ namespace Rei
         public void LookAway()
         {
             counter = held = 0f;
-            look = Help < 1f ? FarAway() : NextFrom((look + settings.awayPoints) % round.looks.Count);
+            // Never twice in the same way, or somebody who tries the same thing again meets it at the same point again and again.
+            look = Help < 1f && turnedAway % 2 == 0 ? FarAway() : NextFrom((look + settings.awayPoints + turnedAway) % round.looks.Count);
+            turnedAway++;
             Go(LightState.Away);
         }
 

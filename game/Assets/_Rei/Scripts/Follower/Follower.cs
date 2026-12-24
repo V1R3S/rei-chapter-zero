@@ -14,6 +14,7 @@ namespace Rei
         const float Eyes = 0.85f; // metres above the feet of the hero
         const float Head = 0.9f, Middle = 0.5f; // parts of its height
         const float Wide = 0.45f;               // metres from its middle to its side
+        const float Above = 0.6f, Below = 6f;   // metres: here it looks for the ground under its feet
         const float Taller = 0.035f;            // for every lost house. With one house left it is a quarter taller
 
         [SerializeField] HeroMove hero;
@@ -148,6 +149,13 @@ namespace Rei
             return IsFree(eye.transform.position, point) || IsFree(hero.transform.position + Vector3.up * Eyes, point);
         }
 
+        // You jumped from the terrace, and your way goes through the air. It does not jump, it is just down there.
+        Vector3 OnGround(Vector3 feet)
+        {
+            if (Physics.Raycast(feet + Vector3.up * Above, Vector3.down, out RaycastHit hit, Above + Below, blocks, QueryTriggerInteraction.Ignore)) feet.y = hit.point.y;
+            return feet;
+        }
+
         void Show()
         {
             bool visible = Mind.State == FollowerState.Walks || Mind.State == FollowerState.Stands;
@@ -155,7 +163,7 @@ namespace Rei
             if (!visible || Mind.State == FollowerState.Stands) return; // while you look, not even the head moves
 
             Vector3 before = transform.position, to = hero.transform.position - Mind.Position;
-            transform.position = Mind.Position;
+            transform.position = OnGround(Mind.Position);
             to.y = 0f;
             if (to.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(to);
             walked += Vector3.Distance(before, transform.position);

@@ -73,7 +73,9 @@ public static partial class Map
     {
         var old = gorge.Find("Feather"); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject); var f = T("Feather", gorge, new Vector3(-15f, 35f, 199.6f)); f.gameObject.layer = ZoneLayer; var zone = f.gameObject.AddComponent<BoxCollider>(); zone.isTrigger = true; zone.size = new Vector3(5.4f, 4f, 1.6f); var look = T("Look", f);
         Loose(Put("Feather", look, Vector3.zero)); Shine(look, Vector3.zero, "#ffb02e", 1.3f, 7f);
-        Set(f.gameObject.AddComponent<Feather>(), ("hero", hero), ("flow", flow), ("look", look));
+        var burst = Particles("Burst", f, Vector3.zero, "Air_Spark", false, 60, 0f, new Vector2(0.6f, 1.2f), new Vector2(0.10f, 0.26f), "#ffb02e", Curve(0f, 1f, 0.4f, 0.8f, 1f, 0f)); var bm = burst.main; bm.startSpeed = new ParticleSystem.MinMaxCurve(1.6f, 5.2f); bm.gravityModifier = 0.14f; var bs = burst.shape; bs.enabled = true; bs.shapeType = ParticleSystemShapeType.Sphere; bs.radius = 0.35f; var bd = burst.limitVelocityOverLifetime; bd.enabled = true; bd.dampen = 0.09f; bd.limit = 0.6f;
+        var flash = T("Flash", f).gameObject.AddComponent<Glow>(); flash.color = Hex("#ffb02e") * 1.5f; flash.reach = 10f;
+        Set(f.gameObject.AddComponent<Feather>(), ("hero", hero), ("heroLook", hero.GetComponentInChildren<HeroLook>(true)), ("flow", flow), ("look", look), ("burst", burst), ("flash", flash));
     }
 
     static void RoadRules(Transform road, HeroMove hero, LightBrain brain, GameFlow flow)
@@ -161,21 +163,20 @@ public static partial class Map
     {
         var scene = EditorSceneManager.GetActiveScene(); if (scene.path != ScenePath) return "Open " + ScenePath + " first";
         AssetDatabase.Refresh(); Materials(); MakeLight("Light_Lamp", "#d9cdf5"); LampGlass().sharedMaterial = Mat("Light_Lamp");
-        MakeMat("Window_Dark", "#2c2160", 3, 3f, 0.1f); MakeBeam("Light_Beam", "#9bf0ae", 0.46f, 1.7f, 0.55f, 1.7f, 0f);
+        MakeMat("Window_Dark", "#2c2160", 3, 3f, 0.1f);
         var hero = UnityEngine.Object.FindAnyObjectByType<HeroMove>(); var game = GameObject.Find("_Game"); var world = GameObject.Find("World").transform; var light = GameObject.Find("_Light").transform; var village = world.Find("Place_1_Village/Light");
         MakeLooks(village, VillageLooks, 3.4f);
         // The camera may stand 20 cm beside a wall. What is nearer than this is cut away, and you would look through the wall
         var follows = UnityEngine.Object.FindObjectsByType<CinemachineCamera>(FindObjectsInactive.Include).First(c => c.name == "Follow camera"); follows.Lens.NearClipPlane = 0.1f; EditorUtility.SetDirty(follows);
 
-        // The light: one spot light for the shadow, one beam, the lamp it comes from
+        // The light: one spot light for the shadow and the lamp it comes from. The beam in the air is painted by Haze.hlsl
         var giant = light.Find("Giant"); var face = giant.Find("Head of the giant"); foreach (var o in new[] { light.Find("Lamp point"), face.Find("Lamp point"), light.Find("Spot light"), light.Find("Beam") }) if (o) UnityEngine.Object.DestroyImmediate(o.gameObject);
         var lamp = T("Lamp point", face); lamp.position = Lamp;
         var spot = T("Spot light", light, Lamp).gameObject.AddComponent<Light>(); spot.type = LightType.Spot; spot.shadows = LightShadows.Hard; spot.range = 200f; spot.intensity = 1f; spot.spotAngle = 5f; spot.shadowNearPlane = 10f; var how = Get<UnityEngine.Rendering.Universal.UniversalAdditionalLightData>(spot.gameObject); how.usePipelineSettings = false; spot.shadowBias = 3f; spot.shadowNormalBias = 2.5f; spot.lightmapBakeType = LightmapBakeType.Realtime;
         Get<UniversalAdditionalLightData>(spot.gameObject);
-        var beam = T("Beam", light, Lamp).gameObject; beam.AddComponent<MeshFilter>().sharedMesh = BeamMesh(); var br = beam.AddComponent<MeshRenderer>(); br.sharedMaterial = Mat("Light_Beam"); br.shadowCastingMode = ShadowCastingMode.Off; br.receiveShadows = false;
         var brain = Get<LightBrain>(light.gameObject);
         Give(Asset<LightSettings>("LightSettings"), ("searching", Hex("#8ff2a6")), ("seeing", Hex("#ff4d5e"))); // a color is a word: pale green searches, red has seen you
-        Set(brain, ("hero", hero), ("settings", Asset<LightSettings>("LightSettings")), ("path", village.GetComponent<LightPath>()), ("giant", giant), ("lamp", lamp), ("spot", spot), ("beam", br), ("glass", LampGlass()), ("head", face));
+        Set(brain, ("hero", hero), ("settings", Asset<LightSettings>("LightSettings")), ("path", village.GetComponent<LightPath>()), ("giant", giant), ("lamp", lamp), ("spot", spot), ("glass", LampGlass()), ("head", face));
 
         var follower = MakeFollower(hero);
 
@@ -197,7 +198,7 @@ public static partial class Map
         var bus = world.Find("Bus"); var halo = bus.Find("Halo"); if (halo) UnityEngine.Object.DestroyImmediate(halo.gameObject); halo = GameObject.CreatePrimitive(PrimitiveType.Quad).transform; halo.name = "Halo"; UnityEngine.Object.DestroyImmediate(halo.GetComponent<Collider>()); halo.SetParent(bus, false); halo.localPosition = new Vector3(0f, 2.6f, -2f);
         string shine = Root + "Art/Materials/Light_Halo.mat"; var glow = AssetDatabase.LoadAssetAtPath<Material>(shine); if (!glow) { glow = new Material(Shader.Find("Rei/Halo") ?? throw new Exception("Shader Rei/Halo is missing")); AssetDatabase.CreateAsset(glow, shine); } var warm = Hex("#ffb02e"); warm.a = 0.85f; glow.SetColor("_BaseColor", warm); EditorUtility.SetDirty(glow);
         var shown = halo.GetComponent<MeshRenderer>(); shown.sharedMaterial = glow; shown.shadowCastingMode = ShadowCastingMode.Off; shown.receiveShadows = false; Loose(bus); var far = Get<FarBus>(bus.gameObject); Set(far, ("lit", Mat("Light_Window")), ("halo", shown)); var speed = new SerializedObject(flow); speed.FindProperty("busWindowTime").floatValue = 0.2f; speed.ApplyModifiedPropertiesWithoutUndo(); SetList(far, "windows", bus.GetComponentsInChildren<Renderer>().Where(r => r.name.StartsWith("Bus window") || r.name == "Open door" || r.name == "Lamp of the bus"));
-        var last = T("Test: last metres", world.Find("Place_5_Road/Zones")); last.position = new Vector3(RoadX, RoadY(456f), 456f); Set(keys, ("lastMetres", last)); Set(screens, ("flow", flow), ("run", run), ("style", sheet)); Set(hints, ("flow", flow), ("hero", hero), ("input", actions)); Set(ending, ("run", run), ("veil", veil), ("follower", UnityEngine.Object.FindAnyObjectByType<Follower>(FindObjectsInactive.Include)));
+        var last = T("Test: last metres", world.Find("Place_5_Road/Zones")); last.position = new Vector3(RoadX, RoadY(456f), 456f); Set(keys, ("lastMetres", last)); Set(screens, ("flow", flow), ("run", run), ("style", sheet)); Set(hints, ("flow", flow), ("hero", hero), ("follower", follower), ("input", actions)); Set(ending, ("run", run), ("veil", veil), ("follower", UnityEngine.Object.FindAnyObjectByType<Follower>(FindObjectsInactive.Include)));
         if (!world.Find("Far/Stand-in 1")) FarVillage(world.Find("Far")); var farHouses = world.Find("Far/Stand-in 1"); var farther = Get<Houses>(farHouses.gameObject); Set(farther, ("run", run), ("dark", Mat("Window_Dark"))); SetList(farther, "houses", Enumerable.Range(1, 8).Select(i => (UnityEngine.Object)farHouses.Find("House " + i))); SetList(flow, "hutWindows", windows);
         var places = MakePlaces(world); SetList(flow, "places", places); MakeGates(world, places, run, flow, hero); if (world.Find("Place_5_Road")) RoadRules(world.Find("Place_5_Road"), hero, brain, flow);
         Set(sounds, ("run", run), ("hero", hero), ("giantsLight", brain), ("searching", Clip("light_search")), ("suspicious", Clip("light_suspicious")), ("seen", Clip("light_seen")), ("lost", Clip("light_lost")), ("caught", Clip("caught")), ("houseDies", Clip("house_dies")), ("follower", follower), ("step", Clip("follower_step")), ("stands", Clip("follower_stands")), ("listener", Camera.main.transform), ("flow", flow), ("ending", ending), ("honk", Clip("bus_honk")), ("busDoor", Clip("bus_door")), ("engine", Clip("bus_engine")), ("guestSits", Clip("guest_sits")), ("gateFalls", Clip("gate_falls")), ("feather", Clip("feather")), ("grass", Clip("grass_rustle")), ("waitingBus", world.Find("Bus")));

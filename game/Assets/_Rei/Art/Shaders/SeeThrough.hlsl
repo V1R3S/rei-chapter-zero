@@ -9,9 +9,10 @@ void SeeThrough(float3 positionWS, float4 positionCS)
     float far = length(way); way /= max(far, 0.001);
     float3 to = positionWS - _WorldSpaceCameraPos;
     float along = dot(to, way), aside = length(to - way * along);
+    // The rim is thin: a wide one is a cloud of dots.
     // Close to the hero the hole gets narrow, or it eats what stands beside it and hides nothing.
     float wide = lerp(1.0, 0.55, smoothstep(far - 3.5, far - 0.6, along));
-    float open = (1.0 - smoothstep(0.95 * wide, 1.4 * wide, aside)) * step(along, far - 0.45) * _ReiHero.w;
+    float open = (1.0 - smoothstep(1.14 * wide, 1.3 * wide, aside)) * step(along, far - 0.45) * _ReiHero.w;
     open *= smoothstep(-0.5, -0.1, positionWS.y - _ReiHero.y); // never the ground you stand on
     // What hangs right in front of the lens.
     open = max(open, (1.0 - smoothstep(0.6, 1.2, length(to))) * smoothstep(-0.3, 0.2, positionWS.y - _ReiHero.y) * _ReiHero.w);

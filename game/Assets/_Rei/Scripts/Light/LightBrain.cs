@@ -5,12 +5,13 @@ namespace Rei
 {
     /// <summary>
     /// The giant's light in the scene. LightMind decides where it looks. This script asks LightSight if the light reaches
-    /// the hero, and shows the result: the same cone is the rule, the bright spot (World.shader) and the beam.
+    /// the hero, and shows the result: the same cone is the rule, the bright spot (World.shader) and the beam in the air (Haze.hlsl).
     /// </summary>
     [DefaultExecutionOrder(50)] // after the hero has moved
     public class LightBrain : MonoBehaviour
     {
         static readonly int LampPos = Shader.PropertyToID("_ReiLampPos"), LampDir = Shader.PropertyToID("_ReiLampDir"), LampColor = Shader.PropertyToID("_ReiLampColor");
+        static readonly int HazeTip = Shader.PropertyToID("_ReiHazeTip"), HazeWay = Shader.PropertyToID("_ReiHazeWay"), HazeRange = Shader.PropertyToID("_ReiHazeRange"), HazeColor = Shader.PropertyToID("_ReiHazeColor");
         static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
         const float Squint = 0.75f;  // how wide the light is while it is suspicious, like an eye that narrows
         const float WidthTime = 0.12f, ColorTime = 0.08f; // seconds, about
@@ -18,7 +19,12 @@ namespace Rei
         const float FirstPatience = 5f; // times longer until it is sure, in the first seconds of a game
         const float VillagePatience = 2f; // the same for the rest of the first place
         const float PassesNear = 9f, LearnedAfter = 0.7f, FirstPart = 41f; // metres from the edge of the light, seconds, metres along the street
-        const float PastTheGround = 1.04f; // the beam ends a little below the ground
+        const float LampWide = 0.42f; // width of the beam at the lamp, as a part of its width on the ground
+        const float HazeAtLamp = 0.62f, HazeAtEnd = 0.22f; // how bright the beam is in the air
+        const float HazeIndoors = 0.3f; // under a roof you look out into the beam, you are not in it
+        const int Feelers = 6; // rays that ask where the beam ends
+        const float RoofAt = 14f; // metres
+        const float EndTime = 0.15f, RoofTime = 0.3f; // seconds
 
         [SerializeField] HeroMove hero;
         [SerializeField] LightSettings settings;
@@ -26,7 +32,6 @@ namespace Rei
         [Tooltip("The whole giant. It only moves while nobody can see it.")] [SerializeField] Transform giant;
         [Tooltip("Where the light comes from. It belongs to the giant.")] [SerializeField] Transform lamp;
         [Tooltip("The only light with shadows. It gives the shadow, World.shader the color.")] [SerializeField] Light spot;
-        [SerializeField] MeshRenderer beam;
         [Tooltip("The glass of the lamp. It has the color of the light.")] [SerializeField] MeshRenderer glass;
         [Tooltip("Turns a little to where the light looks.")] [SerializeField] Transform head;
 
@@ -57,17 +62,25 @@ namespace Rei
         Vector3 chaseEdge, chaseEnd;
         float chaseSpeed;
         LightState last;
-        int cover;
+        int cover, solid;
+        float beamEnd, endSpeed, indoors, indoorsSpeed;
         float width = 1f, widthSpeed, red, redSpeed, breath = 1f, breathSpeed;
 
         void Awake()
         {
             cover = LayerMask.GetMask("Cover");
+            solid = LayerMask.GetMask("Cover", "Ground");
             block = new MaterialPropertyBlock();
             Mind = new LightMind(settings);
         }
 
-        void OnDisable() => Shader.SetGlobalVector(LampPos, Vector4.zero);
+        void OnDisable() => Darken();
+
+        static void Darken()
+        {
+            Shader.SetGlobalVector(LampPos, Vector4.zero);
+            Shader.SetGlobalVector(HazeColor, Vector4.zero);
+        }
 
         /// <summary>A place begins: the light searches here from now on.</summary>
         public void Begin(LightPath newPath)
@@ -168,8 +181,8 @@ namespace Rei
         void Show()
         {
             bool on = State != LightState.Off;
-            spot.enabled = beam.enabled = on;
-            if (!on) { Shader.SetGlobalVector(LampPos, Vector4.zero); return; }
+            spot.enabled = on;
+            if (!on) { Darken(); return; }
 
             width = Mathf.SmoothDamp(width, State == LightState.Suspicious ? Squint : 1f, ref widthSpeed, WidthTime);
             // Red means: it sees you. While it searches for somebody it has lost, the red gets dark and breathes.
@@ -188,22 +201,47 @@ namespace Rei
             spot.transform.SetPositionAndRotation(Lamp, Quaternion.LookRotation(way));
             spot.spotAngle = Mathf.Clamp(half * 2.2f, 1f, 170f); // a little wider, so the edge of the shadow map is never in the picture
             spot.range = settings.range;
-            spot.shadowNearPlane = settings.nearPlane;
+            spot.shadowNearPlane = Mathf.Max(settings.nearPlane, far * settings.shadowsFrom);
 
             Color linear = color.linear;
             Shader.SetGlobalVector(LampPos, new Vector4(Lamp.x, Lamp.y, Lamp.z, strength));
             Shader.SetGlobalVector(LampDir, new Vector4(way.x, way.y, way.z, Mathf.Cos(half * Mathf.Deg2Rad)));
             Shader.SetGlobalVector(LampColor, new Vector4(linear.r, linear.g, linear.b, Mathf.Cos(half * settings.brightPart * Mathf.Deg2Rad)));
 
-            beam.transform.SetPositionAndRotation(Lamp, spot.transform.rotation);
-            beam.transform.localScale = new Vector3(HalfWidth, HalfWidth, far * PastTheGround);
-            block.SetColor(BaseColor, color * beamPower);
-            beam.SetPropertyBlock(block);
+            ShowBeam(way, far, linear);
             block.SetColor(BaseColor, color);
             if (glass) glass.SetPropertyBlock(block);
 
             // The head looks straight out of the mountain (-z) when it is not turned. It follows the light only a part of the way.
             if (head) head.rotation = Quaternion.Slerp(Quaternion.identity, Quaternion.FromToRotation(Vector3.back, way), HeadTurn);
+        }
+
+        // The beam in the air: a cone that is already a little wide at the lamp and ends where the light hits something.
+        void ShowBeam(Vector3 way, float far, Color linear)
+        {
+            float end = 0f;
+            Vector3 right = Vector3.Cross(Vector3.up, way).normalized, up = Vector3.Cross(way, right);
+            for (int i = 0; i < Feelers; i++)
+            {
+                float turn = i * Mathf.PI * 2f / Feelers;
+                Vector3 to = way * far + (right * Mathf.Cos(turn) + up * Mathf.Sin(turn)) * (HalfWidth * 0.6f);
+                end += Physics.Raycast(Lamp, to, out RaycastHit hit, settings.range, solid, QueryTriggerInteraction.Ignore) ? hit.distance : far;
+            }
+            end /= Feelers;
+            beamEnd = beamEnd <= 0f || Mathf.Abs(end - beamEnd) > 60f ? end : Mathf.SmoothDamp(beamEnd, end, ref endSpeed, EndTime);
+
+            Vector3 head = hero.transform.position + Vector3.up;
+            Camera view = Camera.main;
+            bool roof = Physics.Raycast(head, Vector3.up, RoofAt, cover, QueryTriggerInteraction.Ignore) && view && Physics.Raycast(view.transform.position, Vector3.up, RoofAt, cover, QueryTriggerInteraction.Ignore);
+            indoors = Mathf.SmoothDamp(indoors, roof ? 1f : 0f, ref indoorsSpeed, RoofTime);
+
+            float behind = far * LampWide / (1f - LampWide), side = HalfWidth / (far + behind), cos2 = 1f / (1f + side * side);
+            float strong = beamPower * Mathf.Lerp(1f, HazeIndoors, indoors);
+            Vector3 tip = Lamp - way * behind;
+            Shader.SetGlobalVector(HazeTip, new Vector4(tip.x, tip.y, tip.z, cos2));
+            Shader.SetGlobalVector(HazeWay, new Vector4(way.x, way.y, way.z, side * 2f));
+            Shader.SetGlobalVector(HazeRange, new Vector4(behind, behind + beamEnd, HazeAtLamp * strong, HazeAtEnd * strong));
+            Shader.SetGlobalVector(HazeColor, new Vector4(linear.r, linear.g, linear.b, 1f));
         }
     }
 }

@@ -86,9 +86,10 @@ One map, always downhill. Every place has its own ground, its own things, and it
 - **Seen** means: the hero looks towards it, it is inside the picture, and nothing stands between it and the camera or between it and the eyes of the hero. Around a corner it walks. When you run away from it, it is often in the picture behind the hero, and it still walks: only looking back stops it.
 - **In the grass it is slower** (3.75 m/s), because there you meet it for the first time, together with the light. From the cave on it has its full speed.
 - It is slower than you. Whoever runs gets away, whoever hides or hesitates does not.
+- **The first time it does you no harm.** In the high grass it walks up to 4.5 m behind you and waits there for up to 8 seconds, and "Look behind you" appears. As soon as you have looked at it from near, it is dangerous. After those 8 seconds too.
 - **In the high grass you hear it rustle,** also when you stand still yourself.
 - **You must hear it.** You cannot see both dangers, so its steps get louder when it is near and stop when it stops. The light has its own tone. Without sound this idea does not work.
-- Until Khaled decides what it is: a black block, 2.2 m high, with two pale dots.
+- It is a big old rabbit that somebody lost, 2.2 m high, with two pale button eyes.
 
 ## Numbers
 

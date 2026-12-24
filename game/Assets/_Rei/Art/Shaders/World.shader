@@ -111,6 +111,7 @@ Shader "Rei/World"
             }
 
             #include "SeeThrough.hlsl"
+            #include "Haze.hlsl"
 
             half4 frag(Varyings input) : SV_Target
             {
@@ -154,7 +155,7 @@ Shader "Rei/World"
                     if (inside > 0.0)
                     {
                         // A side that is turned away is dark anyway. The shadow map would draw saw teeth on it.
-                        half shadow = AdditionalLightRealtimeShadow(0, input.positionWS, half3(toLampDir)) * smoothstep(0.0, 0.1, dot(normal, half3(toLampDir)));
+                        half shadow = AdditionalLightRealtimeShadow(0, input.positionWS, half3(toLampDir)) * smoothstep(0.02, 0.2, dot(normal, half3(toLampDir)));
                         half turned = 0.35 + 0.65 * saturate(dot(normal, half3(toLampDir)) * 1.6);
                         // It covers the violet instead of adding to it, or pale green would turn into blue: a color is a word.
                         half bright = dot(albedo, half3(0.35, 0.5, 0.15));
@@ -180,6 +181,7 @@ Shader "Rei/World"
                 float far = max(distance(_WorldSpaceCameraPos, input.positionWS) - 8.0, 0.0);
                 half blue = (1.0 - exp(-far * unity_FogParams.y * 0.6931)) * 0.86 * _Fog;
                 color = lerp(color, lerp(unity_FogColor.rgb, _ReiInsideFog.rgb, _ReiInside), blue);
+                color += Haze(_WorldSpaceCameraPos, input.positionWS);
                 return half4(color, 1.0);
             }
             ENDHLSL

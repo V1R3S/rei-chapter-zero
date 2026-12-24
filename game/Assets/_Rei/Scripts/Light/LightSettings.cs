@@ -58,5 +58,6 @@ namespace Rei
         [ColorUsage(false)] public Color seeing = new Color32(0xff, 0x4d, 0x6d, 0xff);
         [Tooltip("Metres it can reach.")] public float range = 200f;
         [Tooltip("Shadows start this many metres from the lamp. Too small and they flicker.")] public float nearPlane = 10f;
+        [Tooltip("The same as a part of the way to the ground. The nearer to the ground they start, the finer they are.")] [Range(0f, 0.9f)] public float shadowsFrom = 0.45f;
     }
 }

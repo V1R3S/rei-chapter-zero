@@ -8,6 +8,8 @@ public static partial class Map
         {
             MakeMat(name, "#ffffff", 3, 5f, 0.10f, true, null, 0f, wind); var m = Load<Material>("Art/Materials/" + name + ".mat"); m.SetFloat("_Painted", 1f); EditorUtility.SetDirty(m);
         }
+        // What must never be cut open, also not between the camera and the hero
+        MakeMat("Paint_Solid", "#ffffff", 3, 5f, 0.10f, true, null, 0f, 0f, false); var whole = Load<Material>("Art/Materials/Paint_Solid.mat"); whole.SetFloat("_Painted", 1f); EditorUtility.SetDirty(whole);
         AssetDatabase.SaveAssets(); mats.Clear(); return "paints made";
     }
 

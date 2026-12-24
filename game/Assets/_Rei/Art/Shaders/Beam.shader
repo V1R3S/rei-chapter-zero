@@ -1,5 +1,5 @@
-// The giant's light in the misty air, and the warm air of the gorge: a pale cone or column that you can look through.
-// It is only a picture. What catches you is the cone in World.shader and LightSight.
+// The warm air of the gorge: a column that you can look through, with thin golden ribbons that wind upwards.
+// The giant's light is not made with this any more, see Haze.hlsl.
 Shader "Rei/Beam"
 {
     Properties
@@ -55,7 +55,13 @@ Shader "Rei/Beam"
             {
                 half facing = abs(dot(normalize(input.normalWS), normalize(input.viewWS)));
                 half fade = lerp(_FadeStart, _FadeEnd, input.uv.y);
-                half stripes = _Rise > 0.0 ? 0.55 + 0.45 * sin((input.uv.y * 9.0 - _Time.y * _Rise) * 6.28 + sin(input.uv.x * 25.0) * 1.5) : 1.0;
+                half stripes = 1.0;
+                if (_Rise > 0.0)
+                {
+                    float wind = input.uv.y * 2.6 - _Time.y * _Rise, turn = input.uv.x * 3.0;
+                    half thin = smoothstep(0.80, 1.0, sin((wind + turn) * 6.2832)) * (0.6 + 0.4 * sin(input.uv.y * 31.0 + input.uv.x * 12.566));
+                    stripes = (0.10 + thin) * smoothstep(0.0, 0.12, input.uv.y) * smoothstep(1.0, 0.75, input.uv.y);
+                }
                 return half4(_BaseColor.rgb * (pow(facing, _Soft) * fade * stripes * _Strength), 0.0);
             }
             ENDHLSL

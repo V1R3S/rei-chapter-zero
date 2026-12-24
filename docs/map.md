@@ -50,6 +50,7 @@ You always go down and always forward, about 500 m. You never go back. When you 
 - In the middle stands one single tree with an empty swing that moves.
 - On the fourth step lies a pond that mirrors the green light.
 - Hay balls, broken fences, beehives and an old cart lie on the lower steps.
+- At the fence of the first step one stake is empty: coat and hat are gone, the head lies on the ground, and straw leads down to the field. That is where number six has its coat from.
 - On the last step there is no grass left, and its left half has slid into the gorge. Only the shadows of the mill’s sails turn over the ground. You have to walk inside such a shadow.
 
 **How you hide:** inside the grass, but only while you stand still. On the last step in the moving shadows.

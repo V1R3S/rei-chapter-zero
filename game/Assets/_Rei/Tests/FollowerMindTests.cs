@@ -71,6 +71,24 @@ namespace Rei.Tests
         }
 
         [Test]
+        public void TheFirstMeetingIsSafe()
+        {
+            mind.IsNew = true;
+            Assert.AreEqual(-1f, Run(8f, false, Vector3.zero, () => mind.Caught)); // it waits behind you
+            Assert.Less(mind.Behind, 5f);
+            Run(0.6f, true, Vector3.zero);
+            Assert.IsFalse(mind.IsNew); // you have seen it from near: from now on it is dangerous
+            Assert.Greater(Run(3f, false, Vector3.zero, () => mind.Caught), 0f);
+        }
+
+        [Test]
+        public void ItDoesNotWaitForever()
+        {
+            mind.IsNew = true;
+            Assert.Greater(Run(20f, false, Vector3.zero, () => mind.Caught), 9f);
+        }
+
+        [Test]
         public void ItStandsWhileYouLook()
         {
             Run(3f, false, Vector3.zero);

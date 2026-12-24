@@ -262,7 +262,9 @@ public static partial class Map
         => Finish(ShapeGenerator.GenerateIcosahedron(PivotLocation.Center, radius, 1), name, parent, at, rot ?? Quaternion.identity, mat, layer);
 
     // A path that follows the ground. It is paint: no collider. Call it while only the ground is there.
-    static void Path(string name, float width, string mat, params (float x, float z)[] pts)
+    static void Path(string name, float width, string mat, params (float x, float z)[] pts) => Way(name, width, mat, false, pts);
+    // rough: the way gets thin at both ends, where feet have worn the ground less and less
+    static void Way(string name, float width, string mat, bool rough, params (float x, float z)[] pts)
     {
         Physics.SyncTransforms(); var line = new List<Vector2>(); Vector2 At(int i) { var p = pts[Mathf.Clamp(i, 0, pts.Length - 1)]; return new Vector2(p.x, p.z); }
         for (int i = 0; i + 1 < pts.Length; i++) { int n = Mathf.Max(2, Mathf.CeilToInt(Vector2.Distance(At(i), At(i + 1)) / 0.7f)); for (int k = 0; k < n + (i + 2 == pts.Length ? 1 : 0); k++) { float t = (float)k / n; Vector2 a = At(i - 1), b = At(i), c = At(i + 1), d = At(i + 2); line.Add(0.5f * (2f * b + (c - a) * t + (2f * a - 5f * b + 4f * c - d) * t * t + (3f * b - a - 3f * c + d) * t * t * t)); } }
@@ -270,6 +272,7 @@ public static partial class Map
         for (int i = 0; i < line.Count; i++)
         {
             Vector2 way = (line[Mathf.Min(i + 1, line.Count - 1)] - line[Mathf.Max(i - 1, 0)]).normalized, side = new Vector2(way.y, -way.x); float l = 1f + 0.1f * Mathf.Sin(i * 0.55f + first) + 0.05f * Mathf.Sin(i * 1.37f), r = 1f + 0.1f * Mathf.Sin(i * 0.47f + first * 2f) + 0.05f * Mathf.Sin(i * 1.21f + 2f);
+            if (rough) { int toEnd = Mathf.Min(i, line.Count - 1 - i); float thin = toEnd == 0 ? 0.12f : toEnd == 1 ? 0.62f : toEnd == 2 ? 0.88f : 1f; l *= thin * (toEnd < 3 ? R(rnd, 0.8f, 1.1f) : 1f); r *= thin * (toEnd < 3 ? R(rnd, 0.8f, 1.1f) : 1f); }
             for (int k = 0; k <= Across; k++) { float s = (float)k / Across * 2f - 1f; var p = line[i] + side * (s * width / 2f * (s < 0f ? l : r)); float h = Physics.Raycast(new Vector3(p.x, 100f, p.y), Vector3.down, out var hit, 200f, 1 << Ground) ? hit.point.y : points.Count > 0 ? points[points.Count - 1].y - 0.05f : 0f; points.Add(new Vector3(p.x, h + 0.05f, p.y)); }
             if (i > 0) for (int k = 0; k < Across; k++) { int a = (i - 1) * (Across + 1) + k, b = a + 1, c = a + Across + 1, d = c + 1; tris.AddRange(new[] { a, c, b, b, c, d }); }
         }

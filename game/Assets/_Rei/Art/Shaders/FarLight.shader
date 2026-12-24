@@ -25,6 +25,7 @@ Shader "Rei/FarLight"
             CBUFFER_END
             float4 _ReiHero;
             #include "SeeThrough.hlsl" // a pane goes with the wall it is in
+            #include "Haze.hlsl"
 
             struct Attributes { float4 positionOS : POSITION; };
             struct Varyings { float4 positionCS : SV_POSITION; float3 positionWS : TEXCOORD0; };
@@ -40,7 +41,7 @@ Shader "Rei/FarLight"
             half4 frag(Varyings input) : SV_Target
             {
                 SeeThrough(input.positionWS, input.positionCS);
-                return _BaseColor;
+                return half4(_BaseColor.rgb + Haze(_WorldSpaceCameraPos, input.positionWS), 1.0);
             }
             ENDHLSL
         }

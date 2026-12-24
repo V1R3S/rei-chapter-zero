@@ -11,6 +11,8 @@ namespace Rei
     public class FollowerMind
     {
         const float ShortCut = 1.5f; // metres
+        const float FirstStop = 4.5f, Close = 12f; // metres
+        const float FirstWait = 8f, Learned = 0.4f; // seconds
 
         readonly FollowerSettings settings;
         readonly Trail trail;
@@ -29,7 +31,10 @@ namespace Rei
         /// <summary>Part of the full speed in this place.</summary>
         public float Pace { get; set; } = 1f;
 
-        float quiet, sinceStep;
+        /// <summary>The first meeting is safe: until the player has once looked at it from near, it stops a little behind you and waits.</summary>
+        public bool IsNew { get; set; }
+
+        float quiet, sinceStep, waited, seenFor;
 
         public FollowerMind(FollowerSettings settings, Trail trail)
         {
@@ -66,7 +71,18 @@ namespace Rei
             }
 
             State = seen ? FollowerState.Stands : FollowerState.Walks;
-            if (seen) return;
+            if (seen)
+            {
+                if (Behind < Close) seenFor += time;
+                if (seenFor > Learned) IsNew = false;
+                return;
+            }
+            if (IsNew && Behind < FirstStop)
+            {
+                waited += time;
+                if (waited < FirstWait) return;
+                IsNew = false;
+            }
 
             float way = settings.speed * Pace * Help * time;
             Metre = Mathf.Min(trail.Length, trail.ShortCut(Metre, ShortCut) + way);

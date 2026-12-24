@@ -34,6 +34,7 @@ namespace Rei
 
         Vector3 poseHome, headHome, bodyHome;
         Transform[] legs, arms, ears;
+        float earsUntil;
         readonly Vector2[] earNow = new Vector2[2], earSpeed = new Vector2[2]; // x: back, y: outwards. Degrees
         float walked, squash, squashSpeed, lean, turn, headTurn, fear, fallSpeed;
         bool wasGrounded = true, wasThrown;
@@ -216,23 +217,27 @@ namespace Rei
             }
         }
 
+        /// <summary>The ears spread for a moment on the ground: the feather has just changed them.</summary>
+        public void OpenEars(float seconds) => earsUntil = Time.time + seconds;
+
         // The ears hang on springs: they are late when it starts, swing on when it stops, and carry it when it glides.
         void Ears(Vector3 speed, float run, float phase, float turning, bool caught, float time)
         {
+            bool opens = hero.IsGliding || Time.time < earsUntil;
             for (int i = 0; i < 2; i++)
             {
                 float side = i == 0 ? -1f : 1f, wave = Mathf.Sin(Time.time * (hero.IsThrown ? 23f : 9f) + i * 1.3f);
                 Vector2 to;
                 if (hero.IsThrown) to = new Vector2(16f + wave * 7f, 12f);
-                else if (hero.IsGliding) to = new Vector2(-18f, 84f + Mathf.Sin(Time.time * 6.2f) * 9f);
+                else if (opens) to = new Vector2(-18f, 84f + Mathf.Sin(Time.time * 6.2f) * 9f);
                 else if (!hero.IsGrounded) to = new Vector2(6f, Mathf.Clamp(-speed.y * 14f, -10f, 150f)); // falling pulls them up
                 else if (caught) to = new Vector2(-46f, -8f); // over the eyes
                 else to = new Vector2(run * (46f + Mathf.Abs(Mathf.Cos(phase)) * 22f) + fear * (1f - run) * -20f + lean * -0.2f, 4f + run * 14f + side * Mathf.Clamp(turning * 0.05f, -22f, 22f) + (1f - run) * Mathf.Sin(Time.time * 1.7f + i) * 2.5f);
-                float hard = hero.IsGliding || hero.IsThrown ? 300f : 150f, stop = hero.IsGliding ? 21f : 10f;
+                float hard = opens || hero.IsThrown ? 300f : 150f, stop = opens ? 21f : 10f;
                 earSpeed[i] += ((to - earNow[i]) * hard - earSpeed[i] * stop) * time;
                 earNow[i] += earSpeed[i] * time;
                 ears[i].localRotation = Quaternion.Euler(earNow[i].x, 0f, side * earNow[i].y);
-                float open = Mathf.Lerp(ears[i].localScale.x, hero.IsGliding ? 1.45f : 1f, Ease(14f, time));
+                float open = Mathf.Lerp(ears[i].localScale.x, opens ? 1.45f : 1f, Ease(14f, time));
                 ears[i].localScale = new Vector3(open, Mathf.Lerp(1f, 1.18f, (open - 1f) / 0.45f), 1f);
             }
         }

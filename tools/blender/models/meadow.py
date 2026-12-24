@@ -368,6 +368,36 @@ def Scarecrow_6():
     return m
 
 
+def Empty_Stake():
+    """Somebody undressed a scarecrow. The ropes are untied and not cut, coat and hat are gone, only the head lies on the ground.
+    Number six wears a coat and a hat. The straw goes to -x."""
+    m = Model("Empty_Stake", 131)
+    cross(m, 9, tall=2.0, arms=0.9)
+    for s, long in ((-1, 0.62), (1, 0.36)):
+        m.lathe((s * 0.52, 1.52 - s * 0.08, 0.0), [(0.075, -0.05), (0.09, 0.0), (0.075, 0.05)], "hay", sides=7, rot=(0, 0, 90))
+        m.log((s * 0.52, 1.46 - s * 0.08, 0.05), (s * 0.56, 1.46 - s * 0.08 - long, 0.10), 0.022, "hay", r1=0.012, sides=4, bevel=0)
+    m.rock((0.02, 0.05, 0.04), (0.62, 0.20, 0.54), "ground2", flat=0.4)
+    sack_head(m, (0.62, 0.17, 0.52), 0.19, tilt=(-62, 24, 18))
+    for x, z, k in ((-0.35, 0.30, 5), (-0.80, 0.10, 4), (-1.30, 0.42, 4), (-1.95, 0.20, 3), (-2.70, 0.46, 3)):
+        spikes(m, (x, 0.02, z), (-1, 0.16, 0.2), k, 0.30, STRAW, spread=0.9)
+    m.occlude(reach=0.5, ground=0.0)
+    return m
+
+
+VIEWS["Empty_Stake"] = [(20, 14)]
+
+
+def Straw():
+    """Fell out of somebody who was carried away."""
+    m = Model("Straw", 132)
+    for x, z, k, a in ((0.0, 0.0, 6, 0.4), (0.22, -0.16, 4, 2.1), (-0.26, 0.12, 4, 4.4)):
+        spikes(m, (x, 0.015, z), (math.cos(a), 0.12, math.sin(a)), k, 0.30, STRAW, spread=0.9)
+    return m
+
+
+VIEWS["Straw"] = [(20, 30)]
+
+
 # ---------------------------------------------------------------- shapes for bigger things
 def loft(m, rings, color, sides=8, wobble=0.06, spin=0.0, rough=0.02, **more):
     """A body through rings of (x, y, z, rx, rz) from the foot to the top. Every side keeps its own flat face."""
@@ -1174,5 +1204,5 @@ VIEWS["Scarecrow_6"] = [(195, 6), (100, 6)]
 for n in ("Grass_a", "Grass_b", "Grass_c", "Grass_low"):
     VIEWS[n] = [(20, 25)]
 
-MODELS = [Grass_a, Grass_b, Grass_c, Grass_low, Scarecrow_1, Scarecrow_2, Scarecrow_3, Scarecrow_4, Scarecrow_5, Scarecrow_6,
+MODELS = [Grass_a, Grass_b, Grass_c, Grass_low, Empty_Stake, Straw, Scarecrow_1, Scarecrow_2, Scarecrow_3, Scarecrow_4, Scarecrow_5, Scarecrow_6,
           Swing_Tree, Pond, Hay_Ball, Broken_Cart, Hive_a, Hive_b, Hive_c, Broken_Fence, Broken_Wall, Terrace_Wall_a, Terrace_Wall_b, Terrace_Wall_c, Mill, Mill_Shed, Mill_Sails, Mill_Inside]

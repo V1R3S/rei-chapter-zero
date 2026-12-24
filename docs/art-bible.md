@@ -66,7 +66,7 @@ A small black-and-white picture must be enough to tell them apart.
 |---|---|---|---|---|
 | 1 Village | Pointed roofs, chimneys, a clock tower | Terraces, steps, a pale path | Houses left and right of an open street | Warm windows |
 | 2 High grass | One wide field, a mill, scarecrows | Soft hills under grass | Open, then hidden, then open | The moon on the tips of the grass |
-| 3 Gorge | Tall needles, nothing below | Islands of rock | Ledge, jump, ledge | Mist from below and sparks in the warm air |
+| 3 Gorge | Tall needles, nothing below | Islands of rock | Ledge, jump, ledge | Soft mist from below, round clouds with a lit top, thin golden ribbons in the warm air |
 | 4 Cave | A low roof, pillars | Flat dark stone, a still lake | Narrow, wide, narrow | Mushrooms and crystals |
 | 5 Road | Rails, wagons, a tunnel mouth | One long straight line | Wagon, gap, wagon | The headlights of the bus |
 

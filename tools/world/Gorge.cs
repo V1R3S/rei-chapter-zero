@@ -2,18 +2,18 @@
 // Nothing follows you here. You hide in clouds that drift, and behind rocks on the towers.
 public static partial class Map
 {
-    public static readonly Vector3 GorgeStart = new Vector3(-15.8f, 33.5f, 207f), GorgeLamp = new Vector3(18f, 60f, 372f);
+    public static readonly Vector3 GorgeStart = new Vector3(-16.6f, 33.5f, 207f), GorgeLamp = new Vector3(18f, 60f, 372f);
 
     // Behind the rock on every tower you wait for a cloud.
     public static readonly P[] GorgeWay =
     {
-        new P(-15.8f, 207f), new P(-13.4f, 207.4f), new P(-13.6f, 209.8f), new P(-18.2f, 225.2f, 1, 'g'), new P(-20f, 226.4f), new P(-19.9f, 229f), new P(-28.2f, 246.6f, 2, 'g'), new P(-25f, 246.8f), new P(-24.2f, 250f), new P(-13.4f, 265f, 3, 'g'), new P(-15.9f, 267f), new P(-15.8f, 269.4f), new P(-22.4f, 278.6f, 4, 'g'),
+        new P(-16.6f, 207f), new P(-14.8f, 207.4f), new P(-14.8f, 209.8f), new P(-18.2f, 225.2f, 1, 'g'), new P(-20f, 226.4f), new P(-19.9f, 229f), new P(-28.2f, 246.6f, 2, 'g'), new P(-25f, 246.8f), new P(-24.2f, 250f), new P(-13.4f, 265f, 3, 'g'), new P(-15.9f, 267f), new P(-15.8f, 269.4f), new P(-22.4f, 278.6f, 4, 'g'),
         new P(-18.2f, 280.4f), new P(-11.9f, 289.2f, 5, 'g'), new P(-14f, 289.8f), new P(-19.6f, 307.4f, 0, 'g'), new P(-20f, 313f), new P(-20f, 322f)
     };
     // Straight on, over the column of warm air, past the second tower
     public static readonly P[] GorgeFastWay =
     {
-        new P(-15.8f, 207f), new P(-13.4f, 207.4f), new P(-13.6f, 209.8f), new P(-15.4f, 224.8f, 0, 'g'), new P(-15.2f, 229.6f), new P(-13.2f, 264.4f, 0, 'g'), new P(-13.2f, 267f), new P(-15.9f, 267.2f), new P(-15.8f, 269.4f), new P(-13.4f, 289f, 0, 'g'), new P(-14f, 289.8f), new P(-19.6f, 307.4f, 0, 'g'), new P(-20f, 313f), new P(-20f, 320f)
+        new P(-16.6f, 207f), new P(-14.8f, 207.4f), new P(-14.8f, 209.8f), new P(-15.4f, 224.8f, 0, 'g'), new P(-15.2f, 229.6f), new P(-13.2f, 264.4f, 0, 'g'), new P(-13.2f, 267f), new P(-15.9f, 267.2f), new P(-15.8f, 269.4f), new P(-13.4f, 289f, 0, 'g'), new P(-14f, 289.8f), new P(-19.6f, 307.4f, 0, 'g'), new P(-20f, 313f), new P(-20f, 320f)
     };
 
     static readonly Looks[] GorgeLooks =
@@ -28,7 +28,7 @@ public static partial class Map
     public static string Gorge()
     {
         var scene = EditorSceneManager.GetActiveScene(); if (scene.path != ScenePath) return "Open " + ScenePath + " first";
-        Materials(); mats.Clear(); meshes.Clear(); var world = GameObject.Find("World").transform; Group(world, "Place_3_Gorge");
+        Materials(); Colors(); mats.Clear(); meshes.Clear(); var world = GameObject.Find("World").transform; Group(world, "Place_3_Gorge");
         Mill(); Towers(); Temple(); StoneHand(); Air(); FallInto("Fall into the mist", -15f, 4f, 262f, 260f, 9f, 190f);
         var hides = T("Hiding places", lightGroup); Physics.SyncTransforms(); foreach (var p in GorgeWay.Where(p => p.hide > 0)) T("Hide " + p.hide, hides, new Vector3(p.x, Height(p.x, p.z, 40f), p.z));
         MakeLooks(lightGroup, GorgeLooks, 4.4f);
@@ -42,9 +42,9 @@ public static partial class Map
         const float Y = 33.5f; var m = T("Mill", blocks); var a = T("Mill", art); void W(string n, float x0, float x1, float y0, float y1, float z0, float z1, string mat = "Grey_Wall2", int layer = Cover) => Hide(B(n, m, x0, x1, y0, y1, z0, z1, mat, layer));
         W("Floor of the mill", -20f, -10f, Y - 2.4f, Y, 194f, 206.4f, "Grey_Wood", Ground); W("Wall left", -20f, -17.7f, Y, Y + 16f, 194.2f, 206f); W("Wall right", -12.3f, -10f, Y, Y + 16f, 194.2f, 206f); W("Wall over the passage", -17.7f, -12.3f, Y + 6f, Y + 16f, 193.95f, 206f);
         var whole = new Vector3(-15f, Y, 200f); Put("Mill", a, whole); var inside = Put("Mill_Inside", a, whole); Put("Mill_Shed", a, new Vector3(-23.9f, Y - 2.7f, 199.2f), Quaternion.Euler(8f, 6f, 16f), Vector3.one); Put("Mill_Cliff", a, new Vector3(-15f, Y, 208.2f));
-        W("Edge of the cliff", -23f, -7f, Y - 1.6f, Y, 206f, 210.4f, "Grey_Low", Ground); Crag("Cliff of the mill", T("Rock walls", art), -15f, 198.5f, 34f, 17f, -30f, Y - 1.4f, 0.86f, 8101, "Grey_Rock", NoCollider); Crag("Cliff of the mill", art.Find("Rock walls"), -36f, 199f, 30f, 24f, -30f, Y - 2.2f, 0.84f, 8102, "Grey_Rock", NoCollider); Crag("Cliff of the mill", art.Find("Rock walls"), 5f, 199f, 28f, 22f, -30f, Y - 4f, 0.8f, 8103, "Grey_Rock", NoCollider);
+        W("Edge of the cliff", -23f, -7f, Y - 1.6f, Y, 206f, 210.4f, "Grey_Low", Ground); Crag("Cliff of the mill", T("Rock walls", art), -15f, 198.5f, 34f, 17f, -30f, Y - 1.4f, 0.86f, 8101, "Grey_Rock", NoCollider); Crag("Cliff of the mill", art.Find("Rock walls"), -35f, 201f, 24f, 20f, -30f, Y - 3.4f, 0.6f, 8102, "Grey_Rock", NoCollider); Crag("Cliff of the mill", art.Find("Rock walls"), -30f, 198f, 14f, 13f, 14f, Y + 3.6f, 0.34f, 8104, "Grey_Rock", NoCollider); Crag("Cliff of the mill", art.Find("Rock walls"), -43f, 202f, 18f, 16f, 6f, Y + 0.5f, 0.3f, 8105, "Grey_Rock", NoCollider); Crag("Cliff of the mill", art.Find("Rock walls"), 4f, 200f, 24f, 20f, -30f, Y - 5f, 0.6f, 8103, "Grey_Rock", NoCollider); Crag("Cliff of the mill", art.Find("Rock walls"), 1f, 197f, 13f, 12f, 14f, Y + 1.4f, 0.32f, 8106, "Grey_Rock", NoCollider);
         // Sacks that nobody came for: behind them the door is dark
-        Hide(Box("Sacks at the edge", m, new Vector3(-16.1f, Y + 0.85f, 209.1f), new Vector3(3.3f, 1.7f, 0.9f), "Grey_Cloth", Cover)); Put("Flour_Sacks", a, new Vector3(-16.1f, Y, 209.1f));
+        Hide(Box("Sacks at the edge", m, new Vector3(-17.4f, Y + 0.85f, 209.1f), new Vector3(3.3f, 1.7f, 0.9f), "Grey_Cloth", Cover)); Put("Flour_Sacks", a, new Vector3(-17.4f, Y, 209.1f));
         // The sails turn in front of the light. Each one hides whoever walks in its shadow.
         var sails = T("Sails", blocks, new Vector3(-15f, Y + 14f, 192.9f)); Set(sails.gameObject.AddComponent<Turn>());
         Give(sails.GetComponent<Turn>(), ("speed", new Vector3(0f, 0f, 16f)));
@@ -80,11 +80,12 @@ public static partial class Map
         // Somebody camped here and waited for a friend who had no feather
         Put("Camp", art, new Vector3(-30f, 27.5f, 250.6f));
         // The rope bridge from the mill has torn. It hangs down the first tower.
-        Put("Rope_Bridge", art, new Vector3(-17f, 30.5f, 221.8f)); Put("Rope_Bridge_End", art, new Vector3(-16.2f, 33.5f, 210f));
+        Put("Rope_Bridge", art, new Vector3(-17f, 30.5f, 221.8f)); Put("Rope_Bridge_End", art, new Vector3(-14.4f, 33.5f, 210f));
         // Rocks out in the mist, far from the way. Their heads are sharp: nobody can land there.
         foreach (var (model, x, y, z, yaw, size) in new[] { ("Rock_Tower_4", 12f, 23f, 292f, -12f, 1f), ("Rock_Needle_a", 2f, 19f, 240f, 30f, 1f), ("Rock_Needle_b", -41f, 21f, 258f, 0f, 1f), ("Rock_Needle_a", -40f, 17f, 292f, 160f, 1.2f), ("Rock_Needle_b", 21f, 24f, 270f, 70f, 1.1f) }) Put(model, art, new Vector3(x, y, z), yaw, size);
-        // The waterfall on the left drops into the mist
+        // The waterfall on the left drops into the mist. The walls break off at different heights, no two tops are the same.
         var far = T("Rock walls", art); foreach (var (x, z, w, top, s) in new[] { (-62f, 236f, 34f, 48f, 1), (-66f, 268f, 36f, 44f, 2), (-60f, 298f, 34f, 41f, 3) }) Crag("Left wall of the gorge", far, x, z, w, 38f, -30f, top, 0.62f, 8110 + s, "Grey_Rock", NoCollider); foreach (var (x, z, w, top, s) in new[] { (38f, 226f, 34f, 34f, 1), (44f, 262f, 36f, 27f, 2) }) Crag("Right wall of the gorge", far, x, z, w, 36f, -30f, top, 0.6f, 8120 + s, "Grey_Rock", NoCollider);
+        foreach (var (x, z, w, y0, top, s) in new[] { (-58f, 228f, 20f, 40f, 60f, 1), (-66f, 244f, 24f, 40f, 71f, 2), (-55f, 262f, 13f, 38f, 47f, 3), (-68f, 276f, 22f, 36f, 58f, 4), (-58f, 291f, 17f, 34f, 49f, 5), (-52f, 304f, 13f, 32f, 43f, 6), (36f, 222f, 18f, 28f, 45f, 7), (46f, 240f, 20f, 20f, 38f, 8), (42f, 268f, 18f, 20f, 36f, 9) }) Crag("Broken top", far, x, z, w, w * 0.9f, y0 - 6f, top, 0.3f, 8140 + s, "Grey_Rock", NoCollider);
         Curtain("Waterfall", T("Waterfall", art), new Vector3(-46.4f, 40f, 262f), new Vector3(1f, 0f, 0f), 5f, 34f, 1.6f); Put("Waterfall_Lip", art, new Vector3(-46.4f, 40f, 262f));
     }
 
@@ -112,28 +113,39 @@ public static partial class Map
 
     static void Air()
     {
-        // Warm air: pale dust that rises. It lifts whoever was too low.
-        MakeBeam("Light_WarmAir", "#d9cdf5", 0.26f, 1f, 0.1f, 1.4f, 0.5f);
+        // Warm air: golden dust that rises. It lifts whoever was too low.
         foreach (var (x, z, top) in new[] { (-14.4f, 245.6f, 35f), (-19.4f, 260f, 32f), (-16.8f, 273.6f, 30f), (-17.4f, 298.4f, 27.5f) })
         {
             var g = T("Warm air", zones, new Vector3(x, 9f, z)); g.gameObject.layer = ZoneLayer; float h = top - 9f; var box = g.gameObject.AddComponent<CapsuleCollider>(); box.isTrigger = true; box.radius = 2.5f; box.height = h + 5f; box.center = Vector3.up * h / 2f; var air = g.gameObject.AddComponent<WarmAir>(); var so = new SerializedObject(air); so.FindProperty("height").floatValue = h; so.ApplyModifiedPropertiesWithoutUndo();
             var beam = T("Dust", g); beam.rotation = Quaternion.LookRotation(Vector3.up); beam.localScale = new Vector3(2.5f, 2.5f, h); beam.gameObject.AddComponent<MeshFilter>().sharedMesh = BeamMesh(); var r = beam.gameObject.AddComponent<MeshRenderer>(); r.sharedMaterial = Mat("Light_WarmAir"); r.shadowCastingMode = ShadowCastingMode.Off;
         }
         // Clouds that drift. Inside and behind them the light cannot see you.
-        Mesh soft = null; int n = 0; foreach (var (x, y, z, dx, speed) in new[] { (-20f, 30.6f, 234.4f, 6f, 2.6f), (-24f, 28.8f, 241f, -5f, 2.2f), (-19f, 27.4f, 257f, 6.4f, 2.8f), (-17.6f, 25.4f, 274f, 5f, 2.3f), (-16.4f, 24f, 285.4f, -5f, 2.5f), (-16f, 23.4f, 299f, 6f, 2.7f) })
+        int n = 0; foreach (var (x, y, z, dx, speed) in new[] { (-20f, 30.6f, 234.4f, 6f, 2.6f), (-24f, 28.8f, 241f, -5f, 2.2f), (-19f, 27.4f, 257f, 6.4f, 2.8f), (-17.6f, 25.4f, 274f, 5f, 2.3f), (-16.4f, 24f, 285.4f, -5f, 2.5f), (-16f, 23.4f, 299f, 6f, 2.7f) })
         {
             var c = T("Drifting cloud", zones, new Vector3(x, y, z)); var hide = c.gameObject.AddComponent<Hiding>(); hide.size = new Vector3(10f, 6.4f, 7.6f); var rnd = new System.Random(860 + n);
-            for (int i = 0; i < 7; i++) { float s = i == 0 ? 1f : R(rnd, 0.42f, 0.62f); var p = Ball("Puff", c, i == 0 ? Vector3.zero : new Vector3(R(rnd, -2.9f, 2.9f), R(rnd, -1f, 1f), R(rnd, -1.7f, 1.7f)), 0.5f, "Grey_Mist"); Soften(p, ref soft); p.transform.localScale = Vector3.Scale(p.transform.localScale, new Vector3(8.6f, 5.4f, 6.6f) * s); p.isStatic = false; }
+            // What you see: a flat foot, a thick middle and a crown of smaller balls, every cloud with another one. It stays inside the ball that hides you.
+            void Puff(float px, float py, float pz, float wide, float high, float deep) { var p = Ball("Puff", c, new Vector3(px, py, pz), 0.5f, "Air_Cloud"); p.transform.localScale = new Vector3(wide, high, deep); p.isStatic = false; var pr = p.GetComponent<MeshRenderer>(); pr.shadowCastingMode = ShadowCastingMode.Off; pr.receiveShadows = false; }
+            Puff(R(rnd, -2.2f, -1.6f), -0.5f, R(rnd, -0.5f, 0.5f), 5f, 3.6f, 4.6f); Puff(R(rnd, -0.4f, 0.6f), 0f, 0f, 5.4f, 4.6f, 5f); Puff(R(rnd, 1.8f, 2.4f), -0.6f, R(rnd, -0.6f, 0.6f), 4.6f, 3.4f, 4.4f);
+            for (int i = 0; i < 3; i++) Puff(-2.6f + i * 2.6f + R(rnd, -0.5f, 0.5f), R(rnd, -1.6f, -1.3f), R(rnd, -0.9f, 0.9f), R(rnd, 3.6f, 4.4f), 1.7f, R(rnd, 3.4f, 4.2f));
+            int crown = 4 + n % 3; for (int i = 0; i < crown; i++) { float t = (i + 0.5f) / crown * 2f - 1f, r = R(rnd, 1.9f, 3f) * (1f - 0.3f * Mathf.Abs(t)); Puff(t * 3.1f + R(rnd, -0.3f, 0.3f), 1.5f - 1.6f * t * t + R(rnd, -0.3f, 0.3f), R(rnd, -1.3f, 1.3f), r, r * R(rnd, 0.8f, 0.95f), r); }
+            // What throws the shadow is exactly the ball of the rule.
+            var shade = Ball("Shadow of the cloud", c, Vector3.zero, 0.5f, "Grey_Mist_Deep"); shade.transform.localScale = hide.size * 0.97f; shade.isStatic = false; shade.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.ShadowsOnly;
             var d = c.gameObject.AddComponent<Drift>(); var so = new SerializedObject(d); so.FindProperty("way").vector3Value = new Vector3(dx, 0f, dx * 0.12f); so.FindProperty("speed").floatValue = speed; so.FindProperty("start").floatValue = n * 0.37f % 1f; so.ApplyModifiedPropertiesWithoutUndo(); n++;
         }
-        // The sea of mist below
-        var sea = T("Sea of mist", art); for (int i = 0; i < 16; i++) Cloud(sea, -52f + i % 4 * 25f + i / 4 % 2 * 9f, 7f + i * 7 % 5 * 0.9f, 220f + i / 4 * 25f, 36f, 8800 + i);
+        // The sea of mist below: a thick sheet and two thin ones above it, so every rock goes softly into the deep
+        var sea = T("Sea of mist", art); foreach (var (name, y) in new[] { ("Mist_Deep", 7.2f), ("Mist_Middle", 10f), ("Mist_Thin", 13f) })
+        {
+            var sheet = T(name, sea, new Vector3(-14f, y, 262f)); sheet.localScale = new Vector3(170f, 1f, 150f); sheet.gameObject.AddComponent<MeshFilter>().sharedMesh = SheetMesh(); var r = sheet.gameObject.AddComponent<MeshRenderer>(); r.sharedMaterial = Mat(name); r.shadowCastingMode = ShadowCastingMode.Off; r.receiveShadows = false;
+        }
+        Loose(sea);
     }
 
-    // Rock has edges, a cloud has none: every point of the ball looks straight out. All puffs share one mesh.
-    static void Soften(GameObject puff, ref Mesh soft)
+    // A flat square of 1 m with many points. Mist.shader moves them.
+    static Mesh SheetMesh()
     {
-        var filter = puff.GetComponent<MeshFilter>(); if (soft == null) { soft = UnityEngine.Object.Instantiate(filter.sharedMesh); soft.name = "Soft ball"; soft.normals = soft.vertices.Select(v => v.normalized).ToArray(); }
-        filter.sharedMesh = soft;
+        const int N = 56; string path = Root + "Art/Sheet.asset"; var old = AssetDatabase.LoadAssetAtPath<Mesh>(path); if (old) return old;
+        var p = new List<Vector3>(); var uv = new List<Vector2>(); var t = new List<int>();
+        for (int j = 0; j <= N; j++) for (int i = 0; i <= N; i++) { var at = new Vector2((float)i / N, (float)j / N); uv.Add(at); p.Add(new Vector3(at.x - 0.5f, 0f, at.y - 0.5f)); if (i < N && j < N) { int o = j * (N + 1) + i; t.AddRange(new[] { o, o + N + 1, o + 1, o + 1, o + N + 1, o + N + 2 }); } }
+        var m = new Mesh { name = "Sheet" }; m.SetVertices(p); m.SetUVs(0, uv); m.SetTriangles(t, 0); m.bounds = new Bounds(Vector3.zero, new Vector3(1f, 12f, 1f)); AssetDatabase.CreateAsset(m, path); return m;
     }
 }

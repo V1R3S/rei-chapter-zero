@@ -32,6 +32,8 @@ Shader "Rei/Sky"
                 float _MoonSize, _Stars;
             CBUFFER_END
 
+            #include "Haze.hlsl"
+
             struct Varyings { float4 positionCS : SV_POSITION; float3 way : TEXCOORD0; };
 
             Varyings vert(float4 positionOS : POSITION)
@@ -85,6 +87,7 @@ Shader "Rei/Sky"
                 color = lerp(color, lerp(low, _Ridge1.rgb, saturate(0.35 + up * 6.0)), smoothstep(far + soft, far - soft, up));
                 color = lerp(color, lerp(low, _Ridge2.rgb, saturate(0.45 + up * 7.0)), smoothstep(middle + soft, middle - soft, up));
                 color = lerp(color, lerp(low, _Ridge3.rgb, saturate(0.55 + up * 8.0)), smoothstep(near + soft, near - soft, up));
+                color += Haze(_WorldSpaceCameraPos, _WorldSpaceCameraPos + way * 900.0);
                 return half4(color, 1.0);
             }
             ENDHLSL
