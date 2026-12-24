@@ -32,6 +32,12 @@ Shader "Rei/World"
         [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend("Blend: over that", Float) = 0
         _Stamp("Stencil bit it stamps where you see it. The rabbit: 4, so its outline behind walls knows where not to draw", Float) = 0
         [Toggle] _Slabs("Slabs on a rock: uv says where they look to, and how far out they come", Float) = 0
+        [Toggle] _Textured("A model of another maker: it brings its own painted picture (uv), and gets our wetness, moss, lamps and mist on top", Float) = 0
+        [NoScaleOffset] _ColorMap("Its picture", 2D) = "white" {}
+        [NoScaleOffset] _NormalMap("Its bumps", 2D) = "bump" {}
+        _Dull("How much of its color is taken away, so it sits in our night", Range(0, 1)) = 0.25
+        _Cut("Leaves: where its picture is this see-through, nothing is drawn. 0: off", Range(0, 1)) = 0
+        [Enum(UnityEngine.Rendering.CullMode)] _Cull("Which side is left out. Leaf cards: none (0)", Float) = 2
     }
     SubShader
     {
@@ -53,6 +59,9 @@ Shader "Rei/World"
             float _Lift;
             float _Wind;
             float _SeeThrough;
+            float _Textured;
+            float _Dull;
+            float _Cut;
             float _Slabs;
             float _Gone;
             float _Painted;
@@ -60,6 +69,10 @@ Shader "Rei/World"
             float _GlowTaken;
             float _Fog;
         CBUFFER_END
+        TEXTURE2D(_ColorMap); SAMPLER(sampler_ColorMap);   // only a model of another maker has these two pictures
+        TEXTURE2D(_NormalMap); SAMPLER(sampler_NormalMap);
+        // Leaves of a model of another maker are flat cards with a picture: where the picture is empty, nothing is there, also for a shadow.
+        void CutLeaves(float2 own) { if (_Textured > 0.5 && _Cut > 0.0 && SAMPLE_TEXTURE2D(_ColorMap, sampler_ColorMap, own).a < _Cut) discard; }
 
         float4 _ReiHero; // xyz: the middle of the hero, w: 1 when there is one
         float4 _ReiOther; // the thing that follows, the same way. It has no body while nobody looks, but the grass knows
@@ -90,6 +103,7 @@ Shader "Rei/World"
             Name "ForwardLit"
             Tags { "LightMode" = "UniversalForward" }
             Blend [_SrcBlend] [_DstBlend]
+            Cull [_Cull]
             Stencil { Ref [_Stamp] WriteMask [_Stamp] Comp Always Pass Replace }
 
             HLSLPROGRAM
@@ -142,6 +156,7 @@ Shader "Rei/World"
                 float4 mat : TEXCOORD2;    // xyz: where the material is taken from (metres), w: the layer
                 float3 matNormal : TEXCOORD4;
                 float inFront : TEXCOORD3;
+                float2 own : TEXCOORD5;    // where in its own picture a point of a model of another maker lies
                 half4 color : COLOR;
             };
 
@@ -160,6 +175,7 @@ Shader "Rei/World"
                 // The camera may stand in thick rock and look out of it. Rock has no back, but its slabs have sides: from behind its front a slab is not there.
                 output.inFront = _Slabs > 0.5 && any(input.uv.xyz != 0.0) ? dot(_WorldSpaceCameraPos - TransformObjectToWorld(input.uv.xyz * input.uv.w), TransformObjectToWorldNormal(input.uv.xyz)) : 1.0;
                 output.color = _Painted > 0.5 ? half4(SRGBToLinear(input.color.rgb), input.color.a) : half4(1, 1, 1, 0);
+                output.own = input.uv.xy;
                 return output;
             }
 
@@ -222,6 +238,25 @@ Shader "Rei/World"
 
                 half3 tint = _BaseColor.rgb * input.color.rgb;
                 half3 albedo = tint * saturate(paint.rgb * 2.0);
+                // ---- a model of another maker keeps the picture its maker painted. Our layer still lies over it as fine grain, so
+                // everything in the world has the same size of detail, and from here on it gets wet and mossy like everything else.
+                if (_Textured > 0.5)
+                {
+                    half4 own = SAMPLE_TEXTURE2D(_ColorMap, sampler_ColorMap, input.own);
+                    if (own.a < _Cut) discard;
+                    if (_Cut > 0.0) flat = normal = lerp(flat, half3(0.0, 1.0, 0.0), 0.5); // a leaf card has two sides: light it from above, not from its face
+                    half grey = dot(own.rgb, half3(0.3, 0.55, 0.15));
+                    albedo = tint * lerp(own.rgb, grey, _Dull) * lerp(1.0, saturate(paint.rgb * 2.0), 0.4);
+                    half3 bump = SAMPLE_TEXTURE2D(_NormalMap, sampler_NormalMap, input.own).xyz * 2.0 - 1.0;
+                    // No tangents are stored: the frame of the picture is worked out from how place and uv change across the screen.
+                    float3 dp1 = ddx(input.positionWS), dp2 = ddy(input.positionWS);
+                    float2 du1 = ddx(input.own), du2 = ddy(input.own);
+                    float3 side2 = cross(dp2, flat), side1 = cross(flat, dp1);
+                    float3 right = side2 * du1.x + side1 * du2.x, up = side2 * du1.y + side1 * du2.y;
+                    float longest = rsqrt(max(max(dot(right, right), dot(up, up)), 1e-12));
+                    half3 theirs = normalize(right * (longest * bump.x * _Bump) + up * (longest * bump.y * _Bump) + flat * max(bump.z, 0.2));
+                    normal = normalize(theirs + (normal - flat) * 0.4);
+                }
                 half rough = shape.b, joints = lerp(1.0, shape.a, 0.75), height = paint.a;
 
                 // ---- moss: where it looks up, in the joints first
@@ -355,6 +390,7 @@ Shader "Rei/World"
             Name "ShadowCaster"
             Tags { "LightMode" = "ShadowCaster" }
             ZWrite On ZTest LEqual ColorMask 0
+            Cull [_Cull]
 
             HLSLPROGRAM
             #pragma vertex vert
@@ -365,10 +401,13 @@ Shader "Rei/World"
             float3 _LightDirection;
             float3 _LightPosition;
 
-            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; };
+            struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float4 uv : TEXCOORD0; };
+            struct Shade { float4 positionCS : SV_POSITION; float2 own : TEXCOORD0; };
 
-            float4 vert(Attributes input) : SV_POSITION
+            Shade vert(Attributes input)
             {
+                Shade output;
+                output.own = input.uv.xy;
                 float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
                 float3 normalWS = TransformObjectToWorldNormal(input.normalOS);
                 #if _CASTING_PUNCTUAL_LIGHT_SHADOW
@@ -376,10 +415,11 @@ Shader "Rei/World"
                 #else
                     float3 direction = _LightDirection;
                 #endif
-                return ApplyShadowClamping(TransformWorldToHClip(ApplyShadowBias(positionWS, normalWS, direction)));
+                output.positionCS = ApplyShadowClamping(TransformWorldToHClip(ApplyShadowBias(positionWS, normalWS, direction)));
+                return output;
             }
 
-            half4 frag() : SV_Target { return 0; }
+            half4 frag(Shade input) : SV_Target { CutLeaves(input.own); return 0; }
             ENDHLSL
         }
 
@@ -388,17 +428,23 @@ Shader "Rei/World"
             Name "DepthOnly"
             Tags { "LightMode" = "DepthOnly" }
             ZWrite On ColorMask R
+            Cull [_Cull]
 
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
 
-            float4 vert(float4 positionOS : POSITION) : SV_POSITION
+            struct Shade { float4 positionCS : SV_POSITION; float2 own : TEXCOORD0; };
+
+            Shade vert(float4 positionOS : POSITION, float4 uv : TEXCOORD0)
             {
-                return TransformWorldToHClip(Bend(positionOS.xyz, TransformObjectToWorld(positionOS.xyz)));
+                Shade output;
+                output.positionCS = TransformWorldToHClip(Bend(positionOS.xyz, TransformObjectToWorld(positionOS.xyz)));
+                output.own = uv.xy;
+                return output;
             }
 
-            half4 frag() : SV_Target { return 0; }
+            half4 frag(Shade input) : SV_Target { CutLeaves(input.own); return 0; }
             ENDHLSL
         }
     }

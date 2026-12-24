@@ -141,11 +141,21 @@ public static partial class Map
     static void Shroom(Transform on, char kind, float x, float z, float yaw, float size, bool lit = true, float y = float.NaN)
     {
         if (float.IsNaN(y)) y = CaveFloor(x, z) - 0.02f; float tall = kind == 'a' ? 3f : kind == 'b' ? 2.3f : kind == 'c' ? 1.8f : kind == 'd' ? 1.2f : kind == 'e' ? 0.6f : 0.3f;
-        var g = Put("Mushroom_" + kind, on, new Vector3(x, y, z), yaw, size); if (lit) Shine(g, new Vector3(0f, tall * 0.7f, 0f), "#3fbfe8", 1.5f, 6.5f + tall * size * 1.5f); /* the mushrooms are the lamps of the cave: blue-cyan, and they light the wet floor */
+        // The four big kinds are the "Stylized Mushroom (2)" of a_wilczek (CC BY 4.0), recolored to the teal of the cave. No two have the same shape.
+        // The two small kinds are our own clusters.
+        Transform g;
+        if (kind <= 'd')
+        {
+            g = PutForeign("Foreign_Mushroom", on, new Vector3(x, y, z), Quaternion.Euler(0f, yaw + x * 37f + z * 53f, 0f), Own(x, z, tall * size * 1.05f, 0.2f));
+            if (kind == 'b') PutForeign("Foreign_Mushroom", g, new Vector3(0.62f, 0f, 0.28f), Quaternion.Euler(4f, 140f, -7f), Vector3.one * 0.58f); // a smaller one leans on it
+            if (kind == 'c') PutForeign("Foreign_Mushroom", g, new Vector3(-0.55f, 0f, -0.4f), Quaternion.Euler(-6f, 250f, 5f), Vector3.one * 0.42f);
+        }
+        else g = Put("Mushroom_" + kind, on, new Vector3(x, y, z), yaw, size);
+        if (lit) Shine(g, new Vector3(0f, tall * 0.7f, 0f), "#3fbfe8", 1.5f, 6.5f + tall * size * 1.5f); /* the mushrooms are the lamps of the cave: blue-cyan, and they light the wet floor */
     }
     static void Shine(Transform on, Vector3 at, string color, float strength, float reach) { var s = T("Glow", on); s.localPosition = at; var glow = s.gameObject.AddComponent<Glow>(); glow.color = Hex(color) * strength; glow.reach = reach; }
     // Crystals. a, b stand on the ground, c grows out of a wall and looks to -z
-    static void Gem(Transform on, char kind, float x, float y, float z, float yaw, float size) => Shine(Put("Crystal_" + kind, on, new Vector3(x, y, z), yaw, size), new Vector3(0f, 0.8f, kind == 'c' ? -0.5f : 0f), "#8f6fe0", 0.8f, 4f); /* the crystal glows, the hall does not turn violet */
+    static void Gem(Transform on, char kind, float x, float y, float z, float yaw, float size) => Shine(PutForeign("Foreign_Crystals", on, new Vector3(x, y, z), Quaternion.Euler(0f, yaw + x * 71f, 0f), Own(x, z, size * (kind == 'a' ? 1.7f : kind == 'b' ? 1.25f : 1f), 0.25f)), new Vector3(0f, 0.8f, 0f), "#8f6fe0", 0.8f, 4f); /* "Stylized Crystals" by Citron Legacy, CC BY 4.0, recolored to violet */ /* the crystal glows, the hall does not turn violet */
     // Worked stones with moss along an edge: you see where the ground ends. The hole is at +z, with yaw 180 at -z
     static void EdgeOfHole(Transform on, float x0, float x1, float y, float z, float yaw, int seed)
     {
@@ -244,6 +254,6 @@ public static partial class Map
         Put("Puddle_a", a, new Vector3(-6.1f, 4.01f, 392.7f), 35f); Put("Puddle_b", a, new Vector3(-10.4f, 4.01f, 398.9f), 80f);
         // The rails ended here once. One wagon never left.
         var w = T("Old mine wagon", blocks, new Vector3(-13f, 4f, 389.6f), Quaternion.Euler(0f, 32f, 0f));
-        Unseen("Box of the wagon", w, new Vector3(0f, 0.75f, 0f), new Vector3(1.3f, 0.9f, 1.9f), Cover); Shine(Put("Mine_Cart", a, new Vector3(-13f, 4f, 389.6f), 32f), new Vector3(0f, 1.6f, 0f), "#8f6fe0", 0.9f, 4f);
+        Unseen("Box of the wagon", w, new Vector3(0f, 0.75f, 0f), new Vector3(1.3f, 0.9f, 1.9f), Cover); Shine(PutForeign("Foreign_Minecart", a, new Vector3(-13f, 4f, 389.6f), 32f, 1.2f), new Vector3(0f, 1.6f, 0f), "#8f6fe0", 0.9f, 4f); /* "Stylized Minecart" by Skylar Muffin, CC BY 4.0 */
     }
 }

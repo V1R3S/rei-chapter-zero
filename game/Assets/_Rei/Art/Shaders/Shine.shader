@@ -24,6 +24,7 @@ Shader "Rei/Shine"
             #pragma vertex vert
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl" // SRGBToLinear: one graphics card language did not find it without this line
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _Ball, _Streak;

@@ -14,7 +14,7 @@ namespace Rei.EditorTools
     /// built or played, so in the Editor every plank stays a thing of its own.
     /// What a script moves, switches or paints stays separate: see FindOwners.
     /// </summary>
-    [BuildCallbackVersion(3)] // make this number bigger when you change this file, or a build takes the old meshes
+    [BuildCallbackVersion(4)] // make this number bigger when you change this file, or a build takes the old meshes
     public class MergeSmallParts : IProcessSceneWithReport
     {
         const float Cell = 30f;       // metres. Bigger: fewer orders, but more is drawn that nobody sees
@@ -168,7 +168,7 @@ namespace Rei.EditorTools
             bool isLight = first.sharedMaterial.shader.name == FarLight;
             if (isLight || first.sharedMaterial.GetFloat("_Painted") < 0.5f) one.colors32 = null;
             if (isLight) one.normals = null;
-            if (isLight || first.sharedMaterial.GetFloat("_Painted") < 0.5f) one.uv = null; // a painted model says in uv what every point is made of
+            if (isLight || first.sharedMaterial.GetFloat("_Painted") < 0.5f && first.sharedMaterial.GetFloat("_Textured") < 0.5f) one.uv = null; // a painted model says in uv what every point is made of, a model of another maker where its picture lies
             Pack(one, first.sharedMaterial.HasProperty("_Slabs") && first.sharedMaterial.GetFloat("_Slabs") > 0.5f ? Slabs(all) : null);
 
             var thing = new GameObject("Merged " + one.name) { layer = first.gameObject.layer };

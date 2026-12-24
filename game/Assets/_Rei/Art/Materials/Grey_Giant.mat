@@ -47,11 +47,19 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _ColorMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _EmissionMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NormalMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -85,9 +93,11 @@ Material:
     - _Bump: 1
     - _BumpScale: 1
     - _Cull: 2
+    - _Cut: 0
     - _Cutoff: 0.5
     - _DstBlend: 0
     - _DstBlendAlpha: 0
+    - _Dull: 0.25
     - _Fog: 1
     - _GlossinessSource: 0
     - _GlowPower: 1.25
@@ -115,6 +125,7 @@ Material:
     - _SrcBlendAlpha: 1
     - _Stamp: 0
     - _Surface: 0
+    - _Textured: 0
     - _Wet: 1
     - _Wind: 0
     - _WorldPattern: 1

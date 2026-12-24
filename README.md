@@ -61,6 +61,10 @@ builds/        Local builds (not stored in Git)
 
 Unity, Tripo Studio, Blender, After Effects, ChatGPT and Claude. Every AI-made or third-party asset is recorded in [docs/asset-log.csv](docs/asset-log.csv) with its source and license.
 
+## Credits
+
+Some 3D models in the game were made by other people and are used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We changed all of them (size, fewer triangles, smaller textures, new colors): "Stylized Well" by misiek13, "Stylized Mushroom (2)" by a_wilczek, "Stylized Minecart" by Skylar Muffin, "Stylized Crystals" by Citron Legacy, "Handpainted Tree Pack" by rudolfs and "Stylized Rocks and Cliffs Pack" by 3dmarkus.art. Links and files: [LICENSE-ASSETS.md](LICENSE-ASSETS.md). Textures are from Poly Haven and sounds from freesound.org, all CC0.
+
 ## License
 
 Our code is free to reuse under the [MIT license](LICENSE). Art, models, audio, story and the Team Rei name are not included. See [LICENSE-ASSETS.md](LICENSE-ASSETS.md).

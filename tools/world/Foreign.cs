@@ -1,0 +1,47 @@
+// Models of other makers (tools/blender/foreign.py, the list with every maker is tools/blender/foreign_list.py).
+// They bring the pictures their makers painted. World.shader (_Textured) lays our wetness, moss, lamps and mist over them,
+// and their colors are pulled into our night, so everything looks as if one hand made it.
+public static partial class Map
+{
+    // layer: what it is made of for the rain (how wet and shiny it gets, if moss grows on it). tint and dull pull its colors into the night.
+    // cut > 0: leaf cards. They are see-through where their picture is empty, and they are seen from both sides.
+    static void ForeignMat(string piece, int layer, string tint = "#aeb9be", float dull = 0.3f, float wet = 0.8f, float moss = 0.5f, float cut = 0f, float bump = 1f, float lift = 0f)
+    {
+        MakeMat(piece, tint, layer, 1f, bump, true, null, 0f, 0f, true); var m = Load<Material>("Art/Materials/" + piece + ".mat");
+        m.SetFloat("_Textured", 1f); m.SetFloat("_Painted", 0f);
+        m.SetTexture("_ColorMap", Load<Texture2D>("Art/Foreign/" + piece + "_Color.png") ?? throw new Exception("No picture " + piece + "_Color.png: tools/blender/foreign.py makes it"));
+        m.SetTexture("_NormalMap", Load<Texture2D>("Art/Foreign/" + piece + "_Normal.png"));
+        m.SetFloat("_Dull", dull); m.SetFloat("_Wet", wet); m.SetFloat("_Moss", moss); m.SetFloat("_Cut", cut); m.SetFloat("_Cull", cut > 0f ? 0f : 2f); m.SetFloat("_Lift", lift); if (cut > 0f) m.SetFloat("_SeeThrough", 0.5f);
+        EditorUtility.SetDirty(m); mats.Remove(piece);
+    }
+
+    // Every model of another maker gets its paint here. Atelier.Paints() calls it.
+    static void ForeignPaints()
+    {
+        ForeignMat("Foreign_Well", L.Stone, "#7f8c90", 0.55f, 0.9f, 0.9f); // its red roof is pulled down to dark wet tiles: the market must not shout
+        ForeignMat("Foreign_Mushroom", L.Plain, "#c4d6da", 0.05f, 0.9f, 0f, 0f, 1f, 0.55f); // it glows from inside: the lamp of the cave
+        ForeignMat("Foreign_Minecart", L.Wood, "#aab3b6", 0.3f, 0.8f, 0.2f);
+        ForeignMat("Foreign_Crystals", L.Plain, "#d6d0e6", 0f, 0.6f, 0f, 0f, 1f, 0.45f);
+        // Trees of the "Handpainted Tree Pack" by rudolfs: their bright greens are pulled to the dark wet green of our night.
+        ForeignMat("Foreign_Pine", L.Leaf, "#5f8f86", 0.35f, 0.5f, 0f, 0.4f, 0.6f); ForeignMat("Foreign_Spruce", L.Leaf, "#5a8a84", 0.35f, 0.5f, 0f, 0.4f, 0.6f); ForeignMat("Foreign_Oak", L.Bark, "#7b8f88", 0.4f, 0.6f, 0f, 0.4f, 0.6f);
+        // Rocks of the "Stylized Rocks and Cliffs Pack" by 3dmarkus.art: darker, wet, with our moss on what looks up.
+        foreach (string rock in new[] { "Foreign_Rock", "Foreign_Rocks_a", "Foreign_Rocks_b", "Foreign_Cliff" }) ForeignMat(rock, L.Rock, "#7f8e96", 0.35f, 1f, 1f);
+    }
+
+    // paint: several models share one picture (three pines, one picture of needles)
+    static Transform PutForeign(string model, Transform parent, Vector3 at, float yaw = 0f, float scale = 1f, string paint = null) => PutForeign(model, parent, at, Quaternion.Euler(0f, yaw, 0f), Vector3.one * scale, paint);
+    static Transform PutForeign(string model, Transform parent, Vector3 at, Quaternion rot, Vector3 scale, string paint = null)
+    {
+        var g = T(model, parent, at, rot); g.localScale = scale;
+        foreach (var part in Parts(model)) Show(part.mesh, part.name, g, part.at, Quaternion.identity, NoCollider, Mat(paint ?? part.name));
+        return g;
+    }
+
+    // The same model never stands twice in the same shape: every one is a little wider or taller than the last, by where it stands.
+    static Vector3 Own(float x, float z, float size, float spread = 0.14f)
+    {
+        float a = Mathf.Abs(Mathf.Sin(x * 12.9898f + z * 78.233f) * 43758.5453f) % 1f, b = Mathf.Abs(Mathf.Sin(x * 39.346f + z * 11.135f) * 24634.6345f) % 1f;
+        float wide = 1f + (a - 0.5f) * 2f * spread, tall = 1f + (b - 0.5f) * 2f * spread;
+        return new Vector3(size * wide, size * tall, size * (2f - wide + (a * b - 0.25f) * spread));
+    }
+}

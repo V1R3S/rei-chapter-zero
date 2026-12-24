@@ -11,3 +11,21 @@
 Copyright 2026 Team Rei. All rights reserved for the items above.
 
 Files made by others keep their own terms. This includes Unity's packages, template files and web page template, and the AI-made and third-party assets listed in [docs/asset-log.csv](docs/asset-log.csv).
+
+## Models by other makers
+
+These models are in the game under the license **Creative Commons Attribution 4.0** (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). You may reuse them under the same terms, with the name of their maker. **All of them were changed by Team Rei:** made smaller or bigger, some with fewer triangles, their pictures shrunk to 1024 points, and their colors pulled into the night of our game. The files are `game/Assets/_Rei/Art/Models/Foreign_*.fbx` and the pictures in `game/Assets/_Rei/Art/Foreign/`. `tools/blender/foreign_list.py` says which file comes from which model.
+
+| Title | Maker | Link | License | Files | Where in the game |
+|---|---|---|---|---|---|
+| Stylized Well | misiek13 (Michał Solarek) | https://sketchfab.com/3d-models/stylized-well-bc11fc89daa3483ebe4261daa3a9dea6 | CC BY 4.0 | `Foreign_Well` | The well on the market |
+| Stylized Mushroom (2) | a_wilczek (Agata Wilczek) | https://sketchfab.com/3d-models/stylized-mushroom-2-8ce597d39bc44bcd9a12db1d48fa3c1f | CC BY 4.0 | `Foreign_Mushroom` | The big mushrooms in the cave |
+| Stylized Minecart | Skylar Muffin | https://sketchfab.com/3d-models/stylized-minecart-e9b653438dc54c41adc2ded0fd1dfcea | CC BY 4.0 | `Foreign_Minecart` | The mine cart in the cave |
+| Stylized Crystals | Citron Legacy | https://sketchfab.com/3d-models/stylized-crystals-dda6045d4c384b60a0b3659a86398126 | CC BY 4.0 | `Foreign_Crystals` | The crystals in the cave |
+| Handpainted Tree Pack | rudolfs | https://sketchfab.com/3d-models/handpainted-tree-pack-d246b8b4439d44c6adc854ebc5ffc5ba | CC BY 4.0 | `Foreign_Pine_a/b/c, Foreign_Spruce_a/b/c, Foreign_Dead_Tree, Foreign_Oak` | Pines, spruces and a dead tree in the village, the forest and the high grass |
+| Stylized Rocks and Cliffs Pack - Game Ready | 3dmarkus.art | https://sketchfab.com/3d-models/stylized-rocks-and-cliffs-pack-game-ready-fd45191815c14261b873dcd8e32ed376 | CC BY 4.0 | `Foreign_Rock_a/b/c, Foreign_Rocks_a/b, Foreign_Cliff_a/b` | Boulders in the village, the gorge and on the road |
+
+## Textures and sounds by other makers
+
+- 24 material textures from Poly Haven (https://polyhaven.com), all CC0: the list is `art/textures/sources.csv`.
+- 56 recordings from freesound.org, all CC0: every one with its maker and link in `audio/licenses.csv`.

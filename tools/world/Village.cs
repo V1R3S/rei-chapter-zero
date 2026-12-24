@@ -216,7 +216,7 @@ public static partial class Map
     {
         var wb = T("Well", blocks, new Vector3(3.4f, 54f, 43f));
         var rim = Cyl("Rim", wb, new Vector3(0f, 0.65f, 0f), 1.3f, 1.3f, 12, "Grey_Stone", Cover); rim.GetComponent<BoxCollider>().size = new Vector3(2.4f, 1.3f, 2.4f);
-        Hide(rim); Put("Well", art, new Vector3(3.4f, 54f, 43f));
+        Hide(rim); PutForeign("Foreign_Well", art, new Vector3(3.4f, 54f, 43f), 20f); // "Stylized Well" by misiek13, CC BY 4.0: it stands a little crooked on the square
 
         Stall("Stall 1", 9.2f, 54f, 38.4f, 6f, false); Stall("Stall 2", 9f, 54f, 52.4f, -12f, true); Stall("Stall 3", -21f, 54f, 50f, 14f, false);
 

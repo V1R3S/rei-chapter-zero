@@ -324,7 +324,7 @@ public static partial class Map
         // Its branches reach down to the ground and stop the light, because it looks like something you can hide behind.
         var g = T("Pine", blocks, new Vector3(x, y, z), Quaternion.Euler(0f, x * 37f, 0f));
         for (int i = 0; i < 3; i++) Cone("Branches " + (i + 1), g, new Vector3(0f, (0.22f + i * 1.15f) * size, 0f), (1.15f - i * 0.25f) * size, 2.0f * size, 7, "Grey_Tree", i * 25f, Cover);
-        HideAll(g); Put(Kind("Pine", "abc", x, z), art, new Vector3(x, y, z), x * 37f, size);
+        HideAll(g); PutForeign(Kind("Foreign_Spruce", "abc", x, z), art, new Vector3(x, y, z), Quaternion.Euler(0f, x * 37f, 0f), Own(x, z, size, 0.1f), "Foreign_Spruce"); // "Handpainted Tree Pack" by rudolfs, CC BY 4.0
     }
 
     static void Rock(string name, float x, float z, float w, float d, float y0, float y1, float yaw, float tilt)
@@ -421,7 +421,8 @@ public static partial class Map
     {
         float thick = 0.42f + tall * 0.012f, free = tall * 0.5f, wide = thick / 0.576f;
         if (solid) Hide(Cyl("Trunk", trees, new Vector3(x, y - 0.5f + (free + 1.5f) / 2f, z), thick, free + 1.5f, 7, "Grey_Wood", Cover));
-        Put(solid && seed % 6 == 4 ? "Tall_Pine_d" : solid && seed % 11 == 7 ? "Tall_Pine_e" : Kind("Tall_Pine", "abc", x, z), treesArt, new Vector3(x, y, z), Quaternion.Euler(0f, seed * 37f, 0f), new Vector3(wide, tall / 13f, wide));
+        if (solid && (seed % 6 == 4 || seed % 11 == 7)) Put(seed % 6 == 4 ? "Tall_Pine_d" : "Tall_Pine_e", treesArt, new Vector3(x, y, z), Quaternion.Euler(0f, seed * 37f, 0f), new Vector3(wide, tall / 13f, wide)); // our own broken ones
+        else PutForeign(Kind("Foreign_Pine", "abc", x, z), treesArt, new Vector3(x, y, z), Quaternion.Euler(0f, seed * 37f, 0f), new Vector3(wide * 0.82f, tall / 13f, wide * 0.82f), "Foreign_Pine"); // "Handpainted Tree Pack" by rudolfs, CC BY 4.0
     }
 
     static void Fence(float x0, float z0, float x1, float z1, float y0, float y1)
@@ -462,7 +463,10 @@ public static partial class Map
         var tris = made.triangles; var src = made.vertices; var points = new Vector3[tris.Length]; var all = new int[tris.Length];
         for (int i = 0; i < tris.Length; i++) { var v = src[tris[i]]; var key = Vector3Int.RoundToInt(v * 100f); if (!own.TryGetValue(key, out float r)) own[key] = r = R(rnd, 0.76f, 1.14f); points[i] = Vector3.Scale(v * r, new Vector3(size * 1.3f, size * 1.05f, size * 1.1f)); all[i] = i; }
         UnityEngine.Object.DestroyImmediate(pb.gameObject); var m = new Mesh { name = "Boulder" }; m.vertices = points; m.triangles = all; m.RecalculateNormals(); m.RecalculateBounds();
-        var go = Show(m, "Boulder", blocks, new Vector3(x, y + size * 0.28f, z), Quaternion.Euler(0f, seed * 47f, 0f), Cover, Mat("Grey_Rock")); var c = go.AddComponent<MeshCollider>(); c.sharedMesh = m; c.convex = true; return go;
+        var go = Show(m, "Boulder", blocks, new Vector3(x, y + size * 0.28f, z), Quaternion.Euler(0f, seed * 47f, 0f), Cover, Mat("Grey_Rock")); var c = go.AddComponent<MeshCollider>(); c.sharedMesh = m; c.convex = true;
+        // What you see is a rock of the "Stylized Rocks and Cliffs Pack" by 3dmarkus.art (CC BY 4.0), as wide, deep and high as the block that stops you and the light.
+        Hide(go); PutForeign(seed % 3 == 0 ? "Foreign_Rock_a" : seed % 3 == 1 ? "Foreign_Rocks_b" : "Foreign_Rock_a", art, new Vector3(x, y - size * 0.22f, z), Quaternion.Euler(0f, seed * 47f, 0f), seed % 3 == 1 ? new Vector3(size * 1.35f, size * 1.4f, size * 1.25f) : new Vector3(size * 1.32f, size * 0.98f, size * 1.16f), seed % 3 == 1 ? "Foreign_Rocks_b" : "Foreign_Rock");
+        return go;
     }
 
     // Two metres of hay on wheels: just high enough to hide behind
