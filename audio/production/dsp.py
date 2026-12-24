@@ -5,7 +5,7 @@ import numpy as np
 SR=44100
 FF=os.environ.get('FFMPEG','ffmpeg')
 ROOT='C:/Dev/rei-chapter-zero/builds/audio'
-SRC='C:/Dev/rei-chapter-zero/putintheirlocation'
+SRC='C:/Dev/rei-chapter-zero/audio/raw'
 def source(id):
     f=[x for x in os.listdir(SRC) if x.startswith(str(id)+'__')]
     assert len(f)==1,(id,f); return SRC+'/'+f[0]
