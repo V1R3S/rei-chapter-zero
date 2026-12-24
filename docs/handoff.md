@@ -17,6 +17,7 @@ Khaled ordered a new look, **Midnight Rain** (the order and the target pictures 
 - Khaled has not answered the two picture sets (`builds/next-level/progress/set-1`, `set-2`): fog amount, rain, rabbit, eyes, clouds, credits wording.
 - Downloaded but not in the game: market stalls and cart, the medieval house, the phone box, an oak, cliffs. Houses, trees with a swing, bus and giant are still our own shapes.
 - No fresh hunter for cheap-looking things has run. Places are not yet moved closer to the layout of their target pictures.
+- New complaints of Khaled from two screenshots, not started: tree trunks carry the plank material and crowns are flat cones; the warm air that lifts you must look like a storm updraft; the ruin in the gorge has untextured parts; rain rings lie on grass; white dots float in the air. He wants a sweep of the whole map from the player's camera, judged by fresh agents for glitches only. The details are in the private notes (`builds/next-level/progress/NOTES.md`).
 - The itch.io pictures (`media/itch/`), the banner and the share picture still show the violet look. Khaled changes the itch.io page himself from a step list that is not written yet.
 - The other documents are not all carried over (game design, tech spec, map, steps, skills). Devlog 008 is not written.
 - `AGENTS.md` and `CLAUDE.md` still say "Web target" and "paper-and-ink look" for the site: Khaled changes rules files himself.
