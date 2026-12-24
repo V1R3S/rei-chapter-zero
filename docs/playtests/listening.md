@@ -14,7 +14,7 @@ Play the game with headphones first, then with the speakers of a laptop. The fir
 8. [ ] **Steps** on stone, earth and wood. One soft paw on three grounds?
 9. [ ] **The giant** turning and sitting. Huge and far away, no door that squeaks?
 10. [ ] **Stand still for two minutes** in each place. Does something repeat or tick? The deep tone nearly stops every 48 seconds: good, or a mistake?
-11. [ ] **Small ones:** shutter, feather, honk, drops in the cave, seat, thrown back. Does one of them make you laugh when it should not?
+11. [ ] **Small ones:** shutter, the four notes when you enter the gorge, honk, drops in the cave, seat, thrown back. Does one of them make you laugh when it should not?
 12. [ ] **Words.** Is there a voice that says something in any background?
 
 What to do with an answer: one sound is wrong → change its line in `audio/cues.tsv` (loudness) or take another recording. The way from a recording to the game is in `docs/tech-spec.md`, "Sound".

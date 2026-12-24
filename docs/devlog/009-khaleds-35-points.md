@@ -1,0 +1,33 @@
+# Devlog 009: Khaled's 35 points
+
+- **Date:** 2026-12-25 (the night after the recording)
+- **Gate:** 3 to 6 again (rules, look, menus). Khaled has not seen the result yet.
+- **What happened:** Khaled played the whole game for the first time, recorded it and wrote down 35 points. Most of them say the same thing in different ways: there is too much. Too much shine, too many cards, too many signs, too many things without a meaning. The same night most points were built.
+- **What changed:**
+  - **Lives.** The eight lights are lives now. The lanterns in the corner are hidden while you play and come down for a few seconds when you lose one. The end card does not count them any more.
+  - **End card.** Your time, up to three stars (under two minutes, under three, arrived), the best time, "Play again", "Back to the title", "Chapter Zero. More is coming." The sentence about the empty seat moved into the bus, where you see the seat.
+  - **One card left.** Only "hold Space" for the glide. Walking, jumping and looking need no card.
+  - **Two seconds instead of a card.** The first time something follows you, the rabbit stops, turns around between two dark bars, sees it, and turns back. Nothing can catch you meanwhile. This breaks our own rule never to take the camera away while you play. Khaled ordered the exception.
+  - **A calmer rabbit.** It runs 5.4 metres a second instead of 6 and throws itself with 8.0 instead of 8.5. What follows you and the giant's light became a tenth slower too, so every way stays as fair as before. Its tail is small and has the color of the body, and when you look behind you it turns around as well.
+  - **The gorge.** No feather on a stone: the glide comes when you enter. No storm: the lift is thin pale lines of rising air. No clouds: you hide behind what stands on the islands.
+  - **A quieter picture.** Wet stone only glints, no lamp or window lies on the ground as a line, the golden beam is half as strong, and the edge of the giant's light is ragged. What catches you is still the clean cone.
+  - **Things without a meaning are gone.** Bus signs beside the way, lantern posts in the cave and on the road, crystals on walls, loose flower pots, copies of a far house.
+  - **Menus.** The world behind the title is soft; the camera stands still and the giant’s green light moves. The logo hangs on no strings. The credits are five short lines with the name of every model maker.
+- **What went wrong, and how we fixed it:**
+  - **Speeds hang together.** If only the rabbit becomes slower, the light and the thing behind it become unfair. All three were slowed down together, with one new number for the light (`LightSettings.pace`).
+  - **Ground that flickered.** Two layers of ground fought for the same place far away. The camera now cuts nothing nearer than 30 cm, which makes the depth in the distance three times finer, and paths lie a little higher over the ground.
+  - **The clouds were a hiding place.** Taking them away could have made the gorge unfair. It had been measured without them before, so nothing had to replace them.
+- **How it was checked:** `node tools/check.mjs game` and the rule tests pass. A virtual player finished the whole game and went the ways over the roofs, through the forest, the gorge, the air, the pillars and the wagons: it arrived everywhere and was caught nowhere. Fresh AI reviewers had judged pictures of the whole map before these changes, and their findings about bright water and a pale distance were worked in the same evening. For the new version there are 123 pictures from all five places. No fresh reviewer has judged them yet.
+- **AI tools or outside assets used:**
+  - Claude Code with Claude Fable 5.2 changed the game: code, shaders, Blender scripts, tools.
+  - Claude Code with Claude Opus 5.6 wrote this entry, the documents and the website, and looked through the new pictures.
+  - AI wrote the changes and AI checked them. Khaled played, said what is wrong, and decides.
+  - Unity 6 and Blender. No new outside assets.
+- **Still open:**
+  - From the list: two kinds of bricks at the village gate, the high grass and the background, the gorge (it needs the most work), the thing behind you that still looks like a loose doll, things in the cave that float or that you fall through, ears and materials inside the bus, voices that Khaled will record, and more things without a meaning.
+  - Seen in the new pictures: inside the grass the rabbit still shows as a pale shape, and one board with a bus still hangs over the village gate.
+  - No person has played the new speeds, the two seconds or the end card. No stranger has ever played the game.
+  - Both builds are older than these changes and have to be made and measured again.
+  - No Tripo model is in the game, and this is a Tripo jam. Only Khaled can make them.
+- **Screenshot or clip:** `site/assets/devlog/09-street.jpg`, `09-gorge-air.jpg`, `09-last-run.jpg` (25 December, shortly after midnight). Before: `08-street-after.jpg`, `08-storm.jpg`
+- **Post link:** https://v1r3s.github.io/rei-chapter-zero/devlog/09-khaleds-35-points.html

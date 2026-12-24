@@ -9,15 +9,15 @@ Written on 2026-12-24 by Claude, because you asked: which voices would lift the 
 | # | Who speaks | The line | Where it plays | How long | Why |
 |---|---|---|---|---|---|
 | 1 | The child, behind a closed door, friendly, already walking away | "Wait here. I'll be right back." | The opening, before the rabbit moves for the first time | 3 s | One sentence, and everybody knows why a toy stands alone in the rain |
-| 2 | The bus driver, an old loudspeaker, tired and kind | "Last bus. Last bus tonight." | The village, when you first see the golden beam. Again from closer on the road | 3 s | The goal, without a sign and without a card |
+| 2 | The bus driver, an old loudspeaker, tired and kind | "Last bus. Last bus tonight." | The village, when you first see the golden beam. Again from closer on the road | 3 s | The goal, without a sign and without a card: the bus signs beside the way are gone now |
 | 3 | An old woman behind a lit window. She hums, stops, and speaks quietly to somebody in the room | "There is still one outside." | The village, at the window where the shadow stops and turns its head to you | 3 s | The shadow is already there. Now it means you |
-| 4 | The child, half sung, like a counting rhyme | "Look at me, and I stand still. Look away, and then I will." | The very short scene that replaces the card "Look behind you", where the thing behind you starts | 5 s | It is the rule of the game, and nobody has to read it. It is also the line people will remember |
+| 4 | The child, half sung, like a counting rhyme | "Look at me, and I stand still. Look away, and then I will." | The very short scene in the high grass where the rabbit turns around (built on 2026-12-25). The scene lasts two seconds: the line begins there and goes on while you run | 5 s | It is the rule of the game, and nobody has to read it. It is also the line people will remember |
 | 5 | The giant. No word, one deep breath through stone | "Hm?" | When its light stops close to your hiding place | 1 s | Until now it is a lamp. With this it is somebody |
 | 6 | The thing behind you. No words: it hums the tune of the music box, wrong | (four notes) | The cave, when it is close. It stops in the moment you look | 4 s | You hear with your own ears that looking stops it. The best scare of the game costs one take |
 | 7 | The child again, thin, out of a telephone receiver | "Hello? ... Are you still there?" | The telephone box on the road, only for those who walk up to it | 4 s | The receiver already swings there and says nothing. A small reward for curious players, just before the last run |
 | 8 | The bus driver, close now, without the loudspeaker | "Sit anywhere." | The bus, in the dark right after the door falls shut | 2 s | Kind, and a little wrong. It says nothing about the seats, and you will think of it later |
 
-**If you only record three:** 4, 1 and 8. Number 4 also solves your point 14.
+**If you only record three:** 4, 1 and 8. Your point 14 is built without a voice, number 4 would make it stronger.
 
 **One warning.** The rules for our sounds say "no whispered words" (`docs/steps/4-beauty-corner.md`), because words are heard once and then again in every new try. So each line plays only once in a run, never after a catch, and never while the light sees you. If you say yes to voices, this rule changes.
 
@@ -42,7 +42,7 @@ The official page and the dates are in `submission/checklist.md` and `docs/plan.
 | Gameplay video under 100 MB, real play only | None yet | Khaled plays and records once the 35 points are built. Claude makes it small |
 | Trailer, 30 to 90 seconds, with labels | A plan, `media/trailer/plan.md`. Nothing is filmed | Khaled records, Claude cuts it and draws the white-line scenes |
 | Cover | Ready in the new colors, `media/itch/cover.png` | Khaled chooses |
-| Devlog with tools and outside files | Entries 00 to 08, index in `docs/devlog/README.md` | Done until the next entry |
+| Devlog with tools and outside files | Entries 00 to 09, index in `docs/devlog/README.md` | Done until the next entry |
 
 ### The most important thing: Tripo
 

@@ -17,7 +17,7 @@ All of them are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
 | [Handpainted Tree Pack](https://sketchfab.com/3d-models/handpainted-tree-pack-d246b8b4439d44c6adc854ebc5ffc5ba) | rudolfs | CC BY 4.0 | Pines, spruces and a dead tree in the village, the forest and the high grass |
 | [Stylized Rocks and Cliffs Pack - Game Ready](https://sketchfab.com/3d-models/stylized-rocks-and-cliffs-pack-game-ready-fd45191815c14261b873dcd8e32ed376) | 3dmarkus.art | CC BY 4.0 | Boulders in the village, the gorge and on the road |
 | [Medieval Market Asset Pack](https://sketchfab.com/3d-models/medieval-market-asset-pack-006ffc4ac5f34a1782f567b07e6605f2) | vmatthew | CC BY 4.0 | On the market and in the gardens of the village |
-| [Stylized Medieval House \| FREE](https://sketchfab.com/3d-models/stylized-medieval-house-free-92cedcbac4f84083b04e10a6df6ef0f3) | Sem | CC BY 4.0 | Three tall houses up on the rocks above the village, where no way leads |
+| [Stylized Medieval House \| FREE](https://sketchfab.com/3d-models/stylized-medieval-house-free-92cedcbac4f84083b04e10a6df6ef0f3) | Sem | CC BY 4.0 | One tall house up on the rocks above the village, where no way leads |
 
 **To build them again:** download each model as `.glb`, put it into the folder `new-assets/` (Git ignores it) under the path that stands in `tools/blender/foreign_list.py`, and run `tools/blender/foreign.py`. You do not need them to open the game: the finished small models are in `game/Assets/_Rei/Art/Models/`.
 

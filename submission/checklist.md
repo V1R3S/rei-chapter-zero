@@ -6,7 +6,7 @@ Closes January 31, 2027 at 23:59 UTC+8, which is 7:59 PM in the UAE.
 ## Required
 
 - [ ] Playable web game link
-- [ ] Game ZIP under 100 MB. On 2026-12-24 the web ZIP had 63.1 MB and the Windows ZIP, our main version, 109.7 MB: ask if the limit counts for a download, or make it smaller
+- [ ] Game ZIP under 100 MB. On 2026-12-24 the web ZIP had 63.1 MB and the Windows ZIP, our main version, 109.7 MB: ask if the limit counts for a download, or make it smaller. Both numbers are older than Khaled's 35 points: build and measure again
 - [ ] Gameplay video, 100 MB maximum, real gameplay only
 - [ ] Title, cover image, main track, description, core gameplay, target players
 - [ ] Devlog, including outside assets and AI tools used

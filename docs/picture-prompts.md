@@ -23,7 +23,7 @@ Colors are words, and only these glow:
 - Ivory cloth (#e6d9bd): the rabbit, the lightest shape in the picture.
 Everything else is the dark wet night.
 
-The hero is a small worn cloth rabbit, seen from behind: coarse beige hessian with a weave you can see, long thick ears that hang down, a crooked dark seam down the back of the head, two red cross-stitches on one ear, a dark crimson knitted scarf, a small brass wind-up key on its back, a cream pompom tail. It does not glow.
+The hero is a small worn cloth rabbit, seen from behind: coarse beige hessian with a weave you can see, long thick ears that hang down, a crooked dark seam down the back of the head, two red cross-stitches on one ear, a dark crimson knitted scarf, a small brass wind-up key on its back, a small tail of the same cloth as its body. It does not glow.
 
 The giant is a seated mountain of dark wet boulders held together with brass staples. Its head is one round lamp. It never stands up.
 

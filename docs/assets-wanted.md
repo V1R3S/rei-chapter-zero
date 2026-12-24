@@ -34,7 +34,7 @@ Needs: a warm home that you leave. One long street down to a gate, and a table t
 | Landmarks | Clock_Tower with a stopped clock, Old_Tree with tree house and swing, Village_Gate | 2 |
 | Cover | Stone_Gate, Well, three stalls, Log_Pile, Hay_Wagon, Turned_Wagon, Statue, Cart, Old_Bridge |  |
 | Stories | Table_for_Eight, Toy_Rabbit on the stairs, Statue_Head, Tent and Campfire in the forest, Chapel and graves, cable car, Timetable |  |
-| Small things | Barrels, crates, pots, fences, vegetable beds, beehives, washing, water channel, trees |  |
+| Small things | Barrels, crates, pots at the doors, fences, vegetable beds, beehives, washing, water channel, trees |  |
 
 ## 2. The high grass
 
@@ -45,7 +45,6 @@ Needs: wide and open, one big mill, and figures that could be something else.
 | Landmark | Mill with sails that turn, Mill_Shed, Mill_Inside with wheels | 1 |
 | Cover | Islands of grass from Grass_a, Grass_b and Grass_c, Hay_Ball, Broken_Cart, Broken_Wall |  |
 | Stories | Six scarecrows, each different, Swing_Tree, Pond with a small jetty, beehives, Broken_Fence and Warning_Board where the ground has slipped | 2 |
-| Prize | Feather in `hero.py` | 2 |
 
 ## 3. The gorge
 
@@ -56,7 +55,7 @@ Needs: height, wind and long glides from rock to rock.
 | Rocks to land on | Four rock towers, two needles, the stone hand |  |
 | Landmarks | Temple with a broken roof, Cave_Mouth like an open mouth | 1 |
 | Stories | Camp of somebody who waited, with a stretched bed sheet (Lean_To) that hides you, Stone_Finger, torn Rope_Bridge, Flour_Sacks, Wind_Flags |  |
-| Nature | Bent trees, waterfall, dark torn clouds and the storm columns that lift you (made in Unity) |  |
+| Nature | Bent trees, waterfall, and the rising air that lifts you (made in Unity). The clouds are gone since 2026-12-25 |  |
 
 ## 4. The cave
 
@@ -66,7 +65,7 @@ Needs: dark, tight, only mushrooms and crystals give light. The place where some
 |---|---|---|
 | Rock | Walls and ceilings are computed in Unity (`tools/world/CaveRock.cs`), so nothing repeats. Stalactites, stalagmites |  |
 | To land on | Four broken pillars, the big pillars of the last hall |  |
-| Light | Six mushrooms, three crystals, puddles that shine | 2 |
+| Light | Six mushrooms, crystals on the ground and at the pillars (none on bare walls any more), a few dark puddles | 2 |
 | Stories | A lost ear and lost buttons, Miner_Lunch, Mine_Cart, Old_Lamp, Helmet_Board with an empty hook |  |
 
 ## 5. The road
@@ -82,16 +81,17 @@ Needs: the last way, wide and empty. The world of people is over, but the bus st
 
 ## Models of other makers
 
-In the game since 2026-12-24, all under CC BY 4.0 and changed by Team Rei. The list with makers, links and files is `LICENSE-ASSETS.md`: the well on the market, the big mushrooms, the crystals and the mine cart of the cave, pines, spruces, oaks and a dead tree, boulders and cliffs, the goods on the counter of the moon stall, barrels, crates, sacks, bottles, a hand cart and a cart wheel, and three far houses above the village.
+In the game since 2026-12-24, all under CC BY 4.0 and changed by Team Rei. The list with makers, links and files is `LICENSE-ASSETS.md`: the well on the market, the big mushrooms, the crystals and the mine cart of the cave, pines, spruces, oaks and a dead tree, boulders and cliffs, the goods on the counter of the moon stall, barrels, crates, sacks, bottles, a hand cart and a cart wheel, and one far house above the village.
 
 - They replace the look of a thing that already stands there, or stand where nobody can go. No new cover appears.
 - Of the downloaded market stall only the goods are used. The counter and the wide cloth roof over it are ours, because the roof is the hiding place.
 - The downloaded phone box is not used: it is a modern grey kiosk with a company logo on every side.
 - No two mushrooms, crystals, spruces or rocks have the same shape (`Map.Own`).
+- **What has no meaning goes** (Khaled, 2026-12-25). Taken away: the feather and the millstone, the bus signs beside the way, lantern posts in the cave (one stays in the mine) and on the road, crystals on walls, loose flower pots, two of three far houses, firs on stone cubes beside the high grass, the flat pale plates on the gorge islands, the third washing line. Do not bring them back.
 
 ## Not models
 
-Sky, clouds, rain, light, mist, the storm columns, water, dust, smoke and the ground are made in Unity. The village walls, cobbles and cliffs are computed by `tools/world/Craft.cs` from the blocks, so they always fit.
+Sky, clouds, rain, light, mist, the rising air, water, dust, smoke and the ground are made in Unity. The village walls, cobbles and cliffs are computed by `tools/world/Craft.cs` from the blocks, so they always fit.
 
 ## Reference pictures for Tripo
 

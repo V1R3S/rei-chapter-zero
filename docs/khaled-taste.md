@@ -47,7 +47,7 @@ From 2026-12-24. The source of every point is `docs/decisions.md` (D).
 - From his screenshots in the evening: tree trunks may not look like towers of planks, the lift in the gorge should be a storm, no rain rings on grass, no dots in the air that look like dirt on the lens. (D)
 - "Make the critic judge pictures from all over the map", not only chosen views. (D)
 
-**After playing it from start to end (2026-12-24, late evening).** This is the newest word and wins against the points above. What of it is built stands in `docs/handoff.md`. (D)
+**After playing it from start to end (2026-12-24, late evening).** This is the newest word and wins against the points above. Most of it is built since 2026-12-25; what is open stands in `docs/handoff.md`. (D)
 
 - **Clear beats impressive.** Too many effects make the game harder to understand. Reflections are far too strong: wet, yes, but no street mirrors like glass. Not everything shines: dull mud, rough stone, dry patches (this part is ChatGPT's view, which Khaled passed on).
 - **Natural beats clever.** Rising air is just air. Water drops look like water. A window does not lie on the ground as a bright line.
@@ -57,6 +57,14 @@ From 2026-12-24. The source of every point is `docs/decisions.md` (D).
 - **Everything on the map has a meaning,** or it goes. Things without one look machine-made.
 - **The rabbit moves like something small,** and you see its feet.
 - **What the player must understand has to be simple:** lives are lives.
+- **Do not explain what everybody knows.** Walking, jumping and looking need no card. The one thing nobody can guess, holding the key to glide, gets one.
+- **Show it, do not write it.** Something follows you: two seconds in which the rabbit turns around say more than a card. For that he allows the one exception to "never take the camera away while you play".
+- **No things that hand out powers.** You can glide because you came to the place where you need it, not because you picked something up from a stone.
+- **What only blocks the view goes,** also when it was a hiding place: the clouds of the gorge.
+- **A reason to race a friend:** a time and stars. A sentence that sounds deep belongs into the film, not on a card with buttons.
+- **The menu lives, but the letters win:** the world behind the title moves and is soft. No strings, no violet left over from the old look.
+- **Credits are short:** who and what in a few lines, and where the rest can be read.
+- **When you look behind you, the rabbit looks too.** One creature, not a camera that turns around a doll.
 
 ## The play
 

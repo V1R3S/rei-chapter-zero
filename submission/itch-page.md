@@ -29,7 +29,7 @@ Build it at gate 7. The first reviewers judge only the build.
 - "It always sees me." It cannot see through anything. Watch where the light goes, then run behind it.
 - "I stood in the grass and it still found me." You did not stand. You wiggled.
 - "It was right behind me!" It was. Look back more often.
-- "Where do I go?" Down. Follow the little golden buses, and the golden beam that stands over the last one.
+- "Where do I go?" Forward, down the mountain. Run towards the yellow beam of light.
 
 **Keys:** WASD or arrow keys to run, Space to throw yourself, hold Space in the air to glide, mouse to look around, Esc to pause.
 

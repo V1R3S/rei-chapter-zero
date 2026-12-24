@@ -43,9 +43,11 @@ You have one pair of eyes for two dangers. Hiding helps against the light, and w
 |---|---|
 | `W` `A` `S` `D` or arrow keys | Run |
 | `Space` | Jump. You throw your whole body, so look first |
-| Hold `Space` in the air | Glide on your ears, once you can |
+| Hold `Space` in the air | Glide on your ears, from the third place on |
 | Mouse | Look around, also behind you |
 | `Esc` | Pause |
+
+You have eight lives, and each one is a lit window in the village behind you. Your time gives you up to three stars: three for less than two minutes.
 
 Three to five minutes, planned. In English, العربية and 简体中文.
 
@@ -57,7 +59,7 @@ The way only leads down. Every place hides you in another way.
 |---|---|---|
 | 1 | **The village** | Behind houses, walls and market stalls |
 | 2 | **The high grass** | Inside it, but only while you stand still |
-| 3 | **The gorge** | In the mist, between long glides from rock to rock |
+| 3 | **The gorge** | Behind what stands on the islands, between long glides from one to the next |
 | 4 | **The cave** | Not at all. There you can only look behind you |
 | 5 | **The road** | Beside old wagons that roll. Then the bus |
 
@@ -90,7 +92,7 @@ Team Rei makes this game for the [Tripothon S1.5 Game Jam: Chapter Zero](https:/
 
 Every AI-made or outside file stands in [docs/asset-log.csv](docs/asset-log.csv) with its source and license.
 
-**Where it stands:** all five places can be played from the title to the end, with sound and music. Khaled has played it, strangers have not. The look does not reach our target pictures yet, and an ordinary laptop is not tested. The current step is in [docs/plan.md](docs/plan.md).
+**Where it stands:** all five places can be played from the title to the end, with sound and music. Khaled has played it and ordered 35 changes, and most of them are built. Strangers have not played it. The look does not reach our target pictures yet, and an ordinary laptop is not tested. The current step is in [docs/plan.md](docs/plan.md).
 
 ## Devlog
 
@@ -98,9 +100,9 @@ What we did, with which tool, and what went wrong. **[All entries](docs/devlog/R
 
 | | Newest entries |
 |---|---|
+| 09 | [Khaled's 35 points](docs/devlog/009-khaleds-35-points.md): he recorded a whole run, and the game got quieter the same night |
 | 08 | [What Khaled saw](docs/devlog/008-what-khaled-saw.md): trees like planks, things from other makers, and a download that measures itself |
 | 07 | [Midnight Rain](docs/devlog/007-midnight-rain.md): the whole look, built again |
-| 06 | [Polish](docs/devlog/006-polish.md): sounds, music, and all the small things |
 
 ## Look inside
 

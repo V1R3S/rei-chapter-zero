@@ -13,5 +13,6 @@ How Don't Look Away is made, step by step, with everything that went wrong. Ever
 | 06 | [Polish](006-polish.md) | 122 sounds, the music, and the leap into the bus | 56 recordings from freesound.org, Claude Code (Opus 5.6) | [page](https://v1r3s.github.io/rei-chapter-zero/devlog/06-polish.html) |
 | 07 | [Midnight Rain](007-midnight-rain.md) | The whole look built again: a rainy teal night and real materials | Claude Code (Fable 5.2), Blender, Poly Haven, an image AI for the target pictures | [page](https://v1r3s.github.io/rei-chapter-zero/devlog/07-midnight-rain.html) |
 | 08 | [What Khaled saw](008-what-khaled-saw.md) | Trees like planks, models of other makers, and the first measured Windows build | Claude Code (Fable 5.2), Blender, models from Sketchfab (CC BY 4.0) | [page](https://v1r3s.github.io/rei-chapter-zero/devlog/08-what-khaled-saw.html) |
+| 09 | [Khaled's 35 points](009-khaleds-35-points.md) | He recorded a whole run, and the same night the game got quieter: lives, one card, less shine | Khaled (the points), Claude Code (Fable 5.2 changed the game, Opus 5.6 wrote and looked), Blender | [page](https://v1r3s.github.io/rei-chapter-zero/devlog/09-khaleds-35-points.html) |
 
 A new entry starts from [the template](000-template.md).

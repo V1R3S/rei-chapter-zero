@@ -92,7 +92,7 @@ Khaled's rule since 2026-12-24: the best-looking model is taken, whoever made it
 - **Pale green: the giant searches. Glowing red: it sees you.** Nothing else has these colors.
 - **The hero is ivory cloth** and the shape you find first.
 - **Dark is deep teal, never pure black** on large areas near the player.
-- **Ground under the open sky is wet.** Puddles lie in the low spots, never on grass and never under a roof. Khaled finds the reflections far too strong (2026-12-24): a light that means something must always win against its mirror.
+- **Stone under the open sky is wet, but it only glints.** Wood, cloth, earth and grass stay dull. A few puddles lie in the low spots, never on grass and never under a roof. A lamp lies on the ground as a short soft smear, a window not at all. Khaled found the reflections far too strong (2026-12-24, weaker since 2026-12-25): a light that means something must always win against its mirror.
 - **Trees and rocks are quiet,** so nobody looks at them first.
 
 To change a color everywhere: models in `art/palette.json` and `tools/blender/kit.py` (round wood wears bark there, and a mixed color keeps its material), ground and walls in `tools/world/Paints.cs`. Then run `tools/world/all.sh`.
@@ -130,7 +130,7 @@ To change a color everywhere: models in `art/palette.json` and `tools/blender/ki
 | Hide | Ducks when the light is near, peeks, hides its eyes, makes itself small or listens |
 | Seen | Shakes |
 
-The world moves too: sails, washing, clouds, smoke, water, grass, the head and the breath of the giant. The follower never moves while you look, but it stands in another pose when you look again.
+The world moves too: sails, washing, smoke, water, grass, the head and the breath of the giant. The follower never moves while you look, but it stands in another pose when you look again. Standing still and looking behind you, the rabbit turns around and looks there too.
 
 **Done when**
 
@@ -139,7 +139,7 @@ The world moves too: sails, washing, clouds, smoke, water, grass, the head and t
 
 ## Step 12. Effects
 
-**Built on 2026-12-24.** Dust at the feet, a ring when you land, air along the ears, the beam of the giant, the storm columns of the gorge with leaves and a few sparks of gold, a window that dies with a puff, an eye that closes when you are caught, and a sign that shows who caught you. Few particles, all in our colors.
+**Built on 2026-12-24.** Dust at the feet, a ring when you land, air along the ears, the beam of the giant, the rising air of the gorge (thin pale lines and nothing else, since 2026-12-25), a window that dies with a puff, an eye that closes when you are caught, and a sign that shows who caught you. Few particles, all in our colors. What flies up at a jump has the color of mist and water, never violet.
 
 **Done when**
 
@@ -155,7 +155,7 @@ Silence feels broken. The first corner already needs sound.
 
 - **Yes:** real things recorded close, soft beginnings, short endings, a little crooked and handmade.
 - **No:** arcade beeps, cartoon boings, film trailer booms, screams, monster growls, jump scares, shiny magic sparkle.
-- **Three families you can tell apart with closed eyes.** The light is a clear tone, like glass. The follower is dull and dry, never a tone. Home (bus, feather, saved lights) is warm and a little out of tune.
+- **Three families you can tell apart with closed eyes.** The light is a clear tone, like glass. The follower is dull and dry, never a tone. Home (bus, the first glide, the lives that are left) is warm and a little out of tune.
 - **Who may be loud:** first the danger, then what you do, then the place, then the music.
 - **State:** in = the finished sound is in the game.
 - **Need:** 1 = you cannot play fairly without it. 2 = the place feels dead without it. 3 = nice to have.
@@ -171,7 +171,7 @@ Silence feels broken. The first corner already needs sound.
 | `land` | You come down on your belly | A small cushion falls on a wooden floor. Soft, with a little weight | A heavy body, pain | 0.3 s | 2 | in |
 | `ears_open` | You start to glide | Two pieces of cloth snap open, like a small umbrella | A parachute, a bird | 0.25 s | 2 | in |
 | `glide` | While you glide | Air along soft ears. Louder and higher the faster you fly. Free and calm | A storm, an aircraft | 6 s loop | 2 | in |
-| `warm_air` | Inside a storm column of the gorge (the file keeps its old name) | A low, round, warm breath from below that carries you | Fire, a machine | 4 s loop | 2 | in |
+| `warm_air` | Inside the rising air of the gorge | A low, round, warm breath from below that carries you | Fire, a machine | 4 s loop | 2 | in |
 | `breath` | In the cave, faster when the follower is near | Your own small breath through the nose, very close. Scared, but trying to be quiet | Panting, crying, a grown-up | 4 s loop | 2 | in |
 | `thrown_back` | You are put back after a catch or a fall | A cloth whoosh played backwards that ends in a soft stop | A sci-fi rewind, tape noise | 0.4 s | 2 | in |
 
@@ -199,11 +199,11 @@ Silence feels broken. The first corner already needs sound.
 | File | When | What exactly, and how it feels | Must not sound like | Length | Need | State |
 |---|---|---|---|---|---|---|
 | `caught` | The light or the follower has you | One deep, soft hit and a wooden shutter that falls shut. Sudden, over at once | A trailer boom, an electric shock | 0.7 s | 1 | in |
-| `house_dies` | One of the eight lights goes out | A small glass sound that falls, like a lamp somebody turns off far away. Sad | Broken glass, a crash | 0.9 s | 1 | in |
-| `night_won` | The last light is gone | Everything stops, then one low, tired note of an old bell | A losing jingle | 2 s | 2 | in |
+| `house_dies` | You lose a life, and one of the eight houses goes dark | A small glass sound that falls, like a lamp somebody turns off far away. Sad | Broken glass, a crash | 0.9 s | 1 | in |
+| `night_won` | The last life is gone | Everything stops, then one low, tired note of an old bell | A losing jingle | 2 s | 2 | in |
 | `gate_falls` | The door behind you falls shut | A thick wooden door drops, dust runs down. No way back, but safe | A prison, metal | 0.9 s | 2 | in |
 | `gate_opens` | The door in front of you goes up | Wood slides on stone, a rope pulls. Slow, then air from outside comes in | A machine | 0.6 s | 2 | in |
-| `feather` | You take the golden feather | Four soft notes going up, on a small music box or kalimba. The warmest moment before the bus | A coin, magic sparkle | 1.6 s | 2 | in |
+| `feather` (old name) | You enter the gorge, and the ears can glide from now on | Four soft notes going up, on a small music box or kalimba. The warmest moment before the bus | A coin, magic sparkle | 1.6 s | 2 | in |
 
 **The five places.** Loops lie quietly under everything. The single sounds come at random, 8 to 25 seconds apart, so nobody hears a pattern.
 
@@ -222,7 +222,7 @@ Silence feels broken. The first corner already needs sound.
 | `mill_inside` | In the mill | Big wooden wheels, slow and dull, with grain dust | A factory, a clock | 8 s loop | 3 | in |
 | `gorge_air` | Gorge | Very wide, soft wind with a lot of room. Beautiful and lonely, no danger from behind | A storm, a desert | 60 s loop | 2 | in |
 | `gorge_flags` | Gorge, at the flags | Long heavy cloth, slow waves | A sports event | 6 s loop | 3 | in |
-| `cloud_air` | While you are in a cloud | Everything gets muffled, like a head under a blanket | Water, a splash | 6 s loop | 3 | in |
+| `cloud_air` | While you are in a cloud. Never heard since the clouds are gone | Everything gets muffled, like a head under a blanket | Water, a splash | 6 s loop | 3 | in, not used |
 | `cave_air` | Cave | Nearly nothing: a low, close room tone. You begin to listen | A horror drone, a howl | 60 s loop | 2 | in |
 | `cave_drop-1` to `-5` | Cave | Single drops into a shallow puddle, each with a long echo | A tap in a kitchen | 1.5 s | 2 | in |
 | `cave_mushroom` | Close to big mushrooms | A tiny warm glassy hum | The light of the giant: it must never be mixed up | 6 s loop | 3 | in |
@@ -241,7 +241,7 @@ Silence feels broken. The first corner already needs sound.
 | `bus_drive` | The drive out | Inside the bus: soft shaking, loose windows, seats | A rally | 10 s loop | 3 | in |
 | `tunnel` | Under the giant | The same bus, but close and hollow. The outside is cut off | A train | 8 s loop | 3 | in |
 | `guest_sits` | Something sits down in the dark | A seat gives way under a weight, very slowly. Quiet. The player should doubt it | A jump scare | 1.3 s | 2 | in |
-| `light_saved-1` to `-8` | The result, one for each saved light | One warm note each, going up, on the instrument of the feather. All eight make the whole melody | A score counter | 0.6 s each | 2 | in |
+| `light_saved-1` to `-8` | The end card, one for each life that is left | One warm note each, going up, on the instrument of the first glide. All eight make the whole melody | A score counter | 0.6 s each | 2 | in |
 
 **Menus**
 

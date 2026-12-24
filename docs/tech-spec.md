@@ -44,7 +44,7 @@ Checked in commit 65cd725.
 - `Scripts/` gets the sub-folders `Game`, `Hero`, `Light`, `World`, `Feel`, `UI` and `Editor`. `Art/` gets `Models`, `Materials`, `Shaders` and `Textures`.
 - `Scenes/Game.unity` is the only scene in the build. Nothing loads while you play, so nothing can stutter or fail to load in a browser.
 - `Scenes/Game.unity` has all five places. One file in `tools/world/` builds each of them: `Village.cs`, `Meadow.cs`, `Gorge.cs`, `Cave.cs`, `Road.cs`, `End.cs`. **`tools/world/all.sh` builds everything in the right order**, about one minute. `all.sh finish` does only the steps after the places, `all.sh rules` only the last ones. Then check with `Map.Links()` (nothing empty) and `Map.In(n) + Map.Logic()` (nothing floats, sticks or blocks the way).
-- `await Player.Run("whole")` plays the game from the first street to the end screen through every gate. `careful3` plays only place 3, `film3` takes a picture every 1.5 seconds of it, `whole2` and `whole3` begin in place 2 and 3, `gates` takes pictures around the gates, `photo3` takes them without clock and hints. A second word chooses another way: `careful5 wagons`, `careful3 air`, `careful1 forest`, `only4 pillar`. `Player.Run("stand name x,z,yaw,pitch; ...")` puts the hero on any spot, turns the view (180 looks back) and saves `stand-name-0.png`; a name that starts with `lit` puts the light on the hero. `stand3 name x,z,yaw,pitch,height` does it in place 3. `idle` stands still for 40 seconds at the start of every place: nothing may happen. `meet` plays the first meeting with the follower, `feather` takes the feather, both with pictures.
+- `await Player.Run("whole")` plays the game from the first street to the end screen through every gate. `careful3` plays only place 3, `film3` takes a picture every 1.5 seconds of it, `whole2` and `whole3` begin in place 2 and 3, `gates` takes pictures around the gates, `photo3` takes them without clock, lives and the card. A second word chooses another way: `careful5 wagons`, `careful3 air`, `careful1 forest`, `only4 pillar`. `Player.Run("stand name x,z,yaw,pitch; ...")` puts the hero on any spot, turns the view (180 looks back) and saves `stand-name-0.png`; a name that starts with `lit` puts the light on the hero. `stand3 name x,z,yaw,pitch,height` does it in place 3. `idle` stands still for 40 seconds at the start of every place: nothing may happen. `meet` plays the first meeting with the follower, with pictures.
 - About the village: `tools/world/` builds and measures it, and has a virtual player: walks all three ways, checks the camera, and a wild one that looks for holes. `Map.Shade()` measures how much of the ground the lamp cannot reach, and draws it. Use the same for the next places. The shapes are plain meshes that share their data, because ProBuilder’s own data made the scene 66 MB instead of 11. To edit one by hand: select it and choose ProBuilderize.
 - `Scenes/Test_Move.unity` and `Scenes/Test_Follow.unity` are test rooms. They are not in the build.
 
@@ -55,8 +55,8 @@ Checked in commit 65cd725.
    **Models of other makers** (`Art/Models/Foreign_*.fbx`, list and credits in `LICENSE-ASSETS.md`) come in through `tools/blender/foreign.py` and `foreign_list.py`: each keeps the picture its maker painted, shrunk to 1024 points, and `sheet` paints the many pictures of one model again onto one. `PutForeign` in `tools/world/Foreign.cs` sets them into a place, with a material of `World.shader` that has `_Textured` on. They replace the look of something that already stands there or stand where nobody can go: they never add cover.
 3. **Crafted meshes.** What must fit a block exactly is computed from it: `Craft.cs` makes stone walls, cobbles, asphalt, cliffs and the grass that hangs over an edge, `CaveRock.cs` the walls and ceilings of the cave. Up to 3.1 m above the floor its slabs stand out by 27 cm at most, so hero and camera never sink into them. They are saved in `Art/Craft/` (`MeshShelf.cs`, binary files).
 4. **Colors.** `Paints.cs` is the only place with material colors. They come from `art/palette.json`, the reasons are in `docs/art-bible.md`.
-5. **Night and weather.** `Night.cs` sets the teal sky with rain clouds, the moon, the thin mist and the dark drifting banks (clear around the hero), vignette and bloom, and bakes `GroundShade.exr`: the soft dark under things. `Weather.cs` makes the rain (one mesh: 3000 streaks and small crowns where a drop lands, `Rain.shader`; no drawn rings and no specks around the camera any more; no rain falls under a roof, because `GroundShade` knows where the sky is open), the golden beam over the bus (`GoldBeam.shader`, and `GoldBeam.cs` tells the world where it stands so wet ground mirrors it) and a soft shine around every lamp (`Shine.shader`). Tone mapping is Neutral.
-6. **Shaders.** `World.shader` for everything: it lays one of 24 real materials on every surface from three sides (two texture arrays, `Art/Textures/Layers_Color.png` and `Layers_Shape.png`, made by `tools/blender/textures.py` from CC0 sets of Poly Haven), tinted by the color of the corner, and adds wetness, puddles with rings (only under the open sky and never on grass), moss, the mirror of the sky, the eight nearest lamps and the giant’s light. `Sky.shader`, `Water.shader` for river, waterfall and pond, `Cloud.shader` for the fog banks of the gorge, `Mist.shader` for the sea of mist, `Updraft.shader` for the storm column that lifts you in the gorge (pale and dark bands that wind upwards and a thread of gold; the rule behind it is still called `WarmAir`), `Shadow.shader` for the dark spot under the hero, `Speck.shader` for dust at the feet, sparks and chimney smoke, `Rain.shader`, `GoldBeam.shader`, `Shine.shader`, `Ghost.shader`.
+5. **Night and weather.** `Night.cs` sets the teal sky with rain clouds, the moon, the thin mist and the dark drifting banks (clear around the hero), vignette and bloom, and bakes `GroundShade.exr`: the soft dark under things. `Weather.cs` makes the rain (one mesh: 3000 streaks and small crowns where a drop lands, `Rain.shader`; no drawn rings and no specks around the camera any more; no rain falls under a roof, because `GroundShade` knows where the sky is open), the golden beam over the bus (`GoldBeam.shader`, half as strong since 2026-12-25; `GoldBeam.cs` tells the world where it stands, so wet ground glints a little in its color) and a soft shine around every lamp (`Shine.shader`, without a drawn streak on the ground). Tone mapping is Neutral. The strength of the wetness, the puddles and the rings is one line in `Night.cs` (`wet` 0.7, `puddles` 0.3, `rings` 0.4). The camera cuts nothing nearer than 0.3 m, which makes the depth far away three times finer: two layers of ground no longer flicker in each other.
+6. **Shaders.** `World.shader` for everything: it lays one of 24 real materials on every surface from three sides (two texture arrays, `Art/Textures/Layers_Color.png` and `Layers_Shape.png`, made by `tools/blender/textures.py` from CC0 sets of Poly Haven), tinted by the color of the corner, and adds wetness, puddles with rings (only under the open sky and never on grass), moss, the mirror of the sky, the eight nearest lamps and the giant’s light. Wet ground only glints, and a lamp lies in it as a short soft smear: the numbers are weak on purpose, because strong mirrors hid the giant's light. The rim of the giant's pool of light is ragged and drifts (noise in the same shader), but the rule in `LightSight` stays the clean cone. `Sky.shader`, `Water.shader` for river, waterfall and pond, `Cloud.shader` for the fog banks of the gorge (nothing uses it since the clouds are gone), `Mist.shader` for the sea of mist, `Updraft.shader` for the rising air that lifts you in the gorge (thin pale lines that climb, thinner near the lens, no bands, leaves or sparks; the rule behind it is called `WarmAir`), `Shadow.shader` for the dark spot under the hero, `Speck.shader` for dust at the feet, sparks and chimney smoke, `Rain.shader`, `GoldBeam.shader`, `Shine.shader`, `Ghost.shader`.
 7. **The giant's beam** is not an object. `Haze.hlsl` computes for every pixel how much of the lit air lies between the camera and what you see there. So the beam never cuts through a wall with a hard edge. `LightBrain.ShowBeam()` tells it where the lamp is and where the beam ends (six feeler rays). A new shader that should lie behind the beam needs the line with `Haze(...)`.
 8. **What covers the hero.** Nothing dissolves into dots any more. `Ghost.shader` draws the hero as a pale shape through whatever stands in front of it, and `SeeThrough.hlsl` only cuts away what hangs within 0.85 m of the lens, with one clean edge (never the ground you stand on), and the face of thick rock the camera looks out of. `CameraRig` still decides: over a house, or closer. Under a roof (`Roof.cs`: market hall, tree house) the camera ducks to 2.1 m and looks out from below it.
 9. **The hero behind grass and edges.** `Through.shader` marks where grass or the ground covers the hero, empties the depth there, and after the hero lays a little blue over it (three materials, set up in `Actors.cs`; `HeroLook` tells it how much). So you always know where you are, and you still see that you are hidden.
@@ -70,11 +70,11 @@ Checked in commit 65cd725.
 17. **"The night won"** is a small scene with its own camera at house 8, built by `Map.MakeLostNight` in `End.cs`. `GameFlow` enters the village for it and then goes back to the place where you were.
 18. **Letters.** `Map.Fonts()` makes the three fonts. It moves every letter to the middle of its line and gives all digits the same width. New texts in Chinese need a new run of it.
 19. **The people in the bus.** Eight dark heads (`Rider_1` to `Rider_8`) sit behind its windows. `BusRiders.cs` shows as many as you have lights.
-20. **Menus.** They are made of painted pieces (`UI/Pieces/`, painted by `tools/blender/ui.py`: stitched cloth, wet boards with brass nails, lanterns, a button on a thread) that `Screens.uss` cuts and stretches. A lantern shines on the board that has the focus. The logo hangs on two strings and swings (`Screens.Swing`). The mouse takes the focus when it moves. "Start again" asks once. The screen is 1080 units high and at least 1240 wide, so a narrow window never cuts anything off. `LightsLeft.cs` shows the eight lights as lanterns on a cord.
-21. **Toys that move by code.** `ToyRig.cs` finds the bones of a toy by name and turns them each frame; ears, scarf, key and tail hang on springs. `HeroLook.cs` makes the run, the jump and the landing from it, `ToyActs.cs` the eight idle acts and the four scared ones when hiding, `Follower.cs` the ten poses of the twin, `ToySits.cs` the two toys in the bus. A model with the same bone names can replace the stand-in (`docs/tripo-list.md`).
+20. **Menus.** They are made of painted pieces (`UI/Pieces/`, painted by `tools/blender/ui.py`: stitched cloth, wet boards with brass nails, lanterns, a button on a thread) that `Screens.uss` cuts and stretches. A lantern shines on the board that has the focus. The logo swings softly (`Screens.Swing`), without the two strings it had. `TitleView.cs` makes the world behind the title soft (a blur, `Settings/TitleBlur.asset`) and leaves the camera still (a swaying view made the ground restless; the giant’s light and the rain move); with the first click it clears in 0.9 s. The mouse takes the focus when it moves. "Start again" asks once. The screen is 1080 units high and at least 1240 wide, so a narrow window never cuts anything off. `LightsLeft.cs` shows the eight lives as lanterns on a cord: hidden while you play, down for 4.5 seconds when you lose one. `Star.cs` draws the stars of the end card.
+21. **Toys that move by code.** `ToyRig.cs` finds the bones of a toy by name and turns them each frame; ears, scarf, key and tail hang on springs. `HeroLook.cs` makes the run, the jump and the landing from it (standing still and looking behind you, the rabbit turns around: `HeroMove.Facing`), `ToyActs.cs` the eight idle acts and the four scared ones when hiding, `Follower.cs` the ten poses of the twin, `ToySits.cs` the two toys in the bus. A model with the same bone names can replace the stand-in (`docs/tripo-list.md`).
 22. **The giant is alive.** `GiantLife.cs` turns its head with weight, opens and narrows the lids of its lamp, moves shoulders and fingers and lets dust fall. It only shows what `LightBrain` decides: no rule reads it.
 23. **Who lives in the windows.** `Dweller.cs` plays a shadow play behind a lit window: somebody sews, rocks or winds a clock, stops, and slowly turns the head to you. Built by `Map.Effects()`.
-24. **The drive out** is a film in three pictures (`Ending.cs`): from the road over the shoulder of the twin, out of the back window, the seats. `GameFlow.SkipsFilm` lets you skip it by holding a key. In the bus `_ReiRainFrom` keeps the rain outside the windows.
+24. **The drive out** is a film in three pictures (`Ending.cs`): from the road over the shoulder of the twin, out of the back window, the seats. `Screens.cs` lays the two dark bars over it and shows the sentence about the seats in the lower one. `GameFlow.SkipsFilm` lets you skip it by holding a key. In the bus `_ReiRainFrom` keeps the rain outside the windows.
 
 `Map.Look("name", "x,z,height; ...", "yaw,yaw", "Village")` takes pictures through the camera of the game without playing. The last word is `Village`, `Grass`, `Gorge`, `Cave` or `Road`. `Map.At(x, z)` says what is at a spot. `tools/sheet.py` puts many pictures on one page. When something in a picture looks wrong: every standing picture and every series writes its `pose` into the log, and `Map.Pixel("<pose>", x, y)` lists everything that lies behind that spot of the picture (x and y from 0 to 1, from the left and from the top), with distance, name and material. Runs of the virtual player write `CAMERA JUMP` when the camera moves too far in one frame. `Map.EndEye()` finds a place for the camera of the end screen, `Map.EndHouses()` says which houses show a lit window there.
 
@@ -87,11 +87,11 @@ Checked in commit 65cd725.
 | `Cover` | Every box that hides the hero | The ray of the light tests only this layer. Only these objects cast shadows |
 | `Ground` | Ground, ledges, stairs, rock towers | You can stand on it. It does not hide you |
 | `Hero` | The hero | Never hit by its own rays |
-| `Zone` | Triggers: storm columns (`WarmAir`), falls, gates, the feather | Triggers only |
+| `Zone` | Triggers: rising air (`WarmAir`), falls, gates | Triggers only |
 
-Grass and clouds have no collider. `Hiding` measures them itself: a cloud stops the rays of the light like a wall, grass hides only who stands still in it.
+Grass has no collider. `Hiding` measures it itself: grass hides only who stands still in it. (`Hiding` can also be a cloud that stops the rays like a wall. No place has one any more.)
 
-Glowing things (mushrooms, crystals, the feather) have a `Glow`. `Glows` sends the eight nearest ones to the shader. They throw no shadow. `Place.darkness` takes the moon away inside the mountain.
+Glowing things (mushrooms, crystals, lamps) have a `Glow`. `Glows` sends the eight nearest ones to the shader. They throw no shadow. `Place.darkness` takes the moon away inside the mountain.
 
 ## Objects in the scene `Game`
 
@@ -107,7 +107,7 @@ Game
 │  ├─ Place_1_Village … Place_5_Road     each one with:
 │  │     Blocks   the cubes: colliders, Cover and Ground. They stay for ever
 │  │     Art      models on top of the blocks. No colliders
-│  │     Zones    grass, clouds, storm columns, falls
+│  │     Zones    grass, rising air, falls
 │  │     Light    the look points and the place of the lamp
 │  ├─ Gates       four Gate objects between the places
 │  ├─ Village lights   eight House objects, and their small lights for the view from far away
@@ -120,17 +120,18 @@ Only the place you are in and the next one are active. A `Gate` switches them, m
 
 ## Game flow
 
-`GameFlow` owns the state and no other script changes it. `RunState` holds the numbers (place, lights, clock) and sends the events that everything else listens to.
+`GameFlow` owns the state and no other script changes it. `RunState` holds the numbers (place, lives, clock; in the code a life is called a light) and sends the events that everything else listens to.
 
 | State | What happens | Ends when |
 |---|---|---|
 | Title | The living village, the logo, "Click to start", settings and credits, in the Windows build also "Quit". No sound and no caught mouse before the click | The first click |
 | Opening | 4 s. The windows of the bus switch on far below, then the light looks at the empty hut and its window dies. The hero cannot be caught | After 4 s, or any key from the second game on |
-| Playing | The five places | The hero is in the bus, all houses are dark, or pause |
-| Night won | The last window of the village (`LostNight`): the light dies, and somebody else looks out. The place starts again with four lights, they come back one by one | 4.4 s, from the second time on a key skips it |
+| Playing | The five places. The glide is given in `GameFlow.Enter` when the gorge begins (event `GlideGiven`) | The hero is in the bus, no life is left, or pause |
+| Noticing | Inside Playing, once in a game: the first time something follows you and is nearer than 13 m, hero and mouse are held, light and follower can catch nobody, and the view turns to it (0.45 s), holds (1.1 s) and turns back (0.4 s) between two dark bars (`GameFlow.Notice`, event `Noticing`). Ordered by Khaled, the only time the camera is taken away while you play | After about 2 s |
+| Night won | The last window of the village (`LostNight`): the light dies, and somebody else looks out. The place starts again with four lives, their lanterns come back one by one | 4.4 s, from the second time on a key skips it |
 | Bus | The door closes, the bus drives out between the giant’s feet. The clock has ended | After about 15 s, or any key from the second game on |
 | Ending | The view out of the back window and the seats. Khaled’s answer 6 decides the details | After the last seat |
-| End screen | The village from above, and on a card the lights saved, one sentence about the seats, time, best, "Play again" | "Play again" |
+| End screen | The village from above, and a card: up to three stars, time, best, "Play again", "Back to the title", "Chapter Zero. More is coming." | "Play again", or back to the title |
 | Paused | Over Playing only. Time scale 0, every sound stands still, the mouse is free. Also when the tab loses focus or the browser gives the mouse back | "Continue" |
 
 ## What is on in each place
@@ -139,45 +140,47 @@ Only the place you are in and the next one are active. A `Gate` switches them, m
 |---|---|---|---|---|---|
 | 1 Village | Run, throw, jump | Searches, slow | Off | Cover | 1 |
 | 2 High grass | The same | Searches | On | Grass while standing still, the shadows of the mill | 2 |
-| 3 Gorge | Also glide | Searches | Off | Clouds | 2 |
+| 3 Gorge | Also glide, from the moment it comes in | Searches | Off | Cover on the islands: a rock, a sheet, a wall, a finger, a nail | 2 |
 | 4 Cave | Also glide | Off | On | Nothing | None: the music stops in the gate |
-| 5 Road | Also glide | Searches fast. After z 464 it comes after the hero at 5.8 m/s | On | Wagons, two walls, a car | 4 |
+| 5 Road | Also glide | Searches fast. After z 464 it comes right behind the hero | On | Wagons, two walls, a car | 4 |
 
-"Play again" lights all eight houses again and starts at (0, 60, 1).
+"Play again" lights all eight houses again, gives back all eight lives and starts at (0, 60, 1).
 
 ## The light, state by state
 
 | State | Where it looks | Color | Changes when |
 |---|---|---|---|
 | Opening | At the empty hut, whose window dies after 1.6 s. It sees nobody | Pale green | After 3 s |
-| Search | From point to point in the part of the place where the hero is | Pale green, a soft hum | The hero is in the cone, the ray reaches the ground under its feet (so dark ground is always safe), and no grass or cloud hides it → Suspicious. It also comes to a spot where somebody has stood in the open for 4 s, and looks there for 0.8 s (`LightMind.ComeAndLook`) |
-| Suspicious | Stops. If the hero is gone, it comes back to the place where it saw something | Pale green, narrower, it trembles. Two notes | 0.2 s of light → Seen, times `Patience`. It is 5 in the first 41 m of the village, until the light has passed near a hidden hero. After that every place has its own (`LightPath.patience`): village 2, high grass 1.8, gorge 1.6, road 1.2. 0.8 s of nothing → Search |
-| Seen | Follows the hero at 5 m/s | Red, a rising tone | 0.5 s of light in all, times `Patience` → Caught. Dark → Lost, but not before 0.5 s |
+| Search | From point to point in the part of the place where the hero is | Pale green, a soft hum | The hero is in the cone, the ray reaches the ground under its feet (so dark ground is always safe), and no grass hides it → Suspicious. It also comes to a spot where somebody has stood in the open for 4 s, and looks there for 0.8 s (`LightMind.ComeAndLook`) |
+| Suspicious | Stops. If the hero is gone, it comes back to the place where it saw something | Pale green, narrower, it trembles. Two notes | 0.2 s of light → Seen, times `Patience`. It is 5 in the first 41 m of the village, until the light has passed near a hidden hero. After that every place has its own (`LightPath.patience`): village 2, high grass 1.8, gorge 1.5, road 1.2. 0.8 s of nothing → Search |
+| Seen | Follows the hero at 4.5 m/s | Red, a rising tone | 0.5 s of light in all, times `Patience` → Caught. Dark → Lost, but not before 0.5 s |
 | Lost | The last place, then 6 m on in the direction the hero ran, then up to two hiding places near it | The red breathes and fades. A falling tone | Light → Seen. After 2.5 s, or 1.5 s where something follows the hero → Search |
 | Away (after a catch) | The next look point, two ahead or more, that is at least 22 m from the catch. It cannot see anybody | Pale green | After 1.5 s → Search |
 | Last sprint | Starts 2.2 m behind the hero at z 464. While you run, its edge stays 1.6 to 2.7 m behind you, so you see it. When you stop, it comes at 4.6 m/s | Red | The hero is in the bus |
 | Off | In the gates and in the cave | | The next place begins |
 
-The light turns to the next part of a place only while the hero is hidden (`LightPath.At`). The light never asks where the hero is. It knows the part of the place somebody is in, and what it saw itself. No state lasts less than half a second, so nothing flickers. `LightMind` decides and has no scene, so its promises are Edit Mode tests. `LightBrain` shows it. The visible cone, the shadow and the rule are the same cone.
+Every speed at which the light moves, except the last sprint, is multiplied by `LightSettings.pace` (0.9 since 2026-12-25, together with the slower rabbit).
 
-`Map.Fair()` in `tools/world/` plays every open stretch against this light and says how long you wait. `Map.Careful("safe")` does it for a player who watches. `Map.Tune()` moves the look points until it is fair and prints them for the builder. Choose the place first: `Map.In(3) + Map.Fair("gorge")`. Clouds and turning sails do not count there: nobody can rely on them. `Map.Tune("gorge", 900, 2.2f, 0.3f, 4f, "air")` also looks after a second way. The names of the ways: safe, fast, forest, grass, gorge, air, cave, road, wagons.
+The light turns to the next part of a place only while the hero is hidden (`LightPath.At`). The light never asks where the hero is. It knows the part of the place somebody is in, and what it saw itself. No state lasts less than half a second, so nothing flickers. `LightMind` decides and has no scene, so its promises are Edit Mode tests. `LightBrain` shows it. The visible cone, the shadow and the rule are the same cone. Only the rim you see on the ground is ragged.
+
+`Map.Fair()` in `tools/world/` plays every open stretch against this light and says how long you wait. `Map.Careful("safe")` does it for a player who watches. `Map.Tune()` moves the look points until it is fair and prints them for the builder. Choose the place first: `Map.In(3) + Map.Fair("gorge")`. Turning sails do not count there: nobody can rely on them. `Map.Tune("gorge", 900, 2.2f, 0.3f, 4f, "air")` also looks after a second way. The names of the ways: safe, fast, forest, grass, gorge, air, cave, road, wagons.
 
 ## The follower, state by state
 
 | State | What it does | Changes when |
 |---|---|---|
 | Off | Is not there | The place says so |
-| Walks | 5 m/s along the trail, turned to the hero, steps you can hear. It has **no body** while nobody looks, so nobody ever sees it walk: only its footprints (`FollowerSteps`), and an edge of the picture that darkens from 12 m on, a little more with every step (`Dread`, the vignette) | It is seen → Stands. Nearer than 1.2 m → Caught |
+| Walks | 4.5 m/s along the trail (times `Place.followerPace`: high grass 0.88, cave 1.24), turned to the hero, steps you can hear. It has **no body** while nobody looks, so nobody ever sees it walk: only its footprints (`FollowerSteps`), and an edge of the picture that darkens from 12 m on, a little more with every step (`Dread`, the vignette) | It is seen → Stands. Nearer than 1.2 m → Caught |
 | Stands | Has its body again after 0.08 s, in a new pose. Does not move at all, not even its head. Silence | It is not seen any more → Walks |
 | Caught | Goes back to `Place.followerRoom` behind the hero on the trail (15 m, in the cave 10.5 m), 1.5 s of silence. The trail is cut back to where the hero was put (`Trail.CutBack`), so it always starts on the way the hero came, never in front or beside | After 1.5 s → Walks |
 
-Seen means: the hero looks towards it (the camera is turned to its side of the hero), it is inside the camera’s view with 5% room at the edges, and a ray from the camera or from the eyes of the hero reaches at least two of four points: its middle, its head and both sides. As soon as it is seen, one point is enough, so it does not flicker behind a post. The second ray is there for the moment when a hay ball stands between you and the camera. `Place.followerPace` makes it slower in one place.
+Seen means: the hero looks towards it (the camera is turned to its side of the hero), it is inside the camera’s view with 5% room at the edges, and a ray from the camera or from the eyes of the hero reaches at least two of four points: its middle, its head and both sides. As soon as it is seen, one point is enough, so it does not flicker behind a post. The second ray is there for the moment when a hay ball stands between you and the camera. `Place.followerPace` makes it slower in the high grass and faster in the cave.
 
 ## Events
 
 Plain C# events on `RunState`. Sounds, effects, camera and screens only listen. No gameplay script calls them directly.
 
-- `PlaceStarted(place)`, `GlideGained`
+- `PlaceStarted(place)`, `GlideGiven`, `Noticing(isOn)` (the last two on `GameFlow`)
 - `LightBrain.Changed(state)`, `FollowerStood`, `FollowerWalked`, `Caught(position, by)`, `HouseWentDark(index, lightsLeft)`
 - `Fell(position)` for water and falls
 - `NightWon`, `LastSprint`, `BusReached`, `Ended(lights, seconds, isBest)`
@@ -189,8 +192,8 @@ ScriptableObjects in `game/Assets/_Rei/Settings/`. No number lives inside a scri
 
 | Asset | Fields |
 |---|---|
-| `MoveSettings` | Exists. Run, jump, throw, glide, warm air. Its own tooltips explain every field |
-| `FollowerSettings` | speed 5, start distance 15 (a place can say less), 1.7 times as fast while it is further away than that, catch distance 1.2, silence after a catch 1.5, room at the edge of the view 5%, loudness of the steps by distance |
+| `MoveSettings` | Exists. Run 5.4, throw 8.0, jump 1.35, glide, rising air. Its own tooltips explain every field |
+| `FollowerSettings` | speed 4.5, start distance 15 (a place can say less), 1.7 times as fast while it is further away than that, catch distance 1.2, silence after a catch 1.5, room at the edge of the view 5%, loudness of the steps by distance |
 | `LightSettings` | Exists, and its tooltips explain every field: how long you have, how it follows, how it searches for you, what it does after a catch, how it looks |
 | `CameraSettings` | Exists. The rows of the camera table, following, gliding, the mouse, walls. One row for each part of the way, written by `Map.Views()` |
 | `FeelSettings` | every number from the animation and effect tables in steps 11, 12 and 17 |
@@ -223,13 +226,13 @@ Scripts in `Scripts/Sound/`. They only listen: no rule of the game knows about t
 ## Clock, score and saved values
 
 - The clock starts with the first key press and ends when the hero is in the bus. Show it as minutes, seconds and tenths.
-- A result is better when it has more lights. With the same lights, the shorter time wins.
+- A result is better when its time is shorter. How many lives are left does not count. Stars: three under 120 s, two under 180 s, one for arriving (`Result.Stars`).
 - `PlayerPrefs` keys: `best_lights`, `best_time_ms`, `games_finished`, sound, music, mouse speed, language and how fine the picture is in `Options.cs`. Call `Save()` when the end screen appears and when a setting changes.
 - The clock is on the screen only when `games_finished` is 1 or more.
 
 ## Falls and the edges of the map
 
-- One fall zone below the gorge, one in every crack of the cave and one under the whole world: `Fell`, fade, back to the last safe place after 1 s. No house is lost.
+- One fall zone below the gorge, one in every crack of the cave and one under the whole world: `Fell`, fade, back to the last safe place after 1 s. No life is lost.
 - The sides of every place are cliffs, rock or deep mist. Nobody leaves the path, except over the shortcuts we want.
 - `HeroMove.Teleport` puts the hero somewhere else (a catch, a fall, a test key). A jump that was just beginning ends there, and `Teleported` tells the follower to cut its trail back.
 - `GameFlow` sets `Time.maximumDeltaTime` to 0.05: on a slow computer or in a long picture everything slows down together, so the light and the follower never gain on the hero.
@@ -244,7 +247,7 @@ Only inside `#if DEBUG`. Never F5, F11, F12 or Ctrl, because the browser uses th
 - In the game: `1` to `5` jump to the start of that place with the right powers, `6` to the last metres before the bus.
 - `9`: show the cone, the ray, the look points, the last safe place and the trail of the follower.
 - `0`: nothing can catch you.
-- A small line of text shows place, lights, clock and frames per second.
+- A small line of text shows place, lives, clock and frames per second.
 
 ## Level data
 
@@ -266,7 +269,7 @@ Only inside `#if DEBUG`. Never F5, F11, F12 or Ctrl, because the browser uses th
 
 ## Speed and size
 
-**Numbers of 2026-12-24, late evening, on one strong computer (RTX 3080). They will be measured once more at the end.**
+**Numbers of 2026-12-24, late evening, on one strong computer (RTX 3080). They are older than Khaled's 35 points: both builds must be made and measured again.**
 
 | Build | Size | Speed | Notes |
 |---|---|---|---|

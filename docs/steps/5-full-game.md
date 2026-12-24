@@ -33,7 +33,7 @@ Built in the night to 2026-12-24: village, high grass, gorge, cave, road, the bu
 - They click outside the game or change the tab: the game pauses.
 - They make the window small or very wide: the menu still fits.
 - They reload the page: the best result is still there.
-- They fall out of the world: back to the last safe place, no house lost.
+- They fall out of the world: back to the last safe place, no life lost.
 
 **Done when**
 

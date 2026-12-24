@@ -10,12 +10,12 @@ Everything you do gets an answer you can see within 0.1 s. The sounds are in as 
 |---|---|---|
 | Throw yourself | A short crouch, a stretch, dust behind you | Still: the lens never changes for a jump, a glide or a landing (Khaled saw it as an ugly zoom) |
 | Land after a long fall | Squash, dust ring | Still |
-| Glide | The ears open, lines of air | Follows softly |
+| Glide | The ears open, lines of air. The first time a card says: hold Space | Follows softly |
 | Hidden | The hero ducks and gets darker, the light passes over you | Still |
 | The light sees you | Red light, the hero shakes | 2.5° closer, slowly |
-| Caught | An eye closes around you. A sign shows who it was (a red lamp, or two eyes), and a window goes dark | Still |
-| The last light lost | The last window of the village dies, and somebody else looks out of it | Its own view |
-| The feather | It bursts, and the ears open for the first time | Pulls back |
+| Caught | An eye closes around you. A sign shows who it was (a red lamp, or two eyes), a window goes dark, and the eight lanterns come down for a moment: one goes out | Still |
+| Something follows you for the first time | Two dark bars, the rabbit stops and turns around | Turns to what stands behind you, and back: two seconds. The only time while you play (Khaled ordered it) |
+| The last life lost | The last window of the village dies, and somebody else looks out of it | Its own view |
 | The bus | You throw yourself in, the door closes, it drives | Goes to the seats |
 
 Make it strong first, then take half away. The camera never shakes and nothing flashes, because that makes some people sick.
@@ -26,7 +26,7 @@ Make it strong first, then take half away. The camera never shakes and nothing f
 
 ## Step 18. Let strangers play
 
-**Prepared, not done.** Nobody except the virtual player has played the finished game yet. The sheet to print or copy: `docs/playtests/five-people.md`.
+**Prepared, not done.** Only Khaled and the virtual player have played the whole game, no stranger yet. Watch above all if people understand the thing behind them: since 2026-12-25 no card says "Look behind you", only the short scene in the high grass. The sheet to print or copy: `docs/playtests/five-people.md`.
 
 You cannot see your own game any more. They can.
 
@@ -39,9 +39,9 @@ You cannot see your own game any more. They can.
 | Pass mark | If not |
 |---|---|
 | 4 of 5 finish without help | Look at the place where they stopped. Make the path lighter there |
-| 3 of 5 press “Play again” by themselves | Show the time and the lost lights bigger at the end |
+| 3 of 5 press “Play again” by themselves | Show the time and the missing stars bigger at the end |
 | Most need 3 to 5 minutes | Shorten the run that took longest |
-| They keep 4 to 7 lights | Change the stops of the light, not its speed |
+| They keep 4 to 7 of their eight lives | Change the stops of the light, not its speed |
 
 **Done when**
 

@@ -77,7 +77,7 @@ The light you see is the light that catches you.
 - The angle follows the distance, so the light always reaches 4 to 5 m to each side of the point it looks at. The brightness grows with the square of the distance. Otherwise the light would be ten times brighter near the giant.
 - The light looks from point to point: hold, move, hold.
 - **Dark must always be safe.** Everything that throws a shadow on your path also blocks the rays. Small plants throw no shadow.
-- **Grass and clouds are zones.** In the grass you are hidden while you stand still. In a cloud you are hidden while you are inside.
+- **Grass and clouds are zones.** In the grass you are hidden while you stand still. In a cloud you are hidden while you are inside. (The clouds of the gorge are gone since 2026-12-25.)
 - Three states: pale green while it searches, red while it sees you, then caught. A tone rises while it sees you.
 - The eight houses as cubes with a yellow side. Caught: the next one goes dark.
 
@@ -127,7 +127,7 @@ This step replaces the old one, “the way back”. Nobody is thrown back to the
 
 **Claude Code**
 
-- A black block with two pale dots, 2.2 m high. It walks along the hero’s own trail at 5 m/s, starts 15 m behind and catches at 1.2 m.
+- A black block with two pale dots, 2.2 m high. It walks along the hero’s own trail at 5 m/s (today 4.5, since the hero runs 5.4 instead of 6), starts 15 m behind and catches at 1.2 m.
 - It stands still while it is in the picture and no wall is in between.
 - Its steps: one dull sound for each step, louder when it is near, silence when it stands. Silence must mean “it stands”, never “it is gone”.
 - First alone, in a corridor with corners (`Test_Follow`). Then together with the light, on the terraces with the grass.
@@ -140,9 +140,9 @@ This step replaces the old one, “the way back”. Nobody is thrown back to the
 
 | What happens | What we do |
 |---|---|
-| 4 of 5 look back without being told, and 3 of 5 start again by themselves | Keep it and go to step 5 |
+| 4 of 5 look back without being told (since 2026-12-25 the game shows it once, so count only the looks after that), and 3 of 5 start again by themselves | Keep it and go to step 5 |
 | They stare at it and walk backwards all the time | More corners and gaps, or it moves slowly even when you look |
-| They just run and never look back | Make it faster than now (5.5 m/s), and put a place to hide right after every sprint |
+| They just run and never look back | Make it a tenth faster than now (5 m/s), and put a place to hide right after every sprint |
 | It is annoying, not scary | It comes only in the cave and on the road. Run 2 stays quiet |
 | They do not understand the rule | One lonely corridor before the grass: it stands at the end, and there is nothing else to look at |
 | Nothing is fun after two rounds | Stop. Plan B: only the light and the five places, faster and shorter |
@@ -178,7 +178,7 @@ Five places, the bus, the end and “Play again”, all before the first model.
 | 5a | Village and its gate. **The cubes stand since 2026-12-23**, rebuilt the same day after Khaled’s first look, without light and giant’s rules | A new player gets through in under a minute and has lost at most four houses |
 | 5b | Road and the bus | The last 40 m are exciting every time, and nobody understands them as unfair |
 | 5c | Cave | Players look back before every corner |
-| 5d | Gorge | Everybody finds the first cloud. A fall costs less than five seconds |
+| 5d | Gorge | Everybody finds the first hiding place on an island. A fall costs less than five seconds |
 | 5e | High grass | Players throw themselves from patch to patch |
 | 5f | The end, title, pause, clock, “Play again” | The web build runs from start to end without errors |
 
@@ -195,17 +195,17 @@ Why not from 1 to 5: with the village and the road the game has a start and an e
 
 | Script | Its one job |
 |---|---|
-| `RunState` | Knows the place, the lights that are left and the time |
+| `RunState` | Knows the place, the lives that are left (in the code: lights) and the time |
 | `HeroMove` | Runs, throws, jumps and glides |
 | `HeroLook` | Lean, stretch, wings: everything you see on the hero |
 | `LightBrain` | Decides where the light looks |
 | `LightSight` | Decides if the hero is seen, and counts to half a second |
-| `Hiding` | Grass and clouds: says if the hero is hidden in one |
+| `Hiding` | Grass: says if the hero is hidden in it |
 | `Trail`, `Follower` | Remembers where the hero walked. Walks there when nobody looks |
 | `Houses` | Turns the next house dark, also far away on the mountain |
 | `Wagon` | Rolls along its rails and hides you |
 | `Gate` | Ends a place, starts the next one, moves the giant |
-| `Feather`, `WarmAir` | Gives the glide. Lifts the hero |
+| `WarmAir` | Lifts the hero. (The glide itself is given by `GameFlow.Enter` when the gorge begins) |
 | `CameraRig`, `MouseLook` | Distance, height and angle. Turns the view |
 | `Bus` | The door, the drive and the ending |
 | `Sounds` | Plays every sound and the music layers |
@@ -228,10 +228,10 @@ Do step 5a from docs/steps/2-grey-box.md. Only this place. At the end play it fr
 
 - Read `docs/tech-spec.md` before this step. It has the scene, the layers, the game states, the events, the settings assets and the rules for clock, score and falls.
 - `tools/level-check/` still has the old valley. In 5a, put the village into `level.mjs` and change the check: every hiding place is dark, the first crossing is safe, nobody waits longer than 3 s. The old rules for the river, the bridge and the dash go out.
-- Gaps and ledges: use the limits from the numbers table in `docs/game-design.md`. Since the lower jump of 2026-12-24 (1.35 m instead of 1.8 m): ledges up to 1.0 m and gaps up to 4.5 m on the normal way, up to 5.5 m on a shortcut.
+- Gaps and ledges: use the limits from the numbers table in `docs/game-design.md`. Since the lower jump of 2026-12-24 (1.35 m instead of 1.8 m) and the slower throw of 2026-12-25 (8.0 m/s): ledges up to 1.0 m and gaps up to 4.2 m on the normal way, up to 5.2 m on a shortcut (computed).
 - Try to skip every gate by gliding or throwing yourself over the side. If it works, tell Khaled: it is either a shortcut for experts or a hole.
 - A good player must never have to stop. Look for one line through every place that needs no waiting, and tell Khaled where it is.
-- If all eight houses are dark: screen `The night won`, then the current place starts again with four lights.
+- If all eight houses are dark: screen `The night won`, then the current place starts again with four lives.
 
 **Done when**
 
