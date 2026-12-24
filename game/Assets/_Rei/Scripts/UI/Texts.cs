@@ -12,7 +12,7 @@ namespace Rei
     public static class Texts
     {
         static readonly string[]
-            start = { "Click to start", "انقر للبدء", "点击开始" },
+            start = { "Click to start", "انقر للبدء", "点击开始" }, skip = { "Hold to skip", "اضغط مطولًا للتخطي", "长按跳过" },
             move = { "Move", "تحرّك", "移动" }, jump = { "Jump", "اقفز", "跳跃" }, look = { "Look around", "انظر حولك", "环顾四周" }, glide = { "Hold to glide", "اضغط مطولًا لتحلّق", "按住滑翔" }, behind = { "Look behind you", "انظر خلفك", "看看身后" },
             space = { "Space", "المسافة", "空格" }, mouse = { "Mouse", "الفأرة", "鼠标" },
             paused = { "Paused", "توقف مؤقت", "已暂停" }, goOn = { "Continue", "متابعة", "继续" }, startAgain = { "Start again", "ابدأ من جديد", "重新开始" }, sure = { "Sure? Press again", "متأكد؟ اضغط مرة أخرى", "确定吗？再按一次" }, pause = { "Pause", "إيقاف مؤقت", "暂停" },
@@ -50,6 +50,7 @@ namespace Rei
         static string In(string[] line) => line[(int)Language];
 
         public static string Start => In(start);
+        public static string Skip => In(skip);
         public static string Move => In(move);
         public static string Jump => In(jump);
         public static string Look => In(look);

@@ -48,6 +48,12 @@ namespace Rei
 
             clock = Text(all, "", "clock");
             hangers.Clear();
+            // The drive out is a film: two dark bars close in, and a small label tells how to skip it.
+            film = Add(all, new VisualElement { pickingMode = PickingMode.Ignore }, "film");
+            Add(film, new VisualElement { pickingMode = PickingMode.Ignore }, "bar");
+            Add(film, new VisualElement { pickingMode = PickingMode.Ignore }, "bar").AddToClassList("bar--low");
+            skip = Add(film, new Label(Texts.Skip) { pickingMode = PickingMode.Ignore }, "skip");
+            skipFill = Add(skip, new VisualElement { pickingMode = PickingMode.Ignore }, "skip-fill");
             title = Screen(all, "title");
             Hang(title, false);
             // It answers the mouse, although a click anywhere starts the game: a board that does not react looks dead.
@@ -90,7 +96,8 @@ namespace Rei
 
         // The logo hangs on two strings and swings softly, like cloth on a line: in the title, and small over the pause menu.
         readonly System.Collections.Generic.List<VisualElement> hangers = new System.Collections.Generic.List<VisualElement>();
-        Label start;
+        Label start, skip;
+        VisualElement film, skipFill;
 
         void Hang(VisualElement parent, bool small)
         {
@@ -155,6 +162,7 @@ namespace Rei
             Switch(title, state == GameFlow.State.Title);
             Switch(night, state == GameFlow.State.NightWon);
             Switch(end, state == GameFlow.State.End);
+            film.EnableInClassList("film--on", state == GameFlow.State.Bus);
             // The first game has no clock: nobody should hurry before they know the way.
             bool plays = state == GameFlow.State.Opening || state == GameFlow.State.Playing || state == GameFlow.State.Caught;
             Switch(clock, plays && Result.GamesFinished > 0);
@@ -188,6 +196,9 @@ namespace Rei
             if (flow.Now == GameFlow.State.Title && (Clicked() && !overLanguages || PressedStart() && !(all.focusController?.focusedElement is Button))) flow.Begin();
             if (clock.style.display == DisplayStyle.Flex) clock.text = Result.Clock(run.Seconds);
             Swing();
+            float held = flow.SkipHeld;
+            skip.EnableInClassList("skip--on", held > 0.02f);
+            skipFill.style.width = Length.Percent(held * 100f);
         }
 
         static bool Clicked() => Mouse.current?.leftButton.wasPressedThisFrame ?? false;

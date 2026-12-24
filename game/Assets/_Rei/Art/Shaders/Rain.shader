@@ -38,6 +38,7 @@ Shader "Rei/Rain"
             float4 _ReiGlowPos[8];
             float4 _ReiGlowColor[8];
             float _ReiGlowCount, _ReiInside;
+            float _ReiRainFrom; // metres: nearer than this no rain falls. In the bus it rains only outside the windows, in the tunnel not at all (Ending.cs)
             float4 _ReiRain, _ReiHeroAt;
             TEXTURE2D(_ReiGround); SAMPLER(sampler_ReiGround);
             float4 _ReiGroundRect, _ReiGroundHeight;
@@ -80,7 +81,7 @@ Shader "Rei/Rain"
                 float2 corner = input.uv.xy;
                 float kind = input.uv.z, chance = input.uv.w;
                 float3 eye = _WorldSpaceCameraPos, p;
-                half alive = _ReiRain.x * (1.0 - _ReiInside);
+                half alive = _ReiRain.x * (1.0 - _ReiInside) * step(_ReiRainFrom, 100.0);
                 output.at = float3(corner, kind);
                 if (kind < 0.5)
                 {
@@ -95,7 +96,7 @@ Shader "Rei/Rain"
                     float far = distance(eye, p);
                     // Far away a streak would be thinner than a pixel and flicker. It gets wider and fainter instead.
                     float wide = max(_Long.y, far * 0.0007);
-                    alive *= saturate((far - 1.5) * 0.4) * (_Long.y / wide) * saturate((_Box.z * 0.5 - distance(p.xz, middle.xz)) * 0.25);
+                    alive *= saturate((far - 1.5 - _ReiRainFrom) * 0.4) * (_Long.y / wide) * saturate((_Box.z * 0.5 - distance(p.xz, middle.xz)) * 0.25);
                     output.color = Lit(p) * (0.6 + 0.8 * chance);
                     p += fall * (corner.y * 0.5 * _Long.x * (0.7 + 0.6 * chance)) + side * (corner.x * wide);
                 }

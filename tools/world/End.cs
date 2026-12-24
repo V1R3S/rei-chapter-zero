@@ -58,6 +58,16 @@ public static partial class Map
         Set(lost, ("veil", veil), ("houses", houses), ("stage", stage.gameObject), ("lives", Shade("Shade_8", "Who lives here", 1.3f)), ("looksOut", Shade("Shade_9", "Who does not", 1.24f))); stage.gameObject.SetActive(false); return lost;
     }
 
+    // A toy on a seat: the model with its skeleton, one paint, and the pose it holds.
+    static GameObject SeatedToy(string model, Transform on, string paint, ToySits.How how, float size)
+    {
+        var file = Load<GameObject>("Art/Models/" + model + ".fbx") ?? throw new Exception("No model " + model + ". Build it with tools/blender/build.py -- toys");
+        var toy = (GameObject)PrefabUtility.InstantiatePrefab(file); toy.name = model; toy.transform.SetParent(on, false); toy.transform.localScale = Vector3.one * size;
+        var skin = toy.GetComponentInChildren<SkinnedMeshRenderer>() ?? throw new Exception(model + ".fbx has no skin"); skin.sharedMaterial = Load<Material>("Art/Materials/" + paint + ".mat") ?? throw new Exception("No paint " + paint + ": Map.DressHero() first");
+        skin.updateWhenOffscreen = true; skin.shadowCastingMode = ShadowCastingMode.Off;
+        toy.AddComponent<ToyRig>(); Set(toy.AddComponent<ToySits>(), ("how", (int)how)); return toy;
+    }
+
     public static string End()
     {
         var scene = EditorSceneManager.GetActiveScene(); if (scene.path != ScenePath) return "Open " + ScenePath + " first"; Materials(); mats.Clear(); meshes.Clear(); MakeMat("Grey_Follower", "#3b474d", 3, 3f, 0.12f, false, null, 0f, 0f, false); MakeLight("Light_Eyes", "#cfc3a6");
@@ -70,7 +80,8 @@ public static partial class Map
 
         // The bus from the inside. Its middle is on the way, +z is where it drives.
         var bus = T("Bus from the inside", stage, WayOut[0]); Loose(Put("Bus_Inside", bus, Vector3.zero)); // with the seats: the middle of each is written below
-        Loose(Put("Hero_Sitting", bus, new Vector3(-0.7f, 1.02f, -4.08f), 180f));
+        // The rabbit kneels on the last bench with its paws at the window and looks back: the same toy as outside, on its skeleton (ToySits).
+        SeatedToy("Rabbit", T("Hero on the last bench", bus, new Vector3(-0.7f, 1.1f, -3.98f), Quaternion.Euler(0f, 180f, 0f)), "Paint_Toy", ToySits.How.KneelsAtTheWindow, 1f);
         // Eight seats: the first house sits next to the camera
         var seats = new List<UnityEngine.Object>(); var people = new List<UnityEngine.Object>(); float[] tall = { 1f, 0.76f, 1.04f, 0.95f, 1.02f, 1.08f, 0.74f, 0.98f }; // how big each of them is
         for (int i = 0; i < 8; i++)
@@ -81,14 +92,16 @@ public static partial class Map
             Loose(Put("Guest_" + (i + 1), p, Vector3.zero)); Shine(p, new Vector3(0f, 0.62f, 0.62f) * t, "#ffb445", 0.75f, 2.9f);
         }
         // The one that was not invited. The same shape as outside, sitting.
-        var guest = T("Guest", bus); Loose(Put("Follower_Sitting", guest, Vector3.zero));
+        var guest = T("Guest", bus); SeatedToy("Twin", guest, "Paint_Twin", ToySits.How.SitsAndTurnsToYou, 0.7f); // the model is twice as tall as the rabbit: so it is a little too big for its seat
 
         CinemachineCamera Eye(string name, Transform on, Vector3 at, Vector3 turn, float lens) { var c = T(name, on, at, Quaternion.Euler(turn)).gameObject.AddComponent<CinemachineCamera>(); c.Lens = LensSettings.Default; c.Lens.FieldOfView = lens; c.Lens.NearClipPlane = 0.1f; c.Lens.FarClipPlane = 1200f; c.Priority = 100; return c; }
+        // The first picture: low on the road, over the shoulder of what followed you. The bus leaves without it.
+        var road = Eye("Camera on the road", stage, new Vector3(-0.3f, 1.45f, 487.4f), Vector3.zero, 34f); road.transform.LookAt(new Vector3(-2.3f, 2.1f, 530f));
         var back = Eye("Camera to the back window", bus, new Vector3(0.1f, 1.9f, -1.5f), new Vector3(-2.5f, 180f, 0f), 37f); var rows = Eye("Camera to the seats", bus, new Vector3(0f, 2.62f, 4.3f), new Vector3(16f, 180f, 0f), 50f);
         // Behind the result: the village where it began. The giant has left, its light searches far away.
         var last = Eye("Camera of the end", stage, new Vector3(-2f, 82f, -16f), new Vector3(15f, 15f, 0f), 46f); /* found with Map.EndEye(): a lit window of all eight houses is on the left, the card on the right */
         foreach (var brain in UnityEngine.Object.FindObjectsByType<CinemachineBrain>()) { brain.DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Styles.Cut, 0f); EditorUtility.SetDirty(brain); }
-        var ui = GameObject.Find("UI"); Set(ending, ("run", UnityEngine.Object.FindAnyObjectByType<RunState>()), ("veil", ui.GetComponent<Veil>()), ("stage", stage.gameObject), ("waitingBus", world.Find("Bus").gameObject), ("bus", bus), ("backWindow", back.gameObject), ("seatsView", rows.gameObject), ("endView", last.gameObject), ("guest", guest.gameObject), ("follower", UnityEngine.Object.FindAnyObjectByType<Follower>(FindObjectsInactive.Include)), ("lastPlace", T("Where the follower stands", root, new Vector3(-1.4f, 0f, 492f))));
+        var ui = GameObject.Find("UI"); Set(ending, ("run", UnityEngine.Object.FindAnyObjectByType<RunState>()), ("veil", ui.GetComponent<Veil>()), ("stage", stage.gameObject), ("waitingBus", world.Find("Bus").gameObject), ("bus", bus), ("roadView", road.gameObject), ("backWindow", back.gameObject), ("seatsView", rows.gameObject), ("endView", last.gameObject), ("guest", guest.gameObject), ("follower", UnityEngine.Object.FindAnyObjectByType<Follower>(FindObjectsInactive.Include)), ("lastPlace", T("Where the follower stands", root, new Vector3(-1.4f, 0f, 492f))));
         // Whoever told the old ending what to do must know the new one
         Set(UnityEngine.Object.FindAnyObjectByType<GameFlow>(), ("ending", ending));
         var body = (Transform)new SerializedObject(UnityEngine.Object.FindAnyObjectByType<LightBrain>()).FindProperty("giant").objectReferenceValue; SetList(ending, "inTheWay", body.GetComponentsInChildren<MeshRenderer>(true).Where(r => r.name == "Giant" || r.name == "Belly").Append(world.Find("Place_5_Road/Art/Tunnel under the giant/Dark in the tunnel").GetComponent<MeshRenderer>()));

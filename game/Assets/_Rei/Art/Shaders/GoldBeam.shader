@@ -34,7 +34,7 @@ Shader "Rei/GoldBeam"
             #include "Haze.hlsl"
 
             struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
-            struct Varyings { float4 positionCS : SV_POSITION; float3 at : TEXCOORD0; float3 positionWS : TEXCOORD1; };
+            struct Varyings { float4 positionCS : SV_POSITION; float3 at : TEXCOORD0; float3 positionWS : TEXCOORD1; float away : TEXCOORD2; };
 
             Varyings vert(Attributes input)
             {
@@ -43,12 +43,15 @@ Shader "Rei/GoldBeam"
                 float far = distance(_WorldSpaceCameraPos.xz, foot.xz);
                 float3 side = normalize(cross(float3(0, 1, 0), _WorldSpaceCameraPos - foot));
                 // The sheet is as wide as the soft light. The core inside keeps a width that the eye can find.
-                float core = max(_Size.x, far * _Size.z), wide = max(_Size.w, core * 4.0);
+                // Close to it the beam is a slender column, as thin as a lamp post: it must never flood the picture of the bus.
+                float away = smoothstep(18.0, 220.0, far);
+                float core = max(lerp(0.2, _Size.x, away), far * _Size.z), wide = max(lerp(1.3, _Size.w, away), core * 4.0);
                 float2 corner = input.uv * float2(2.0, 1.0) - float2(1.0, 0.0);
                 float3 p = foot + side * (corner.x * wide) + float3(0, 1, 0) * (corner.y * _Size.y);
                 output.positionWS = p;
                 output.positionCS = TransformWorldToHClip(p);
                 output.at = float3(corner.x * wide / core, corner.y * _Size.y, core);
+                output.away = away;
                 return output;
             }
 
@@ -58,7 +61,8 @@ Shader "Rei/GoldBeam"
             {
                 float u = input.at.x, high = input.at.y, core = input.at.z;
                 // The core, and the soft light around it.
-                half light = exp(-u * u * 9.0) * 2.6 + exp(-u * u * 0.9) * 0.5 + exp(-abs(u) * 0.55) * 0.14;
+                half soft = lerp(0.35, 1.0, input.away);
+                half light = exp(-u * u * 9.0) * 2.6 + (exp(-u * u * 0.9) * 0.5 + exp(-abs(u) * 0.55) * 0.14) * soft;
                 // Two ribbons wind around it. The part behind the beam is weaker.
                 float turn = high * 0.16 / max(core, 0.3) - _Time.y * 0.9 * _Sparks.y;
                 float wide = 2.2 + 1.2 * sin(high * 0.05);
@@ -75,7 +79,7 @@ Shader "Rei/GoldBeam"
                 float2 at = (float2(Hash(cell + 3.1), Hash(cell + 7.7)) - 0.5) * 0.7;
                 light += smoothstep(0.16, 0.0, length(in1 - at)) * step(0.78, chance) * (0.6 + 1.6 * frac(chance * 17.0)) * exp(-abs(u) * 0.35) * _Sparks.x;
                 // It ends softly high above, and it is brightest at its foot.
-                light *= smoothstep(_Size.y, _Size.y * 0.35, high) * (1.0 + 2.0 * exp(-high * 0.06));
+                light *= smoothstep(_Size.y, _Size.y * 0.35, high) * (1.0 + 2.0 * input.away * exp(-high * 0.06));
                 half4 mist = Mist(_WorldSpaceCameraPos, input.positionWS);
                 light *= (1.0 - mist.a * _Mist) * (1.0 - _ReiInside);
                 return half4(_BaseColor.rgb * light, 0.0);

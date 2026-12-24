@@ -109,3 +109,15 @@
 .arabic .hints { left: auto; right: 30px; align-items: flex-end; }
 .arabic .slide { flex-direction: row-reverse; }
 .arabic .slide > .unity-base-field__label { -unity-text-align: middle-right; }
+
+/* ---- the drive out is a film: two dark bars close in. Hold a key and a label shows how long until it is skipped */
+.film { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.bar { position: absolute; left: 0; right: 0; top: 0; height: 0; background-color: #03090c; transition-property: height; transition-duration: 0.9s; transition-timing-function: ease-in-out; }
+.bar--low { top: auto; bottom: 0; }
+.film--on > .bar { height: 9%; }
+.skip { position: absolute; right: 34px; bottom: 22px; height: 46px; padding: 0 26px; font-size: 21px; color: #3a2a1c; -unity-text-align: middle-center; opacity: 0; translate: 0 10px; rotate: -1deg; overflow: hidden;
+    transition-property: opacity, translate; transition-duration: 0.2s;
+    background-image: url("Pieces/Tag.png"); -unity-slice-left: 28; -unity-slice-right: 28; -unity-slice-top: 28; -unity-slice-bottom: 28; -unity-slice-scale: 0.7px; }
+.film--on > .skip--on { opacity: 1; translate: 0 0; }
+.skip-fill { position: absolute; left: 0; bottom: 5px; height: 4px; width: 0; background-color: #8a1f26; }
+.arabic .skip { right: auto; left: 34px; }

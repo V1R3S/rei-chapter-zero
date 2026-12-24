@@ -411,7 +411,8 @@ def tube(m, pts, r, color, sides=6, closed=False, **more):
 
 
 # ================================================================ the bus from outside
-TIN, TIN2, TRIM = rgb("bus"), rgb("plum"), mix("cream", "#9c7b7d", 0.30)
+# Old cream above, dark red below, like a coach that has driven this road for forty years.
+TIN, TIN2, TRIM = mix("cream", "#a08a6c", 0.35), mix("scarf", "plum", 0.5), rgb("brass")
 DOOR0, DOOR1 = -3.23, -1.87
 GLOWING = "#ffb445"
 from road import round_
@@ -436,7 +437,7 @@ def Bus():
         return pts
     hole = lambda i, k: k == 5  # between the two points of the door
     dirty = lambda p, n: mix(TIN2, "#333c40", max(0.0, 0.34 - 0.55 * max(0.0, p.y - 0.42))) if p.y < 1.04 else TIN2
-    # plum below, orange above, a cream line around
+    # dark red below, old cream above, a brass line around
     loft(m, [ring(0.42, 0.07), ring(0.60, 0.0), ring(1.24, 0.0)], TIN2, skip=hole, smooth=True, tone=dirty)
     loft(m, [ring(1.24, 0.0), ring(1.40, 0.0), ring(1.72, 0.01), ring(2.30, 0.03), ring(2.86, 0.055), ring(3.06, 0.07)], TIN, skip=hole, smooth=True, glow=0.10)
     for y, h, out in ((1.24, 0.07, 0.030), (1.56, 0.12, 0.050)):
@@ -1078,76 +1079,6 @@ for g in GUESTS:
     VIEWS[g.__name__] = [(180, 12), (145, 10)]
 
 
-def posed(src, name, moves):
-    """The same figure in another position, all of it in one part. moves: part -> (euler degrees, metres), around the turning point of the part."""
-    m = Model(name, 1)
-    to = m.now["bm"]
-    col2, sm2 = to.loops.layers.color["Col"], to.faces.layers.int["smooth"]
-    for key, part in src.parts.items():
-        if key == src.name or key not in moves and not part["bm"].faces:
-            continue
-        rot, off = moves.get(key, ((0, 0, 0), (0, 0, 0)))
-        r, pivot, bm = turn(rot), part["pivot"], part["bm"]
-        col, sm = bm.loops.layers.color["Col"], bm.faces.layers.int["smooth"]
-        place = {v: to.verts.new(V(pivot + Vector(off) + r @ Vector((-v.co.x, v.co.z, -v.co.y)))) for v in bm.verts}
-        for f in bm.faces:
-            g = to.faces.new([place[v] for v in f.verts])
-            g[sm2] = f[sm]
-            for a, b in zip(g.loops, f.loops):
-                a[col2] = b[col]
-    to.normal_update()
-    return m
-
-
-def Follower_Sitting():
-    """It sits like everybody else. Only the seat is much too small, and nobody has asked it to come."""
-    d = (0, -0.70, -0.02)
-    head_at = (0, -0.70, 0.02)
-    # what hangs on the head turns with the head
-    tilt = (7, 0, 9)
-    r, neck = turn(tilt), Vector((0, 1.60, 0.10))
-    def with_head(root):
-        return tuple(neck + r @ (Vector(root) - neck) - Vector(root) + Vector(head_at))
-    m = posed(hero.Follower(), "Follower_Sitting", {
-        "Body": ((0, 0, 0), d), "Head": (tilt, head_at),
-        "Ear left": ((-3, 0, -4), with_head((-0.11, 2.11, 0.06))), "Ear right": ((-6, 0, 2), with_head((0.11, 2.11, 0.06))),
-        "Arm left": ((-39, 6, 3), d), "Arm right": ((-37, -6, -3), d),
-        "Leg left": ((0, 0, 0), (0, -99, 0)), "Leg right": ((0, 0, 0), (0, -99, 0))})
-    bm = m.now["bm"]
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -20], context="VERTS")
-    fur, worn = "#3f484c", "#586266"
-    ragged = lambda p, n: worn if (math.sin(p.y * 8 + p.x * 13) + math.sin(p.z * 15 + p.y * 5)) > 1.1 else fur
-    thin = lambda p: (p.x * (1 - 0.15 * p.y), p.y, p.z * (1 - 0.15 * p.y))
-    for s in (-1, 1):  # knees too high, feet flat on the floor
-        m.ball((s * 0.155, 0.170, 0.280), (0.092, 0.300, 0.098), fur, detail=2, vary=0, tone=ragged, lumps=0.1, shape=thin, rot=(72, s * 9, 0))
-        m.ball((s * 0.195, -0.080, 0.545), (0.078, 0.330, 0.082), fur, detail=2, vary=0, tone=ragged, lumps=0.1, rot=(4, 0, s * 3))
-        m.ball((s * 0.210, -0.355, 0.615), (0.105, 0.062, 0.170), fur, detail=2, vary=0)
-    return m
-
-
-def Hero_Sitting():
-    """The hero kneels on the last bench with its paws on the window. It looks to +z."""
-    d = (0, -0.115, 0)
-    r, neck = turn((-4, 0, 0)), Vector((0, 0.50, 0))
-    def with_head(root):
-        return tuple(neck + r @ (Vector(root) - neck) - Vector(root) + Vector(d))
-    m = posed(hero.Hero(), "Hero_Sitting", {
-        "Body": ((3, 0, 0), d), "Head": ((-4, 0, 0), d),
-        "Ear left": ((2, 0, 0), with_head((-0.085, 0.905, -0.015))), "Ear right": ((2, 0, 0), with_head((0.085, 0.905, -0.015))),
-        "Arm left": ((-104, 10, 0), d), "Arm right": ((-104, -10, 0), d),
-        "Leg left": ((78, 6, 0), (0, -0.115, 0.02)), "Leg right": ((78, -6, 0), (0, -0.115, 0.02))})
-    bm = m.now["bm"]
-    col = bm.loops.layers.color["Col"]
-    for f in bm.faces:  # a little light of its own, so you find it in the tunnel
-        for loop in f.loops:
-            c = loop[col]
-            loop[col] = (c[0], c[1], c[2], max(c[3], 0.14))
-    return m
-
-
-VIEWS["Follower_Sitting"] = [(180, 12), (140, 10)]
-VIEWS["Hero_Sitting"] = [(0, 10), (150, 10)]
-
 # ================================================================ the way out
 def Tunnel_Mouth():
     """Somebody has built a gate under the giant while it slept. (0, 0, 0) is the road in the opening, the road comes from -z."""
@@ -1300,4 +1231,4 @@ def Far_Pine():
 for n in ("Far_House_a", "Far_House_b", "Far_House_c", "Far_Tower", "Far_Pine"):
     VIEWS[n] = [(200, 12)]
 
-MODELS = [Giant, Bus, Bus_Inside, *GUESTS, Follower_Sitting, Hero_Sitting, Tunnel_Mouth, Tunnel_Rib_a, Tunnel_Rib_b, Far_House_a, Far_House_b, Far_House_c, Far_Tower, Far_Pine]
+MODELS = [Giant, Bus, Bus_Inside, *GUESTS, Tunnel_Mouth, Tunnel_Rib_a, Tunnel_Rib_b, Far_House_a, Far_House_b, Far_House_c, Far_Tower, Far_Pine]

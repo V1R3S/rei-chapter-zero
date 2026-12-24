@@ -290,6 +290,8 @@ namespace Rei
         IEnumerator DriveOut(BusDoor door)
         {
             bool canSkip = Result.GamesFinished > 0;
+            skipHeld = 0f;
+            wantsSkip = holdsToSkip = false;
             Go(State.Bus);
             Hold(true);
             Hands(false);
@@ -301,11 +303,33 @@ namespace Rei
             giantsLight.IsHeld = false;
             giantsLight.IsBlind = true;
             giantsLight.LookOnlyAt(ending.LastPlace); // it has found somebody else
-            yield return ending.Play(() => canSkip && PressedAnything(), () => Show(places[0]));
+            yield return ending.Play(() => SkipsFilm(canSkip), () => Show(places[0]));
+            skipHeld = 0f;
             LastWasBest = Result.Save(Last);
             Go(State.End);
             yield return veil.Fade(0f, 0.5f);
         }
+
+        const float HoldToSkip = 0.9f; // seconds
+
+        float skipHeld;
+        bool wantsSkip, holdsToSkip;
+
+        /// <summary>0 to 1: how long a key has been held to skip the film of the drive out. The screens show it.</summary>
+        public float SkipHeld => Now == State.Bus ? Mathf.Clamp01(skipHeld / HoldToSkip) : 0f;
+
+        // Whoever has seen the film skips it with one key. The first time you must hold a key: nobody loses the ending by accident.
+        bool SkipsFilm(bool withOneKey)
+        {
+            if (wantsSkip) return true;
+            // A key that was already down when you ran into the bus does not count: the hold must begin during the film.
+            if (PressedAnything()) holdsToSkip = true;
+            if (!HoldsAnything()) holdsToSkip = false;
+            skipHeld = holdsToSkip ? skipHeld + Time.unscaledDeltaTime : 0f;
+            return wantsSkip = withOneKey && PressedAnything() || skipHeld >= HoldToSkip;
+        }
+
+        static bool HoldsAnything() => (Keyboard.current?.anyKey.isPressed ?? false) || (Mouse.current?.leftButton.isPressed ?? false) || (Gamepad.current?.buttonSouth.isPressed ?? false);
 
         static bool PressedAnything() => (Keyboard.current?.anyKey.wasPressedThisFrame ?? false)
             || (Mouse.current?.leftButton.wasPressedThisFrame ?? false) || (Gamepad.current?.buttonSouth.wasPressedThisFrame ?? false);
