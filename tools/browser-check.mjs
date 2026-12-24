@@ -37,9 +37,11 @@ try {
   const shot = async name => { mkdirSync(join(root, "builds/check"), { recursive: true }); writeFileSync(join(root, `builds/check/browser-${name}.png`), Buffer.from((await send("Page.captureScreenshot", { format: "png" })).data, "base64")); };
   const key = (type, code, letter) => send("Input.dispatchKeyEvent", { type, code, key: letter, windowsVirtualKeyCode: letter === " " ? 32 : letter.toUpperCase().charCodeAt(0) });
   const click = async () => { for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: 900, y: 500, button: "left", clickCount: 1 }); };
-  const speed = seconds => run(`new Promise(done => { const all = []; let last = performance.now(), first = last; const step = t => { all.push(t - last); last = t; if (t - first < ${seconds * 1000}) requestAnimationFrame(step); else { all.sort((a, b) => a - b); done({ perSecond: Math.round(all.length / ((t - first) / 1000)), middle: +all[all.length >> 1].toFixed(1), worst1in100: +all[Math.floor(all.length * 0.99)].toFixed(1), worst: +all[all.length - 1].toFixed(1) }); } }; requestAnimationFrame(step); })`);
+  // "work" is what one picture costs the processor, in milliseconds. It hardly changes when other programs are busy, "pictures" does.
+  const speed = async seconds => { await run("window.__work = [], 1"); const r = await speedOld(seconds); const w = await run("(() => { const a = window.__work.filter(x => x > 0.3).sort((p, q) => p - q); return { half: a[a.length >> 1], p95: a[Math.floor(a.length * 0.95)], n: a.length }; })()"); return { pictures: r, work: w }; };
+  const speedOld = seconds => run(`new Promise(done => { const all = []; let last = performance.now(), first = last; const step = t => { all.push(t - last); last = t; if (t - first < ${seconds * 1000}) requestAnimationFrame(step); else { all.sort((a, b) => a - b); done({ perSecond: Math.round(all.length / ((t - first) / 1000)), middle: +all[all.length >> 1].toFixed(1), worst1in100: +all[Math.floor(all.length * 0.99)].toFixed(1), worst: +all[all.length - 1].toFixed(1) }); } }; requestAnimationFrame(step); })`);
 
-  await send("Page.enable"); await send("Runtime.enable");
+  await send("Page.enable"); await send("Page.addScriptToEvaluateOnNewDocument", { source: "(() => { const raf = window.requestAnimationFrame.bind(window); window.__work = []; window.requestAnimationFrame = f => raf(t => { const a = performance.now(); f(t); window.__work.push(performance.now() - a); }); })()" }); await send("Runtime.enable");
   await send("Emulation.setDeviceMetricsOverride", { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
   const start = Date.now(); await send("Page.navigate", { url });
   let loaded = false;

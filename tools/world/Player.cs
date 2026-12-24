@@ -39,7 +39,7 @@ public static class Player
         Time.captureDeltaTime = Dt;
         var done = new TaskCompletionSource<bool>(); int last = -1;
         var stack = new Stack<IEnumerator>();
-        stack.Push(what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "switches" ? Switches() : what.StartsWith("whole") ? Whole(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "meet" ? Meet() : what == "feather" ? TakeFeather() : what.StartsWith("stand") ? Stand(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("camera") ? CameraWalk() : Shots());
+        stack.Push(what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "feel" ? Feel() : what == "switches" ? Switches() : what.StartsWith("whole") ? Whole(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "meet" ? Meet() : what == "feather" ? TakeFeather() : what.StartsWith("stand") ? Stand(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("camera") ? CameraWalk() : Shots());
         Action tick = () =>
         {
             if (InputState.currentUpdateType != InputUpdateType.Dynamic || Time.frameCount == last || done.Task.IsCompleted) return;
@@ -301,6 +301,15 @@ public static class Player
 
     // From the first street to the bus, through every gate, without a break
     // Places go off and on while the hero stands in the gate between them. The floor must carry all the time.
+    // What the lens of the real camera does while you run, throw yourself, land and are seen.
+    static IEnumerator Feel()
+    {
+        var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); var legs = UnityEngine.Object.FindAnyObjectByType<HeroMove>(); var light = UnityEngine.Object.FindAnyObjectByType<LightBrain>(); var eye = Camera.main;
+        IEnumerator Part(string name, float seconds, Func<bool> until = null) { float low = 999f, high = 0f, first = eye.fieldOfView; int n = Mathf.RoundToInt(seconds * fps), i = 0; for (; i < n && !(until?.Invoke() ?? false); i++) { yield return null; low = Mathf.Min(low, eye.fieldOfView); high = Mathf.Max(high, eye.fieldOfView); } log.AppendLine($"  {name}: lens {first:0.0} to {eye.fieldOfView:0.0}, between {low:0.0} and {high:0.0}, {i / (float)fps:0.00} s, {light.State}, on the ground {legs.IsGrounded}"); }
+        yield return Press(Key.Digit1); yield return Wait(1f); light.IsBlind = true; yield return Part("stands", 1f); stick = Vector2.up; yield return Part("runs", 1f); jump = true; yield return Wait(0.1f); jump = false; yield return Part("throws itself", 2f, () => legs.IsGrounded); yield return Part("has landed", 0.3f); yield return Part("runs again", 0.8f); stick = Vector2.zero;
+        light.IsBlind = false; float t = 0f; while (light.State != LightState.Seen && t < 40f) { light.LookOnlyAt(legs.transform.position); yield return null; t += Dt; } yield return Part("the light has it", 0.6f, () => flow.Now != GameFlow.State.Playing); yield return Part("afterwards", 2.5f);
+    }
+
     static IEnumerator Switches()
     {
         var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); var spots = new[] { (1, new Vector3(-12f, 45.55f, 112.4f)), (2, new Vector3(-15f, 33.6f, 202.4f)), (3, new Vector3(-20f, 20.1f, 321.7f)), (4, new Vector3(-2.5f, 0f, 418f)) };

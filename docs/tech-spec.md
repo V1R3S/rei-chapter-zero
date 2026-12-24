@@ -228,7 +228,7 @@ Only inside `#if DEBUG`. Never F5, F11, F12 or Ctrl, because the browser uses th
 
 Starting targets. Step 14 measures the real numbers.
 
-**Measured on 2026-12-24 with all models** on one strong computer (RTX 3080), with `node tools/browser-check.mjs` in the village: 280 pictures per second, and 105 with the processor made four times slower. The build has 27.9 MB and loads in 1.1 s from the same computer. With the cubes it was 14.5 MB and about as fast. A hidden browser window shows only 1 or 2 pictures per second: that is the browser saving power, not the game. An ordinary laptop is still not tested.
+**Measured on 2026-12-24 with all models** on one strong computer (RTX 3080), with `node tools/browser-check.mjs` in the village: 280 pictures per second (1.5 ms of processor work for each), and 94 to 99 in four runs with the processor made four times slower. The build has 27.9 MB and loads in 1.1 s from the same computer. With the cubes it was 14.5 MB and about as fast. A hidden browser window shows only 1 or 2 pictures per second: that is the browser saving power, not the game. An ordinary laptop is still not tested.
 
 **What helped most:** the browser gets one order for every thing it draws, and the village had 1669 of them for one picture. `Scripts/Editor/MergeSmallParts.cs` makes one mesh out of all parts that stand close together and have the same material: 396 orders. It works on the copy of the scene that is built or played, so in the Editor every plank stays a thing of its own. What a script moves, switches or paints stays separate. Raise the number in `BuildCallbackVersion` when you change that file.
 

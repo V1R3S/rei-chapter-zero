@@ -116,7 +116,7 @@ namespace Rei
             if (!show || !giantsLight || giantsLight.Mind == null) return;
             Gizmos.color = Color.yellow;
             Gizmos.DrawLine(giantsLight.Lamp, giantsLight.Mind.Aim);
-            foreach (float up in new[] { 0.15f, 0.5f, 0.95f })
+            foreach (float up in new[] { 0.15f }) // only the feet count
             {
                 Vector3 point = hero.transform.position + Vector3.up * up;
                 bool open = !Physics.Linecast(giantsLight.Lamp, point, LayerMask.GetMask("Cover"));
