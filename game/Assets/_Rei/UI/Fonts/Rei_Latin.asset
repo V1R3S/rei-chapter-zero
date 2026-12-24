@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Rei_Latin
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.TextCore.Text.FontAsset
   m_Version: 1.1.0
-  m_Material: {fileID: 3435684021029845891}
+  m_Material: {fileID: 298168783871643262}
   m_SourceFontFileGUID: 
   m_ShowObsoleteProperties: 0
   m_fontAssetCreationEditorSettings:
@@ -1964,7 +1964,7 @@ MonoBehaviour:
     m_GlyphIndex: 145
     m_Scale: 1
   m_AtlasTextures:
-  - {fileID: 8690248981299232933}
+  - {fileID: 4755192845830317392}
   m_AtlasTextureIndex: 0
   m_IsMultiAtlasTexturesEnabled: 1
   m_GetFontFeatures: 1
@@ -2738,7 +2738,7 @@ MonoBehaviour:
   m_BoldStyleSpacing: 7
   m_ItalicStyleSlant: 35
   m_TabMultiple: 10
---- !u!21 &3435684021029845891
+--- !u!21 &298168783871643262
 Material:
   serializedVersion: 8
   m_ObjectHideFlags: 0
@@ -2762,7 +2762,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _MainTex:
-        m_Texture: {fileID: 8690248981299232933}
+        m_Texture: {fileID: 4755192845830317392}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
@@ -2795,7 +2795,7 @@ Material:
     - _UnderlayColor: {r: 0, g: 0, b: 0, a: 0.5}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
---- !u!28 &8690248981299232933
+--- !u!28 &4755192845830317392
 Texture2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

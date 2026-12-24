@@ -26,6 +26,8 @@ namespace Rei
         public MoveSettings Settings => settings;
         public bool IsGrounded { get; private set; }
         public bool IsGliding { get; private set; }
+        /// <summary>It is in a column of warm air. That only carries the hero while it glides.</summary>
+        public bool IsInWarmAir => warmAir;
         /// <summary>In the air after a throw, until the hero lands or glides.</summary>
         public bool IsThrown { get; private set; }
         /// <summary>In the last leap of the game. Nobody steers it.</summary>

@@ -14,8 +14,8 @@
   - [ ] Cube test 3: what follows you. Built, waiting for five people (`docs/playtests/five-people.md`). Pass marks: 4 of 5 new players look back without being told, 3 of 5 start again by themselves
   - [ ] The whole game in cubes: title, village, high grass, gorge, cave, road, bus, ending, end screen, pause. Built on 2026-12-23, a virtual player finishes it. Waiting for Khaled to play it
 - [ ] **3. [Style lock](steps/3-style-lock.md):** art bible and key image are done, waiting for Khaled to approve them
-- [ ] **4. [Beauty corner](steps/4-beauty-corner.md):** the village is finished, except for the sound (step 13), which Khaled brings
-- [ ] **5. [Full game](steps/5-full-game.md):** all five places, the bus and the ending stand in their real look. Critics play them now
+- [ ] **4. [Beauty corner](steps/4-beauty-corner.md):** the village is finished, with its sounds. Waiting for Khaled: play it and listen to it
+- [ ] **5. [Full game](steps/5-full-game.md):** all five places, the bus and the ending stand in their real look and have their sounds. Waiting for Khaled and for players
 - [ ] **6. [Polish](steps/6-polish.md):** visual review passed
 - [ ] **7. [Submission](steps/7-submission.md):** every checklist item uploaded and tested
 

@@ -1,0 +1,1062 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79f0dfe04e7335941997c84b6e93ddc2, type: 3}
+  m_Name: SoundBank
+  m_EditorClassIdentifier: Rei::Rei.SoundBank
+  cues:
+  - name: step_stone
+    group: 2
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 1
+    waits: 0
+    seconds: 0.084989
+    clips:
+    - {fileID: 8300000, guid: 868521fd5d1346049b8d5b3339d5982b, type: 3}
+    - {fileID: 8300000, guid: 5cbd8492e6062494c9c2c47719a012fb, type: 3}
+    - {fileID: 8300000, guid: 5e3d6194bbbec944d8adae88da4c2946, type: 3}
+    - {fileID: 8300000, guid: 88a48fba9e0769e48b88b7887d7814be, type: 3}
+    - {fileID: 8300000, guid: 12afe095806874b4cad3172e04cf3bd1, type: 3}
+    gains:
+    - 0.056234132
+    - 0.061659496
+    - 0.05821032
+    - 0.066069335
+    - 0.060255956
+  - name: step_earth
+    group: 2
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 1
+    waits: 0
+    seconds: 0.124989
+    clips:
+    - {fileID: 8300000, guid: cb7d09208cb042d4d9412c6a418eafeb, type: 3}
+    - {fileID: 8300000, guid: 6cab6d6719785f24d850ea33839c0288, type: 3}
+    - {fileID: 8300000, guid: 337b9a780e60e4b42821890428b57810, type: 3}
+    - {fileID: 8300000, guid: 9b9703be9e38c9744a68fc95aba4a56c, type: 3}
+    - {fileID: 8300000, guid: 539e047f0704949469b75b455bf2567e, type: 3}
+    gains:
+    - 0.056234132
+    - 0.061659496
+    - 0.05821032
+    - 0.066069335
+    - 0.060255956
+  - name: step_wood
+    group: 2
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 1
+    waits: 0
+    seconds: 0.12
+    clips:
+    - {fileID: 8300000, guid: aaf1a067ec874d648b3606c7a209a6d5, type: 3}
+    - {fileID: 8300000, guid: 38754ff932289284babba2570b41c6e6, type: 3}
+    - {fileID: 8300000, guid: c46703fca692f4d439797438e7cb881b, type: 3}
+    - {fileID: 8300000, guid: b72aec2d08bab67419ae4d1eac9c4cca, type: 3}
+    - {fileID: 8300000, guid: 81247c9fc4e1bdc449ab491f9d5d3eb1, type: 3}
+    gains:
+    - 0.056234132
+    - 0.061659496
+    - 0.05821032
+    - 0.066069335
+    - 0.060255956
+  - name: jump
+    group: 2
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 1
+    waits: 0
+    seconds: 0.259977
+    clips:
+    - {fileID: 8300000, guid: 8f5c2870ff3af18468b7708cb4468714, type: 3}
+    - {fileID: 8300000, guid: edb55048c01516240b71ab17a499a827, type: 3}
+    - {fileID: 8300000, guid: bf9fafc0af6de3648bcd13f2bf695bd2, type: 3}
+    gains:
+    - 0.089125104
+    - 0.089125104
+    - 0.089125104
+  - name: land
+    group: 2
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 1
+    waits: 0
+    seconds: 0.32
+    clips:
+    - {fileID: 8300000, guid: 376e7f9788f1318499d44b3e61cd5c24, type: 3}
+    - {fileID: 8300000, guid: a877591091b603c488c2f1ee45c7e6d6, type: 3}
+    - {fileID: 8300000, guid: 05cef719d39385e44b8dfe06cddd31d7, type: 3}
+    gains:
+    - 0.12589255
+    - 0.12589255
+    - 0.12589255
+  - name: ears_open
+    group: 2
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 0.36
+    clips:
+    - {fileID: 8300000, guid: d7e02592f7d6ca34597f86f66f0cc7a5, type: 3}
+    gains:
+    - 0.11220185
+  - name: glide
+    group: 2
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 12
+    clips:
+    - {fileID: 8300000, guid: 676004a77a76cbf41b1052dbfbd6c7da, type: 3}
+    gains:
+    - 0.15848932
+  - name: warm_air
+    group: 2
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 4
+    clips:
+    - {fileID: 8300000, guid: 86364665e88346a42874b3059c45194a, type: 3}
+    gains:
+    - 0.12589255
+  - name: breath
+    group: 2
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 1
+    waits: 0
+    seconds: 0.581701
+    clips:
+    - {fileID: 8300000, guid: 9ff869bceff73af4d9144ef7531a5757, type: 3}
+    - {fileID: 8300000, guid: 6be8baada950a0245b757f44c7861d82, type: 3}
+    - {fileID: 8300000, guid: 76bdebae8cc7077499aa7f6fd394285b, type: 3}
+    - {fileID: 8300000, guid: c206b084ec260de43b0417b369d6c918, type: 3}
+    - {fileID: 8300000, guid: 006767f145e1eba409ea1c0d6aed0ec3, type: 3}
+    gains:
+    - 0.056234132
+    - 0.063095726
+    - 0.05956621
+    - 0.0668344
+    - 0.056234132
+  - name: thrown_back
+    group: 2
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 0.52
+    clips:
+    - {fileID: 8300000, guid: c05b50b8ee29a884695285e401c14fa4, type: 3}
+    gains:
+    - 0.11220185
+  - name: light_search
+    group: 3
+    loops: 1
+    inSpace: 1
+    far: 45
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 10
+    clips:
+    - {fileID: 8300000, guid: a277235a886b4f444b3cc12f33797290, type: 3}
+    gains:
+    - 0.31622776
+  - name: light_seen
+    group: 5
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 10
+    clips:
+    - {fileID: 8300000, guid: 3efabbef0d2ad3f4988eb4c31fd12c9e, type: 3}
+    gains:
+    - 0.5011872
+  - name: light_suspicious
+    group: 5
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 0.82
+    clips:
+    - {fileID: 8300000, guid: 043b8e67012c59341bf145c5c9ef56d4, type: 3}
+    gains:
+    - 0.14125374
+  - name: light_lost
+    group: 5
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 0.72
+    clips:
+    - {fileID: 8300000, guid: b0c340be93d350c4d99d796d299bcd02, type: 3}
+    gains:
+    - 0.14125374
+  - name: giant_turn
+    group: 3
+    loops: 0
+    inSpace: 1
+    far: 0
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 2.37
+    clips:
+    - {fileID: 8300000, guid: bfceb2e4a11f9f8469c95050d849b123, type: 3}
+    - {fileID: 8300000, guid: 18901a25f2d3e7f4ab303076f40f6de6, type: 3}
+    - {fileID: 8300000, guid: d709b5a4a9877c94d97fc77a6ceb1f79, type: 3}
+    gains:
+    - 0.19952624
+    - 0.19952624
+    - 0.19952624
+  - name: giant_sits
+    group: 3
+    loops: 0
+    inSpace: 1
+    far: 0
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 3.14
+    clips:
+    - {fileID: 8300000, guid: 053009e2539c4ec48884f692546d53c9, type: 3}
+    gains:
+    - 0.22387213
+  - name: follower_step
+    group: 4
+    loops: 0
+    inSpace: 1
+    far: 25
+    full: 3
+    varies: 0
+    waits: 0
+    seconds: 0.349977
+    clips:
+    - {fileID: 8300000, guid: 85c1922573092b0458af1f791257e27c, type: 3}
+    - {fileID: 8300000, guid: 4a5c5e474283d34409c0a45b39b3ff49, type: 3}
+    - {fileID: 8300000, guid: 5a825dbe88fb1964aad072633de69138, type: 3}
+    gains:
+    - 0.25118864
+    - 0.25118864
+    - 0.25118864
+  - name: follower_stands
+    group: 4
+    loops: 0
+    inSpace: 1
+    far: 25
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 0.193197
+    clips:
+    - {fileID: 8300000, guid: 77a3eaf91302aa045b11cad3ae2b6552, type: 3}
+    - {fileID: 8300000, guid: 8b6cc9c501ec3814dadc8846fbf443dc, type: 3}
+    - {fileID: 8300000, guid: 6838ccabfc729c04bbdda7c691b0f80f, type: 3}
+    gains:
+    - 0.15848932
+    - 0.15848932
+    - 0.15848932
+  - name: follower_near
+    group: 4
+    loops: 0
+    inSpace: 1
+    far: 6
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 3
+    clips:
+    - {fileID: 8300000, guid: fc8bdbc3d8e802044b91c93e8deb7e19, type: 3}
+    gains:
+    - 0.063095726
+  - name: caught
+    group: 5
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 0.699977
+    clips:
+    - {fileID: 8300000, guid: 86e7747a679b1e14ea62a55baeec91d2, type: 3}
+    gains:
+    - 0.31622776
+  - name: house_dies
+    group: 2
+    loops: 0
+    inSpace: 1
+    far: 80
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 0.9
+    clips:
+    - {fileID: 8300000, guid: 9d3c656e7135ed44fa1da449e222055c, type: 3}
+    gains:
+    - 0.15848932
+  - name: night_won
+    group: 2
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 6
+    clips:
+    - {fileID: 8300000, guid: 5bd1c144ba14c7643b964bbcee41faa2, type: 3}
+    gains:
+    - 0.17782794
+  - name: gate_falls
+    group: 2
+    loops: 0
+    inSpace: 1
+    far: 40
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 0.9
+    clips:
+    - {fileID: 8300000, guid: de586d6d3c5b22142a2fa61681a162b8, type: 3}
+    gains:
+    - 0.19952624
+  - name: gate_opens
+    group: 2
+    loops: 0
+    inSpace: 1
+    far: 40
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 1.2
+    clips:
+    - {fileID: 8300000, guid: 757a24fc836d4b541aa7cabaf2b58863, type: 3}
+    gains:
+    - 0.19952624
+  - name: feather
+    group: 2
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 1.6
+    clips:
+    - {fileID: 8300000, guid: 295f882a90fd3fe41828269b6d81a057, type: 3}
+    gains:
+    - 0.15848932
+  - name: village_air
+    group: 1
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 28
+    clips:
+    - {fileID: 8300000, guid: fa17e1a80435ade4785584217f787993, type: 3}
+    gains:
+    - 0.17782794
+  - name: grass_air
+    group: 1
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 24.55
+    clips:
+    - {fileID: 8300000, guid: 199bd53811b71bd4abde763bb8e3a319, type: 3}
+    gains:
+    - 0.19952624
+  - name: waterfall_far
+    group: 6
+    loops: 1
+    inSpace: 1
+    far: 45
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 10
+    clips:
+    - {fileID: 8300000, guid: 61746cfe039b8324e8c39f2e7309b3dd, type: 3}
+    gains:
+    - 0.15848932
+  - name: mill_inside
+    group: 6
+    loops: 1
+    inSpace: 1
+    far: 12
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 8.000023
+    clips:
+    - {fileID: 8300000, guid: 29da3c8152452874dbacd7fae3b99184, type: 3}
+    gains:
+    - 0.15848932
+  - name: village_shutter
+    group: 6
+    loops: 0
+    inSpace: 1
+    far: 20
+    full: 0
+    varies: 1
+    waits: 0
+    seconds: 0.26
+    clips:
+    - {fileID: 8300000, guid: 8c8fe4e9078d2a749a5d2d6c782a1c53, type: 3}
+    - {fileID: 8300000, guid: 812db4e2161c23f4eb0480db89b8842b, type: 3}
+    - {fileID: 8300000, guid: 9c31a0c46bf81bf4793d2a6679001483, type: 3}
+    gains:
+    - 0.063095726
+    - 0.063095726
+    - 0.07079458
+  - name: village_bell
+    group: 6
+    loops: 0
+    inSpace: 1
+    far: 40
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 2
+    clips:
+    - {fileID: 8300000, guid: 59e755f531be9dc4fbb21fe2fb8159d1, type: 3}
+    gains:
+    - 0.063095726
+  - name: village_washing
+    group: 6
+    loops: 0
+    inSpace: 1
+    far: 14
+    full: 0
+    varies: 1
+    waits: 0
+    seconds: 1.333333
+    clips:
+    - {fileID: 8300000, guid: 82b5fe152124d3647a73877f9c57de5e, type: 3}
+    - {fileID: 8300000, guid: 5840da317192a9341b1a399171d246ef, type: 3}
+    gains:
+    - 0.063095726
+    - 0.07079458
+  - name: mill_sail
+    group: 6
+    loops: 0
+    inSpace: 1
+    far: 30
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 1.935465
+    clips:
+    - {fileID: 8300000, guid: 3fb6e53a1b6ec494b873ac217cc59a52, type: 3}
+    gains:
+    - 0.12589255
+  - name: grass_run
+    group: 5
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 1
+    waits: 0
+    seconds: 0.34
+    clips:
+    - {fileID: 8300000, guid: db680f895bb0fa844bbd8e44f4c5994b, type: 3}
+    - {fileID: 8300000, guid: 6bcd15c0fe974f442babecc66429bba1, type: 3}
+    - {fileID: 8300000, guid: 3ea2a0cba76b50a4b877c7fe6f1a4955, type: 3}
+    - {fileID: 8300000, guid: c3a707616db2ce74f8ef48d423837acd, type: 3}
+    - {fileID: 8300000, guid: 90d174d484d9bb5469240697e087cd6a, type: 3}
+    - {fileID: 8300000, guid: aa7fce52d70602e4aba1f99f29a65c8e, type: 3}
+    - {fileID: 8300000, guid: 181c7bd86ec7ede4d98516bf95eff45d, type: 3}
+    - {fileID: 8300000, guid: ae55359a8b6034242b8471f1cd3d5463, type: 3}
+    gains:
+    - 0.066069335
+    - 0.07413103
+    - 0.066069335
+    - 0.069984205
+    - 0.07413103
+    - 0.066069335
+    - 0.069984205
+    - 0.07413103
+  - name: grass_other
+    group: 6
+    loops: 0
+    inSpace: 1
+    far: 15
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 0.62
+    clips:
+    - {fileID: 8300000, guid: dcbb59e58c927d4428ad9063fd9b236c, type: 3}
+    - {fileID: 8300000, guid: 1982fb3779662f74eb8ff32a8ad29677, type: 3}
+    - {fileID: 8300000, guid: b0ddd844d7528be40a840847ae4c298b, type: 3}
+    gains:
+    - 0.05011873
+    - 0.05011873
+    - 0.05011873
+  - name: swing
+    group: 6
+    loops: 0
+    inSpace: 1
+    far: 14
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 0.861111
+    clips:
+    - {fileID: 8300000, guid: 615eb97d6ecc83741864b8698f316673, type: 3}
+    - {fileID: 8300000, guid: bb80f6abe21d6d54082d7c94a30f7292, type: 3}
+    - {fileID: 8300000, guid: b083c2540ae54554ab6248bd8b01a908, type: 3}
+    gains:
+    - 0.063095726
+    - 0.07079458
+    - 0.0668344
+  - name: gorge_air
+    group: 1
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 25
+    clips:
+    - {fileID: 8300000, guid: 062a7b77ecbb7054e8eb4e5cae45ece9, type: 3}
+    gains:
+    - 0.25118864
+  - name: cloud_air
+    group: 1
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 6
+    clips:
+    - {fileID: 8300000, guid: 8441ca11c3f80734381a2cf5edd60b79, type: 3}
+    gains:
+    - 0.22387213
+  - name: gorge_flags
+    group: 6
+    loops: 1
+    inSpace: 1
+    far: 18
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 7.499977
+    clips:
+    - {fileID: 8300000, guid: b1baeccf814a25a479f3f30a89c200ca, type: 3}
+    gains:
+    - 0.15848932
+  - name: cave_air
+    group: 1
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 20
+    clips:
+    - {fileID: 8300000, guid: 447a69ad156a7fd4c8016c2c67dc2629, type: 3}
+    gains:
+    - 0.07079458
+  - name: cave_drop
+    group: 6
+    loops: 0
+    inSpace: 1
+    far: 25
+    full: 0
+    varies: 1
+    waits: 0
+    seconds: 1.777324
+    clips:
+    - {fileID: 8300000, guid: 0382a20ab4fd93546bcde59cf2ba8026, type: 3}
+    - {fileID: 8300000, guid: 6c9530d283e87334e86f81f0dfa1ca3d, type: 3}
+    - {fileID: 8300000, guid: c16776bed88a76543a499c5c2ae97ddf, type: 3}
+    - {fileID: 8300000, guid: 764d9d10acd5cec4eb59a5086756d247, type: 3}
+    - {fileID: 8300000, guid: 69a1010253ca5a0448b0a3306cadd1a3, type: 3}
+    gains:
+    - 0.063095726
+    - 0.063095726
+    - 0.07498942
+    - 0.0668344
+    - 0.07943282
+  - name: cave_mushroom
+    group: 6
+    loops: 1
+    inSpace: 1
+    far: 3
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 6
+    clips:
+    - {fileID: 8300000, guid: 46a4681c7909b43419bfcb42546e6c9e, type: 3}
+    gains:
+    - 0.15848932
+  - name: road_air
+    group: 1
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 25.3
+    clips:
+    - {fileID: 8300000, guid: 9a4bb0793f82e5d4885342aaa1b6678d, type: 3}
+    gains:
+    - 0.17782794
+  - name: wagon_roll
+    group: 5
+    loops: 1
+    inSpace: 1
+    far: 35
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 10
+    clips:
+    - {fileID: 8300000, guid: 8ddb12d0550c5da499bbd293bc9fb399, type: 3}
+    gains:
+    - 0.63095737
+  - name: lamp_flicker
+    group: 6
+    loops: 0
+    inSpace: 1
+    far: 15
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 0.378005
+    clips:
+    - {fileID: 8300000, guid: 28f308c452aabd440853ba96953c204f, type: 3}
+    - {fileID: 8300000, guid: b2edeb07ac6fdc946bbd53c2ad669876, type: 3}
+    - {fileID: 8300000, guid: 76eade06d858e274f93c01eb5f137f64, type: 3}
+    gains:
+    - 0.063095726
+    - 0.07079458
+    - 0.0668344
+  - name: phone_hangs
+    group: 6
+    loops: 0
+    inSpace: 1
+    far: 10
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 0.263107
+    clips:
+    - {fileID: 8300000, guid: 09c17ca77de9742439f91bb2cb024aec, type: 3}
+    - {fileID: 8300000, guid: 8e0aee5c095f2da45b197c006367176b, type: 3}
+    - {fileID: 8300000, guid: 7df48d97e477a0841b8f1b38eb376d0f, type: 3}
+    gains:
+    - 0.063095726
+    - 0.07079458
+    - 0.07498942
+  - name: bus_honk
+    group: 7
+    loops: 0
+    inSpace: 1
+    far: 120
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 0.9
+    clips:
+    - {fileID: 8300000, guid: bcfc7aa28d1ca6f469162a69f086f59b, type: 3}
+    gains:
+    - 0.19952624
+  - name: bus_engine
+    group: 7
+    loops: 1
+    inSpace: 1
+    far: 25
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 12
+    clips:
+    - {fileID: 8300000, guid: 7b94edc237e5c2d439c152abfc8a231d, type: 3}
+    gains:
+    - 0.25118864
+  - name: bus_leave
+    group: 7
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 9.114603
+    clips:
+    - {fileID: 8300000, guid: 3e6f15ab47b894e4294e7d0b8d314ad4, type: 3}
+    gains:
+    - 0.4466836
+  - name: bus_drive
+    group: 7
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 8
+    clips:
+    - {fileID: 8300000, guid: d738601cef6cf454a9619a835fa68fb2, type: 3}
+    gains:
+    - 0.4466836
+  - name: tunnel
+    group: 7
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 8
+    clips:
+    - {fileID: 8300000, guid: 93e2337877fe74e4184d870e1fd090be, type: 3}
+    gains:
+    - 0.4466836
+  - name: bus_door
+    group: 7
+    loops: 0
+    inSpace: 1
+    far: 20
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 1.1
+    clips:
+    - {fileID: 8300000, guid: cb52f67b8d8e253468e09cfbc25cb81f, type: 3}
+    gains:
+    - 0.19952624
+  - name: guest_sits
+    group: 7
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 1.3
+    clips:
+    - {fileID: 8300000, guid: b27b71d794e86684e9d843f5cb07f856, type: 3}
+    gains:
+    - 0.11220185
+  - name: window_rattle
+    group: 7
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 0.54
+    clips:
+    - {fileID: 8300000, guid: 48aefe0fb98ead64a8b7d9aec6aa3669, type: 3}
+    - {fileID: 8300000, guid: adcf4a2fd9c13b14fbae8a3d86a9b429, type: 3}
+    gains:
+    - 0.063095726
+    - 0.063095726
+  - name: button_over
+    group: 8
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 0.06
+    clips:
+    - {fileID: 8300000, guid: e03121cb7aa264247ab243a6415d6ba0, type: 3}
+    gains:
+    - 0.05011873
+  - name: button_press
+    group: 8
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 0
+    seconds: 0.029002
+    clips:
+    - {fileID: 8300000, guid: dd9e6b416eb04dd49b50022dd2ef2006, type: 3}
+    gains:
+    - 0.07943282
+  - name: box_village
+    group: 0
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 48
+    clips:
+    - {fileID: 8300000, guid: 2711da1f7d42cbc44ad96ea5678577b2, type: 3}
+    gains:
+    - 0.18197007
+  - name: box_grass
+    group: 0
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 48
+    clips:
+    - {fileID: 8300000, guid: 9ff638691a1609a4c8983bd440bc74a1, type: 3}
+    gains:
+    - 0.18197007
+  - name: box_gorge
+    group: 0
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 48
+    clips:
+    - {fileID: 8300000, guid: 946fe64aa05200d43911e05d1e269b88, type: 3}
+    gains:
+    - 0.31260794
+  - name: box_road
+    group: 0
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 48
+    clips:
+    - {fileID: 8300000, guid: d0bbde1211e11e64cb4227f3e7479d0f, type: 3}
+    gains:
+    - 0.25118864
+  - name: drone
+    group: 0
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 48
+    clips:
+    - {fileID: 8300000, guid: 152da256a137a5a4ba9fb871053f8965, type: 3}
+    gains:
+    - 0.07079458
+  - name: strings
+    group: 0
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 48
+    clips:
+    - {fileID: 8300000, guid: 90d2d665d00a48a42ba4ea050805bfb2, type: 3}
+    gains:
+    - 0.11220185
+  - name: hum
+    group: 0
+    loops: 1
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 48
+    clips:
+    - {fileID: 8300000, guid: eca06ac1ae86466409aef90f2b94252b, type: 3}
+    gains:
+    - 0.12589255
+  - name: drive_out
+    group: 0
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 24
+    clips:
+    - {fileID: 8300000, guid: fe8320f419bd26b4190d718e9c9d4f80, type: 3}
+    gains:
+    - 0.39810717
+  - name: light_saved-1
+    group: 0
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 3.7
+    clips:
+    - {fileID: 8300000, guid: c78cde3d71ea7b1439ef68f865cd6a77, type: 3}
+    gains:
+    - 0.14125374
+  - name: light_saved-2
+    group: 0
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 3.7
+    clips:
+    - {fileID: 8300000, guid: 4edc4f666783e4d40bfc8336b75555bc, type: 3}
+    gains:
+    - 0.14125374
+  - name: light_saved-3
+    group: 0
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 3.7
+    clips:
+    - {fileID: 8300000, guid: 232eaef88ccb2b648961a56c513dc74f, type: 3}
+    gains:
+    - 0.14125374
+  - name: light_saved-4
+    group: 0
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 3.7
+    clips:
+    - {fileID: 8300000, guid: d58566993107dc24ab166fa73c6240ac, type: 3}
+    gains:
+    - 0.14125374
+  - name: light_saved-5
+    group: 0
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 3.7
+    clips:
+    - {fileID: 8300000, guid: 207748746b81e1945899e9ebdcacc62b, type: 3}
+    gains:
+    - 0.14125374
+  - name: light_saved-6
+    group: 0
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 3.7
+    clips:
+    - {fileID: 8300000, guid: b31e4c2e1267b3a44b8e0309563fb1f8, type: 3}
+    gains:
+    - 0.14125374
+  - name: light_saved-7
+    group: 0
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 3.7
+    clips:
+    - {fileID: 8300000, guid: d0f2d21b839a1f8418fd26c22497e386, type: 3}
+    gains:
+    - 0.14125374
+  - name: light_saved-8
+    group: 0
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 3.7
+    clips:
+    - {fileID: 8300000, guid: f07f4545b020ab64aa04d999be3b670e, type: 3}
+    gains:
+    - 0.14125374
+  - name: box_wrong
+    group: 0
+    loops: 0
+    inSpace: 0
+    far: 0
+    full: 0
+    varies: 0
+    waits: 1
+    seconds: 9.5
+    clips:
+    - {fileID: 8300000, guid: 6a95a4602cb109f4cb25617f074d9dc6, type: 3}
+    gains:
+    - 0.19054608

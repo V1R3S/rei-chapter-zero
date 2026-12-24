@@ -16,7 +16,7 @@ namespace Rei
             move = { "Move", "تحرّك", "移动" }, jump = { "Jump", "اقفز", "跳跃" }, look = { "Look around", "انظر حولك", "环顾四周" }, glide = { "Hold to glide", "اضغط مطولًا لتحلّق", "按住滑翔" }, behind = { "Look behind you", "انظر خلفك", "看看身后" },
             space = { "Space", "المسافة", "空格" }, mouse = { "Mouse", "الفأرة", "鼠标" },
             paused = { "Paused", "توقف مؤقت", "已暂停" }, goOn = { "Continue", "متابعة", "继续" }, startAgain = { "Start again", "ابدأ من جديد", "重新开始" }, sure = { "Sure? Press again", "متأكد؟ اضغط مرة أخرى", "确定吗？再按一次" }, pause = { "Pause", "إيقاف مؤقت", "暂停" },
-            sound = { "Sound", "الصوت", "声音" }, mouseSpeed = { "Mouse speed", "سرعة الفأرة", "鼠标速度" },
+            sound = { "Sound", "الصوت", "声音" }, music = { "Music", "الموسيقى", "音乐" }, mouseSpeed = { "Mouse speed", "سرعة الفأرة", "鼠标速度" },
             nightWon = { "The night won", "انتصر الليل", "黑夜赢了" },
             everyWindowDark = { "Every window is dark", "كل النوافذ مظلمة", "所有的窗户都黑了" },
             everyoneThere = { "Everyone is on the bus", "الجميع في الحافلة", "大家都上车了" }, emptySeat = { "An empty seat never stays empty", "المقعد الفارغ لا يبقى فارغًا", "空座位不会一直空着" }, mostDark = { "Most of the windows are dark", "معظم النوافذ مظلمة", "大多数窗户都黑了" },
@@ -67,6 +67,7 @@ namespace Rei
         public static string Sure => In(sure);
         public static string Pause => In(pause);
         public static string Sound => In(sound);
+        public static string Music => In(music);
         public static string MouseSpeed => In(mouseSpeed);
         public static string NightWon => In(nightWon);
         public static string EveryWindowDark => In(everyWindowDark);

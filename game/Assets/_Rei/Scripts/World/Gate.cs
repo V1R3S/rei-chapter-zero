@@ -38,8 +38,8 @@ namespace Rei
         /// <summary>Where the way in is.</summary>
         public Vector3 Entry => transform.TransformPoint(entryClosed);
 
-        /// <summary>A door has fallen shut behind the hero.</summary>
-        public static event System.Action Fell;
+        /// <summary>A door has fallen shut behind the hero, or one begins to open. With the place of the door.</summary>
+        public static event System.Action<Vector3> Fell, Opens;
 
         Vector3 entryClosed, exitClosed;
         bool isPassed;
@@ -85,8 +85,12 @@ namespace Rei
         void Update()
         {
             if (creeps <= 0f || isPassed || height >= lift || Time.deltaTime <= 0f) return;
-            isAwake |= Vector3.Distance(hero.transform.position, Entry) < wakes;
-            if (!isAwake) return;
+            if (!isAwake)
+            {
+                if (Vector3.Distance(hero.transform.position, Entry) >= wakes) return;
+                isAwake = true;
+                Opens?.Invoke(Entry);
+            }
             height = Mathf.MoveTowards(height, lift, (height < Slit ? creeps : Fast) * Time.deltaTime);
             float shiver = height < Slit ? Mathf.Sin(Time.time * 47f) * Shiver : 0f;
             entry.localPosition = entryClosed + new Vector3(shiver, height, 0f);
@@ -106,10 +110,11 @@ namespace Rei
         IEnumerator Pass()
         {
             yield return Move(entry, entryClosed, closeTime, true);
-            Fell?.Invoke();
+            Fell?.Invoke(Entry);
             Shine();
             yield return new WaitForSeconds(darkTime);
             flow.Enter(next);
+            Opens?.Invoke(transform.TransformPoint(exitClosed));
             yield return Move(exit, exitClosed + Vector3.up * lift, openTime, false);
         }
 

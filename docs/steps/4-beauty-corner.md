@@ -145,6 +145,8 @@ The world moves too: sails, washing, clouds, smoke, water, grass, the head and t
 
 ## Step 13. Sound and music
 
+**Done on 2026-12-24, but nobody has listened to it yet.** All 122 sounds and the music are in the game. Khaled chose the recordings, all of them CC0 (`audio/licenses.csv`). Claude cut and mixed them with scripts (`audio/production/`) and wrote the music. Everything was checked by measuring, not by ear. The tables below are what we asked for. How it is built: `docs/tech-spec.md`, "Sound".
+
 Silence feels broken. The first corner already needs sound.
 
 **The sound of the whole game.** A toy village at night, heard from close by: wood, cloth, stone, wool, breath. Small, soft and dry. Only the danger is deep. The quiet between the sounds is what makes it scary.
@@ -153,98 +155,98 @@ Silence feels broken. The first corner already needs sound.
 - **No:** arcade beeps, cartoon boings, film trailer booms, screams, monster growls, jump scares, shiny magic sparkle.
 - **Three families you can tell apart with closed eyes.** The light is a clear tone, like glass. The follower is dull and dry, never a tone. Home (bus, feather, saved lights) is warm and a little out of tune.
 - **Who may be loud:** first the danger, then what you do, then the place, then the music.
-- **State:** P = a placeholder made by `tools/make-sounds.mjs` is in the game. – = missing.
+- **State:** in = the finished sound is in the game.
 - **Need:** 1 = you cannot play fairly without it. 2 = the place feels dead without it. 3 = nice to have.
 
 **You**
 
 | File | When | What exactly, and how it feels | Must not sound like | Length | Need | State |
 |---|---|---|---|---|---|---|
-| `step_stone-1` to `-4` | Each step on stone and road | Bare soft paw on stone. Light and dry, nearly nothing. Fingertips on a table | Shoes, boots | 0.1 s | 2 | – |
-| `step_earth-1` to `-4` | Each step on soil and in the grass | The same paw, softer and duller, with a few crumbs of earth. Fingers on cloth | Snow, gravel | 0.1 s | 2 | – |
-| `step_wood-1` to `-4` | Each step on planks, roofs, wagons | The same paw, small and hollow | A drum | 0.1 s | 3 | – |
-| `jump` | You throw yourself | A quick pull of cloth and a tiny breath out. Brave, a little clumsy | A cartoon spring, a voice with words | 0.25 s | 2 | – |
-| `land` | You come down on your belly | A small cushion falls on a wooden floor. Soft, with a little weight | A heavy body, pain | 0.3 s | 2 | – |
-| `ears_open` | You start to glide | Two pieces of cloth snap open, like a small umbrella | A parachute, a bird | 0.25 s | 2 | – |
-| `glide` | While you glide | Air along soft ears. Louder and higher the faster you fly. Free and calm | A storm, an aircraft | 6 s loop | 2 | – |
-| `warm_air` | Inside a column of warm air | A low, round, warm breath from below that carries you | Fire, a machine | 4 s loop | 2 | – |
-| `breath` | In the cave, faster when the follower is near | Your own small breath through the nose, very close. Scared, but trying to be quiet | Panting, crying, a grown-up | 4 s loop | 2 | – |
-| `thrown_back` | You are put back after a catch or a fall | A cloth whoosh played backwards that ends in a soft stop | A sci-fi rewind, tape noise | 0.4 s | 2 | – |
+| `step_stone-1` to `-4` | Each step on stone and road | Bare soft paw on stone. Light and dry, nearly nothing. Fingertips on a table | Shoes, boots | 0.1 s | 2 | in |
+| `step_earth-1` to `-4` | Each step on soil and in the grass | The same paw, softer and duller, with a few crumbs of earth. Fingers on cloth | Snow, gravel | 0.1 s | 2 | in |
+| `step_wood-1` to `-4` | Each step on planks, roofs, wagons | The same paw, small and hollow | A drum | 0.1 s | 3 | in |
+| `jump` | You throw yourself | A quick pull of cloth and a tiny breath out. Brave, a little clumsy | A cartoon spring, a voice with words | 0.25 s | 2 | in |
+| `land` | You come down on your belly | A small cushion falls on a wooden floor. Soft, with a little weight | A heavy body, pain | 0.3 s | 2 | in |
+| `ears_open` | You start to glide | Two pieces of cloth snap open, like a small umbrella | A parachute, a bird | 0.25 s | 2 | in |
+| `glide` | While you glide | Air along soft ears. Louder and higher the faster you fly. Free and calm | A storm, an aircraft | 6 s loop | 2 | in |
+| `warm_air` | Inside a column of warm air | A low, round, warm breath from below that carries you | Fire, a machine | 4 s loop | 2 | in |
+| `breath` | In the cave, faster when the follower is near | Your own small breath through the nose, very close. Scared, but trying to be quiet | Panting, crying, a grown-up | 4 s loop | 2 | in |
+| `thrown_back` | You are put back after a catch or a fall | A cloth whoosh played backwards that ends in a soft stop | A sci-fi rewind, tape noise | 0.4 s | 2 | in |
 
 **The giant and its light**
 
 | File | When | What exactly, and how it feels | Must not sound like | Length | Need | State |
 |---|---|---|---|---|---|---|
-| `light_search` | Always, louder and to the side where the light is | A low, steady glass hum, two tones that rub on each other. Calm, cold, patient | An electric buzz, a UFO | 4 s loop | 1 | P |
-| `light_suspicious` | It noticed something | Two small glass notes going up, like a question. You hold your breath | A phone, an alarm | 0.8 s | 1 | P |
-| `light_seen` | It sees you, higher until it catches you | One clear tight tone, like a wet finger on a glass, rising. Stops at once when you hide | A siren, a scream | 2 s loop | 1 | P |
-| `light_lost` | It lost you | The same tone sinks and lets go. Relief, but not safety | A sad game-over tune | 1 s | 1 | P |
-| `giant_turn` | The head turns far | An old heavy wooden door, very slow and far above you | A robot, metal gears, a roar | 1.5–3 s, three versions | 2 | – |
-| `giant_sits` | The door opens and the giant is in a new place | One deep, long groan of wood and stone, more felt than heard | An explosion, a voice | 3 s | 3 | – |
+| `light_search` | Always, louder and to the side where the light is | A low, steady glass hum, two tones that rub on each other. Calm, cold, patient | An electric buzz, a UFO | 4 s loop | 1 | in |
+| `light_suspicious` | It noticed something | Two small glass notes going up, like a question. You hold your breath | A phone, an alarm | 0.8 s | 1 | in |
+| `light_seen` | It sees you, higher until it catches you | One clear tight tone, like a wet finger on a glass, rising. Stops at once when you hide | A siren, a scream | 2 s loop | 1 | in |
+| `light_lost` | It lost you | The same tone sinks and lets go. Relief, but not safety | A sad game-over tune | 1 s | 1 | in |
+| `giant_turn` | The head turns far | An old heavy wooden door, very slow and far above you | A robot, metal gears, a roar | 1.5–3 s, three versions | 2 | in |
+| `giant_sits` | The door opens and the giant is in a new place | One deep, long groan of wood and stone, more felt than heard | An explosion, a voice | 3 s | 3 | in |
 
 **What follows you**
 
 | File | When | What exactly, and how it feels | Must not sound like | Length | Need | State |
 |---|---|---|---|---|---|---|
-| `follower_step-1` to `-4` | Each of its steps, louder the nearer it is | One dull, dry, heavy tap, as if something hollow is put down carefully. Slow and even. It has time | Boots, a horse, a zombie dragging a foot | 0.4 s | 1 | P (one version) |
-| `follower_stands` | You look at it and it stops | A very short creak that breaks off. After that total silence: it stands, it is not gone | A gasp, a jump scare | 0.5 s | 1 | P |
-| `follower_near` | Closer than about 4 m | A nearly silent rustle of dry cloth right behind your ear | Whispered words, breathing | 3 s loop | 3 | – |
+| `follower_step-1` to `-4` | Each of its steps, louder the nearer it is | One dull, dry, heavy tap, as if something hollow is put down carefully. Slow and even. It has time | Boots, a horse, a zombie dragging a foot | 0.4 s | 1 | in |
+| `follower_stands` | You look at it and it stops | A very short creak that breaks off. After that total silence: it stands, it is not gone | A gasp, a jump scare | 0.5 s | 1 | in |
+| `follower_near` | Closer than about 4 m | A nearly silent rustle of dry cloth right behind your ear | Whispered words, breathing | 3 s loop | 3 | in |
 
 **What happens**
 
 | File | When | What exactly, and how it feels | Must not sound like | Length | Need | State |
 |---|---|---|---|---|---|---|
-| `caught` | The light or the follower has you | One deep, soft hit and a wooden shutter that falls shut. Sudden, over at once | A trailer boom, an electric shock | 0.7 s | 1 | P |
-| `house_dies` | One of the eight lights goes out | A small glass sound that falls, like a lamp somebody turns off far away. Sad | Broken glass, a crash | 0.9 s | 1 | P |
-| `night_won` | The last light is gone | Everything stops, then one low, tired note of an old bell | A losing jingle | 2 s | 2 | – |
-| `gate_falls` | The door behind you falls shut | A thick wooden door drops, dust runs down. No way back, but safe | A prison, metal | 0.9 s | 2 | P |
-| `gate_opens` | The door in front of you goes up | Wood slides on stone, a rope pulls. Slow, then air from outside comes in | A machine | 0.6 s | 2 | – |
-| `feather` | You take the golden feather | Four soft notes going up, on a small music box or kalimba. The warmest moment before the bus | A coin, magic sparkle | 1.6 s | 2 | P |
+| `caught` | The light or the follower has you | One deep, soft hit and a wooden shutter that falls shut. Sudden, over at once | A trailer boom, an electric shock | 0.7 s | 1 | in |
+| `house_dies` | One of the eight lights goes out | A small glass sound that falls, like a lamp somebody turns off far away. Sad | Broken glass, a crash | 0.9 s | 1 | in |
+| `night_won` | The last light is gone | Everything stops, then one low, tired note of an old bell | A losing jingle | 2 s | 2 | in |
+| `gate_falls` | The door behind you falls shut | A thick wooden door drops, dust runs down. No way back, but safe | A prison, metal | 0.9 s | 2 | in |
+| `gate_opens` | The door in front of you goes up | Wood slides on stone, a rope pulls. Slow, then air from outside comes in | A machine | 0.6 s | 2 | in |
+| `feather` | You take the golden feather | Four soft notes going up, on a small music box or kalimba. The warmest moment before the bus | A coin, magic sparkle | 1.6 s | 2 | in |
 
 **The five places.** Loops lie quietly under everything. The single sounds come at random, 8 to 25 seconds apart, so nobody hears a pattern.
 
 | File | Where | What exactly, and how it feels | Must not sound like | Length | Need | State |
 |---|---|---|---|---|---|---|
-| `village_air` | Village | Thin mountain wind around roof corners, very high up. Empty, not stormy | A blizzard, city noise, crickets | 60 s loop | 2 | – |
-| `village_shutter-1` to `-3` | Village | One loose wooden shutter knocks once or twice. Somebody left in a hurry | A knock on a door | 0.5 s | 2 | – |
-| `village_bell` | Village, at the tower | One old bell. The ring stops too early, as if a hand holds it | A church on Sunday | 2 s | 2 | – |
-| `village_washing` | Village | Cloth on a line moves in the wind | A flag in a storm | 1 s | 3 | – |
-| `waterfall_far` | Village ravine, gorge | Water that falls and never hits the ground. Only air and mist | A river, a splash | 10 s loop | 3 | – |
-| `grass_air` | High grass | Wide dry grass that moves like slow water | Rain, leaves | 60 s loop | 2 | – |
-| `grass_run-1` to `-4` | You run in the grass | Dry stems along your fur, clearly louder than standing still: the player learns to stand still | Paper, plastic | 0.3 s | 1 | – |
-| `grass_other-1` to `-3` | While you stand still | The same rustle a few metres away. It was not you | An animal, a growl | 0.6 s | 2 | – |
-| `swing` | The tree with the swing | Two slow rope creaks, to and fro | A playground, children | 2 s loop | 3 | – |
-| `mill_sails` | Around the mill | A huge slow wooden turn and cloth through air, once for each sail, so you can time your run | A helicopter, a modern wind turbine | One turn, loop | 2 | – |
-| `mill_inside` | In the mill | Big wooden wheels, slow and dull, with grain dust | A factory, a clock | 8 s loop | 3 | – |
-| `gorge_air` | Gorge | Very wide, soft wind with a lot of room. Beautiful and lonely, no danger from behind | A storm, a desert | 60 s loop | 2 | – |
-| `gorge_flags` | Gorge, at the flags | Long heavy cloth, slow waves | A sports event | 6 s loop | 3 | – |
-| `cloud_in` | You fly into a cloud | Everything gets muffled for a moment, like a head under a blanket | Water, a splash | 0.6 s | 3 | – |
-| `cave_air` | Cave | Nearly nothing: a low, close room tone. You begin to listen | A horror drone, a howl | 60 s loop | 2 | – |
-| `cave_drop-1` to `-5` | Cave | Single drops into a shallow puddle, each with a long echo | A tap in a kitchen | 1.5 s | 2 | – |
-| `cave_mushroom` | Close to big mushrooms | A tiny warm glassy hum | The light of the giant: it must never be mixed up | 6 s loop | 3 | – |
-| `road_air` | Road | Cold open air and a high singing of wires | A highway, traffic | 60 s loop | 2 | – |
-| `wagon_roll` | At each wagon | Rusty wheels on rails, slow, with a knock at each joint. You hear from which side it comes | A fast train | 4 s loop | 1 | – |
-| `lamp_flicker` | The one street lamp that still flickers | Small dry electric ticks | Sparks, an explosion | 1 s | 3 | – |
-| `phone_hangs` | The telephone box | The receiver knocks on glass, very softly. No voice in it | A ringing phone | 1.5 s loop | 3 | – |
+| `village_air` | Village | Thin mountain wind around roof corners, very high up. Empty, not stormy | A blizzard, city noise, crickets | 60 s loop | 2 | in |
+| `village_shutter-1` to `-3` | Village | One loose wooden shutter knocks once or twice. Somebody left in a hurry | A knock on a door | 0.5 s | 2 | in |
+| `village_bell` | Village, at the tower | One old bell. The ring stops too early, as if a hand holds it | A church on Sunday | 2 s | 2 | in |
+| `village_washing` | Village | Cloth on a line moves in the wind | A flag in a storm | 1 s | 3 | in |
+| `waterfall_far` | Village ravine, gorge | Water that falls and never hits the ground. Only air and mist | A river, a splash | 10 s loop | 3 | in |
+| `grass_air` | High grass | Wide dry grass that moves like slow water | Rain, leaves | 60 s loop | 2 | in |
+| `grass_run-1` to `-4` | You run in the grass | Dry stems along your fur, clearly louder than standing still: the player learns to stand still | Paper, plastic | 0.3 s | 1 | in |
+| `grass_other-1` to `-3` | While you stand still | The same rustle a few metres away. It was not you | An animal, a growl | 0.6 s | 2 | in |
+| `swing` | The tree with the swing | Two slow rope creaks, to and fro | A playground, children | 2 s loop | 3 | in |
+| `mill_sails` | Around the mill | A huge slow wooden turn and cloth through air, once for each sail, so you can time your run | A helicopter, a modern wind turbine | One turn, loop | 2 | in |
+| `mill_inside` | In the mill | Big wooden wheels, slow and dull, with grain dust | A factory, a clock | 8 s loop | 3 | in |
+| `gorge_air` | Gorge | Very wide, soft wind with a lot of room. Beautiful and lonely, no danger from behind | A storm, a desert | 60 s loop | 2 | in |
+| `gorge_flags` | Gorge, at the flags | Long heavy cloth, slow waves | A sports event | 6 s loop | 3 | in |
+| `cloud_air` | While you are in a cloud | Everything gets muffled, like a head under a blanket | Water, a splash | 6 s loop | 3 | in |
+| `cave_air` | Cave | Nearly nothing: a low, close room tone. You begin to listen | A horror drone, a howl | 60 s loop | 2 | in |
+| `cave_drop-1` to `-5` | Cave | Single drops into a shallow puddle, each with a long echo | A tap in a kitchen | 1.5 s | 2 | in |
+| `cave_mushroom` | Close to big mushrooms | A tiny warm glassy hum | The light of the giant: it must never be mixed up | 6 s loop | 3 | in |
+| `road_air` | Road | Cold open air and a high singing of wires | A highway, traffic | 60 s loop | 2 | in |
+| `wagon_roll` | At each wagon | Rusty wheels on rails, slow, with a knock at each joint. You hear from which side it comes | A fast train | 4 s loop | 1 | in |
+| `lamp_flicker` | The one street lamp that still flickers | Small dry electric ticks | Sparks, an explosion | 1 s | 3 | in |
+| `phone_hangs` | The telephone box | The receiver knocks on glass, very softly. No voice in it | A ringing phone | 1.5 s loop | 3 | in |
 
 **The bus and the ending**
 
 | File | When | What exactly, and how it feels | Must not sound like | Length | Need | State |
 |---|---|---|---|---|---|---|
-| `bus_honk` | In the first seconds, far below | Two short honks of a small old bus. Friendly, a little out of tune: come home | A truck, an angry driver | 0.9 s | 2 | P |
-| `bus_engine` | Louder as you come near, and in the drive | An old round motor that purrs and waits. The safest sound of the game | A sports car, a tractor | 2 s loop | 2 | P |
-| `bus_door` | You are in | Air goes out, the door folds shut. All danger is suddenly outside and dull | A lift, a prison door | 1.1 s | 2 | P |
-| `bus_drive` | The drive out | Inside the bus: soft shaking, loose windows, seats | A rally | 10 s loop | 3 | – |
-| `tunnel` | Under the giant | The same bus, but close and hollow. The outside is cut off | A train | 8 s loop | 3 | – |
-| `guest_sits` | Something sits down in the dark | A seat gives way under a weight, very slowly. Quiet. The player should doubt it | A jump scare | 1.3 s | 2 | P |
-| `light_saved-1` to `-8` | The result, one for each saved light | One warm note each, going up, on the instrument of the feather. All eight make the whole melody | A score counter | 0.6 s each | 2 | – |
+| `bus_honk` | In the first seconds, far below | Two short honks of a small old bus. Friendly, a little out of tune: come home | A truck, an angry driver | 0.9 s | 2 | in |
+| `bus_engine` | Louder as you come near, and in the drive | An old round motor that purrs and waits. The safest sound of the game | A sports car, a tractor | 2 s loop | 2 | in |
+| `bus_door` | You are in | Air goes out, the door folds shut. All danger is suddenly outside and dull | A lift, a prison door | 1.1 s | 2 | in |
+| `bus_drive` | The drive out | Inside the bus: soft shaking, loose windows, seats | A rally | 10 s loop | 3 | in |
+| `tunnel` | Under the giant | The same bus, but close and hollow. The outside is cut off | A train | 8 s loop | 3 | in |
+| `guest_sits` | Something sits down in the dark | A seat gives way under a weight, very slowly. Quiet. The player should doubt it | A jump scare | 1.3 s | 2 | in |
+| `light_saved-1` to `-8` | The result, one for each saved light | One warm note each, going up, on the instrument of the feather. All eight make the whole melody | A score counter | 0.6 s each | 2 | in |
 
 **Menus**
 
 | File | When | What exactly, and how it feels | Must not sound like | Length | Need | State |
 |---|---|---|---|---|---|---|
-| `button_over` | The mouse or the keys reach a button | A fingertip on wood, nearly silent | A beep | 0.03 s | 3 | – |
-| `button_press` | A button is pressed | One dry wooden tick | A plastic click, a coin | 0.05 s | 2 | – |
+| `button_over` | The mouse or the keys reach a button | A fingertip on wood, nearly silent | A beep | 0.03 s | 3 | in |
+| `button_press` | A button is pressed | One dry wooden tick | A plastic click, a coin | 0.05 s | 2 | in |
 
 **For every file**
 
@@ -270,43 +272,15 @@ Silence feels broken. The first corner already needs sound.
 | Road | 1 to 4 | Everything comes back at once: the humming (3), then a slow heartbeat of low strings (4) that pushes you to the bus |
 | Drive out | 1 to 4, then 1 | The melody is whole for the first time, warm and nearly happy. When the wrong passenger sits down, only the music box is left, one note too low |
 
-- **Ask a person first.** On the jam’s itch.io page several people offer free music. Someone who writes four layers for us is better than any library.
-- **If nobody answers:** one creepy music box or lullaby track with a CC0 or CC BY license, off in the cave.
+- **Today** it is a first score by Claude: one phrase, played with single recorded notes of a real music box, a cello and a hummed tone. A person who plays or writes music would still make it better. On the jam’s itch.io page several people offer it for free.
 - **Celeste is only for listening.** Her music needs a license.
 
-**ChatGPT**
-
-- Finds tracks and sounds. For each one it gives the link, the author and the exact license. No license, no use.
-
-**Claude Code**
-
-- Three groups: Music, Sound, Night. In the browser only their volume works. Mixer effects do not, so the music gets quieter by code.
-- Nothing plays before the first click.
-- Loops can click at the seam in a browser. So two copies of a loop fade into each other.
-- Every sound plays with a slightly different pitch, 8% up or down.
-
-| Library | License | Careful |
-|---|---|---|
-| [Freesound](https://freesound.org), filter CC0 | CC0 | Other sounds there need credit or forbid paid use |
-| [Kenney audio](https://kenney.nl/assets/category:Audio) | CC0 |  |
-| [Sonniss GDC bundles](https://sonniss.com/gameaudiogdc) | Free in games | You may not share the raw files. Never commit them to our public repo |
-
-Paste into Claude Code:
-
-```text
-Do step 13 from docs/steps/4-beauty-corner.md. Start with placeholder sounds made in code so nothing is silent, then replace them one by one with the files in audio/. Keep raw library files out of Git.
-```
-
-**Details for Claude Code**
-
-- AudioMixer groups Music, SFX and Ambient with the exposed values `MusicVol` and `SFXVol`. On the web only volume works. No Duck Volume, no filters: lower the music by 6 dB in code when the light is near.
-- The mixer can only be created in the Editor window. Ask Khaled to click if you cannot.
-- Import: music Compressed In Memory, short sounds Decompress On Load, everything except music in mono. Pitch must stay positive on the web, so make the reversed sound as a file.
-- All music layers have the same length and start together with `PlayScheduled`. Change only their volume.
+**New sounds later:** only with a known author and an exact license. CC0 is the simplest. A raw recording never goes into Git: it lies in `audio/raw/`, which Git ignores.
 
 **Done when**
 
-- [ ] With closed eyes you know when the light is close, when you are safe and when you won something.
+- [x] Every sound of the tables is in the game and plays at its moment. Checked by a script that writes down what sounds in a whole run
+- [ ] With closed eyes you know when the light is close, when you are safe and when you won something. **Waiting for Khaled and players**
 
 ## Step 14. Does it run in a browser?
 
@@ -314,8 +288,8 @@ Do step 13 from docs/steps/4-beauty-corner.md. Start with placeholder sounds mad
 
 | Limit | Good | Stop and fix | Now |
 |---|---|---|---|
-| Download | Under 30 MB | 60 MB. The jam allows 100 | 27.9 MB |
-| Pictures per second, processor 4 times slower | 60 | Under 30 | 105 |
+| Download | Under 30 MB | 60 MB. The jam allows 100 | 39.1 MB, 10 of them are sounds |
+| Pictures per second, processor 4 times slower | 60 | Under 30 | 94 |
 | Lights with shadows | 1 | 2 | 1 |
 | Laptop without a graphics card | 60 | Under 30 | **Not tested** |
 

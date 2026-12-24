@@ -62,7 +62,6 @@ Written by Claude on 2026-12-24 from Khaled's own words, pictures and picks. Eve
 
 - Grey cubes, default fonts, default sky, default light. (P, D)
 - Too many houses, too much cover, anything only decorative that blocks the way. (D)
-- New sounds tonight: Khaled brings them. (P)
 - 2D drawings instead of models. Khaled wants it fully 3D. (G, the rules in it)
 - A hero that everybody knows already, for example a hooded figure with a scarf. (G)
 - Claims that nobody checked. (P)

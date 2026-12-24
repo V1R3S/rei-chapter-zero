@@ -5,13 +5,20 @@ namespace Rei
     /// <summary>What the player has chosen in the pause menu. The browser remembers it.</summary>
     public static class Options
     {
-        const string SoundKey = "vol_sound", MouseKey = "mouse_speed", LanguageKey = "language";
+        const string SoundKey = "vol_sound", MusicKey = "vol_music", MouseKey = "mouse_speed", LanguageKey = "language";
 
         /// <summary>0 to 1.</summary>
         public static float Sound
         {
             get => PlayerPrefs.GetFloat(SoundKey, 0.8f);
             set { PlayerPrefs.SetFloat(SoundKey, value); AudioListener.volume = value; }
+        }
+
+        /// <summary>0 to 1. 1: as loud as it was made for the game. "Sound" makes everything quieter, also the music.</summary>
+        public static float Music
+        {
+            get => PlayerPrefs.GetFloat(MusicKey, 1f);
+            set => PlayerPrefs.SetFloat(MusicKey, value);
         }
 
         /// <summary>1 is normal.</summary>

@@ -185,7 +185,7 @@ main > .strip { margin: 0 var(--edge); }
   .trailer figcaption { padding: 40px 16px 12px; }
   .body { font-size: 18px; }
 }
-@media (max-width: 480px) {
+@media (max-width: 540px) {
   .brand img { width: 50px; }
   nav { gap: clamp(9px, 3.6vw, 18px); font-size: clamp(15px, 4.4vw, 18px); }
   nav a { gap: 3px; }

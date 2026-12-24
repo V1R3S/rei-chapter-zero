@@ -127,7 +127,6 @@ public static partial class Map
         EditorUtility.SetDirty(path);
     }
 
-    static AudioClip Clip(string name) => AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "Audio/" + name + ".wav") ?? throw new Exception("no sound " + name);
 
     static A Asset<A>(string file) where A : ScriptableObject
     {
@@ -190,7 +189,7 @@ public static partial class Map
         panel.themeStyleSheet = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.ThemeStyleSheet>(Theme); panel.scaleMode = UnityEngine.UIElements.PanelScaleMode.ScaleWithScreenSize; panel.referenceResolution = new Vector2Int(1240, 1080); panel.screenMatchMode = UnityEngine.UIElements.PanelScreenMatchMode.Expand; /* the height decides, but a narrow window never cuts anything off */ EditorUtility.SetDirty(panel);
         var ui = GameObject.Find("UI") ?? new GameObject("UI"); var doc = Get<UnityEngine.UIElements.UIDocument>(ui); doc.panelSettings = panel; var veil = Get<Veil>(ui); var left = Get<LightsLeft>(ui); Set(veil, ("hero", hero)); Give(veil, ("color", Hex("#2c1c4e")), ("seen", Hex("#ff4d5e")), ("ring", Hex("#575098")), ("eye", Hex("#f8e9dd"))); Give(left, ("burning", Hex("#ffb02e")), ("dark", Hex("#3f2f78")), ("frame", Hex("#2c1c4e")));
 
-        var run = Get<RunState>(game); var safe = Get<SafePlace>(game); var flow = Get<GameFlow>(game); var sounds = Get<Sounds>(game); var houses = Get<Houses>(world.Find("Village lights").gameObject);
+        var run = Get<RunState>(game); var safe = Get<SafePlace>(game); var flow = Get<GameFlow>(game); var houses = Get<Houses>(world.Find("Village lights").gameObject);
         const string Style = Root + "UI/Screens.uss"; var sheet = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.StyleSheet>(Style); var screens = Get<Screens>(ui); var hints = Get<Hints>(ui); var keys = UnityEngine.Object.FindAnyObjectByType<TestKeys>(); var actions = AssetDatabase.LoadAssetAtPath<InputActionAsset>(Root + "Settings/Hero.inputactions"); var ending = UnityEngine.Object.FindAnyObjectByType<Ending>() ?? throw new Exception("Map.End() first");
         Set(left, ("run", run), ("flow", flow)); Set(Get<Glows>(game), ("hero", hero), ("flow", flow)); Set(safe, ("hero", hero), ("giantsLight", brain), ("wagons", UnityEngine.Object.FindAnyObjectByType<Wagons>(FindObjectsInactive.Include)));
         Set(houses, ("run", run), ("dark", Mat("Window_Dark"))); SetList(houses, "houses", Enumerable.Range(1, 8).Select(i => (UnityEngine.Object)(world.Find("Village lights/House " + i) ?? throw new Exception("no House " + i))));
@@ -208,7 +207,6 @@ public static partial class Map
         // From the road the village is 450 m away. Drawn 1.9 times as big around its own foot, and to the side: the light falls into the middle of the way back
         var road = places.First(p => p.number == 5); var foot = new Vector3(-8f, 45f, 90f); road.homeSize = 1.9f; road.homeMoves = foot * (1f - 1.9f) + new Vector3(-60f, 0f, 0f); EditorUtility.SetDirty(road);
         MakeGates(world, places, run, flow, hero); if (world.Find("Place_5_Road")) RoadRules(world.Find("Place_5_Road"), hero, brain, flow);
-        Set(sounds, ("run", run), ("hero", hero), ("giantsLight", brain), ("searching", Clip("light_search")), ("suspicious", Clip("light_suspicious")), ("seen", Clip("light_seen")), ("lost", Clip("light_lost")), ("caught", Clip("caught")), ("houseDies", Clip("house_dies")), ("follower", follower), ("step", Clip("follower_step")), ("stands", Clip("follower_stands")), ("listener", Camera.main.transform), ("flow", flow), ("ending", ending), ("honk", Clip("bus_honk")), ("busDoor", Clip("bus_door")), ("engine", Clip("bus_engine")), ("guestSits", Clip("guest_sits")), ("gateFalls", Clip("gate_falls")), ("feather", Clip("feather")), ("grass", Clip("grass_rustle")), ("waitingBus", world.Find("Bus")));
 
         Set(UnityEngine.Object.FindAnyObjectByType<TestKeys>(), ("flow", flow), ("run", run), ("giantsLight", brain), ("safePlace", safe), ("follower", follower));
         DressHero(); Set(follower, ("run", run));

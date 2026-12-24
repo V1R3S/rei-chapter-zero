@@ -41,6 +41,8 @@ namespace Rei
         public State Now { get; private set; } = State.Title;
         public Place Here { get; private set; }
         public bool IsPaused { get; private set; }
+        /// <summary>The hero fell off the edge, and is put back in the next moment.</summary>
+        public bool IsFalling => isFalling;
         /// <summary>How the last game ended, and if that was the best one.</summary>
         public Result Last { get; private set; }
         public bool LastWasBest { get; private set; }

@@ -4,7 +4,7 @@ Rewritten on 2026-12-24 for the game with five places. "You" is Khaled.
 
 ## Step 17. Make every action feel good
 
-Everything you do gets an answer you can see within 0.1 s. The sounds follow in step 13.
+Everything you do gets an answer you can see within 0.1 s. The sounds are in as well (step 13), but this list is only about what you see.
 
 | Action | See | Camera |
 |---|---|---|

@@ -4,7 +4,7 @@ The jam wants 30 to 90 seconds, with gameplay and concept footage labeled.
 
 ## Plan
 
-New on 2026-12-24 for the game as it is now. Not filmed yet: it needs Khaled's music, because the cuts follow the sound.
+New on 2026-12-24 for the game as it is now. Not filmed yet. The music is in the game since the same day; cut the film to it once Khaled has listened to it and likes it.
 
 | Time | What we see | Label |
 |---|---|---|

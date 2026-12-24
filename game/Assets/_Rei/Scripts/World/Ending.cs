@@ -37,18 +37,21 @@ namespace Rei
 
         [Header("Seconds")]
         [SerializeField] float seatsTime = 2.6f;
+        [Tooltip("So much longer you look at the seats when somebody is missing: the music box needs it up to its wrong note.")] [SerializeField] float wrongTime = 1.1f;
         [SerializeField] float darkTime = 0.45f, guestTime = 2.4f;
 
         const float NextGreets = 0.17f, GreetTime = 0.62f, Hop = 0.13f, Brighter = 2.4f; // seconds, seconds, metres, times
 
         /// <summary>It is dark for a moment. When the light is back, somebody else is there.</summary>
         public event Action GuestSatDown;
+        /// <summary>The bus drives off. It goes into the tunnel. Somebody will sit down in a moment.</summary>
+        public event Action Leaves, InTunnel, GuestComes;
 
         /// <summary>Where the one who followed you stays behind.</summary>
         public Vector3 LastPlace => lastPlace.position;
 
         float driven, length, sinceStart;
-        bool drives;
+        bool drives, isInTunnel;
 
         /// <summary>The picture is dark when this begins, and it is dark again at the end. home: switches the village on for the last picture.</summary>
         public IEnumerator Play(Func<bool> skip, Action home)
@@ -61,10 +64,12 @@ namespace Rei
 
             backWindow.SetActive(false);
             seatsView.SetActive(true);
+            bool guestComes = run.Lights < RunState.AllLights;
+            if (guestComes) GuestComes?.Invoke();
             yield return null;
             yield return veil.Fade(0f, 0.35f);
-            yield return Wait(seatsTime, skip);
-            if (run.Lights < RunState.AllLights)
+            yield return Wait(guestComes ? seatsTime + wrongTime : seatsTime, skip);
+            if (guestComes)
             {
                 yield return veil.Fade(1f, 0.08f);
                 guest.SetActive(true);
@@ -130,8 +135,10 @@ namespace Rei
             follower.StandAt(lastPlace.position, way[0].position);
             Block(false);
             drives = true;
+            isInTunnel = false;
             sinceStart = 0f;
             Move();
+            Leaves?.Invoke();
         }
 
         /// <summary>The bus waits on the road again.</summary>
@@ -156,6 +163,11 @@ namespace Rei
         {
             sinceStart += Time.deltaTime;
             driven += speed * Mathf.SmoothStep(0f, 1f, sinceStart / StartTime) * Time.deltaTime;
+            if (!isInTunnel && driven > length - Vector3.Distance(way[way.Length - 2].position, way[way.Length - 1].position))
+            {
+                isInTunnel = true;
+                InTunnel?.Invoke();
+            }
             Vector3 here = At(driven), ahead = At(driven + 6f) - At(driven - 6f);
             bus.SetPositionAndRotation(here + Vector3.up * (Mathf.Sin(sinceStart * Hum) * Shake * 0.4f + Mathf.Sin(sinceStart * 5.3f) * Shake), Quaternion.LookRotation(ahead));
         }

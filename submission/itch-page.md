@@ -35,7 +35,7 @@ Build it at gate 7. The first reviewers judge only the build.
 
 **Languages:** English, العربية, 简体中文
 
-**Credits and tools:** Made by Team Rei for Tripothon S1.5 "Chapter Zero". Built with Unity and Blender. AI helped a lot, and we say where: the concept pictures and the logo come from ChatGPT, Claude wrote most of the code and the scripts that build the models. TODO-FILL (Khaled): what Tripo made, who made the music and the sounds. Fonts: Baloo Bhaijaan 2 and ZCOOL KuaiLe, both under the SIL Open Font License.
+**Credits and tools:** Made by Team Rei for Tripothon S1.5 "Chapter Zero". Built with Unity and Blender. AI helped a lot, and we say where: the concept pictures and the logo come from ChatGPT, Claude wrote most of the code and the scripts that build the models. The sounds are cut from free recordings on freesound.org (CC0, every one is listed in `audio/licenses.csv`). The music is put together by scripts from single recorded notes, also CC0. TODO-FILL (Khaled): what Tripo made. Fonts: Baloo Bhaijaan 2 and ZCOOL KuaiLe, both under the SIL Open Font License.
 
 ## From top to bottom
 

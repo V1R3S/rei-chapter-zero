@@ -60,6 +60,7 @@ namespace Rei
             goOn = Press(panel, Texts.Continue, () => flow.SetPaused(false));
             PressTwice(panel, Texts.StartAgain, flow.StartAgain);
             Slide(panel, Texts.Sound, 0f, 1f, Options.Sound, value => Options.Sound = value);
+            Slide(panel, Texts.Music, 0f, 1f, Options.Music, value => Options.Music = value);
             Slide(panel, Texts.MouseSpeed, 0.3f, 2f, Options.MouseSpeed, value => Options.MouseSpeed = value);
             Languages(panel);
 
@@ -81,7 +82,7 @@ namespace Rei
             Show(flow.Now);
             ShowPause(flow.IsPaused);
             Texts.Direct(all);
-            if (languageByKeys && flow.IsPaused) pause.Q<Button>(className: "language--on").Focus();
+            if (languageByKeys && flow.IsPaused) Choose(pause.Q<Button>(className: "language--on"));
             languageByKeys = false;
         }
 
@@ -95,6 +96,7 @@ namespace Rei
                 button.clickable.clickedWithEventInfo += press =>
                 {
                     languageByKeys = !(press is IPointerEvent) && !(press is IMouseEvent);
+                    Pressed?.Invoke();
                     Texts.Language = chosen;
                     if (flow.Now == GameFlow.State.Title) button.Blur(); // the next Enter starts the game
                 };
@@ -136,7 +138,7 @@ namespace Rei
             time.text = $"{Texts.Time}  {Result.Clock(now.seconds)}";
             best.text = flow.LastWasBest ? Texts.NewBest : $"{Texts.Best}  {Texts.OutOf(record.lights, RunState.AllLights)}{Texts.Dot}{Result.Clock(record.seconds)}";
             best.EnableInClassList("best--new", flow.LastWasBest);
-            again.Focus();
+            Choose(again);
         }
 
         void ShowNight() => night.AddToClassList("night--on");
@@ -144,7 +146,7 @@ namespace Rei
         void ShowPause(bool isPaused)
         {
             Switch(pause, isPaused);
-            if (isPaused) goOn.Focus();
+            if (isPaused) Choose(goOn);
             else Options.Save();
         }
 
@@ -178,11 +180,22 @@ namespace Rei
 
         static Label Text(VisualElement parent, string text, string className) => Add(parent, new Label(text) { pickingMode = PickingMode.Ignore }, className);
 
+        /// <summary>For the sounds: somebody reaches a button, or presses it.</summary>
+        public static event System.Action Touched, Pressed;
+        static float quietUntil; // a screen that opens chooses its first button by itself
+
+        static void Choose(Button button)
+        {
+            quietUntil = Time.unscaledTime + 0.15f;
+            button.Focus();
+        }
+
         // Only the focus is orange. The mouse takes it when it really moves, so there is never more than one.
         static Button Press(VisualElement parent, string text, System.Action action)
         {
-            Button button = Add(parent, new Button(action) { text = text }, "press");
+            Button button = Add(parent, new Button(() => { Pressed?.Invoke(); action(); }) { text = text }, "press");
             button.RegisterCallback<PointerMoveEvent>(_ => button.Focus());
+            button.RegisterCallback<FocusEvent>(_ => { if (Time.unscaledTime > quietUntil) Touched?.Invoke(); });
             return button;
         }
 

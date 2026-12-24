@@ -29,6 +29,14 @@ namespace Rei
             return false;
         }
 
+        /// <summary>Is this point inside a cloud?</summary>
+        public static bool IsCloudAt(Vector3 point)
+        {
+            foreach (Hiding cloud in all)
+                if (!cloud.isGrass && cloud.InBall(point).sqrMagnitude < 1f) return true;
+            return false;
+        }
+
         /// <summary>Does somebody stand still in the grass here?</summary>
         public static bool InGrass(Vector3 feet, Vector3 velocity)
         {

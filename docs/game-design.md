@@ -187,7 +187,7 @@ The narrow lens has a price: in the gorge and on the road you do not always see 
 
 - **While you play:** eight small windows in the top left corner. They go dark with the houses. Key pictures appear only the first time.
 - **Title:** the living village, the logo (a picture, the same in every language), “Click to start”, the language. The sound slider is in the pause menu.
-- **Pause:** continue, start again, sound, mouse speed, language. The camera never shakes and nothing flashes, so there is no switch for it. Music gets its own slider together with the music.
+- **Pause:** continue, start again, sound, music, mouse speed, language. The camera never shakes and nothing flashes, so there is no switch for it. “Sound” makes everything quieter, “Music” only the music.
 - **All lights lost:** the last window of the village. Its light dies, and somebody else looks out of it. Then you are back in your place with four lights.
 - **End:** the village from above with the lights that still burn, and a card: lights saved, one sentence about the seats in the bus, time, best result, “Play again”.
 
@@ -208,6 +208,7 @@ The Arabic and Chinese were written by Claude and still need a native reader.
 | goOn | Continue | 继续 | متابعة |
 | startAgain | Start again | 重新开始 | ابدأ من جديد |
 | sound | Sound | 声音 | الصوت |
+| music | Music | 音乐 | الموسيقى |
 | mouseSpeed | Mouse speed | 鼠标速度 | سرعة الفأرة |
 | sure | Sure? Press again | 确定吗？再按一次 | متأكد؟ اضغط مرة أخرى |
 | pause | Pause | 暂停 | إيقاف مؤقت |
@@ -229,7 +230,7 @@ This table is a copy of `Scripts/UI/Texts.cs`, which the game uses.
 Khaled decided on 2026-12-23: all five places stay, and they are as rich as possible. What can still go, in this order:
 
 1. The second drawn moment in the trailer
-2. The four music layers: one track is enough
+2. The four music layers: one track is enough. (Not needed: they are in)
 3. The fast way through a place, when the safe one is not finished yet
 
 Never cut these: the five places, the bus, the shadows of the light, the lights on the mountain that go out, sound, and the test in a real browser.

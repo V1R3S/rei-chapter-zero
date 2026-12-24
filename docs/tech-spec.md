@@ -43,7 +43,7 @@ Checked in commit 65cd725.
 - `Scripts/` gets the sub-folders `Game`, `Hero`, `Light`, `World`, `Feel`, `UI` and `Editor`. `Art/` gets `Models`, `Materials`, `Shaders` and `Textures`.
 - `Scenes/Game.unity` is the only scene in the build. Nothing loads while you play, so nothing can stutter or fail to load in a browser.
 - `Scenes/Game.unity` has all five places. One file in `tools/world/` builds each of them: `Village.cs`, `Meadow.cs`, `Gorge.cs`, `Cave.cs`, `Road.cs`, `End.cs`. **`tools/world/all.sh` builds everything in the right order**, about one minute. `all.sh finish` does only the steps after the places, `all.sh rules` only the last ones. Then check with `Map.Links()` (nothing empty) and `Map.In(n) + Map.Logic()` (nothing floats, sticks or blocks the way).
-- `await Player.Run("whole")` plays the game from the first street to the end screen through every gate. `careful3` plays only place 3, `film3` takes a picture every 1.5 seconds of it, `whole2` and `whole3` play it two and three times in a row, `gates` takes pictures around the gates, `photo3` takes them without clock and hints. A second word chooses another way: `careful5 wagons`, `careful3 air`, `careful1 forest`, `only4 pillar`. `Player.Run("stand name x,z,yaw,pitch; ...")` puts the hero on any spot, turns the view (180 looks back) and saves `stand-name-0.png`; a name that starts with `lit` puts the light on the hero. `stand3 name x,z,yaw,pitch,height` does it in place 3. `idle` stands still for 40 seconds at the start of every place: nothing may happen. `meet` plays the first meeting with the follower, `feather` takes the feather, both with pictures.
+- `await Player.Run("whole")` plays the game from the first street to the end screen through every gate. `careful3` plays only place 3, `film3` takes a picture every 1.5 seconds of it, `whole2` and `whole3` begin in place 2 and 3, `gates` takes pictures around the gates, `photo3` takes them without clock and hints. A second word chooses another way: `careful5 wagons`, `careful3 air`, `careful1 forest`, `only4 pillar`. `Player.Run("stand name x,z,yaw,pitch; ...")` puts the hero on any spot, turns the view (180 looks back) and saves `stand-name-0.png`; a name that starts with `lit` puts the light on the hero. `stand3 name x,z,yaw,pitch,height` does it in place 3. `idle` stands still for 40 seconds at the start of every place: nothing may happen. `meet` plays the first meeting with the follower, `feather` takes the feather, both with pictures.
 - About the village: `tools/world/` builds and measures it, and has a virtual player: walks all three ways, checks the camera, and a wild one that looks for holes. `Map.Shade()` measures how much of the ground the lamp cannot reach, and draws it. Use the same for the next places. The shapes are plain meshes that share their data, because ProBuilder’s own data made the scene 66 MB instead of 11. To edit one by hand: select it and choose ProBuilderize.
 - `Scenes/Test_Move.unity` and `Scenes/Test_Follow.unity` are test rooms. They are not in the build.
 
@@ -91,7 +91,8 @@ Glowing things (mushrooms, crystals, the feather) have a `Glow`. `Glows` sends t
 
 ```text
 Game
-├─ _Game        RunState, GameFlow, Texts, Sounds, TestKeys
+├─ _Game        RunState, GameFlow, Texts, TestKeys
+├─ _Sound       Voices, Sounds, PlaceSounds, RideSounds, and the ears (AudioListener)
 ├─ _Light       Giant (head, lamp), SpotLight, LightBrain, LightSight, BeamCone
 ├─ Hero         CharacterController + HeroMove + Trail, child "Look" with HeroLook
 ├─ Follower     Follower, its steps, FollowerSteps (footprints)
@@ -124,7 +125,7 @@ Only the place you are in and the next one are active. A `Gate` switches them, m
 | Bus | The door closes, the bus drives out between the giant’s feet. The clock has ended | After about 15 s, or any key from the second game on |
 | Ending | The view out of the back window and the seats. Khaled’s answer 6 decides the details | After the last seat |
 | End screen | The village from above, and on a card the lights saved, one sentence about the seats, time, best, "Play again" | "Play again" |
-| Paused | Over Playing only. Time scale 0, sound quieter, the mouse is free. Also when the tab loses focus or the browser gives the mouse back | "Continue" |
+| Paused | Over Playing only. Time scale 0, every sound stands still, the mouse is free. Also when the tab loses focus or the browser gives the mouse back | "Continue" |
 
 ## What is on in each place
 
@@ -187,14 +188,36 @@ ScriptableObjects in `game/Assets/_Rei/Settings/`. No number lives inside a scri
 | `LightSettings` | Exists, and its tooltips explain every field: how long you have, how it follows, how it searches for you, what it does after a catch, how it looks |
 | `CameraSettings` | Exists. The rows of the camera table, following, gliding, the mouse, walls. One row for each part of the way, written by `Map.Views()` |
 | `FeelSettings` | every number from the animation and effect tables in steps 11, 12 and 17 |
-| `AudioSettings` | volume of each group, pitch change 8%, music 6 dB quieter when the light is near |
+| `SoundBank` (in `Audio/`) | every sound with its group, loudness, distance and versions. Made by `Map.Sound()` from `audio/cues.tsv` |
 | `TextTable` | the key and three columns from the text table |
+
+## Sound
+
+Scripts in `Scripts/Sound/`. They only listen: no rule of the game knows about them.
+
+| Script | Job |
+|---|---|
+| `Voices` | Plays a sound once or as a loop, and is the only place that decides how loud it is: the file, its group, the distance and danger. 24 voices, never the same version twice in a row |
+| `Loop` | A sound that goes on. Two voices take turns, see below |
+| `Sounds` | What happens in the game becomes a sound: light, follower, catch, steps, ears, grass, doors, buttons |
+| `PlaceSounds` | Air and music of the five places, what moves in the grass, drops and breath in the cave |
+| `SoundSpot` | A thing in the world that you hear when you are near: a waterfall, the swing, a flag, the bell |
+| `WagonSounds`, `RideSounds` | One rolling sound for each wagon. The waiting bus and the ride out |
+
+- **Where the ears are:** at the hero, turned like the camera. What is left in the picture is left in your ears. Unity only finds left and right. How loud something is, we count ourselves: `(1 - distance / far)²`.
+- **Danger first:** while the light is suspicious or sees you, or the follower is nearer than 7 m, the music gets 6 dB quieter and the wind 3.5 dB. Within 0.1 s, back in 0.7 s.
+- **The grass** begins with your first step and ends 0.08 s after you stand still, because it is a rule and not decoration.
+- **One clock for all music.** Every piece is 48 s long, so a new place takes over the tune where the last one was. The cave has no music.
+- **What a browser cannot do:** no mixer effects, no `panStereo` (only sounds in the world have a side), and every file gets about 10 ms of silence in front. Unity only takes files with 44100 samples a second there, plays them too fast on a computer that uses 48000 and also counts their time wrong: `Voices.Rate` corrects both. A loop that simply starts again would tick. So every loop has a bit of its end in front and a bit of its beginning behind, and the next round starts silently, catches up with the old one and takes over while both play the same thing.
+- **Memory:** sounds lie unpacked in memory, only then they start exactly on time. Music, air and the ride are only there while their place or the next one is near.
+- **From a WAV into the game:** `node tools/pack-sounds.mjs <folder>` writes the files and `audio/cues.tsv`, then `Map.Sound()` (also the last step of `tools/world/all.sh`) makes the `SoundBank` and hangs the `SoundSpot`s into the world.
+- **Test:** `await Map.Heard("whole", 1f)` plays a run and writes to `builds/check/heard.txt` what sounds, how loud and from which side. In the Editor the virtual player runs faster than real time, so sounds overlap there that would not in the game.
 
 ## Clock, score and saved values
 
 - The clock starts with the first key press and ends when the hero is in the bus. Show it as minutes, seconds and tenths.
 - A result is better when it has more lights. With the same lights, the shorter time wins.
-- `PlayerPrefs` keys: `best_lights`, `best_time_ms`, `games_finished`, sound, mouse speed and language in `Options.cs`. Call `Save()` when the end screen appears and when a setting changes.
+- `PlayerPrefs` keys: `best_lights`, `best_time_ms`, `games_finished`, sound, music, mouse speed and language in `Options.cs`. Call `Save()` when the end screen appears and when a setting changes.
 - The clock is on the screen only when `games_finished` is 1 or more.
 
 ## Falls and the edges of the map
@@ -233,7 +256,7 @@ Only inside `#if DEBUG`. Never F5, F11, F12 or Ctrl, because the browser uses th
 
 Starting targets. Step 14 measures the real numbers.
 
-**Measured on 2026-12-24 with all models** on one strong computer (RTX 3080), with `node tools/browser-check.mjs` in the village: 280 pictures per second (1.5 ms of processor work for each), and 94 to 99 in four runs with the processor made four times slower. The build has 27.9 MB and loads in 1.1 s from the same computer. With the cubes it was 14.5 MB and about as fast. A hidden browser window shows only 1 or 2 pictures per second: that is the browser saving power, not the game. An ordinary laptop is still not tested.
+**Measured on 2026-12-24 with all models** on one strong computer (RTX 3080), with `node tools/browser-check.mjs` in the village: 280 pictures per second (1.6 ms of processor work for each), and 92 to 94 in four runs with the processor made four times slower. The build has 39.1 MB and loads in 1.3 s from the same computer. Without the sounds it had 29.8 MB. Unpacked in memory the sounds of the first place take 80 MB. With the cubes it was 14.5 MB and about as fast. A hidden browser window shows only 1 or 2 pictures per second: that is the browser saving power, not the game. An ordinary laptop is still not tested.
 
 **What helped most:** the browser gets one order for every thing it draws, and the village had 1669 of them for one picture. `Scripts/Editor/MergeSmallParts.cs` makes one mesh out of all parts that stand close together and have the same material: 396 orders. It works on the copy of the scene that is built or played, so in the Editor every plank stays a thing of its own. What a script moves, switches or paints stays separate. Raise the number in `BuildCallbackVersion` when you change that file.
 
@@ -245,7 +268,6 @@ Starting targets. Step 14 measures the real numbers.
 - Effects are made once and reused. Nothing is created or destroyed while you play.
 - No `Find`, no `GetComponent` and no new lists inside `Update`.
 - Textures: the palette picture, one soft sprite, the sky. Models need no texture of their own.
-- Sound files: mono 44.1 kHz WAV in `audio/`, named like the rows of the sound table (`step-1.wav`, `caught.wav`). Loudest point about 3 dB under full.
 
 ## Who can do what
 
@@ -253,10 +275,10 @@ Starting targets. Step 14 measures the real numbers.
 |---|---|
 | Code, scenes, cubes, shaders, menus, settings | Play and say how it feels |
 | Web builds, captures, `look-check`, the level check | Find five strangers and watch them play |
-| Placeholder sounds made in code | Record sounds, choose music, ask people on Discord |
+| Cut, mix and build in sounds from recordings | Choose recordings and music, and listen: a script cannot hear |
 | Run the Blender script on a model, import it | Make pictures in ChatGPT and models in Tripo, and say yes or no to each |
 | Draft the store page, the devlog and the texts | Answer the six questions, approve the key image and the name |
-| Prove each line of a checklist | Create the audio mixer if the Editor needs a click, upload to itch.io, fill in the jam forms |
+| Prove each line of a checklist | Upload to itch.io, fill in the jam forms |
 
 ## Two ways to work
 

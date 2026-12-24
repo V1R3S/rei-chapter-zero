@@ -24,7 +24,7 @@ You run down a mountain at night to reach the last bus, with a light in front of
 
 <p align="center"><img src="art/concept/key-image.png" alt="The village at night: a white rabbit on the market square, a giant with a green lamp in the distance" width="100%"></p>
 
-The picture is from the running game. All five places can be played from the title to the end. Next, people who have never seen it play it, and the sounds and the music follow. The whole idea is in [docs/pitch.md](docs/pitch.md).
+The picture is from the running game. All five places can be played from the title to the end, with sounds and music. Next, people who have never seen it play it. The whole idea is in [docs/pitch.md](docs/pitch.md).
 
 ## How we work
 
@@ -47,7 +47,7 @@ Progress is tracked in [docs/plan.md](docs/plan.md).
 ```text
 game/          Unity project
 art/           Concept art, Tripo models (raw and cleaned), textures, UI sources
-audio/         Music, sound effects, ambience
+audio/         Where the sounds come from, and the scripts that cut and mix them
 media/         Screenshots, clips, trailer and cover sources
 site/          Website, published at https://v1r3s.github.io/rei-chapter-zero/
 docs/          Pitch, game design, build steps, art bible, plan, decisions, devlog

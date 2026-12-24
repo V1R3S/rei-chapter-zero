@@ -11,6 +11,9 @@ namespace Rei
         [SerializeField] Renderer glass;
         [SerializeField] float burns = 3.2f, stutters = 0.7f; // seconds, about
 
+        /// <summary>It stutters now.</summary>
+        public event System.Action Stuttered;
+
         Color full;
         float next;
         bool stuttering;
@@ -28,6 +31,7 @@ namespace Rei
             {
                 stuttering = !stuttering;
                 next = Time.time + (stuttering ? stutters : burns) * Random.Range(0.6f, 1.5f);
+                if (stuttering) Stuttered?.Invoke();
             }
             float t = stuttering ? Mathf.PerlinNoise(Time.time * 17f, 0.3f) > 0.5f ? 0.85f : 0.05f : 0.94f + 0.06f * Mathf.Sin(Time.time * 31f);
             glow.color = full * t;

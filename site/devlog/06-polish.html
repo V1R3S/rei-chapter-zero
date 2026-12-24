@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 Polish · Team Rei devlog</title>
+<meta name="description" content="What you hear, and all the small things at the end of the road.">
+<!-- TODO-FILL: remove this line at launch so search engines can list the page -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e9e1fa">
+<meta property="og:title" content="06 Polish · Team Rei devlog">
+<meta property="og:description" content="What you hear, and all the small things at the end of the road.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://v1r3s.github.io/rei-chapter-zero/devlog/06-polish.html">
+<meta property="og:image" content="https://v1r3s.github.io/rei-chapter-zero/assets/share.jpg">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<!-- A devlog entry. To write the next one, copy this file, then link it from the devlog list in ../index.html -->
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../" aria-label="Team Rei, home"><img src="../assets/seal.webp" width="220" height="224" alt=""><span>Team Rei</span></a>
+    <nav aria-label="Main">
+      <a href="../#devlog" data-for="devlog" aria-current="true">Devlog</a>
+      <a href="../#game" data-for="game about">Game</a>
+      <a href="https://khaled-alkhawaldeh.itch.io/dont-look-away">Itch.io <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <a href="https://github.com/V1R3S/rei-chapter-zero">GitHub <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <img class="brush" src="../assets/underline.webp" width="300" height="51" alt="">
+    </nav>
+  </div>
+</div>
+
+<main>
+  <article class="entry">
+    <header>
+      <p class="num">06</p>
+      <h1>Polish</h1>
+      <p class="date"><time datetime="2026-12-24">24 December 2026</time></p>
+    </header>
+    <div class="body">
+      <p class="lead">The game was silent, apart from a few stand-ins. Now you hear the giant, the thing behind you, and the whole mountain.</p>
+      <figure class="pair">
+        <img src="../assets/devlog/06-before.jpg" width="1280" height="720" alt="The last bus under a giant with a red lamp. Its windows are empty, the rocks beside the road are smooth">
+        <img src="../assets/devlog/06-after.jpg" width="1280" height="720" alt="The same spot. Now dark heads with ears sit in the windows of the bus, and the rocks are made of broken slabs">
+        <figcaption>The last metres before and after, from the same spot. The bus is no longer empty: you see who you run for.</figcaption>
+      </figure>
+      <h2>Two dangers, one pair of ears</h2>
+      <p>You cannot look forward and back at the same time. So you have to hear what you do not see. The light of the giant hums like glass, and the sound changes when it gets suspicious. The thing behind you has steps of its own, and they come closer from the side it is on. When one of the two is near, the music and the wind step back.</p>
+      <h2>One tune, played worse and better</h2>
+      <p>There is only one melody in the game. In the village a music box plays single notes of it. The further down you get, the more joins in: a deep tone, strings, a hum. In the cave there is no music at all. Only on the bus do you hear the tune whole for the first time.</p>
+      <h2>What went wrong</h2>
+      <ul>
+        <li><b>It ticked.</b> Wind has to go on for ever, so a file starts again when it ends. A browser leaves a tiny hole there, about 17 thousandths of a second. You hear it as a tick. Now every loop has two players. The second one starts silently, runs level with the first, and takes over.</li>
+        <li><b>It played too fast.</b> In the browser every sound was 9 percent too fast and too high, but only there. We found it by letting a script record the running game. Two parts of the engine disagreed about how many samples a second has.</li>
+        <li><b>The ears hung in the air.</b> The camera floats a few metres behind the rabbit, and first the ears were there too. So the thing behind you was loudest when it stood beside the camera. Now you hear with the ears of the rabbit.</li>
+      </ul>
+      <h2>Small things at the end of the road</h2>
+      <ul>
+        <li>The rabbit throws itself through the open door of the bus. Before, the picture just closed beside a wheel.</li>
+        <li>The windows of the bus show everyone you have saved so far. For every light you lost, one place stays empty.</li>
+        <li>The last red light comes after you. Before, you could stand next to it and watch it pass.</li>
+      </ul>
+      <h2>Where the sounds come from</h2>
+      <p>From 56 recordings that people gave away for free on freesound.org: a real music box, dry grass, a creaking chair, a boat ramp that became a wagon. Khaled picked them. Claude cut, mixed and measured them with small programs, and put the music together from single recorded notes. The names of all recordings are in <a href="https://github.com/V1R3S/rei-chapter-zero/blob/main/audio/licenses.csv">a list on GitHub</a>.</p>
+      <h2>Tested by numbers, not by ears</h2>
+      <p>Scripts know how loud every sound is and that no loop has a hole. They do not know if the steps are scary or if the tune is any good. Nobody has listened to all of it yet. That comes next, together with the first players.</p>
+    </div>
+  </article>
+  <a class="strip" href="05-start-to-end.html"><span class="num">05</span><b>Start to end</b><span class="aside">Previous entry</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+</main>
+
+<footer>
+  <img src="../assets/seal.webp" width="220" height="224" alt="" loading="lazy">
+  <p>© 2026 Team Rei. The code is free to reuse; the art is not.</p>
+  <!-- TODO-FILL: add Steam and social pages here once they exist -->
+  <p class="links"><a href="https://khaled-alkhawaldeh.itch.io/dont-look-away">Itch.io</a><a href="https://github.com/V1R3S/rei-chapter-zero">GitHub</a></p>
+</footer>
+
+<script src="../page.js"></script>
+</body>
+</html>

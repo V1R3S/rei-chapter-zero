@@ -32,6 +32,9 @@ sysinfo.txt
 /art/references/*
 !/art/references/README.md
 
+# The original recordings: 327 MB, and every one can be downloaded again (audio/licenses.csv)
+/audio/raw/
+
 # Blender and After Effects leftovers
 *.blend[0-9]*
 *Adobe After Effects Auto-Save*/

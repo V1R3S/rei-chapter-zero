@@ -211,7 +211,7 @@ public static partial class Map
     }
 
     // Sometimes the camera stands in the rock and looks along a wall. Rock has no back, so it would see the sky and the valley. This dark skin around the whole mountain
-    // is only there from the inside. It has two holes: the ways in and out.
+    // is only there from the inside, and only while the camera is in it: from the gorge you would look over the front of the mountain at the inside of its back. It has two holes: the ways in and out.
     static void Shell()
     {
         const float X0 = -36f, X1 = 9f, Z0 = 320.1f, Z1 = 404f, Y0 = -12f, Y1 = 37f; var clay = new Clay(); var dark = Tone(Hex("#58468f"), 0.5f);
@@ -222,7 +222,7 @@ public static partial class Map
         void Under(float x0, float x1, float z0, float z1, float y) => Flat(new[] { new Vector3(x0, y, z0), new Vector3(x0, y, z1), new Vector3(x1, y, z1), new Vector3(x1, y, z0) }, Vector3.up); Under(-31f, X1, 386.5f, Z1, 3.2f); // below the lowest halls lies the mist of the lake
         void Behind(float x0, float x1, float z, float y0, float y1) => Flat(new[] { new Vector3(x0, y0, z), new Vector3(x0, y1, z), new Vector3(x1, y1, z), new Vector3(x1, y0, z) }, Vector3.forward); Behind(-14.6f, X1, 386.6f, 0f, 20f); // and behind their wall the deep hall
         Flat(new[] { new Vector3(X0, Y1, Z0), new Vector3(X0, Y1, Z1), new Vector3(X1, Y1, Z1), new Vector3(X1, Y1, Z0) }, Vector3.down); Flat(new[] { new Vector3(X0, Y0, Z0), new Vector3(X0, Y0, Z1), new Vector3(X1, Y0, Z1), new Vector3(X1, Y0, Z0) }, Vector3.up);
-        const string path = Root + "Art/Craft/Cave_Shell.asset"; AssetDatabase.DeleteAsset(path); var mesh = clay.Bake("Dark around the mountain"); AssetDatabase.CreateAsset(mesh, path); Show(mesh, mesh.name, art, Vector3.zero, Quaternion.identity, NoCollider, Mat("Paint_Shell"));
+        const string path = Root + "Art/Craft/Cave_Shell.asset"; AssetDatabase.DeleteAsset(path); var mesh = clay.Bake("Dark around the mountain"); AssetDatabase.CreateAsset(mesh, path); Get<SeenFromInside>(Show(mesh, mesh.name, art, Vector3.zero, Quaternion.identity, NoCollider, Mat("Paint_Shell")));
     }
 
     static void HallOfPillars()
