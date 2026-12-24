@@ -3,46 +3,40 @@ using UnityEngine.UIElements;
 
 namespace Rei
 {
-    /// <summary>Eight small windows in the corner. They go dark together with the houses.</summary>
+    /// <summary>
+    /// Eight small brass lanterns on a cord in the corner: the houses whose light still burns. When a house goes dark, its lantern
+    /// flickers, goes out and swings. How they look is in Screens.uss (.lamps, .lamp).
+    /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public class LightsLeft : MonoBehaviour
     {
-        const float Wide = 32f, High = 41f, Gap = 9f, FromEdge = 28f, Frame = 5f, Round = 11f, Bar = 4f; // for a picture 1080 pixels high
-        const float DieTime = 0.5f, Swell = 1.4f; // seconds, and how big a window gets for a moment before it dies
+        const float DieTime = 0.7f, Swell = 1.35f; // seconds, and how big a lantern gets for a moment before it dies
         const float BackAfter = 0.35f, BackEvery = 0.22f, BackTime = 0.3f; // seconds: after a lost night they burn again one by one
+        const float SwingTime = 2.6f, SwingFar = 26f; // seconds a dead lantern swings on, and degrees at first
 
         [SerializeField] RunState run;
         [SerializeField] GameFlow flow;
-        [SerializeField] Color burning = new Color32(0xff, 0xb0, 0x2e, 0xff), dark = new Color32(0x3f, 0x2f, 0x78, 0xff), frame = new Color32(0x2c, 0x1c, 0x4e, 0xff);
 
-        readonly VisualElement[] windows = new VisualElement[RunState.AllLights];
+        readonly VisualElement[] lamps = new VisualElement[RunState.AllLights];
+        readonly float[] swings = new float[RunState.AllLights]; // seconds since it was pushed, or -1
         VisualElement row;
         int dying = -1, shown = RunState.AllLights;
         float dyingFor, backFor = -1f;
-        int firstBack; // the windows from here on come back
+        int firstBack; // the lanterns from here on come back
 
         void OnEnable()
         {
             row = new VisualElement { pickingMode = PickingMode.Ignore };
-            row.style.position = Position.Absolute;
-            row.style.left = row.style.top = FromEdge;
-            row.style.flexDirection = FlexDirection.Row;
-            for (int i = 0; i < windows.Length; i++)
+            row.AddToClassList("lamps");
+            var cord = new VisualElement { pickingMode = PickingMode.Ignore };
+            cord.AddToClassList("cord");
+            row.Add(cord);
+            for (int i = 0; i < lamps.Length; i++)
             {
-                VisualElement w = windows[i] = new VisualElement { pickingMode = PickingMode.Ignore };
-                w.style.width = Wide;
-                w.style.height = High;
-                w.style.marginRight = Gap;
-                w.style.borderTopWidth = w.style.borderBottomWidth = w.style.borderLeftWidth = w.style.borderRightWidth = Frame;
-                w.style.borderTopColor = w.style.borderBottomColor = w.style.borderLeftColor = w.style.borderRightColor = frame;
-                w.style.borderTopLeftRadius = w.style.borderTopRightRadius = Round;
-                w.style.alignItems = Align.Center;
-                var bar = new VisualElement { pickingMode = PickingMode.Ignore };
-                bar.style.width = Bar;
-                bar.style.height = Length.Percent(100f);
-                bar.style.backgroundColor = frame;
-                w.Add(bar);
-                row.Add(w);
+                VisualElement lamp = lamps[i] = new VisualElement { pickingMode = PickingMode.Ignore };
+                lamp.AddToClassList("lamp");
+                row.Add(lamp);
+                swings[i] = -1f;
             }
             Layers.Put(GetComponent<UIDocument>().rootVisualElement, row, Layers.Lights); // over the veil: you see your light go out
             Paint(run.Lights);
@@ -62,12 +56,14 @@ namespace Rei
         // Not over the title and not in the bus: there you see the lights themselves.
         void Show(GameFlow.State state) => row.style.display = state == GameFlow.State.Title || state == GameFlow.State.Bus || state == GameFlow.State.End ? DisplayStyle.None : DisplayStyle.Flex;
 
+        void Light(int i, bool on) => lamps[i].EnableInClassList("lamp--dark", !on);
+
         // After a lost night, but not when a new game begins with all of them
         void ComeBack(int lights)
         {
             bool oneByOne = shown == 0 && lights < RunState.AllLights;
             Paint(oneByOne ? 0 : lights);
-            firstBack = windows.Length - lights;
+            firstBack = lamps.Length - lights;
             backFor = oneByOne ? 0f : -1f;
             shown = lights;
         }
@@ -77,10 +73,10 @@ namespace Rei
             shown = lights;
             backFor = -1f;
             dying = -1;
-            for (int i = 0; i < windows.Length; i++)
+            for (int i = 0; i < lamps.Length; i++)
             {
-                windows[i].style.backgroundColor = i >= windows.Length - lights ? burning : dark;
-                windows[i].style.scale = new Scale(Vector2.one);
+                Light(i, i >= lamps.Length - lights);
+                lamps[i].style.scale = new Scale(Vector2.one);
             }
         }
 
@@ -90,27 +86,43 @@ namespace Rei
             shown = left;
             dying = house;
             dyingFor = 0f;
+            swings[house] = 0f;
         }
 
         void Update()
         {
+            float t = Time.unscaledTime;
+            for (int i = 0; i < lamps.Length; i++)
+            {
+                // They all hang on one cord in the wind. One that has just died swings far, and comes to rest.
+                float angle = Mathf.Sin(t * 1.3f + i * 0.9f) * 2.2f;
+                if (swings[i] >= 0f)
+                {
+                    swings[i] += Time.deltaTime;
+                    float left = 1f - swings[i] / SwingTime;
+                    if (left <= 0f) swings[i] = -1f;
+                    else angle += Mathf.Sin(swings[i] * 9f) * SwingFar * left * left;
+                }
+                lamps[i].style.rotate = new Rotate(angle);
+            }
             if (backFor >= 0f)
             {
                 if (flow.Now != GameFlow.State.NightWon) backFor += Time.deltaTime;
-                for (int i = firstBack; i < windows.Length; i++)
+                for (int i = firstBack; i < lamps.Length; i++)
                 {
                     float on = Mathf.Clamp01((backFor - BackAfter - (i - firstBack) * BackEvery) / BackTime);
-                    windows[i].style.backgroundColor = on > 0f ? burning : dark;
-                    windows[i].style.scale = new Scale(Vector2.one * (on > 0f ? Mathf.Lerp(Swell, 1f, on) : 1f));
-                    if (i == windows.Length - 1 && on >= 1f) backFor = -1f;
+                    Light(i, on > 0f);
+                    lamps[i].style.scale = new Scale(Vector2.one * (on > 0f ? Mathf.Lerp(Swell, 1f, on) : 1f));
+                    if (i == lamps.Length - 1 && on >= 1f) backFor = -1f;
                 }
             }
             if (dying < 0) return;
             dyingFor += Time.deltaTime;
-            float t = Mathf.Clamp01(dyingFor / DieTime);
-            windows[dying].style.scale = new Scale(Vector2.one * Mathf.Lerp(Swell, 1f, t));
-            windows[dying].style.backgroundColor = Color.Lerp(burning, dark, t);
-            if (t >= 1f) dying = -1;
+            float gone = Mathf.Clamp01(dyingFor / DieTime);
+            // It fights: on, off, on, off. Then it is out.
+            Light(dying, gone < 1f && Mathf.Sin(gone * gone * 38f) > 0f);
+            lamps[dying].style.scale = new Scale(Vector2.one * Mathf.Lerp(Swell, 1f, gone));
+            if (gone >= 1f) dying = -1;
         }
     }
 }

@@ -47,14 +47,16 @@ namespace Rei
             overLanguages = false;
 
             clock = Text(all, "", "clock");
+            hangers.Clear();
             title = Screen(all, "title");
-            Add(title, new VisualElement { pickingMode = PickingMode.Ignore }, "logo");
-            Text(title, Texts.Start, "start");
+            Hang(title, false);
+            // It answers the mouse, although a click anywhere starts the game: a board that does not react looks dead.
+            start = Add(title, new Label(Texts.Start), "start");
             Languages(title).AddToClassList("languages--title");
             Text(title, "Team Rei  ·  Tripothon S1.5", "maker");
 
             pause = Screen(all, "pause");
-            Add(pause, new VisualElement { pickingMode = PickingMode.Ignore }, "logo").AddToClassList("logo--small");
+            Hang(pause, true);
             VisualElement panel = Add(pause, new VisualElement(), "panel");
             Text(panel, Texts.Paused, "headline");
             goOn = Press(panel, Texts.Continue, () => flow.SetPaused(false));
@@ -72,7 +74,7 @@ namespace Rei
             end = Screen(all, "end");
             VisualElement card = Add(end, new VisualElement(), "card");
             windows = Add(card, new VisualElement(), "windows");
-            for (int i = 0; i < RunState.AllLights; i++) Add(Add(windows, new VisualElement(), "window"), new VisualElement(), "bars");
+            for (int i = 0; i < RunState.AllLights; i++) Add(windows, new VisualElement(), "lamp");
             saved = Text(card, "", "saved");
             seats = Text(card, "", "seats");
             time = Text(card, "", "time");
@@ -84,6 +86,37 @@ namespace Rei
             Texts.Direct(all);
             if (languageByKeys && flow.IsPaused) Choose(pause.Q<Button>(className: "language--on"));
             languageByKeys = false;
+        }
+
+        // The logo hangs on two strings and swings softly, like cloth on a line: in the title, and small over the pause menu.
+        readonly System.Collections.Generic.List<VisualElement> hangers = new System.Collections.Generic.List<VisualElement>();
+        Label start;
+
+        void Hang(VisualElement parent, bool small)
+        {
+            VisualElement hanger = Add(parent, new VisualElement { pickingMode = PickingMode.Ignore }, "hanger");
+            if (small) hanger.AddToClassList("hanger--small");
+            VisualElement strings = Add(hanger, new VisualElement { pickingMode = PickingMode.Ignore }, "strings");
+            Add(strings, new VisualElement { pickingMode = PickingMode.Ignore }, "string");
+            Add(strings, new VisualElement { pickingMode = PickingMode.Ignore }, "string");
+            Add(hanger, new VisualElement { pickingMode = PickingMode.Ignore }, "logo");
+            hangers.Add(hanger);
+        }
+
+        void Swing()
+        {
+            float t = Time.unscaledTime;
+            for (int i = 0; i < hangers.Count; i++)
+            {
+                VisualElement hanger = hangers[i];
+                if (hanger.resolvedStyle.display == DisplayStyle.None) continue;
+                // A slow swing, a faster one on top, and the cloth itself gives a little: never the same picture twice.
+                hanger.style.rotate = new Rotate(Mathf.Sin(t * 1.1f + i) * 1.7f + Mathf.Sin(t * 2.6f + 1f) * 0.45f);
+                hanger[1].style.scale = new Scale(new Vector2(1f + Mathf.Sin(t * 2.9f) * 0.006f, 1f + Mathf.Sin(t * 2.9f + 1.6f) * 0.009f));
+                hanger[1].style.rotate = new Rotate(Mathf.Sin(t * 1.9f + 2f) * 0.5f);
+            }
+            // "Click to start" breathes, so the eye finds it.
+            if (start != null && flow.Now == GameFlow.State.Title) start.style.scale = new Scale(Vector2.one * (1f + Mathf.Sin(t * 2.2f) * 0.018f));
         }
 
         VisualElement Languages(VisualElement parent)
@@ -132,7 +165,7 @@ namespace Rei
         void ShowResult()
         {
             Result now = flow.Last, record = Result.Best;
-            for (int i = 0; i < windows.childCount; i++) windows[i].EnableInClassList("window--dark", i < RunState.AllLights - now.lights);
+            for (int i = 0; i < windows.childCount; i++) windows[i].EnableInClassList("lamp--dark", i < RunState.AllLights - now.lights);
             saved.text = $"{Texts.LightsSaved}  {Texts.OutOf(now.lights, RunState.AllLights)}";
             seats.text = Texts.Seats(now.lights);
             time.text = $"{Texts.Time}  {Result.Clock(now.seconds)}";
@@ -154,6 +187,7 @@ namespace Rei
         {
             if (flow.Now == GameFlow.State.Title && (Clicked() && !overLanguages || PressedStart() && !(all.focusController?.focusedElement is Button))) flow.Begin();
             if (clock.style.display == DisplayStyle.Flex) clock.text = Result.Clock(run.Seconds);
+            Swing();
         }
 
         static bool Clicked() => Mouse.current?.leftButton.wasPressedThisFrame ?? false;
@@ -220,6 +254,12 @@ namespace Rei
             slider.RegisterValueChangedCallback(change => changed(change.newValue));
         }
 
-        static void Switch(VisualElement what, bool on) => what.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+        // A screen that is shown gets the class "in" one moment later: so its cloth drops into place instead of just being there.
+        static void Switch(VisualElement what, bool on)
+        {
+            what.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!on) what.RemoveFromClassList("in");
+            else what.schedule.Execute(() => what.AddToClassList("in")).StartingIn(20);
+        }
     }
 }
