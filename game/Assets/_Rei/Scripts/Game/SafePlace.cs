@@ -44,7 +44,7 @@ namespace Rei
                 if (feet.z > mark.position.z && mark.position.z > Point.z) Point = mark.position;
             if (place.marks.Length > 0) return;
             foreach (Vector3 hide in hidingPlaces)
-                if (feet.z > hide.z && hide.z > Point.z + 1f && Mathf.Abs(feet.y - hide.y) < 3f && Vector3.Distance(feet, hide) < Beside
+                if (feet.z > hide.z && hide.z > Point.z + 1f && Mathf.Abs(feet.y - hide.y) < 3f && Vector3.Distance(feet, hide) < Beside && !(wagons && wagons.IsOnRails(hide))
                     && !giantsLight.CouldSeeStanding(hide) && IsSolid(hide, ground)) Point = hide;
             // You wake up standing, so grass counts even for somebody who runs through it now.
             bool safe = hero.IsGrounded && !(wagons && wagons.IsOnRails(feet)) && !giantsLight.CouldSeeStanding(feet) && IsSolid(feet, ground);

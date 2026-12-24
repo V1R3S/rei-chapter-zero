@@ -33,7 +33,7 @@ public static partial class Map
     {
         var scene = EditorSceneManager.GetActiveScene(); if (scene.path != ScenePath) return "Open " + ScenePath + " first";
         Materials(); mats.Clear(); meshes.Clear(); var world = GameObject.Find("World").transform; Group(world, "Place_4_Cave");
-        CaveRock(); CaveFloors(); CaveMouth(); MushroomHall(); DeepHall(); Mine(); HallOfPillars();
+        CaveMouth(); CaveRock(); CaveFloors(); MushroomHall(); DeepHall(); Mine(); HallOfPillars();
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
         return $"cave built: {blocks.GetComponentsInChildren<Collider>().Length} colliders, {place.GetComponentsInChildren<MeshRenderer>().Length} things";
     }
@@ -123,6 +123,8 @@ public static partial class Map
         // The mountain above: high on the left, and lower and lower to the giant, with gaps where you see the sky
         foreach (var (x, z, w, y0, y1, lean) in new[] { (-72f, 326f, 26f, 30f, 72f, 0.24f), (-58f, 322f, 17f, 38f, 60f, 0.3f), (-49f, 324f, 15f, 34f, 71f, 0.2f), (-39f, 321f, 13f, 34f, 55f, 0.34f), (-31f, 323f, 14f, 30f, 63f, 0.22f), (-22.5f, 320f, 11f, 34f, 51f, 0.38f), (-15.4f, 321f, 8f, 26f, 45f, 0.3f), (5.4f, 321f, 11f, 28f, 46f, 0.34f), (15f, 321f, 13f, 32f, 41.5f, 0.38f), (27f, 322f, 15f, 24f, 40f, 0.3f), (39f, 324f, 18f, 14f, 35f, 0.3f) }) Crag("Top of the cliff", a, x, z, w, w * 0.8f, y0, y1, lean, n++, "Grey_Cliff", NoCollider);
         Sign("Sign at the mouth", -18f, 20f, 311.4f, -20f);
+        // The throat is rock too, not two painted boards
+        foreach (float z in new[] { 316.25f, 318.75f, 321.25f, 323.75f }) { RockSkin(null, new Vector3(-22.41f, 19.9f, z), 90f, 5.2f, 0.8f, null); RockSkin(null, new Vector3(-17.59f, 19.9f, z), -90f, 5.2f, 0.8f, null); }
         // The throat: roots that found a way in, stones that fell, and the first small light of the cave
         foreach (var (x, y, z, w, h, s) in new[] { (-22.5f, 19.6f, 316.4f, 1.5f, 3.4f, 1), (-17.5f, 19.6f, 318.2f, 1.7f, 2.5f, 2), (-22.6f, 19.6f, 320.4f, 1.7f, 4.4f, 3), (-17.4f, 19.6f, 322.4f, 1.5f, 3.8f, 4) }) Crag("Rock in the throat", a, x, z, w, w * 1.3f, y, y + h, 0.6f, 7460 + s, "Grey_Cave", NoCollider);
         foreach (var (kind, x, y, z, yaw, size) in new[] { ("Stalactite_a", -21.6f, 25.1f, 317.2f, 40f, 0.8f), ("Stalactite_c", -18.6f, 25.1f, 319.6f, 130f, 0.95f), ("Stalactite_b", -21f, 25.1f, 321.8f, 250f, 0.7f), ("Root_a", -17.9f, 24.8f, 316.6f, 70f, 0.8f), ("Root_b", -22f, 24.9f, 319f, 200f, 0.9f) }) Put(kind, a, new Vector3(x, y, z), yaw, size);
@@ -212,7 +214,7 @@ public static partial class Map
         // A forest of pillars. Their carved ring is as high as your eyes: a round eye, and the small ones with long ears
         int n = 7600; foreach (var (x, z, s) in new[] { (-12.6f, 393.4f, 2.4f), (-11.6f, 400.4f, 2.2f), (-7.9f, 400.9f, 2f), (-8f, 394.6f, 2.5f), (-3.4f, 396.4f, 2.3f), (-9.6f, 390f, 2.3f), (-4.4f, 391.2f, 2.5f), (0.6f, 392.6f, 2.3f), (0.4f, 399.4f, 2.4f) })
         {
-            Hide(Crag("Stone pillar", blocks, x, z, s, s, 3.4f, 16f, 0.86f, n, "Grey_Cave", Cover)); Put(n % 3 == 0 ? "Hall_Pillar_a" : n % 3 == 1 ? "Hall_Pillar_b" : "Hall_Pillar_c", a, new Vector3(x, 4f, z), Quaternion.Euler(0f, n * 45f % 360f, 0f), new Vector3(s / 2.05f, 1f, s / 2.05f)); n++;
+            Hide(Crag("Stone pillar", blocks, x, z, s, s, 3.4f, 16f, 0.86f, n, "Grey_Cave", Cover)); Put(n % 3 == 0 ? "Hall_Pillar_a" : n % 3 == 1 ? "Hall_Pillar_b" : "Hall_Pillar_c", a, new Vector3(x, 4f, z), Quaternion.Euler(0f, n * 45f % 360f, 0f), new Vector3(s / 2.05f, 1f, s / 2.05f)); Whole(a.GetChild(a.childCount - 1)).GetComponent<WholeFade>().slim = 0.9f; /* a pillar with a hole in it looks broken */ n++;
         }
         foreach (var (kind, x, z, yaw, size) in new[] { ('a', -13.8f, 395.3f, 20f, 0.8f), ('b', -9.8f, 401.2f, 200f, 1f), ('a', -6.3f, 394.9f, 130f, 0.95f), ('b', -1.8f, 397.6f, 60f, 1.05f), ('a', 1.5f, 397.3f, 250f, 1.05f), ('a', -7f, 388.9f, 310f, 1.15f), ('a', 1.2f, 389.3f, 75f, 0.9f) }) Gem(a, kind, x, 3.98f, z, yaw, size);
         Put("Puddle_a", a, new Vector3(-6.1f, 4.01f, 392.7f), 35f); Put("Puddle_b", a, new Vector3(-10.4f, 4.01f, 398.9f), 80f);

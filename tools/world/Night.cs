@@ -25,7 +25,7 @@ public static partial class Map
 
         var root = GameObject.Find("_Light").transform; var volume = Child(root, "Look").gameObject; var v = volume.GetComponent<Volume>(); if (!v) v = volume.AddComponent<Volume>(); v.isGlobal = true; v.sharedProfile = profile;
         var night = volume.GetComponent<Rei.Night>(); if (!night) night = volume.AddComponent<Rei.Night>();
-        Give(night, ("rim", Hex("#2a2d66")), ("insideFog", Hex("#2a1d56")), ("mist", new Color(0.36f, 0.42f, 0.77f, 0f)), ("mistHeight", new Vector2(-10f, 0f)));
+        Give(night, ("rim", Hex("#2a2d66")), ("insideFog", Hex("#2a1d56")), ("mist", new Color(0.20f, 0.53f, 0.68f, 0.92f)), ("mistHeight", new Vector2(-1.8f, 3.9f)));
         // The giant is far away, but it must not sink into the blue like a mountain. And it breathes.
         MakeMat("Paint_Giant", "#ffffff", 3, 30f, 0.05f, true, null, 0f, 0f, false); var skin = Load<Material>("Art/Materials/Paint_Giant.mat"); skin.SetFloat("_Painted", 1f); skin.SetFloat("_Fog", 0.42f); EditorUtility.SetDirty(skin); mats.Clear();
         foreach (var r in root.Find("Giant").GetComponentsInChildren<MeshRenderer>(true)) if (r.sharedMaterial && r.sharedMaterial.name.StartsWith("Paint")) r.sharedMaterial = skin;

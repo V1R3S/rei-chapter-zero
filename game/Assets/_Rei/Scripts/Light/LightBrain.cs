@@ -18,6 +18,7 @@ namespace Rei
         const float HeadTurn = 0.4f;
         const float FirstPatience = 5f; // times longer until it is sure, in the first seconds of a game
         const float Noticed = 4f; // seconds in the open until it comes to look
+        const float FirstStep = 1f; // metres. Before you have moved that far it does not see you: at the start of a place and after every catch you may look around
         const float PassesNear = 9f, LearnedAfter = 0.7f, FirstPart = 41f; // metres from the edge of the light, seconds, metres along the street
         const float LampWide = 0.42f; // width of the beam at the lamp, as a part of its width on the ground
         const float HazeAtLamp = 0.62f, HazeAtEnd = 0.22f; // how bright the beam is in the air
@@ -58,7 +59,8 @@ namespace Rei
         public event Action CaughtHero;
 
         MaterialPropertyBlock block;
-        bool looksAtOnePoint, isNew;
+        bool looksAtOnePoint, isNew, isWaiting;
+        Vector3 startedAt;
         float beamPower = 1f;
         float hiddenFor, inTheOpen;
         Vector3 chaseEdge, chaseEnd;
@@ -94,6 +96,7 @@ namespace Rei
             Mind.Begin(path.At(hero.transform.position, false), path.HidingPlaces());
             Mind.Patience = isNew ? FirstPatience : path.patience;
             inTheOpen = 0f;
+            WaitForAStep();
             if (isNew) Mind.StartFar(hero.transform.position);
         }
 
@@ -140,6 +143,7 @@ namespace Rei
         public void BeGone()
         {
             if (State == LightState.Off || State == LightState.Chase) return;
+            WaitForAStep();
             Mind.GoTo(path.At(hero.transform.position, false));
             Mind.LookAway();
             Mind.ArriveNow();
@@ -151,15 +155,22 @@ namespace Rei
         public bool CouldSeeStanding(Vector3 feet) => CouldSee(feet, Vector3.zero);
         bool CouldSee(Vector3 feet, Vector3 speed) => State != LightState.Off && LightSight.IsOpen(Lamp, feet, cover) && !Hiding.InGrass(feet, speed);
 
+        void WaitForAStep()
+        {
+            isWaiting = true;
+            startedAt = hero.transform.position;
+        }
+
         void Update()
         {
             if (IsHeld) return;
             Vector3 feet = hero.transform.position;
-            IsLit = State != LightState.Off && !IsBlind && LightSight.Sees(Lamp, Mind.Aim, HalfWidth, feet, cover) && !Hiding.InGrass(feet, hero.Velocity);
+            if ((feet - startedAt).sqrMagnitude > FirstStep * FirstStep) isWaiting = false;
+            IsLit = State != LightState.Off && !IsBlind && !isWaiting && LightSight.Sees(Lamp, Mind.Aim, HalfWidth, feet, cover) && !Hiding.InGrass(feet, hero.Velocity);
             if (isNew) Learn(feet);
             bool open = CouldSee(feet);
             if (!looksAtOnePoint && State != LightState.Off) Mind.GoTo(path.At(feet, open));
-            inTheOpen = open && !isNew && !IsBlind && !looksAtOnePoint && State == LightState.Search ? inTheOpen + Time.deltaTime : 0f;
+            inTheOpen = open && !isNew && !isWaiting && !IsBlind && !looksAtOnePoint && State == LightState.Search ? inTheOpen + Time.deltaTime : 0f;
             if (inTheOpen > Noticed) { inTheOpen = 0f; Mind.ComeAndLook(feet); }
             if (State == LightState.Chase) RunAfter();
             Mind.Step(Time.deltaTime, IsLit, feet, hero.Velocity);

@@ -41,7 +41,10 @@ namespace Rei
         const int Cover = 8, Ground = 9; // the layers of houses and walls, and of what carries you
         const float PushTime = 0.12f, LeaveTime = 0.35f; // seconds until the picture is out of a wall, and back at its place
         const float BesideView = 0.45f; // metres of air it wants on both sides of its view under rock
-        const float LensSize = 0.2f; // metres of free space around the camera, smaller than the hero, or a wall you lean on is missed
+        const float LensSize = 0.2f, LensInRock = 0.32f; // metres of free space around the camera, smaller than the hero, or a wall you lean on is missed. Slabs stand out of the rock
+
+        const float Nearest = 0.1f, EyesUp = 1.6f; // metres: with a wall right behind the hero the camera looks with its eyes, from this height (HeroNear.cs)
+        const float CloseBy = 1.2f, FarOff = 2.8f; // metres. From near it may look past the hero, from far the hero always stays in the picture
 
         static readonly RaycastHit[] hits = new RaycastHit[16];
         static readonly Collider[] around = new Collider[8];
@@ -57,6 +60,7 @@ namespace Rei
         float pushed, pushedSpeed; // metres the picture is closer than the camera itself, because a wall came between in a fast turn
         float free = 1f, freeSpeed; // how much of its distance the camera has: 1 is all, 0 is at the hero
 
+        float Ball => isOutside ? LensSize : LensInRock;
         float Soft => Mathf.SmoothStep(0f, 1f, glide); // 0 on the ground, 1 while gliding
 
         void OnEnable()
@@ -92,7 +96,7 @@ namespace Rei
                 pushedSpeed = 0f;
             }
             if (pushed <= 0.01f) return;
-            eye.position = body + way * (Mathf.Max(far - pushed, 0.6f) / far);
+            eye.position = body + way * (Mathf.Max(far - pushed, Nearest) / far);
             Vector3 angles = eye.eulerAngles;
             eye.rotation = Quaternion.Euler(WithHero(eye.position, Mathf.DeltaAngle(0f, angles.x)), angles.y, angles.z);
         }
@@ -102,10 +106,18 @@ namespace Rei
         {
             Vector3 way = (eye - body) / far;
             float room = far;
-            while (room > 1f && IsInside(body + way * room)) room -= 0.35f;
             int count = Physics.SphereCastNonAlloc(body, LensSize, way, hits, room, walls & ~(1 << Cover), QueryTriggerInteraction.Ignore);
-            for (int i = 0; i < count; i++) if (hits[i].distance < room && !IsSmall(hits[i].collider, true)) room = hits[i].distance;
+            for (int i = 0; i < count; i++) if (!IsSmall(hits[i].collider, true)) room = Mathf.Min(room, Ahead(hits[i], body, way, room));
+            while (room > 1f && IsInside(body + way * room)) room -= 0.35f; // last: in front of the ground there can be a house
             return room;
+        }
+
+        // The ball that feels the way can touch a wall before it starts: the hero leans on it. Unity calls that 0 metres, and the
+        // camera would jump into the head. Only what really lies ahead counts.
+        float Ahead(RaycastHit hit, Vector3 from, Vector3 way, float far)
+        {
+            if (hit.distance > 0f) return hit.distance;
+            return hit.collider.Raycast(new Ray(from, way), out RaycastHit wall, far + Ball) ? Mathf.Max(wall.distance - Ball, 0f) : far;
         }
 
         bool IsInside(Vector3 point)
@@ -120,7 +132,8 @@ namespace Rei
         {
             Vector3 to = hero.transform.position + Vector3.up * Body - eye;
             float hangs = Mathf.Atan2(-to.y, new Vector2(to.x, to.z).magnitude) * Mathf.Rad2Deg;
-            return Mathf.Clamp(down, hangs - KeepIn, hangs + KeepIn);
+            float keep = Mathf.Lerp(90f, KeepIn, Mathf.InverseLerp(CloseBy, FarOff, to.magnitude));
+            return Mathf.Clamp(down, hangs - keep, hangs + keep);
         }
 
         void Jump()
@@ -239,7 +252,8 @@ namespace Rei
             Vector3 body = Vector3.up * Body;
             float goal = Free(Vector3.up * OverHead, offset) < 1f ? Free(body, offset) : 1f;
             // Under rock it also comes closer when a wall is right beside its view, or that wall fills half the picture.
-            if (!isOutside) goal = Mathf.Min(goal, Free(body, offset, out _, BesideView, 1 << Cover));
+            // Not when the hero itself walks along that wall: then coming closer changes nothing.
+            if (!isOutside && !Physics.CheckSphere(hero.transform.position + body, Ball + BesideView, 1 << Cover, QueryTriggerInteraction.Ignore)) goal = Mathf.Min(goal, Free(body, offset, out _, BesideView, 1 << Cover));
             // It follows a little late, so the wall can also be where the camera still is.
             Vector3 late = cam.transform.position - hero.transform.position;
             // But when it hangs close to the hero already, it may always leave.
@@ -247,7 +261,7 @@ namespace Rei
             if (isThrough || (isOutside && !isStuck)) goal = 1f; // on its way up something may be in between for a moment. It gets a hole
             wall = Mathf.MoveTowards(wall, goal < 1f ? 1f : 0f, Time.deltaTime / WallTime);
             free = Mathf.SmoothDamp(free, goal, ref freeSpeed, goal < free ? settings.wallIn : settings.wallOut);
-            return Vector3.Lerp(body, offset, free);
+            return Vector3.Lerp(Vector3.up * Mathf.Lerp(EyesUp, Body, free * 3f), offset, free);
         }
 
         // How far you get from one point to another before a wall comes: 1 is all the way.
@@ -261,19 +275,22 @@ namespace Rei
             isGround = false;
             Vector3 way = to - from;
             float far = way.magnitude, free = far;
-            int count = Physics.SphereCastNonAlloc(hero.transform.position + from, LensSize + more, way.normalized, hits, far, layers, QueryTriggerInteraction.Ignore);
+            int count = Physics.SphereCastNonAlloc(hero.transform.position + from, Ball + more, way.normalized, hits, far, layers, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
             {
                 if (IsSmall(hits[i].collider, isOutside)) continue;
+                float room = Ahead(hits[i], hero.transform.position + from, way.normalized, far);
+                if (room >= far) continue;
                 isGround |= hits[i].collider.gameObject.layer != Cover;
-                if (hits[i].distance < free) free = hits[i].distance;
+                free = Mathf.Min(free, room);
             }
             return free / far;
         }
 
-        /// <summary>Trees, wagons and pillars: you look through them, so the camera can stay where it is.</summary>
+        /// <summary>Trees, wagons and pillars: you look through them, so the camera can stay where it is. Never through a door: what is behind it would be given away.</summary>
         public static bool IsSmall(Collider thing, bool isOutside = false)
         {
+            if (thing.attachedRigidbody && thing.GetComponentInParent<Gate>()) return false;
             Vector3 size = thing.bounds.size;
             float wide = Mathf.Max(size.x, size.z);
             return isOutside ? wide < (size.y > Tall ? SmallTall : SmallOutside) : wide < SmallThing;

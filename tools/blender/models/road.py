@@ -1042,6 +1042,22 @@ def Loading_Station():
     return m
 
 
+def Strip_Curtain():
+    """Old rubber strips in the hole of the station: the wagons push through, and nobody sees where they go.
+    4 m wide. (0, 0, 0) lies on the ground, it hangs from 2.75 m."""
+    m = Model("Strip_Curtain", 53)
+    m.box((0, 2.68, 0), (3.9, 0.14, 0.14), IRON, bevel=0.03, crooked=0.01)
+    m.box((0, 1.35, 0.16), (3.86, 2.7, 0.05), DARK, bevel=0, crooked=0)  # behind the strips it is black
+    x, i = -1.93, 0
+    while x < 1.86:
+        w = min(m.r(0.36, 0.50), 1.97 - x)
+        long = 2.62 - (0.55 if i == 3 else 0.12 * (i % 3))  # one is torn off
+        m.box((x + w / 2, 2.66 - long / 2, -0.03 - 0.045 * (i % 2)), (w + 0.05, long, 0.045), mix("shadow", "metal", 0.22 + 0.13 * (i % 2)), rot=(m.r(-1.2, 1.2), 0, m.r(-1.0, 1.0)), bevel=0.015, crooked=0.02, vary=0.06)
+        x, i = x + w, i + 1
+    m.occlude(reach=0.8, strength=0.4, rays=16, ground=0.0)
+    return m
+
+
 def Crane():
     """It stands beside the station and holds its hook over the rails. The hook is a part of its own and swings.
     Its arm points to -z and a little to -x."""
@@ -1355,6 +1371,6 @@ def Street_Lamp_e():
 MODELS = [Luggage_Heap_a, Luggage_Heap_b, Cold_Fire, Chalk_Game, Street_Lamp_e, Wagon_a, Wagon_b, Wagon_c, Rail_Straight_a, Rail_Straight_b, Rail_Curve, Rail_End, Broken_Wall_a, Broken_Wall_b, Car, Moving_Box_a, Moving_Box_b,
           Petrol_Station, Petrol_Pump_a, Petrol_Pump_b, Petrol_Shop, Old_Bench, Petrol_Sign, Letter_E, Phone_Box,
           Street_Lamp_a, Street_Lamp_b, Street_Lamp_c, Street_Lamp_d, Wire_Pole_a, Wire_Pole_b, Wires, Family_Sign, Bus_Stop,
-          Loading_Station, Crane, Road_Slab_a, Road_Slab_b, Road_Slab_c, Road_Crack_a, Road_Crack_b, Road_Line_a, Road_Line_b, Concrete_a, Concrete_b, Tyre_a, Tyre_b,
+          Loading_Station, Strip_Curtain, Crane, Road_Slab_a, Road_Slab_b, Road_Slab_c, Road_Crack_a, Road_Crack_b, Road_Line_a, Road_Line_b, Concrete_a, Concrete_b, Tyre_a, Tyre_b,
           Suitcase_a, Suitcase_b, Shoe, Dead_Bush_a, Dead_Bush_b]
 VIEWS.update({"Wagon_a": [(50, 24), (215, 10)], "Wagon_b": [(-50, 24), (215, 10)], "Wagon_c": [(-50, 24), (30, 40)]})

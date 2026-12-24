@@ -24,6 +24,8 @@ namespace Rei
         [Header("From far away")]
         [Tooltip("Rough shapes that you see from the other places. They are off while the real place is there.")] public GameObject standIn;
         [Tooltip("Belongs to the place but lies outside of it, for example the windows of the village.")] public GameObject also;
+        [Tooltip("How big the far village looks from here, and how far it is moved. Bigger far away, so you can still count your lights when you look back.")] [Min(1f)] public float homeSize = 1f;
+        public Vector3 homeMoves;
 
         [Header("The hero")]
         public bool canGlide;

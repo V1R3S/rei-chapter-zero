@@ -10,6 +10,7 @@ namespace Rei
     public class Wagons : MonoBehaviour
     {
         const float Near = 0.38f; // metres: half as wide as the hero, and a little air
+        const float Aside = 0.7f, End = 6f; // at the end of the rails a wagon also pushes the hero to the side: metres for every metre, metres before the end
         const float Top = 0.25f;  // metres the feet may be above the wagon and still stand on it
 
         [SerializeField] HeroMove hero;
@@ -50,20 +51,20 @@ namespace Rei
                 if (wagons[i].gameObject.activeSelf != here) wagons[i].gameObject.SetActive(here);
                 if (!here) continue;
                 wagons[i].SetPositionAndRotation(from.position + rails / seen * way, along);
-                if (step > 0f) push += Push(wagons[i], rails / seen * step);
+                if (step > 0f) push += Push(wagons[i], rails / seen * step, seen - way < End);
             }
             Physics.SyncTransforms(); // the light asks this frame who is in the shadow
             if (push != Vector3.zero) hero.Carry(push);
         }
 
         // On top: the hero rides along. In front: it is pushed out of the way.
-        Vector3 Push(Transform wagon, Vector3 step)
+        Vector3 Push(Transform wagon, Vector3 step, bool atEnd)
         {
             Vector3 feet = wagon.InverseTransformPoint(hero.transform.position);
             if (Mathf.Abs(feet.x) > size.x / 2f + Near || Mathf.Abs(feet.z) > size.z / 2f + Near) return Vector3.zero;
             if (Mathf.Abs(feet.y - size.y) < Top && hero.IsGrounded) return step;
             if (feet.y > size.y - Top || feet.y < -1.5f || feet.z < 0f) return Vector3.zero;
-            return step;
+            return atEnd ? step + wagon.right * (Mathf.Sign(feet.x) * step.magnitude * Aside) : step;
         }
     }
 }

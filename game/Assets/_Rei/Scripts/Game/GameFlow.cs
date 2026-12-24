@@ -197,6 +197,9 @@ namespace Rei
                 other.gameObject.SetActive(here);
                 if (other.also) other.also.SetActive(here);
                 if (other.standIn) other.standIn.SetActive(!here);
+                if (other.number != 1 || !other.standIn) continue;
+                other.standIn.transform.localScale = Vector3.one * place.homeSize;
+                other.standIn.transform.localPosition = place.homeMoves;
             }
             Physics.SyncTransforms();
         }

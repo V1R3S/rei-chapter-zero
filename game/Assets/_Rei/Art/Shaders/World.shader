@@ -182,7 +182,7 @@ Shader "Rei/World"
                 color += warm * min(1.0, 0.62 / max(max(warm.r, max(warm.g, warm.b)), 0.001)); // many small lights together never burn a hole into the picture
                 color = lerp(color, input.color.rgb * _GlowPower, input.color.a);
                 color += _Emission.rgb;
-                color = lerp(color, _ReiMist.rgb, _ReiMist.a * smoothstep(_ReiMistHeight.y, _ReiMistHeight.x, input.positionWS.y));
+                color = lerp(color, _ReiMist.rgb, _ReiMist.a * _ReiInside * smoothstep(_ReiMistHeight.y, _ReiMistHeight.x, input.positionWS.y)); // only in the mountain: the glow over the lake
                 // Far things turn blue. That is what makes the night deep.
                 float far = max(distance(_WorldSpaceCameraPos, input.positionWS) - 8.0, 0.0);
                 half blue = (1.0 - exp(-far * unity_FogParams.y * 0.6931)) * 0.86 * _Fog;

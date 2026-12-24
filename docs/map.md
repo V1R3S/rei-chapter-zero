@@ -84,7 +84,7 @@ You always go down and always forward, about 500 m. You never go back. When you 
 **The way**
 - **The mushroom hall.** Mushrooms as big as umbrellas, puddles that shine, drops from the ceiling. The first crack in the ground, easy to cross.
 - A crooked corridor. Behind every corner you lose sight of it, and then it walks.
-- **The deep hall.** The floor is gone. Broken pillars stand in the black, and you throw yourself from one to the next. You must look forward to jump. And you know what is behind you. Far below lies a still lake that shines a little, so you see how deep it is.
+- **The deep hall.** The floor is gone. Broken pillars stand in the black, and you throw yourself from one to the next. You must look forward to jump. And you know what is behind you. Far below lies a still lake. It glows, and the walls and pillars sink into that glow, so you see how deep it is.
 - An old mine corridor with wooden supports, lamps that no longer burn, and the first rails.
 - **The hall of pillars.** Stone pillars stand close together like a forest, with pale crystals growing out of them. Every pillar hides it for a moment. Each time you see it again, it is closer.
 
@@ -92,14 +92,14 @@ You always go down and always forward, about 500 m. You never go back. When you 
 **The fast way:** through the deep hall on the smaller pillars at the side, without one look back.
 **Colors and ground:** dark indigo, wet black-violet stone, blue-green mushrooms, pale violet crystals.
 **Sound:** drops, echo, your breath, its steps. No music.
-**The end:** a double door of old wood and iron. A thin orange line shines below it.
+**The end:** a double door of old wood and iron. It hears you coming and creeps up, slowly, while something comes closer behind you. You turn round and stare at it. The only thing that tells you when to run is the warm light that grows on the pillars.
 
 ## 5. The road
 
 **The first look.** The door opens, and the sky is enormous. The giant sits right above you. Its feet stand left and right of the road, each as big as five houses, and you have to lift your head to see the lamp. At the end of the road stands the bus, with its door open.
 
 **The way**
-- An old loading station with a crane. Rusty wagons roll slowly along the rails on their own, one after the other.
+- An old loading station with a crane. Rusty wagons roll slowly along the rails on their own, one after the other, and push through an old rubber curtain into its dark.
 - Bent street lamps, all dark except one that flickers. Wires hang from their poles.
 - A small, dead petrol station with a roof on thin pillars. A telephone box. Its receiver hangs down and swings.
 - A big faded sign with a happy family and the name of the village.

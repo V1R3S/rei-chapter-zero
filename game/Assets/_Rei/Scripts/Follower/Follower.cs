@@ -19,6 +19,7 @@ namespace Rei
         const float Hop = 1.9f;                 // metres it is nearer every time
         const float Back = 14f;                 // metres it looks back along the way for a place where it can stand
         const float Lens = 2.6f, AtLens = 1.7f; // metres. It never steps right in front of the camera, and goes away when the camera comes to it
+        const float FirstStep = 1f;             // metres. It waits until you have moved that far, at the start of a place and after every catch
         const float Taller = 0.035f;            // for every lost house. With one house left it is a quarter taller
 
         [SerializeField] HeroMove hero;
@@ -46,7 +47,8 @@ namespace Rei
         Renderer[] skin;
         float shownAt; // metres on the trail
         int blocks;
-        bool isStatue, isLeft;
+        bool isStatue, isLeft, isResting;
+        Vector3 restsFor; // where the hero stood when it began to wait
 
         void Awake()
         {
@@ -70,6 +72,13 @@ namespace Rei
             Trail.Begin(Array.ConvertAll(lead, point => point.position));
             Trail.Add(hero.transform.position);
             Mind.Begin();
+            Rest();
+        }
+
+        void Rest()
+        {
+            isResting = true;
+            restsFor = hero.transform.position;
         }
 
         public void SwitchOff()
@@ -116,17 +125,19 @@ namespace Rei
         {
             Trail.CutBack(hero.transform.position);
             if (Mind.State != FollowerState.Off) Mind.Begin();
+            Rest();
         }
 
         void LateUpdate()
         {
             if (IsHeld || isStatue || Time.deltaTime <= 0f) return;
             if (hero.IsGrounded) Trail.Add(hero.transform.position);
+            if ((hero.transform.position - restsFor).sqrMagnitude > FirstStep * FirstStep) isResting = false;
             Vector3 at = look.gameObject.activeSelf ? transform.position : Mind.Position;
             bool inPicture = CanSee(at);
             IsSeen = inPicture && InFront(at);
             // It must never pop up in the picture, not even behind the hero.
-            Mind.Step(Time.deltaTime, Mind.State == FollowerState.Hidden ? inPicture : IsSeen, hero.transform.position);
+            Mind.Step(isResting ? 0f : Time.deltaTime, Mind.State == FollowerState.Hidden ? inPicture : IsSeen, hero.transform.position);
             Show();
             bool atLens = !isStatue && FromLens(transform.position) < AtLens;
             foreach (Renderer part in skin) part.forceRenderingOff = atLens;

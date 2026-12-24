@@ -6,6 +6,8 @@ namespace Rei
     /// <summary>
     /// The dark passage between two places. The door behind the hero falls shut, then nobody can see out: the old place is
     /// switched off, the giant sits somewhere else, and the door in front opens. The hero never has to stop.
+    /// One door is old and heavy: it is closed, and creeps up when the hero comes near. Until there is room below it, something
+    /// else comes near too. Warm light falls out under it, so you see that it opens while you look the other way.
     /// In the scene both doors stand closed.
     /// </summary>
     [RequireComponent(typeof(BoxCollider))]
@@ -19,6 +21,23 @@ namespace Rei
         [Tooltip("Metres a door moves up when it is open.")] [SerializeField] float lift = 5f;
         [SerializeField] float closeTime = 0.3f, darkTime = 0.25f, openTime = 0.6f; // seconds
 
+        [Header("The old, heavy door")]
+        [Tooltip("Metres per second. 0: the way in stands open from the start.")] [SerializeField] float creeps;
+        [Tooltip("Metres. When the hero is as near as this, the door begins to move.")] [SerializeField] float wakes = 14.5f;
+        [Tooltip("The light behind it. It gets as strong as the door is open.")] [SerializeField] Glow glow;
+
+        const float Slit = 1.55f, Fast = 2.6f; // metres: from here on there is room for the hero, and the door goes faster (metres per second)
+        const float Shiver = 0.012f;           // metres
+
+        float height; // metres the old door is up
+        bool isAwake;
+        Color light;
+
+        /// <summary>The hero can run into the passage.</summary>
+        public bool IsOpen => isPassed || creeps <= 0f || height >= Slit;
+        /// <summary>Where the way in is.</summary>
+        public Vector3 Entry => transform.TransformPoint(entryClosed);
+
         /// <summary>A door has fallen shut behind the hero.</summary>
         public static event System.Action Fell;
 
@@ -29,6 +48,7 @@ namespace Rei
         {
             entryClosed = entry.localPosition;
             exitClosed = exit.localPosition;
+            if (glow) light = glow.color;
             run.PlaceStarted += OnPlace;
         }
 
@@ -40,9 +60,25 @@ namespace Rei
             if (isPassed && place == next.number) return; // this gate itself has done it, and its doors are still moving
             StopAllCoroutines();
             isPassed = place >= next.number;
-            entry.localPosition = isPassed ? entryClosed : entryClosed + Vector3.up * lift;
+            height = 0f;
+            isAwake = false;
+            entry.localPosition = isPassed || creeps > 0f ? entryClosed : entryClosed + Vector3.up * lift;
+            Shine();
             exit.localPosition = isPassed ? exitClosed + Vector3.up * lift : exitClosed;
         }
+
+        void Update()
+        {
+            if (creeps <= 0f || isPassed || height >= lift || Time.deltaTime <= 0f) return;
+            isAwake |= Vector3.Distance(hero.transform.position, Entry) < wakes;
+            if (!isAwake) return;
+            height = Mathf.MoveTowards(height, lift, (height < Slit ? creeps : Fast) * Time.deltaTime);
+            float shiver = height < Slit ? Mathf.Sin(Time.time * 47f) * Shiver : 0f;
+            entry.localPosition = entryClosed + new Vector3(shiver, height, 0f);
+            Shine();
+        }
+
+        void Shine() { if (glow) glow.color = light * (isPassed ? 0f : Mathf.Clamp01(height / Slit)); }
 
         void OnTriggerEnter(Collider other)
         {
@@ -56,6 +92,7 @@ namespace Rei
         {
             yield return Move(entry, entryClosed, closeTime, true);
             Fell?.Invoke();
+            Shine();
             yield return new WaitForSeconds(darkTime);
             flow.Enter(next);
             yield return Move(exit, exitClosed + Vector3.up * lift, openTime, false);

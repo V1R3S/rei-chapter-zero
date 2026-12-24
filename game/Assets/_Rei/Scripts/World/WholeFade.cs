@@ -8,7 +8,7 @@ namespace Rei
     /// </summary>
     public class WholeFade : MonoBehaviour
     {
-        const float Time0 = 0.18f, Before = 1f; // seconds; metres in front of the hero
+        const float Time0 = 0.18f, Before = 0.45f; // seconds; metres in front of the hero
         static readonly int Gone = Shader.PropertyToID("_Gone");
 
         [Tooltip("The part of its box that counts. A crown is thinner than its box, a frame of beams is not.")] public float slim = 0.7f;

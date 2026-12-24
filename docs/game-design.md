@@ -45,7 +45,7 @@ Khaled's own words from 2026-12-22. Every gate is judged against them. If a chan
 - **Which house goes dark:** always the next one in a fixed order, so the lights on the mountain go out one after the other.
 - **Water, or a fall:** one second later you are back at your last safe place. No house is lost.
 - **Last safe place:** the last point on the ground where the light would not see you standing, for half a second, or the last gate. So high grass counts, also when you ran through it. In the cave it is the last hall you entered. A dark wall or house within 10 m that you ran past counts too, even when you did not stop there.
-- **After a catch** the light looks elsewhere for 1.5 s, at a point at least 22 m from where it caught you, and the follower starts again behind you, 15 m, in the cave 10.5 m. It waits until you have walked one metre, so nobody loses lights while the hero just stands there after a catch.
+- **After a catch** the light looks elsewhere for 1.5 s, at a point at least 22 m from where it caught you, and the follower starts again behind you, 15 m, in the cave 10.5 m. Light and follower both wait until you have walked one metre, after a catch and at the start of every place. So you can always look around in peace first, and nobody loses lights while the hero just stands there.
 - **The clock** starts with the first key press and ends when you are in the bus.
 - **Best result:** more lights first. With the same lights, the shorter time.
 - **The clock is hidden in your first game.** After one finished game it is shown small in the top right corner.
@@ -67,7 +67,7 @@ One map, always downhill. Every place has its own ground, its own things, and it
 
 **The bus.** It stands across the road, so you see its warm windows and the open door in front of you. The engine runs. The light sweeps after you down the road, a little slower than you run. You throw yourself in, the door closes, and the bus drives between the giant’s feet out of the haunted place.
 
-**The ending, a proposal:** you look out of the back window. On the mountain the lights that you saved still burn. Everyone who lived behind one of them sits in the bus. For every house that went dark a seat stays empty. When the bus drives into the tunnel, something sits down in one of the empty seats. If all eight lights burn, there is no free seat for it. So the perfect game is the only one in which you really escape.
+**The ending, a proposal:** you look out of the back window. On the mountain the lights that you saved still burn. Everyone who lived behind one of them sits in the bus. For every house that went dark a seat stays empty. When the bus drives into the tunnel, something sits down in one of the empty seats. If all eight lights burn, there is no free seat for it. So the perfect game is the only one in which you really escape. Then the passengers greet you: one lantern after the other jumps up, from the last row to the first, twice.
 
 ## The first minute
 
@@ -87,6 +87,7 @@ One map, always downhill. Every place has its own ground, its own things, and it
 - **It never falls back further than 15 m,** in the cave 10.5 m. When it is further away it hurries, and nobody sees that. So standing still is just as dangerous after a long run as at the start, and in the cave you have only a second and a half.
 - **It only stands on ground.** Where your way goes through the air, it waits at the edge and is on the other side a moment later. It never steps right in front of the camera.
 - **In the grass it is a little slower** (4.4 m/s), because there you meet it for the first time, together with the light. In the cave it is a little faster than you (6.2 m/s), because there it is the only danger: who runs without a mistake gets through, one stumble and you have to look back. On the road it has its normal speed.
+- **The mine door makes you look back.** At the end of the cave stands an old, heavy door. It wakes up when you are 14.5 m away and creeps up by 24 cm a second. Warm light falls out below it, over the pillars behind you. The follower is faster than the door: you have to turn round and hold it with your eyes, and the light on the pillars tells you when you can go. After about 4 seconds there is room for you. It opens again from the start after a catch.
 - It is slower than you. Whoever runs gets away, whoever hides or hesitates does not.
 - **The first time it does you no harm.** In the high grass it walks up to 4.5 m behind you and waits there for up to 8 seconds, and "Look behind you" appears. As soon as you have looked at it from near, it is dangerous. After those 8 seconds too.
 - **In the high grass you hear it rustle,** also when you stand still yourself.
@@ -142,7 +143,7 @@ Metres. x is right, y is up, z is forward, always towards the giant and the bus.
 - **The stretches in the open get longer:** 6 m at the start, 14 m on the market, 20 m over the bridge, 16 m on the tower square. The last hiding place is 19 m before the gate.
 - **Three ways through the village:** on the ground from shade to shade (34 s without waiting), over the roofs and the water channel (26 s, 14 jumps, nearly no shade), and through the forest (30 s, only thin trunks, over a fallen tree).
 - **You are on a mountain, so nearly every other top is lower than you.** Below the edge are clouds. Only the summit behind the village and the giant are higher.
-- **You see the village from everywhere except the cave.** It stands on the top, so every light that goes out is visible when you look back. That gives looking back a second reason.
+- **You see the village from everywhere except the cave.** It stands on the top, so every light that goes out is visible when you look back. That gives looking back a second reason. From the road it is 450 m away, so there it is drawn 1.9 times as big and a little to the side, or nobody could count the windows.
 - **Keep the view to the bus free.** You see its windows from the first second, exactly through the first street. So near x 0 nothing in the later places may be higher than `64 - 0.12 × (z + 9)`: 49 at z 114, 39 at z 194, 25 at z 314, 14 at z 404. Higher things stand left of x -4. That is why the lamp stands on the right.
 - **Distances between two hiding places:** 8 to 20 m. Only the broken bridge is longer: 24 m.
 - **Two ways through every place:** a safe one on the ground and a fast one higher up. This makes the places rich without a new rule or a new key.

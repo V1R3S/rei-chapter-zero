@@ -39,7 +39,7 @@ public static class Player
         Time.captureDeltaTime = Dt;
         var done = new TaskCompletionSource<bool>(); int last = -1;
         var stack = new Stack<IEnumerator>();
-        stack.Push(what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "feel" ? Feel() : what == "switches" ? Switches() : what.StartsWith("whole") ? Whole(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "meet" ? Meet() : what == "feather" ? TakeFeather() : what.StartsWith("stand") ? Stand(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("camera") ? CameraWalk() : Shots());
+        stack.Push(what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "idle" ? Idle() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "feel" ? Feel() : what.StartsWith("grid") ? Grid(what[4] - '0') : what == "switches" ? Switches() : what.StartsWith("whole") ? Whole(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "meet" ? Meet() : what == "feather" ? TakeFeather() : what.StartsWith("stand") ? Stand(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("camera") ? CameraWalk() : Shots());
         Action tick = () =>
         {
             if (InputState.currentUpdateType != InputUpdateType.Dynamic || Time.frameCount == last || done.Task.IsCompleted) return;
@@ -228,6 +228,18 @@ public static class Player
 
     // "stand name x,z,yaw,pitch,fromHeight; ...": puts the hero there, looks that way and takes a picture stand-name-N.png. The light does not catch.
     // "stand3 name ..." does it in place 3.
+    // Nobody touches anything: at the start of a place nothing may happen to you, however long you look around. The same after a catch.
+    static IEnumerator Idle()
+    {
+        var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); var run = UnityEngine.Object.FindAnyObjectByType<RunState>();
+        foreach (int number in new[] { 1, 2, 3, 4, 5 })
+        {
+            if (number == 1) yield return ToStart(); else { Map.In(number); flow.StartAt(flow.PlaceNumber(number)); }
+            yield return Wait(number == 1 ? 3.2f : 1.2f); stick = Vector2.zero; int before = run.Lights; Vector3 at = Pos; yield return Wait(40f);
+            bool good = run.Lights == before && (Pos - at).magnitude < 0.3f; failed |= !good; log.AppendLine($"  place {number}: 40 s without a step at {at}: {(good ? "nothing happens" : "CAUGHT")}");
+        }
+    }
+
     static IEnumerator Stand(int number)
     {
         int gap = otherWay.IndexOf(' '), n = 0; string name = otherWay.Substring(0, gap); if (number == 1) yield return ToStart(); else { var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); Map.In(number); flow.StartAt(flow.PlaceNumber(number)); } yield return Wait(number == 1 ? 3.2f : 1.2f); UnityEngine.Object.FindAnyObjectByType<LightBrain>().IsBlind = true;
@@ -277,6 +289,9 @@ public static class Player
             int before0 = caught; if (it.Mind.State == FollowerState.Walks) close = Mathf.Min(close, it.Mind.Behind);
             if (careful && (p == 1 || way[p - 1].hide > 0)) { c = p == 1 ? 0 : parts.FindIndex(q => q.hide == way[p - 1].hide); stick = Vector2.zero; float w = 0f; while (w < 12f && caught == before0 && !Map.CanGo(brain, (number == 3 ? parts = Map.Crossings(chosen) : parts)[c].run, 0.12f)) { /* clouds drift: look again every time */ yield return null; w += Dt; if (it.Mind.State == FollowerState.Walks && it.Mind.Behind < 7f) { float s = clock; looks++; yield return Turn(180f, 0.35f, 1.6f); yield return Turn(-180f, 0.35f, 0.1f); w += clock - s; } } waited += w; longest = Mathf.Max(longest, w); }
             var to = new Vector2(way[p].x, way[p].z); bool jumpHere = way[p].how == 'j'; if (way[p].how == 'g') { stick = Vector2.zero; yield return GlideTo(to, () => caught > before0); } int before = before0; float t = 0f; Vector3 old = Pos;
+            // An old door that is still closed: the careful one looks back until there is room below it, the clumsy one runs against it
+            var door = UnityEngine.Object.FindObjectsByType<Gate>(FindObjectsInactive.Exclude).FirstOrDefault(g => !g.IsOpen && to.y > g.Entry.z && Pos.z < g.Entry.z);
+            if (door) { float since = clock; if (careful) { var before2 = new Vector2(door.Entry.x, door.Entry.z - 1.2f); while (!door.IsOpen && caught == before) { Vector2 d = before2 - Flat(Pos); stick = d.magnitude < 0.4f ? Vector2.zero : d.normalized; if (stick == Vector2.zero && it.Mind.State == FollowerState.Walks && it.Mind.Behind < 7f) { looks++; float near = it.Mind.Behind; yield return Turn(180f, 0.35f, 0f); while (!door.IsOpen && caught == before) yield return null; log.AppendLine($"  looks at it in front of the door: {near:0.0} m away when it turned, {it.Mind.Behind:0.0} m when the door was open"); if (shots) yield return Shot("door", "door-look"); yield return Turn(-180f, 0.3f, 0f); } else yield return null; } } else while (!door.IsOpen && caught == before) { stick = (to - Flat(Pos)).normalized; yield return null; } log.AppendLine($"  the old door: {clock - since:0.0} s in front of it"); }
             if (jumpHere)
             {
                 stick = Vector2.zero; while ((hero.GettingUp > 0f || hero.Velocity.magnitude > 0.3f && way[p - 1].how == 'w') && t < 1f && caught == before) { yield return null; t += Dt; } t = 0f; Vector2 dir = (to - Flat(Pos)).normalized; stick = dir; jump = true; var flight = $"from {Pos}"; float next = 0f; yield return null; yield return null;
@@ -301,6 +316,24 @@ public static class Player
 
     // From the first street to the bus, through every gate, without a break
     // Places go off and on while the hero stands in the gate between them. The floor must carry all the time.
+    // Puts the hero on every free spot of a place, against every wall, and looks into four directions. Where is the camera too close,
+    // inside of something, or the hero not in the picture? Takes a picture of the worst spots: grid-N.png
+    static IEnumerator Grid(int number)
+    {
+        var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); Map.In(number); flow.StartAt(flow.PlaceNumber(number)); yield return Wait(1.2f); UnityEngine.Object.FindAnyObjectByType<LightBrain>().IsBlind = true; var follower = UnityEngine.Object.FindAnyObjectByType<Follower>(); if (follower) follower.SwitchOff();
+        var spots = new List<(Vector3 at, float need)>(); foreach (var (x, z, up) in Map.GridOf(number)) { float y = Map.Height(x, z, up); if (float.IsNaN(y) || up < 90f && y < up - 8f) continue; var at = new Vector3(x, y + 0.06f, z); if (Physics.CheckCapsule(at + Vector3.up * 0.34f, at + Vector3.up * 0.9f, 0.3f, 1 << 8 | 1 << 9, QueryTriggerInteraction.Ignore)) continue; bool nearWall = Physics.CheckSphere(at + Vector3.up * 0.9f, 1.3f, 1 << 8, QueryTriggerInteraction.Ignore); spots.Add((at, nearWall ? 1f : 0f)); }
+        var look = UnityEngine.Object.FindAnyObjectByType<MouseLook>(); var goal = typeof(MouseLook).GetField("goal", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance); var near = UnityEngine.Object.FindAnyObjectByType<HeroNear>(); var cam = Camera.main; int all = 0, close = 0, inside = 0, gone = 0, half = 0, shot = 0; var bad = new List<string>();
+        foreach (var (at, wall) in spots.OrderByDescending(s => s.need).Take(150))
+            foreach (float yaw in new[] { 0f, 90f, 180f, 270f })
+            {
+                hero.Teleport(at); for (int i = 0; i < 40; i++) { goal.SetValue(look, new Vector2(yaw, 0f)); yield return null; }
+                all++; var eye = cam.transform.position; float d = Vector3.Distance(eye, Pos + Vector3.up * 0.95f); var v = cam.WorldToViewportPoint(Pos + Vector3.up * 0.6f); bool isIn = Physics.CheckSphere(eye, 0.05f, 1 << 8 | 1 << 9, QueryTriggerInteraction.Ignore), away = near && near.IsAway, out_ = !away && (v.z < 0f || v.x < 0f || v.x > 1f || v.y < 0f || v.y > 1f);
+                if (d < 2f) close++; if (d < 2f && !away) half++; if (isIn) inside++; if (out_) gone++;
+                if ((isIn || out_ || d < 2f && !away) && bad.Count < 60) { bad.Add($"({Pos.x:0.0},{Pos.z:0.0}) yaw {yaw:0} {d:0.0} m{(isIn ? " INSIDE" : "")}{(out_ ? " NOT IN THE PICTURE" : "")}{(away ? "" : " hero shown")}"); if (shot < 16) yield return Shot("grid", "grid-" + shot++); }
+            }
+        log.AppendLine($"grid of place {number}: {spots.Count} spots, {all} views. Closer than 2 m {close}, of these with the hero in the way {half}, camera inside of something {inside}, hero not in the picture {gone}"); foreach (var b in bad.Take(24)) log.AppendLine("  " + b);
+    }
+
     // What the lens of the real camera does while you run, throw yourself, land and are seen.
     static IEnumerator Feel()
     {

@@ -7,7 +7,8 @@ namespace Rei
     /// <summary>
     /// The drive out, in two pictures. First out of the back window: on the mountain burn the lights you have saved, and what
     /// has followed you stands on the road. The bus goes between the giant's feet into the tunnel. Then the seats, in the tunnel: one for every house. Whoever still had a
-    /// light sits there and holds it. The other seats stay empty, and that is one seat too many.
+    /// light sits there and holds it. The other seats stay empty, and that is one seat too many. When nobody is missing, they
+    /// greet you: one light after the other jumps up, from the last row to the first.
     /// The place where this happens is only switched on for the ending.
     /// </summary>
     public class Ending : MonoBehaviour
@@ -37,6 +38,8 @@ namespace Rei
         [Header("Seconds")]
         [SerializeField] float seatsTime = 2.6f;
         [SerializeField] float darkTime = 0.45f, guestTime = 2.4f;
+
+        const float NextGreets = 0.17f, GreetTime = 0.62f, Hop = 0.13f, Brighter = 2.4f; // seconds, seconds, metres, times
 
         /// <summary>It is dark for a moment. When the light is back, somebody else is there.</summary>
         public event Action GuestSatDown;
@@ -71,6 +74,7 @@ namespace Rei
                 yield return veil.Fade(0f, 0.08f);
                 yield return Wait(guestTime, skip);
             }
+            else yield return Greet(skip);
             yield return veil.Fade(1f, 0.6f);
             Block(true);
             // Behind the result: the village where it began, with the lights that still burn. The giant does not sit there any more.
@@ -79,6 +83,34 @@ namespace Rei
             seatsView.SetActive(false);
             endView.SetActive(true);
             yield return null;
+        }
+
+        IEnumerator Greet(Func<bool> skip)
+        {
+            Glow[] lights = Array.ConvertAll(people, one => one.GetComponentInChildren<Glow>(true));
+            Color[] colors = Array.ConvertAll(lights, one => one.color);
+            float all = NextGreets * (people.Length - 1) + GreetTime;
+            for (int round = 0; round < 2; round++)
+                for (float t = 0f; t < all && !skip(); t += Time.deltaTime)
+                {
+                    for (int i = 0; i < people.Length; i++)
+                    {
+                        float mine = Mathf.Clamp01((t - NextGreets * (people.Length - 1 - i)) / GreetTime), up = Mathf.Sin(mine * Mathf.PI);
+                        Transform body = people[i].transform;
+                        body.localPosition = Vector3.up * (up * Hop);
+                        body.localScale = new Vector3(1f - 0.05f * up, 1f + 0.09f * up, 1f - 0.05f * up);
+                        body.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(mine * Mathf.PI * 2f) * 6f);
+                        lights[i].color = colors[i] * Mathf.Lerp(1f, Brighter, up);
+                    }
+                    yield return null;
+                }
+            for (int i = 0; i < people.Length; i++)
+            {
+                people[i].transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                people[i].transform.localScale = Vector3.one;
+                lights[i].color = colors[i];
+            }
+            yield return Wait(0.8f, skip);
         }
 
         void Prepare()

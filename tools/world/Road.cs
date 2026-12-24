@@ -10,7 +10,7 @@ public static partial class Map
 
     public static readonly P[] RoadWay =
     {
-        new P(RoadX, 410.5f), new P(RoadX, 416f), new P(-4.6f, 427.2f, 1), new P(-1.6f, 427.6f), new P(-0.9f, 443.6f, 2), new P(1.4f, 444.4f), new P(4.6f, 456.4f, 3), new P(2.1f, 457f), new P(RoadX, 466f), new P(1.2f, 475f), new P(1.2f, 478f), new P(RoadX, 487f), new P(RoadX, 502.4f)
+        new P(RoadX, 410.5f), new P(RoadX, 416f), new P(-4.6f, 427.2f, 1), new P(-1.6f, 427.6f), new P(-0.9f, 443.6f, 2), new P(1.4f, 444.4f), new P(3.5f, 455.2f, 3), new P(2.1f, 457f), new P(RoadX, 466f), new P(1.2f, 475f), new P(1.2f, 478f), new P(RoadX, 487f), new P(RoadX, 502.4f)
     };
     // Over the roof of the petrol station: car, canopy, billboard. Faster, and nearly always in the light.
     public static readonly P[] RoadWagonWay = { new P(RoadX, 410.5f), new P(RoadX, 415.5f), new P(2.4f, 420f), new P(5.5f, 424f), new P(5.5f, 456f), new P(2.1f, 457f), new P(RoadX, 466f), new P(1.2f, 475f), new P(1.2f, 478f), new P(RoadX, 487f), new P(RoadX, 502.4f) };
@@ -99,9 +99,9 @@ public static partial class Map
         // The loading house: the wagons roll into the dark. Its shadow is the last one before the bus.
         var b = T("Loading house", blocks); var c = T("Loading house", art); float y = RoadY(459f);
         B("Back wall", b, 3f, 8f, -1f, 4.6f, 461.4f, 462f, "Grey_Wall2", Cover); B("Wall left", b, 3f, 3.5f, -1f, 4.6f, 457.6f, 461.4f, "Grey_Wall2", Cover); B("Wall right", b, 7.5f, 8f, -1f, 4.6f, 457.6f, 461.4f, "Grey_Wall2", Cover); B("Wall over the hole", b, 3.5f, 7.5f, 3.6f, 4.6f, 457.6f, 458.2f, "Grey_Wall2", Cover);
-        Box("Roof", b, new Vector3(5.5f, 4.95f, 459.8f), new Vector3(6f, 0.34f, 5.6f), "Grey_Roof", Cover, Quaternion.Euler(-6f, 0f, 0f)); B("Stop of the wagons", b, 3.5f, 7.5f, -1f, 3.6f, 460.3f, 461.4f, "Grey_Giant", Cover); B("Dark in the loading house", c, 3.52f, 7.48f, y - 0.1f, 3.6f, 460.24f, 460.3f, "Grey_Giant", NoCollider);
+        Box("Roof", b, new Vector3(5.5f, 4.95f, 459.8f), new Vector3(6f, 0.34f, 5.6f), "Grey_Roof", Cover, Quaternion.Euler(-6f, 0f, 0f)); B("Behind the curtain", b, 3.5f, 7.5f, -1f, 4.6f, 458.05f, 461.4f, "Grey_Giant", Cover); // the wagons go through the curtain, you and the camera do not
         Unseen("Bin behind the loading house", b, new Vector3(RailX, y + 0.8f, 463f), new Vector3(3f, 3.6f, 2f), Cover); // the wagons come to rest in it
-        HideAll(b); Put("Loading_Station", c, new Vector3(RailX, y, 459.7f)); var crane = Put("Crane", c, new Vector3(8.55f, RoadY(458.5f), 458.5f)); SetVector(Loose(crane.Find("Hook")).gameObject.AddComponent<Sway>(), "angle", new Vector3(2.5f, 0f, 4f));
+        HideAll(b); Put("Loading_Station", c, new Vector3(RailX, y, 459.7f)); Put("Strip_Curtain", c, new Vector3(RailX, y, 457.86f)); var crane = Put("Crane", c, new Vector3(8.55f, RoadY(458.5f), 458.5f)); SetVector(Loose(crane.Find("Hook")).gameObject.AddComponent<Sway>(), "angle", new Vector3(2.5f, 0f, 4f));
         TunnelMouth(art);
         // Five wagons, each with other things in it
         var w = T("Wagons", blocks); var from = T("From", w, new Vector3(RailX, RoadY(414f) + 0.03f, 408.6f)); var to = T("To", w, new Vector3(RailX, RoadY(462f), 462f)); var all = new List<UnityEngine.Object>();
@@ -172,7 +172,9 @@ public static partial class Map
         OnRoad("Cold_Fire", a, 5.0f, 483.4f, 205f, 0f); OnRoad("Chalk_Game", a, -4.1f, 481.6f, 6f, 0.055f);
         foreach (var (x, z, size, n) in new[] { (-9.4f, 477.4f, 1.7f, 61), (-8.7f, 479.6f, 0.9f, 62), (7.7f, 470.2f, 1.4f, 63), (7.3f, 491.2f, 1.9f, 64), (6.5f, 493.1f, 0.9f, 65), (-8.4f, 492.2f, 1.2f, 66) }) Boulder(x, RoadY(z) - 0.1f, z, size, n);
         // What did not fit into the bus closes both sides of it. So nobody runs past the bus into the empty valley
-        Put("Luggage_Heap_a", a, new Vector3(-9.7f, 0f, 503.4f), 14f); Put("Luggage_Heap_b", a, new Vector3(5.5f, 0f, 503.3f), 190f); Unseen("Heap of luggage", blocks, new Vector3(-9.8f, 0.9f, 503.5f), new Vector3(3.9f, 1.8f, 1.5f), Cover, Quaternion.Euler(0f, 14f, 0f)); Unseen("Loaded cart", blocks, new Vector3(5.4f, 0.9f, 503.3f), new Vector3(3.2f, 1.8f, 1.4f), Cover, Quaternion.Euler(0f, 10f, 0f));
+        Put("Luggage_Heap_a", a, new Vector3(-9.7f, 0f, 503.4f), 14f); Put("Luggage_Heap_b", a, new Vector3(5.5f, 0f, 503.3f), 190f);
+        // Like the bus they throw no shadow into the light: at the end it never lets go of you, and a box of dark would lie before the door
+        foreach (var one in new[] { Unseen("Heap of luggage", blocks, new Vector3(-9.8f, 0.9f, 503.5f), new Vector3(3.9f, 1.8f, 1.5f), Cover, Quaternion.Euler(0f, 14f, 0f)), Unseen("Loaded cart", blocks, new Vector3(5.4f, 0.9f, 503.3f), new Vector3(3.2f, 1.8f, 1.4f), Cover, Quaternion.Euler(0f, 10f, 0f)) }) one.GetComponent<MeshRenderer>().enabled = false;
         Unseen("Nobody climbs over the luggage", blocks, new Vector3(-10.2f, 4f, 503.8f), new Vector3(5f, 9f, 0.6f), 2); Unseen("Nobody climbs over the luggage", blocks, new Vector3(5.8f, 4f, 503.8f), new Vector3(6f, 9f, 0.6f), 2);
         Sign("Sign before the bus", 1.3f, RoadY(461.6f), 461.6f, -14f);
     }

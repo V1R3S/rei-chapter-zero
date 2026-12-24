@@ -42,6 +42,7 @@ public static partial class Map
         var old = GameObject.Find("Follower"); if (old) UnityEngine.Object.DestroyImmediate(old);
         var root = T("Follower", null); root.SetSiblingIndex(hero.transform.GetSiblingIndex() + 1); var look = T("Look", root); var p = Doll("Follower", look, Vector3.zero, "Paint_Solid"); // never see-through: when it creeps into the picture, you must see all of it
         p["Ear left"].SetParent(p["Head"], true); p["Ear right"].SetParent(p["Head"], true);
+        var spot = GameObject.CreatePrimitive(PrimitiveType.Cylinder); spot.name = "Shadow on the ground"; UnityEngine.Object.DestroyImmediate(spot.GetComponent<Collider>()); spot.transform.SetParent(look, false); var disc = spot.GetComponent<MeshRenderer>(); disc.sharedMaterial = Load<Material>("Art/Materials/Shadow.mat"); disc.shadowCastingMode = ShadowCastingMode.Off; disc.receiveShadows = false; Set(spot.AddComponent<GroundShadow>(), ("other", root), ("disc", disc), ("ground", 1 << Ground | 1 << Cover));
         var f = root.gameObject.AddComponent<Follower>(); Set(f, ("hero", hero), ("settings", Asset<FollowerSettings>("FollowerSettings")), ("eye", Camera.main), ("look", look), ("body", p["Body"]), ("head", p["Head"]), ("leftArm", p["Arm left"]), ("rightArm", p["Arm right"]), ("leftLeg", p["Leg left"]), ("rightLeg", p["Leg right"]), ("leftEar", p["Ear left"]), ("rightEar", p["Ear right"])); return f;
     }
 }

@@ -8,6 +8,14 @@ public static partial class Map
     public static float Height(float x, float z, float from)
         => Physics.Raycast(new Vector3(x, from, z), Vector3.down, out var hit, 200f, Solid, QueryTriggerInteraction.Ignore) ? hit.point.y : float.NaN;
 
+    // Spots to stand on for the camera test (Player.Run("grid4")): x, z, and the height to look down from. Along every wall first.
+    public static IEnumerable<(float x, float z, float from)> GridOf(int number)
+    {
+        if (number == 4) { foreach (var r in Rooms) for (float x = r.x0 + 0.42f; x < r.x1; x += (r.x1 - r.x0 - 0.84f) / Mathf.Max(1, Mathf.Round((r.x1 - r.x0) / 2.4f)) - 0.0001f) for (float z = r.z0 + 0.42f; z < r.z1; z += (r.z1 - r.z0 - 0.84f) / Mathf.Max(1, Mathf.Round((r.z1 - r.z0) / 2.4f)) - 0.0001f) yield return (x, z, Mathf.Max(r.from, r.to) + 2.5f); yield break; }
+        var area = number == 1 ? (-30f, 30f, 3f, 98f) : number == 2 ? (-34f, 14f, 114f, 192f) : number == 3 ? (-24f, 4f, 206f, 312f) : (-14f, 11f, 412f, 502.4f);
+        for (float x = area.Item1; x <= area.Item2; x += 1.7f) for (float z = area.Item3; z <= area.Item4; z += 1.9f) if (Physics.Raycast(new Vector3(x, 95f, z), Vector3.down, out var hit, 200f, Solid, QueryTriggerInteraction.Ignore) && hit.collider.gameObject.layer == 9) yield return (x, z, 95f);
+    }
+
     // Walks a way in steps of 0.2 m like the hero would and reports what stops it. Returns its length.
     static float Walk(Vector3 a, Vector3 b, ref float y, List<string> all, string what)
     {

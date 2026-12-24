@@ -3,12 +3,12 @@
 public static partial class Map
 {
     static readonly List<(Vector3 foot, float yaw, float tall, float deep, bool below)> panels = new List<(Vector3, float, float, float, bool)>();
-    const float PanelWide = 2.5f;
+    const float PanelWide = 2.5f, Flat = 0.27f, AsHigh = 3.1f; // up to the height of the camera the rock stands out less than half the hero, or hero and camera sink into it. Above it hangs over
 
     static void RockSkin(Transform on, Vector3 foot, float yaw, float tall, float deep, System.Random rnd, bool below = false) => panels.Add((foot, yaw, tall, deep, below));
 
     // Slabs on a flat face. o: a corner. u, v: the two directions along the face. n: out of the rock. at: how far a slab at this place comes out.
-    static int Slabs(Clay clay, System.Random dice, Color color, Vector3 o, Vector3 u, Vector3 v, Vector3 n, Rect face, Vector2 size, Func<float, float, float> at, Func<float, float, float> tone)
+    static int Slabs(Clay clay, System.Random dice, Color color, Vector3 o, Vector3 u, Vector3 v, Vector3 n, Rect face, Vector2 size, Func<float, float, float> at, Func<float, float, float> tone, Func<float, float, float> most = null, Func<float, Color> tint = null)
     {
         int made = 0, nu = Mathf.CeilToInt(face.width / size.x) + 1, nv = Mathf.CeilToInt(face.height / size.y) + 1; bool turned = Vector3.Dot(Vector3.Cross(u, v), n) < 0f; var seed = new Vector2?[nu + 6, nv + 6];
         for (int i = 0; i < nu + 6; i++) for (int k = 0; k < nv + 6; k++) if (dice.NextDouble() > 0.2) seed[i, k] = new Vector2(face.x + (i - 3 + (k % 2) * 0.5f + Roll(dice, -0.36f, 0.36f)) * size.x, face.y + (k - 3 + Roll(dice, -0.36f, 0.36f)) * size.y);
@@ -20,16 +20,19 @@ public static partial class Map
             for (int a = -2; a <= 2 && cell.Count > 2; a++) for (int b = -2; b <= 2 && cell.Count > 2; b++) { if (a == 0 && b == 0 || i + a < 0 || k + b < 0 || i + a >= nu + 6 || k + b >= nv + 6 || seed[i + a, k + b] == null) continue; var other = seed[i + a, k + b].Value; var way = (other - s).normalized; Cut(way, Vector2.Dot((other + s) / 2f, way) - Joint); }
             if (cell.Count > 2) Cut(Vector2.right, face.xMax); if (cell.Count > 2) Cut(Vector2.left, -face.xMin); if (cell.Count > 2) Cut(Vector2.up, face.yMax); if (cell.Count > 2) Cut(Vector2.down, -face.yMin);
             for (int q = cell.Count - 1; q >= 0 && cell.Count > 2; q--) if ((cell[q] - cell[(q + 1) % cell.Count]).magnitude < 0.12f) cell.RemoveAt(q); if (cell.Count < 3) continue;
-            var mid = cell.Aggregate(Vector2.zero, (a, b) => a + b) / cell.Count; float d = at(mid.x, mid.y), leanU = Roll(dice, -0.11f, 0.11f), leanV = Roll(dice, -0.09f, 0.09f), t = tone(mid.x, mid.y) * Roll(dice, 0.86f, 1.12f); int count = cell.Count;
-            float Deep(Vector2 p) => Mathf.Clamp(d + (p.x - mid.x) * leanU + (p.y - mid.y) * leanV, d * 0.35f, d * 1.45f);
+            var mid = cell.Aggregate(Vector2.zero, (a, b) => a + b) / cell.Count; float d = at(mid.x, mid.y), leanU = Roll(dice, -0.11f, 0.11f), leanV = Roll(dice, -0.09f, 0.09f), t = tone(mid.x, mid.y) * Roll(dice, 0.86f, 1.12f); var paint = tint == null ? color : tint(mid.y); int count = cell.Count;
+            float Deep(Vector2 p) => Mathf.Min(Mathf.Clamp(d + (p.x - mid.x) * leanU + (p.y - mid.y) * leanV, d * 0.35f, d * 1.45f), most == null ? 9f : most(p.x, p.y));
             Vector3 P(Vector2 p, float deep) => o + u * p.x + v * p.y + n * deep; var front = new List<Vector3>(); var rim = new List<Vector3>(); var foot = new List<Vector3>();
             foreach (var p in cell) { var q = Vector2.MoveTowards(p, mid, Mathf.Min(Chamfer, (p - mid).magnitude * 0.4f)); front.Add(P(q, Deep(q))); rim.Add(P(p, Mathf.Max(Deep(p) - Chamfer * 0.8f, 0.01f))); foot.Add(P(p, -0.12f)); }
             if (Vector3.Dot(Vector3.Cross(front[1] - front[0], front[2] - front[0]), n) < 0f) { front.Reverse(); rim.Reverse(); foot.Reverse(); }
-            var flat = Vector3.zero; for (int q = 1; q + 1 < count; q++) flat += Vector3.Cross(front[q] - front[0], front[q + 1] - front[0]); flat = flat.normalized; int f0 = clay.p.Count; foreach (var p in front) clay.Point(p, flat, Tone(color, t)); for (int q = 1; q + 1 < count; q++) clay.Tri(f0, f0 + q, f0 + q + 1);
-            for (int q = 0; q < count; q++) { int w = (q + 1) % count; clay.Quad(rim[q], rim[w], front[w], front[q], Tone(color, t * 1.1f), flat * 0.5f); clay.Quad(foot[q], foot[w], rim[w], rim[q], Tone(color, t * 0.72f)); } made++;
+            var flat = Vector3.zero; for (int q = 1; q + 1 < count; q++) flat += Vector3.Cross(front[q] - front[0], front[q + 1] - front[0]); flat = flat.normalized; int f0 = clay.p.Count; foreach (var p in front) clay.Point(p, flat, Tone(paint, t)); for (int q = 1; q + 1 < count; q++) clay.Tri(f0, f0 + q, f0 + q + 1);
+            for (int q = 0; q < count; q++) { int w = (q + 1) % count; clay.Quad(rim[q], rim[w], front[w], front[q], Tone(paint, t * 1.1f), flat * 0.5f); clay.Quad(foot[q], foot[w], rim[w], rim[q], Tone(paint, t * 0.72f)); } made++;
         }
         return made;
     }
+
+    // The still lake under the deep hall shines. The deeper the rock, the more light it gets from below: so you see how deep it is
+    static Color FromTheLake(float y) => Color.Lerp(Hex("#58468f"), Hex("#58c6c2"), 0.85f * Mathf.Pow(Mathf.InverseLerp(13.5f, -1f, y), 1.1f));
 
     static string CaveRock(Transform skin)
     {
@@ -44,7 +47,7 @@ public static partial class Map
                 var strip = new List<(float s, Vector3 foot, float tall, float deep)> { row[0] }; row.RemoveAt(0);
                 for (bool more = true; more;) { more = false; for (int i = 0; i < row.Count; i++) { var last = strip[strip.Count - 1]; var p = row[i]; if (p.s - last.s < 0.5f || p.s - last.s > PanelWide + 0.15f || Mathf.Abs(p.foot.y - last.foot.y) > 1.2f || Mathf.Abs(p.foot.y + p.tall - last.foot.y - last.tall) > 0.6f) continue; strip.Add(p); row.RemoveAt(i); more = true; break; } }
                 float low = strip.Min(p => p.foot.y), high = strip.Max(p => p.foot.y + p.tall), s0 = strip[0].s - PanelWide / 2f - 0.18f, s1 = strip[strip.Count - 1].s + PanelWide / 2f + 0.18f, deep = strip[0].deep, own = Roll(dice, 0f, 90f); var clay = new Clay(); var o = n * Vector3.Dot(strip[0].foot, n);
-                slabs += Slabs(clay, dice, color, o, u, Vector3.up, n, Rect.MinMaxRect(s0, low - 0.3f, s1, high + (wall.Key.below ? -0.02f : 0.4f)), wall.Key.below ? new Vector2(3.3f, 4.4f) : high - low > 14f ? new Vector2(2.9f, 6.2f) /* a hall is built from tall slabs, a corridor from small ones */ : new Vector2(1.9f, 2.7f), (s, y) => deep * (0.12f + 0.52f * Mathf.Clamp01(Mathf.PerlinNoise(s * 0.21f + own, y * 0.17f + own) * 0.75f + Roll(dice, 0f, 0.35f))), (s, y) => Mathf.Lerp(1.06f, 0.78f, Mathf.InverseLerp(low + 2f, high, y)));
+                slabs += Slabs(clay, dice, color, o, u, Vector3.up, n, Rect.MinMaxRect(s0, low - 0.3f, s1, high + (wall.Key.below ? -0.02f : 0.4f)), wall.Key.below ? new Vector2(3.3f, 4.4f) : high - low > 14f ? new Vector2(2.9f, 6.2f) /* a hall is built from tall slabs, a corridor from small ones */ : new Vector2(1.9f, 2.7f), (s, y) => deep * (0.12f + 0.52f * Mathf.Clamp01(Mathf.PerlinNoise(s * 0.21f + own, y * 0.17f + own) * 0.75f + Roll(dice, 0f, 0.35f))), (s, y) => Mathf.Lerp(1.06f, 0.78f, Mathf.InverseLerp(low + 2f, high, y)), (s, y) => { var p = o + u * s + n * 0.4f; float floor = CaveFloor(p.x, p.z); if (float.IsNaN(floor)) floor = low + 0.3f; return Flat + 0.55f * Mathf.Max(0f, y - floor - AsHigh); }, low < 0f ? FromTheLake : (Func<float, Color>)null);
                 Keep(clay, "Rock on the wall");
             }
         }

@@ -23,6 +23,7 @@ public static partial class Map
         // Beside the houses, never in front of a window
         var pines = new[] { (-37f, 61f, 91f), (3f, 61f, 91f), (22f, 61f, 90f), (-27.5f, 69f, 63f), (-7f, 69f, 63f), (11.5f, 69f, 62f), (-24f, 77.5f, 39f), (-15f, 77.5f, 38f), (4.6f, 77.5f, 38f), (-36f, 87f, 14.5f), (-7f, 87f, 14.5f), (3f, 87f, 13f) };
         for (int i = 0; i < pines.Length; i++) Put("Far_Pine", root, new Vector3(pines[i].Item1, pines[i].Item2, pines[i].Item3), i * 67f, 0.82f + i * 5 % 4 * 0.09f);
+        Loose(root); // the road shows it bigger (Place.homeSize), so it may not be glued to the ground
         root.gameObject.SetActive(false); // GameFlow shows it when the real village is off
     }
 
@@ -41,6 +42,13 @@ public static partial class Map
     }
 
     // "The night won": the last window of the village, seen from the street. Somebody sits behind it, and then somebody else.
+    // After Map.Effects(): only then somebody lives in the houses
+    public static string Lost()
+    {
+        var scene = EditorSceneManager.GetActiveScene(); var lost = MakeLostNight(GameObject.Find("World").transform, UnityEngine.Object.FindAnyObjectByType<Veil>(), UnityEngine.Object.FindAnyObjectByType<Houses>()); Set(UnityEngine.Object.FindAnyObjectByType<Screens>(), ("lostNight", lost)); Set(UnityEngine.Object.FindAnyObjectByType<GameFlow>(), ("lostNight", lost));
+        EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene); return "the lost night is built";
+    }
+
     static LostNight MakeLostNight(Transform world, Veil veil, Houses houses)
     {
         var old = world.Find("Lost night"); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject); var root = T("Lost night", world); var lost = root.gameObject.AddComponent<LostNight>(); var stage = T("Stage", root);

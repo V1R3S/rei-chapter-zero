@@ -95,7 +95,7 @@ MonoBehaviour:
     mayLookThrough: 0
   - name: Road
     fromZ: 419
-    toZ: 452
+    toZ: 465
     behind: 10
     above: 4
     down: 1.5
@@ -104,8 +104,8 @@ MonoBehaviour:
   - name: Under the giant
     fromZ: 474
     toZ: 520
-    behind: 8.5
-    above: 2.9
+    behind: 10.5
+    above: 3.2
     down: -5
     lens: 57
     mayLookThrough: 0
