@@ -34,7 +34,7 @@ public static partial class Map
         Materials(); mats.Clear(); meshes.Clear(); var world = GameObject.Find("World").transform; Group(world, "Place_5_Road");
         RoadGround(); MineDoor(); Rails(); PetrolStation(); RoadCover(); LastMetres();
         // Lanterns on both sides of the road in turn: warm pools on wet asphalt that lead to the bus.
-        Physics.SyncTransforms(); LanternPosts((x, z) => Height(x, z, 20f), (1.4f, 421f, 200f, 'a'), (-6.4f, 437f, 20f, 'b'), (1.6f, 462f, 200f, 'c'), (-6.4f, 478f, 20f, 'a'), (1.6f, 492f, 200f, 'b'));
+        Physics.SyncTransforms(); /* no village lantern posts on the road: it has its own bent street lamps, one flickers, and only the bus is warm */
         var hero = UnityEngine.Object.FindAnyObjectByType<HeroMove>();
         var hides = T("Hiding places", lightGroup); Physics.SyncTransforms();
         foreach (var p in RoadWay.Where(p => p.hide > 0)) T("Hide " + p.hide, hides, new Vector3(p.x, Height(p.x, p.z, 4f), p.z));

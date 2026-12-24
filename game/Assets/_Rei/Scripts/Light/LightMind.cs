@@ -280,6 +280,6 @@ namespace Rei
         void Go(LightState next) { State = next; Since = 0f; if (next != LightState.Search) hasNoticed = false; }
 
         void Move(Vector3 to, float fastest, float time) =>
-            Aim = Vector3.SmoothDamp(Aim, to, ref speed, settings.softness, fastest * Help, time);
+            Aim = Vector3.SmoothDamp(Aim, to, ref speed, settings.softness, fastest * Help * settings.pace, time);
     }
 }

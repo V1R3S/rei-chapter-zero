@@ -63,7 +63,7 @@ public static partial class Map
             }
             float Floor(float z) => Mathf.Lerp(g.y0, g.y1, (z - g.z0) / (g.z1 - g.z0)); string first = place.number == 5 ? "Mine_Door_a" : stone ? "Stone_Door" : place.number == 3 ? "Gate_Door_3" : "Gate_Door_2a", second = place.number == 5 ? "Mine_Door_b" : stone ? "Stone_Door" : place.number == 3 ? "Gate_Door_3" : "Gate_Door_2b"; var entry = Door("Door behind you", first, Floor(g.z0 + 0.35f), g.z0 + 0.35f); var exit = Door("Door in front of you", second, Floor(g.z1 - 0.75f), g.z1 - 0.75f);
             root.gameObject.layer = ZoneLayer; var zone = root.gameObject.AddComponent<BoxCollider>(); zone.isTrigger = true; zone.center = new Vector3(mid, (g.y0 + g.y1) / 2f + g.tall / 2f, g.z1 - 2.6f); zone.size = new Vector3(wide, g.tall + 2f, 1.6f);
-            if (place.number == 3) FeatherRules(place.transform, hero, flow);
+            if (place.number == 3) { var feather = place.transform.Find("Feather"); if (feather) UnityEngine.Object.DestroyImmediate(feather.gameObject); /* the glide comes with the place now (GameFlow.Enter) */ }
             if (place.number == 5) Box("Orange line under the door", exit, new Vector3(0f, 0.05f, -0.2f), new Vector3(wide - 0.3f, 0.07f, 0.06f), "Light_Window", NoCollider).isStatic = false; var gate = root.gameObject.AddComponent<Gate>(); Set(gate, ("run", run), ("flow", flow), ("hero", hero), ("next", place), ("entry", entry), ("exit", exit), ("lift", g.tall + 0.1f));
             // The way out of the cave: an old door that takes its time. You have to turn round and look at what comes, while it creeps up behind you
             if (place.number == 5) { var warm = T("Light of the lantern behind the old door", root, new Vector3(mid - 0.7f, 4.75f, 405.4f)).gameObject.AddComponent<Glow>(); warm.color = Hex("#ffb445") * 0.95f; warm.reach = 5.5f; /* in a passage four metres wide the stronger lamp painted both walls flat yellow */ Set(gate, ("creeps", 0.24f), ("glow", warm)); }
@@ -71,14 +71,6 @@ public static partial class Map
     }
 
     // The feather lies on the millstone, in the middle of the way: nobody can miss it.
-    static void FeatherRules(Transform gorge, HeroMove hero, GameFlow flow)
-    {
-        var old = gorge.Find("Feather"); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject); var f = T("Feather", gorge, new Vector3(-15f, 35f, 199.6f)); f.gameObject.layer = ZoneLayer; var zone = f.gameObject.AddComponent<BoxCollider>(); zone.isTrigger = true; zone.size = new Vector3(5.4f, 4f, 1.6f); var look = T("Look", f);
-        Loose(Put("Feather", look, Vector3.zero)); Shine(look, Vector3.zero, "#ffb445", 1.3f, 7f);
-        var burst = Particles("Burst", f, Vector3.zero, "Air_Spark", false, 60, 0f, new Vector2(0.6f, 1.2f), new Vector2(0.05f, 0.13f), "#ffb445", Curve(0f, 1f, 0.4f, 0.8f, 1f, 0f)); var bm = burst.main; bm.startSpeed = new ParticleSystem.MinMaxCurve(1.6f, 5.2f); bm.gravityModifier = 0.14f; var bs = burst.shape; bs.enabled = true; bs.shapeType = ParticleSystemShapeType.Sphere; bs.radius = 0.35f; var bd = burst.limitVelocityOverLifetime; bd.enabled = true; bd.dampen = 0.09f; bd.limit = 0.6f;
-        var flash = T("Flash", f).gameObject.AddComponent<Glow>(); flash.color = Hex("#ffb445") * 0.8f; flash.reach = 10f;
-        Set(f.gameObject.AddComponent<Feather>(), ("hero", hero), ("heroLook", hero.GetComponentInChildren<HeroLook>(true)), ("flow", flow), ("look", look), ("burst", burst), ("flash", flash));
-    }
 
     static void RoadRules(Transform road, HeroMove hero, LightBrain brain, GameFlow flow)
     {

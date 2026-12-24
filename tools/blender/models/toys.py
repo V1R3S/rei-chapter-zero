@@ -258,7 +258,8 @@ def Rabbit():
         sewn_on(m, (s * 0.094, 0.196, 0.010), (0, -1, 0.04), 0.080, 9)
 
     m.part("Tail")
-    m.ball((0, 0.218, -0.200), (0.088, 0.086, 0.084), mix("ivory", "#fff6e4", 0.35), detail=3, lumps=0.12, vary=0.04, mat="knit", smooth=True)  # a pompom of cream wool
+    # A small tuft of the same cloth as the body. The big white pompom hid the feet from behind, so nobody saw them move (Khaled).
+    m.ball((0, 0.262, -0.176), (0.058, 0.056, 0.054), cloth, detail=3, lumps=0.14, vary=0.04, mat="cloth", smooth=True)
 
     m.part("Head")
     face = lambda p: (p.x * (1.0 + 0.075 * max(0, -p.y)), p.y * (0.93 if p.y < 0 else 1.0), p.z * (1.0 + 0.03 * max(0, -p.y)))

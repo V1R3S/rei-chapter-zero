@@ -39,7 +39,7 @@ public static partial class Map
         // Gold comes in from the exit: the way out is the one warm thing you see across the last hall.
         Shine(art, new Vector3(RoadX, 6.2f, 403.2f), "#ffc24a", 0.9f, 6.5f);
         // Old miners' lanterns beside the way: amber in the blue, one in every room, never where you wait in the dark.
-        LanternPosts((x, z) => Height(x, z, z < 345f ? 22.5f : z < 358f ? 19.5f : z < 390f ? 14.5f : 9f), (-18.4f, 329.6f, 200f, 'a'), (-25.9f, 347f, 160f, 'b'), (-20f, 353.9f, 210f, 'c'), (-10.9f, 357.5f, 170f, 'a'), (-23.4f, 391f, 200f, 'b'), (-12.5f, 399f, 150f, 'c'));
+        LanternPosts((x, z) => Height(x, z, z < 345f ? 22.5f : z < 358f ? 19.5f : z < 390f ? 14.5f : 9f), (-23.4f, 391f, 200f, 'b')); /* one lantern, in the mine: nobody plants village lamps in a cave, and the map says the mushrooms are its only light until here */
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
         return $"cave built: {blocks.GetComponentsInChildren<Collider>().Length} colliders, {place.GetComponentsInChildren<MeshRenderer>().Length} things";
     }
@@ -134,7 +134,7 @@ public static partial class Map
         // The throat: roots that found a way in, stones that fell, and the first small light of the cave
         foreach (var (x, y, z, w, h, s) in new[] { (-22.5f, 19.6f, 316.4f, 1.5f, 3.4f, 1), (-17.5f, 19.6f, 318.2f, 1.7f, 2.5f, 2), (-22.6f, 19.6f, 320.4f, 1.7f, 4.4f, 3), (-17.4f, 19.6f, 322.4f, 1.5f, 3.8f, 4) }) Crag("Rock in the throat", a, x, z, w, w * 1.3f, y, y + h, 0.6f, 7460 + s, "Grey_Cave", NoCollider);
         foreach (var (kind, x, y, z, yaw, size) in new[] { ("Stalactite_a", -21.6f, 25.1f, 317.2f, 40f, 0.8f), ("Stalactite_c", -18.6f, 25.1f, 319.6f, 130f, 0.95f), ("Stalactite_b", -21f, 25.1f, 321.8f, 250f, 0.7f), ("Root_a", -17.9f, 24.8f, 316.6f, 70f, 0.8f), ("Root_b", -22f, 24.9f, 319f, 200f, 0.9f) }) Put(kind, a, new Vector3(x, y, z), yaw, size);
-        Shroom(a, 'e', -21.8f, 318.4f, 40f, 0.9f, true, 20f); Shroom(a, 'f', -21.4f, 318.9f, 200f, 1f, false, 20f); Shroom(a, 'd', -18.2f, 320.6f, 120f, 0.75f, true, 20f); Shroom(a, 'f', -18.7f, 321.2f, 10f, 1.2f, false, 20f); Gem(a, 'a', -22f, 20f, 322.2f, 80f, 0.6f);
+        Shroom(a, 'e', -21.8f, 318.4f, 40f, 0.9f, true, 20f); Shroom(a, 'f', -21.4f, 318.9f, 200f, 1f, false, 20f); Shroom(a, 'd', -18.2f, 320.6f, 120f, 0.75f, true, 20f); Shroom(a, 'f', -18.7f, 321.2f, 10f, 1.2f, false, 20f);
     }
 
     // Mushrooms glow below their hats. Only the big ones also light the rock around them: the picture can show eight lights at once.
@@ -180,7 +180,7 @@ public static partial class Map
         LitSign("Sign behind the crack", -24.1f, 20f, 341.5f, -8f, -1);
         // The corridors: one light at every corner. Three black eyes lie in a row on a stone
         Shroom(a, 'd', -29.1f, 346.4f, 10f, 0.95f, true, CaveFloor(-29.1f, 346.4f) - 0.08f); Shroom(a, 'c', -29.0f, 353.8f, 48f, 0.8f); Put("Lost_Buttons", a, new Vector3(-27.5f, 17f, 354.3f), 14f); Shroom(a, 'e', -20.1f, 354.2f, 0f, 1.25f, true, CaveFloor(-20.1f, 354.2f) - 0.13f);
-        Gem(a, 'c', -21.2f, CaveFloor(-21.2f, 348f) + 1f, 348.08f, 180f, 1.05f); Shroom(a, 'b', -10.9f, 350.2f, -70f, 0.72f); Shroom(a, 'd', -14.3f, 360.4f, -14f, 1.1f, true, CaveFloor(-14.3f, 360.4f) - 0.08f);
+        /* no crystal on the wall here: it floated at head height (Khaled) */ Shroom(a, 'b', -10.9f, 350.2f, -70f, 0.72f); Shroom(a, 'd', -14.3f, 360.4f, -14f, 1.1f, true, CaveFloor(-14.3f, 360.4f) - 0.08f);
     }
 
     static void DeepHall()
@@ -201,7 +201,7 @@ public static partial class Map
         Shroom(a, 'c', -16.3f, 363.9f, 25f, 0.85f); Shroom(a, 'd', -6.2f, 364f, 190f, 1.15f); Shroom(a, 'e', -7.7f, 363.5f, 80f, 1f, false); Shroom(a, 'c', -26.7f, 382.4f, 60f, 0.6f);
         // Far below there is more light, so you see how deep it is
         foreach (var (kind, x, y, z, size, n) in new[] { ('b', -4f, 5f, 372f, 0.8f, 1), ('a', -26.2f, 3f, 372.6f, 0.6f, 2), ('c', -9f, 1f, 383.4f, 0.95f, 3), ('a', -20f, -2f, 364.2f, 0.7f, 4) }) { Crag("Shelf in the wall", a, x, z, 3.6f, 3.6f, y - 2f, y, 1.2f, 7520 + n, "Grey_Cave", NoCollider); Shroom(a, kind, x, z, n * 100f, size, true, y - 0.12f); }
-        Gem(a, 'c', -27f, 13.6f, 369.6f, -90f, 1.5f); Gem(a, 'c', -3f, 9.5f, 379f, 90f, 1.8f); foreach (var (model, x, z, size) in new[] { ("Stalagmite_c", -12.2f, 371f, 3.2f), ("Stalagmite_a", -16.6f, 381.6f, 3.6f), ("Stalagmite_c", -24.4f, 377f, 2.8f) }) Put(model, a, new Vector3(x, -7.9f, z), x * 71f % 360f, size);
+        foreach (var (model, x, z, size) in new[] { ("Stalagmite_c", -12.2f, 371f, 3.2f), ("Stalagmite_a", -16.6f, 381.6f, 3.6f), ("Stalagmite_c", -24.4f, 377f, 2.8f) }) Put(model, a, new Vector3(x, -7.9f, z), x * 71f % 360f, size);
     }
 
     static void Mine()

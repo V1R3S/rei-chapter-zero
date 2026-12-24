@@ -26,7 +26,7 @@ Material:
     m_Ints: []
     m_Floats: []
     m_Colors:
-    - _Ball: {r: 0.42, g: 0.03, b: 0, a: 0}
-    - _Streak: {r: 0.9, g: 0.34, b: 0.9, a: 0.3}
+    - _Ball: {r: 0.3, g: 0.03, b: 0, a: 0}
+    - _Streak: {r: 0, g: 0.34, b: 0.9, a: 0.3}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

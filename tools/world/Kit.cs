@@ -239,7 +239,7 @@ public static partial class Map
 
     static void Barrel(string name, float x, float y, float z) { Hide(Cyl(name, blocks, new Vector3(x, y + 0.67f, z), 0.52f, 1.34f, 10, "Grey_Wood", Cover)); var own = Own(x, z, 1.04f, 0.07f); own.y = 1f; /* as high as its block: you can stand on it */ PutForeign("Foreign_Barrel", art, new Vector3(x, y, z), Quaternion.Euler(0f, Turned(x, z), 0f), own); /* "Medieval Market Asset Pack" by vmatthew, CC BY 4.0 */ }
     static void Crate(string name, float x, float y, float z, float size = 1.35f, float yaw = 0f) { Hide(Box(name, blocks, new Vector3(x, y + size / 2f, z), Vector3.one * size, "Grey_Wood", Cover, Quaternion.Euler(0f, yaw, 0f))); PutForeign("Foreign_Crate", art, new Vector3(x, y, z), yaw, size); /* "Medieval Market Asset Pack" by vmatthew, CC BY 4.0 */ }
-    static void Pot(float x, float y, float z) => Put(Kind("Flower_Pot", "ab", x, z), art, new Vector3(x, y, z), Turned(x, z));
+    static void Pot(float x, float y, float z) { } // loose flower pots on lawn and paving belonged to no door and no window: gone. The pots at the doors (AtWall) stay
 
     static void Cart(string name, float x, float y, float z, float yaw)
     {
@@ -250,8 +250,7 @@ public static partial class Map
     // The sign with the bus. Its arrow points along `way`: -1 left, 0 straight on, 1 right, seen by somebody who comes down the mountain.
     static void Sign(string name, float x, float y, float z, float yaw, int way = 0)
     {
-        Unseen(name + ", post", blocks, new Vector3(x, y + 1.15f, z), new Vector3(0.26f, 2.3f, 0.26f), Ground, Quaternion.Euler(0f, yaw, 0f));
-        Put("Bus_Sign_" + (way < 0 ? "left" : way > 0 ? "right" : "straight"), art, new Vector3(x, y, z), yaw).name = name;
+        // Khaled: "The bus signs are annoying: remove them." The golden ray over the bus and the lanterns show the way. The calls stay, so the places are known.
     }
 
     static GameObject Ball(string name, Transform parent, Vector3 at, float radius, string mat, int layer = NoCollider, Quaternion? rot = null)
@@ -269,7 +268,7 @@ public static partial class Map
         {
             Vector2 way = (line[Mathf.Min(i + 1, line.Count - 1)] - line[Mathf.Max(i - 1, 0)]).normalized, side = new Vector2(way.y, -way.x); float l = 1f + 0.1f * Mathf.Sin(i * 0.55f + first) + 0.05f * Mathf.Sin(i * 1.37f), r = 1f + 0.1f * Mathf.Sin(i * 0.47f + first * 2f) + 0.05f * Mathf.Sin(i * 1.21f + 2f);
             if (rough) { int toEnd = Mathf.Min(i, line.Count - 1 - i); float thin = toEnd == 0 ? 0.12f : toEnd == 1 ? 0.62f : toEnd == 2 ? 0.88f : 1f; l *= thin * (toEnd < 3 ? R(rnd, 0.8f, 1.1f) : 1f); r *= thin * (toEnd < 3 ? R(rnd, 0.8f, 1.1f) : 1f); }
-            for (int k = 0; k <= Across; k++) { float s = (float)k / Across * 2f - 1f; var p = line[i] + side * (s * width / 2f * (s < 0f ? l : r)); float h = Physics.Raycast(new Vector3(p.x, 100f, p.y), Vector3.down, out var hit, 200f, 1 << Ground) ? hit.point.y : points.Count > 0 ? points[points.Count - 1].y - 0.05f : 0f; points.Add(new Vector3(p.x, h + 0.05f, p.y)); }
+            for (int k = 0; k <= Across; k++) { float s = (float)k / Across * 2f - 1f; var p = line[i] + side * (s * width / 2f * (s < 0f ? l : r)); float h = Physics.Raycast(new Vector3(p.x, 100f, p.y), Vector3.down, out var hit, 200f, 1 << Ground) ? hit.point.y : points.Count > 0 ? points[points.Count - 1].y - 0.05f : 0f; points.Add(new Vector3(p.x, h + 0.09f, p.y)); }
             if (i > 0) for (int k = 0; k < Across; k++) { int a = (i - 1) * (Across + 1) + k, b = a + 1, c = a + Across + 1, d = c + 1; tris.AddRange(new[] { a, c, b, b, c, d }); }
         }
         var m = new Mesh { name = name }; m.SetVertices(points); m.SetTriangles(tris, 0); m.RecalculateNormals(); m.RecalculateBounds(); Show(m, name, art, Vector3.zero, Quaternion.identity, NoCollider, Mat(mat));

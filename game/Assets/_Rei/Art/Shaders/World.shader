@@ -325,7 +325,10 @@ Shader "Rei/World"
                 {
                     float3 toLamp = _ReiLampPos.xyz - input.positionWS;
                     float3 toLampDir = normalize(toLamp);
-                    float inside = smoothstep(_ReiLampDir.w, _ReiLampColor.w, dot(-toLampDir, _ReiLampDir.xyz));
+                    // The rim of the pool of light is ragged and drifts a little, like light through wet air: a clean circle looked drawn with
+                    // a compass (Khaled). On average it lies where the rule has it: what catches you is the clean cone of LightSight.
+                    half ragged = SAMPLE_TEXTURE2D(_ReiNoise, sampler_ReiNoise, input.positionWS.xz * 0.11 + _Time.y * 0.013).r * 0.65 + SAMPLE_TEXTURE2D(_ReiNoise, sampler_ReiNoise, input.positionWS.zx * 0.37 - _Time.y * 0.021).r * 0.35 - 0.5;
+                    float inside = smoothstep(_ReiLampDir.w, _ReiLampColor.w, dot(-toLampDir, _ReiLampDir.xyz) + ragged * (1.0 - _ReiLampDir.w) * 0.5);
                     if (inside > 0.0)
                     {
                         // A side that is turned away is dark anyway. The shadow map would draw saw teeth on it.
@@ -361,8 +364,10 @@ Shader "Rei/World"
                 // Many small lights together never burn a hole into the picture. A soft shoulder, not a hard cap: the cap made every point of a
                 // lit wall equally bright, so a plaster wall beside a lantern became one flat yellow plane.
                 color += warm / (1.0 + max(warm.r, max(warm.g, warm.b)) * 0.75);
-                color += glitter * (shine * (0.25 + 1.75 * max(wet * LayerShine[layer], pool)) * _GlowTaken * open);
-                color += streak * (0.55 * max(wet * LayerShine[layer], pool) * _GlowTaken * smoothstep(0.6, 0.9, normal.y));
+                // Khaled after a full run: "no reflection in life is like this", the mirrored lamps were so strong that he could not see the
+                // giant's light. Wet ground only glints now, and a lamp lies in it as a short soft smear.
+                color += glitter * (shine * (0.10 + 0.50 * max(wet * LayerShine[layer], pool)) * _GlowTaken * open);
+                color += streak * (0.14 * max(wet * LayerShine[layer], pool) * _GlowTaken * smoothstep(0.6, 0.9, normal.y));
                 // ---- the golden beam of the goal lies in every wet street as a long line that points to the way out
                 half mirrors = shine * max(wet * LayerShine[layer], pool) * open * outside;
                 if (_ReiGold.w > 0.0 && mirrors > 0.02 && back.y > 0.0)
@@ -372,7 +377,7 @@ Shader "Rei/World"
                     float miss = abs(to.x * way.y - to.y * way.x) / along; // metres the mirrored look passes beside the beam
                     float high = input.positionWS.y + back.y / along * far - _ReiGold.y; // and how high up the beam it arrives
                     half hit = exp(-pow(miss / (far * 0.0028 + 0.7), 2.0)) * step(0.0, dot(to, way)) * smoothstep(0.0, 25.0, high) * smoothstep(_ReiGold.w, _ReiGold.w * 0.55, high);
-                    color += _ReiGoldColor.rgb * (hit * mirrors);
+                    color += _ReiGoldColor.rgb * (hit * mirrors * 0.35);
                 }
                 color = lerp(color, input.color.rgb * _GlowPower, input.color.a);
                 color += _Emission.rgb + albedo * _Lift;

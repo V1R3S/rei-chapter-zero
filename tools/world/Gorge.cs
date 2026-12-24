@@ -57,7 +57,6 @@ public static partial class Map
         for (int i = 0; i < 4; i++) Hide(Box("Cloth of the sail", T("Sail " + (i + 1), sails, Vector3.zero, Quaternion.Euler(0f, 0f, i * 90f + 20f)), new Vector3(1.25f, 5.6f, 0f), new Vector3(2.4f, 6.8f, 0.08f), "Grey_Pale", Cover)); Put("Mill_Sails", sails, Vector3.zero); Loose(sails);
         // Inside: three wheels that bite into each other, and the stone in the middle of the way
         foreach (var (wheel, speed) in new[] { ("Gear_a", 14f), ("Gear_b", -19f), ("Gear_c", -13f) }) Give(Loose<Turn>(inside.Find(wheel)), ("speed", new Vector3(speed, 0f, 0f)));
-        Hide(Cyl("Millstone", T("Millstone", blocks), new Vector3(-15f, Y + 0.12f, 199.6f), 1.5f, 0.24f, 14, "Grey_Stone", Ground));
         Sign("Sign at the mill", -11.4f, Y, 208.6f, -20f);
     }
 
@@ -121,25 +120,13 @@ public static partial class Map
 
     static void Air()
     {
-        // A storm that climbs: a turning column of mist, rain and leaves. It lifts whoever was too low. (In the code it is still called warm air.)
+        // Air that climbs: a column of thin pale lines. It lifts whoever was too low. (In the code it is still called warm air.)
         foreach (var (x, z, top) in new[] { (-14.4f, 245.6f, 35f), (-19.4f, 260f, 32f), (-16.8f, 273.6f, 30f), (-17.4f, 298.4f, 27.5f) })
         {
             var g = T("Warm air", zones, new Vector3(x, 9f, z)); g.gameObject.layer = ZoneLayer; float h = top - 9f; var box = g.gameObject.AddComponent<CapsuleCollider>(); box.isTrigger = true; box.radius = 2.5f; box.height = h + 5f; box.center = Vector3.up * h / 2f; var air = g.gameObject.AddComponent<WarmAir>(); var so = new SerializedObject(air); so.FindProperty("height").floatValue = h; so.ApplyModifiedPropertiesWithoutUndo();
-            var beam = T("Storm", g); beam.rotation = Quaternion.LookRotation(Vector3.up); beam.localScale = new Vector3(2.5f, 2.5f, h + 5f); /* its rags reach a little higher than it lifts, so you see it against the sky */ beam.gameObject.AddComponent<MeshFilter>().sharedMesh = BeamMesh(); var r = beam.gameObject.AddComponent<MeshRenderer>(); r.sharedMaterial = Mat("Air_Updraft"); r.shadowCastingMode = ShadowCastingMode.Off; r.receiveShadows = false;
+            var beam = T("Air", g); beam.rotation = Quaternion.LookRotation(Vector3.up); beam.localScale = new Vector3(2.5f, 2.5f, h + 5f); /* its rags reach a little higher than it lifts, so you see it against the sky */ beam.gameObject.AddComponent<MeshFilter>().sharedMesh = BeamMesh(); var r = beam.gameObject.AddComponent<MeshRenderer>(); r.sharedMaterial = Mat("Air_Updraft"); r.shadowCastingMode = ShadowCastingMode.Off; r.receiveShadows = false;
         }
-        // Clouds that drift. Inside and behind them the light cannot see you.
-        int n = 0; foreach (var (x, y, z, dx, speed) in new[] { (-20f, 30.6f, 234.4f, 6f, 2.6f), (-24f, 28.8f, 241f, -5f, 2.2f), (-19f, 27.4f, 257f, 6.4f, 2.8f), (-17.6f, 25.4f, 274f, 5f, 2.3f), (-16.4f, 24f, 285.4f, -5f, 2.5f), (-16f, 23.4f, 299f, 6f, 2.7f), (-13.4f, 26.6f, 247f, 3.6f, 2f) }) // the last one is for those who fly straight to the temple
-        {
-            var c = T("Drifting cloud", zones, new Vector3(x, y, z)); var hide = c.gameObject.AddComponent<Hiding>(); hide.size = new Vector3(10f, 6.4f, 7.6f); var rnd = new System.Random(860 + n);
-            // What you see: a flat foot, a thick middle and a crown of smaller balls, every cloud with another one. It stays inside the ball that hides you.
-            void Puff(float px, float py, float pz, float wide, float high, float deep) { var p = Ball("Puff", c, new Vector3(px, py, pz), 0.5f, "Air_Cloud"); p.transform.localScale = new Vector3(wide, high, deep); p.isStatic = false; var pr = p.GetComponent<MeshRenderer>(); pr.shadowCastingMode = ShadowCastingMode.Off; pr.receiveShadows = false; }
-            Puff(R(rnd, -2.2f, -1.6f), -0.5f, R(rnd, -0.5f, 0.5f), 5f, 3.6f, 4.6f); Puff(R(rnd, -0.4f, 0.6f), 0f, 0f, 5.4f, 4.6f, 5f); Puff(R(rnd, 1.8f, 2.4f), -0.6f, R(rnd, -0.6f, 0.6f), 4.6f, 3.4f, 4.4f);
-            for (int i = 0; i < 3; i++) Puff(-2.6f + i * 2.6f + R(rnd, -0.5f, 0.5f), R(rnd, -1.6f, -1.3f), R(rnd, -0.9f, 0.9f), R(rnd, 3.6f, 4.4f), 1.7f, R(rnd, 3.4f, 4.2f));
-            int crown = 4 + n % 3; for (int i = 0; i < crown; i++) { float t = (i + 0.5f) / crown * 2f - 1f, r = R(rnd, 1.9f, 3f) * (1f - 0.3f * Mathf.Abs(t)); Puff(t * 3.1f + R(rnd, -0.3f, 0.3f), 1.5f - 1.6f * t * t + R(rnd, -0.3f, 0.3f), R(rnd, -1.3f, 1.3f), r, r * R(rnd, 0.8f, 0.95f), r); }
-            // What throws the shadow is exactly the ball of the rule.
-            var shade = Ball("Shadow of the cloud", c, Vector3.zero, 0.5f, "Grey_Mist_Deep"); shade.transform.localScale = hide.size * 0.97f; shade.isStatic = false; shade.GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.ShadowsOnly;
-            var d = c.gameObject.AddComponent<Drift>(); var so = new SerializedObject(d); so.FindProperty("way").vector3Value = new Vector3(dx, 0f, dx * 0.12f); so.FindProperty("speed").floatValue = speed; so.FindProperty("start").floatValue = n * 0.37f % 1f; so.ApplyModifiedPropertiesWithoutUndo(); n++;
-        }
+        // No drifting clouds any more (Khaled: they have no meaning and only stop you from seeing). The gorge was measured fair without them: you hide behind what stands on the islands.
         // The sea of mist below: a thick sheet and two thin ones above it, so every rock goes softly into the deep
         var sea = T("Sea of mist", art); foreach (var (name, y) in new[] { ("Mist_Deep", 7.2f), ("Mist_Middle", 10f), ("Mist_Thin", 13f) })
         {

@@ -49,7 +49,7 @@ namespace Rei
 
         public event Action<State> Changed;
         public event Action<bool> PausedChanged;
-        public event Action BusWokeUp, FeatherTaken;
+        public event Action BusWokeUp, GlideGiven;
 
         InputAction pause;
         bool hadMouse, isFalling, hasSeenLostNight;
@@ -178,6 +178,8 @@ namespace Rei
         public void Enter(Place place)
         {
             Here = place;
+            // The ears open with the place that needs them (Khaled: no object gives the glide, the feather and its stone are gone).
+            if (place.canGlide && !hero.canGlide) { hero.canGlide = true; GlideGiven?.Invoke(); }
             hero.HoldUp(FloorComesBack);
             Show(place);
             if (place.lamp) giantsLight.MoveGiant(place.lamp);
@@ -217,12 +219,6 @@ namespace Rei
                 other.standIn.transform.localPosition = place.homeMoves;
             }
             Physics.SyncTransforms();
-        }
-
-        public void TakeFeather()
-        {
-            hero.canGlide = true;
-            FeatherTaken?.Invoke();
         }
 
         // ------------------------------------------------------------ a catch

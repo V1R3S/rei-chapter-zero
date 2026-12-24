@@ -1,16 +1,15 @@
-// The storm that lifts you in the gorge: a column of mist and rain that is pulled upwards and turns, wide at the top like a funnel.
+// The air that lifts you in the gorge: a column of thin pale lines that climb, wide at the top like a funnel.
 // It is drawn on the cone of Rules.cs (BeamMesh). uv.x runs once around it, uv.y from its foot to its top.
-// Pale bands of mist wind around a dark middle. The gold of the way is in the sparks that climb inside it (tools/world/Effects.cs).
+// Nothing but air. No bands, no leaves, no sparks.
 Shader "Rei/Updraft"
 {
     Properties
     {
-        _BaseColor("Color of the dark veils in it", Color) = (0.06, 0.15, 0.19, 1)
         _Pale("Color of the rain that is pulled up", Color) = (0.62, 0.80, 0.84, 1)
         _Strength("How much it hides", Range(0, 1)) = 0.9
         _Rise("How fast it climbs", Float) = 0.55
         _Turn("How fast it turns", Float) = 0.22
-        _Twist("How often the bands wind around it on the way up", Float) = 2.4
+        _Twist("How far the lines lean around it on the way up", Float) = 0.5
         _Sway("Metres its top sways", Float) = 0.7
     }
     SubShader
@@ -32,7 +31,7 @@ Shader "Rei/Updraft"
             #include "Haze.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
-                half4 _BaseColor, _Pale;
+                half4 _Pale;
                 float _Strength, _Rise, _Turn, _Twist, _Sway;
             CBUFFER_END
 
@@ -59,22 +58,18 @@ Shader "Rei/Updraft"
             {
                 float2 uv = input.uv;
                 float time = _Time.y, around = uv.x + input.positionWS.x * 0.013; // every column begins somewhere else
-                // Bands of pale mist wind around a dark middle and climb. Pale beside dark is seen in front of every background,
-                // near and far: a column that was only pale, or only dark, vanished in the mist of the gorge.
+                // Just air: thin pale lines that climb and lean a little around the column, the way games draw a wind you can ride.
+                // (It was bands of mist, leaves and sparks. Khaled: "literally just air, why overcomplicate it".)
                 float2 climb = float2(uv.y * _Twist - time * _Turn, -time * _Rise);
-                half big = Cloudy(float2(uv.x * 2.0 + climb.x, uv.y * 0.30 + climb.y * 0.5) + around);
                 half fine = Cloudy(float2(uv.x * 5.0 + climb.x * 1.6, uv.y * 0.6 + climb.y * 1.3) + 0.37);
-                half spiral = 0.5 + 0.5 * sin((uv.x * 2.0 + climb.x + around) * 6.2832);
-                half band = smoothstep(0.38, 0.66, spiral * 0.5 + big * 0.32 + fine * 0.18);
-                // Rain that falls upwards: thin pale lines inside the bands, faster than they are.
-                half lines = smoothstep(0.72, 0.95, Cloudy(float2(uv.x * 13.0 + climb.x * 2.6, uv.y * 0.22 + climb.y * 2.4) + 0.71));
+                half lines = smoothstep(0.66, 0.90, Cloudy(float2(uv.x * 11.0 + climb.x, uv.y * 0.16 + climb.y * 1.6) + around));
                 half facing = abs(dot(normalize(input.normalWS), normalize(_WorldSpaceCameraPos - input.positionWS)));
-                half body = pow(facing, 1.2); // soft at the outline: a column of air, not a tube
-                half ends = smoothstep(0.0, 0.10, uv.y) * smoothstep(1.0, 0.80, uv.y);
-                half hides = saturate((0.42 + 0.50 * band + 0.25 * lines) * (0.18 + 0.82 * body) * ends * _Strength);
-                half3 color = lerp(_BaseColor.rgb * (0.7 + 0.6 * fine), _Pale.rgb * (0.72 + 0.28 * fine), saturate(band * 0.85 + lines * 0.5));
-                // Close to the lens it thins out, so nobody flies through flat sheets. The gold of the way is in the sparks that climb inside (Effects.cs).
-                hides *= smoothstep(1.5, 7.0, distance(_WorldSpaceCameraPos, input.positionWS));
+                half body = pow(facing, 1.2);
+                half ends = smoothstep(0.0, 0.12, uv.y) * smoothstep(1.0, 0.75, uv.y);
+                half hides = saturate((lines * 0.62 + 0.05 * fine) * body * ends * _Strength);
+                half3 color = _Pale.rgb * (0.8 + 0.2 * fine);
+                // Close to the lens it thins out, so it never covers the hero or the view.
+                hides *= smoothstep(2.0, 9.0, distance(_WorldSpaceCameraPos, input.positionWS));
                 // It stands in the same mist as everything else, but it never drowns in it: you have to find it from far away.
                 half4 mist = Mist(_WorldSpaceCameraPos, input.positionWS);
                 color = lerp(color, mist.rgb, mist.a * 0.3);

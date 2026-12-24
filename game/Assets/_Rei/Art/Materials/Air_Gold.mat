@@ -25,9 +25,9 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Mist: 0.45
+    - _Mist: 0.28
     m_Colors:
-    - _BaseColor: {r: 1.6, g: 0.8631674, b: 0.109565094, a: 1.6}
+    - _BaseColor: {r: 0.8, g: 0.4315837, b: 0.054782547, a: 0.8}
     - _Size: {r: 2.4, g: 520, b: 0.0045, a: 9}
     - _Sparks: {r: 1, g: 1, b: 1, a: 0}
   m_BuildTextureStacks: []

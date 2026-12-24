@@ -64,7 +64,7 @@ def turf(m, outline, y=0.0, drop=(0.30, 0.75), rim=0.32, step=0.42, color="grass
 def patches(m, spots, y=0.0, color=None):
     """Flat stones that look out of the grass, and short blades around them, so a big flat top is not empty. Nobody trips over them."""
     for x, z, r in spots:
-        for k in range(3):
+        for k in range(0):  # the pale flat plates looked like cut paper on every island: only the blades stay
             a = m.r(0, 6.28)
             d, w = r * (0.0 if k == 0 else m.r(0.75, 1.0)), r * (0.42 if k == 0 else m.r(0.16, 0.26))
             px, pz, n = x + math.cos(a) * d, z + math.sin(a) * d, 6

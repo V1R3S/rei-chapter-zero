@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfb0b629ed12b3c4396924eb2b964fac, type: 3}
   m_Name: MoveSettings
   m_EditorClassIdentifier: Rei::Rei.MoveSettings
-  runSpeed: 6
+  runSpeed: 5.4
   startTime: 0.12
   stopTime: 0.08
   airControl: 0.65
@@ -24,7 +24,7 @@ MonoBehaviour:
   shortJump: 0.78
   edgeForgiveness: 0.1
   earlyPress: 0.12
-  throwSpeed: 8.5
+  throwSpeed: 8
   throwControl: 0.2
   getUpTime: 0.35
   getUpSpeed: 2

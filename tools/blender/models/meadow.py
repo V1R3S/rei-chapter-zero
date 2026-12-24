@@ -1177,13 +1177,6 @@ def Mill_Inside():
     for z in (-4.3, -1.75, 1.85, 4.3):
         m.box((0, 5.72, z), (5.5, 0.42, 0.36), DARKWOOD, bevel=0.05, crooked=0.04)
     m.box((0, 5.98, -0.02), (5.4, 0.08, 10.4), "shadow", bevel=0, crooked=0)
-    # the millstone, 3 m wide and 24 cm high, with the lines that cut the grain
-    m.lathe((0, -0.02, -0.4), [(1.52, 0.0), (1.52, 0.17), (1.44, 0.26), (0.20, 0.26), (0.18, 0.21), (0.0, 0.21)], "stone", sides=16, wobble=0.012, bevel=0.025)
-    for i in range(8):
-        a = i * math.pi / 4 + 0.2
-        for k, (r0, r1) in enumerate(((0.30, 1.36), (0.75, 1.30))):
-            b = a + k * 0.28
-            m.log((math.sin(b) * r0, 0.238, -0.4 + math.cos(b) * r0), (math.sin(b + 0.14) * r1, 0.238, -0.4 + math.cos(b + 0.14) * r1), 0.028, mix("stone", "shadow", 0.55), sides=4, bevel=0, vary=0)
     # the wooden mouth above it: the corn came from here
     m.lathe((0, 4.42, -0.4), [(0.24, 0.0), (0.30, 0.10), (0.78, 0.95), (0.84, 1.0), (0.84, 1.22)], "wood2", sides=8, bevel=0.03, wobble=0.02)
     m.box((0, 4.42, -0.4), (0.30, 0.05, 0.30), "shadow", bevel=0, crooked=0)

@@ -13,15 +13,6 @@ public static partial class Map
         m = new Mesh { name = "Lump", vertices = p.ToArray(), normals = p.Select(v => v.normalized).ToArray(), colors32 = p.Select(_ => new Color32(255, 255, 255, 0)).ToArray(), triangles = more.ToArray() }; m.RecalculateBounds(); AssetDatabase.CreateAsset(m, path); return m;
     }
 
-    // A leaf that the storm tears along: a small bent diamond with two sides.
-    static Mesh LeafMesh()
-    {
-        string path = Root + "Art/Models/Leaf.asset"; var m = AssetDatabase.LoadAssetAtPath<Mesh>(path); if (m) return m;
-        var p = new[] { new Vector3(0f, 0f, -0.5f), new Vector3(0.26f, 0.07f, 0f), new Vector3(0f, 0f, 0.5f), new Vector3(-0.26f, 0.07f, 0f) }; var up = new Vector3(0f, 1f, 0f);
-        m = new Mesh { name = "Leaf", vertices = p.Concat(p).ToArray(), normals = Enumerable.Repeat(up, 4).Concat(Enumerable.Repeat(-up, 4)).ToArray(), colors32 = Enumerable.Repeat(new Color32(255, 255, 255, 0), 8).ToArray(), uv = Enumerable.Repeat(new Vector2((float)L.Leaf, 0f), 8).ToArray(), triangles = new[] { 0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7 } };
-        m.RecalculateBounds(); AssetDatabase.CreateAsset(m, path); return m;
-    }
-
     // Each house has its own inhabitant, a shadow in one window: the one that the way passes most closely, on the side the hero comes from.
     static void Lives(Transform house, HeroMove hero, LightBrain brain)
     {
@@ -59,7 +50,7 @@ public static partial class Map
     {
         var old = GameObject.Find("Steps of the follower"); if (old) UnityEngine.Object.DestroyImmediate(old); var root = T("Steps of the follower", null); var it = UnityEngine.Object.FindAnyObjectByType<Follower>(FindObjectsInactive.Include); root.SetSiblingIndex(it.transform.GetSiblingIndex() + 1);
         var foot = GameObject.CreatePrimitive(PrimitiveType.Cylinder); foot.name = "Print"; UnityEngine.Object.DestroyImmediate(foot.GetComponent<Collider>()); foot.transform.SetParent(root, false); var disc = foot.GetComponent<MeshRenderer>(); disc.sharedMaterial = Load<Material>("Art/Materials/Shadow.mat"); disc.shadowCastingMode = ShadowCastingMode.Off; disc.receiveShadows = false; foot.transform.localScale = Vector3.zero;
-        var steps = root.gameObject.AddComponent<FollowerSteps>(); Set(steps, ("follower", it), ("print", foot.transform), ("dust", dust), ("ground", 1 << Ground | 1 << Cover)); Give(steps, ("puff", new Color(0.80f, 0.71f, 0.95f, 0.62f)));
+        var steps = root.gameObject.AddComponent<FollowerSteps>(); Set(steps, ("follower", it), ("print", foot.transform), ("dust", dust), ("ground", 1 << Ground | 1 << Cover)); Give(steps, ("puff", new Color(0.62f, 0.76f, 0.80f, 0.5f) /* the color of wet mist and of water, never violet */));
         Set(Get<Dread>(UnityEngine.Object.FindAnyObjectByType<UnityEngine.Rendering.Volume>().gameObject), ("follower", it));
     }
 
@@ -95,7 +86,7 @@ public static partial class Map
         var dust = Particles("Dust", hero.transform, Vector3.zero, "Air_Puff", false, 80, 0f, new Vector2(0.4f, 0.6f), new Vector2(0.1f, 0.2f), "#aab5bb", fade); var fall = dust.main; fall.gravityModifier = 0.12f; var drag = dust.limitVelocityOverLifetime; drag.enabled = true; drag.dampen = 0.12f; drag.limit = 0.4f;
         var threads = new List<UnityEngine.Object>();
         foreach (var ear in look.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("Ear "))) { var b = ear.GetComponent<MeshFilter>().sharedMesh.bounds; var tip = T("Thread", ear, new Vector3(ear.name.EndsWith("left") ? b.min.x * 0.75f : b.max.x * 0.75f, b.min.y + 0.06f, 0f)); var tr = tip.gameObject.AddComponent<TrailRenderer>(); tr.time = 0.42f; tr.minVertexDistance = 0.12f; tr.widthCurve = Curve(0f, 0.035f, 1f, 0f); tr.sharedMaterial = Mat("Light_Thread"); tr.shadowCastingMode = ShadowCastingMode.Off; tr.emitting = false; threads.Add(tr); }
-        var fx = hero.GetComponent<HeroEffects>(); if (!fx) fx = hero.gameObject.AddComponent<HeroEffects>(); Set(fx, ("hero", hero), ("look", look), ("dust", dust)); Give(fx, ("puff", new Color(0.80f, 0.71f, 0.95f, 0.62f))); SetList(fx, "threads", threads); StepsBehind(dust);
+        var fx = hero.GetComponent<HeroEffects>(); if (!fx) fx = hero.gameObject.AddComponent<HeroEffects>(); Set(fx, ("hero", hero), ("look", look), ("dust", dust)); Give(fx, ("puff", new Color(0.62f, 0.76f, 0.80f, 0.5f) /* the color of wet mist and of water, never violet */)); SetList(fx, "threads", threads); StepsBehind(dust);
 
         // Windows shine on the ground, chimneys smoke. Both end when the house goes dark.
         int windows = 0, fires = 0; var lamps = world.Find("Village lights"); var chimneys = world.GetComponentsInChildren<Transform>().Where(t => t.name == "Smoke").ToArray();
@@ -114,22 +105,9 @@ public static partial class Map
             var smoke = Particles("Chimney smoke", house, house.InverseTransformPoint(top.position), "Air_Puff", false, 14, 1.5f, new Vector2(4f, 5.5f), new Vector2(0.6f, 1f), "#a8b5bb", Curve(0f, 0.2f, 0.3f, 0.62f, 1f, 1f)); Fade(smoke, 0.26f); smoke.GetComponent<ParticleSystemRenderer>().maxParticleSize = 0.045f; /* of the picture: on the roofs you run right past it */ var drift = smoke.velocityOverLifetime; drift.enabled = true; drift.space = ParticleSystemSimulationSpace.World; drift.x = new ParticleSystem.MinMaxCurve(0.25f, 0.6f); drift.y = new ParticleSystem.MinMaxCurve(0.7f, 1f); drift.z = new ParticleSystem.MinMaxCurve(0f, 0.2f); fires++;
         }
 
-        // The storm that lifts you (WarmAir): leaves that turn around it and are pulled up, and a few sparks of gold, because gold means the way. The column itself is Updraft.shader.
-        AssetDatabase.DeleteAsset(Root + "Art/Materials/Air_Streak.mat"); MakeMat("Paint_Leaf", "#ffffff", L.Leaf, 1f, 0.4f, false, null, 0f, 0f, false); Load<Material>("Art/Materials/Paint_Leaf.mat").SetFloat("_Painted", 1f); Load<Material>("Art/Materials/Paint_Leaf.mat").SetFloat("_Cull", 0f); mats.Clear();
-        int columns = 0; foreach (var air in world.GetComponentsInChildren<WarmAir>(true))
-        {
-            foreach (string gone in new[] { "Sparks", "Rain pulled up", "Leaves" }) { var before = air.transform.Find(gone); if (before) UnityEngine.Object.DestroyImmediate(before.gameObject); }
-            float high = air.Top - air.transform.position.y;
-            void Climb(ParticleSystem ps, float wide, Vector2 up, Vector2 turn, float inwards)
-            {
-                var s = ps.shape; s.enabled = true; s.shapeType = ParticleSystemShapeType.Circle; s.radius = wide; s.radiusThickness = 0.6f; s.rotation = new Vector3(90f, 0f, 0f);
-                var v = ps.velocityOverLifetime; v.enabled = true; v.space = ParticleSystemSimulationSpace.World; v.x = v.z = new ParticleSystem.MinMaxCurve(-0.2f, 0.2f); v.y = new ParticleSystem.MinMaxCurve(up.x, up.y);
-                v.orbitalX = v.orbitalZ = v.orbitalOffsetX = v.orbitalOffsetY = v.orbitalOffsetZ = new ParticleSystem.MinMaxCurve(0f, 0f); v.orbitalY = new ParticleSystem.MinMaxCurve(turn.x, turn.y); v.radial = new ParticleSystem.MinMaxCurve(inwards, inwards * 0.4f);
-            }
-            var leaves = Particles("Leaves", air.transform, Vector3.zero, "Paint_Leaf", true, 60, 11f, new Vector2(high / 5.5f, high / 4.2f), new Vector2(0.2f, 0.42f), "#3e5a44", Curve(0f, 1f, 0.8f, 1f, 1f, 0f)); Climb(leaves, 2.3f, new Vector2(4.2f, 5.6f), new Vector2(0.9f, 1.7f), -0.25f);
-            var leaf = leaves.GetComponent<ParticleSystemRenderer>(); leaf.mesh = LeafMesh(); var many = leaves.main; many.startColor = new ParticleSystem.MinMaxGradient(Hex("#2c4a38"), Hex("#b9a473")); /* dark wet leaves and a few pale dry ones: both are seen */ var spin = leaves.rotationOverLifetime; spin.enabled = true; spin.separateAxes = true; spin.x = new ParticleSystem.MinMaxCurve(-4f, 4f); spin.y = new ParticleSystem.MinMaxCurve(-3f, 3f); spin.z = new ParticleSystem.MinMaxCurve(-4f, 4f);
-            var sparks = Particles("Sparks", air.transform, Vector3.zero, "Air_Spark", false, 40, 6f, new Vector2(high / 5f, high / 4f), new Vector2(0.06f, 0.13f), "#ffc24a", fade); Climb(sparks, 0.8f, new Vector2(4f, 5f), new Vector2(1.2f, 2f), 0f); columns++;
-        }
+        // The air that lifts you (WarmAir) is only Updraft.shader now: no leaves and no sparks (Khaled: "literally just air").
+        int columns = 0; foreach (var air in world.GetComponentsInChildren<WarmAir>(true)) { foreach (string gone in new[] { "Sparks", "Rain pulled up", "Leaves" }) { var before = air.transform.Find(gone); if (before) UnityEngine.Object.DestroyImmediate(before.gameObject); } columns++; }
+        AssetDatabase.DeleteAsset(Root + "Art/Materials/Paint_Leaf.mat"); AssetDatabase.DeleteAsset(Root + "Art/Models/Leaf.asset");
         // No specks around the camera any more: in rain and mist the air is never empty, and Khaled read them as dirt on the lens.
         var motes = Camera.main.transform.Find("Motes"); if (motes) UnityEngine.Object.DestroyImmediate(motes.gameObject); AssetDatabase.DeleteAsset(Root + "Art/Materials/Air_Mote.mat"); AssetDatabase.DeleteAsset(Root + "Art/Materials/Light_WarmAir.mat");
         EditorSceneManager.MarkSceneDirty(world.gameObject.scene); return $"effects made: {windows} window lights, {fires} chimneys, {columns} columns of warm air";

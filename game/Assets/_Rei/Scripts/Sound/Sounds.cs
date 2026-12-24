@@ -61,7 +61,7 @@ namespace Rei
             follower.Changed += OnFollower;
             follower.CaughtHero += OnCaught;
             flow.BusWokeUp += Honk;
-            flow.FeatherTaken += OnFeather;
+            flow.GlideGiven += OnFeather;
             flow.Changed += OnFlow;
             flow.PausedChanged += OnPause;
             Gate.Fell += OnGateFell;
@@ -86,7 +86,7 @@ namespace Rei
             follower.Changed -= OnFollower;
             follower.CaughtHero -= OnCaught;
             flow.BusWokeUp -= Honk;
-            flow.FeatherTaken -= OnFeather;
+            flow.GlideGiven -= OnFeather;
             flow.Changed -= OnFlow;
             flow.PausedChanged -= OnPause;
             Gate.Fell -= OnGateFell;

@@ -25,14 +25,14 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Rise: 0.55
-    - _Strength: 0.96
+    - _Rise: 0.9
+    - _Strength: 0.8
     - _Sway: 0.7
     - _Turn: 0.22
-    - _Twist: 2.4
+    - _Twist: 0.5
     m_Colors:
     - _BaseColor: {r: 0.047058824, g: 0.13333334, b: 0.16470589, a: 1}
     - _Gold: {r: 1, g: 0.7607843, b: 0.2901961, a: 1}
-    - _Pale: {r: 0.6627451, g: 0.8117647, b: 0.8392157, a: 1}
+    - _Pale: {r: 0.7254902, g: 0.8392157, b: 0.85490197, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

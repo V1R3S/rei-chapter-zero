@@ -59,7 +59,7 @@ public static partial class Map
     // x, z, the way its arm points, which of the three posts.
     static readonly (float x, float z, float yaw, char kind)[] lanternPosts =
     {
-        (-3.6f, 9.5f, 0f, 'a'), (3.7f, 20f, 180f, 'b'), (-3.7f, 31f, 0f, 'c'), (3.4f, 42.5f, 180f, 'a'),
+        (-3.6f, 9.5f, 0f, 'a'), (3.7f, 20f, 180f, 'b'), (-3.7f, 31f, 0f, 'c'), (6.4f, 45.2f, 180f, 'a'), /* beside the well, not through its roof */
         (-9.5f, 50f, 20f, 'b'), (6.5f, 57f, 200f, 'c'), (-7.5f, 64.5f, 0f, 'a'), (1.5f, 86f, 150f, 'b'), (-8.5f, 97f, 30f, 'c'), (-15f, 101f, 60f, 'a'),
     };
 
@@ -235,8 +235,8 @@ public static partial class Map
         // Somebody left the market in a hurry: sacks and jars beside the moon stall, a cart wheel against its counter, three bottles on the table for eight. All lower than the hero: nobody takes them for cover.
         var stall1 = Quaternion.Euler(0f, 6f, 0f); var at1 = new Vector3(9.2f, 54f, 38.4f);
         PutForeign("Foreign_Sacks", art, at1 + stall1 * new Vector3(-2.35f, 0f, -1.75f), 40f); PutForeign("Foreign_Wheel", art, at1 + stall1 * new Vector3(0.94f, 0f, -1.98f), 186f); PutForeign("Foreign_Bottles", art, new Vector3(-10.5f, 54.8f, 39.6f), 25f);
-        // Three tall houses up on the rocks of the summit, where no way leads: "Stylized Medieval House" by Sem, CC BY 4.0. Each has its own width and height, and somebody is at home.
-        Physics.SyncTransforms(); foreach (var (x, z, yaw, wide, tall) in new[] { (-41.5f, 30f, 96f, 1f, 1f), (-42.5f, 47f, 78f, 0.82f, 1.14f), (-44f, 76f, 104f, 1.12f, 0.9f) }) FarHouse(art, new Vector3(x, Height(x, z, 120f) - 0.35f, z), yaw, new Vector3(wide, tall, wide * 0.95f));
+        // One tall house up on the rocks of the summit, where no way leads: "Stylized Medieval House | FREE" by Sem, CC BY 4.0. Somebody is at home.
+        Physics.SyncTransforms(); foreach (var (x, z, yaw, wide, tall) in new[] { (-41.5f, 30f, 96f, 1f, 1f) }) /* one, not three copies */ FarHouse(art, new Vector3(x, Height(x, z, 120f) - 0.35f, z), yaw, new Vector3(wide, tall, wide * 0.95f));
         // Two old oaks beside them ("Handpainted Tree Pack" by rudolfs, CC BY 4.0): round crowns over the roofs, like in the target picture of the street.
         foreach (var (x, z, size) in new[] { (-40.5f, 38.5f, 1.45f), (-43.5f, 62f, 1.3f) }) PutForeign("Foreign_Oak", art, new Vector3(x, Height(x, z, 120f) - 0.3f, z), Quaternion.Euler(0f, x * 31f, 0f), Own(x, z, size, 0.1f), "Foreign_Oak");
         Barrel("Barrel on the market", 16.8f, 54f, 40f); Crate("Crate on the market", -17.4f, 54f, 52.8f, 1.35f, 20f); Pot(6.4f, 54.55f, 59.75f); Pot(-16f, 54.55f, 59.75f);
@@ -288,7 +288,7 @@ public static partial class Map
         Chimney(h7, -1.7f, 1.4f, true); Window(h7, 'N', 1.2f, 3.2f); Window(h7, 'E', 0.9f, 2.4f); Window(h7, 'S', 1.2f, 1.8f); Door(h7, 'E', -1.4f, 0f); AtWall(h7, 'E', 2.5f, "Bush", "abc", 0.95f); AtWall(h7, 'E', -0.25f, "Flower_Pot", "ab");
         var h8 = MakeHouse("House 8", 11.5f, 97.4f, 5.5f, 5f, 47.5f, 3f, true, 24f, 1f, "Grey_Wall2");
         Chimney(h8, 1.2f, -1f); Window(h8, 'N', -1.2f, 1.9f); Window(h8, 'W', -0.9f, 1.9f); Window(h8, 'E', 0f, 1.9f); Door(h8, 'N', 1.1f, 0f); AtWall(h8, 'N', 2.2f, "Flower_Pot", "ab"); AtWall(h8, 'W', 1.5f, "Bush", "abc", 0.8f);
-        Washing("Washing at house 5", new Vector3(-16.1f, 53.4f, 73.8f), new Vector3(-12.7f, 53.2f, 71.5f), 3); Washing("Washing at house 6", new Vector3(14.6f, 53f, 79f), new Vector3(19.4f, 52.4f, 81f), 4); Put("Washing_Post", art, new Vector3(19.4f, 49.9f, 81f), 22f);
+        Washing("Washing at house 5", new Vector3(-16.1f, 53.4f, 73.8f), new Vector3(-12.7f, 53.2f, 71.5f), 3); /* the third washing line was the same laundry again: gone */ Put("Washing_Post", art, new Vector3(19.4f, 49.9f, 81f), 22f);
         Barrel("Barrel at house 6", 7f, 50f, 75.4f); Crate("Crate at house 5", -14.6f, 50f, 80.6f, 1.35f, 15f); Pot(-8.2f, 50f, 85.2f); Pot(-2.2f, 50f, 85.4f); Boulder(-29f, 50f, 82f, 2.4f, 31); Boulder(3.6f, 50f, 70f, 1.7f, 32);
 
         // The square in front of the tower: an old statue, and then nothing

@@ -4,8 +4,9 @@ using UnityEngine.UIElements;
 namespace Rei
 {
     /// <summary>
-    /// Eight small brass lanterns on a cord in the corner: the houses whose light still burns. When a house goes dark, its lantern
-    /// flickers, goes out and swings. How they look is in Screens.uss (.lamps, .lamp).
+    /// Eight small brass lanterns on a cord in the corner: your lives. They are hidden while you play (Khaled: "the lights on top are
+    /// annoying"). When you lose one they come down, the lantern flickers, goes out and swings, and after a few seconds they are gone again.
+    /// How they look is in Screens.uss (.lamps, .lamp).
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public class LightsLeft : MonoBehaviour
@@ -13,6 +14,7 @@ namespace Rei
         const float DieTime = 0.7f, Swell = 1.35f; // seconds, and how big a lantern gets for a moment before it dies
         const float BackAfter = 0.35f, BackEvery = 0.22f, BackTime = 0.3f; // seconds: after a lost night they burn again one by one
         const float SwingTime = 2.6f, SwingFar = 26f; // seconds a dead lantern swings on, and degrees at first
+        const float SeenFor = 4.5f, FadeTime = 0.6f; // seconds the row stays after a change, and seconds it takes to come and go
 
         [SerializeField] RunState run;
         [SerializeField] GameFlow flow;
@@ -23,6 +25,7 @@ namespace Rei
         int dying = -1, shown = RunState.AllLights;
         float dyingFor, backFor = -1f;
         int firstBack; // the lanterns from here on come back
+        float seenUntil = -1f, seen; // unscaled seconds until the row hides again, and how much of it is there (0 to 1)
 
         void OnEnable()
         {
@@ -62,6 +65,7 @@ namespace Rei
         void ComeBack(int lights)
         {
             bool oneByOne = shown == 0 && lights < RunState.AllLights;
+            if (oneByOne) seenUntil = Time.unscaledTime + SeenFor + 2f;
             Paint(oneByOne ? 0 : lights);
             firstBack = lamps.Length - lights;
             backFor = oneByOne ? 0f : -1f;
@@ -83,6 +87,7 @@ namespace Rei
         void Die(int house, int left)
         {
             Paint(left + 1);
+            seenUntil = Time.unscaledTime + SeenFor;
             shown = left;
             dying = house;
             dyingFor = 0f;
@@ -92,6 +97,9 @@ namespace Rei
         void Update()
         {
             float t = Time.unscaledTime;
+            seen = Mathf.MoveTowards(seen, t < seenUntil ? 1f : 0f, Time.unscaledDeltaTime / FadeTime);
+            row.style.opacity = seen;
+            row.style.translate = new Translate(0f, (1f - seen) * -40f);
             for (int i = 0; i < lamps.Length; i++)
             {
                 // They all hang on one cord in the wind. One that has just died swings far, and comes to rest.

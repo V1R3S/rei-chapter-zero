@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fd40d9b943250d468ac9ffdcf2a645a, type: 3}
   m_Name: FollowerSettings
   m_EditorClassIdentifier: Rei::Rei.FollowerSettings
-  speed: 5
+  speed: 4.5
   startBehind: 15
+  hurry: 1.7
   catchDistance: 1.2
   silence: 1.5
   viewRoom: 0.05

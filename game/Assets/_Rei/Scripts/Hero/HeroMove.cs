@@ -80,6 +80,9 @@ namespace Rei
             Vector2 stick = Vector2.ClampMagnitude(move.ReadValue<Vector2>(), 1f);
             Vector3 wish = Quaternion.Euler(0f, ViewAngle, 0f) * new Vector3(stick.x, 0f, stick.y); // "up" is where the view looks
             if (wish.sqrMagnitude > 0.01f) Facing = wish.normalized;
+            // Standing still and looking behind you: the rabbit turns around and looks there too, and a jump goes where it looks.
+            else if (IsGrounded && flat.sqrMagnitude < 0.25f && Mathf.Abs(Mathf.DeltaAngle(Quaternion.LookRotation(Facing).eulerAngles.y, ViewAngle)) > 105f)
+                Facing = Quaternion.Euler(0f, ViewAngle, 0f) * Vector3.forward;
 
             getUp = IsGrounded ? Mathf.Max(0f, getUp - time) : 0f;
             // A press while the hero gets up is not lost: it jumps as soon as it stands.

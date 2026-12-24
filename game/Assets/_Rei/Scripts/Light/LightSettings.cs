@@ -49,6 +49,8 @@ namespace Rei
         public float awayFrom = 22f;
         [Tooltip("Speed after three catches in the same place. Nobody is told.")]
         [Range(0.5f, 1f)] public float helpSpeed = 0.85f;
+        [Tooltip("How fast the light moves, as a part of its first tuning. The rabbit became a tenth slower (Khaled: too fast for its size), so the light did too.")]
+        [Range(0.5f, 1f)] public float pace = 0.9f;
 
         [Header("What it looks like")]
         [Tooltip("The part of the cone, from the middle, that is fully bright.")]

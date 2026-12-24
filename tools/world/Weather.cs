@@ -34,12 +34,12 @@ public static partial class Map
         var rain = AirMat("Air_Rain", "Rei/Rain"); rain.SetColor("_BaseColor", new Color(0.24f, 0.39f, 0.45f, 0.34f)); rain.SetVector("_Box", new Vector4(28f, 17f, 28f, 8f)); rain.SetFloat("_Fall", 9.5f); /* Khaled: the rain was very heavy. Slower, fewer and fainter: you see the world through it without effort */ rain.SetVector("_Slant", new Vector4(0.14f, 0.06f)); rain.SetVector("_Long", new Vector4(0.5f, 0.006f)); rain.SetVector("_Splash", new Vector4(13f, 0.17f, 3f, 0f));
         /* No drawn rings: they lay on grass and forest floor too, where no water stands (Khaled). The rings that are left are the ones World.shader draws inside real puddles. */ var drops = Show(RainMesh(3000, 0, 190), "Rain", weather, Vector3.zero, Quaternion.identity, NoCollider, rain); Quiet(drops);
         // ---- the goal
-        var bus = world.Find("Bus"); var gold = AirMat("Air_Gold", "Rei/GoldBeam"); gold.SetColor("_BaseColor", Hex("#ffc24a").linear * 1.6f); gold.SetVector("_Size", new Vector4(2.4f, 520f, 0.0045f, 9f)); gold.SetVector("_Sparks", new Vector4(1f, 1f, 1f, 0f)); gold.SetFloat("_Mist", 0.45f);
+        var bus = world.Find("Bus"); var gold = AirMat("Air_Gold", "Rei/GoldBeam"); gold.SetColor("_BaseColor", Hex("#ffc24a").linear * 0.8f); /* half as strong: Khaled found the ray so shiny that it broke the look */ gold.SetVector("_Size", new Vector4(2.4f, 520f, 0.0045f, 9f)); gold.SetVector("_Sparks", new Vector4(1f, 1f, 1f, 0f)); gold.SetFloat("_Mist", 0.28f);
         var sheet = new Mesh { name = "Gold beam", vertices = new[] { new Vector3(-0.5f, 0, 0), new Vector3(0.5f, 0, 0), new Vector3(0.5f, 1, 0), new Vector3(-0.5f, 1, 0) }, uv = new[] { new Vector2(0, 0), new Vector2(1, 0), new Vector2(1, 1), new Vector2(0, 1) }, triangles = new[] { 0, 1, 2, 0, 2, 3 } }; sheet.bounds = new Bounds(new Vector3(0f, 260f, 0f), new Vector3(200f, 540f, 200f));
         string beamPath = Root + "Art/Models/GoldBeam.asset"; AssetDatabase.DeleteAsset(beamPath); AssetDatabase.CreateAsset(sheet, beamPath);
-        var beam = Show(sheet, "Gold beam", weather, bus.position + new Vector3(0f, 2.6f, 0f), Quaternion.identity, NoCollider, gold); Quiet(beam); var mirror = beam.AddComponent<GoldBeam>(); Set(mirror, ("tall", 520f)); Give(mirror, ("mirrored", Hex("#ffc24a") * 1.1f));
+        var beam = Show(sheet, "Gold beam", weather, bus.position + new Vector3(0f, 2.6f, 0f), Quaternion.identity, NoCollider, gold); Quiet(beam); var mirror = beam.AddComponent<GoldBeam>(); Set(mirror, ("tall", 520f)); Give(mirror, ("mirrored", Hex("#ffc24a") * 0.6f));
         // ---- what the lamps do to the night
-        var shine = AirMat("Air_Shine", "Rei/Shine"); shine.SetVector("_Ball", new Vector4(0.42f, 0.03f)); shine.SetVector("_Streak", new Vector4(0.9f, 0.34f, 0.9f, 0.3f));
+        var shine = AirMat("Air_Shine", "Rei/Shine"); shine.SetVector("_Ball", new Vector4(0.3f, 0.03f)); shine.SetVector("_Streak", new Vector4(0f, 0.34f, 0.9f, 0.3f)); /* no drawn streak under a lamp or a window any more: Khaled asked how a window can lie on the ground as a line. What is left is the soft smear World.shader paints on wet stone */
         string shelfPath = Root + "Art/Craft/Shine.asset"; AssetDatabase.DeleteAsset(shelfPath); var shelf = ScriptableObject.CreateInstance<MeshShelf>(); AssetDatabase.CreateAsset(shelf, shelfPath); var all = new List<Mesh>(); int lamps = 0;
         void Make(Transform group, IEnumerable<Glow> glows)
         {
@@ -48,7 +48,7 @@ public static partial class Map
         }
         var houses = world.Find("Village lights"); foreach (Transform house in houses) Make(house, house.GetComponentsInChildren<Glow>(true));
         // Lamps that stand still. One that flickers, hangs on something that moves or is switched by a script keeps only its real light.
-        foreach (var place in UnityEngine.Object.FindObjectsByType<Place>(FindObjectsInactive.Include)) Make(place.transform, place.GetComponentsInChildren<Glow>(true).Where(g => !g.GetComponentInParent<Rigidbody>() && !g.GetComponentInParent<Flicker>() && !g.GetComponentInParent<Feather>() && !g.GetComponentInParent<Drift>()));
+        foreach (var place in UnityEngine.Object.FindObjectsByType<Place>(FindObjectsInactive.Include)) Make(place.transform, place.GetComponentsInChildren<Glow>(true).Where(g => !g.GetComponentInParent<Rigidbody>() && !g.GetComponentInParent<Flicker>() && !g.GetComponentInParent<Drift>()));
         shelf.shapes = all.ToArray(); EditorUtility.SetDirty(shelf); AssetDatabase.SaveAssets(); EditorSceneManager.MarkSceneDirty(world.gameObject.scene);
         return $"weather made: rain, the gold beam at {beam.transform.position}, {lamps} lamps shine";
     }

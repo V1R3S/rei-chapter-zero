@@ -7,7 +7,7 @@ namespace Rei
     public class FollowerSettings : ScriptableObject
     {
         [Header("Fair")]
-        [Tooltip("Metres per second. The hero runs 6.")] public float speed = 5f;
+        [Tooltip("Metres per second. The hero runs 5.4.")] public float speed = 4.5f;
         [Tooltip("Metres behind the hero, along the hero's own way, when it starts. It never falls back further, or whoever runs would forget it. A place can say less.")] public float startBehind = 15f;
         [Tooltip("Times its speed while it is further behind than that. Nobody sees it.")] public float hurry = 1.7f;
         [Tooltip("Metres. Nearer than this it has you.")] public float catchDistance = 1.2f;

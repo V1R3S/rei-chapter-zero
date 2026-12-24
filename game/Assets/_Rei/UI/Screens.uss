@@ -9,11 +9,11 @@
 
 /* ---- what hangs on two strings: the logo. Screens.cs lets it swing like cloth on a line */
 .hanger { align-items: center; transform-origin: top; }
-.strings { flex-direction: row; justify-content: space-between; width: 420px; height: 64px; }
+.strings { flex-direction: row; justify-content: space-between; width: 420px; height: 26px; opacity: 0; } /* Khaled: no strings on the logo, anywhere */
 .string { width: 12px; height: 100%; background-image: url("Pieces/String.png"); background-size: 12px 128px; background-repeat: repeat-y; }
 /* The picture is 836 x 542. It is never drawn bigger than that on a screen with 1080 lines. */
 .logo { width: 700px; height: 454px; margin-top: -14px; } /* Wobbly.cs draws the picture: every point of it drifts, like the logo in the README */
-.hanger--small > .strings { width: 190px; height: 34px; }
+.hanger--small > .strings { width: 190px; height: 14px; }
 .hanger--small > .logo { width: 300px; height: 195px; margin-top: -8px; }
 
 /* ---- title */
@@ -37,7 +37,7 @@
 .language:hover { background-color: rgba(0, 0, 0, 0); color: #fff2d8; translate: 0 -3px; rotate: -1.5deg; }
 .language:focus { background-color: rgba(0, 0, 0, 0); color: #fff2d8; scale: 1.08 1.08; }
 .language:active { translate: 0 2px; scale: 0.96 0.96; }
-.language--on, .language--on:hover, .language--on:focus { background-image: url("Pieces/Plank_Lit.png"); color: #ffe9b8; }
+.language--on, .language--on:hover, .language--on:focus { background-image: url("Pieces/Plank_Lit.png"); color: #2b1a0d; text-shadow: 0 1px 0 rgba(255, 236, 190, 0.55); } /* dark letters on the lit plank: pale on pale could not be read */
 
 /* ---- pause: the rain goes on behind a veil, and a piece of cloth hangs in front of it */
 .pause { background-color: rgba(3, 12, 16, 0.66); }

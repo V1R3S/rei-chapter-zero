@@ -8,7 +8,7 @@ namespace Rei
     {
         [Header("Run")]
         [Tooltip("Metres per second.")]
-        public float runSpeed = 6f;
+        public float runSpeed = 5.4f;
         [Tooltip("Seconds from standing to full speed. Smaller feels lighter.")]
         [Min(0.01f)] public float startTime = 0.12f;
         [Tooltip("Seconds from full speed to standing. Bigger feels like ice.")]
@@ -36,7 +36,7 @@ namespace Rei
 
         [Header("Throw: a jump with a direction")]
         [Tooltip("Metres per second forwards. Bigger throws you further.")]
-        public float throwSpeed = 8.5f;
+        public float throwSpeed = 8f;
         [Tooltip("How well you steer during a throw. 1 is as good as on the ground, 0 is like a stone.")]
         [Range(0f, 1f)] public float throwControl = 0.2f;
         [Tooltip("Seconds on the belly after landing. You cannot jump until you stand.")]
