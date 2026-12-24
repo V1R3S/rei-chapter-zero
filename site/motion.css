@@ -5,7 +5,7 @@
 @media (prefers-reduced-motion: no-preference) {
   /* These two lines are redrawn as backgrounds, because a border cannot be drawn from left to right. */
   .bar-in, .log li { border-bottom-color: transparent; background: linear-gradient(var(--ink) 0 0) 0 100% / 100% 1px no-repeat border-box; }
-  .log li { background-image: linear-gradient(#210f4533 0 0); }
+  .log li { background-image: linear-gradient(#efe6cf33 0 0); }
 
   /* ---- The opening. The logo comes up word by word and the rest follows. Skipped (.back) when you return from a devlog page. */
   :root:not(.back) {

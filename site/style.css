@@ -1,15 +1,16 @@
-/* Ink on washi paper, with one band of night. The colors come from the logo: dark violet, lavender and cream.
-   Orange is only for the way to the game, as in docs/art-bible.md. */
+/* Midnight Rain since 2026-12-24: a dark teal night, ivory ink, gold for the one thing to click. Khaled asked for the colors of the game. The layout and the texts are as before.
+   Before, it was ink on lilac washi paper with one band of night. The names of the variables are from that time: "paper" is the night now, "ink" is ivory.
+   Gold is only for the way to the game, as in docs/art-bible.md. */
 :root {
   color-scheme: light;
-  --paper: #e9e1fa;
-  --ink: #210f45;
-  --pencil: #5a4a86;
-  --violet: #6d42d6;
-  --night: #1f1850;
-  --moon: #fdeeda;
-  --mist: #cbbdf2;
-  --orange: #ffb347;
+  --paper: #0f2a33;
+  --ink: #efe6cf;
+  --pencil: #a9c2c4;
+  --violet: #ffc24a;
+  --night: #071a21;
+  --moon: #f1e7d0;
+  --mist: #9fc0c4;
+  --orange: #ffc24a;
   --title: Newsreader, "Yu Mincho", Georgia, serif;
   --edge: max(clamp(20px, 3vw, 48px), (100vw - 1680px) / 2);
   --in: clamp(0px, 1.4vw, 24px);
@@ -69,7 +70,7 @@ nav .out { width: .8em; }
 .strip .out { font-size: 28px; }
 
 /* ---- A slot is an empty place waiting for real content, drawn like construction lines. */
-.slot { position: relative; display: block; padding: 18px 22px; color: var(--pencil); --rule: #5a4a8680; }
+.slot { position: relative; display: block; padding: 18px 22px; color: var(--pencil); --rule: #a9c2c480; }
 .slot::before, .slot::after { content: ""; position: absolute; pointer-events: none; }
 .slot::before { inset: 0 -12px; border-block: 1px solid var(--rule); }
 .slot::after { inset: -12px 0; border-inline: 1px solid var(--rule); }
@@ -87,7 +88,7 @@ section { padding: clamp(64px, 8vw, 128px) var(--gutter); }
 .log > div p { max-width: 28ch; }
 ol { list-style: none; padding: 0; border-top: var(--line); }
 li > :is(a, div) { display: grid; grid-template-columns: clamp(52px, 6.4vw, 104px) 1fr auto; align-items: baseline; padding: 20px 0; }
-ol li { border-bottom: 1px solid #210f4533; }
+ol li { border-bottom: 1px solid #efe6cf33; }
 ol a { text-decoration: none; }
 .what b { display: block; font: 600 clamp(24px, 2.2vw, 34px)/1.15 var(--title); letter-spacing: -.01em; }
 .what span { display: block; margin-top: 4px; color: var(--pencil); }
@@ -96,19 +97,19 @@ ol .num { color: var(--ink); }
 ol .now .num { color: var(--violet); }
 .now .when { font-weight: 700; }
 .now .what b, ol a:hover .what b { background: url(assets/underline.webp) 50% 100% / 108% 13px no-repeat; padding-bottom: 10px; margin-bottom: -5px; width: fit-content; }
-.later :is(.num, b) { color: #5a4a86d0; font-weight: 500; }
+.later :is(.num, b) { color: #a9c2c4d0; font-weight: 500; }
 
 /* ---- Night. Its edges soak into the paper like ink. */
 .night {
   --ink-edge: url(assets/edge.svg);
   color: var(--moon);
-  background: linear-gradient(#3d2f86, var(--night) 55%, #2c2168);
+  background: linear-gradient(#0d2a35, var(--night) 55%, #0a2029);
   padding-block: clamp(100px, 11vw, 180px);
   display: grid; grid-template-columns: 1fr 2fr; gap: clamp(40px, 5vw, 80px) 5vw; align-items: center;
   -webkit-mask: var(--ink-edge) 0 0 / 1600px 40px repeat-x, url(assets/edge-bottom.svg) 0 100% / 1600px 40px repeat-x, linear-gradient(#000 0 0) 0 39px / 100% calc(100% - 78px) no-repeat;
   mask: var(--ink-edge) 0 0 / 1600px 40px repeat-x, url(assets/edge-bottom.svg) 0 100% / 1600px 40px repeat-x, linear-gradient(#000 0 0) 0 39px / 100% calc(100% - 78px) no-repeat;
 }
-.night .slot { color: var(--mist); --rule: #bea8f380; }
+.night .slot { color: var(--mist); --rule: #9fc0c480; }
 .pitch { display: grid; gap: 40px; }
 .night h2 { font-size: clamp(44px, 5.4vw, 84px); }
 .soon { color: var(--orange); }
@@ -116,7 +117,7 @@ ol .now .num { color: var(--violet); }
 .play { justify-self: start; padding: 12px 28px; background: var(--orange); color: var(--night); font-weight: 700; text-decoration: none; }
 .trailer { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
 .trailer > :is(img, svg) { display: block; width: 100%; height: 100%; object-fit: cover; }
-.trailer figcaption { position: absolute; inset: auto 0 0; padding: 60px 24px 18px; background: linear-gradient(transparent, #150e38e6); }
+.trailer figcaption { position: absolute; inset: auto 0 0; padding: 60px 24px 18px; background: linear-gradient(transparent, #06161ce6); }
 .plays, .shots { grid-column: 1 / -1; display: grid; gap: 44px clamp(36px, 3vw, 52px); padding-inline: 12px; }
 .plays { grid-template-columns: repeat(3, 1fr); padding-inline: 0; }
 .plays dd { text-wrap: balance; }
@@ -132,7 +133,7 @@ ol .now .num { color: var(--violet); }
 .about h2 { margin-bottom: 24px; }
 .side .slot { margin-top: 34px; margin-inline: 12px; }
 .facts { border-top: var(--line); }
-.facts > div { display: grid; grid-template-columns: 1fr 1.7fr; gap: 4px 24px; padding: 12px 0; border-bottom: 1px solid #210f4533; align-items: center; }
+.facts > div { display: grid; grid-template-columns: 1fr 1.7fr; gap: 4px 24px; padding: 12px 0; border-bottom: 1px solid #efe6cf33; align-items: center; }
 .facts dt { color: var(--pencil); }
 
 footer { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin: 0 var(--edge); padding: 26px var(--in) 40px; border-top: var(--line); }
