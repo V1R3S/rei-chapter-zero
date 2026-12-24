@@ -63,12 +63,16 @@ public static partial class Map
         (-9.5f, 50f, 20f, 'b'), (6.5f, 57f, 200f, 'c'), (-7.5f, 64.5f, 0f, 'a'), (1.5f, 86f, 150f, 'b'), (-8.5f, 97f, 30f, 'c'), (-15f, 101f, 60f, 'a'),
     };
 
-    static void Lanterns()
+    static void Lanterns() => LanternPosts((x, z) => Height(x, z, 80f), lanternPosts);
+
+    // Lantern posts along a way, in every place: warm points that lead on. They are light for the eye only: no rule knows them,
+    // and they never stand where you hide.
+    static void LanternPosts(Func<float, float, float> ground, params (float x, float z, float yaw, char kind)[] posts)
     {
         var group = T("Lanterns", art);
-        foreach (var (x, z, yaw, kind) in lanternPosts)
+        foreach (var (x, z, yaw, kind) in posts)
         {
-            float y = Height(x, z, 80f); if (float.IsNaN(y)) continue;
+            float y = ground(x, z); if (float.IsNaN(y)) continue;
             var post = Put("Lantern_Post_" + kind, group, new Vector3(x, y, z), yaw); post.name = $"Lantern at {x:0}, {z:0}";
             var lamp = T("Glow", post); lamp.localPosition = new Vector3(0.62f, 2.55f, 0f); var glow = lamp.gameObject.AddComponent<Glow>(); glow.color = Hex("#ffb445") * 1.7f; glow.reach = 8.5f;
         }

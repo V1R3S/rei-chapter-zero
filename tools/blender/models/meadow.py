@@ -113,10 +113,11 @@ def grass(name, seed, leaves, stalks=0, spread=0.36):
         a = i * 137.5 + m.r(-25, 25)
         r = spread * math.sqrt((i + 0.4) / leaves)
         tall = m.r(1.50, 1.84) if big else m.r(1.00, 1.50)
-        blade(m, math.sin(math.radians(a)) * r, math.cos(math.radians(a)) * r, tall, m.r(0.27, 0.37) if big else m.r(0.20, 0.28),
-              a + m.r(-35, 35), m.r(0.26, 0.46) + r * 0.6, mix("grass2", "grass", m.r(0.1, 1)), rows=2 if big else 1, thick=0.30)
-    silver = mix("grass", "stone2", 0.66)
-    paint(m, lambda p, c: mix(mix("#414f56", c, ease(0.05, 0.95, p.y)), silver, 0.85 * ease(0.95, 1.80, p.y)))
+        blade(m, math.sin(math.radians(a)) * r, math.cos(math.radians(a)) * r, tall, m.r(0.17, 0.24) if big else m.r(0.12, 0.17),
+              a + m.r(-35, 35), m.r(0.30, 0.56) + r * 0.6, mix(mix("grass2", "teal", m.r(0.2, 0.7)), "grass", m.r(0.0, 0.6)), rows=2 if big else 1, thick=0.26)
+    # Wet night grass: nearly black-teal where the blades stand close, and only the bent tips catch a little cold light.
+    tip = mix("teal", "grass", 0.45)
+    paint(m, lambda p, c: mix(mix("#0d2a2e", mix(c, "#17414a", 0.35), ease(0.0, 0.9, p.y)), tip, 0.55 * ease(1.05, 1.85, p.y)))
     for i in range(stalks):
         a = math.radians(70 + i * 160 + m.r(-20, 20))
         x, z, tall = math.sin(a) * 0.16, math.cos(a) * 0.16, m.r(1.98, 2.3)
@@ -131,15 +132,15 @@ def grass(name, seed, leaves, stalks=0, spread=0.36):
 
 
 def Grass_a():
-    return grass("Grass_a", 3, 9)
+    return grass("Grass_a", 3, 13)
 
 
 def Grass_b():
-    return grass("Grass_b", 11, 7, spread=0.30)
+    return grass("Grass_b", 11, 10, spread=0.30)
 
 
 def Grass_c():
-    return grass("Grass_c", 23, 7, stalks=2, spread=0.33)
+    return grass("Grass_c", 23, 10, stalks=2, spread=0.33)
 
 
 def Grass_low():
@@ -915,7 +916,7 @@ def Mill():
             for a, b in zip(cuts, cuts[1:]):
                 if m.rnd.random() < 0.035:
                     continue  # a board is missing
-                board(m, high[k].lerp(high[q], a), high[k].lerp(high[q], b), low[k].lerp(low[q], a), low[k].lerp(low[q], b), out, "wood2", vary=0.13)
+                board(m, high[k].lerp(high[q], a), high[k].lerp(high[q], b), low[k].lerp(low[q], a), low[k].lerp(low[q], b), out, "roof" if m.rnd.random() < 0.7 else "roof2", vary=0.13)  # a hat of old red shingles
     # ---- stones: the foot of the walls, their corners, and the frame of the way through
     N, S_, E, W = (lambda x, y: ((x, y, -6.02), (0, 180, 0))), (lambda x, y: ((x, y, 6.06), (0, 0, 0))), (lambda z, y: ((5.06, y, z), (0, 90, 0))), (lambda z, y: ((-5.06, y, z), (0, -90, 0)))
     def row(face, a, b, y, h, skip=0.0, big=1.0):
@@ -1102,7 +1103,7 @@ VIEWS["Mill_Shed"] = [(28, 14), (-120, 14)]
 def Mill_Sails():
     """Four sails around (0, 0, 0). The cloth of each is exactly the block that hides you: 2.4 x 6.8 m, turned by 20 + 90 degrees."""
     m = Model("Mill_Sails", 131)
-    cloths = [mix("wall", "hay", 0.35), mix("wall", "wall2", 0.5), "hay", mix("wall", "wall2", 0.15)]
+    cloths = [mix("cloth", "hay", 0.25), mix("cloth", "#8f8468", 0.45), mix("cloth", "hay", 0.5), "cloth"]  # sailcloth, each sail from another bolt
     for i in range(4):
         m.push((0, 0, 0), (0, 0, i * 90 + 20))
         m.log((0, 0.1, 0), (0.0, 9.1, 0), 0.17, "wood2", r1=0.10, sides=4, bevel=0.03)
@@ -1110,7 +1111,7 @@ def Mill_Sails():
         def cloth(u, v, s=seed):
             rag = 0.05 * math.sin(v * 21 + s) + 0.03 * math.sin(v * 37)
             return (0.06 + (2.39 + (rag if u > 0.99 else 0)) * u, 2.20 + 6.8 * v + (0.05 * math.sin(u * 17 + s) if v in (0, 1) else 0), -0.06 - 0.12 * math.sin(math.pi * u) * (0.5 + 0.5 * abs(math.sin(v * math.pi * 3.5))))
-        m.sheet(cloth, 4, 7, cloths[i], thick=0.05, vary=0.0, facevary=0.012, smooth=True)
+        m.sheet(cloth, 4, 7, cloths[i], thick=0.05, vary=0.0, facevary=0.012, smooth=True, mat="cloth")
         for k in range(4):
             y = 2.42 + k * 2.10
             m.box((1.20, y, 0.04), (2.62, 0.15, 0.12), "wood2", bevel=0.025, crooked=0.02, rot=(0, 0, m.r(-2, 2)))

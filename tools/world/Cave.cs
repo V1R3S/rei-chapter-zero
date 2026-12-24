@@ -36,6 +36,8 @@ public static partial class Map
         var scene = EditorSceneManager.GetActiveScene(); if (scene.path != ScenePath) return "Open " + ScenePath + " first";
         Materials(); mats.Clear(); meshes.Clear(); var world = GameObject.Find("World").transform; Group(world, "Place_4_Cave");
         CaveMouth(); CaveRock(); Shell(); CaveFloors(); MushroomHall(); DeepHall(); Mine(); HallOfPillars();
+        // Gold comes in from the exit: the way out is the one warm thing you see across the last hall.
+        Shine(art, new Vector3(RoadX, 6.2f, 403.2f), "#ffc24a", 0.9f, 6.5f);
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
         return $"cave built: {blocks.GetComponentsInChildren<Collider>().Length} colliders, {place.GetComponentsInChildren<MeshRenderer>().Length} things";
     }
@@ -141,7 +143,7 @@ public static partial class Map
     }
     static void Shine(Transform on, Vector3 at, string color, float strength, float reach) { var s = T("Glow", on); s.localPosition = at; var glow = s.gameObject.AddComponent<Glow>(); glow.color = Hex(color) * strength; glow.reach = reach; }
     // Crystals. a, b stand on the ground, c grows out of a wall and looks to -z
-    static void Gem(Transform on, char kind, float x, float y, float z, float yaw, float size) => Shine(Put("Crystal_" + kind, on, new Vector3(x, y, z), yaw, size), new Vector3(0f, 0.8f, kind == 'c' ? -0.5f : 0f), "#8f6fe0", 1.5f, 6f);
+    static void Gem(Transform on, char kind, float x, float y, float z, float yaw, float size) => Shine(Put("Crystal_" + kind, on, new Vector3(x, y, z), yaw, size), new Vector3(0f, 0.8f, kind == 'c' ? -0.5f : 0f), "#8f6fe0", 0.8f, 4f); /* the crystal glows, the hall does not turn violet */
     // Worked stones with moss along an edge: you see where the ground ends. The hole is at +z, with yaw 180 at -z
     static void EdgeOfHole(Transform on, float x0, float x1, float y, float z, float yaw, int seed)
     {

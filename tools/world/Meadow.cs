@@ -35,6 +35,8 @@ public static partial class Map
         Materials(); mats.Clear(); meshes.Clear(); var world = GameObject.Find("World").transform;
         foreach (string p in new[] { "Blocks", "Art" }) { var o = world.Find("Place_1_Village/" + p + "/Village gate"); if (o) UnityEngine.Object.DestroyImmediate(o.gameObject); } foreach (Transform s in world.Find("Place_1_Village").GetComponentsInChildren<Transform>().Where(t => t.name == "Bus sign over the gate" || t.name.StartsWith("Timetable,")).ToArray()) UnityEngine.Object.DestroyImmediate(s.gameObject);
         Group(world, "Place_2_Grass"); VillageGate(); Terraces(); GrassIslands(); Scarecrows(); SwingTree(); LowerTerraces(); FallInto("Fall beside the terraces", -16f, 14f, 156f, 130f, 10f, 100f); FallsBeside();
+        // One lantern at every edge, beside the way and never at a hiding place: you see from above where the terraces lead.
+        LanternPosts((x, z) => Step(z), (-10.2f, 117.6f, 200f, 'a'), (-12.4f, 125f, 160f, 'b'), (-13.6f, 138f, 200f, 'c'), (-18.6f, 151f, 150f, 'a'), (-17.6f, 164f, 210f, 'b'), (-10.4f, 177f, 170f, 'c'), (-11.8f, 190.6f, 200f, 'a'));
         var hides = T("Hiding places", lightGroup); Physics.SyncTransforms(); foreach (var p in GrassWay.Where(p => p.hide > 0)) T("Hide " + p.hide, hides, new Vector3(p.x, Height(p.x, p.z, 47.5f), p.z));
         MakeLooks(lightGroup, GrassLooks, 4.5f, 1.8f);
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);

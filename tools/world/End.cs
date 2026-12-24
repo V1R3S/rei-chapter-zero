@@ -16,6 +16,8 @@ public static partial class Map
             var h = T(number > 0 ? "House " + number : "Dark house", root, new Vector3(x, y, z), Quaternion.Euler(0f, yaw, 0f)); var body = number > 0 ? T("Walls of house " + number, root, h.position, h.rotation) : h;
             float own = shape == "a" ? 6.4f : shape == "b" ? 7f : 6f; Put("Far_House_" + shape, body, Vector3.zero, Quaternion.identity, new Vector3(w / 9f, tall / own, w / 9f)); // the walls of the model are 9 m wide and this high
             if (number > 0) Box("Window", h, new Vector3(0f, tall * 0.52f, w * 0.4f + 0.35f), new Vector3(w * 0.34f, tall * 0.52f, 0.7f), "Light_Window", NoCollider);
+            // A cross and a frame in front of it: from the high grass right below it is a window, from far away still the light of a house.
+            if (number > 0) { var at = new Vector3(0f, tall * 0.52f, w * 0.4f + 0.74f); float ww = w * 0.34f, hh = tall * 0.52f; foreach (var (dx, dy, sx, sy) in new[] { (0f, 0f, 0.3f, hh), (0f, 0f, ww, 0.3f), (-ww / 2f, 0f, 0.34f, hh + 0.34f), (ww / 2f, 0f, 0.34f, hh + 0.34f), (0f, hh / 2f, ww + 0.34f, 0.34f), (0f, -hh / 2f, ww + 0.5f, 0.42f) }) Box("Window frame", body, at + new Vector3(dx, dy, 0f), new Vector3(sx, sy, 0.16f), "Grey_Mountain", NoCollider); }
         }
         Home(1, "a", -6f, 61, 86, 9, 6.4f, 6); Home(2, "b", 14f, 61, 84, 8.6f, 6, -8); Home(3, "b", -27f, 61, 85, 9, 7, 10); Home(4, "b", 4f, 69, 58, 9.4f, 6.6f, -5); Home(5, "c", -18f, 69, 59, 8.8f, 6.4f, 8); Home(6, "b", -34f, 77.5f, 34, 9, 6.4f, 9); Home(7, "c", -4f, 77.5f, 34, 9.6f, 7, -3); Home(8, "a", -19f, 87, 9, 10, 7, 4);
         Home(0, "c", -16f, 61, 80, 7, 5, -12); Home(0, "a", 18f, 69, 57, 7, 5, 14); Home(0, "a", 12f, 77.5f, 33, 7.6f, 5.4f, -10); Home(0, "a", -36f, 69, 58, 7, 5, 4);

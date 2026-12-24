@@ -41,7 +41,7 @@ public static partial class Map
         var night = volume.GetComponent<Rei.Night>(); if (!night) night = volume.AddComponent<Rei.Night>();
         Give(night, ("rim", Hex("#16323b")), ("insideFog", Hex("#071318")), ("mist", new Color(0.10f, 0.42f, 0.48f, 0.9f)), ("mistHeight", new Vector2(-1.8f, 3.9f)),
             ("layersColor", Load<Texture2DArray>("Art/Textures/Layers_Color.png") ?? throw new Exception("Layers_Color.png is missing: tools/blender/textures.py makes it")), ("layersShape", Load<Texture2DArray>("Art/Textures/Layers_Shape.png")), ("noise", MakeNoise()),
-            ("shade", Hex("#33454d")), ("skyLow", Hex("#5f8794")), ("skyTop", Hex("#1d3a44")), ("moss", Hex("#3d6a2e")), ("mistThin", Hex(SkyLow)), ("mistBank", Hex("#10262e")));
+            ("shade", Hex("#33454d")), ("skyLow", Hex("#5f8794")), ("skyTop", Hex("#1d3a44")), ("moss", Hex("#3d6a2e")), ("mistThin", Hex("#3a6572")) /* darker than the low sky: far ground sinks into the night instead of turning pale */, ("mistBank", Hex("#10262e")));
         Set(night, ("wet", 1f), ("puddles", 0.42f), ("rings", 0.55f), ("mossAmount", 0.75f), ("mistThick", 0.014f), ("bankHides", 0.9f), ("bankSize", 110f), ("bankCover", 0.42f), ("mistFrom", 9f), ("mistMost", 0.93f));
         // The giant is far away, but it must not sink into the blue like a mountain. And it breathes.
         MakeMat("Paint_Far", "#ffffff", L.Plain, 1f, 1f, true, null, 0f, 0f, false); var far = Load<Material>("Art/Materials/Paint_Far.mat"); far.SetFloat("_Painted", 1f); far.SetFloat("_Fog", 0.5f); EditorUtility.SetDirty(far); // the village on the horizon: you must still see that it is houses

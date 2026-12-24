@@ -5,6 +5,9 @@ public static partial class Map
     public static readonly Vector3 GorgeStart = new Vector3(-16.6f, 33.5f, 207f), GorgeLamp = new Vector3(18f, 60f, 372f);
 
     // Behind the rock on every tower you wait for a cloud.
+    // One lantern on every island you land on, beside the landing and never on it.
+    static readonly (float x, float z, float yaw, char kind)[] gorgeLanterns = { (-16.8f, 224.2f, 200f, 'a'), (-26.6f, 245.4f, 160f, 'b'), (-12f, 263.8f, 210f, 'c'), (-16.8f, 279.2f, 170f, 'a'), (-10.6f, 288f, 200f, 'b'), (-18.2f, 306.2f, 150f, 'c') };
+
     public static readonly P[] GorgeWay =
     {
         new P(-16.6f, 207f), new P(-14.8f, 207.4f), new P(-14.8f, 209.8f), new P(-18.2f, 225.2f, 1, 'g'), new P(-20f, 226.4f), new P(-19.9f, 229f), new P(-28.2f, 246.6f, 2, 'g'), new P(-25f, 246.8f), new P(-24.2f, 250f), new P(-13.4f, 265f, 3, 'g'), new P(-15.9f, 267f), new P(-15.8f, 269.4f), new P(-22.4f, 278.6f, 4, 'g'),
@@ -32,6 +35,7 @@ public static partial class Map
         Mill(); Towers(); Temple(); StoneHand(); Air(); FallInto("Fall into the mist", -15f, 4f, 262f, 260f, 9f, 190f);
         var hides = T("Hiding places", lightGroup); Physics.SyncTransforms(); foreach (var p in GorgeWay.Where(p => p.hide > 0)) T("Hide " + p.hide, hides, new Vector3(p.x, Height(p.x, p.z, 40f), p.z));
         MakeLooks(lightGroup, GorgeLooks, 4.4f, 1.5f);
+        LanternPosts((x, z) => Height(x, z, 40f), gorgeLanterns);
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
         return $"gorge built: {blocks.GetComponentsInChildren<Collider>().Length} colliders, {place.GetComponentsInChildren<MeshRenderer>().Length} things";
     }

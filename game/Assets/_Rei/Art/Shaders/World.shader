@@ -270,7 +270,7 @@ Shader "Rei/World"
                 Light moon = GetMainLight();
                 half facing = saturate(dot(normal, moon.direction) * 0.7 + 0.3);
                 half3 around = normal.y > 0.0 ? lerp(unity_AmbientEquator.rgb, unity_AmbientSky.rgb, normal.y) : lerp(unity_AmbientEquator.rgb, unity_AmbientGround.rgb, -normal.y);
-                half outside = 1.0 - 0.7 * _ReiInside;
+                half outside = 1.0 - 0.82 * _ReiInside; // in the mountain only what glows gives light
                 half3 color = albedo * (around + moon.color * facing * facing) * outside;
                 half gloss = 1.0 - rough, shine = gloss * gloss;
                 half edge = 1.0 - saturate(dot(normal, view));
@@ -278,8 +278,9 @@ Shader "Rei/World"
                 // What is wet mirrors the sky, most where you look along it.
                 half3 back = reflect(-view, normal);
                 half mirror = (0.035 + 0.965 * edge2 * edge2 * edge) * shine * max(wet * LayerShine[layer], pool) * open;
-                color += lerp(_ReiSkyLow.rgb, _ReiSkyTop.rgb, saturate(back.y * 1.4)) * mirror * outside;
-                color += _ReiRim.rgb * (edge2 * edge2 * edge * saturate(normal.y * 0.6 + 0.5)) * outside * (1.0 - mirror);
+                color += lerp(_ReiSkyLow.rgb, _ReiSkyTop.rgb, saturate(back.y * 1.4)) * (mirror * outside * 0.55); // a night sky: wet ground stays dark, and every lamp shows on it
+                // The rim is for the edges of things. Flat ground far away gets only a little of it, or a wide open place turns pale like snow.
+                color += _ReiRim.rgb * (edge2 * edge2 * edge * saturate(normal.y * 0.6 + 0.5)) * outside * (1.0 - mirror) * lerp(1.0, 0.2, smoothstep(0.8, 0.97, normal.y));
                 half sharp = lerp(12.0, 260.0, shine);
                 color += moon.color * (pow(saturate(dot(normal, normalize(moon.direction + view))), sharp) * shine * wet * 1.5 * outside);
 
