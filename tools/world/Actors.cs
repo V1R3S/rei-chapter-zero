@@ -1,14 +1,6 @@
-// The rabbit and the one that follows it. Both are made of parts, and their scripts move the parts.
+// The rabbit and the one that follows it. Both are one skinned mesh on a skeleton (ToyRig), and their scripts turn the bones.
 public static partial class Map
 {
-    // The parts of a model as things of their own that a script can turn. up: how high the point is that the whole body turns around.
-    static Dictionary<string, Transform> Doll(string model, Transform parent, Vector3 middle, string skin = "Paint_Toy")
-    {
-        var found = new Dictionary<string, Transform>();
-        foreach (var part in Parts(model)) { if (part.mesh.vertexCount == 0) continue; var go = Show(part.mesh, part.name, parent, part.at - middle, Quaternion.identity, NoCollider, Mat(skin)); go.isStatic = false; found[part.name] = go.transform; }
-        return found;
-    }
-
     public static string DressHero()
     {
         // The hero never becomes see-through, and it is a little brighter than everything else: first the hero, then the light, then the prize.
@@ -44,9 +36,12 @@ public static partial class Map
     static Follower MakeFollower(HeroMove hero)
     {
         var old = GameObject.Find("Follower"); if (old) UnityEngine.Object.DestroyImmediate(old);
-        var root = T("Follower", null); root.SetSiblingIndex(hero.transform.GetSiblingIndex() + 1); var look = T("Look", root); var p = Doll("Follower", look, Vector3.zero, "Paint_Solid"); // never see-through: when you look at it, you must see all of it
-        p["Ear left"].SetParent(p["Head"], true); p["Ear right"].SetParent(p["Head"], true);
+        // The dark twin of the rabbit, sewn wrong (tools/blender/models/toys.py), on the same skeleton. Never see-through: when you look at it, you must see all of it.
+        var root = T("Follower", null); root.SetSiblingIndex(hero.transform.GetSiblingIndex() + 1); var look = T("Look", root);
+        MakeMat("Paint_Twin", "#ffffff", L.Plain, 0.8f, 1.6f, false, null, 0f, 0f, false); var dark = Load<Material>("Art/Materials/Paint_Twin.mat"); dark.SetFloat("_Painted", 1f); dark.SetFloat("_Rest", 1f); dark.SetFloat("_Wet", 0.7f); dark.SetFloat("_Moss", 0f); dark.SetFloat("_Lift", 0.16f); /* dark, but never lost in the dark */ EditorUtility.SetDirty(dark); mats.Clear();
+        var twinFile = Load<GameObject>("Art/Models/Twin.fbx") ?? throw new Exception("No model Twin. Build it with tools/blender/build.py -- toys"); var twin = (GameObject)PrefabUtility.InstantiatePrefab(twinFile); twin.name = "Twin"; twin.transform.SetParent(look, false); var twinRig = twin.AddComponent<ToyRig>();
+        var twinSkin = twin.GetComponentInChildren<SkinnedMeshRenderer>() ?? throw new Exception("Twin.fbx has no skin: is it in ModelImport.Toys?"); twinSkin.sharedMaterial = dark; twinSkin.updateWhenOffscreen = true; twinSkin.shadowCastingMode = ShadowCastingMode.On; twinSkin.receiveShadows = false;
         var spot = GameObject.CreatePrimitive(PrimitiveType.Cylinder); spot.name = "Shadow on the ground"; UnityEngine.Object.DestroyImmediate(spot.GetComponent<Collider>()); spot.transform.SetParent(look, false); var disc = spot.GetComponent<MeshRenderer>(); disc.sharedMaterial = Load<Material>("Art/Materials/Shadow.mat"); disc.shadowCastingMode = ShadowCastingMode.Off; disc.receiveShadows = false; Set(spot.AddComponent<GroundShadow>(), ("other", root), ("disc", disc), ("ground", 1 << Ground | 1 << Cover));
-        var f = root.gameObject.AddComponent<Follower>(); Set(f, ("hero", hero), ("settings", Asset<FollowerSettings>("FollowerSettings")), ("eye", Camera.main), ("look", look), ("body", p["Body"]), ("head", p["Head"]), ("leftArm", p["Arm left"]), ("rightArm", p["Arm right"]), ("leftLeg", p["Leg left"]), ("rightLeg", p["Leg right"]), ("leftEar", p["Ear left"]), ("rightEar", p["Ear right"])); return f;
+        var f = root.gameObject.AddComponent<Follower>(); Set(f, ("hero", hero), ("settings", Asset<FollowerSettings>("FollowerSettings")), ("eye", Camera.main), ("look", look), ("rig", twinRig)); return f;
     }
 }

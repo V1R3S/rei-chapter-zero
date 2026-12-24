@@ -29,8 +29,7 @@ namespace Rei
         [Tooltip("With every house that went dark it is a little taller.")] [SerializeField] RunState run;
         [SerializeField] Camera eye;
         [Tooltip("Everything you see on it.")] [SerializeField] Transform look;
-        [SerializeField] Transform body;
-        [SerializeField] Transform head, leftArm, rightArm, leftLeg, rightLeg, leftEar, rightEar;
+        [Tooltip("Its skeleton: the same bones as the rabbit (ToyRig). It is only ever put into a pose, it never moves.")] [SerializeField] ToyRig rig;
 
         public FollowerMind Mind { get; private set; }
         public FollowerSettings Settings => settings;
@@ -111,22 +110,64 @@ namespace Rei
         }
 
         // Another pose after every step nobody saw. Far away it only drags itself along. The nearer it is, the more it wants you.
+        // Signs like in ToyPose: around x plus leans forward and swings a limb back, around z plus tips the head to its left and lifts the right arm away.
+        const int Poses = 10;
+        int lastPose = -1;
+        readonly ToyPose stance = new ToyPose();
+
         void Pose()
         {
             float near = Mathf.InverseLerp(16f, 3f, Mind.Behind), side = isLeft ? 1f : -1f;
             isLeft = !isLeft;
             float Some(float from, float to) => UnityEngine.Random.Range(from, to);
-
-            look.localRotation = Quaternion.Euler(Mathf.Lerp(4f, 15f, near) + Some(-3f, 3f), Some(-7f, 7f), side * Some(2f, 8f));
-            body.localRotation = Quaternion.Euler(0f, side * Some(4f, 14f), 0f);
-            // The head hangs to one side like a broken doll, and stands straight only when it is very near.
-            head.localRotation = Quaternion.Euler(Mathf.Lerp(16f, -14f, near) + Some(-6f, 6f), Some(-12f, 12f), -side * Mathf.Lerp(Some(18f, 42f), Some(4f, 26f), near));
-            leftLeg.localRotation = Quaternion.Euler(-side * Some(14f, 34f), 0f, -3f);
-            rightLeg.localRotation = Quaternion.Euler(side * Some(14f, 34f), 0f, 3f);
-            leftArm.localRotation = Quaternion.Euler(-Mathf.Lerp(Some(-14f, 24f), Some(58f, 104f), near * (isLeft ? 1f : 0.55f)), 0f, -Some(3f, 16f));
-            rightArm.localRotation = Quaternion.Euler(-Mathf.Lerp(Some(-14f, 24f), Some(58f, 104f), near * (isLeft ? 0.55f : 1f)), 0f, Some(3f, 16f));
-            leftEar.localRotation = Quaternion.Euler(Some(-6f, 12f), 0f, side * Some(0f, 9f));
-            rightEar.localRotation = Quaternion.Euler(Some(-6f, 12f), 0f, side * Some(0f, 9f));
+            int pick;
+            do pick = near < 0.3f ? UnityEngine.Random.Range(0, 4) : UnityEngine.Random.Range(1, Poses); while (pick == lastPose);
+            lastPose = pick;
+            Bone arm = side > 0f ? Bone.ArmR : Bone.ArmL, hand = side > 0f ? Bone.HandR : Bone.HandL, otherArm = side > 0f ? Bone.ArmL : Bone.ArmR;
+            look.localRotation = Quaternion.Euler(Some(-2f, 3f), Some(-6f, 6f), 0f);
+            stance.Clear();
+            switch (pick)
+            {
+                case 0: // it drags itself along, the head hangs
+                    stance.Turn(Bone.Hips, 12f, 0f, side * 3f); stance.Turn(Bone.Chest, 10f, side * 8f, 0f); stance.Turn(Bone.Head, 22f, side * 8f, side * Some(28f, 40f));
+                    stance.Turn(Bone.LegL, -side * 16f, 0f, 0f); stance.Turn(Bone.LegR, side * 16f, 0f, 0f); stance.Turn(Bone.ArmL, 8f, 0f, -4f); stance.Turn(Bone.ArmR, 3f, 0f, 4f);
+                    break;
+                case 1: // it stands straight. Only the head lies on its shoulder, like on a broken doll
+                    stance.Turn(Bone.Head, 0f, 0f, side * Some(54f, 66f)); stance.Turn(Bone.Chest, 0f, 0f, -side * 6f); stance.Turn(Bone.ArmL, 8f, 0f, 0f); stance.Turn(Bone.ArmR, 8f, 0f, 0f);
+                    break;
+                case 2: // it has turned its back on you. Its head has not
+                    look.localRotation = Quaternion.Euler(0f, 180f + Some(-8f, 8f), 0f);
+                    stance.Turn(Bone.Chest, 0f, side * 18f, 0f); stance.Turn(Bone.Head, -6f, side * 152f, side * 8f);
+                    break;
+                case 3: // one step, one arm half up, as if it wanted to ask something
+                    stance.Turn(Bone.LegL, -side * 20f, 0f, 0f); stance.Turn(Bone.LegR, side * 12f, 0f, 0f); stance.Turn(arm, -48f, 0f, side * 10f); stance.Turn(hand, -30f, 0f, 0f); stance.Turn(Bone.Head, 10f, 0f, -side * 20f);
+                    break;
+                case 4: // both arms out to you
+                    stance.Turn(Bone.Hips, 6f, 0f, 0f); stance.Turn(Bone.Chest, 12f, 0f, 0f); stance.Turn(Bone.ArmL, -86f, 0f, -6f); stance.Turn(Bone.ArmR, -93f, 0f, 6f);
+                    stance.Turn(Bone.HandL, -12f, 0f, 0f); stance.Turn(Bone.HandR, -6f, 0f, 0f); stance.Turn(Bone.Head, -14f, 0f, side * 10f);
+                    break;
+                case 5: // it points at you, and looks at the ground
+                    stance.Turn(arm, -97f, 0f, side * 3f); stance.Turn(otherArm, 6f, 0f, 0f); stance.Turn(Bone.Head, 18f, 0f, -side * 24f); stance.Turn(Bone.Hips, 0f, 0f, side * 4f);
+                    break;
+                case 6: // both hands in front of its eyes: it counts, and you hide
+                    stance.Turn(Bone.ArmL, -126f, 0f, 24f); stance.Turn(Bone.HandL, -56f, 0f, 40f); stance.Turn(Bone.ArmR, -126f, 0f, -24f); stance.Turn(Bone.HandR, -56f, 0f, -40f); stance.Turn(Bone.Head, 10f, 0f, 0f);
+                    break;
+                case 7: // it waves, the way a child waves
+                    stance.Turn(arm, -166f, 0f, side * 18f); stance.Turn(hand, 0f, 0f, -side * 40f); stance.Turn(Bone.Head, 0f, 0f, side * 30f);
+                    break;
+                case 8: // down on its haunches, the arms on the ground, the face up to you
+                    stance.Move(Bone.Hips, new Vector3(0f, -0.26f, -0.05f) * transform.lossyScale.y); stance.Turn(Bone.Hips, 28f, 0f, 0f); stance.Turn(Bone.Chest, 14f, 0f, 0f);
+                    stance.Turn(Bone.LegL, -96f, 0f, -14f); stance.Turn(Bone.LegR, -96f, 0f, 14f); stance.Turn(Bone.FootL, 70f, 0f, 0f); stance.Turn(Bone.FootR, 70f, 0f, 0f);
+                    stance.Turn(Bone.ArmL, -42f, 0f, -8f); stance.Turn(Bone.ArmR, -42f, 0f, 8f); stance.Turn(Bone.Head, -40f, 0f, side * 14f);
+                    break;
+                default: // it holds a scarf that it does not have: it does what you do
+                    stance.Turn(Bone.ArmL, -66f, 0f, 30f); stance.Turn(Bone.HandL, -74f, 0f, 38f); stance.Turn(Bone.ArmR, -66f, 0f, -30f); stance.Turn(Bone.HandR, -74f, 0f, -38f); stance.Turn(Bone.Head, 15f, 0f, side * 9f);
+                    break;
+            }
+            // The long ear is never where it was.
+            stance.Turn(Bone.EarL1, Some(-10f, 14f), 0f, Some(-6f, 22f)); stance.Turn(Bone.EarL2, 0f, 0f, Some(-8f, 20f)); stance.Turn(Bone.EarR1, Some(-8f, 8f), 0f, Some(-14f, 8f));
+            rig.Stand();
+            stance.Onto(rig);
         }
 
         // The hero was put back after a catch or a fall. It starts far behind again.

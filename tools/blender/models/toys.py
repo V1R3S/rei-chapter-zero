@@ -125,10 +125,10 @@ def back_seam(m, center, radius, a0, a1, marks, thread="stitch", wide=0.030):
             stitch(m, left, right, thread, wide=0.006, high=0.010)
 
 
-def button(m, at, normal_yaw, tilt, size, color="#17181c", holes="#4a4640", thread="stitch"):
+def button(m, at, normal_yaw, tilt, size, color="#17181c", holes="#4a4640", thread="stitch", glow=0.0):
     """A button with four holes, sewn on with a cross of thread."""
     r = size
-    m.lathe(at, [(0, -0.004), (r * 0.94, -0.004), (r, 0.002), (r * 0.95, 0.008), (r * 0.78, 0.0105), (r * 0.70, 0.0075), (0, 0.0065)], color, sides=16, rot=(90 - tilt, normal_yaw, 0), smooth=True, vary=0, mat="plain")
+    m.lathe(at, [(0, -0.004), (r * 0.94, -0.004), (r, 0.002), (r * 0.95, 0.008), (r * 0.78, 0.0105), (r * 0.70, 0.0075), (0, 0.0065)], color, sides=16, rot=(90 - tilt, normal_yaw, 0), smooth=True, vary=0, mat="plain", glow=glow)
     m.push(at, (90 - tilt, normal_yaw, 0))
     for x, z in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
         m.ball((x * r * 0.26, 0.0075, z * r * 0.26), (r * 0.13, 0.002, r * 0.13), holes, detail=1, vary=0, mat="plain")
@@ -280,4 +280,102 @@ def Rabbit():
     return m.skeleton(bones(), BIND)
 
 
-MODELS = [Rabbit]
+def Twin():
+    """What follows you: the dark twin of the rabbit, sewn wrong. Too tall and too thin, the seam runs across its face, the eyes do not match,
+    one ear is too long and one is torn off, and its stuffing shows. The same bones as the rabbit (2.2 times as tall), so it can stand in any pose.
+    Follower.cs never lets it move while you look."""
+    k = 2.2
+    m = Model("Twin", 8)
+    cloth, worn, inside, thread, pale = "#232830", "#39414b", "#12151a", "#8d949c", "#e9e2cf"
+    ragged = lambda p, n: worn if (math.sin(p.y * 17 + p.x * 23) + math.sin(p.z * 29 + p.y * 11)) > 1.15 else None
+    spec = {name: (head, tail) for name, parent, head, tail in bones()}
+
+    m.part("Body")
+    pear = lambda p: (p.x * (1 - 0.34 * max(0, p.y) + 0.02 * max(0, -p.y)), p.y, p.z * (1 - 0.30 * max(0, p.y)) + 0.10 * p.y * p.y)
+    m.ball((0, 0.335, 0), (0.150, 0.215, 0.135), cloth, detail=4, shape=pear, vary=0, mat="cloth", tone=ragged, lumps=0.06)
+    # an open seam down its belly: the stuffing looks out, grey like old snow
+    line = [m.skin((0.015 * math.sin(i * 1.9), 0.47 - i * 0.022, 1), (0, 0, -1)) for i in range(11)]
+    for a, b in zip(line[1:8], line[2:9]):
+        if a and b:
+            stitch(m, a, b, inside, wide=0.016, high=0.002, sink=0.004)
+    for i in (2, 4, 5, 7):
+        if line[i]:
+            p, n = line[i]
+            m.ball((p[0] + 0.004 * (i % 3 - 1), p[1], p[2] + 0.006), (0.016, 0.014, 0.012), "#9aa0a4", detail=1, lumps=0.4, vary=0.1, mat="knit")
+    for i in range(1, 9):
+        y = 0.47 - i * 0.022 + 0.011
+        a, b = m.skin((-0.026 - 0.008 * (i % 3), y + 0.006, 1), (0, 0, -1)), m.skin((0.026 + 0.008 * (i % 2), y - 0.006, 1), (0, 0, -1))
+        if a and b and i % 3:
+            stitch(m, a, b, thread, wide=0.003, high=0.007)
+
+    for s in (-1, 1):  # the shoulders: lumps where the arms were sewn on, one higher than the other
+        m.ball((s * 0.125, 0.452 + s * 0.008, 0.0), (0.052, 0.040, 0.048), cloth, detail=2, lumps=0.2, vary=0, mat="cloth")
+    m.part("Tail")  # only the thread is left, and a knot
+    m.log((0, 0.25, -0.14), (0.01, 0.20, -0.21), 0.004, thread, sides=4, bevel=0, mat="knit")
+    m.ball((0.01, 0.195, -0.215), (0.022, 0.02, 0.02), cloth, detail=1, lumps=0.3, mat="knit")
+
+    m.part("Head")
+    face = lambda p: (p.x * (0.92 + 0.10 * max(0, -p.y)), p.y * (0.90 if p.y < 0 else 1.06), p.z)
+    m.ball((0, 0.700, 0), (0.205, 0.215, 0.200), cloth, detail=4, shape=face, vary=0, mat="cloth", tone=ragged, lumps=0.04)
+    # The seam is in the wrong place: from above one eye across the face down to the jaw
+    cut = [m.skin((-0.13 + i * 0.026, 0.83 - i * 0.030, 1), (0, 0, -1)) for i in range(11)]
+    for a, b in zip(cut, cut[1:]):
+        if a and b:
+            stitch(m, a, b, thread, wide=0.0035, high=0.006)
+    for i in range(1, 10, 2):
+        if cut[i]:
+            p, n = cut[i]
+            stitch(m, ((p[0] + 0.022, p[1] + 0.018, p[2]), n), ((p[0] - 0.022, p[1] - 0.018, p[2]), n), thread, wide=0.004, high=0.009)
+    # One eye is a big pale button. The other is small and hangs on its thread. Both are pale: you know them in the dark
+    p, n = m.skin((-0.085, 0.735, 1), (0, 0, -1))
+    button(m, (p[0], p[1], p[2] + 0.004), -22, 4, 0.050, color=pale, holes=inside, thread=inside, glow=0.75)
+    q, n = m.skin((0.095, 0.705, 1), (0, 0, -1))
+    m.ball(q, (0.018, 0.02, 0.008), inside, detail=1, vary=0, mat="plain")
+    m.log(q, (q[0] + 0.012, q[1] - 0.075, q[2] + 0.018), 0.0028, thread, sides=4, bevel=0, mat="knit")
+    button(m, (q[0] + 0.013, q[1] - 0.098, q[2] + 0.02), 14, -8, 0.028, color=pale, holes=inside, thread=inside, glow=0.75)
+    # a stitched mouth, much too wide
+    for i in range(9):
+        x, y = (i - 4) * 0.030, 0.612 + 0.0045 * (i - 4) ** 2
+        a, b = m.skin((x - 0.004, y + 0.020, 1), (0, 0, -1)), m.skin((x + 0.004, y - 0.020, 1), (0, 0, -1))
+        if a and b:
+            stitch(m, a, b, thread, wide=0.003, high=0.007)
+
+    m.part("Ear_L")
+    ear(m, -1, 1.45, cloth, inside)                    # too long: it drags behind
+    m.part("Ear_R")
+    ear(m, 1, 0.55, cloth, inside, torn=0.5)           # torn off in the middle
+    for s, side in ((-1, "L"), (1, "R")):
+        m.part("Arm_" + side)
+        a, b, c = Vector(spec["Arm_" + side][0]), Vector(spec["Hand_" + side][0]), Vector(spec["Hand_" + side][1])
+        rings = []
+        for i in range(9):
+            t = i / 8
+            mid = a.lerp(b, t * 2) if t < 0.5 else b.lerp(c, t * 2 - 1)
+            r = (0.022 + 0.018 * math.sin(min(1, t * 1.15) * math.pi) ** 0.6 + 0.012 * t) * (0.5 if i in (0, 8) else 1)
+            rings.append((mid + Vector((s * 0.008, 0, 0)), Vector((r, 0, 0)), Vector((0, 0, r * 1.05))))
+        tube(m, rings, cloth, sides=9, mat="cloth", tone=ragged)
+        m.part("Leg_" + side)
+        foot = lambda p: (p.x, max(p.y, -0.92), p.z * (1.3 if p.z > 0 and p.y < 0.1 else 1.0) + (0.25 if p.y < -0.2 else 0.0) * max(0, p.z))
+        m.ball((s * 0.090, 0.104, 0.012), (0.058, 0.112, 0.070), cloth, detail=3, shape=foot, vary=0, mat="cloth", tone=ragged)
+    m.part("Scarf")  # what is left of a scarf: one grey lap, frayed
+    ring = []
+    for i in range(16):
+        a = i * 2 * math.pi / 16
+        ring.append((Vector((math.sin(a) * 0.125, 0.512 + math.sin(a * 2) * 0.012, math.cos(a) * 0.118)), Vector((math.sin(a), 0, math.cos(a))) * 0.022, Vector((0, 0.020, 0))))
+    tube(m, ring, "#4a4f57", sides=8, closed=True, mat="knit", vary=0.08)
+    m.part("ScarfEnd")
+    m.log(spec["Scarf_1"][0], spec["Scarf_2"][0], 0.012, "#4a4f57", r1=0.006, sides=5, bevel=0, mat="knit")
+    m.part("Key")  # the ring is still there. The key is not
+    x, y, z = spec["Key"][0]
+    tube(m, [((x + math.cos(i * math.pi / 5) * 0.022, y - 0.022 + math.sin(i * math.pi / 5) * 0.022, z), (math.cos(i * math.pi / 5) * 0.005, math.sin(i * math.pi / 5) * 0.005, 0), (0, 0, 0.005)) for i in range(10)], "#5a5a52", sides=6, closed=True, mat="metal")
+    m.occlude(reach=0.16, strength=0.42, rays=24)
+    # Stretched like something that was pulled too long: 2.2 times as tall, but hardly wider.
+    for part in m.parts.values():
+        for v in part["bm"].verts:
+            v.co.x *= 0.75 + 0.25 * k
+            v.co.y *= 0.75 + 0.25 * k
+            v.co.z *= k
+    return m.skeleton(bones(k), BIND)
+
+
+MODELS = [Rabbit, Twin]
