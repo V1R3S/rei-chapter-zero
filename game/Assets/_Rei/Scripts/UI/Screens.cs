@@ -70,6 +70,7 @@ namespace Rei
             VisualElement more = Add(title, new VisualElement(), "title-more");
             Small(more, Texts.Settings, () => Open(1));
             Small(more, Texts.Credits, () => Open(2));
+            if (HasWindow) Small(more, Texts.Quit, Application.Quit); // a downloaded game needs a way out. In a browser the tab is the way out
             more.RegisterCallback<PointerEnterEvent>(_ => overLanguages = true);
             more.RegisterCallback<PointerLeaveEvent>(_ => overLanguages = false);
             sheet = Screen(all, "sheet");
@@ -81,6 +82,7 @@ namespace Rei
             Text(panel, Texts.Paused, "headline");
             goOn = Press(panel, Texts.Continue, () => flow.SetPaused(false));
             PressTwice(panel, Texts.StartAgain, flow.StartAgain);
+            PressTwice(panel, Texts.ToTitle, flow.ToTitle).AddToClassList("press--small"); // the settings for the picture, the credits and the way out are there
             Slide(panel, Texts.Sound, 0f, 1f, Options.Sound, value => Options.Sound = value);
             Slide(panel, Texts.Music, 0f, 1f, Options.Music, value => Options.Music = value);
             Slide(panel, Texts.MouseSpeed, 0.3f, 2f, Options.MouseSpeed, value => Options.MouseSpeed = value);
@@ -100,6 +102,7 @@ namespace Rei
             time = Text(card, "", "time");
             best = Text(card, "", "best");
             again = Press(card, Texts.PlayAgain, flow.StartAgain);
+            Press(card, Texts.ToTitle, flow.ToTitle).AddToClassList("press--small");
 
             Show(flow.Now);
             ShowPause(flow.IsPaused);
@@ -225,6 +228,7 @@ namespace Rei
         void Open(int which)
         {
             openSheet = which;
+            title.EnableInClassList("title--under", which != 0); // the logo and the start board step back: a sheet that cut the letters in half looked like a fault
             sheet.Clear();
             Switch(sheet, which != 0);
             if (which == 0) { overLanguages = false; return; }
@@ -243,6 +247,19 @@ namespace Rei
                     Texts.Direct(fine);
                 });
                 fine.AddToClassList("press--small");
+                if (HasWindow)
+                {
+                    Button wide = null;
+                    wide = Press(panel, Texts.Screen + Texts.Dot + Texts.ScreenIs(UnityEngine.Screen.fullScreen), () =>
+                    {
+                        bool full = !UnityEngine.Screen.fullScreen;
+                        if (full) UnityEngine.Screen.SetResolution(Display.main.systemWidth, Display.main.systemHeight, FullScreenMode.FullScreenWindow);
+                        else UnityEngine.Screen.SetResolution(1600, 900, FullScreenMode.Windowed);
+                        wide.text = Texts.Screen + Texts.Dot + Texts.ScreenIs(full);
+                        Texts.Direct(wide);
+                    });
+                    wide.AddToClassList("press--small");
+                }
                 Languages(panel);
             }
             else
@@ -306,8 +323,11 @@ namespace Rei
             return button;
         }
 
+        /// <summary>A game in its own window, not in a browser tab: it can quit and change the size of its window.</summary>
+        static bool HasWindow => Application.platform != RuntimePlatform.WebGLPlayer;
+
         // For what cannot be taken back: the first press only asks.
-        static void PressTwice(VisualElement parent, string text, System.Action action)
+        static Button PressTwice(VisualElement parent, string text, System.Action action)
         {
             Button button = null;
             bool asked = false;
@@ -319,6 +339,7 @@ namespace Rei
             }
             button = Press(parent, text, () => { if (asked) action(); else Ask(true); });
             button.RegisterCallback<BlurEvent>(_ => Ask(false));
+            return button;
         }
 
         static void Slide(VisualElement parent, string text, float low, float high, float value, System.Action<float> changed)

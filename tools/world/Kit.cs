@@ -303,7 +303,7 @@ public static partial class Map
         var m = new Mesh { name = name }; m.SetVertices(points); m.SetUVs(0, uv); m.SetTriangles(tris, 0); m.RecalculateNormals(); m.RecalculateBounds();
         string file = (pool ? "Water_Pool_" : "Water_Fall_") + Mathf.RoundToInt(size * 10f), path = Root + "Art/Materials/" + file + ".mat"; var mat = AssetDatabase.LoadAssetAtPath<Material>(path); var shader = Shader.Find("Rei/Water") ?? throw new Exception("Shader Rei/Water is missing");
         if (!mat) { mat = new Material(shader) { name = file }; AssetDatabase.CreateAsset(mat, path); }
-        mat.SetColor("_Deep", Color.Lerp(Hex("#6e828b"), Hex("#505e66"), 0.45f)); mat.SetColor("_BaseColor", Color.Lerp(Hex("#4a8a73"), Hex("#505e66"), 0.35f)); mat.SetColor("_Foam", Color.Lerp(Hex("#bcc1c4"), Hex("#61727b"), 0.30f)); /* the colors of the palette, in the dark: water never shines louder than a window */ mat.SetFloat("_Pool", pool ? 1f : 0f); mat.SetFloat("_Size", size); mat.SetFloat("_Speed", size > 15f ? 9f : 5f); EditorUtility.SetDirty(mat);
+        mat.SetColor("_Deep", Hex("#0e262e")); mat.SetColor("_BaseColor", Hex("#1b4450")); mat.SetColor("_Foam", Hex("#5c8f99")); /* night water: three reviewers found ponds, the channel and the falls the brightest things of the night, like plates of milk. Water is dark, only its foam is a little lighter, and no mint: pale green belongs to the giant */ mat.SetFloat("_Pool", pool ? 1f : 0f); mat.SetFloat("_Size", size); mat.SetFloat("_Speed", size > 15f ? 9f : 5f); EditorUtility.SetDirty(mat);
         Show(m, name, parent, at, Quaternion.identity, NoCollider, mat).GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
     }
 
@@ -353,7 +353,7 @@ public static partial class Map
         Box("Counter", b, new Vector3(0f, 0.675f, -1.25f), new Vector3(3f, 1.35f, 0.7f), "Grey_Wood", Cover);
         Box("Cloth roof", b, new Vector3(0f, 2.62f, 0f), new Vector3(4f, 0.2f, 3f), "Grey_Cloth", Cover, Quaternion.Euler(-6f, 0f, 0f));
         if (withCrates) Box("Crate", b, new Vector3(2.3f, 0.5f, 1.0f), Vector3.one, "Grey_Wood", Cover, Quaternion.Euler(0f, 18f, 0f));
-        HideAll(b); if (name.EndsWith(" 1")) { Put("Stall_d", art, pos, yaw); PutForeign("Foreign_Counter", art, pos + rot * new Vector3(0f, 0f, -1.25f), yaw + 180f); /* the moon stall: our wide cloth roof, because it hides you, over the counter of the "Medieval Market Asset Pack" by vmatthew, CC BY 4.0 */ }
+        HideAll(b); if (name.EndsWith(" 1")) { Put("Stall_d", art, pos, yaw); PutForeign("Foreign_Goods", art, pos + rot * new Vector3(0f, 1.35f, -1.25f), yaw + 180f); /* the moon stall: on our own counter lie the crates, melons and jars of the "Medieval Market Asset Pack" by vmatthew, CC BY 4.0 */ }
         else Put(withCrates ? "Stall_b" : Kind("Stall", "ac", x, z, 40f), art, pos, yaw); // b is the one with the crate
     }
 

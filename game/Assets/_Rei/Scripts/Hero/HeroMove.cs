@@ -223,7 +223,8 @@ namespace Rei
             transform.position = position;
             body.enabled = true;
             flat = Vector3.zero;
-            speedUp = getUp = 0f;
+            speedUp = getUp = duck = 0f; // also a jump that was just beginning: or the hero jumps by itself where it wakes up
+            carriedUntil = -1f;
             sincePress = sinceGround = LongAgo;
             IsGrounded = IsGliding = IsThrown = IsLeaping = IsInside = canCutJump = false;
             warmAir = null;

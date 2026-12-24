@@ -41,8 +41,8 @@ def made_of(color):
 
 
 def mix(a, b, t):
-    """t of the way from a to b. Two stones stay stone. A color that is only tinted by another one keeps its own material.
-    Half and half of two different things says nothing: such a shape is "plain", or gets its material with mat=."""
+    """t of the way from a to b. The bigger part decides what the mix is made of: stone with a little rock in it stays stone.
+    (At first a mix of two different things was "plain". That left the stone hand, statues and pillars without any material.)"""
     ma, mb = made_of(a), made_of(b)
     out = Mixed(x + (y - x) * t for x, y in zip(rgb(a), rgb(b)))
     if ma == mb:
@@ -52,7 +52,7 @@ def mix(a, b, t):
     elif ma is None:
         out.made_of = mb if t >= 0.5 else None
     else:
-        out.made_of = ma if t <= 0.25 else mb if t >= 0.75 else None
+        out.made_of = ma if t < 0.5 else mb
     return out
 
 

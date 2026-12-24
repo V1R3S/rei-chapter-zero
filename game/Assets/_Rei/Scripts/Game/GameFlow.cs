@@ -58,6 +58,9 @@ namespace Rei
         {
             pause = input.FindAction("Hero/Pause", true);
             Options.Load();
+            // One long picture (a gate that loads, a slow laptop) must not count as a third of a second for the light and for what follows,
+            // while the hero only moves a twentieth: everything slows down together, so whoever runs still gets away.
+            Time.maximumDeltaTime = 0.05f;
         }
 
         void Start()
@@ -123,6 +126,15 @@ namespace Rei
             giantsLight.Begin(places[0].looks);
             run.ClockRuns = true;
             Go(State.Playing);
+        }
+
+        /// <summary>Back to the title, as if the game had just been opened: from there you reach the settings, the credits and the way out.</summary>
+        public void ToTitle()
+        {
+            StopAllCoroutines();
+            Time.timeScale = 1f;
+            Cursor.lockState = CursorLockMode.None;
+            UnityEngine.SceneManagement.SceneManager.LoadScene(gameObject.scene.name);
         }
 
         /// <summary>From the start of the village, with all lights and without the opening.</summary>

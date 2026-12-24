@@ -1,13 +1,12 @@
 // The storm that lifts you in the gorge: a column of mist and rain that is pulled upwards and turns, wide at the top like a funnel.
 // It is drawn on the cone of Rules.cs (BeamMesh). uv.x runs once around it, uv.y from its foot to its top.
-// Most of it has the color of the wet night. Deep inside runs a thread of gold, because gold means the way: this storm helps you.
+// Pale bands of mist wind around a dark middle. The gold of the way is in the sparks that climb inside it (tools/world/Effects.cs).
 Shader "Rei/Updraft"
 {
     Properties
     {
         _BaseColor("Color of the dark veils in it", Color) = (0.06, 0.15, 0.19, 1)
         _Pale("Color of the rain that is pulled up", Color) = (0.62, 0.80, 0.84, 1)
-        _Gold("Color of the thread inside: gold means the way", Color) = (1, 0.76, 0.29, 1)
         _Strength("How much it hides", Range(0, 1)) = 0.9
         _Rise("How fast it climbs", Float) = 0.55
         _Turn("How fast it turns", Float) = 0.22
@@ -19,7 +18,7 @@ Shader "Rei/Updraft"
         Tags { "RenderType" = "Transparent" "RenderPipeline" = "UniversalPipeline" "Queue" = "Transparent" }
         Blend SrcAlpha OneMinusSrcAlpha
         ZWrite Off
-        Cull Off
+        Cull Back // only the side that looks at you: with both sides the bands crossed like a fence, and inside the column the view stays free
 
         Pass
         {
@@ -33,7 +32,7 @@ Shader "Rei/Updraft"
             #include "Haze.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
-                half4 _BaseColor, _Pale, _Gold;
+                half4 _BaseColor, _Pale;
                 float _Strength, _Rise, _Turn, _Twist, _Sway;
             CBUFFER_END
 
@@ -72,12 +71,10 @@ Shader "Rei/Updraft"
                 half facing = abs(dot(normalize(input.normalWS), normalize(_WorldSpaceCameraPos - input.positionWS)));
                 half body = pow(facing, 1.2); // soft at the outline: a column of air, not a tube
                 half ends = smoothstep(0.0, 0.10, uv.y) * smoothstep(1.0, 0.80, uv.y);
-                half hides = saturate((0.50 + 0.40 * band + 0.25 * lines) * (0.30 + 0.70 * body) * ends * _Strength);
+                half hides = saturate((0.42 + 0.50 * band + 0.25 * lines) * (0.18 + 0.82 * body) * ends * _Strength);
                 half3 color = lerp(_BaseColor.rgb * (0.7 + 0.6 * fine), _Pale.rgb * (0.72 + 0.28 * fine), saturate(band * 0.85 + lines * 0.5));
-                // The thread of gold deep inside. You see it best where you look through the middle.
-                half thread = smoothstep(0.80, 0.97, Cloudy(float2(uv.x * 3.0 - climb.x * 2.2, uv.y * 0.9 + climb.y * 1.8) + 0.13)) * pow(facing, 2.5) * ends;
-                color = lerp(color, _Gold.rgb, saturate(thread * 1.6));
-                hides = saturate(hides + thread * 0.55);
+                // Close to the lens it thins out, so nobody flies through flat sheets. The gold of the way is in the sparks that climb inside (Effects.cs).
+                hides *= smoothstep(1.5, 7.0, distance(_WorldSpaceCameraPos, input.positionWS));
                 // It stands in the same mist as everything else, but it never drowns in it: you have to find it from far away.
                 half4 mist = Mist(_WorldSpaceCameraPos, input.positionWS);
                 color = lerp(color, mist.rgb, mist.a * 0.3);

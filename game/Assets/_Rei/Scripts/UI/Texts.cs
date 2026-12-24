@@ -15,6 +15,7 @@ namespace Rei
             start = { "Click to start", "انقر للبدء", "点击开始" }, skip = { "Hold to skip", "اضغط مطولًا للتخطي", "长按跳过" },
             settings = { "Settings", "الإعدادات", "设置" }, credits = { "Credits", "الشكر والمصادر", "制作人员" }, back = { "Back", "رجوع", "返回" },
             picture = { "Picture", "الصورة", "画面" }, pictureAuto = { "Chooses by itself", "تلقائي", "自动" }, pictureFine = { "Fine", "دقيقة", "精细" }, pictureFast = { "Fast", "سريعة", "流畅" },
+            quit = { "Quit", "خروج", "退出" }, toTitle = { "Back to the title", "العودة إلى البداية", "返回标题" }, screen = { "Screen", "الشاشة", "屏幕" }, screenFull = { "Full", "كاملة", "全屏" }, screenWindow = { "Window", "نافذة", "窗口" },
             madeBy = { "A game by Team Rei, made for Tripothon S1.5.", "لعبة من فريق Rei، صُنعت لمسابقة Tripothon S1.5.", "Team Rei 为 Tripothon S1.5 制作的游戏。" },
             aiHead = { "How AI was used", "كيف استُخدم الذكاء الاصطناعي", "AI 的使用" },
             aiUse = { "The idea, the story and every decision are ours. The code, the shaders and the programs that build our own models were written with Claude (Anthropic). The logo and the concept pictures were made with ChatGPT. No Tripo model is in the game yet.",
@@ -68,6 +69,10 @@ namespace Rei
         public static string Credits => In(credits);
         public static string Back => In(back);
         public static string Picture => In(picture);
+        public static string Quit => In(quit);
+        public static string ToTitle => In(toTitle);
+        public static string Screen => In(screen);
+        public static string ScreenIs(bool full) => In(full ? screenFull : screenWindow);
         public static string PictureIs(int wish) => In(wish == 1 ? pictureFine : wish == 2 ? pictureFast : pictureAuto);
         public static string MadeBy => In(madeBy);
         public static string AiHead => In(aiHead);

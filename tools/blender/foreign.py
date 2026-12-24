@@ -119,9 +119,9 @@ def one_sheet(whole, size, name):
                 n.select = False
             node.select, nodes.active = True, node
         if kind == "color":
-            bpy.ops.object.bake(type="DIFFUSE", pass_filter={"COLOR"}, margin=6, use_clear=True)
+            bpy.ops.object.bake(type="DIFFUSE", pass_filter={"COLOR"}, margin=24, use_clear=True)  # a wide rim around every piece: with a narrow one the dark outside crept into the seams as thin lines
         else:
-            bpy.ops.object.bake(type="NORMAL", normal_space="TANGENT", margin=6, use_clear=True)
+            bpy.ops.object.bake(type="NORMAL", normal_space="TANGENT", margin=24, use_clear=True)
         path = os.path.join(bpy.app.tempdir, "%s_%s.png" % (name, kind))
         target.filepath_raw, target.file_format = path, "PNG"
         target.save()
@@ -185,6 +185,15 @@ def make(entry):
     stretch = entry.get("stretch", (1, 1, 1))
     middle = ((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2] + entry.get("sunk", 0) * size[2])
     whole.data.transform(Matrix.Diagonal((scale * stretch[0], scale * stretch[1], scale * stretch[2], 1)) @ Matrix.Translation((-middle[0], -middle[1], -middle[2])))
+    if entry.get("no_floor"):  # a model that stands on its own little plate of ground: the plate goes
+        import bmesh
+        bm = bmesh.new()
+        bm.from_mesh(whole.data)
+        top = entry["no_floor"] * entry.get("tall", 1.0)
+        gone = [f for f in bm.faces if all(v.co.z < top for v in f.verts)]
+        bmesh.ops.delete(bm, geom=gone, context="FACES")
+        bm.to_mesh(whole.data)
+        bm.free()
     if entry.get("tris"):
         now = sum(len(p.vertices) - 2 for p in whole.data.polygons)
         if now > entry["tris"]:

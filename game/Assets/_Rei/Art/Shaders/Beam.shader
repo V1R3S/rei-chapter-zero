@@ -1,5 +1,5 @@
-// The warm air of the gorge: a column that you can look through, with thin golden ribbons that wind upwards.
-// The giant's light is not made with this any more, see Haze.hlsl.
+// A cone of light you can look through, with thin ribbons that can wind upwards. Only the test rooms use it now (Light_Beam, Test_WarmAir).
+// The storm that lifts you in the gorge is Updraft.shader, the giant's light is made in Haze.hlsl.
 Shader "Rei/Beam"
 {
     Properties

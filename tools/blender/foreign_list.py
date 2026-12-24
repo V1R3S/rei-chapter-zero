@@ -69,9 +69,10 @@ FOREIGN = [
     dict(ROCKS, name="Foreign_Cliff_a", pick=lambda o: o.name.startswith("SM_RockPack_Cliff_07_B"), wide=1.0, pictures="Foreign_Cliff"),
     dict(ROCKS, name="Foreign_Cliff_b", pick=lambda o: o.name.startswith("SM_RockPack_Cliff_07_D"), wide=1.0, pictures="Foreign_Cliff"),
     # The market pack has 48 materials and 136 pictures. Each thing we take gets one new picture ("sheet"), onto which its own are painted again.
-    # The counter of a stall with everything that lies on it, without its small roof: our own wide cloth roof stays, because it is the hiding place.
-    dict(MARKET, name="Foreign_Counter", pick=pieces("Stall_Stall_Planks", "Stall_Stall_0", "Apple", "Carrot", "Shroom", "Melon", "Pottery1", "Pottery2", "Sack2.001", "Wooden Crate", but=("Wooden Crate.002",)),
-         wide=2.9, stretch=(1, 0.78, 0.95), tris=6500, sheet=1024),
+    # The goods of a stall, without its counter and its small roof: our own wide cloth roof stays, because it is the hiding place.
+    # Only what lies on the counter. The counter itself is our own again: a reviewer read the dark banded body of the pack as metal blinds.
+    dict(MARKET, name="Foreign_Goods", pick=pieces("Apple", "Carrot", "Shroom", "Melon", "Pottery1", "Pottery2", "Sack2.001", "Wooden Crate", but=("Wooden Crate.002",)),
+         wide=2.5, stretch=(1, 0.5, 1), tris=6000, sheet=1024),
     dict(MARKET, name="Foreign_Barrel", pick=pieces("Barrel1"), tall=1.34, sheet=512),
     dict(MARKET, name="Foreign_Crate", pick=pieces("Box3"), wide=1.0, stretch=(1, 1, 1.18), sheet=512),  # one metre, the number that places it is its size
     dict(MARKET, name="Foreign_Sacks", pick=pieces("Sack1", "Sack2_", "Pottery3", "Pottery4"), tall=0.72, sheet=512),  # lower than the hero: nobody takes them for cover
@@ -86,6 +87,6 @@ FOREIGN = [
          link="https://sketchfab.com/3d-models/stylized-mushroom-2-8ce597d39bc44bcd9a12db1d48fa3c1f", license=BY),
     dict(name="Foreign_Minecart", file="high-assets/stylized_minecart.glb", tall=1.0, title="Stylized Minecart", maker="Skylar Muffin",
          link="https://sketchfab.com/3d-models/stylized-minecart-e9b653438dc54c41adc2ded0fd1dfcea", license=BY),
-    dict(name="Foreign_Crystals", file="high-assets/stylized_crystals.glb", tall=1.0, recolor=to_violet, title="Stylized Crystals", maker="Citron Legacy",
+    dict(name="Foreign_Crystals", file="high-assets/stylized_crystals.glb", tall=1.0, no_floor=0.045, recolor=to_violet, title="Stylized Crystals", maker="Citron Legacy",
          link="https://sketchfab.com/3d-models/stylized-crystals-dda6045d4c384b60a0b3659a86398126", license=BY),
 ]

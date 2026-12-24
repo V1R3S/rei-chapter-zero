@@ -125,8 +125,14 @@ async function checkGame() {
         const picture = join(root, "builds/check/play.png");
         rmSync(picture, { force: true });
         unity("capture", "game_view", "--output-path", picture);
-        if (existsSync(picture)) ok("plays, picture in builds/check/play.png (open it, a script cannot judge it)");
-        else problem("No picture of the game could be taken");
+        if (existsSync(picture)) {
+          ok("plays, picture in builds/check/play.png (open it, a script cannot judge it)");
+          // A shader that does not compile paints the world in Unity's pink error color. Once a whole set of pictures was taken like that.
+          const pink = unity("script", "eval", `var t = new UnityEngine.Texture2D(2, 2); UnityEngine.ImageConversion.LoadImage(t, System.IO.File.ReadAllBytes(@"${picture.replaceAll("\\", "/")}")); var p = t.GetPixels32(); int n = 0; for (int i = 0; i < p.Length; i += 5) if (p[i].r > 225 && p[i].g < 70 && p[i].b > 225) n++; UnityEngine.Object.DestroyImmediate(t); return n * 5f / p.Length;`);
+          if (typeof pink !== "number") problem("The picture could not be tested for the pink error color");
+          else if (pink > 0.02) problem(`${Math.round(pink * 100)}% of the picture is pink: a shader is broken`);
+          else ok("no pink error color in the picture");
+        } else problem("No picture of the game could be taken");
       }
     } finally {
       try { unity("editor.playmode", "stop"); } catch (error) { problem("Play mode could not be stopped: " + error.message); }

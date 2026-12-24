@@ -680,8 +680,8 @@ def Well():
 @family(["Stall_a", "Stall_b", "Stall_c", "Stall_d"], (18, 12), (-150, 14))
 def stall(m, kind):
     """a: the potter. b: the gardener. c: the toy maker, who made a rabbit for every child and one bus for himself.
-    d: the moon stall. Only the cloth roof on its posts and a tin moon: its counter with the goods is the one of the market pack by vmatthew
-    (tools/world/Kit.cs puts it under the roof). The wide roof is ours, because it is the hiding place."""
+    d: the moon stall. A dark red roof with a tin moon. What lies on its counter comes from the market pack by vmatthew
+    (tools/world/Kit.cs puts it there)."""
     one, two = {"a": (mix("plum", "roof2", 0.3), mix("wall", "wall2", 0.35)), "b": (mix("grass2", "tree", 0.3), mix("wall", "wall2", 0.35)), "c": (mix("rust", "roof2", 0.35), mix("hay", "wall", 0.75)),
                 "d": (mix("plum", "roof2", 0.55), mix("plum", "roof2", 0.25))}[kind]
     # posts and counter
@@ -689,7 +689,7 @@ def stall(m, kind):
         for sz in (-1, 1):
             m.log((sx * 1.82, -0.1, sz * 1.32), (sx * 1.78, 2.42 + (0.17 if sz > 0 else 0), sz * 1.30), 0.095, BARK2, sides=6, bevel=0.02)
         m.box((sx * 1.80, 2.44, 0), (0.13, 0.14, 2.86), BARK, rot=(-6, 0, 0), bevel=0.03)
-    if kind != "d":
+    if True:
         m.box((0, 0.66, -1.25), (2.86, 1.26, 0.56), BARK, bevel=0.0)
         m.planks(-1.5, 1.5, -0.02, 1.22, -1.56, BARK2, 7, thick=0.08)
         m.planks(-1.5, 1.5, -0.02, 1.22, -0.94, BARK2, 6, thick=0.08)
@@ -719,12 +719,12 @@ def stall(m, kind):
     top = 1.35
     if kind == "d":
         # a moon of old tin, cut by hand and painted ivory, hangs from the front beam on two threads and turns a little to one side
-        m.push((0.35, 1.86, -1.60), (0, 9, -7))
+        m.push((0.0, 1.98, -1.62), (0, 6, -7))
         horn = lambda r, cx, a: (cx + math.cos(math.radians(a)) * r, math.sin(math.radians(a)) * r)
-        moon = [horn(0.30, 0.0, a) for a in range(50, 311, 20)] + [horn(0.245, 0.135, a) for a in range(292, 67, -25)]
+        moon = [horn(0.42, 0.0, a) for a in range(50, 311, 20)] + [horn(0.345, 0.19, a) for a in range(292, 67, -25)]
         plate(m, moon, -0.02, 0.02, mix("ivory", "hay", 0.2), vary=0.02, mat="paintmetal")
         for x in (-0.12, 0.10):
-            m.log((x, 0.26, 0), (x * 0.9, 0.66, 0.02), 0.012, "shadow", sides=4, bevel=0)
+            m.log((x, 0.36, 0), (x * 0.9, 0.62, 0.02), 0.012, "shadow", sides=4, bevel=0)
         m.pop()
     elif kind == "a":
         jug(m, (-1.15, top, -1.28), 0.21, 0.46, mix("plum", "stone", 0.4), handle=True)
@@ -1444,7 +1444,7 @@ def clump(m, at, r, color, detail=2, flat=0.42, scallops=7, **more):
         k = 1 + 0.045 * math.sin(a * 5 + turn_ + p.y * 4)
         return Vector((p.x * k, y, p.z * k))
     lit = mix(color, "grass", 0.30)
-    return m.ball(at, (r, r * 0.80, r), color, detail=detail, shape=shape, smooth=False, rot=(m.r(-7, 7), 0, m.r(-7, 7)), facevary=0.045, tone=lambda p, n: lit if n.y > 0.72 else None, **more)
+    return m.ball(at, (r, r * 0.80, r), color, detail=detail + 1, shape=shape, smooth=True, rot=(m.r(-7, 7), 0, m.r(-7, 7)), facevary=0.02, tone=lambda p, n: lit if n.y > 0.72 else None, **more)
 
 
 @model((14, 10), (-130, 12), (60, 30))

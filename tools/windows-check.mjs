@@ -44,7 +44,12 @@ const inTime = await Promise.race([ended.then(() => true), wait(200000).then(() 
 if (!inTime) { game.kill(); failed = true; console.log("FAIL  the game did not finish its round in 200 seconds"); }
 
 const result = join(out, "result.txt");
-if (existsSync(result)) console.log(readFileSync(result, "utf8").trim().split("\n").map(line => "  " + line.trim()).join("\n"));
+if (existsSync(result)) {
+  const text = readFileSync(result, "utf8").trim(); console.log(text.split("\n").map(line => "  " + line.trim()).join("\n"));
+  // A shader that failed in the build paints the world pink. The game counts it in its own pictures.
+  const pink = Math.max(0, ...[...text.matchAll(/pink ([\d.]+)%/g)].map(m => +m[1]));
+  if (pink > 2) { failed = true; console.log(`FAIL  ${pink}% of a picture is pink: a shader is broken in the build`); }
+}
 else { failed = true; console.log("FAIL  the game wrote no result. Is this build older than BuildCheck.cs?"); }
 for (const picture of readdirSync(out).filter(f => f.endsWith(".png"))) copyFileSync(join(out, picture), join(root, "builds/check", "windows-" + picture));
 console.log(`  info  ${readdirSync(out).filter(f => f.endsWith(".png")).length} pictures: builds/check/windows-*.png (open them, a script cannot judge them)`);

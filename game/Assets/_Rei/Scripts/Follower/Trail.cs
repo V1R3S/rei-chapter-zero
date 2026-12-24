@@ -36,19 +36,24 @@ namespace Rei
             points.Add(point);
         }
 
-        /// <summary>The hero was put back to this place: what came after it is forgotten.</summary>
+        /// <summary>
+        /// The hero was put back to this place: what came after it is forgotten. The way is cut at its point nearest to the place.
+        /// A hiding place can lie some metres beside the way: then the way ends with a last piece to it. So what follows is always
+        /// behind the hero on the way the hero came, never in front of it or beside it.
+        /// </summary>
         public void CutBack(Vector3 place)
         {
-            int best = -1;
-            float near = Near;
+            if (points.Count == 0) { AddPoint(place); return; }
+            int best = 0;
+            float near = float.MaxValue;
             for (int i = points.Count - 1; i >= 0; i--)
             {
                 float far = Vector3.Distance(points[i], place);
                 if (far < near) { near = far; best = i; }
             }
-            if (best < 0) { AddPoint(place); return; }
             points.RemoveRange(best + 1, points.Count - best - 1);
             metres.RemoveRange(best + 1, metres.Count - best - 1);
+            if (near >= Near) AddPoint(place);
         }
 
         public Vector3 At(float metre)

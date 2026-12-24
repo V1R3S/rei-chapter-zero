@@ -2,7 +2,7 @@
 // Every color is one of art/palette.json, or a step between two of them.
 public static partial class Map
 {
-    const string SkyLow = "#28505b", SkyHigh = "#081620";
+    const string SkyLow = "#1b3a44", SkyHigh = "#081620"; // the far end of every view is dark: pale cyan distance was the brightest thing in the picture and beat the hero
 
     // One soft picture that repeats without a seam: banks of mist, puddles and moss all read it.
     static Texture2D MakeNoise()
@@ -41,7 +41,7 @@ public static partial class Map
         var night = volume.GetComponent<Rei.Night>(); if (!night) night = volume.AddComponent<Rei.Night>();
         Give(night, ("rim", Hex("#16323b")), ("insideFog", Hex("#071318")), ("mist", new Color(0.08f, 0.27f, 0.46f, 0.9f)) /* the mist on the cave floor is deep blue, not green */, ("mistHeight", new Vector2(-1.8f, 3.9f)),
             ("layersColor", Load<Texture2DArray>("Art/Textures/Layers_Color.png") ?? throw new Exception("Layers_Color.png is missing: tools/blender/textures.py makes it")), ("layersShape", Load<Texture2DArray>("Art/Textures/Layers_Shape.png")), ("noise", MakeNoise()),
-            ("shade", Hex("#33454d")), ("skyLow", Hex("#3f6674")), ("skyTop", Hex("#1d3a44")), ("moss", Hex("#3d6a2e")), ("mistThin", Hex("#2a5460")), ("mistBank", Hex("#4a808c")) /* Khaled saw no fog at all: a bank is a low cloud that is lighter than the night behind it, and the thin mist lies at the feet of things */);
+            ("shade", Hex("#33454d")), ("skyLow", Hex("#2a4c58")), ("skyTop", Hex("#142c35")), ("moss", Hex("#3d6a2e")), ("mistThin", Hex("#1a3a44")), ("mistBank", Hex("#3f7480")) /* Khaled saw no fog at all: a bank is a low cloud that is lighter than the night behind it, and the thin mist lies at the feet of things */);
         Set(night, ("wet", 1f), ("puddles", 0.42f), ("rings", 0.55f), ("mossAmount", 0.75f), ("mistThick", 0.017f), ("bankHides", 0.82f), ("bankSize", 70f), ("bankCover", 0.5f), ("mistFrom", 7f), ("mistMost", 0.86f));
         // The giant is far away, but it must not sink into the blue like a mountain. And it breathes.
         MakeMat("Paint_Far", "#ffffff", L.Plain, 1f, 1f, true, null, 0f, 0f, false); var far = Load<Material>("Art/Materials/Paint_Far.mat"); far.SetFloat("_Painted", 1f); far.SetFloat("_Fog", 0.5f); EditorUtility.SetDirty(far); // the village on the horizon: you must still see that it is houses

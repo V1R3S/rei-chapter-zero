@@ -66,7 +66,7 @@ public static partial class Map
             if (place.number == 3) FeatherRules(place.transform, hero, flow);
             if (place.number == 5) Box("Orange line under the door", exit, new Vector3(0f, 0.05f, -0.2f), new Vector3(wide - 0.3f, 0.07f, 0.06f), "Light_Window", NoCollider).isStatic = false; var gate = root.gameObject.AddComponent<Gate>(); Set(gate, ("run", run), ("flow", flow), ("hero", hero), ("next", place), ("entry", entry), ("exit", exit), ("lift", g.tall + 0.1f));
             // The way out of the cave: an old door that takes its time. You have to turn round and look at what comes, while it creeps up behind you
-            if (place.number == 5) { var warm = T("Light of the lantern behind the old door", root, new Vector3(mid - 0.7f, 4.75f, 405.4f)).gameObject.AddComponent<Glow>(); warm.color = Hex("#ffb445") * 1.7f; warm.reach = 7.5f; Set(gate, ("creeps", 0.24f), ("glow", warm)); }
+            if (place.number == 5) { var warm = T("Light of the lantern behind the old door", root, new Vector3(mid - 0.7f, 4.75f, 405.4f)).gameObject.AddComponent<Glow>(); warm.color = Hex("#ffb445") * 0.95f; warm.reach = 5.5f; /* in a passage four metres wide the stronger lamp painted both walls flat yellow */ Set(gate, ("creeps", 0.24f), ("glow", warm)); }
         }
     }
 

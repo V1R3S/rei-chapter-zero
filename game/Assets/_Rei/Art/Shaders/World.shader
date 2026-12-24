@@ -143,7 +143,7 @@ Shader "Rei/World"
             #define LAYERS 24
             static const float LayerSize[LAYERS] = { 2.6, 3.2, 6.0, 4.2, 2.0, 4.6, 0.55, 2.2, 3.2, 1.8, 2.0, 2.4, 4.5, 3.2, 0.4, 2.6, 3.4, 3.4, 2.0, 1.6, 2.4, 0.8, 3.4, 2.2 }; // metres until it repeats
             static const float LayerSoak[LAYERS] = { 0.8, 0.7, 0.7, 0.6, 0.9, 0.5, 0.9, 0.1, 0.45, 0.9, 0.3, 0.8, 0.8, 0.7, 0.9, 0.5, 0.6, 1.0, 0.2, 0.5, 0.2, 0.7, 0.6, 0.6 }; // how much darker it gets when wet
-            static const float LayerPool[LAYERS] = { 1.0, 0.6, 0.5, 0.0, 0.5, 0.0, 0.0, 0.3, 0.25, 0.0, 0.3, 0.0, 0.5, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.2, 0.0, 0.0, 0.3 }; // can a puddle lie on it
+            static const float LayerPool[LAYERS] = { 1.0, 0.6, 0.5, 0.0, 0.5, 0.0, 0.0, 0.3, 0.0, 0.0, 0.3, 0.0, 0.5, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.2, 0.0, 0.0, 0.3 }; // can a puddle lie on it
             static const float LayerShine[LAYERS] = { 1.0, 0.8, 0.8, 0.35, 0.6, 0.55, 0.15, 1.0, 0.12, 0.4, 0.7, 0.2, 0.5, 1.0, 0.1, 0.8, 1.0, 0.8, 0.8, 0.45, 1.0, 0.5, 0.35, 0.6 }; // how much it shines when wet
             static const float LayerMoss[LAYERS] = { 0.5, 1.0, 1.0, 0.3, 0.7, 0.9, 0.0, 0.0, 0.0, 1.0, 0.2, 0.8, 0.0, 0.7, 0.0, 0.9, 0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.4, 0.9 }; // does moss grow on it
 
@@ -283,7 +283,8 @@ Shader "Rei/World"
                 // ---- wet: dark, smooth, and puddles in the low spots
                 half rain = _ReiRain.x * _Wet * (1.0 - _ReiInside * 0.55);
                 half wet = rain * saturate(0.45 + 0.55 * flat.y + 0.1) * lerp(0.55, 1.0, saturate(sky * 2.0)) * (1.0 - moss * 0.5);
-                half lies = smoothstep(0.86, 0.97, flat.y) * LayerPool[layer] * rain;
+                // Water stands only under the open sky and never on grass (layer 8): rings on a lawn or on the floor of the mill looked like a fault.
+                half lies = smoothstep(0.86, 0.97, flat.y) * LayerPool[layer] * rain * saturate(sky * 2.0);
                 half pool = 0.0;
                 if (lies > 0.0)
                 {
@@ -292,7 +293,7 @@ Shader "Rei/World"
                     float2 rings = (Rings(input.positionWS.xz, 0.62, 0.9, 0.0) + Rings(input.positionWS.xz + 3.7, 0.47, 1.15, 5.0)) * _ReiRain.z * (1.0 - _ReiInside);
                     // In the mountain it only drips: a ring now and then.
                     rings += Rings(input.positionWS.xz + 1.3, 1.9, 0.33, 9.0) * _ReiRain.z * 1.6 * _ReiInside;
-                    normal = normalize(lerp(normal, half3(rings.x, 1.0, rings.y), pool) + half3(rings.x, 0.0, rings.y) * (1.0 - pool) * 0.25 * lies);
+                    normal = normalize(lerp(normal, half3(rings.x, 1.0, rings.y), pool)); // rings only inside a real puddle
                 }
                 albedo *= lerp(1.0, 0.42, wet * LayerSoak[layer]) * lerp(1.0, 0.62, pool);
                 rough = lerp(lerp(rough, rough * 0.42 + 0.06, wet * LayerShine[layer]), 0.035, pool);
@@ -357,7 +358,9 @@ Shader "Rei/World"
                     streak += _ReiGlowColor[i].rgb * (exp(-(along * along * 8.0 + across * across * 380.0)) * reach * reach);
                 }
                 warm *= _GlowTaken;
-                color += warm * min(1.0, 1.1 / max(max(warm.r, max(warm.g, warm.b)), 0.001)); // many small lights together never burn a hole into the picture
+                // Many small lights together never burn a hole into the picture. A soft shoulder, not a hard cap: the cap made every point of a
+                // lit wall equally bright, so a plaster wall beside a lantern became one flat yellow plane.
+                color += warm / (1.0 + max(warm.r, max(warm.g, warm.b)) * 0.75);
                 color += glitter * (shine * (0.25 + 1.75 * max(wet * LayerShine[layer], pool)) * _GlowTaken * open);
                 color += streak * (0.55 * max(wet * LayerShine[layer], pool) * _GlowTaken * smoothstep(0.6, 0.9, normal.y));
                 // ---- the golden beam of the goal lies in every wet street as a long line that points to the way out

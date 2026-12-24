@@ -131,6 +131,7 @@
 .title-more { flex-direction: row; justify-content: center; margin-top: 20px; }
 .title-more > .language { height: 62px; padding: 0 30px 4px 30px; font-size: 25px; margin: 0 9px; }
 .sheet { background-color: rgba(3, 12, 16, 0.74); }
+.title--under > .hanger, .title--under > .start, .title--under > .title-more { opacity: 0; }
 .panel--wide { width: 1060px; }
 .press--small { height: 78px; font-size: 28px; }
 .credits { max-height: 560px; margin: 4px 0 12px 0; }

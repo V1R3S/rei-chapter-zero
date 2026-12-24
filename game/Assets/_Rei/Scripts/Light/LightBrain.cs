@@ -149,7 +149,8 @@ namespace Rei
         /// <summary>The same while the picture is dark: when it opens again, the light is already somewhere else.</summary>
         public void BeGone()
         {
-            if (State == LightState.Off || State == LightState.Chase) return;
+            if (State == LightState.Off) return;
+            Mind.StopChase(); // caught by what follows during the last sprint: the hunt is over too, or the red light sits on the hero when the picture opens
             WaitForAStep();
             Mind.GoTo(path.At(hero.transform.position, false));
             Mind.LookAway();

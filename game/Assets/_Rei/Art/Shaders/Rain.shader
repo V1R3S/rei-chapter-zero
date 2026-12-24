@@ -91,7 +91,8 @@ Shader "Rei/Rain"
                     p = seed * _Box.xyz + fall * (_Fall * (0.8 + 0.4 * chance) * _Time.y);
                     p = middle + (frac((p - middle) / _Box.xyz) - 0.5) * _Box.xyz;
                     float2 ground = Ground(p.xz);
-                    if (p.y < ground.x + 0.15 || ground.y < 0.3 && p.y < ground.x + 6.0) alive = 0.0;
+                    // Under a roof no rain falls, however high the room is: it rained inside the mill and in the first hall of the cave.
+                    if (p.y < ground.x + 0.15 || ground.y < 0.3 && p.y < ground.x + 18.0) alive = 0.0;
                     float3 side = normalize(cross(fall, eye - p));
                     float far = distance(eye, p);
                     // Far away a streak would be thinner than a pixel and flicker. It gets wider and fainter instead.

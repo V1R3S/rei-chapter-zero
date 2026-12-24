@@ -18,15 +18,15 @@ public static partial class Map
     // Every model of another maker gets its paint here. Atelier.Paints() calls it.
     static void ForeignPaints()
     {
-        ForeignMat("Foreign_Well", L.Stone, "#7f8c90", 0.55f, 0.9f, 0.9f); // its red roof is pulled down to dark wet tiles: the market must not shout
+        ForeignMat("Foreign_Well", L.Stone, "#7f8c90", 0.55f, 0.9f, 0.45f); // its red roof is pulled down to dark wet tiles: the market must not shout
         ForeignMat("Foreign_Mushroom", L.Plain, "#c4d6da", 0.05f, 0.9f, 0f, 0f, 1f, 0.55f); // it glows from inside: the lamp of the cave
         ForeignMat("Foreign_Minecart", L.Wood, "#aab3b6", 0.3f, 0.8f, 0.2f);
         ForeignMat("Foreign_Crystals", L.Plain, "#d6d0e6", 0f, 0.6f, 0f, 0f, 1f, 0.45f);
         // Trees of the "Handpainted Tree Pack" by rudolfs: their bright greens are pulled to the dark wet green of our night.
-        ForeignMat("Foreign_Pine", L.Leaf, "#5f8f86", 0.35f, 0.5f, 0f, 0.4f, 0.6f); ForeignMat("Foreign_Spruce", L.Leaf, "#5a8a84", 0.35f, 0.5f, 0f, 0.4f, 0.6f); ForeignMat("Foreign_Oak", L.Bark, "#7b8f88", 0.4f, 0.6f, 0f, 0.4f, 0.6f);
+        ForeignMat("Foreign_Pine", L.Leaf, "#6f9a90", 0.3f, 0.5f, 0f, 0.4f, 0.6f, 0.05f); /* a little lifted: its trunks were black poles */ ForeignMat("Foreign_Spruce", L.Leaf, "#5a8a84", 0.35f, 0.5f, 0f, 0.4f, 0.6f); ForeignMat("Foreign_Oak", L.Bark, "#7b8f88", 0.4f, 0.6f, 0f, 0.4f, 0.6f);
         // The "Medieval Market Asset Pack" by vmatthew: every thing has one picture, painted again from its many (foreign.py, "sheet"). Worn wood and sackcloth in the wet night.
-        foreach (string wood in new[] { "Foreign_Counter", "Foreign_Barrel", "Foreign_Crate", "Foreign_Handcart", "Foreign_Wheel" }) ForeignMat(wood, L.Wood, "#a4adb0", 0.32f, 0.85f, 0.25f);
-        ForeignMat("Foreign_Sacks", L.Cloth, "#a9b1b0", 0.3f, 0.5f, 0f); ForeignMat("Foreign_Bottles", L.Plain, "#9fb4b8", 0.25f, 1f, 0f);
+        foreach (string wood in new[] { "Foreign_Goods", "Foreign_Barrel", "Foreign_Crate", "Foreign_Handcart", "Foreign_Wheel" }) ForeignMat(wood, L.Wood, "#e6d9c4", 0.12f, 0.3f, 0.15f, 0f, 0.6f, 0.07f); /* warm, only a little wet and a little lifted: soaked dark wood went black and shiny like lacquer, and a reviewer took it for metal */
+        ForeignMat("Foreign_Sacks", L.Cloth, "#e0d6c2", 0.12f, 0.2f, 0f, 0f, 0.8f, 0.07f); ForeignMat("Foreign_Bottles", L.Plain, "#9fb4b8", 0.25f, 1f, 0f);
         // The "Stylized Medieval House" by Sem: its roof is dark red now (green belongs to the giant), its walls are pulled into the night.
         ForeignMat("Foreign_House", L.Tiles, "#8f8f96", 0.35f, 1f, 0.6f); ForeignMat("Foreign_House_2", L.Plaster, "#9aa6ab", 0.4f, 0.6f, 0.4f); ForeignMat("Foreign_House_3", L.Plain, "#ffffff", 0f, 0f, 0f);
         // Rocks of the "Stylized Rocks and Cliffs Pack" by 3dmarkus.art: darker, wet, with our moss on what looks up.

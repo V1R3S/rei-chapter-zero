@@ -161,6 +161,19 @@ namespace Rei.Tests
             Assert.Greater(mind.Behind, settings.startBehind - 1.5f);
         }
 
+        // A hiding place can lie beside the way. Waking up there, the way the hero ran after it is gone, and what follows stands behind.
+        [Test]
+        public void PutBackBesideTheTrailItStillComesFromBehind()
+        {
+            Run(8f, false, Vector3.forward * 6f); // the hero ran on to z 48
+            var place = new Vector3(8f, 0f, 20f); // a hiding place the hero passed, eight metres beside the way
+            trail.CutBack(place);
+            Assert.Less(Vector3.Distance(trail.At(trail.Length), place), 0.01f, "the way ends where the hero wakes up");
+            Assert.Less(trail.Length, 20f + 20f + 8f + 1.5f, "the part the hero ran after the place is forgotten");
+            Vector3 behind = trail.At(trail.Length - settings.startBehind);
+            Assert.Less(behind.z, place.z, "what follows starts behind the hero on the way, not in front of it");
+        }
+
         [Test]
         public void AfterThreeCatchesItIsSlower()
         {

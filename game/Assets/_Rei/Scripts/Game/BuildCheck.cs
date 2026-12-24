@@ -76,7 +76,7 @@ namespace Rei
                 string running = Speed();
                 forward = false;
                 yield return Shot($"{number}-after-running");
-                text.AppendLine($"place {number}: standing {standing} | running {running} | quality step {(quality ? quality.Step : -1)}");
+                text.AppendLine($"place {number}: standing {standing} | running {running} | quality step {(quality ? quality.Step : -1)} | pink {pink * 100f:0.0}%");
             }
             File.WriteAllText(Path.Combine(folder, "result.txt"), text.ToString());
             Application.Quit();
@@ -111,9 +111,19 @@ namespace Rei
             return $"{took.Count / sum:0} per second (middle {middle * 1000f:0.0} ms, worst 1 in 100 {worst * 1000f:0.0} ms)";
         }
 
+        float pink; // the biggest share of Unity's pink error color in any picture so far: a broken shader
+
         IEnumerator Shot(string name)
         {
             ScreenCapture.CaptureScreenshot(Path.Combine(folder, name + ".png"));
+            yield return new WaitForEndOfFrame();
+            Texture2D seen = ScreenCapture.CaptureScreenshotAsTexture();
+            Color32[] points = seen.GetPixels32();
+            int wrong = 0;
+            for (int i = 0; i < points.Length; i += 5)
+                if (points[i].r > 225 && points[i].g < 70 && points[i].b > 225) wrong++;
+            pink = Mathf.Max(pink, wrong * 5f / points.Length);
+            Destroy(seen);
             yield return null;
             yield return null;
         }

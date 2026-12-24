@@ -423,7 +423,7 @@ def canopy(m, at, rx, rz, tall, color, lobes=7, tilt=(0, 0, 0), tear=0.22):
     m.push(at, tilt)
     k = lobes * 2
     ring = robe(m, [((0, tall, 0), rx * 0.20, rz * 0.20), ((0.03, tall * 0.72, 0), rx * 0.62, rz * 0.62), ((0, tall * 0.36, 0), rx * 0.90, rz * 0.90), ((0, 0, 0), rx, rz)],
-                color, sides=k, tear=tear * tall, crease=0.07, inner=mix("tree2", "shadow", 0.55), deep=0.55, facevary=0.045)
+                color, sides=k, tear=tear * tall, crease=0.07, inner=mix("tree2", "shadow", 0.55), deep=0.55, facevary=0.02, smooth=True)  # soft like a cushion of leaves: flat faces read as plates of cardboard
     low = [Vector(p) for p in ring[k:]]
     up = [p.lerp(Vector(q), 0.20) for p, q in zip(low, ring[:k])]
     grow = lambda p, f: tuple(Vector((p.x * f, p.y, p.z * f)))

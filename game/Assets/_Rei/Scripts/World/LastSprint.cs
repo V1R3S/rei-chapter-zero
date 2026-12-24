@@ -24,7 +24,7 @@ namespace Rei
 
         void OnTriggerExit(Collider other)
         {
-            if (other.gameObject == hero.gameObject && flow.Now == GameFlow.State.Playing) giantsLight.StopChase();
+            if (other.gameObject == hero.gameObject) giantsLight.StopChase(); // also when a catch carried the hero out of here
         }
     }
 }
