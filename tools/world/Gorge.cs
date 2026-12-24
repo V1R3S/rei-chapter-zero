@@ -90,6 +90,8 @@ public static partial class Map
         // The waterfall on the left drops into the mist. The walls break off at different heights, no two tops are the same.
         var far = T("Rock walls", art); foreach (var (x, z, w, top, s) in new[] { (-62f, 236f, 34f, 48f, 1), (-66f, 268f, 36f, 44f, 2), (-60f, 298f, 34f, 41f, 3) }) Crag("Left wall of the gorge", far, x, z, w, 38f, -30f, top, 0.62f, 8110 + s, "Grey_Rock", NoCollider); foreach (var (x, z, w, top, s) in new[] { (38f, 226f, 34f, 34f, 1), (44f, 262f, 36f, 27f, 2) }) Crag("Right wall of the gorge", far, x, z, w, 36f, -30f, top, 0.6f, 8120 + s, "Grey_Rock", NoCollider);
         foreach (var (x, z, w, y0, top, s) in new[] { (-58f, 228f, 20f, 40f, 60f, 1), (-66f, 244f, 24f, 40f, 71f, 2), (-55f, 262f, 13f, 38f, 47f, 3), (-68f, 276f, 22f, 36f, 58f, 4), (-58f, 291f, 17f, 34f, 49f, 5), (-52f, 304f, 13f, 32f, 43f, 6), (36f, 222f, 18f, 28f, 45f, 7), (46f, 240f, 20f, 20f, 38f, 8), (42f, 268f, 18f, 20f, 36f, 9) }) Crag("Broken top", far, x, z, w * 1.5f, w * 1.35f, 0f, top, 0.24f, 8140 + s, "Grey_Rock", NoCollider);
+        // Three cliffs of the "Stylized Rocks and Cliffs Pack" by 3dmarkus.art (CC BY 4.0) stand in front of the right wall: rock with cracks and ledges instead of flat faces. No way leads there.
+        foreach (var (x, z, size, yaw, kind) in new[] { (27f, 236f, 24f, 200f, "a"), (31f, 262f, 28f, 250f, "b"), (26f, 292f, 22f, 160f, "a") }) PutForeign("Foreign_Cliff_" + kind, far, new Vector3(x, 0f, z), Quaternion.Euler(0f, yaw, 0f), Own(x, z, size, 0.12f), "Foreign_Cliff");
         Curtain("Waterfall", T("Waterfall", art), new Vector3(-46.4f, 40f, 262f), new Vector3(1f, 0f, 0f), 5f, 34f, 1.6f); Put("Waterfall_Lip", art, new Vector3(-46.4f, 40f, 262f)); Crag("Rock under the spring", far, -51.6f, 262f, 11f, 13f, -30f, 39f, 0.8f, 8160, "Grey_Rock", NoCollider); foreach (var (z, up, s) in new[] { (267.4f, 31f, 1), (256.6f, 28.4f, 2) }) Crag("Foot of the spring", far, -49.4f, z, 6.6f, 6.4f, -30f, up, 0.86f, 8160 + s, "Grey_Rock", NoCollider);
     }
 
@@ -117,11 +119,11 @@ public static partial class Map
 
     static void Air()
     {
-        // Warm air: golden dust that rises. It lifts whoever was too low.
+        // A storm that climbs: a turning column of mist, rain and leaves. It lifts whoever was too low. (In the code it is still called warm air.)
         foreach (var (x, z, top) in new[] { (-14.4f, 245.6f, 35f), (-19.4f, 260f, 32f), (-16.8f, 273.6f, 30f), (-17.4f, 298.4f, 27.5f) })
         {
             var g = T("Warm air", zones, new Vector3(x, 9f, z)); g.gameObject.layer = ZoneLayer; float h = top - 9f; var box = g.gameObject.AddComponent<CapsuleCollider>(); box.isTrigger = true; box.radius = 2.5f; box.height = h + 5f; box.center = Vector3.up * h / 2f; var air = g.gameObject.AddComponent<WarmAir>(); var so = new SerializedObject(air); so.FindProperty("height").floatValue = h; so.ApplyModifiedPropertiesWithoutUndo();
-            var beam = T("Dust", g); beam.rotation = Quaternion.LookRotation(Vector3.up); beam.localScale = new Vector3(2.5f, 2.5f, h); beam.gameObject.AddComponent<MeshFilter>().sharedMesh = BeamMesh(); var r = beam.gameObject.AddComponent<MeshRenderer>(); r.sharedMaterial = Mat("Light_WarmAir"); r.shadowCastingMode = ShadowCastingMode.Off;
+            var beam = T("Storm", g); beam.rotation = Quaternion.LookRotation(Vector3.up); beam.localScale = new Vector3(2.5f, 2.5f, h + 5f); /* its rags reach a little higher than it lifts, so you see it against the sky */ beam.gameObject.AddComponent<MeshFilter>().sharedMesh = BeamMesh(); var r = beam.gameObject.AddComponent<MeshRenderer>(); r.sharedMaterial = Mat("Air_Updraft"); r.shadowCastingMode = ShadowCastingMode.Off; r.receiveShadows = false;
         }
         // Clouds that drift. Inside and behind them the light cannot see you.
         int n = 0; foreach (var (x, y, z, dx, speed) in new[] { (-20f, 30.6f, 234.4f, 6f, 2.6f), (-24f, 28.8f, 241f, -5f, 2.2f), (-19f, 27.4f, 257f, 6.4f, 2.8f), (-17.6f, 25.4f, 274f, 5f, 2.3f), (-16.4f, 24f, 285.4f, -5f, 2.5f), (-16f, 23.4f, 299f, 6f, 2.7f), (-13.4f, 26.6f, 247f, 3.6f, 2f) }) // the last one is for those who fly straight to the temple

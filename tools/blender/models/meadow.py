@@ -414,6 +414,7 @@ def loft(m, rings, color, sides=8, wobble=0.06, spin=0.0, rough=0.02, **more):
             n = (k + 1) % sides
             faces.append((i * sides + k, i * sides + n, (i + 1) * sides + n, (i + 1) * sides + k))
     faces += [tuple(range(sides)), tuple(range((len(rings) - 1) * sides, len(rings) * sides))]
+    m._round_wood(color, more)  # a loft in a wood color is a trunk
     return m.add(verts, faces, color, **more)
 
 

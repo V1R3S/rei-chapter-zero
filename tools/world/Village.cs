@@ -232,6 +232,13 @@ public static partial class Map
         // The house of the woodcutter, half in the forest
         var h4 = MakeHouse("House 4", 17.6f, 53.6f, 7.5f, 5.5f, 54f, 3.2f, false, -22f, -1f, "Grey_Wall"); Chimney(h4, 2.4f, 1.2f, true); Window(h4, 'W', 0f, 2.0f); Window(h4, 'N', -1.8f, 2.0f); Window(h4, 'N', 1.6f, 2.0f); Door(h4, 'N', 0f, 0f); AtWall(h4, 'N', -3.1f, "Bush", "abc", 0.9f); AtWall(h4, 'N', 1.05f, "Flower_Pot", "ab");
         HayWagon(-8.3f, 54f, 57.3f, 25f); Sign("Bus sign at the market", 3.4f, 54f, 35.2f, 8f, -1); Sign("Bus sign at the bridge", 3.4f, 54f, 57.9f, 4f, -1); /* not between the start and the far bus */
+        // Somebody left the market in a hurry: sacks and jars beside the moon stall, a cart wheel against its counter, three bottles on the table for eight. All lower than the hero: nobody takes them for cover.
+        var stall1 = Quaternion.Euler(0f, 6f, 0f); var at1 = new Vector3(9.2f, 54f, 38.4f);
+        PutForeign("Foreign_Sacks", art, at1 + stall1 * new Vector3(-2.35f, 0f, -1.75f), 40f); PutForeign("Foreign_Wheel", art, at1 + stall1 * new Vector3(0.94f, 0f, -1.98f), 186f); PutForeign("Foreign_Bottles", art, new Vector3(-10.5f, 54.8f, 39.6f), 25f);
+        // Three tall houses up on the rocks of the summit, where no way leads: "Stylized Medieval House" by Sem, CC BY 4.0. Each has its own width and height, and somebody is at home.
+        Physics.SyncTransforms(); foreach (var (x, z, yaw, wide, tall) in new[] { (-41.5f, 30f, 96f, 1f, 1f), (-42.5f, 47f, 78f, 0.82f, 1.14f), (-44f, 76f, 104f, 1.12f, 0.9f) }) FarHouse(art, new Vector3(x, Height(x, z, 120f) - 0.35f, z), yaw, new Vector3(wide, tall, wide * 0.95f));
+        // Two old oaks beside them ("Handpainted Tree Pack" by rudolfs, CC BY 4.0): round crowns over the roofs, like in the target picture of the street.
+        foreach (var (x, z, size) in new[] { (-40.5f, 38.5f, 1.45f), (-43.5f, 62f, 1.3f) }) PutForeign("Foreign_Oak", art, new Vector3(x, Height(x, z, 120f) - 0.3f, z), Quaternion.Euler(0f, x * 31f, 0f), Own(x, z, size, 0.1f), "Foreign_Oak");
         Barrel("Barrel on the market", 16.8f, 54f, 40f); Crate("Crate on the market", -17.4f, 54f, 52.8f, 1.35f, 20f); Pot(6.4f, 54.55f, 59.75f); Pot(-16f, 54.55f, 59.75f);
         // The channel once brought the water of a spring to the lower village. It broke over the market, and there the water runs out now.
         Crag("Rock of the spring", blocks, -29.6f, 22.9f, 10f, 8f, 53f, 64.4f, 0.62f, 71, "Grey_Rock", Cover); Hide(Ramp("Water channel 1", blocks, -11.65f, -10.35f, 22.4f, 62.4f, 33f, 60.2f, 0.3f, "Grey_Wood", Ground));
@@ -301,7 +308,7 @@ public static partial class Map
 
     static void Paths()
     {
-        Path("Street", 4.6f, "Grey_Path", (0.6f, -13.6f), (0.2f, -8f), (0.2f, 0f), (0.2f, 6f), (0.5f, 20f), (0.2f, 34f), (-1.4f, 43f), (-3.6f, 52f), (-4.5f, 59.4f)); Path("Street, lower village", 4.2f, "Grey_Path", (-4.5f, 71.2f), (-5.2f, 78f), (-5.2f, 85.9f));
+        /* as wide as the space between the two terraces: a wet street of stone, not a lawn with a footpath (target picture 01) */ Path("Street", 7.2f, "Grey_Path", (0.6f, -13.6f), (0.2f, -8f), (0.2f, 0f), (0.2f, 6f), (0.5f, 20f), (0.2f, 34f), (-1.4f, 43f), (-3.6f, 52f), (-4.5f, 59.4f)); Path("Street, lower village", 6f, "Grey_Path", (-4.5f, 71.2f), (-5.2f, 78f), (-5.2f, 85.9f));
         // From every door to the street
         Path("Path of house 1", 1.5f, "Grey_Low", (-7.8f, 14.2f), (-6.6f, 9.4f), (-4.6f, 4.6f), (-1.6f, 2.4f)); Path("Path of the hut", 1.3f, "Grey_Low", (10.6f, 9.4f), (9.4f, 6.8f), (6.4f, 3.6f), (2.4f, 2.6f)); Path("Path of house 2", 1.4f, "Grey_Low", (11f, 28.6f), (8f, 27.4f), (2.4f, 26.4f)); Path("Path of house 3", 1.4f, "Grey_Low", (-16.4f, 27.6f), (-9f, 28.4f), (-1.8f, 29.6f));
         Path("Path of house 5", 1.4f, "Grey_Low", (-15.4f, 76.6f), (-11f, 76.8f), (-7f, 76.6f)); Path("Path of house 6", 1.4f, "Grey_Low", (8.6f, 74.6f), (4f, 73.6f), (-2.6f, 74f)); Path("Path of house 7", 1.5f, "Grey_Path", (-16.4f, 90.2f), (-12f, 92.2f), (-7.2f, 94f)); Path("Path of house 8", 1.5f, "Grey_Path", (11.4f, 94.2f), (8f, 92.8f), (1f, 92.4f), (-4f, 93.4f));

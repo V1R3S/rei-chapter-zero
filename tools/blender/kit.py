@@ -30,9 +30,30 @@ def rgb(c):
     return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
 
 
+class Mixed(tuple):
+    """A mixed color. It remembers what it is made of, so that a shape in a mixed color does not lose its material."""
+    made_of = None
+
+
+def made_of(color):
+    """The material a color stands for: by its name in BY_COLOR, or by what it was mixed from. None: it says nothing."""
+    return BY_COLOR.get(color) if isinstance(color, str) else getattr(color, "made_of", None)
+
+
 def mix(a, b, t):
-    a, b = rgb(a), rgb(b)
-    return tuple(x + (y - x) * t for x, y in zip(a, b))
+    """t of the way from a to b. Two stones stay stone. A color that is only tinted by another one keeps its own material.
+    Half and half of two different things says nothing: such a shape is "plain", or gets its material with mat=."""
+    ma, mb = made_of(a), made_of(b)
+    out = Mixed(x + (y - x) * t for x, y in zip(rgb(a), rgb(b)))
+    if ma == mb:
+        out.made_of = ma
+    elif mb is None:
+        out.made_of = ma if t <= 0.5 else None
+    elif ma is None:
+        out.made_of = mb if t >= 0.5 else None
+    else:
+        out.made_of = ma if t <= 0.25 else mb if t >= 0.75 else None
+    return out
 
 
 def V(p):
@@ -83,7 +104,7 @@ class Model:
         """verts in Unity metres. bevel: soft edges, painted lighter by `light`. foot: how much darker it is at its lowest point.
         tone(p, n) gives a color for a face by its middle and normal (Unity space), or None.
         mat: what it is made of, a name of MAT. Without it the name of the color decides, then the model, then "plain"."""
-        layer = MAT[mat or self.mat or (BY_COLOR.get(color, "plain") if isinstance(color, str) else "plain")]
+        layer = MAT[mat or self.mat or made_of(color) or "plain"]
         if glow > 0.5:
             layer = MAT["plain"]
         r, o, s = self.stack[-1]
@@ -179,8 +200,14 @@ class Model:
         self.hull(pts, color, bevel=bevel if bevel is not None else min(size) * 0.055, **more)
         return self.pop()
 
+    def _round_wood(self, color, more):
+        """Round wood is a trunk, a branch, a pole or something turned: it wears bark that runs along it, never planks with nails."""
+        if "mat" not in more and not self.mat and made_of(color) == "wood":
+            more["mat"] = "bark"
+
     def log(self, a, b, r0, color, r1=None, sides=7, bevel=0.03, cut=None, bend=0.0, rings=1, wobble=0.06, **more):
         """A round beam from a to b. cut: color of its two ends."""
+        self._round_wood(color, more)
         r1 = r0 if r1 is None else r1
         a, b = Vector(a), Vector(b)
         way = b - a
@@ -211,6 +238,7 @@ class Model:
 
     def lathe(self, at, profile, color, sides=12, rot=(0, 0, 0), bevel=0.0, wobble=0.0, **more):
         """Turned like on a potter's wheel. profile: (radius, height) from the foot to the top."""
+        self._round_wood(color, more)
         verts, faces, rows = [], [], []
         for rad, h in profile:
             if rad <= 1e-4:

@@ -61,11 +61,13 @@ Shader "Rei/Cloud"
                 float2 drift = _Time.y * float2(0.011, 0.006);
                 half big = SAMPLE_TEXTURE2D_LOD(_ReiNoise, sampler_ReiNoise, middle.xz * 0.045 + middle.y * 0.031 + drift, 0).r;
                 half fine = SAMPLE_TEXTURE2D_LOD(_ReiNoise, sampler_ReiNoise, input.positionWS.xz * 0.16 + input.positionWS.y * 0.11 - drift * 2.3, 0).r;
-                float thick = saturate(through * (1.25 + 0.5 * _Edge) - (1.0 - big) * 0.5 - (1.0 - fine) * 0.22);
+                // A storm cloud is torn (Khaled: "it should be like a storm"): the noise bites deep into it, and thin rags hang at its rim.
+                half rags = SAMPLE_TEXTURE2D_LOD(_ReiNoise, sampler_ReiNoise, input.positionWS.xz * 0.41 + float2(input.positionWS.y * 0.09, input.positionWS.y * 0.23) + drift * 5.0, 0).r;
+                float thick = saturate(through * (1.32 + 0.5 * _Edge) - (1.0 - big) * 0.66 - (1.0 - fine) * 0.34 - (1.0 - rags) * 0.30 * (1.0 - through));
                 float alpha = (1.0 - exp(-4.2 * thick * thick)) * _Thick;
 
                 // A storm cloud: lit from above by the moon, dark in its belly. (Light edges around a dark middle looked like rings.)
-                half3 color = lerp(_Low.rgb, _BaseColor.rgb, saturate(0.42 + 0.6 * normal.y)) * (1.0 - 0.22 * thick);
+                half3 color = lerp(_Low.rgb, _BaseColor.rgb, saturate(0.30 + 0.7 * normal.y)) * (1.0 - 0.34 * thick);
                 color *= 0.82 + 0.36 * fine;
                 if (_ReiLampPos.w > 0.0)
                 {

@@ -12,6 +12,8 @@ Khaled pastes these himself. Each block is for one place that Claude cannot reac
 "Stylized Crystals" by Citron Legacy, https://sketchfab.com/3d-models/stylized-crystals-dda6045d4c384b60a0b3659a86398126, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 "Handpainted Tree Pack" by rudolfs, https://sketchfab.com/3d-models/handpainted-tree-pack-d246b8b4439d44c6adc854ebc5ffc5ba, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 "Stylized Rocks and Cliffs Pack - Game Ready" by 3dmarkus.art, https://sketchfab.com/3d-models/stylized-rocks-and-cliffs-pack-game-ready-fd45191815c14261b873dcd8e32ed376, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
+"Medieval Market Asset Pack" by vmatthew, https://sketchfab.com/3d-models/medieval-market-asset-pack-006ffc4ac5f34a1782f567b07e6605f2, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
+"Stylized Medieval House | FREE" by Sem, https://sketchfab.com/3d-models/stylized-medieval-house-free-92cedcbac4f84083b04e10a6df6ef0f3, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 
 Textures: Poly Haven (polyhaven.com), CC0.
 Sounds: 56 recordings from freesound.org, all CC0. The full list is in the repository: audio/licenses.csv.
@@ -29,6 +31,8 @@ Third-party 3D models (all CC BY 4.0, changed by Team Rei):
 "Stylized Crystals" by Citron Legacy, https://sketchfab.com/3d-models/stylized-crystals-dda6045d4c384b60a0b3659a86398126, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 "Handpainted Tree Pack" by rudolfs, https://sketchfab.com/3d-models/handpainted-tree-pack-d246b8b4439d44c6adc854ebc5ffc5ba, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 "Stylized Rocks and Cliffs Pack - Game Ready" by 3dmarkus.art, https://sketchfab.com/3d-models/stylized-rocks-and-cliffs-pack-game-ready-fd45191815c14261b873dcd8e32ed376, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
+"Medieval Market Asset Pack" by vmatthew, https://sketchfab.com/3d-models/medieval-market-asset-pack-006ffc4ac5f34a1782f567b07e6605f2, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
+"Stylized Medieval House | FREE" by Sem, https://sketchfab.com/3d-models/stylized-medieval-house-free-92cedcbac4f84083b04e10a6df6ef0f3, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 Textures from Poly Haven (CC0), sounds from freesound.org (CC0), fonts under the SIL Open Font License.
 AI use: code, shaders and model-building scripts written with Claude (Anthropic); logo and concept pictures made with ChatGPT; Tripo models: none in the game yet.
 ```
@@ -36,5 +40,5 @@ AI use: code, shaders and model-building scripts written with Claude (Anthropic)
 ## Trailer or video description
 
 ```
-3D models by misiek13, a_wilczek, Skylar Muffin, Citron Legacy, rudolfs and 3dmarkus.art (Sketchfab, CC BY 4.0, changed by Team Rei). Full credits: https://github.com/V1R3S/rei-chapter-zero/blob/main/LICENSE-ASSETS.md
+3D models by misiek13, a_wilczek, Skylar Muffin, Citron Legacy, rudolfs, 3dmarkus.art, vmatthew and Sem (Sketchfab, CC BY 4.0, changed by Team Rei). Full credits: https://github.com/V1R3S/rei-chapter-zero/blob/main/LICENSE-ASSETS.md
 ```

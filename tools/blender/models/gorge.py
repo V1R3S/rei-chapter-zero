@@ -55,9 +55,10 @@ def turf(m, outline, y=0.0, drop=(0.30, 0.75), rim=0.32, step=0.42, color="grass
         faces += [(r0 * n + i, r0 * n + (i + 1) % n, r1 * n + (i + 1) % n, r1 * n + i) for i in range(n)]
     light = light or mix(color, "stone2", 0.42)
     side = mix(color, "grass2", 0.45)
-    m.add(a + b + c + d, faces, side, vary=0.02, facevary=0.05, tone=lambda q, v: light if v.y > 0.8 else DEEP if v.y < -0.75 else None)
+    # Earth with grass in it, like the lawns of the village: a flat green plate looked like paper (Khaled). The light rim stays, it shows where you can land.
+    m.add(a + b + c + d, faces, side, vary=0.02, facevary=0.05, tone=lambda q, v: light if v.y > 0.8 else DEEP if v.y < -0.75 else None, mat="earth")
     low = [(x, y - 0.06, z) for x, _, z in a]
-    m.add(a + low, [tuple(range(n)), tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], color, vary=0.02)
+    m.add(a + low, [tuple(range(n)), tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], mix(color, "ground2", 0.45) if color == "grass" else color, vary=0.02, mat="earth")
 
 
 def patches(m, spots, y=0.0, color=None):
@@ -620,7 +621,8 @@ VIEWS["Lean_To"] = [(-24, 14), (200, 14)]
 def Flour_Sacks():
     """The last delivery stands at the edge, nobody came for it. Together they fill a block of 3.3 x 1.7 x 0.9 m."""
     m = Model("Flour_Sacks", 71)
-    c = [mix("hay", "wall", 0.35), mix("hay", "wall2", 0.45), mix("hay", "wall", 0.15)]
+    m.mat = "cloth"  # sackcloth, and no green: green belongs to the giant
+    c = [mix("hay", "wall", 0.35), mix("hay", "ivory", 0.5), mix("hay", "wall", 0.15)]
     def sack(x, y, z, rx, ry, rz, color, tilt=0, yaw=0, neck=True):
         m.push((x, y, z), (0, yaw, tilt))
         m.ball((0, 0, 0), (rx, ry, rz), color, detail=2, lumps=0.05, smooth=False, vary=0.05, shape=lambda p: (math.copysign(abs(p.x) ** 0.72, p.x), math.copysign(abs(p.y) ** 0.72, p.y), math.copysign(abs(p.z) ** 0.8, p.z)))

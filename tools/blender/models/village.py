@@ -123,7 +123,7 @@ def root(m, angle, r0, r1, h, w, color=BARK):
     bend = m.r(-0.25, 0.25) * w
     mid = (r0 + r1) / 2
     v = [p(r0 * 0.7, -w, -0.1), p(r0 * 0.7, w, -0.1), p(r0 * 0.7, 0, h), p(mid, -w * 0.7 + bend, -0.1), p(mid, w * 0.7 + bend, -0.1), p(mid, bend, h * 0.36), p(r1, bend * 2, -0.08), p(r1 * 0.97, bend * 2, 0.03)]
-    return m.add(v, [(0, 1, 2), (0, 2, 5, 3), (1, 4, 5, 2), (3, 5, 7, 6), (4, 6, 7, 5), (0, 3, 6, 4, 1)], color, vary=0.10, facevary=0.05)
+    return m.add(v, [(0, 1, 2), (0, 2, 5, 3), (1, 4, 5, 2), (3, 5, 7, 6), (4, 6, 7, 5), (0, 3, 6, 4, 1)], color, vary=0.10, facevary=0.05, mat="bark")
 
 
 def turf(m, pts, y, hang=0.20, thick=0.055, color="grass"):
@@ -677,23 +677,27 @@ def Well():
     return done(m, reach=0.8, strength=0.5, ground=0.0)
 
 
-@family(["Stall_a", "Stall_b", "Stall_c"], (18, 12), (-150, 14))
+@family(["Stall_a", "Stall_b", "Stall_c", "Stall_d"], (18, 12), (-150, 14))
 def stall(m, kind):
-    """a: the potter. b: the gardener. c: the toy maker, who made a rabbit for every child and one bus for himself."""
-    one, two = {"a": (mix("plum", "roof2", 0.3), mix("wall", "wall2", 0.35)), "b": (mix("grass2", "tree", 0.3), mix("wall", "wall2", 0.35)), "c": (mix("rust", "roof2", 0.35), mix("hay", "wall", 0.75))}[kind]
+    """a: the potter. b: the gardener. c: the toy maker, who made a rabbit for every child and one bus for himself.
+    d: the moon stall. Only the cloth roof on its posts and a tin moon: its counter with the goods is the one of the market pack by vmatthew
+    (tools/world/Kit.cs puts it under the roof). The wide roof is ours, because it is the hiding place."""
+    one, two = {"a": (mix("plum", "roof2", 0.3), mix("wall", "wall2", 0.35)), "b": (mix("grass2", "tree", 0.3), mix("wall", "wall2", 0.35)), "c": (mix("rust", "roof2", 0.35), mix("hay", "wall", 0.75)),
+                "d": (mix("plum", "roof2", 0.55), mix("plum", "roof2", 0.25))}[kind]
     # posts and counter
     for sx in (-1, 1):
         for sz in (-1, 1):
             m.log((sx * 1.82, -0.1, sz * 1.32), (sx * 1.78, 2.42 + (0.17 if sz > 0 else 0), sz * 1.30), 0.095, BARK2, sides=6, bevel=0.02)
         m.box((sx * 1.80, 2.44, 0), (0.13, 0.14, 2.86), BARK, rot=(-6, 0, 0), bevel=0.03)
-    m.box((0, 0.66, -1.25), (2.86, 1.26, 0.56), BARK, bevel=0.0)
-    m.planks(-1.5, 1.5, -0.02, 1.22, -1.56, BARK2, 7, thick=0.08)
-    m.planks(-1.5, 1.5, -0.02, 1.22, -0.94, BARK2, 6, thick=0.08)
-    for s in (-1, 1):
-        m.box((s * 1.46, 0.60, -1.25), (0.09, 1.22, 0.62), BARK2, bevel=0.02)
-    m.box((0, 0.93, -1.62), (3.02, 0.13, 0.06), BARK, bevel=0.02, rot=(0, 0, 0.6))
-    for i, (z, d) in enumerate(((-1.45, 0.38), (-1.06, 0.37))):
-        m.box((0, 1.285, z), (3.16, 0.13, d), mix(BARK2, "hay", 0.25), rot=(0, 0, 0.3 * (1 - 2 * i)), bevel=0.035, crooked=0.015)
+    if kind != "d":
+        m.box((0, 0.66, -1.25), (2.86, 1.26, 0.56), BARK, bevel=0.0)
+        m.planks(-1.5, 1.5, -0.02, 1.22, -1.56, BARK2, 7, thick=0.08)
+        m.planks(-1.5, 1.5, -0.02, 1.22, -0.94, BARK2, 6, thick=0.08)
+        for s in (-1, 1):
+            m.box((s * 1.46, 0.60, -1.25), (0.09, 1.22, 0.62), BARK2, bevel=0.02)
+        m.box((0, 0.93, -1.62), (3.02, 0.13, 0.06), BARK, bevel=0.02, rot=(0, 0, 0.6))
+        for i, (z, d) in enumerate(((-1.45, 0.38), (-1.06, 0.37))):
+            m.box((0, 1.285, z), (3.16, 0.13, d), mix(BARK2, "hay", 0.25), rot=(0, 0, 0.3 * (1 - 2 * i)), bevel=0.035, crooked=0.015)
     # the cloth: stripes, it hangs through between the posts, its front edge is cut in tongues
     stripe = lambda p, n: (one if int((p.x + 2.06) / 0.4584) % 2 else two)
     m.push((0, 2.62, 0), (-6, 0, 0))
@@ -702,7 +706,7 @@ def stall(m, kind):
         x, z = -2.06 + 4.12 * u, -1.52 + 3.04 * v
         sag = -0.17 * math.sin(math.pi * min(1, max(0, (x + 1.8) / 3.6))) * math.sin(math.pi * v)
         return (x, 0.10 + sag - 0.10 * max(0, abs(x) - 1.8) / 0.26, z)
-    m.sheet(roof, 9, 3, one, thick=0.07, tone=stripe, vary=0, facevary=0.05)
+    m.sheet(roof, 9, 3, one, thick=0.07, tone=stripe, vary=0, facevary=0.05, mat="cloth")
     for i in range(9):
         x0, x1 = -2.06 + 4.1256 * i / 9, -2.06 + 4.1256 * (i + 1) / 9
         tall = 0.40 + m.r(-0.03, 0.03)
@@ -710,10 +714,19 @@ def stall(m, kind):
             tall = 0.14 if i == 6 else 0.24
         w = m.r(-0.03, 0.03)
         pts = [(x0 + 0.004, 0.165), (x0 + 0.02 + w, 0.10 - tall * 0.72), ((x0 + x1) / 2 + w, 0.10 - tall), (x1 - 0.02 + w, 0.10 - tall * 0.72), (x1 - 0.004, 0.165)]
-        plate(m, list(reversed(pts)), -1.56, -1.515, one if i % 2 else two, vary=0.02)
+        plate(m, list(reversed(pts)), -1.56, -1.515, one if i % 2 else two, vary=0.02, mat="cloth")
     m.pop()
     top = 1.35
-    if kind == "a":
+    if kind == "d":
+        # a moon of old tin, cut by hand and painted ivory, hangs from the front beam on two threads and turns a little to one side
+        m.push((0.35, 1.86, -1.60), (0, 9, -7))
+        horn = lambda r, cx, a: (cx + math.cos(math.radians(a)) * r, math.sin(math.radians(a)) * r)
+        moon = [horn(0.30, 0.0, a) for a in range(50, 311, 20)] + [horn(0.245, 0.135, a) for a in range(292, 67, -25)]
+        plate(m, moon, -0.02, 0.02, mix("ivory", "hay", 0.2), vary=0.02, mat="paintmetal")
+        for x in (-0.12, 0.10):
+            m.log((x, 0.26, 0), (x * 0.9, 0.66, 0.02), 0.012, "shadow", sides=4, bevel=0)
+        m.pop()
+    elif kind == "a":
         jug(m, (-1.15, top, -1.28), 0.21, 0.46, mix("plum", "stone", 0.4), handle=True)
         jug(m, (-0.72, top, -1.12), 0.16, 0.30, "stone2", neck=0.7, lip=0.8)
         jug(m, (0.05, top, -1.30), 0.25, 0.34, mix("water", "stone", 0.45), neck=0.8, lip=0.9)

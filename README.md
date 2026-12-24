@@ -63,7 +63,7 @@ Unity, Tripo Studio, Blender, After Effects, ChatGPT and Claude. Every AI-made o
 
 ## Credits
 
-Some 3D models in the game were made by other people and are used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We changed all of them (size, fewer triangles, smaller textures, new colors): "Stylized Well" by misiek13, "Stylized Mushroom (2)" by a_wilczek, "Stylized Minecart" by Skylar Muffin, "Stylized Crystals" by Citron Legacy, "Handpainted Tree Pack" by rudolfs and "Stylized Rocks and Cliffs Pack" by 3dmarkus.art. Links and files: [LICENSE-ASSETS.md](LICENSE-ASSETS.md). Textures are from Poly Haven and sounds from freesound.org, all CC0.
+Some 3D models in the game were made by other people and are used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We changed all of them (size, fewer triangles, smaller textures, new colors): "Stylized Well" by misiek13, "Stylized Mushroom (2)" by a_wilczek, "Stylized Minecart" by Skylar Muffin, "Stylized Crystals" by Citron Legacy, "Handpainted Tree Pack" by rudolfs, "Stylized Rocks and Cliffs Pack" by 3dmarkus.art, "Medieval Market Asset Pack" by vmatthew and "Stylized Medieval House | FREE" by Sem. Links and files: [LICENSE-ASSETS.md](LICENSE-ASSETS.md). Textures are from Poly Haven and sounds from freesound.org, all CC0.
 
 ## License
 

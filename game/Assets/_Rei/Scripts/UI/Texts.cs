@@ -82,6 +82,7 @@ namespace Rei
             ("Stylized Well", "misiek13 (Michał Solarek)", "sketchfab.com/misiek13"), ("Stylized Mushroom (2)", "a_wilczek (Agata Wilczek)", "sketchfab.com/a_wilczek"),
             ("Stylized Minecart", "Skylar Muffin", "sketchfab.com/boopdesignstudio"), ("Stylized Crystals", "Citron Legacy", "sketchfab.com/CitronLegacy"),
             ("Handpainted Tree Pack", "rudolfs", "sketchfab.com/rudolfs"), ("Stylized Rocks and Cliffs Pack", "3dmarkus.art", "sketchfab.com/3dmarkus.art"),
+            ("Medieval Market Asset Pack", "vmatthew", "sketchfab.com/vmatthew"), ("Stylized Medieval House | FREE", "Sem", "sketchfab.com/Sem-Hofstede"),
         };
         public static string Move => In(move);
         public static string Jump => In(jump);

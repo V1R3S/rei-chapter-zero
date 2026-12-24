@@ -38,13 +38,6 @@ public static partial class Map
         var m = new Material(Shader.Find("Rei/FarLight") ?? throw new Exception("Shader Rei/FarLight is missing")) { name = name }; m.SetColor("_BaseColor", Hex(color)); AssetDatabase.CreateAsset(m, path);
     }
 
-    static void MakeBeam(string name, string color, float strength, float start, float end, float soft, float rise)
-    {
-        string path = Root + "Art/Materials/" + name + ".mat"; var shader = Shader.Find("Rei/Beam") ?? throw new Exception("Shader Rei/Beam is missing"); var m = AssetDatabase.LoadAssetAtPath<Material>(path);
-        if (!m) { m = new Material(shader) { name = name }; AssetDatabase.CreateAsset(m, path); }
-        m.SetColor("_BaseColor", Hex(color)); m.SetFloat("_Strength", strength); m.SetFloat("_FadeStart", start); m.SetFloat("_FadeEnd", end); m.SetFloat("_Soft", soft); m.SetFloat("_Rise", rise); EditorUtility.SetDirty(m);
-    }
-
     // Four patterns in one picture that repeats: round stones, planks, shingles, soft patches. Made by code, so no source to log.
     static void MakePattern()
     {
@@ -71,7 +64,7 @@ public static partial class Map
     static void Materials()
     {
         MakePattern(); Colors(); // Paints.cs
-        MakeLight("Light_Window", "#ffb445"); MakeBeam("Light_WarmAir", "#cfc3a6", 0.16f, 1f, 0.1f, 1.4f, 0.5f);
+        MakeLight("Light_Window", "#ffb445");
         AssetDatabase.SaveAssets();
     }
 
@@ -244,14 +237,14 @@ public static partial class Map
     }
     static float Turned(float x, float z) => Mathf.Abs(x * 53f + z * 97f) % 360f; // for round things: every one shows another side
 
-    static void Barrel(string name, float x, float y, float z) { Hide(Cyl(name, blocks, new Vector3(x, y + 0.67f, z), 0.52f, 1.34f, 10, "Grey_Wood", Cover)); Put(Kind("Barrel", "ab", x, z), art, new Vector3(x, y, z), Turned(x, z)); }
-    static void Crate(string name, float x, float y, float z, float size = 1.35f, float yaw = 0f) { Hide(Box(name, blocks, new Vector3(x, y + size / 2f, z), Vector3.one * size, "Grey_Wood", Cover, Quaternion.Euler(0f, yaw, 0f))); Put(Kind("Crate", "ab", x, z), art, new Vector3(x, y, z), yaw, size); }
+    static void Barrel(string name, float x, float y, float z) { Hide(Cyl(name, blocks, new Vector3(x, y + 0.67f, z), 0.52f, 1.34f, 10, "Grey_Wood", Cover)); var own = Own(x, z, 1.04f, 0.07f); own.y = 1f; /* as high as its block: you can stand on it */ PutForeign("Foreign_Barrel", art, new Vector3(x, y, z), Quaternion.Euler(0f, Turned(x, z), 0f), own); /* "Medieval Market Asset Pack" by vmatthew, CC BY 4.0 */ }
+    static void Crate(string name, float x, float y, float z, float size = 1.35f, float yaw = 0f) { Hide(Box(name, blocks, new Vector3(x, y + size / 2f, z), Vector3.one * size, "Grey_Wood", Cover, Quaternion.Euler(0f, yaw, 0f))); PutForeign("Foreign_Crate", art, new Vector3(x, y, z), yaw, size); /* "Medieval Market Asset Pack" by vmatthew, CC BY 4.0 */ }
     static void Pot(float x, float y, float z) => Put(Kind("Flower_Pot", "ab", x, z), art, new Vector3(x, y, z), Turned(x, z));
 
     static void Cart(string name, float x, float y, float z, float yaw)
     {
         var rot = Quaternion.Euler(0f, yaw, 4f); var g = T(name, blocks, new Vector3(x, y, z), rot);
-        Hide(Box("Bed", g, new Vector3(0f, 0.9f, 0f), new Vector3(2.2f, 0.8f, 1.3f), "Grey_Wood", Cover)); Put("Cart", art, new Vector3(x, y, z), rot, Vector3.one);
+        Hide(Box("Bed", g, new Vector3(0f, 0.9f, 0f), new Vector3(2.2f, 0.8f, 1.3f), "Grey_Wood", Cover)); PutForeign("Foreign_Handcart", art, new Vector3(x, y, z), rot * Quaternion.Euler(0f, 90f, 0f), Vector3.one * 0.72f); /* the hand cart of the "Medieval Market Asset Pack" by vmatthew, CC BY 4.0 */
     }
 
     // The sign with the bus. Its arrow points along `way`: -1 left, 0 straight on, 1 right, seen by somebody who comes down the mountain.
@@ -360,7 +353,8 @@ public static partial class Map
         Box("Counter", b, new Vector3(0f, 0.675f, -1.25f), new Vector3(3f, 1.35f, 0.7f), "Grey_Wood", Cover);
         Box("Cloth roof", b, new Vector3(0f, 2.62f, 0f), new Vector3(4f, 0.2f, 3f), "Grey_Cloth", Cover, Quaternion.Euler(-6f, 0f, 0f));
         if (withCrates) Box("Crate", b, new Vector3(2.3f, 0.5f, 1.0f), Vector3.one, "Grey_Wood", Cover, Quaternion.Euler(0f, 18f, 0f));
-        HideAll(b); Put(withCrates ? "Stall_b" : Kind("Stall", "ac", x, z, 40f), art, pos, yaw); // b is the one with the crate
+        HideAll(b); if (name.EndsWith(" 1")) { Put("Stall_d", art, pos, yaw); PutForeign("Foreign_Counter", art, pos + rot * new Vector3(0f, 0f, -1.25f), yaw + 180f); /* the moon stall: our wide cloth roof, because it hides you, over the counter of the "Medieval Market Asset Pack" by vmatthew, CC BY 4.0 */ }
+        else Put(withCrates ? "Stall_b" : Kind("Stall", "ac", x, z, 40f), art, pos, yaw); // b is the one with the crate
     }
 
     // ---------------------------------------------------------------- mountain things
@@ -421,8 +415,7 @@ public static partial class Map
     {
         float thick = 0.42f + tall * 0.012f, free = tall * 0.5f, wide = thick / 0.576f;
         if (solid) Hide(Cyl("Trunk", trees, new Vector3(x, y - 0.5f + (free + 1.5f) / 2f, z), thick, free + 1.5f, 7, "Grey_Wood", Cover));
-        if (solid && (seed % 6 == 4 || seed % 11 == 7)) Put(seed % 6 == 4 ? "Tall_Pine_d" : "Tall_Pine_e", treesArt, new Vector3(x, y, z), Quaternion.Euler(0f, seed * 37f, 0f), new Vector3(wide, tall / 13f, wide)); // our own broken ones
-        else PutForeign(Kind("Foreign_Pine", "abc", x, z), treesArt, new Vector3(x, y, z), Quaternion.Euler(0f, seed * 37f, 0f), new Vector3(wide * 0.82f, tall / 13f, wide * 0.82f), "Foreign_Pine"); // "Handpainted Tree Pack" by rudolfs, CC BY 4.0
+        /* Our own pines with crowns like paper cones are gone from the forest (Khaled: "the trees look weird"). */ PutForeign(Kind("Foreign_Pine", "abc", x, z), treesArt, new Vector3(x, y, z), Quaternion.Euler(0f, seed * 37f, 0f), new Vector3(wide * 0.82f, tall / 13f, wide * 0.82f), "Foreign_Pine"); // "Handpainted Tree Pack" by rudolfs, CC BY 4.0
     }
 
     static void Fence(float x0, float z0, float x1, float z1, float y0, float y1)

@@ -24,6 +24,11 @@ public static partial class Map
         ForeignMat("Foreign_Crystals", L.Plain, "#d6d0e6", 0f, 0.6f, 0f, 0f, 1f, 0.45f);
         // Trees of the "Handpainted Tree Pack" by rudolfs: their bright greens are pulled to the dark wet green of our night.
         ForeignMat("Foreign_Pine", L.Leaf, "#5f8f86", 0.35f, 0.5f, 0f, 0.4f, 0.6f); ForeignMat("Foreign_Spruce", L.Leaf, "#5a8a84", 0.35f, 0.5f, 0f, 0.4f, 0.6f); ForeignMat("Foreign_Oak", L.Bark, "#7b8f88", 0.4f, 0.6f, 0f, 0.4f, 0.6f);
+        // The "Medieval Market Asset Pack" by vmatthew: every thing has one picture, painted again from its many (foreign.py, "sheet"). Worn wood and sackcloth in the wet night.
+        foreach (string wood in new[] { "Foreign_Counter", "Foreign_Barrel", "Foreign_Crate", "Foreign_Handcart", "Foreign_Wheel" }) ForeignMat(wood, L.Wood, "#a4adb0", 0.32f, 0.85f, 0.25f);
+        ForeignMat("Foreign_Sacks", L.Cloth, "#a9b1b0", 0.3f, 0.5f, 0f); ForeignMat("Foreign_Bottles", L.Plain, "#9fb4b8", 0.25f, 1f, 0f);
+        // The "Stylized Medieval House" by Sem: its roof is dark red now (green belongs to the giant), its walls are pulled into the night.
+        ForeignMat("Foreign_House", L.Tiles, "#8f8f96", 0.35f, 1f, 0.6f); ForeignMat("Foreign_House_2", L.Plaster, "#9aa6ab", 0.4f, 0.6f, 0.4f); ForeignMat("Foreign_House_3", L.Plain, "#ffffff", 0f, 0f, 0f);
         // Rocks of the "Stylized Rocks and Cliffs Pack" by 3dmarkus.art: darker, wet, with our moss on what looks up.
         foreach (string rock in new[] { "Foreign_Rock", "Foreign_Rocks_a", "Foreign_Rocks_b", "Foreign_Cliff" }) ForeignMat(rock, L.Rock, "#7f8e96", 0.35f, 1f, 1f);
     }
@@ -34,6 +39,14 @@ public static partial class Map
     {
         var g = T(model, parent, at, rot); g.localScale = scale;
         foreach (var part in Parts(model)) Show(part.mesh, part.name, g, part.at, Quaternion.identity, NoCollider, Mat(paint ?? part.name));
+        return g;
+    }
+
+    // The tall house of Sem stands where nobody can go, so it needs no blocks: behind the walls and up the slope. Somebody is at home, its windows are lit.
+    static Transform FarHouse(Transform parent, Vector3 at, float yaw, Vector3 scale)
+    {
+        var g = PutForeign("Foreign_House", parent, at, Quaternion.Euler(0f, yaw, 0f), scale);
+        foreach (var r in g.GetComponentsInChildren<MeshRenderer>()) if (r.name == "Foreign_House_3") r.sharedMaterial = Mat("Light_Window");
         return g;
     }
 

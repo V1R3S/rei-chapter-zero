@@ -10,7 +10,8 @@ bumps, and World.shader (_Textured) lays our wetness, moss, lamps and mist over 
 What this does with one entry of foreign_list.py:
   1 reads the shape (nothing in a file is ever run), only the pieces the entry picks
   2 makes it as big as the entry says, standing on (0, 0, 0)
-  3 makes one piece for each material, with fewer triangles if the entry asks for it
+  3 makes one piece for each material, with fewer triangles if the entry asks for it. "sheet" in the entry: a model with many
+    materials and many pictures gets one new picture, onto which all of them are painted again (one material, one draw)
   4 writes game/Assets/_Rei/Art/Models/<Name>.fbx and, for each material, Art/Foreign/<Piece>_Color.png and <Piece>_Normal.png
 The originals stay in new-assets/ (not in Git). docs/asset-log.csv, the credits in the game and LICENSE-ASSETS.md name every maker.
 """
@@ -25,6 +26,8 @@ from mathutils import Matrix, Vector
 MODELS = os.path.join(ROOT, "game", "Assets", "_Rei", "Art", "Models")
 PICTURES = os.path.join(ROOT, "game", "Assets", "_Rei", "Art", "Foreign")
 SOURCES = os.path.join(ROOT, "new-assets")
+if os.environ.get("REI_FOREIGN_OUT"):  # try a model in an own folder before it enters the project
+    MODELS = PICTURES = os.environ["REI_FOREIGN_OUT"]
 
 
 def clear():
@@ -76,6 +79,74 @@ def save(image, path, size, change=None, flat=None):
     return True
 
 
+def one_sheet(whole, size, name):
+    """Many materials with many pictures become one: the colors and the bumps are painted again onto one new sheet.
+    The makers' layout stays the one their pictures are read through, a new layout is the one that is painted on."""
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    scene.cycles.device, scene.cycles.samples = "CPU", 1
+    me = whole.data
+    if not me.uv_layers:
+        me.uv_layers.new(name="theirs")
+    me.uv_layers[0].active_render = True
+    new = me.uv_layers.new(name="sheet")
+    me.uv_layers.active = new
+    bpy.ops.object.select_all(action="DESELECT")
+    whole.select_set(True)
+    bpy.context.view_layer.objects.active = whole
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.006, area_weight=0.0, correct_aspect=True, scale_to_bounds=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    made = {}
+    for kind in ("color", "normal"):
+        target = bpy.data.images.new("%s_%s" % (name, kind), size, size, alpha=False)
+        if kind == "normal":
+            target.colorspace_settings.name = "Non-Color"
+        for mat in me.materials:
+            if not mat:
+                continue
+            mat.use_nodes = True
+            nodes = mat.node_tree.nodes
+            shader = next((n for n in nodes if n.type == "BSDF_PRINCIPLED"), None)
+            if shader and kind == "color":  # metal has no color of its own for the painter: paint it as if it were not metal
+                for link in list(shader.inputs["Metallic"].links):
+                    mat.node_tree.links.remove(link)
+                shader.inputs["Metallic"].default_value = 0.0
+            node = nodes.get("sheet") or nodes.new("ShaderNodeTexImage")
+            node.name, node.image = "sheet", target
+            for n in nodes:
+                n.select = False
+            node.select, nodes.active = True, node
+        if kind == "color":
+            bpy.ops.object.bake(type="DIFFUSE", pass_filter={"COLOR"}, margin=6, use_clear=True)
+        else:
+            bpy.ops.object.bake(type="NORMAL", normal_space="TANGENT", margin=6, use_clear=True)
+        path = os.path.join(bpy.app.tempdir, "%s_%s.png" % (name, kind))
+        target.filepath_raw, target.file_format = path, "PNG"
+        target.save()
+        made[kind] = bpy.data.images.load(path)
+    made["normal"].colorspace_settings.name = "Non-Color"
+    # one new material that reads the sheet, and only the new layout
+    while len(me.uv_layers) > 1:
+        me.uv_layers.remove(me.uv_layers[0])
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    shader = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
+    color = nodes.new("ShaderNodeTexImage")
+    color.image = made["color"]
+    links.new(color.outputs["Color"], shader.inputs["Base Color"])
+    bump, to_normal = nodes.new("ShaderNodeTexImage"), nodes.new("ShaderNodeNormalMap")
+    bump.image = made["normal"]
+    links.new(bump.outputs["Color"], to_normal.inputs["Color"])
+    links.new(to_normal.outputs["Normal"], shader.inputs["Normal"])
+    me.materials.clear()
+    me.materials.append(mat)
+    for poly in me.polygons:
+        poly.material_index = 0
+
+
 WRITTEN = set()
 
 
@@ -120,6 +191,8 @@ def make(entry):
             mod = whole.modifiers.new("fewer", "DECIMATE")
             mod.ratio = entry["tris"] / now
             bpy.ops.object.modifier_apply(modifier=mod.name)
+    if entry.get("sheet"):
+        one_sheet(whole, entry["sheet"], entry["name"])
     # one piece for each material that has faces
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
