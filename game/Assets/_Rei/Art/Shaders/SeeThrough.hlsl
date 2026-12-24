@@ -6,9 +6,9 @@
 // open: 0 everything is there, 1 nothing is.
 void Fade(float4 positionCS, float open)
 {
-    static const float dots[16] = { 0.06, 0.56, 0.19, 0.69, 0.81, 0.31, 0.94, 0.44, 0.25, 0.75, 0.12, 0.62, 1.0, 0.5, 0.87, 0.37 };
-    uint2 p = uint2(positionCS.xy) % 4;
-    clip(dots[p.y * 4 + p.x] - open * 1.05);
+    // Not a grid: the eye finds no pattern in it.
+    float dots = frac(52.9829189 * frac(dot(floor(positionCS.xy), float2(0.06711056, 0.00583715))));
+    clip(0.02 + dots - open * 1.05);
 }
 
 // round: 0 for grass. There the hero shines through instead (Through.shader), and only what hangs in front of the lens goes.

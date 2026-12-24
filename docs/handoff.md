@@ -11,12 +11,12 @@ Khaled asked Claude to work through the night, past the current gate, until the 
 - Target for the look: `art/concept/key-image.png`, a picture from the game. What Khaled likes: `docs/khaled-taste.md`.
 - Texts in English, Arabic and Simplified Chinese. The last two need a native reader.
 - **Where the work happens tonight:** in `builds/night`, a full copy of the project with its own Unity window. The window on the main folder froze (a test helper was called without `await`, the helper adds it now). Everything is pushed from the copy, so the main folder only has to be brought to the pushed state.
-- **Critics so far:** three for the village, one for high grass and gorge. All their serious findings are fixed: fairness at the start, a camera without cuts, dark ground is always safe, a safe first meeting with the follower, a beam and clouds without hard edges.
+- **Critics so far:** three for the village, two for high grass and gorge, the third is playing there now. All serious findings so far are fixed. The newest fixes: more time to react, a light that comes to whoever stands in the open, a follower nobody ever sees move, a hero who shines through the grass, a new giant, the village above is visible from every place again.
 - Decisions of this night are in `docs/decisions.md`, marked "Decided by Claude overnight, Khaled can change it".
 
 ## Checked
 - `Map.Links()` and `Map.Logic()` are good for all five places.
-- The virtual player finishes every place carefully (0 catches) and clumsily, and the ending.
+- The virtual player finishes every place carefully (0 catches) and clumsily, and the ending. On the way over the wagons the careful one is still caught once.
 - New: the shortcut over the wagons, the fast glide in the gorge, the small pillar in the cave and the way through the forest all work.
 - The menus were looked at in all three languages.
 

@@ -84,7 +84,7 @@ Shader "Rei/Water"
                     float down = input.uv.y, wide = max(_Size * 0.12, 1.0);
                     float edge = min(input.uv.x, 1.0 - input.uv.x);
                     clip(edge - 0.10 * Noise(float2(input.uv.x > 0.5 ? 7.3 : 1.7, down * 1.3 - t * 0.8)));
-                    tone = Noise(float2(input.uv.x * 5.0, down * 0.32 - t * 0.32)) * 0.62 + Noise(float2(input.uv.x * 12.0 + 3.0, down * 0.75 - t * 0.9)) * 0.38;
+                    tone = Noise(float2(input.uv.x * 17.0, down * 0.07 - t * 0.22)) * 0.6 + Noise(float2(input.uv.x * 41.0 + 3.0, down * 0.16 - t * 0.5)) * 0.4;
                     foam = smoothstep(_Size - wide, _Size - wide * 0.25, down + (Noise(float2(input.uv.x * 7.0, _Time.y * 4.0)) - 0.5) * wide);
                     foam = max(foam, smoothstep(0.5, 0.0, down) * 0.6);
                 }

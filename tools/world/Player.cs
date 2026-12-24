@@ -12,7 +12,8 @@
 //   await Player.Run("careful5"), "clumsy5"   the same from the start of place 5
 //   await Player.Run("careful5 wagons")   the same on another way: "careful1 fast", "careful1 forest", "careful3 air", "careful4 pillar", "careful5 wagons"
 //   await Player.Run("only4 pillar")     only the running and jumping of a way, without waiting for the light
-//   await Player.Run("whole")   the whole game from the first street to the bus, through every gate
+//   await Player.Run("switches")   places go off and on 150 times while the hero stands in each gate: does the floor carry?
+//   await Player.Run("whole")   the whole game from the first street to the bus, through every gate. "whole3" begins in place 3
 //   await Player.Run("gates")   the same, with pictures around every gate: builds/check/gate-*.png
 //   await Player.Run("film4")   like careful4, with a picture every second and a half: builds/check/film4-*.png
 //   await Player.Run("photo4")  the same without clock, lights and hints, for the store page
@@ -38,7 +39,7 @@ public static class Player
         Time.captureDeltaTime = Dt;
         var done = new TaskCompletionSource<bool>(); int last = -1;
         var stack = new Stack<IEnumerator>();
-        stack.Push(what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "whole" ? Whole() : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "meet" ? Meet() : what == "feather" ? TakeFeather() : what.StartsWith("stand") ? Stand(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("camera") ? CameraWalk() : Shots());
+        stack.Push(what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "switches" ? Switches() : what.StartsWith("whole") ? Whole(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "meet" ? Meet() : what == "feather" ? TakeFeather() : what.StartsWith("stand") ? Stand(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("camera") ? CameraWalk() : Shots());
         Action tick = () =>
         {
             if (InputState.currentUpdateType != InputUpdateType.Dynamic || Time.frameCount == last || done.Task.IsCompleted) return;
@@ -274,7 +275,7 @@ public static class Player
         while (p < way.Length && clock - began < 150f)
         {
             int before0 = caught; if (it.Mind.State == FollowerState.Walks) close = Mathf.Min(close, it.Mind.Behind);
-            if (careful && (p == 1 || way[p - 1].hide > 0)) { c = p == 1 ? 0 : parts.FindIndex(q => q.hide == way[p - 1].hide); stick = Vector2.zero; float w = 0f; while (w < 12f && caught == before0 && !Map.CanGo(brain, (number == 3 ? parts = Map.Crossings(chosen) : parts)[c].run, 0.12f)) { /* clouds drift: look again every time */ yield return null; w += Dt; if (it.Mind.State == FollowerState.Walks && it.Mind.Behind < 5.5f) { float s = clock; looks++; yield return Turn(180f, 0.35f, 1.1f); yield return Turn(-180f, 0.35f, 0.1f); w += clock - s; } } waited += w; longest = Mathf.Max(longest, w); }
+            if (careful && (p == 1 || way[p - 1].hide > 0)) { c = p == 1 ? 0 : parts.FindIndex(q => q.hide == way[p - 1].hide); stick = Vector2.zero; float w = 0f; while (w < 12f && caught == before0 && !Map.CanGo(brain, (number == 3 ? parts = Map.Crossings(chosen) : parts)[c].run, 0.12f)) { /* clouds drift: look again every time */ yield return null; w += Dt; if (it.Mind.State == FollowerState.Walks && it.Mind.Behind < 7f) { float s = clock; looks++; yield return Turn(180f, 0.35f, 1.6f); yield return Turn(-180f, 0.35f, 0.1f); w += clock - s; } } waited += w; longest = Mathf.Max(longest, w); }
             var to = new Vector2(way[p].x, way[p].z); bool jumpHere = way[p].how == 'j'; if (way[p].how == 'g') { stick = Vector2.zero; yield return GlideTo(to, () => caught > before0); } int before = before0; float t = 0f; Vector3 old = Pos;
             if (jumpHere)
             {
@@ -299,9 +300,26 @@ public static class Player
     }
 
     // From the first street to the bus, through every gate, without a break
-    static IEnumerator Whole()
+    // Places go off and on while the hero stands in the gate between them. The floor must carry all the time.
+    static IEnumerator Switches()
     {
-        for (int n = 1; n <= 5 && !failed; n++) { log.AppendLine($"PLACE {n}, clock {clock:0.0}"); yield return WithLight(true, n, n > 1); }
+        var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); var spots = new[] { (1, new Vector3(-12f, 45.55f, 112.4f)), (2, new Vector3(-15f, 33.6f, 202.4f)), (3, new Vector3(-20f, 20.1f, 321.7f)), (4, new Vector3(-2.5f, 0f, 418f)) };
+        foreach (var (from, at) in spots)
+        {
+            flow.StartAt(flow.PlaceNumber(from)); yield return Wait(0.6f); while (flow.Now != GameFlow.State.Playing) yield return null; float floor = Map.Height(at.x, at.z, at.y + 2f); if (float.IsNaN(floor)) { log.AppendLine($"  no floor at {at}"); continue; } hero.Teleport(new Vector3(at.x, floor + 0.03f, at.z)); yield return Wait(1f); float stands = Pos.y, lowest = 99f; int drops = 0; Vector3 home = Pos;
+            for (int i = 0; i < 150; i++) { flow.Enter(flow.PlaceNumber(i % 2 == 0 ? from + 1 : from)); for (int k = 0; k < 9; k++) { yield return null; lowest = Mathf.Min(lowest, Pos.y); if (Pos.y < stands - 0.02f) { drops++; hero.Teleport(home); break; } } }
+            log.AppendLine($"  gate {from}-{from + 1}: 150 changes, the hero stands at {stands:0.00}, lowest {lowest:0.00}, dropped {drops} times"); if (drops > 0) failed = true;
+        }
+    }
+
+    static IEnumerator Whole(int first = 1)
+    {
+        yield return AllPlaces(first); log.AppendLine($"  frames in which the floor was missing at a gate: {hero.SavedFrames}");
+    }
+
+    static IEnumerator AllPlaces(int first)
+    {
+        for (int n = first; n <= 5 && !failed; n++) { log.AppendLine($"PLACE {n}, clock {clock:0.0}"); yield return WithLight(true, n, n > first); }
     }
 
     // Pictures of the drive out, one every second, and one of the result.

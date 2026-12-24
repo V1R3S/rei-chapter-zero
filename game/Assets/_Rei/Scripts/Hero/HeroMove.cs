@@ -49,6 +49,7 @@ namespace Rei
         float flattest;          // the flattest surface touched in the last move, as in SteepWall
         Vector3 wall;            // points away from the last wall that was touched
         WarmAir warmAir;
+        float carriedUntil = -1f; // seconds of the game
 
         void Awake()
         {
@@ -76,16 +77,18 @@ namespace Rei
             sinceGround = IsGrounded ? 0f : sinceGround + time;
 
             Jump(wish);
-            IsGliding = canGlide && jump.IsPressed() && !IsGrounded && (IsGliding || speedUp <= 0f);
+            IsGliding = canGlide && HoldsJump() && !IsGrounded && (IsGliding || speedUp <= 0f);
             if (IsGliding) IsThrown = false;
 
             Vector3 along = AlongTheGround(wish, time);
-            float up = UpAndDown(time);
+            float up = UpAndDown(time), height = transform.position.y;
+            bool stood = IsGrounded;
             CollisionFlags hit = Go(along + Vector3.up * up);
             // Beside a wall that leans a little the controller believes it stands. Then fall on, a finger away from the wall.
             if (body.isGrounded && !OnFloor) hit |= Go(wall * AwayFromWall + Vector3.up * up);
             if ((hit & CollisionFlags.Above) != 0 && speedUp > 0f) speedUp = 0f;
             IsGrounded = body.isGrounded && OnFloor && speedUp <= 0f;
+            if (stood && !IsGrounded && speedUp <= 0f && Time.time < carriedUntil) StayUp(height);
             if (IsGrounded)
             {
                 speedUp = 0f;
@@ -93,6 +96,33 @@ namespace Rei
                 if (IsThrown) getUp = settings.getUpTime;
                 IsThrown = false;
             }
+        }
+
+        /// <summary>
+        /// For the moment when a gate switches thousands of things off and on. The physics can lose the floor for a few
+        /// frames then, and once the hero is in the floor it falls through the world. A test run has shown it.
+        /// </summary>
+        public void HoldUp(float seconds) => carriedUntil = Time.time + seconds;
+
+        void StayUp(float height)
+        {
+            Vector3 at = transform.position;
+            body.enabled = false; // or the controller puts the hero back
+            transform.position = new Vector3(at.x, height, at.z);
+            body.enabled = true;
+            IsGrounded = true;
+            SavedFrames++;
+        }
+
+        /// <summary>For tests: how often the floor was missing.</summary>
+        public int SavedFrames { get; private set; }
+
+        // Also when the key was already down while the picture was closed: only a new press jumps, but holding is enough to glide.
+        bool HoldsJump()
+        {
+            if (jump.IsPressed()) return true;
+            foreach (InputControl key in jump.controls) if (key.IsPressed()) return true;
+            return false;
         }
 
         bool OnFloor => flattest > SteepWall;

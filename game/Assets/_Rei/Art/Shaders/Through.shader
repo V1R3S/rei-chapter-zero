@@ -1,19 +1,28 @@
-// The hero behind grass. A second skin that is only drawn where something stands in front of it, and only while grass does:
-// you always know where you are, and you still see that you are hidden.
+// The hero behind grass or below an edge. Three materials draw it in three steps, only where something stands in front of it:
+// 1 marks these pixels, 2 empties their depth (then Paint_Toy draws the hero as always), 3 lays a little of the grass over it.
+// So you always know where you are, and you still see that you are hidden. The numbers of each step are set in Actors.cs.
 Shader "Rei/Through"
 {
     Properties
     {
-        _Strength("How much of the hero you see", Range(0, 1)) = 0.6
+        _Tint("What lies over the hero", Color) = (0.26, 0.43, 0.61, 0.4)
+        [Enum(UnityEngine.Rendering.CompareFunction)] _Depth("Depth test", Float) = 5
+        [Enum(Off, 0, On, 1)] _Write("Writes depth", Float) = 0
+        _Channels("Channels it writes", Float) = 0
+        [Enum(UnityEngine.Rendering.CompareFunction)] _Mark("Test of the mark", Float) = 8
+        [Enum(UnityEngine.Rendering.StencilOp)] _Then("What happens to the mark", Float) = 2
+        _Far("Pushed to the end of the world", Range(0, 1)) = 0
     }
     SubShader
     {
-        // After the world and before the hero itself (Paint_Toy comes at Geometry+20).
+        // After the world. Paint_Toy, the hero itself, comes at Geometry+20.
         Tags { "RenderType" = "Opaque" "RenderPipeline" = "UniversalPipeline" "Queue" = "Geometry+10" }
         Blend SrcAlpha OneMinusSrcAlpha
-        ZTest Greater
-        ZWrite Off
-        Stencil { Ref 8 ReadMask 8 WriteMask 8 Comp NotEqual Pass Replace }
+        ZTest [_Depth]
+        ZWrite [_Write]
+        ColorMask [_Channels]
+        Offset -1, -1
+        Stencil { Ref 8 ReadMask 8 WriteMask 8 Comp [_Mark] Pass [_Then] }
 
         Pass
         {
@@ -22,28 +31,31 @@ Shader "Rei/Through"
             #pragma vertex vert
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
-                float _Strength;
+                half4 _Tint;
+                float _Depth, _Write, _Channels, _Mark, _Then, _Far;
             CBUFFER_END
             float _ReiInGrass; // 0 to 1, from HeroLook
+            float4 _ReiHero;
+            #include "SeeThrough.hlsl"
 
-            struct Varyings { float4 positionCS : SV_POSITION; half4 color : COLOR; };
-
-            Varyings vert(float4 positionOS : POSITION, float3 normalOS : NORMAL, half4 color : COLOR)
+            float4 vert(float4 positionOS : POSITION) : SV_POSITION
             {
-                Varyings output;
-                output.positionCS = TransformObjectToHClip(positionOS.xyz);
-                float up = TransformObjectToWorldNormal(normalOS).y;
-                output.color = half4(FastSRGBToLinear(color.rgb) * (0.62 + 0.2 * up), _Strength * _ReiInGrass);
-                return output;
+                float4 positionCS = TransformObjectToHClip(positionOS.xyz);
+                #if UNITY_REVERSED_Z
+                    if (_Far > 0.5) positionCS.z = 0.0;
+                #else
+                    if (_Far > 0.5) positionCS.z = positionCS.w * 0.99999;
+                #endif
+                return positionCS;
             }
 
-            half4 frag(Varyings input) : SV_Target
+            half4 frag(float4 positionCS : SV_POSITION) : SV_Target
             {
-                clip(input.color.a - 0.01);
-                return input.color;
+                clip(_ReiInGrass - 0.01);
+                if (_Mark > 7.5) Fade(positionCS, 1.0 - _ReiInGrass);
+                return _Tint;
             }
             ENDHLSL
         }

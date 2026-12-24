@@ -56,10 +56,11 @@ namespace Rei
         void OnDisable() => hero.Teleported -= CutBack;
 
         /// <summary>Comes from here, along these points, as soon as the hero is far enough away.</summary>
-        public void Begin(Transform[] lead, float pace)
+        public void Begin(Transform[] lead, float pace, float room)
         {
             isStatue = false;
             Mind.Pace = pace;
+            Mind.Room = room;
             look.localScale = Vector3.one * (1f + Taller * (RunState.AllLights - (run ? run.Lights : RunState.AllLights)));
             Trail.Begin(Array.ConvertAll(lead, point => point.position));
             Trail.Add(hero.transform.position);

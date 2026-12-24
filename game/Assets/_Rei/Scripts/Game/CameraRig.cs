@@ -33,6 +33,7 @@ namespace Rei
         const float Margin = 0.12f;    // metres more room than it needs, or it stops right at the edge of what it wants to look over
         const float KeepIn = 15f;      // degrees the hero may be above or below the middle of the picture. Half a picture is 20
         const float Edge = 14f;        // degrees it would rather rise than have an edge in front of the feet
+        const float Buried = 50f, Slow = 3f; // degrees it would rather rise than lose the hero behind an edge. Only when it is slower than this, or the picture nods at every step
         const float DuckTime = 0.3f;   // seconds until it is under a roof, about
         const float Through = 24f;     // degrees it would rather rise than look through a house
         const float Loyal = 5f;        // degrees something else has to be better, or it changes its mind all the time
@@ -196,7 +197,7 @@ namespace Rei
         {
             float least = float.MaxValue;
             int best = 0;
-            bool through = false, stuck = false;
+            bool through = false, stuck = false, isSlow = new Vector2(hero.Velocity.x, hero.Velocity.z).sqrMagnitude < Slow * Slow;
             for (int i = 0; i <= LiftSteps && i * LiftStep - Loyal < least; i++)
             {
                 Vector3 offset = Quaternion.Euler(turn.y + i * LiftStep, turn.x, 0f) * straight;
@@ -208,6 +209,7 @@ namespace Rei
                     // Nothing between, but the ground fills the picture?
                     if (Physics.Raycast(eye + Vector3.up * 2f, Vector3.down, out RaycastHit below, 2f + OverGround, walls, QueryTriggerInteraction.Ignore) && !IsSmall(below.collider, isOutside)) cost += 50f;
                     if (isBehind) cost += Through;
+                    else if (isSlow && Physics.Linecast(eye, hero.transform.position + Vector3.up * Body, 1 << Ground, QueryTriggerInteraction.Ignore)) cost += Buried;
                     else if (Physics.Linecast(eye, hero.transform.position + Vector3.up * 0.35f, 1 << Ground, QueryTriggerInteraction.Ignore)) cost += Edge;
                 }
                 else cost += room > FarEnough ? 12f : 30f + 60f * (1f - room);

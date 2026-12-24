@@ -21,7 +21,7 @@ Every choice needs a "because". The reason helps more than the rule when a new s
 | Who | What it is | Because |
 |---|---|---|
 | The hero | A small cream rabbit made of cloth, with brown stitches and long ears. It glides on its ears | It is Khaled's drawing. A toy cannot fight, so hiding feels right |
-| The giant | A seated mountain of dark blue stone with heavy hands. Its head is a lamp | It is Khaled's drawing. It does not chase, it only looks |
+| The giant | A seated mountain of dark blue stone, built from cut boulders with worn, lighter edges and heavy hands. Its head is a lamp | It is Khaled's drawing. It does not chase, it only looks |
 | The one behind you | A big old rabbit that somebody lost: long, torn, one eye hangs on a thread. It never moves while you look, and stands in a new pose each time you look back | It looks like the hero. "Don't look away" is what it wishes for too |
 
 ## References
@@ -66,7 +66,7 @@ A small black-and-white picture must be enough to tell them apart.
 |---|---|---|---|---|
 | 1 Village | Pointed roofs, chimneys, a clock tower | Terraces, steps, a pale path | Houses left and right of an open street | Warm windows |
 | 2 High grass | One wide field, a mill, scarecrows | Soft hills under grass | Open, then hidden, then open | The moon on the tips of the grass |
-| 3 Gorge | Tall needles, nothing below | Islands of rock | Ledge, jump, ledge | Soft mist from below, round clouds with a lit top, thin golden ribbons in the warm air |
+| 3 Gorge | Tall needles, nothing below | Islands of rock. Where you can land, a green edge of grass hangs over it. The far cliffs are bluer | Ledge, jump, ledge | Soft mist from below, round clouds with a lit top, thin golden ribbons in the warm air |
 | 4 Cave | A low roof, pillars | Flat dark stone, a still lake | Narrow, wide, narrow | Mushrooms and crystals |
 | 5 Road | Rails, wagons, a tunnel mouth | One long straight line | Wagon, gap, wagon | The headlights of the bus |
 
@@ -75,6 +75,7 @@ A small black-and-white picture must be enough to tell them apart.
 These make a 3D game look machine-made. Add ours below.
 
 - Models from different styles or detail levels in one frame
+- A hero you cannot find. Behind grass or an edge it shines through, a little bluer
 - Hard shadows from the moon. In this game a dark patch means "here you are safe", so only the giant's light throws shadows
 - Large flat ground with nothing on it, or props spread out evenly
 - The same thing twice next to each other without a reason

@@ -44,7 +44,7 @@ Needs: wide and open, one big mill, and figures that could be something else.
 |---|---|---|
 | Landmark | Mill with sails that turn, Mill_Shed, Mill_Inside with wheels | 1 |
 | Cover | Islands of grass from Grass_a, Grass_b and Grass_c, Hay_Ball, Broken_Cart, Broken_Wall |  |
-| Stories | Six scarecrows, each different, Swing_Tree, Pond with a small jetty, beehives | 2 |
+| Stories | Six scarecrows, each different, Swing_Tree, Pond with a small jetty, beehives, Broken_Fence and Warning_Board where the ground has slipped | 2 |
 | Prize | Feather in `hero.py` | 2 |
 
 ## 3. The gorge
@@ -55,7 +55,7 @@ Needs: height, wind and long glides from rock to rock.
 |---|---|---|
 | Rocks to land on | Four rock towers, two needles, the stone hand |  |
 | Landmarks | Temple with a broken roof, Cave_Mouth like an open mouth | 1 |
-| Stories | Camp of somebody who waited, torn Rope_Bridge, Flour_Sacks, Wind_Flags |  |
+| Stories | Camp of somebody who waited, with a stretched bed sheet (Lean_To) that hides you, Stone_Finger, torn Rope_Bridge, Flour_Sacks, Wind_Flags |  |
 | Nature | Bent trees, waterfall, clouds and warm air (made in Unity) |  |
 
 ## 4. The cave

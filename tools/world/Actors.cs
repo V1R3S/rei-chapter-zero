@@ -13,14 +13,20 @@ public static partial class Map
     {
         // The hero never becomes see-through, and it is a little brighter than everything else: first the hero, then the light, then the prize.
         MakeMat("Paint_Toy", "#ffffff", 3, 1.2f, 0.05f, false, "#f8e9dd", 0.05f, 0f, false); var toy = Load<Material>("Art/Materials/Paint_Toy.mat"); toy.SetFloat("_Painted", 1f); toy.renderQueue = 2020; EditorUtility.SetDirty(toy); mats.Clear();
-        string throughPath = Root + "Art/Materials/Hero_Through.mat"; var through = AssetDatabase.LoadAssetAtPath<Material>(throughPath); if (!through) { through = new Material(Shader.Find("Rei/Through") ?? throw new Exception("Shader Rei/Through is missing")); AssetDatabase.CreateAsset(through, throughPath); }
+        // The three steps of Through.shader: mark what is covered, empty its depth, and after the hero itself (2020) lay some grass over it
+        Material Stage(string name, int queue, CompareFunction depth, int write, int channels, CompareFunction mark, StencilOp then, float far)
+        {
+            string file = Root + "Art/Materials/" + name + ".mat"; var m = AssetDatabase.LoadAssetAtPath<Material>(file); if (!m) { m = new Material(Shader.Find("Rei/Through") ?? throw new Exception("Shader Rei/Through is missing")); AssetDatabase.CreateAsset(m, file); }
+            m.SetFloat("_Depth", (float)depth); m.SetFloat("_Write", write); m.SetFloat("_Channels", channels); m.SetFloat("_Mark", (float)mark); m.SetFloat("_Then", (float)then); m.SetFloat("_Far", far); m.renderQueue = queue; var tint = Hex("#436d9b"); tint.a = 0.42f; m.SetColor("_Tint", tint); EditorUtility.SetDirty(m); return m;
+        }
+        var covered = Stage("Hero_Through", 2010, CompareFunction.Greater, 0, 0, CompareFunction.Always, StencilOp.Replace, 0f); var emptied = Stage("Hero_Through_2", 2011, CompareFunction.Always, 1, 0, CompareFunction.Equal, StencilOp.Keep, 1f); var veiled = Stage("Hero_Through_3", 2030, CompareFunction.LessEqual, 0, 15, CompareFunction.Equal, StencilOp.Zero, 0f);
         var hero = UnityEngine.Object.FindAnyObjectByType<HeroMove>(FindObjectsInactive.Include); var look = hero.GetComponentInChildren<HeroLook>(true).transform; foreach (Transform old in look.Cast<Transform>().ToArray()) UnityEngine.Object.DestroyImmediate(old.gameObject);
         foreach (var c in new Component[] { look.GetComponent<MeshRenderer>(), look.GetComponent<MeshFilter>() }) if (c) UnityEngine.Object.DestroyImmediate(c);
         look.localPosition = Vector3.zero; look.localScale = Vector3.one; look.localRotation = Quaternion.identity;
         var middle = new Vector3(0f, 0.42f, 0f); var pose = T("Pose", look, middle); var p = Doll("Hero", pose, middle);
         Set(look.GetComponent<HeroLook>(), ("hero", hero), ("giantsLight", UnityEngine.Object.FindAnyObjectByType<LightBrain>(FindObjectsInactive.Include)), ("follower", UnityEngine.Object.FindAnyObjectByType<Follower>(FindObjectsInactive.Include)), ("flow", UnityEngine.Object.FindAnyObjectByType<GameFlow>(FindObjectsInactive.Include)),
             ("pose", pose), ("body", p["Body"]), ("head", p["Head"]), ("leftEar", p["Ear left"]), ("rightEar", p["Ear right"]), ("leftArm", p["Arm left"]), ("rightArm", p["Arm right"]), ("leftLeg", p["Leg left"]), ("rightLeg", p["Leg right"]));
-        foreach (var part in p.Values) part.GetComponent<MeshRenderer>().sharedMaterials = new[] { toy, through };
+        foreach (var part in p.Values) part.GetComponent<MeshRenderer>().sharedMaterials = new[] { toy, covered, emptied, veiled };
         // The ears belong to the head. The rest hangs on the body.
         p["Ear left"].SetParent(p["Head"], true); p["Ear right"].SetParent(p["Head"], true); 
 

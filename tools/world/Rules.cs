@@ -42,7 +42,7 @@ public static partial class Map
         if (world.Find("Place_3_Gorge")) all.Insert(1, MakePlace(world, "Place_3_Gorge", 3, GorgeStart, LooksOf(world, "Place_3_Gorge"), GorgeLamp, null, true));
         if (world.Find("Place_2_Grass"))
         {
-            var p = MakePlace(world, "Place_2_Grass", 2, GrassStart, LooksOf(world, "Place_2_Grass"), GrassLamp, new[] { new Vector3(-12f, 47.5f, 104f), new Vector3(-12f, 46f, 111f), GrassStart }, false); p.followerPace = 0.75f; all.Insert(1, p);
+            var p = MakePlace(world, "Place_2_Grass", 2, GrassStart, LooksOf(world, "Place_2_Grass"), GrassLamp, new[] { new Vector3(-12f, 47.5f, 104f), new Vector3(-12f, 46f, 111f), GrassStart }, false); p.followerPace = 0.88f; all.Insert(1, p);
         }
         all[0].also = world.Find("Village lights").gameObject;
         foreach (var p in all) { var s = world.Find("Far/Stand-in " + p.number); p.standIn = s ? s.gameObject : null; EditorUtility.SetDirty(p); }
@@ -73,8 +73,8 @@ public static partial class Map
     {
         var old = gorge.Find("Feather"); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject); var f = T("Feather", gorge, new Vector3(-15f, 35f, 199.6f)); f.gameObject.layer = ZoneLayer; var zone = f.gameObject.AddComponent<BoxCollider>(); zone.isTrigger = true; zone.size = new Vector3(5.4f, 4f, 1.6f); var look = T("Look", f);
         Loose(Put("Feather", look, Vector3.zero)); Shine(look, Vector3.zero, "#ffb02e", 1.3f, 7f);
-        var burst = Particles("Burst", f, Vector3.zero, "Air_Spark", false, 60, 0f, new Vector2(0.6f, 1.2f), new Vector2(0.10f, 0.26f), "#ffb02e", Curve(0f, 1f, 0.4f, 0.8f, 1f, 0f)); var bm = burst.main; bm.startSpeed = new ParticleSystem.MinMaxCurve(1.6f, 5.2f); bm.gravityModifier = 0.14f; var bs = burst.shape; bs.enabled = true; bs.shapeType = ParticleSystemShapeType.Sphere; bs.radius = 0.35f; var bd = burst.limitVelocityOverLifetime; bd.enabled = true; bd.dampen = 0.09f; bd.limit = 0.6f;
-        var flash = T("Flash", f).gameObject.AddComponent<Glow>(); flash.color = Hex("#ffb02e") * 1.5f; flash.reach = 10f;
+        var burst = Particles("Burst", f, Vector3.zero, "Air_Spark", false, 60, 0f, new Vector2(0.6f, 1.2f), new Vector2(0.05f, 0.13f), "#ffb02e", Curve(0f, 1f, 0.4f, 0.8f, 1f, 0f)); var bm = burst.main; bm.startSpeed = new ParticleSystem.MinMaxCurve(1.6f, 5.2f); bm.gravityModifier = 0.14f; var bs = burst.shape; bs.enabled = true; bs.shapeType = ParticleSystemShapeType.Sphere; bs.radius = 0.35f; var bd = burst.limitVelocityOverLifetime; bd.enabled = true; bd.dampen = 0.09f; bd.limit = 0.6f;
+        var flash = T("Flash", f).gameObject.AddComponent<Glow>(); flash.color = Hex("#ffb02e") * 0.8f; flash.reach = 10f;
         Set(f.gameObject.AddComponent<Feather>(), ("hero", hero), ("heroLook", hero.GetComponentInChildren<HeroLook>(true)), ("flow", flow), ("look", look), ("burst", burst), ("flash", flash));
     }
 
@@ -91,7 +91,7 @@ public static partial class Map
     {
         var root = world.Find(name) ?? throw new Exception("no " + name); var old = root.Find("Rules"); if (old) UnityEngine.Object.DestroyImmediate(old.gameObject);
         var rules = T("Rules", root); var p = Get<Place>(root.gameObject);
-        p.number = number; p.start = T("Start", rules, start); p.looks = looks; p.lamp = lamp == null ? null : T("Lamp of the giant", rules, lamp.Value); p.canGlide = glide; p.followerPace = 1f; p.hasFollower = way != null;
+        p.number = number; p.start = T("Start", rules, start); p.looks = looks; p.lamp = lamp == null ? null : T("Lamp of the giant", rules, lamp.Value); p.canGlide = glide; p.followerPace = 1f; p.followerRoom = number == 4 ? 9f : 15f; /* in the cave it is at home */ p.hasFollower = way != null;
         p.followerWay = (way ?? new Vector3[0]).Select((v, i) => T("The follower comes from here " + (i + 1), rules, v)).ToArray(); p.marks = (marks ?? new Vector3[0]).Select((v, i) => T("Mark " + (i + 1), rules, v)).ToArray(); EditorUtility.SetDirty(p); return p;
     }
 
@@ -208,6 +208,8 @@ public static partial class Map
         DressHero(); Set(follower, ("run", run));
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
 
+        // A wall that moves needs a body of its own. Without one the physics sorts all standing walls again in every frame, and can lose one.
+        foreach (var c in UnityEngine.Object.FindObjectsByType<Collider>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(c => !c.isTrigger && !c.attachedRigidbody && (c.GetComponentInParent<Turn>(true) || c.GetComponentInParent<Wagons>(true) || c.GetComponentInParent<Gate>(true)))) { var b = c.gameObject.AddComponent<Rigidbody>(); b.isKinematic = true; b.useGravity = false; }
         AssetDatabase.SaveAssets(); EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
         return $"rules are in: {village.GetComponent<LightPath>().parts.Length} parts, {windows.Length} hut windows";
     }

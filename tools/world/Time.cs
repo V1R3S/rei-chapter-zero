@@ -20,8 +20,8 @@ public static partial class Map
     public static List<(int hide, List<Moment> run)> Crossings(P[] way)
     {
         // The shadows of the turning sails and the clouds that drift are somewhere else a moment later. Nobody can count on them.
-        var turning = UnityEngine.Object.FindObjectsByType<Turn>().SelectMany(t => t.GetComponentsInChildren<Collider>()).Where(c => c.enabled).ToArray(); foreach (var c in turning) c.enabled = false; var clouds = UnityEngine.Object.FindObjectsByType<Hiding>().Where(h => h.name == "Drifting cloud" && !Application.isPlaying /* while you play, look where they are */).Select(h => h.gameObject).ToArray(); foreach (var c in clouds) c.SetActive(false); Physics.SyncTransforms();
-        try { return CrossingsNow(way); } finally { foreach (var c in turning) c.enabled = true; foreach (var c in clouds) c.SetActive(true); Physics.SyncTransforms(); }
+        var turning = UnityEngine.Object.FindObjectsByType<Turn>().SelectMany(t => t.GetComponentsInChildren<Collider>()).Where(c => c.enabled).ToArray(); var layers = turning.Select(c => c.gameObject.layer).ToArray(); foreach (var c in turning) c.gameObject.layer = 2; /* never switch them off and on: many times a second that makes the physics lose other things */ var clouds = UnityEngine.Object.FindObjectsByType<Hiding>().Where(h => h.name == "Drifting cloud" && !Application.isPlaying /* while you play, look where they are */).Select(h => h.gameObject).ToArray(); foreach (var c in clouds) c.SetActive(false); Physics.SyncTransforms();
+        try { return CrossingsNow(way); } finally { for (int i = 0; i < turning.Length; i++) turning[i].gameObject.layer = layers[i]; foreach (var c in clouds) c.SetActive(true); Physics.SyncTransforms(); }
     }
 
     static List<(int hide, List<Moment> run)> CrossingsNow(P[] way)
@@ -60,7 +60,7 @@ public static partial class Map
     public static string Fair(string which = "safe")
     {
         Physics.SyncTransforms(); var path = GameObject.Find("World").transform.Find(Here + "/Light").GetComponent<LightPath>(); var settings = Asset<LightSettings>("LightSettings"); var hiding = path.HidingPlaces();
-        if (which != "safe" && which != "road" && which != "gorge" && which != "grass") return NoStop(which, path, settings, hiding);
+        if (which != "safe" && which != "road" && which != "gorge" && which != "grass" && which != "air") return NoStop(which, path, settings, hiding);
         var sb = new StringBuilder($"{which} way, light {path.halfWidth} m to each side. All times in seconds.\nfrom-to  metres  crossing  in the open | wait for a clean run: middle, longest | for a possible run: middle, longest | caught if you just run\n"); var bad = new List<string>();
         string Name(int h) => h == 0 ? "start" : h == GateMouth ? "gate" : h.ToString(); var runs = Crossings(Named(which)); float sum = 0f;
         if (which == "road") runs.RemoveAt(runs.Count - 1); // there the light comes after you: only Play mode can test it

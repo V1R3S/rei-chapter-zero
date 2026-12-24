@@ -30,6 +30,8 @@ namespace Rei
         public float Help { get; set; } = 1f;
         /// <summary>Part of the full speed in this place.</summary>
         public float Pace { get; set; } = 1f;
+        /// <summary>Metres behind the hero where it starts, and where it stays while the hero runs.</summary>
+        public float Room { get; set; }
 
         /// <summary>The first meeting is safe: until the player has once looked at it from near, it stops a little behind you and waits.</summary>
         public bool IsNew { get; set; }
@@ -40,6 +42,7 @@ namespace Rei
         {
             this.settings = settings;
             this.trail = trail;
+            Room = settings.startBehind;
         }
 
         /// <summary>Behind the hero again, after a silence.</summary>
@@ -63,9 +66,9 @@ namespace Rei
             if (State == FollowerState.Hidden)
             {
                 quiet -= time;
-                Metre = Mathf.Max(0f, trail.Length - settings.startBehind);
+                Metre = Mathf.Max(0f, trail.Length - Room);
                 // It never appears in the picture, and it waits until you are far enough ahead.
-                if (quiet > 0f || seen || Behind < settings.startBehind - 0.5f) return;
+                if (quiet > 0f || seen || Behind < Room - 0.5f) return;
                 State = FollowerState.Walks;
                 sinceStep = 0f;
             }
@@ -85,6 +88,7 @@ namespace Rei
             }
 
             float way = settings.speed * Pace * Help * time;
+            if (Behind > Room) way = Mathf.Min(way * settings.hurry, Mathf.Max(way, Behind - Room));
             Metre = Mathf.Min(trail.Length, trail.ShortCut(Metre, ShortCut) + way);
             sinceStep += way;
             if (sinceStep >= settings.stepLength) { sinceStep -= settings.stepLength; Stepped = true; }

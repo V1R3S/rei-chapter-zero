@@ -13,16 +13,16 @@ public static partial class Map
     // Straight on, over the column of warm air, past the second tower
     public static readonly P[] GorgeFastWay =
     {
-        new P(-16.6f, 207f), new P(-14.8f, 207.4f), new P(-14.8f, 209.8f), new P(-15.4f, 224.8f, 0, 'g'), new P(-15.2f, 229.6f), new P(-13.2f, 264.4f, 0, 'g'), new P(-13.2f, 267f), new P(-15.9f, 267.2f), new P(-15.8f, 269.4f), new P(-13.4f, 289f, 0, 'g'), new P(-14f, 289.8f), new P(-19.6f, 307.4f, 0, 'g'), new P(-20f, 313f), new P(-20f, 320f)
+        new P(-16.6f, 207f), new P(-14.8f, 207.4f), new P(-14.8f, 209.8f), new P(-18.2f, 225.2f, 1, 'g'), new P(-15.4f, 224.9f), new P(-15.2f, 229.6f), new P(-13.4f, 265f, 3, 'g'), new P(-15.9f, 267f), new P(-15.8f, 269.4f), new P(-11.9f, 289.2f, 5, 'g'), new P(-14f, 289.8f), new P(-19.6f, 307.4f, 0, 'g'), new P(-20f, 313f), new P(-20f, 320f)
     };
 
     static readonly Looks[] GorgeLooks =
     {
         new Looks("Mill door and first tower", -60, 30, 200, 224, 16f, (4.4f, 234.6f, 1.2f), (-13.8f, 240.4f, 1.6f), (-16.7f, 232.1f, 0.4f), (-8.6f, 229.1f, 0.7f)),
-        new Looks("First to second tower", -60, 30, 224, 245.5f, 16f, (-18.0f, 232.5f, 0.4f), (-24.4f, 240.0f, 0.6f), (-30.0f, 250.0f, 0.8f), (-17.0f, 246.0f, 0.2f)),
-        new Looks("Second tower to the temple", -60, 30, 245.5f, 263.5f, 16f, (-22.4f, 257.3f, 0.2f), (-32.7f, 250.6f, 0.3f), (-16.4f, 270.4f, 0.3f), (-9.0f, 266.0f, 0.7f)),
-        new Looks("Temple to the hand", -60, 30, 263.5f, 277f, 16f, (-14.6f, 269.9f, 0.3f), (-17.9f, 279.6f, 0.2f), (-21.9f, 285.4f, 0.5f), (-10.0f, 278.0f, 0.4f)),
-        new Looks("Hand to the mouth", -60, 30, 277f, 330f, 16f, (-16.2f, 279.5f, 0.6f), (-11.5f, 295.2f, 0.7f), (-20.6f, 308.2f, 0.7f), (-9.4f, 297.4f, 0.3f)),
+        new Looks("First to second tower", -60, 30, 224, 245.5f, 16f, (-20.7f, 237.0f, 0.2f), (-27.6f, 247.1f, 0.2f), (-32.4f, 251.5f, 0.7f), (-19.6f, 248.4f, 0.4f)),
+        new Looks("Second tower to the temple", -60, 30, 245.5f, 263.5f, 16f, (-19.1f, 260.6f, 0.4f), (-31.5f, 249.5f, 0.2f), (-16.4f, 270.4f, 0.3f), (-5.2f, 269.1f, 0.4f)),
+        new Looks("Temple to the hand", -60, 30, 263.5f, 277f, 16f, (-17.7f, 275.1f, 0.5f), (-21.0f, 278.0f, 0.4f), (-21.2f, 283.5f, 0.2f), (-18.6f, 281.6f, 0.2f)),
+        new Looks("Hand to the mouth", -60, 30, 277f, 330f, 16f, (-13.0f, 280.7f, 0.5f), (-11.5f, 291.8f, 0.4f), (-20.4f, 311.4f, 0.2f), (-11.5f, 301.2f, 0.2f)),
     };
 
     public static string Gorge()
@@ -31,7 +31,7 @@ public static partial class Map
         Materials(); Colors(); mats.Clear(); meshes.Clear(); var world = GameObject.Find("World").transform; Group(world, "Place_3_Gorge");
         Mill(); Towers(); Temple(); StoneHand(); Air(); FallInto("Fall into the mist", -15f, 4f, 262f, 260f, 9f, 190f);
         var hides = T("Hiding places", lightGroup); Physics.SyncTransforms(); foreach (var p in GorgeWay.Where(p => p.hide > 0)) T("Hide " + p.hide, hides, new Vector3(p.x, Height(p.x, p.z, 40f), p.z));
-        MakeLooks(lightGroup, GorgeLooks, 4.4f, 1.6f);
+        MakeLooks(lightGroup, GorgeLooks, 4.4f, 1.5f);
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
         return $"gorge built: {blocks.GetComponentsInChildren<Collider>().Length} colliders, {place.GetComponentsInChildren<MeshRenderer>().Length} things";
     }
@@ -86,7 +86,7 @@ public static partial class Map
         // The waterfall on the left drops into the mist. The walls break off at different heights, no two tops are the same.
         var far = T("Rock walls", art); foreach (var (x, z, w, top, s) in new[] { (-62f, 236f, 34f, 48f, 1), (-66f, 268f, 36f, 44f, 2), (-60f, 298f, 34f, 41f, 3) }) Crag("Left wall of the gorge", far, x, z, w, 38f, -30f, top, 0.62f, 8110 + s, "Grey_Rock", NoCollider); foreach (var (x, z, w, top, s) in new[] { (38f, 226f, 34f, 34f, 1), (44f, 262f, 36f, 27f, 2) }) Crag("Right wall of the gorge", far, x, z, w, 36f, -30f, top, 0.6f, 8120 + s, "Grey_Rock", NoCollider);
         foreach (var (x, z, w, y0, top, s) in new[] { (-58f, 228f, 20f, 40f, 60f, 1), (-66f, 244f, 24f, 40f, 71f, 2), (-55f, 262f, 13f, 38f, 47f, 3), (-68f, 276f, 22f, 36f, 58f, 4), (-58f, 291f, 17f, 34f, 49f, 5), (-52f, 304f, 13f, 32f, 43f, 6), (36f, 222f, 18f, 28f, 45f, 7), (46f, 240f, 20f, 20f, 38f, 8), (42f, 268f, 18f, 20f, 36f, 9) }) Crag("Broken top", far, x, z, w * 1.5f, w * 1.35f, 0f, top, 0.24f, 8140 + s, "Grey_Rock", NoCollider);
-        Curtain("Waterfall", T("Waterfall", art), new Vector3(-46.4f, 40f, 262f), new Vector3(1f, 0f, 0f), 5f, 34f, 1.6f); Put("Waterfall_Lip", art, new Vector3(-46.4f, 40f, 262f)); Crag("Rock under the spring", far, -51.6f, 262f, 11f, 13f, -30f, 39f, 0.8f, 8160, "Grey_Rock", NoCollider);
+        Curtain("Waterfall", T("Waterfall", art), new Vector3(-46.4f, 40f, 262f), new Vector3(1f, 0f, 0f), 5f, 34f, 1.6f); Put("Waterfall_Lip", art, new Vector3(-46.4f, 40f, 262f)); Crag("Rock under the spring", far, -51.6f, 262f, 11f, 13f, -30f, 39f, 0.8f, 8160, "Grey_Rock", NoCollider); foreach (var (z, up, s) in new[] { (267.4f, 31f, 1), (256.6f, 28.4f, 2) }) Crag("Foot of the spring", far, -49.4f, z, 6.6f, 6.4f, -30f, up, 0.86f, 8160 + s, "Grey_Rock", NoCollider);
     }
 
     static void Temple()

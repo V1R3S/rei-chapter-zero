@@ -17,11 +17,11 @@ public static partial class Map
     static readonly Looks[] GrassLooks =
     {
         new Looks("Gate and first terrace", -60, 30, 100, 120.6f, 14f, (-20.5f, 130.1f, 1.3f), (-9.1f, 127.9f, 0.2f), (-4.2f, 129.0f, 0.7f), (-11.1f, 139.8f, 0.8f)),
-        new Looks("First to second terrace", -60, 30, 120.6f, 129.8f, 14f, (-23.2f, 126.4f, 0.6f), (-18.2f, 155.6f, 0.6f), (-32.3f, 126.0f, 0.3f), (-20.0f, 157.7f, 1.3f)),
-        new Looks("Second to third terrace", -60, 30, 129.8f, 143.8f, 14f, (-4.6f, 141.8f, 0.2f), (-19.7f, 145.5f, 0.9f), (-18.1f, 158.8f, 0.8f), (-22.8f, 151.6f, 0.3f)),
-        new Looks("Third terrace to the pond", -60, 30, 143.8f, 156.8f, 14f, (-10.5f, 134.9f, 0.2f), (-17.6f, 157.9f, 0.7f), (-10.0f, 156.0f, 0.4f), (-13.8f, 168.5f, 0.6f)),
-        new Looks("Pond to the hay", -60, 30, 156.8f, 170.2f, 14f, (-23.8f, 170.4f, 0.5f), (-8.1f, 172.5f, 0.6f), (-5.0f, 159.9f, 0.5f), (-7.3f, 174.7f, 0.2f)),
-        new Looks("Hay to the last terrace", -60, 30, 170.2f, 182.2f, 14f, (-18.8f, 174.7f, 0.4f), (3.2f, 174.2f, 0.6f), (-12.0f, 186.0f, 0.4f), (-20.9f, 163.9f, 0.2f)),
+        new Looks("First to second terrace", -60, 30, 120.6f, 129.8f, 14f, (-21.0f, 124.8f, 0.5f), (-18.2f, 155.6f, 0.6f), (-32.3f, 126.0f, 0.3f), (-20.0f, 157.7f, 1.3f)),
+        new Looks("Second to third terrace", -60, 30, 129.8f, 143.8f, 14f, (-4.6f, 141.8f, 0.2f), (-22.5f, 141.5f, 0.5f), (-22.5f, 156.1f, 0.7f), (-25.4f, 151.7f, 0.2f)),
+        new Looks("Third terrace to the pond", -60, 30, 143.8f, 156.8f, 14f, (-13.3f, 132.4f, 0.2f), (-20.5f, 159.5f, 0.9f), (-10.0f, 156.0f, 0.4f), (-13.3f, 164.7f, 0.8f)),
+        new Looks("Pond to the hay", -60, 30, 156.8f, 170.2f, 14f, (-23.8f, 170.4f, 0.5f), (-10.3f, 170.5f, 0.9f), (-3.8f, 160.9f, 0.6f), (-4.6f, 170.8f, 0.2f)),
+        new Looks("Hay to the last terrace", -60, 30, 170.2f, 182.2f, 14f, (-16.5f, 172.5f, 0.5f), (0.0f, 171.3f, 0.6f), (-12.0f, 186.0f, 0.4f), (-20.9f, 163.9f, 0.2f)),
         new Looks("Shadows of the mill", -60, 30, 182.2f, 206f, 14f, (-9.5f, 184.4f, 0.3f), (-16.3f, 190.7f, 0.5f), (-14.0f, 191.0f, 0.7f), (1.4f, 193.2f, 0.8f)),
     };
 
@@ -50,7 +50,7 @@ public static partial class Map
         for (int i = 0; i < 6; i++)
         {
             float y = 45.5f - i * 2f, z0 = Edges[i], z1 = Edges[i + 1], left = i == 5 ? -17.4f : -30f; B("Terrace " + (i + 1), g, left, 0f, y - 6f, y, z0, i == 5 ? 188.75f : z1, "Grey_Ground", Ground); if (i == 5) { B("Terrace 6, beside the ramp", g, -10f, 0f, y - 6f, y, 188.6f, z1, "Grey_Ground", Ground); Ramp("Ramp to the mill", g, left, -10f, 188.6f, y, z1, 33.5f, 4f, "Grey_Ground", Ground); }
-            if (i < 5) for (int k = 0; k < 3; k++) Put("Terrace_Wall_" + WallPieces[i][k], a, new Vector3(-30f + k * 10f, y, z1));
+            if (i < 5) for (int k = 0; k < 3; k++) NoHoles(Put("Terrace_Wall_" + WallPieces[i][k], a, new Vector3(-30f + k * 10f, y, z1)));
             else for (int k = 0; k < 3; k++) Put("Terrace_Wall_" + "acb"[k], a, new Vector3(-10f, y - k * 2.1f, z1 - k * 0.03f)); // the last one is as high as three: you see it from the gorge
         }
         Way("Way down the terraces", 1.7f, "Grey_Path", true, (-12.2f, 114.4f), (-13.6f, 117.4f), (-13.6f, 125.8f)); Way("Way over the second terrace", 1.6f, "Grey_Path", true, (-13.4f, 127f), (-13f, 133f), (-12.4f, 138.6f)); Way("Way over the third terrace", 1.5f, "Grey_Path", true, (-12f, 140f), (-9f, 146f), (-8.6f, 151.6f)); Way("Way along the pond", 1.5f, "Grey_Path", true, (-8.6f, 153f), (-7.4f, 159f), (-7.6f, 164.6f)); Way("Way over the fifth terrace", 1.5f, "Grey_Path", true, (-8f, 166f), (-8f, 172f), (-9f, 177.6f)); Path("Way to the mill", 2f, "Grey_Path", (-9f, 179f), (-10f, 184f), (-14.6f, 189f), (-15f, 194f));
@@ -139,7 +139,7 @@ public static partial class Map
     }
     static void Scarecrows()
     {
-        var a = T("Scarecrows", art); foreach (var (x, z, yaw, n) in new[] { (-16.2f, 129.6f, 172f, 1), (-3f, 136.6f, 200f, 2), (-24.4f, 144.6f, 160f, 3), (-19.6f, 137.4f, 185f, 4), (-8.4f, 149.8f, 194f, 5) }) Scarecrow("Scarecrow " + n, a, x, z, yaw, n);
+        var a = T("Scarecrows", art); foreach (var (x, z, yaw, n) in new[] { (-16.2f, 129.6f, 172f, 1), (-3f, 136.6f, 200f, 2), (-24.4f, 144.6f, 160f, 3), (-19.6f, 137.4f, 185f, 4), (-11.2f, 150.2f, 194f, 5) }) { Whole(Scarecrow("Scarecrow " + n, a, x, z, yaw, n)); Unseen("Pole of a scarecrow", blocks, new Vector3(x, Step(z) + 0.9f, z), new Vector3(0.3f, 1.8f, 0.3f), 2); }
         // This one is not there yet. It looks down the slope, the others look up.
         var six = T("One more scarecrow", zones, new Vector3(-11.6f, Step(136.4f), 136.4f)); var look = T("Look", six); Scarecrow("Scarecrow 6", look, 0f, 0f, 6f, 6).localPosition = Vector3.zero; Set(six.gameObject.AddComponent<OneMore>(), ("hero", UnityEngine.Object.FindAnyObjectByType<HeroMove>(FindObjectsInactive.Include)), ("look", look.gameObject));
     }
@@ -148,6 +148,9 @@ public static partial class Map
     static TScript Loose<TScript>(Transform part) where TScript : Component => Loose(part).gameObject.AddComponent<TScript>();
 
     // It goes away as one thing when it stands in front of the hero. See WholeFade.cs
+    // The hero shines through its edge, so it needs no hole in front of the hero.
+    static void NoHoles(Transform wall) { foreach (var r in wall.GetComponentsInChildren<MeshRenderer>()) r.sharedMaterial = Mat("Paint_Solid"); }
+
     static Transform Whole(Transform tree) { Loose(tree).gameObject.AddComponent<WholeFade>(); foreach (var r in tree.GetComponentsInChildren<MeshRenderer>()) r.sharedMaterial = Mat("Paint_Whole"); return tree; }
 
     // One tree in the middle, and a swing that moves although nobody sits on it
@@ -176,7 +179,10 @@ public static partial class Map
         Hide(Cyl("Empty stake", blocks, new Vector3(-2.3f, Step(120f) + 0.95f, 120.4f), 0.12f, 1.9f, 6, "Grey_Wood", Cover)); Put("Empty_Stake", art, new Vector3(-2.3f, Step(120f), 120.4f), 14f);
         foreach (var (x, z, yaw) in new[] { (-5.4f, 123.2f, 30f), (-5.9f, 125f, 70f), (-3.1f, 127.2f, 15f), (-2.7f, 130.4f, 200f), (-3.4f, 133.4f, 340f) }) { var straw = Put("Straw", art, new Vector3(x, Step(z), z), yaw); }
         // The left half of the last terrace has slid into the gorge
-        var r = T("Rock walls", art); foreach (var (x, z, w, top, s) in new[] { (-20.4f, 181f, 8f, 30.6f, 1), (-25f, 186f, 11f, 27f, 2), (-20f, 189f, 8f, 28.6f, 3), (-29f, 181.4f, 9f, 31f, 4) }) Crag("Slipped ground", r, x, z, w, w, -28f, top, 0.8f, 2240 + s, "Grey_Mountain", NoCollider); foreach (float z in new[] { 179.6f, 182.4f, 185.4f, 188.6f, 191.4f }) Box("Broken edge", art, new Vector3(-17.2f, 35.2f, z), new Vector3(1.1f, 0.8f, 1.9f), "Grey_Low", NoCollider, Quaternion.Euler(0f, z * 37f % 30f - 15f, -12f)); Put("Broken_Fence", art, new Vector3(-17.5f, 35.5f, 184.4f));
+        var r = T("Rock walls", art); foreach (var (x, z, w, top, s) in new[] { (-20.4f, 181f, 8f, 30.6f, 1), (-25f, 186f, 11f, 27f, 2), (-20f, 189f, 8f, 28.6f, 3), (-29f, 181.4f, 9f, 31f, 4) }) Crag("Slipped ground", r, x, z, w, w, -28f, top, 0.8f, 2240 + s, "Grey_Mountain", NoCollider); foreach (var (z, w, up, s) in new[] { (179.4f, 1.3f, 0.3f, 1), (182.6f, 1f, 0.16f, 2), (185.8f, 1.5f, 0.42f, 3), (189f, 1.1f, 0.2f, 4), (191.8f, 1.4f, 0.34f, 5) }) { float top = Mathf.Lerp(35.5f, 33.5f, Mathf.InverseLerp(188.6f, 194.2f, z)) + up; Crag("Broken edge", art, -17.5f, z, w, w * 1.5f, top - 5f, top, 0.66f, 2290 + s, "Grey_Rock", NoCollider); } foreach (var (x, z, w, d, top, s) in new[] { (-20.4f, 180.2f, 5.4f, 4.4f, 31.7f, 1), (-24.6f, 180.0f, 5f, 4f, 31.9f, 2), (-18.4f, 180.6f, 2.8f, 3.4f, 29.2f, 3) }) Crag("Rock under the terrace", art, x, z, w, d, -30f, top, 0.88f, 2300 + s, "Grey_Rock", NoCollider);
+        // Between the fence and the seat of the giant: ledges, and what is left of a house that stood too near
+        foreach (var (x, z, w, d, top, s) in new[] { (5.6f, 138.5f, 8f, 10f, 40.6f, 1), (6.4f, 152f, 9f, 9f, 43.4f, 2), (5.2f, 162.5f, 7.6f, 9f, 38.6f, 3), (6.6f, 176f, 9.4f, 11f, 40.2f, 4), (5f, 187f, 7f, 8f, 34.6f, 5) }) Crag("Ledge under the seat", art, x, z, w, d, -30f, top, 0.82f, 2320 + s, "Grey_Rock", NoCollider);
+        Whole(Put("Tall_Pine_b", art, new Vector3(6.6f, 43.3f, 152.6f), 40f, 0.72f)); Whole(Put("Tall_Pine_d", art, new Vector3(5.2f, 43.3f, 150.4f), 200f, 0.5f)); Whole(Put("Pine_c", art, new Vector3(5f, 40.5f, 139.4f), 80f, 1.1f)); Put("Broken_Wall", art, new Vector3(6.0f, 40.0f, 174.8f), 62f); Put("Dead_Tree", art, new Vector3(4.8f, 40.1f, 178.4f), 130f, 0.8f); Whole(Put("Tall_Pine_a", art, new Vector3(5f, 34.5f, 187.6f), 300f, 0.6f)); Put("Fern_b", art, new Vector3(4.2f, 38.5f, 161.4f), 20f, 1.4f); Put("Broken_Fence", art, new Vector3(-17.5f, 35.5f, 184.4f));
         // Whoever goes straight down here has nothing under the feet. The beekeeper has put up a fence, and a board with a warning.
         Fence(-29.6f, 177.3f, -22.6f, 177.3f, Step(177f), Step(177f)); Put("Broken_Fence", art, new Vector3(-20.4f, Step(177f), 177.4f), 90f); Put("Warning_Board", art, new Vector3(-22f, Step(176.6f), 176.7f), 176f);
     }

@@ -67,7 +67,24 @@ namespace Rei.Tests
         public void WhoRunsIsNeverCaught()
         {
             Assert.AreEqual(-1f, Run(60f, false, Vector3.forward * 6f, () => mind.Caught));
-            Assert.Greater(mind.Behind, settings.startBehind);
+            Assert.Greater(mind.Behind, settings.startBehind - 1f);
+        }
+
+        [Test]
+        public void ItNeverFallsBackSoFarThatYouForgetIt()
+        {
+            Run(60f, false, Vector3.forward * 6f);
+            Assert.Less(mind.Behind, settings.startBehind + 1f);
+            // So standing still is as dangerous after a long run as it was at the start.
+            Assert.AreEqual((settings.startBehind - settings.catchDistance) / settings.speed, Run(10f, false, Vector3.zero, () => mind.Caught), 0.3f);
+        }
+
+        [Test]
+        public void APlaceCanLetItComeCloser()
+        {
+            mind.Room = 9f;
+            float caught = Run(10f, false, Vector3.zero, () => mind.Caught);
+            Assert.AreEqual(settings.silence + (9f - settings.catchDistance) / settings.speed, caught, 0.15f);
         }
 
         [Test]

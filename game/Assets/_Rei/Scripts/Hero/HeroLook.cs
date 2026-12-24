@@ -24,6 +24,7 @@ namespace Rei
 
         static readonly int HeroId = Shader.PropertyToID("_ReiHero"), InGrassId = Shader.PropertyToID("_ReiInGrass");
         const float GrassTime = 0.12f, LooksThrough = 4f; // seconds; metres towards the camera in which grass can stand in front of the hero
+        const int Ground = 9; // the layer of what carries you
         const float Middle = 0.55f;     // metres above the feet: the point that must stay visible
         const float Lying = 84f;        // degrees from standing to the belly
         const float BellyDown = 0.24f;  // metres the middle of the body sinks when it lies
@@ -69,6 +70,15 @@ namespace Rei
             return false;
         }
 
+        // The ground itself stands between the camera and the hero, for example the step of a terrace.
+        static bool BelowAnEdge(Vector3 middle)
+        {
+            Camera eye = Camera.main;
+            if (!eye) return false;
+            Vector3 from = eye.transform.position, feet = middle + Vector3.down * (Middle - 0.2f);
+            return Physics.Linecast(from, middle, 1 << Ground, QueryTriggerInteraction.Ignore) || Physics.Linecast(from, feet, 1 << Ground, QueryTriggerInteraction.Ignore);
+        }
+
         void LateUpdate()
         {
             // World.shader makes things see-through that stand in front of this point.
@@ -76,7 +86,7 @@ namespace Rei
             Shader.SetGlobalVector(HeroId, new Vector4(middle.x, middle.y, middle.z, 1f));
             float time = Mathf.Min(Time.deltaTime, 0.05f);
             if (time <= 0f) return;
-            inGrass = Mathf.MoveTowards(inGrass, BehindGrass(middle) ? 1f : 0f, time / GrassTime);
+            inGrass = Mathf.MoveTowards(inGrass, BehindGrass(middle) || BelowAnEdge(middle) ? 1f : 0f, time / GrassTime);
             Shader.SetGlobalFloat(InGrassId, inGrass);
 
             Vector3 speed = hero.enabled ? hero.Velocity : Vector3.zero;

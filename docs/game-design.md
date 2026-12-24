@@ -45,7 +45,7 @@ Khaled's own words from 2026-12-22. Every gate is judged against them. If a chan
 - **Which house goes dark:** always the next one in a fixed order, so the lights on the mountain go out one after the other.
 - **Water, or a fall:** one second later you are back at your last safe place. No house is lost.
 - **Last safe place:** the last point on the ground where the light would not see you standing, for half a second, or the last gate. So high grass counts, also when you ran through it. In the cave it is the last hall you entered. A dark wall or house within 10 m that you ran past counts too, even when you did not stop there.
-- **After a catch** the light looks elsewhere for 1.5 s, at a point at least 22 m from where it caught you, and the follower starts again 15 m behind you.
+- **After a catch** the light looks elsewhere for 1.5 s, at a point at least 22 m from where it caught you, and the follower starts again behind you, 15 m, in the cave 9 m.
 - **The clock** starts with the first key press and ends when you are in the bus.
 - **Best result:** more lights first. With the same lights, the shorter time.
 - **The clock is hidden in your first game.** After one finished game it is shown small in the top right corner.
@@ -84,7 +84,8 @@ One map, always downhill. Every place has its own ground, its own things, and it
 
 - It walks along the trail that the hero leaves. So it needs no path finding and can never get stuck, and it is simple to build.
 - **Seen** means: the hero looks towards it, it is inside the picture, and nothing stands between it and the camera or between it and the eyes of the hero. Around a corner it walks. When you run away from it, it is often in the picture behind the hero, and it still walks: only looking back stops it.
-- **In the grass it is slower** (3.75 m/s), because there you meet it for the first time, together with the light. From the cave on it has its full speed.
+- **It never falls back further than 15 m,** in the cave 9 m. When it is further away it hurries, and nobody sees that. So standing still is just as dangerous after a long run as at the start, and in the cave you have only a second and a half.
+- **In the grass it is a little slower** (4.4 m/s), because there you meet it for the first time, together with the light. From the cave on it has its full speed.
 - It is slower than you. Whoever runs gets away, whoever hides or hesitates does not.
 - **The first time it does you no harm.** In the high grass it walks up to 4.5 m behind you and waits there for up to 8 seconds, and "Look behind you" appears. As soon as you have looked at it from near, it is dangerous. After those 8 seconds too.
 - **In the high grass you hear it rustle,** also when you stand still yourself.
@@ -110,7 +111,7 @@ Starting values. Tune them in the settings asset while playing, then correct the
 | Caught by the light | Village 1 s, high grass 0.9 s, gorge 0.8 s, road 0.6 s. In the dark the counter empties twice as fast | The first 40% of that time it is only suspicious: that is your warning. In the first part of the village everything takes 2.5 s, until the light has once passed near you while you stood still in the dark. Only the ground under you counts: where it is dark you are safe, also when your ears look over the wall |
 | Standing in the open | After 4 s the light comes to look at that spot, then it goes on with its round | Nobody waits for ever in the middle of a path |
 | It has lost you | It looks where it saw you last, where you ran, and at two hiding places beside it. 2.5 s, with the follower 1.5 s | You can stay in the dark or double back |
-| Follower | 5 m/s, in the grass 3.75 m/s. Starts 15 m behind you, catches at 1.2 m. You see it only in steps of 1.9 m, each with a new pose | You can stand still for about 3 s |
+| Follower | 5 m/s, in the grass 4.4 m/s. Starts 15 m behind you, in the cave 9 m, never falls back further, catches at 1.2 m. You see it only in steps of 1.9 m, each with a new pose | You can stand still for about 3 s, in the cave 1.5 s |
 | Grass | Hides you when you are slower than 0.5 m/s. Islands of 5 to 7 m, 1.4 to 1.8 m high | Taller than you, so you see that it can hide you |
 | Clouds | 10 m wide, 6 m high, drift 5 to 6 m to each side at 2 to 3 m/s. They hide you inside and behind them | The gorge is also fair without a single cloud (measured) |
 | Wagons | 3 m long, 2.2 m high, roll at 4 m/s | Slower than you run, so you have to wait beside them |

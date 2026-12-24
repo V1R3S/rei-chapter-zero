@@ -57,7 +57,8 @@ Checked in commit 65cd725.
 6. **Shaders.** `World.shader` for everything, `Sky.shader`, `Water.shader` for river, waterfall and pond, `Cloud.shader` for the clouds of the gorge, `Mist.shader` for the sea of mist, `Beam.shader` for the warm air, `Shadow.shader` for the dark spot under the hero, `Speck.shader` for dust, sparks and smoke.
 7. **The giant's beam** is not an object. `Haze.hlsl` computes for every pixel how much of the lit air lies between the camera and what you see there. So the beam never cuts through a wall with a hard edge. `LightBrain.ShowBeam()` tells it where the lamp is and where the beam ends (six feeler rays). A new shader that should lie behind the beam needs the line with `Haze(...)`.
 8. **See-through.** `World.shader` cuts a fine pattern of holes into what stands between the camera and the hero. `CameraRig` decides: over a house, through it (`mayLookThrough` in the row of that place), or closer. Under a roof (`Roof.cs`: market hall, tree house) nothing is cut: the camera ducks to 2.1 m and looks out from below. The code of the holes is `SeeThrough.hlsl`, `Water.shader` uses it too. A tree that stands alone fades as a whole (`WholeFade.cs`, `Map.Whole()`), because a crown without a trunk looks broken.
-9. **The hero in the grass.** `Through.shader` draws the hero a second time, only where grass stands in front of it (`HeroLook` tells it how much). So you always know where you are, and you still see that you are hidden.
+9. **The hero behind grass and edges.** `Through.shader` marks where grass or the ground covers the hero, empties the depth there, and after the hero lays a little blue over it (three materials, set up in `Actors.cs`; `HeroLook` tells it how much). So you always know where you are, and you still see that you are hidden.
+10. **Walls that move** (wagons, sails, doors) have a kinematic body, added at the end of `Map.Rules()`. Never switch colliders off and on many times a second, also not in a test: the physics lost the floor of the cave that way. `HeroMove.HoldUp` carries the hero for a second at every gate, `FallZone` brings back whoever falls more than 40 m, and `Player.Run("switches")` tests 600 changes.
 
 `Map.Look("name", "x,z,height; ...", "yaw,yaw", "Village")` takes pictures through the camera of the game without playing. The last word is `Village`, `Grass`, `Gorge`, `Cave` or `Road`. `Map.At(x, z)` says what is at a spot. `tools/sheet.py` puts many pictures on one page.
 
@@ -151,7 +152,7 @@ The light turns to the next part of a place only while the hero is hidden (`Ligh
 | Off | Is not there | The place says so |
 | Walks | 5 m/s along the trail, turned to the hero, steps you can hear. What you see moves only in hops of 1.9 m, each with a new pose, so nobody ever sees it walk (`Follower.Hop`) | It is seen → Stands. Nearer than 1.2 m → Caught |
 | Stands | Does not move at all, not even its head. Silence | It is not seen any more → Walks |
-| Caught | Goes back to 15 m behind the hero on the trail, 1.5 s of silence | After 1.5 s → Walks |
+| Caught | Goes back to `Place.followerRoom` behind the hero on the trail (15 m, in the cave 9 m), 1.5 s of silence | After 1.5 s → Walks |
 
 Seen means: the hero looks towards it (the camera is turned to its side of the hero), it is inside the camera’s view with 5% room at the edges, and a ray from the camera or from the eyes of the hero reaches its middle, its head or one of its sides. The second ray is there for the moment when a hay ball stands between you and the camera. `Place.followerPace` makes it slower in one place.
 
@@ -172,7 +173,7 @@ ScriptableObjects in `game/Assets/_Rei/Settings/`. No number lives inside a scri
 | Asset | Fields |
 |---|---|
 | `MoveSettings` | Exists. Run, jump, throw, glide, warm air. Its own tooltips explain every field |
-| `FollowerSettings` | speed 5, start distance 15, catch distance 1.2, silence after a catch 1.5, room at the edge of the view 5%, loudness of the steps by distance |
+| `FollowerSettings` | speed 5, start distance 15 (a place can say less), 1.7 times as fast while it is further away than that, catch distance 1.2, silence after a catch 1.5, room at the edge of the view 5%, loudness of the steps by distance |
 | `LightSettings` | Exists, and its tooltips explain every field: how long you have, how it follows, how it searches for you, what it does after a catch, how it looks |
 | `CameraSettings` | Exists. The rows of the camera table, following, gliding, the mouse, walls. One row for each part of the way, written by `Map.Views()` |
 | `FeelSettings` | every number from the animation and effect tables in steps 11, 12 and 17 |

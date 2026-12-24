@@ -8,6 +8,8 @@ namespace Rei
     {
         [SerializeField] HeroMove hero;
 
+        const float TooDeep = 40f; // metres. No place is this deep: whoever falls further has slipped through a hole in the world
+
         Collider zone;
         GameFlow flow;
         Vector3 lastSafe;
@@ -26,6 +28,7 @@ namespace Rei
             // The hero can touch the floor of the zone a moment before the trigger notices. That is not safe ground.
             Vector3 feet = hero.transform.position;
             if (hero.IsGrounded && !zone.bounds.Contains(feet) && SafePlace.IsSolid(feet, ground)) lastSafe = feet;
+            else if (feet.y < lastSafe.y - TooDeep) flow.Fell(lastSafe + Vector3.up * 0.1f);
         }
 
         void OnTriggerEnter(Collider other)

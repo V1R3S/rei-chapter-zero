@@ -153,6 +153,8 @@ namespace Rei
 
         // ------------------------------------------------------------ places
 
+        const float FloorComesBack = 1f; // seconds
+
         /// <summary>The number as the player counts, from 1.</summary>
         public Place PlaceNumber(int number) => Array.Find(places, place => place.number == number);
 
@@ -160,6 +162,7 @@ namespace Rei
         public void Enter(Place place)
         {
             Here = place;
+            hero.HoldUp(FloorComesBack);
             Show(place);
             if (place.lamp) giantsLight.MoveGiant(place.lamp);
             if (place.looks) giantsLight.Begin(place.looks);
@@ -168,7 +171,7 @@ namespace Rei
             giantsLight.HasFollower = place.hasFollower;
             giantsLight.IsNew = place.number == 1;
             follower.Mind.IsNew = place.number == 2; // the first time that somebody follows you
-            if (place.hasFollower) follower.Begin(place.followerWay, place.followerPace);
+            if (place.hasFollower) follower.Begin(place.followerWay, place.followerPace, place.followerRoom);
             else follower.SwitchOff();
             giantsLight.NeedsHelp = follower.NeedsHelp = false;
             safePlace.Begin(place);
