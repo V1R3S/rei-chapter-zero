@@ -29,10 +29,10 @@ public static partial class Map
     // The doors of stage 2 wait in the sand and come up out of it: a door lifted over its passage stuck out above every wall here.
     static void S2Gate(Place next, S2Parts s2, float z0, float z1, float half = 2.2f, float tall = 4.6f, string doorA = "Gate_Door_2a", string doorB = "Gate_Door_2b")
     {
-        var root = T("Gate", next.transform); float wide = half * 2f;
+        var root = T("Gate", next.transform); float wide = half * 2f, tallest = 0f;
         Transform Door(string name, string model, float z)
         {
-            float y = S2Floor(z) - 0.4f; var d = T(name, root, new Vector3(0f, y, z)); float high = Mathf.Max(S2Floor(z0), S2Floor(z1)) + tall - y;
+            float y = S2Floor(z) - 0.4f; var d = T(name, root, new Vector3(0f, y, z)); float high = Mathf.Max(S2Floor(z0), S2Floor(z1)) + tall - y; tallest = Mathf.Max(tallest, high);
             var solid = Box("Door", d, new Vector3(0f, high / 2f, 0f), new Vector3(wide, high, 0.35f), "Grey_Wood", Cover); solid.isStatic = false; Hide(solid);
             var body = solid.AddComponent<Rigidbody>(); body.isKinematic = true; body.useGravity = false;
             if (model != null) { Loose(Put(model, d, Vector3.zero)); Loose(Put(model, d, new Vector3(0f, 0f, 0.04f), 180f)); }   // boards on both sides: you also look back at it
@@ -42,7 +42,7 @@ public static partial class Map
         root.gameObject.layer = ZoneLayer; var zone = root.gameObject.AddComponent<BoxCollider>(); zone.isTrigger = true;
         zone.center = new Vector3(0f, (S2Floor(z0) + S2Floor(z1)) / 2f + tall / 2f, z1 - 2.6f); zone.size = new Vector3(wide, tall + 3f, 1.6f);
         var gate = root.gameObject.AddComponent<Gate>();
-        Set(gate, ("run", UnityEngine.Object.FindAnyObjectByType<RunState>()), ("flow", s2.flow), ("hero", s2.hero), ("next", next), ("entry", entry), ("exit", exit), ("lift", -(tall + 1.6f)));
+        Set(gate, ("run", UnityEngine.Object.FindAnyObjectByType<RunState>()), ("flow", s2.flow), ("hero", s2.hero), ("next", next), ("entry", entry), ("exit", exit), ("lift", -(tallest + 0.8f)));   /* all of the taller door: where a passage goes steeply down, the door at its lower end is as tall as the drop */
     }
 
     // A place of shade: the thing, the unseen wall that makes its dark, a mark behind it for the pilot, and (under an awning) soft sand.
