@@ -31,13 +31,15 @@ public static partial class Map
 
     // A lantern somebody left burning: the small model of the ship's lantern on its hook (at), and its honey light on what is near.
     // Warm is the softer sister of the gold: it says somebody was here, or the way goes on. Between two of them it stays dark.
-    static void S2Lantern(Vector3 at, float strength = 1.3f, float reach = 6.5f, float size = 0.46f, string color = "#ffb445")
+    static void S2Lantern(Vector3 at, float strength = 1.3f, float reach = 6.5f, float size = 0.46f, string color = "#ffb445", bool onStone = false)
     {
         var lamp = Put("Desert_Ship_Lantern", art, at, Quaternion.Euler(0f, at.x * 37f + at.z * 11f, 0f), Vector3.one * size); lamp.name = "Desert_Lantern, left burning";
-        var glow = T("Glow", lamp, Vector3.zero).gameObject.AddComponent<Glow>(); glow.transform.localPosition = Vector3.down; glow.color = Hex(color) * strength; glow.reach = reach;
+        var glow = T("Glow", lamp, Vector3.zero).gameObject.AddComponent<Glow>(); glow.transform.localPosition = Vector3.down; glow.color = Hex(color) * (strength * (onStone ? 0.85f : 0.45f)); glow.reach = onStone ? reach * 0.8f : 2.8f;   /* under an arch it may light the stones around it: that is the warm gate you walk towards */   // on the cloth and the post beside it, no farther: a stall lit all over was a shop window
+        // Its light lies on the sand as a pool you can point at, two or three rabbits wide. Between two pools it is dark.
+        var pool = T("Pool of lantern light", art, new Vector3(at.x, S2Y(at.x, at.z) + 0.45f, at.z - 0.3f)).gameObject.AddComponent<Glow>(); pool.color = Hex(color) * (strength * 1.3f); pool.reach = reach * 0.62f;
         // It hangs on its hook and the wind moves it, and its light with it. Every third one has not much oil left: it stutters.
         int nr = Mathf.Abs(Mathf.RoundToInt(at.x * 7f + at.z * 3f)); var sway = lamp.gameObject.AddComponent<Sway>(); Give(sway, ("angle", new Vector3(4f + nr % 3, 0f, 3f + nr % 4))); Set(sway, ("time", 2.9f + (nr % 5) * 0.35f));
-        if (nr % 3 == 0) Set(lamp.gameObject.AddComponent<Flicker>(), ("glow", glow), ("glass", lamp.GetComponentInChildren<Renderer>()), ("burns", 5.5f), ("stutters", 0.5f));
+        if (nr % 3 == 0) Set(lamp.gameObject.AddComponent<Flicker>(), ("glow", pool), ("glass", lamp.GetComponentInChildren<Renderer>()), ("burns", 5.5f), ("stutters", 0.5f));
     }
 
     // Two eyes in a dark place (EyesInTheDark.cs). Pale and warm: never the green of the giant, never its red.
@@ -105,12 +107,14 @@ public static partial class Map
         // Bone is the "something white in the sea": a little light of its own, or the ribs are dark slate against the sky.
         string bonePath = Root + "Art/Materials/Paint_Bone.mat"; AssetDatabase.DeleteAsset(bonePath); var bone = new Material(dry) { name = "Paint_Bone" }; bone.SetFloat("_Lift", 0.15f); AssetDatabase.CreateAsset(bone, bonePath);
         // Heaps of sand and far dunes were smooth bright orange lumps on the darker land: they get the color of the land.
-        string heapPath = Root + "Art/Materials/Paint_Heap.mat"; AssetDatabase.DeleteAsset(heapPath); var heap = new Material(dry) { name = "Paint_Heap" }; heap.SetColor("_BaseColor", new Color(0.66f, 0.56f, 0.42f, 1f)); heap.SetFloat("_Lift", 0.2f);   /* a little light of their own: with the sun ahead their near side was black, and behind you they burned orange */ AssetDatabase.CreateAsset(heap, heapPath);
+        string heapPath = Root + "Art/Materials/Paint_Heap.mat"; AssetDatabase.DeleteAsset(heapPath); var heap = new Material(dry) { name = "Paint_Heap" }; heap.SetColor("_BaseColor", new Color(0.46f, 0.37f, 0.28f, 1f)); heap.SetFloat("_Lift", 0.03f);   /* third try: with a light of their own they were orange paper cut-outs on the darker ground. Dark sand, lit like the land */
+        string chalkPath = Root + "Art/Materials/Paint_Chalk.mat"; AssetDatabase.DeleteAsset(chalkPath); var chalk = new Material(dry) { name = "Paint_Chalk" }; chalk.SetColor("_BaseColor", new Color(0.7f, 0.68f, 0.72f, 1f)); AssetDatabase.CreateAsset(chalk, chalkPath);   // the gate of the sundial: chalky stone, or it burns gold when you look back
+        string dustyPath = Root + "Art/Materials/Paint_Bus_Stage2.mat"; AssetDatabase.DeleteAsset(dustyPath); var dusty = new Material(Mat(Paint)) { name = "Paint_Bus_Stage2" }; dusty.SetFloat("_Wet", 0f); dusty.SetFloat("_Moss", 0f); dusty.SetColor("_BaseColor", new Color(0.78f, 0.7f, 0.6f, 1f)); AssetDatabase.CreateAsset(dusty, dustyPath);   // the bus is dry and dusty here   /* a little light of their own: with the sun ahead their near side was black, and behind you they burned orange */ AssetDatabase.CreateAsset(heap, heapPath);
         foreach (var r in world.GetComponentsInChildren<MeshRenderer>(true))
         {
             if (r.sharedMaterial != Mat(Paint) || !r.gameObject.activeInHierarchy) continue; string of = r.transform.parent ? r.transform.parent.name : "";
-            if (of.Contains("Lantern") || of == "Bus") continue;
-            r.sharedMaterial = of.StartsWith("Desert_Rib") || of.StartsWith("Desert_Spine") || of.StartsWith("Desert_Skull") || of.StartsWith("Desert_Button") ? bone : of.StartsWith("Desert_Drift") || of.StartsWith("Desert_Dune") ? heap : dry;
+            if (of.Contains("Lantern")) continue; if (of == "Bus") { r.sharedMaterial = dusty; continue; }
+            r.sharedMaterial = of.StartsWith("Desert_Rib") || of.StartsWith("Desert_Spine") || of.StartsWith("Desert_Skull") || of.StartsWith("Desert_Button") ? bone : of.StartsWith("Desert_Drift") || of.StartsWith("Desert_Dune") ? heap : of.StartsWith("Desert_Sundial") ? chalk : dry;
         }
         // how big the giant is in each place: its feet stand on the land under its lamp
         var giant = GameObject.Find("_Light").transform.Find("Giant"); var lampOfGiant = (Transform)new SerializedObject(brain).FindProperty("lamp").objectReferenceValue;

@@ -283,7 +283,7 @@ public static partial class Map
     {
         var points = new[] { new List<Vector3>(), new List<Vector3>() }; var colors = new[] { new List<Color32>(), new List<Color32>() }; var uvs = new[] { new List<Vector2>(), new List<Vector2>() }; var tris = new[] { new List<int>(), new List<int>() };
         string[] skip = { "Eyes", "Lantern", "Gold beam", "Dune", "Drift", "Soft sand", "Shaft", ", floor", ", ceiling", "Paving", "The old road", "Stairs into", "Clock_Face", "Ruin_Floor", "Seam", "Glow", "light" };
-        const int sides = 20; float[] ring = { 0.55f, 0.82f, 1f }, dark = { 0.5f, 0.6f, 1f }; int count = 0;
+        const int sides = 20; float[] ring = { 0.55f, 0.82f, 1f }, dark = { 0.56f, 0.66f, 1f }; int count = 0;
         foreach (var p in places) foreach (Transform thing in p.transform.Find("Art"))
         {
             if (!thing.gameObject.activeInHierarchy || skip.Any(thing.name.Contains) || thing.GetComponent<ParticleSystem>()) continue;
@@ -292,7 +292,7 @@ public static partial class Map
             float x = box.center.x, z = box.center.z, ground = S2Y(x, z);
             if (z > 318f && z < 392f) continue;   // in the hall they stand on a carpet
             if (box.min.y > ground + 0.5f || box.max.y < ground + 0.35f || box.extents.x > 14f || box.extents.z > 14f) continue;   // it hangs, it lies flat, or it is a piece of the land
-            S2ToneOfLand(x, z, out bool onClay); int m = onClay ? 1 : 0; float rx = box.extents.x + 0.5f, rz = box.extents.z + 0.5f, lift = 0.03f + (count++ % 11) * 0.003f; int k = points[m].Count;
+            S2ToneOfLand(x, z, out bool onClay); if (box.extents.x > 4.5f || box.extents.z > 4.5f) continue;   /* a house or the ship: sand lies piled against it already */ int m = onClay ? 1 : 0; float rx = Mathf.Min(box.extents.x, 1.5f) + 0.45f, rz = Mathf.Min(box.extents.z, 1.5f) + 0.45f,   /* never wider than a cart: under the crown of a palm it was a round stain */ lift = 0.03f + (count++ % 11) * 0.003f; int k = points[m].Count;
             void Add(float px, float pz, float shade)
             {
                 var tone = S2ToneOfLand(px, pz, out _) * shade; points[m].Add(new Vector3(px, S2Y(px, pz) + lift, pz)); uvs[m].Add(new Vector2(px / 6.5f, pz / 6.5f));

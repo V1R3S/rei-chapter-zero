@@ -20,9 +20,8 @@ public static partial class Map
         float roof = Mathf.Max(S2Floor(z0), S2Floor(z1)) + tall; Hides(name + ", roof", new Vector3(0f, (roof + top) / 2f, mid), new Vector3(half * 2f, top - roof, deep));
         Box(name + ", ceiling", art, new Vector3(0f, roof + 0.2f, mid), new Vector3(half * 2f + 0.6f, 0.4f, deep), "Works_Stone", NoCollider);   // a ceiling you see: through the unseen roof you looked at the sky
         S2Slabs(name + ", floor", art, z0 - 1.5f, z1 + 1.5f, half * 2f - 0.3f, 0.04f, null, (int)z0);
-        S2Lantern(new Vector3(half - 0.5f, roof - 0.02f, z0 + 1.3f), 1.5f, 8f, 0.48f);   // the way goes on: a lantern under the arch, and its light on the stones
-        // one slit of light on the door in front of you: it picks out what is carved there
-        S2Shaft(new Vector3(0.9f, roof - 0.1f, z1 - 3.6f), new Vector3(0f, S2Floor(z1 - 1f) + 1.9f, z1 - 0.95f), 0.5f, 0.3f);
+        S2Lantern(new Vector3(half - 0.5f, roof - 0.02f, z0 + 1.3f), 1.5f, 8f, 0.48f, "#ffb445", true);   // the way goes on: a lantern under the arch, and its light on the stones
+        // (the slit of light on the door is gone: from outside it hung in the arch like a pale comet. The lantern does its work)
     }
 
     // The two doors of a passage and the rule that changes the place: the door behind you falls shut, it gets dark, the next place begins,

@@ -45,12 +45,12 @@ Shader "Rei/Shaft"
             {
                 half across = 1.0 - abs(input.uv.x * 2.0 - 1.0);
                 half side = across * across * (3.0 - 2.0 * across);
-                half down = lerp(1.0, 0.5, input.uv.y) * smoothstep(0.0, 0.06, input.uv.y) * smoothstep(1.0, 0.94, input.uv.y);   // it reaches the floor: it used to fade to nothing half way down
+                half down = lerp(1.0, 0.5, input.uv.y) * smoothstep(0.0, 0.06, input.uv.y) * smoothstep(1.0, 0.78, input.uv.y);   // it reaches the floor: it used to fade to nothing half way down
                 half dust = SAMPLE_TEXTURE2D(_ReiNoise, sampler_ReiNoise, input.world.xz * 0.21 + float2(0.0, input.world.y * 0.16 + _Time.y * 0.035)).r;
-                half motes = SAMPLE_TEXTURE2D(_ReiNoise, sampler_ReiNoise, input.world.xy * 0.9 + float2(_Time.y * 0.01, _Time.y * 0.05)).r;
-                half strength = side * down * lerp(1.0, 0.35 + 1.1 * dust + 0.9 * smoothstep(0.72, 0.9, motes), _Dust);
+                half motes = SAMPLE_TEXTURE2D(_ReiNoise, sampler_ReiNoise, input.world.xy * 2.9 + float2(_Time.y * 0.01, _Time.y * 0.05)).r;
+                half strength = side * down * lerp(1.0, 0.4 + 1.0 * dust + 0.4 * smoothstep(0.78, 0.93, motes), _Dust);   // fine lint, not blotches
                 // near the camera it is thin air, or the whole picture would turn red when you walk through it
-                half near = saturate((distance(input.world, _WorldSpaceCameraPos) - 1.5) / 4.0);
+                half near = saturate((distance(input.world, _WorldSpaceCameraPos) - 2.5) / 7.0);
                 return half4(_BaseColor.rgb * strength * near, 0.0);
             }
             ENDHLSL

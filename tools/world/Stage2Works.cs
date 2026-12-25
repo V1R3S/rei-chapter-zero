@@ -26,7 +26,7 @@ public static partial class Map
         var mesh = new Mesh { name = "Shaft of light" }; mesh.SetVertices(points); mesh.SetUVs(0, uv); mesh.SetTriangles(tris, 0); mesh.RecalculateBounds();
         var shelf = AssetDatabase.LoadAssetAtPath<MeshShelf>(Root + "Art/Craft/Stage2_Land.asset"); AssetDatabase.AddObjectToAsset(mesh, shelf); shelf.shapes = shelf.shapes.Concat(new[] { mesh }).ToArray(); EditorUtility.SetDirty(shelf);
         var go = Show(mesh, "Shaft of light", art, Vector3.zero, Quaternion.identity, NoCollider, mat); go.GetComponent<MeshRenderer>().receiveShadows = false;
-        var lands = T("Where the light lands", art, to + Vector3.up * 0.5f).gameObject.AddComponent<Glow>(); lands.color = new Color(1f, 0.5f, 0.24f) * (power * 0.8f + 0.25f); lands.reach = 6f + power * 1.5f;
+        var lands = T("Where the light lands", art, to + Vector3.up * 0.5f).gameObject.AddComponent<Glow>(); lands.color = new Color(1f, 0.5f, 0.24f) * (power * 1.1f + 0.3f); lands.reach = 4.4f + power * 1.2f;   /* a pool, and dark between two of them: wider, the whole carpet glowed */
     }
 
     static Place S2Works(Transform world, S2Parts s2)
@@ -36,7 +36,7 @@ public static partial class Map
         S2PutIf("Desert_Skull", "Cave_Mouth", 0f, 305f); S2Passage("Mouth of the skull", 305f, 316f, 2.5f, 4.4f, 10f);
 
         // ---- the hall: a floor of pale slabs, walls, pillars, a ceiling with cracks. The land under it is the pit (Stage2Land.cs).
-        MakeMat("Works_Floor", "#5e2e2c", L.Cloth,   /* a worn red carpet, as in the painting: lilac slabs were cold and plain */ 1f, 1f, true, null, 0f, 0f, false); { var m = Mat("Works_Floor"); m.SetFloat("_Wet", 0f); m.SetFloat("_Moss", 0f); EditorUtility.SetDirty(m); }
+        MakeMat("Works_Floor", "#6c3832", L.Cloth,   /* a worn red carpet, as in the painting: lilac slabs were cold and plain */ 1f, 1f, true, null, 0f, 0f, false); { var m = Mat("Works_Floor"); m.SetFloat("_Wet", 0f); m.SetFloat("_Moss", 0f); EditorUtility.SetDirty(m); }
         // from where the stairs of the skull end to where the stairs to the clock begin: the floor of the hall is nearly level (a metre in 62)
         Ramp("Floor of the works", blocks, -half - 0.6f, half + 0.6f, 325.5f, S2Floor(325.5f) + 0.04f, 387.2f, S2Floor(387.2f) + 0.04f, 0.4f, "Works_Floor", Ground);
         S2Slabs("Stairs into the works", art, 316.5f, 326f, 4.8f, 0.04f, null, 31);
@@ -138,7 +138,7 @@ public static partial class Map
         { var thing = S2Put(kind, x, z, yaw); if (kind.StartsWith("Desert_Hour")) { Casts(thing); S2Hides("Fallen number", x, z, new Vector3(1.6f, 2.8f, 0.5f), yaw); } }
         var hand = T("Hand of the clock", blocks, pin); hand.gameObject.layer = Cover; var turns = hand.gameObject.AddComponent<Rigidbody>(); turns.isKinematic = true; turns.useGravity = false; turns.interpolation = RigidbodyInterpolation.Interpolate;
         var blade = hand.gameObject.AddComponent<BoxCollider>(); blade.center = new Vector3(0f, 2f, 6.2f); blade.size = new Vector3(0.7f, 4f, 16f); s2.hand = hand.gameObject.AddComponent<ClockHand>(); Casts(Loose(Put("Desert_Clock_Hand", hand, Vector3.zero, 0f)));
-        S2Lantern(new Vector3(1.2f, S2Floor(444f) + 4.15f, 443.1f), 1.3f, 7f, 0.5f);
+        S2Lantern(new Vector3(1.2f, S2Floor(444f) + 4.15f, 443.1f), 1.3f, 7f, 0.5f, "#ffb445", true);
         var gate = S2Put("Desert_Sundial_Gate", 0f, 444f); foreach (var door in gate.GetComponentsInChildren<Transform>().Where(t => t.name == "Gate_Door")) door.localPosition += Vector3.down * 7f;   // it stands open: all of it in the ground
         foreach (float x in new[] { -3.4f, 3.4f }) S2Hides("Side of the gate", x, 444f, new Vector3(2.8f, 7f, 2.6f));
 
@@ -148,7 +148,7 @@ public static partial class Map
         S2Put("Desert_Ship", 0f, shipZ, 0f, ship); S2Hides("Ship", 0f, shipZ + 0.5f, new Vector3(14.5f * ship, 6f * ship, 6f * ship)); Put("Desert_Ship_Lantern", art, lanternAt, 0f, ship);
         { var gold = T("Light of the ship's lantern", art, lanternAt + Vector3.down * ship).gameObject.AddComponent<Glow>(); gold.color = Hex("#ffc04a") * 0.75f; gold.reach = 5.5f;   /* small: at 13 m it painted the whole blue hull green */ }
         // the hatch is the strongest invitation of the whole stage: honey light falls out of it onto the plank and the sand
-        { var hatch = T("Light out of the hatch", art, new Vector3(-0.8f * ship, S2Floor(473f) + 0.8f, 471.4f)).gameObject.AddComponent<Glow>(); hatch.color = Hex("#ffb445") * 1.6f; hatch.reach = 6.5f; }
+        { var hatch = T("Light out of the hatch", art, new Vector3(-0.8f * ship, S2Floor(473f) + 0.5f, 473f)).gameObject.AddComponent<Glow>(); hatch.color = Hex("#ffb445") * 2.1f; hatch.reach = 5.2f;   /* at the foot of the plank: a pool on the sand, not a light on the hull */ }
         S2Put("Desert_Drift_c", -14f, 474.5f, 20f, 1.5f, 0.3f); S2Put("Desert_Drift_b", 14.5f, 475.5f, 340f, 1.5f, 0.3f);
         s2.goal = Spot(zones, "Hatch of the ship", -0.8f * ship, 472.2f);
         var beam = UnityEngine.Object.FindAnyObjectByType<GoldBeam>(FindObjectsInactive.Include);

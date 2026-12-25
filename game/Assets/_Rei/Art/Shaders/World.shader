@@ -352,7 +352,7 @@ Shader "Rei/World"
                 half mirror = (0.035 + 0.965 * edge2 * edge2 * edge) * shine * max(wet * LayerShine[layer], pool) * open;
                 color += lerp(_ReiSkyLow.rgb, _ReiSkyTop.rgb, saturate(back.y * 1.4)) * (mirror * outside * 0.55); // a night sky: wet ground stays dark, and every lamp shows on it
                 // The rim is for the edges of things. Flat ground far away gets only a little of it, or a wide open place turns pale like snow.
-                color += _ReiRim.rgb * (edge2 * edge2 * edge * saturate(normal.y * 0.6 + 0.5)) * outside * (1.0 - mirror) * lerp(1.0, 0.2, smoothstep(0.8, 0.97, normal.y));
+                color += _ReiRim.rgb * (edge2 * edge2 * edge * saturate(normal.y * 0.6 + 0.5)) * outside * (1.0 - mirror) * lerp(1.0, 0.2, smoothstep(0.8, 0.97, normal.y)) * (1.0 - 0.93 * step(0.5, _Land));   // the rippled land of stage 2 takes almost none: there it was no edge but a veil
                 half sharp = lerp(12.0, 260.0, shine);
                 color += moon.color * (pow(saturate(dot(normal, normalize(moon.direction + view))), sharp) * shine * wet * 1.5 * outside);
 
