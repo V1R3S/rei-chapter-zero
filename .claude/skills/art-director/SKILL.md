@@ -31,7 +31,7 @@ Go down this list and stop at the first step that is enough. Say which step you 
 5. Movement, slow and only there.
 6. Light: a lantern or a window that has a reason. Between the lights it stays dark.
 
-A lantern is a `Glow` (the shader shows the eight nearest), warm, small, and on wet stone it leaves only a short soft smear. It is never pale green, so nobody takes it for the giant's spot. Only the giant's light has shadows.
+A lantern is a `Glow` (the shader shows the eight nearest), warm, small, and on wet stone it leaves only a short soft smear. It is never pale green, so nobody takes it for the giant's spot. In the night of Chapter Zero only the giant's light has shadows. The desert of stage 2 has a low sun that throws shadows too (`docs/stage-2.md`).
 
 In each view one thing wins. Ask what it wins against: near the end, nothing may compete with the bus.
 

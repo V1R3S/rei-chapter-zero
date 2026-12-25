@@ -1,6 +1,6 @@
 # Team Rei: rules for every AI tool
 
-This is Team Rei's entry for Tripothon S1.5 "Chapter Zero": a short, visually stunning, free 3D web game. Rei is the team name; the game is called Don't Look Away. This repository is public, so never put anything private in it. It must look finished, never like a prototype.
+This is Team Rei's entry for Tripothon S1.5 "Chapter Zero": a short, visually stunning, free 3D game for Windows and the web. Rei is the team name; the game is called Don't Look Away. This repository is public, so never put anything private in it. It must look finished, never like a prototype.
 
 Codex reads this file directly. Claude Code loads it through `CLAUDE.md`. Shared rules belong here, only once.
 
@@ -91,12 +91,12 @@ Before you start, say what will prove that the task worked. Then use the cheapes
 
 ## Building
 
-- The Unity project is `game/`. Unity 6, Universal Render Pipeline, Web target.
+- The Unity project is `game/`. Unity 6, Universal Render Pipeline. It is built for Windows, which is the main version, and for the web, which must keep working.
 - Drive the open Editor with the Unity CLI. Never edit Unity's own files (`.unity`, `.prefab`, `.asset`, `.meta`, `.mat`, `.controller`, `.anim`) as text, also not from the shell.
 - Put our files in `game/Assets/_Rei/`. Leave third-party packages in their own folders.
 - Every color comes from the art bible through one shared palette. No default materials, sky, light or UI.
 - Small scripts with one job each. Rules that can be tested without a scene get an Edit Mode test.
-- Limits: the zipped web build under 95 MB (the jam allows 100). Textures 1024, hero assets 2048. 60 pictures per second with the processor slowed down four times.
+- Limits: the zipped web build under 95 MB. That is our own limit: the jam names a size limit only for the video (100 MB). Textures 1024, hero assets 2048. 60 pictures per second with the processor slowed down four times.
 
 ## Assets and Git
 
