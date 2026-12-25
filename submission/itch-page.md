@@ -1,8 +1,8 @@
 # itch.io page
 
-Build it at gate 7. The first reviewers judge only the build.
+The page was planned for gate 7 and exists already. The first reviewers judge only the build.
 
-**Status:** the text below is a proposal by Claude, brought up to date on 2026-12-25 (lanterns, the key for looking back, stars, the Windows download, credits). It says only what the game really does. Nothing is online. Khaled reads it, changes it and puts it on the page. The words on the page itself are in the pictures (`media/itch/build.mjs`) and in `media/itch/description.html` and `credits.html`.
+**Status:** the page exists on itch.io, and Khaled set it to public on 2026-12-25. It has no game file yet. The 13 devlog posts (00 to 12) are posted by hand, in a short form: the summary, the pictures and the link to the whole entry (`media/itch/devlog/README.md`). The text below is a proposal by Claude, brought up to date on 2026-12-25 (lanterns, the key for looking back, stars, the Windows download, credits). It says only what the game really does. Khaled reads it, changes it and puts it on the page. The words on the page itself are in the pictures (`media/itch/build.mjs`) and in `media/itch/description.html` and `credits.html`.
 
 ## The text
 
@@ -39,14 +39,7 @@ Build it at gate 7. The first reviewers judge only the build.
 
 **For racing friends:** the game times every run and gives you up to three stars.
 
-**Credits:** the exact text with all links is `media/itch/credits.html`. In short:
-
-- Made by Team Rei for Tripothon S1.5 "Chapter Zero". The idea, the story and every decision are ours. Built with Unity and Blender.
-- The code and the programs that build our own models were written with Claude. The logo, the concept pictures, the pieces of the menus and four painted pictures on the page were made with ChatGPT.
-- Made before the event: nothing. The event says that game creation begins on 2026-12-01, and our first commit is from 2026-12-22. The full text for the page and the form, with everything each AI tool did: `submission/declaration.md`.
-- 3D models made with Tripo 3D (2026-12-25), 23 in the game: the telephone box, the clock tower, six scarecrows, the lantern post, the moon stall, the well, the statue and its head, the lost toy rabbit, the tree with the swing, the small temple, the petrol pump, the mine cart, the mushroom, the ticket booth, the hay wagon, the old van and the heap of luggage. Every new model adds its name here. Made with Tripo, but not in the game: 6 that stand only in the desert scene for the trailer, and 10 that are not fitted yet. So 39 are made. Pictures and links: `tripo/README.md`.
-- 3D models by other makers, CC BY 4.0, changed by us: Stylized Well by misiek13 (Michał Solarek), Stylized Mushroom (2) by a_wilczek (Agata Wilczek), Stylized Minecart by Skylar Muffin, Stylized Crystals by Citron Legacy, Handpainted Tree Pack by rudolfs, Stylized Rocks and Cliffs Pack - Game Ready by 3dmarkus.art, Medieval Market Asset Pack by vmatthew, Stylized Medieval House | FREE by Sem. The first three are no longer shown in the game, but their files are still in the repository, so they stay here. The truth is `LICENSE-ASSETS.md`.
-- Textures: Poly Haven (CC0). Sounds: freesound.org (CC0, every one is listed in `audio/licenses.csv`). Letters: Baloo Bhaijaan 2 and ZCOOL KuaiLe, SIL Open Font License.
+**Credits:** there is one text for the page, `media/itch/credits.html`: free, the jam, the Tripo models by name, other makers, fonts, and that nothing was made before the event. It is not repeated here, so there are never two different ones. Which AI tool did what (ChatGPT, Tripo Studio, Claude, and ElevenLabs for the voices that are still to come) stands in itch.io's own "Statement of AI usage", which the page shows: its text is in `submission/itch-paste.md`.
 
 ## From top to bottom
 

@@ -52,6 +52,18 @@ You have eight lives, and each one is a lit window in the village behind you. Yo
 
 Three to five minutes, planned. In English, العربية and 简体中文.
 
+### What you need, and how to start it
+
+The game will be on the [itch.io page](https://khaled-alkhawaldeh.itch.io/dont-look-away). It is not there yet. This is how it will start:
+
+- **In your browser:** a desktop or laptop computer with a keyboard and a mouse, and a current Chrome, Edge or Firefox. Phones and tablets do not work. Open the page, click "Run game", wait until it has loaded, then click the fullscreen button in the corner.
+- **On Windows:** download the zip, unpack it (right-click, "Extract all") and double-click `DontLookAway.exe`. The first time, Windows may say "Windows protected your PC", because the game is not signed: click "More info", then "Run anyway".
+
+| | What it needs on Windows (an estimate: it was measured on one strong computer only) |
+|---|---|
+| **At least** | Windows 10 or 11, 64-bit. A processor with four cores, 8 GB of memory, graphics from about 2016 or newer with DirectX 11 (for example Intel UHD 620 or GeForce GTX 750 Ti; on such a computer a smaller window helps) and 500 MB of free space |
+| **For a smooth picture at 1080p** | A graphics card like the GeForce GTX 1060 or better |
+
 ## Five places, one night
 
 The way only leads down. Every place hides you in another way.
@@ -83,7 +95,7 @@ The way only leads down. Every place hides you in another way.
 
 ## How it is made
 
-Team Rei makes this game for the [Tripothon S1.5 Game Jam: Chapter Zero](https://itch.io/jam/tripo-game-jam-chapter-zero). The idea, the story and every decision are Khaled's. Most of the work is done with AI, and we say where:
+Team Rei makes this game for the [Tripothon S1.5 Game Jam: Chapter Zero](https://itch.io/jam/tripo-game-jam-chapter-zero). The idea, the story and every final decision are Khaled's. Most of the work is done with AI, and we say where:
 
 | Tool | What it did |
 |---|---|
@@ -91,7 +103,8 @@ Team Rei makes this game for the [Tripothon S1.5 Game Jam: Chapter Zero](https:/
 | **Claude Code** (Claude Opus 5.6 and Claude Fable 5.2) | Wrote the code, the shaders, the scripts that build our models, the documents and the website. It also reviews the pictures |
 | **Blender** | Builds our own models from those scripts, and makes Tripo's models small enough for the game: `tools/blender/` |
 | **ChatGPT** | The logo, the concept pictures, the team banner, the sheet the menus are cut from, the paper of the website, four painted pictures (two of them are on this page: the banner and your old friend), and the pictures that Tripo turns into models |
-| **Tripo 3D** | Makes 3D models from our pictures (Tripo Studio, image to 3D). On 25 December 2026 there are 39: 23 stand in the game, from the clock tower to the mushrooms of the cave. 6 stand only in the desert scene for our trailer, and 10 are made but not in the game yet: **[every model, with pictures and link](tripo/README.md)** |
+| **Tripo 3D** | Makes 3D models from our pictures (Tripo Studio, image to 3D). On 25 December 2026 there are 39: 23 stand in the game, from the clock tower to the mushrooms of the cave. 6 stand only in the desert scene for our trailer, and 10 are made but not in the game yet: **[every model, with pictures and link](tripo/README.md)**. More are planned |
+| **ElevenLabs** (planned) | The voices in the game, in the gameplay video and in the trailer for Chapter One will be made with it. None exists yet |
 | **People** | 8 model makers, 56 sound recordings and 23 texture sets: see [Credits](#credits) |
 
 Every AI-made or outside file in the game stands in [docs/asset-log.csv](docs/asset-log.csv) with its source and license.

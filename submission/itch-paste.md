@@ -1,6 +1,6 @@
 # itch.io page: what goes where
 
-**State on 2026-12-25: the page is on itch.io. Khaled keeps the design with the cream frames; the cards now stand side by side.** The pictures come from the newest captures (set 4). The short list to follow with your hands is `submission/itch-steps.md`. This page says what goes into each field and where every picture comes from.
+**State on 2026-12-25: the page is on itch.io, and Khaled set it to public that day. It has no game file yet. Khaled keeps the design with the cream frames; the cards now stand side by side.** The pictures come from the newest captures (set 4). The short list to follow with your hands is `submission/itch-steps.md`. This page says what goes into each field and where every picture comes from.
 
 All files are in `media/itch/`. **Open `media/itch/preview.html` first:** it shows the finished page.
 
@@ -22,11 +22,12 @@ All files are in `media/itch/`. **Open `media/itch/preview.html` first:** it sho
 | Genre | Adventure |
 | Tags | `3d, stealth, horror, cute, atmospheric, short, singleplayer, unity` |
 | AI disclosure | Yes: graphics, sound, text, code |
+| Statement of AI usage (the box under the four ticks; itch.io shows it on the page) | ChatGPT painted the logo, the pieces of the menus, four pictures on this page (cover, banner, your old friend, the bus), the first concept pictures, and the pictures that became 3D models. Tripo Studio turned those pictures into 3D models: 39 so far, 23 of them stand in the game, and more are planned. Each one is shown with its picture and its link in our repository: github.com/V1R3S/rei-chapter-zero/blob/main/tripo/README.md . Claude wrote most of the code, the texts, and the scripts that build our own models and the sounds, and arranged the pictures on this page. The voices in the game, in the gameplay video and in the trailer for Chapter One will be made with ElevenLabs. The idea, the story and every final decision are Khaled's. **Until the voices are in it says "will be made". Then: "were made".** Khaled chose on 2026-12-25 to keep the AI text here and not in the description. |
 | Languages, if there is a field | English, Arabic, Chinese (Simplified) |
 | Inputs, if there is a field | Keyboard, mouse |
 | Average session, if there is a field | A few minutes |
 | Community | Comments |
-| Visibility | Draft, until everything in `submission/checklist.md` is ticked |
+| Visibility | Public. Khaled set it to public on 2026-12-25, before the game is on the page |
 | Cover image | `cover.png` (630 x 500) |
 | Trailer | Empty until there is one |
 | Screenshots, in this order | `shot-1-village.jpg`, `shot-2-grass.jpg`, `shot-3-gorge.jpg`, `shot-4-cave.jpg`, `shot-5-friend.jpg`, `shot-6-bus.jpg` |
@@ -45,6 +46,18 @@ All files are in `media/itch/`. **Open `media/itch/preview.html` first:** it sho
 | 8 | The text in `credits.html` | Type or paste it as normal text, then add the links by hand |
 
 There are no numbers 2 and 3: they were the old cards, now all in `1-characters.jpg`.
+
+## How to start it, and what it needs
+
+To paste when the game is on the page: under the credits, and into the jam form if the Windows zip goes in there. The numbers are an estimate. The game was measured on one strong computer only (RTX 3080), so correct them after the test on an ordinary laptop.
+
+```text
+In your browser: a desktop or laptop computer with a keyboard and a mouse, and a current Chrome, Edge or Firefox. Phones and tablets do not work. Open the page, click "Run game", wait until it has loaded, then click the fullscreen button in the corner.
+
+On Windows: download the zip, unpack it (right-click, "Extract all") and double-click DontLookAway.exe. The first time, Windows may say "Windows protected your PC", because the game is not signed: click "More info", then "Run anyway".
+
+What it needs (an estimate: it was measured on one strong computer only): Windows 10 or 11, 64-bit. At least a processor with four cores, 8 GB of memory, graphics from about 2016 or newer with DirectX 11 (for example Intel UHD 620 or GeForce GTX 750 Ti; on such a computer a smaller window helps) and 500 MB of free space. For a smooth picture at 1080p: a graphics card like the GeForce GTX 1060 or better.
+```
 
 ## "Edit theme"
 

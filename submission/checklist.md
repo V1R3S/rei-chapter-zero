@@ -18,7 +18,7 @@ What stands under "Required" follows the rules on the itch.io page of the jam, a
 - [ ] **The game, one of these two.** Khaled chooses which one goes into the form: the rules recommend the web, our main version since 2026-12-24 is Windows
   - [ ] **Web ZIP** (recommended). `index.html` at the top of the ZIP, under 95 MB (our own limit, `AGENTS.md`). The web build had 71.9 MB on 2026-12-25, measured before zipping. It is older than the card for the glide: build and measure again
   - [ ] **Windows ZIP** behind a drive link. On 2026-12-25 it had 120.6 MB as Windows counts (126,508,020 bytes)
-  - [ ] **New: system requirements and launch instructions for the Windows ZIP.** The rules ask for both, and nobody has written them. The game was only measured on one strong computer (RTX 3080), so test an ordinary laptop first
+  - [ ] **System requirements and launch instructions for the Windows ZIP.** The rules ask for both. The text is written since 2026-12-25 and ready to paste: `submission/itch-paste.md`, "How to start it, and what it needs". Its numbers are an estimate, because the game was only measured on one strong computer (RTX 3080). Still open: test an ordinary laptop, then correct the numbers
   - [ ] The rules name no size limit for the game, only for the video. Look at the form when it opens
 - [ ] **Gameplay video,** real gameplay only, 100 MB at most
 - [ ] **Game information:** title, cover image, one main track (`docs/pitch.md` says Action & Adventure), description, core gameplay, target players
@@ -35,18 +35,19 @@ What stands under "Required" follows the rules on the itch.io page of the jam, a
 ## Before uploading
 
 - [ ] Search the repo for `TODO-FILL`: no open mark may be left (`node tools/check.mjs` counts them)
+- [ ] The voices are in: "will be made with ElevenLabs" became "were made" in `submission/declaration.md`, `submission/credits-to-paste.md`, `README.md` and `media/itch/credits.html`. Every voice file has a line in `docs/asset-log.csv`. ElevenLabs stands in the credits in the game (`Texts.cs`), in `LICENSE-ASSETS.md` and on the website
 - [ ] The Windows download build played start to end, and `node tools/windows-check.mjs` passes
 - [ ] The web build played start to end in Chrome, Edge and Firefox
 - [ ] Played on an ordinary laptop
 - [ ] Someone who has never seen it finished it without help
 - [ ] No console errors
-- [ ] What was made before the event (nothing) and every AI tool is declared, in the form and on the store page: paste `submission/declaration.md`, its last part says what goes where. Read it again on that day, and fill what the Tripo table still leaves open
+- [ ] What was made before the event (nothing) and every AI tool is declared, in the form (`submission/declaration.md`, its last part says what goes where) and on the store page (`media/itch/credits.html`). Read it again on that day, and fill what the Tripo table still leaves open
 - [ ] Shadows of the giant's light are visible in the uploaded build
 - [ ] Played once with a real mouse, in the download and in the browser: the game must not pause by itself when the rabbit first sees what follows it. Hold the right mouse button in the browser too: no browser menu may open
 - [ ] English, Simplified Chinese and Arabic read by a native reader (new since 2026-12-25: the card for looking behind you, the card for the glide with its line "New: your ears can carry you", the line about Borrowed Shade, the line about Tripo, and in it the names of the models)
 - [ ] Asked on Discord if the team name may appear inside the game, because the first round is blind. Since 2026-12-25 it stands only in the credits, not on the title: ask if the credits are fine too
 - [ ] Store page follows `submission/itch-page.md` and the steps in `submission/itch-steps.md`, trailer follows `media/trailer/plan.md`
-- [ ] Every model of another maker is credited on the store page, in the jam form and under the video: the texts are in `submission/credits-to-paste.md`, the truth is `LICENSE-ASSETS.md`
+- [ ] Every model of another maker is credited on the store page (`media/itch/credits.html` links to the full list), in the jam form and under the video (`submission/credits-to-paste.md`). The truth is `LICENSE-ASSETS.md`
 - [ ] The name was searched on Steam and itch.io again before the page went public
 - [ ] Uploaded version downloaded again and tested
 

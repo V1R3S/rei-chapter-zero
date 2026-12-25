@@ -1,6 +1,6 @@
 # Declaration: Don't Look Away, by Team Rei
 
-What was made before the event, what every AI tool did, and what comes from other makers. This is the text for the jam form of the Tripothon and for the page on itch.io. Which part goes where: [Where this text goes](#where-this-text-goes).
+What was made before the event, what every AI tool did, and what comes from other makers. This is the text for the jam form of the Tripothon. The page on itch.io has a shorter one: [credits.html](../media/itch/credits.html). Which part goes where: [Where this text goes](#where-this-text-goes).
 
 **As of 25 December 2026.** Whoever adds a Tripo model or a voice changes this page on the same day. Before submission, every open place in the table of the Tripo models is filled.
 
@@ -14,8 +14,9 @@ AI TOOLS
 We used AI, and we say for what.
 - Claude (Claude Code, models Claude Opus 5.6 and Claude Fable 5.2): the code, the shaders, the scripts that build our own 3D models in Blender and make the Tripo models small enough for the game, the music and the cutting of the sounds, the texts, the documents and the website.
 - ChatGPT (image generation): the logo, the team banner, the sheet the menus are cut from, the paper of the website, concept pictures, four painted pictures for the itch.io page (cover, banner, "your old friend", the bus), and the pictures that Tripo turned into models (39 models).
-- Tripo 3D (Tripo Studio, image to 3D, HD Model, AI model H3.5): 39 models (December 25, 2026), each made from ChatGPT pictures. 23 are in the game: the telephone box, the clock tower, six scarecrows, the lantern post, the moon stall, the well, the statue and its head, the lost toy rabbit, the tree with the swing, the small temple, the petrol pump, the mine cart, the mushroom, the ticket booth, the hay wagon, the old van and the heap of luggage. 6 are only in the desert scene of our trailer, which is not part of the game: the tin ship, the fat jar, the pincushion cactus, the spool palm, the carousel horse and the fallen clock tower. 10 are made but not in the game yet: the rabbit, what follows you, the giant, the bus, three of its guests (sheep, owl, mole), the stone hand, the wind-up camel and the gate of the sundial. For the 29 that are in use, Claude made small copies with a script in Blender. Pictures, numbers and the link of every model: https://github.com/V1R3S/rei-chapter-zero/blob/main/tripo/README.md
-No sound was made by an AI sound generator.
+- Tripo 3D (Tripo Studio, image to 3D, HD Model, AI model H3.5): 39 models (December 25, 2026), each made from ChatGPT pictures. 23 are in the game: the telephone box, the clock tower, six scarecrows, the lantern post, the moon stall, the well, the statue and its head, the lost toy rabbit, the tree with the swing, the small temple, the petrol pump, the mine cart, the mushroom, the ticket booth, the hay wagon, the old van and the heap of luggage. 6 are only in the desert scene of our trailer, which is not part of the game: the tin ship, the fat jar, the pincushion cactus, the spool palm, the carousel horse and the fallen clock tower. 10 are made but not in the game yet: the rabbit, what follows you, the giant, the bus, three of its guests (sheep, owl, mole), the stone hand, the wind-up camel and the gate of the sundial. More models are planned. For the 29 that are in use, Claude made small copies with a script in Blender. Pictures, numbers and the link of every model: https://github.com/V1R3S/rei-chapter-zero/blob/main/tripo/README.md
+- ElevenLabs (planned): the voices in the game, in the gameplay video and in the trailer for Chapter One will be made with it. None exists yet.
+So far no sound was made by an AI sound generator.
 
 KHALED (TEAM REI)
 The idea, the story, the look and every final decision. He plays the game, judges it and says what has to change. He chose the sound recordings, and he made the ChatGPT pictures.
@@ -42,8 +43,8 @@ Ready-made tools and files of other makers existed before, of course: Unity, Ble
 - He plays the game and judges it. After his first recorded run he ordered 35 changes, and his word counts more than any critic.
 - He chose the sound recordings.
 - He made the pictures with ChatGPT.
-- **Still to come:** he will record the voices. None is in the game yet.
-- He made the models with Tripo 3D (part 3): 39 so far.
+- He made the models with Tripo 3D (part 3): 39 so far. More are planned.
+- **Still to come:** the voices. They will be made with ElevenLabs (below). None exists yet.
 
 ### Claude
 
@@ -76,6 +77,10 @@ Used for pictures only, with ChatGPT Plus. This is the complete list. Everything
 
 A painted picture is never shown as a picture of the running game.
 
+### ElevenLabs (planned)
+
+The voices in the game, in the gameplay video and in the trailer for Chapter One will be made with ElevenLabs. None exists yet, so nothing in the game comes from it today. <!-- TODO-FILL: when the voices are in, write "were made", list every voice file in docs/asset-log.csv, and add ElevenLabs to the credits in the game (Texts.cs), LICENSE-ASSETS.md and the website -->
+
 ### Other makers
 
 - **3D models, CC BY 4.0, changed by us:** Stylized Well by misiek13 (Michał Solarek), Stylized Mushroom (2) by a_wilczek (Agata Wilczek), Stylized Minecart by Skylar Muffin, Stylized Crystals by Citron Legacy, Handpainted Tree Pack by rudolfs, Stylized Rocks and Cliffs Pack - Game Ready by 3dmarkus.art, Medieval Market Asset Pack by vmatthew, Stylized Medieval House | FREE by Sem. The first three are no longer shown in the game since 25 December 2026, because Tripo models stand in their place. Their files are still in the repository as stand-ins, so they stay in our credits.
@@ -88,7 +93,7 @@ All links are in [LICENSE-ASSETS.md](../LICENSE-ASSETS.md), and the credits with
 
 ## 3. Tripo 3D
 
-**Today, 25 December 2026: 39 models are made with Tripo 3D.** We count them in three groups:
+**Today, 25 December 2026: 39 models are made with Tripo 3D.** More are planned: we will use Tripo for more things across the game. We count the 39 in three groups:
 
 - **23 stand in the game.**
 - **6 stand only in stage 2,** the desert scene that we film for the trailer. It is in no build.
@@ -157,4 +162,5 @@ From the rules of the jam (the page on [itch.io](https://itch.io/jam/tripo-game-
 | Part 2: AI tools, reused content and other makers | The devlog of the submission | "Disclose reused content and AI tools in your devlog" |
 | Part 1: made before the event | The declaration of the starting point | "Declare the starting point and work added during the jam" |
 | Part 3: Tripo, with links and screenshots | "Tripo Usage Proof" | "Explain which Studio or API features you used and what you made, with screenshots or other evidence" |
-| The short version | Also on the itch.io page | It is an extra page for updates. What counts stands on the event page |
+| The short version | The jam form, if one field asks for everything | The fields are not known yet |
+| Not this page, but [credits.html](../media/itch/credits.html): the same facts in fewer words | The itch.io page | It is an extra page for updates. What counts stands on the event page |

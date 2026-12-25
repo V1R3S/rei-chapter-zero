@@ -2,7 +2,7 @@
 
 What Khaled makes with Tripo 3D. The proof, with pictures and links: [tripo/README.md](../tripo/README.md).
 
-**Where it stands on 2026-12-25: all 31 numbers are made.** They are 39 models, because some numbers are more than one.
+**Where it stands on 2026-12-25: all 31 numbers are made.** They are 39 models, because some numbers are more than one. Khaled plans more models from Tripo across the game (2026-12-25).
 
 | Status | Numbers | Models |
 |---|---|---|
@@ -134,7 +134,7 @@ Khaled's way: **prompt, ChatGPT, Tripo, change it if needed, put it into the gam
    - the list `tripoModels` in `game/Assets/_Rei/Scripts/UI/Texts.cs`: its name in all three languages. The credits of the game show it in the line "3D models made with Tripo 3D"
    - `submission/declaration.md`: picture and link in the table, and the sentences with the names and the number of models
    - `site/index.html`: the marked place
-   - `submission/credits-to-paste.md`, `submission/itch-page.md` and `media/itch/credits.html`. Khaled then changes the credits on itch.io himself (`submission/itch-steps.md`)
+   - `submission/credits-to-paste.md` and `media/itch/credits.html`, the one text for the itch.io page. Khaled then changes the credits on itch.io himself (`submission/itch-steps.md`)
    - the devlog: a line in the entry of that day, with the picture
    - a maker whose model was replaced (18, 27 and 28) stays in `LICENSE-ASSETS.md`, `Texts.Others` and the places above as long as the old file is in the repository
 

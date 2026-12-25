@@ -1,6 +1,6 @@
 # Links to the assets of other makers
 
-The big downloads are not in this repository. This page says where to get each of them again. It names **only what is really used in the game**. What was tried and thrown away is not here.
+The big downloads are not in this repository. This page says where to get each of them again. It names **what is really used in the game**, and two more things: three models that are only stand-ins now (the well, the mushroom and the mine cart), and three textures of the desert scene for the trailer. What was tried and thrown away is not here.
 
 What the licenses allow, and which file in the game comes from which model: [LICENSE-ASSETS.md](../LICENSE-ASSETS.md). Everything AI-made and everything not ours: [asset-log.csv](asset-log.csv).
 
@@ -10,9 +10,9 @@ All of them are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
 
 | Title | Maker | License | Used for |
 |---|---|---|---|
-| [Stylized Well](https://sketchfab.com/3d-models/stylized-well-bc11fc89daa3483ebe4261daa3a9dea6) | misiek13 (Michał Solarek) | CC BY 4.0 | The well on the market |
-| [Stylized Mushroom (2)](https://sketchfab.com/3d-models/stylized-mushroom-2-8ce597d39bc44bcd9a12db1d48fa3c1f) | a_wilczek (Agata Wilczek) | CC BY 4.0 | The big mushrooms in the cave |
-| [Stylized Minecart](https://sketchfab.com/3d-models/stylized-minecart-e9b653438dc54c41adc2ded0fd1dfcea) | Skylar Muffin | CC BY 4.0 | The mine cart in the cave |
+| [Stylized Well](https://sketchfab.com/3d-models/stylized-well-bc11fc89daa3483ebe4261daa3a9dea6) | misiek13 (Michał Solarek) | CC BY 4.0 | Not shown any more. It was the well on the market until 25 December 2026. A Tripo model stands there now, and this file stays in the repository as a stand-in |
+| [Stylized Mushroom (2)](https://sketchfab.com/3d-models/stylized-mushroom-2-8ce597d39bc44bcd9a12db1d48fa3c1f) | a_wilczek (Agata Wilczek) | CC BY 4.0 | Not shown any more. It was the big mushrooms in the cave until 25 December 2026. A Tripo model stands there now, and this file stays in the repository as a stand-in |
+| [Stylized Minecart](https://sketchfab.com/3d-models/stylized-minecart-e9b653438dc54c41adc2ded0fd1dfcea) | Skylar Muffin | CC BY 4.0 | Not shown any more. It was the mine cart in the cave until 25 December 2026. A Tripo model stands there now, and this file stays in the repository as a stand-in |
 | [Stylized Crystals](https://sketchfab.com/3d-models/stylized-crystals-dda6045d4c384b60a0b3659a86398126) | Citron Legacy | CC BY 4.0 | The crystals in the cave |
 | [Handpainted Tree Pack](https://sketchfab.com/3d-models/handpainted-tree-pack-d246b8b4439d44c6adc854ebc5ffc5ba) | rudolfs | CC BY 4.0 | Pines, spruces and a dead tree in the village, the forest and the high grass |
 | [Stylized Rocks and Cliffs Pack - Game Ready](https://sketchfab.com/3d-models/stylized-rocks-and-cliffs-pack-game-ready-fd45191815c14261b873dcd8e32ed376) | 3dmarkus.art | CC BY 4.0 | Boulders in the village, the gorge and on the road |
@@ -50,6 +50,14 @@ All of them are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
 | [weathered_brown_planks](https://polyhaven.com/a/weathered_brown_planks) | wood |
 | [worn_asphalt](https://polyhaven.com/a/worn_asphalt) | asphalt |
 | [worn_cracked_plaster](https://polyhaven.com/a/worn_cracked_plaster) | plaster2 |
+
+Three more, also CC0, only for the ground of stage 2. That is the desert scene for the trailer, and it is in no build. They lie in `game/Assets/_Rei/Art/Land/`.
+
+| Texture | Used for |
+|---|---|
+| [aerial_beach_01](https://polyhaven.com/a/aerial_beach_01) | sand |
+| [mud_cracked_dry_03](https://polyhaven.com/a/mud_cracked_dry_03) | clay |
+| [sandstone_cracks](https://polyhaven.com/a/sandstone_cracks) | sandstone |
 
 ## Sounds (freesound.org)
 

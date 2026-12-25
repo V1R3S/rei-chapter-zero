@@ -75,7 +75,7 @@ From 2026-12-24. The source of every point is `docs/decisions.md` (D).
 - **Nothing flickers.** He sees it at once, and he has said it more than once.
 - **Do not ask, do it.** He is tired of questions and of saying things twice. What can be undone gets built, and he hears afterwards what it was. An open question gets a recommendation that is already built.
 - **Keep looking for what is missing** without being told, and say what you found and changed. But do not make the game more complicated, and do not change its core.
-- **Tripo has to be named** as soon as something is made with it. He makes the models and the voices himself.
+- **Tripo has to be named** as soon as something is made with it. He makes the models and the voices himself, the voices with ElevenLabs (decided on 2026-12-25, none exists yet).
 - **A second world may be bold.** For stage 2 he wants another world, new challenges and an idea that sounds exciting when you tell it. The rabbit stays.
 
 ## The play

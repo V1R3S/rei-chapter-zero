@@ -60,7 +60,7 @@ The two lists below are from 2026-12-24 and still hold.
 - One file for each line: WAV, one voice, no music, no echo (the game adds rain, door and loudspeaker). Three takes, one of them slower than you like.
 - Numbers 1, 4, 6 and 7 are the same voice.
 - **Languages:** the words need Arabic and Chinese too, spoken or as one small line of text. Without that, choose 5 and 6 first: they need no translation.
-- Where the voice comes from: a person who says yes in writing, or an AI voice from a plan that allows it. Both get a line in `docs/asset-log.csv` and in the credits. For a real child the parents have to say yes: a grown-up with a small voice is easier.
+- Where the voice comes from: you decided on 2026-12-25 for ElevenLabs. Take a plan that allows it for a public game. A person would have to say yes in writing. Both get a line in `docs/asset-log.csv` and in the credits. For a real child the parents have to say yes: a grown-up with a small voice is easier.
 
 ## 2. What would make the entry stronger
 
@@ -71,7 +71,7 @@ The official page and the dates are in `submission/checklist.md` and `docs/plan.
 | The jam wants | Today | Who |
 |---|---|---|
 | A game that can be played | Built for Windows and the web. Nothing is uploaded | Khaled uploads, the steps are in `submission/itch-steps.md` |
-| A web ZIP (recommended), or a Windows ZIP behind a drive link with system requirements and launch instructions | Web 71.9 MB before zipping. Windows ZIP 120.6 MB. The rules name 100 MB only for the video. The two texts are not written | Khaled chooses which one goes into the form. Claude writes the texts after a test on an ordinary laptop |
+| A web ZIP (recommended), or a Windows ZIP behind a drive link with system requirements and launch instructions | Web 71.9 MB before zipping. Windows ZIP 120.6 MB. The rules name 100 MB only for the video. The two texts are written, with estimated numbers (`submission/itch-paste.md`) | Khaled chooses which one goes into the form. Claude corrects the numbers after a test on an ordinary laptop |
 | **Proof that Tripo was used** | **39 models are made: 23 in the game, 6 only in the desert scene, 10 not fitted yet. The page to show is `tripo/README.md`** | **Claude fits the 10 that are left. See below** |
 | Gameplay video under 100 MB, real play only | None yet | Khaled plays and records once the gorge and the high grass are done. Claude makes it small |
 | Trailer, 30 to 90 seconds, with labels | A plan, `media/trailer/plan.md`. Nothing is filmed | Khaled records, Claude cuts it and draws the white-line scenes |

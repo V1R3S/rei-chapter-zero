@@ -37,6 +37,6 @@ If it is fun. That is the next step, with plain cubes and no art.
 
 ### Made with
 
-The idea and every decision are Khaled's. Claude Code wrote the rules down, built a grey test room in Unity and traced the logo from pictures that Khaled made with ChatGPT.
+The idea and every final decision are Khaled's. Claude Code wrote the rules down, built a grey test room in Unity and traced the logo from pictures that Khaled made with ChatGPT.
 
 The whole entry: https://v1r3s.github.io/rei-chapter-zero/devlog/01-finding-the-first-idea.html

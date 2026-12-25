@@ -230,7 +230,7 @@ Old wardrobes with mirrors stand in the sand. In a mirror you see your own back,
 
 ## What is built
 
-**State: 2026-12-25, commit `3b1e541`, after the new light (`0e1a619` and `3b1e541`). These two commits are not pushed. On GitHub the stage ends at `50d155f`, the last pass before the push.** The scene is `game/Assets/_Rei/Scenes/Stage2.unity`. It is built by `tools/world/run.sh 'Map.Stage2()' 500` from the game's own scene (`tools/world/Stage2*.cs`, one file for the land, one for the air, one for each place). Open it and press Play. A pilot plays it. **F1** hands the rabbit to you and back, **F2** hides every writing on the screen (for films), **R** starts again. It is in no build. Stage 1 is not changed by it, except that a step in its sky is gone (see "The last pass before the push").
+**State: 2026-12-25, commit `3b1e541`, after the new light (`0e1a619` and `3b1e541`). Both commits are on GitHub since 2026-12-25.** The scene is `game/Assets/_Rei/Scenes/Stage2.unity`. It is built by `tools/world/run.sh 'Map.Stage2()' 500` from the game's own scene (`tools/world/Stage2*.cs`, one file for the land, one for the air, one for each place). Open it and press Play. A pilot plays it. **F1** hands the rabbit to you and back, **F2** hides every writing on the screen (for films), **R** starts again. It is in no build. Stage 1 is not changed by it, except that a step in its sky is gone (see "The last pass before the push").
 
 **No person has played it.** The pilot (`Stage2Pilot.cs`) walks from the bus to the ship. On the state between the two commits of the new light it took 2:25 and was caught once. After the last pass before the push it took 2:23 and was caught once. On the state of `73c2475` it took 2:41 and was caught three times. One commit earlier it took 2:15 and was caught four times. Before that it had stuck in the mouth of the skull, because the door there sank only part of its height.
 
@@ -295,7 +295,7 @@ He gave four paintings as targets for the light, the air and the materials, not 
 - **The ground was pale, for two reasons.** We found them in Play mode by switching things off one at a time. The light for the edges of things lay on every ripple of the sand, like a pink veil, strongest when you look at the sun. And the color grade had a blue tint for shadows, which also lay on the middle tones and turned the lit sand mauve. An earlier note blamed the bloom. That was only a part of it.
 - **The first tries changed nothing.** The colors you give to Unity's ambient light are colors as you see them. 0.1 there is almost nothing for the shader.
 
-**What changed** (commits `0e1a619` and `3b1e541`, not pushed):
+**What changed** (commits `0e1a619` and `3b1e541`):
 
 - **Air** (`tools/world/Stage2Air.cs`): the sun has strength 1.9 and the color `#ffb884` (it was 3.1). The sky light is warm and dim. The sky is deep navy (`#0a1226`) with a coral sun, kept so dull that it does not bloom. Far ridges are lighter and cooler than near ones. The bloom is the one of stage 1 (threshold 1, strength 0.85), the exposure is 0.45. The shadows of the grade have no blue any more. The blue haze begins 46 m out.
 - **Sand** (`World.shader`): the land takes almost no edge light. New wind ripples (`_Ripple`) fade with distance and on steep sand. Both work only when `_Land` is on, so stage 1 does not change.

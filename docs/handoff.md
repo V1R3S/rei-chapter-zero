@@ -1,17 +1,27 @@
 # Handoff
 
-**Updated:** 2026-12-25, after 38 more models from Tripo and a picture of each one that stands in the game or in the desert. For a new session in Claude Code or Codex: read `AGENTS.md`, then this page.
+**Updated:** 2026-12-25, after an audit of the repository and its fixes ("The audit", below). For a new session in Claude Code or Codex: read `AGENTS.md`, then this page.
 
 ## Goal right now
 The game in the look **Midnight Rain**, on the branch `midnight-rain`, as Khaled wants it after his 35 points (short in `docs/decisions.md`). His word overrides every critic. The four commits of the night (`5015c28`, `4e4aff6`, `ec03016`, `698c8f5`) are explained at the top of `docs/for-khaled.md`. **Where we stopped: Khaled found the look of stage 2 very cheap. It has a new light now, after his four paintings, and waits for his verdict.** Next: that verdict, and Tripo again: 39 models are made, 23 of them stand in the game, and Khaled will send new files for the ten that wait. Builds, trailer, voice over and gameplay video come last.
 
-**Git:** on 2026-12-25 Khaled said "push everything": GitHub `main` and `midnight-rain` are the same and hold everything up to this note (the Tripo models and their pictures, the moving cover for itch.io, the thirteen devlog posts for itch.io with their covers, the links on the website). No build was made since the telephone box went in: Khaled said not yet.
+**Git:** on 2026-12-25 Khaled said "push everything": GitHub `main` and `midnight-rain` are the same and hold everything up to `0d62414` (the Tripo models and their pictures, the moving cover for itch.io, the thirteen devlog posts for itch.io with their covers, the links on the website). No build was made since the telephone box went in: Khaled said not yet.
+
+## The audit of 2026-12-25
+- **Fixed in the texts:** "every final decision" instead of "every decision". 23 texture sets everywhere, and the links of the three desert textures. The well, the mushroom and the mine cart of other makers are called stand-ins. "Not pushed" is gone. There is one credit text for the itch.io page: `media/itch/credits.html`. System requirements and how to start the game are written, with estimated numbers.
+- **Decided by Khaled:** the voices will be made with ElevenLabs, none exists yet. More Tripo models are planned. He set the itch.io page to public, without a game file yet.
+- **Still open:**
+  - The five pictures on the home page of the website and the screenshots of the itch.io page are older than the Tripo models. They wait for the pictures at the end, together with the builds.
+  - A test on an ordinary laptop. Then the numbers of the system requirements are corrected.
+  - Which tool painted Khaled's ten target pictures and his four desert paintings. Then they go into `submission/declaration.md`.
+  - A native reader for the Arabic and the Chinese.
+  - The credits in the game show their new words only after a new build.
 
 ## Stage 2, where it stands
 - **What it is:** "Borrowed Shade", a dried-out sea of sand in the last minutes before night. Khaled ordered the complete remake on 2026-12-25. Five places on real land now, with borders, passages and doors. In no build, connected to nothing: its pictures are for the trailer. The plan and what is built: `docs/stage-2.md`.
 - **Look at it:** open `game/Assets/_Rei/Scenes/Stage2.unity` and press Play. A pilot plays. **F1:** you play. **F2:** hides all writing, for films. **R:** starts again. **Q or the right mouse button:** look back. Build it again with `tools/world/run.sh 'Map.Stage2()' 500`. Changes made by hand in the scene are lost then.
 - **What Khaled said after the push:** "I still believe that the Stage look very cheap." "The gap between Stage 1 and 2 is so big they don't seem to be made by the same developer." "The ship looks very small and unrealistic. The vibe is not horror more like shopping." He gave four paintings as targets for light, air and materials (not for the layout) and a written brief: cameras, map and gameplay stay, stage 1 is the measure.
-- **The new light (`0e1a619`, `3b1e541`, not pushed):** a weaker, warmer sun under a deep navy sky, blue haze in the far, lanterns with pools of light on the sand, darker ground under everything that stands, a ship 1.4 times as big with a lit hatch, a red carpet and broad shafts of light in the hall, thin dust, eyes in the dark. Causes, changes and what is open: `docs/stage-2.md`, "The light of Khaled's paintings". The decisions are the lines about the light, the lanterns, the ship and the eyes near the end of `docs/decisions.md`.
+- **The new light (`0e1a619`, `3b1e541`, on GitHub since 2026-12-25):** a weaker, warmer sun under a deep navy sky, blue haze in the far, lanterns with pools of light on the sand, darker ground under everything that stands, a ship 1.4 times as big with a lit hatch, a red carpet and broad shafts of light in the hall, thin dust, eyes in the dark. Causes, changes and what is open: `docs/stage-2.md`, "The light of Khaled's paintings". The decisions are the lines about the light, the lanterns, the ship and the eyes near the end of `docs/decisions.md`.
 - **An independent reviewer compared nine frames with the paintings** after the first of the two commits: 4 of 10 before, 6 of 10 after, "nearly" the same developer as stage 1, horror from 3 to 6, "the market is still half shopping". The second commit fixes the top points. No reviewer has judged it again.
 - **The pilot** reached the ship in 2:25, caught once, on the state between the two commits.
 - **The film is for the trailer:** "it's not up to play just to watch this part". It is graded in After Effects afterwards. The old one (`builds/stage2-run.mp4`, private, not in Git) shows the state of `73c2475` with the old light. The new one is `builds/stage2-new-look-1080p.mp4` (1920x1080, 2:29, 193 MB), and its single pictures lie in `builds/stage2-film/` for After Effects. Both private, not in Git.
@@ -41,7 +51,7 @@ The game in the look **Midnight Rain**, on the branch `midnight-rain`, as Khaled
 ## Khaled's 35 points
 - **Built:** all except the ones below. New this night: 13 (gate passage, bus board gone), 17 (in the grass the rabbit keeps its ivory and red scarf), 22 (the twin is lifted less out of the dark), 23 and 24 (crystals on the floor, solid pillars), 25 (ears, guests and seats in the bus).
 - **First answer, not the last:** 16 and 19. The far distance is one dark haze, so the giant's light reads clearly in the gorge.
-- **Still open:** 15 and 16 (the plain ground and the flat path of the high grass, the field of view), **19 (the gorge, the biggest one)**, 26 (voices: Khaled records them), and the rest of 32 (things without a meaning).
+- **Still open:** 15 and 16 (the plain ground and the flat path of the high grass, the field of view), **19 (the gorge, the biggest one)**, 26 (voices: they will be made with ElevenLabs), and the rest of 32 (things without a meaning).
 
 ## State
 - **Flicker:** two ways lay at the same height. Crossing ways now lie 2 cm apart. `Map.Gaps` and `Map.Flicker` measure it, `Map.NotSolid` lists things you fall through (`docs/tech-spec.md`).
@@ -57,7 +67,7 @@ The game in the look **Midnight Rain**, on the branch `midnight-rain`, as Khaled
 - **Open from the reviews:** the twin has gaps at ears and arms and takes no colored light. The stones of the gate passage read as smooth blocks. Rain falls inside the gate, the mill and the mouth of the cave. In the cave halos have no source and the moss is mint. A shirt on the washing line has loose sleeves. The giant has no texture. The floor of the bus tunnel has a roof material.
 - The new builds: `World.shader` has more variants since stage 2, look at the size.
 - New pictures for the website: most still show the game before the 35 points. The README shows the new pictures of the itch.io page since 2026-12-25 (`media/itch/`). No new key image.
-- Two texts for the form of the jam that nobody has written: system requirements and launch instructions for the Windows ZIP (`submission/checklist.md`).
+- System requirements and launch instructions for the Windows ZIP are written (`submission/itch-paste.md`), but their numbers are an estimate until a laptop is tested.
 - Not measured since the rabbit and the light became slower: waiting times (`Map.Fair()`), how often a blind run is caught, the longest gap.
 - `main` was moved forward to `midnight-rain` on 2026-12-25 before five in the morning, after every check had passed (the task of the night asked for it). Moving `main` also publishes the website from `site/`, with devlogs 008 to 010.
 - Nobody has judged the pictures again since the fixes.
@@ -72,6 +82,6 @@ The decisions and what to do together are in `docs/for-khaled.md`: play it, choo
 
 ## Next step
 1. **The ten Tripo models that wait.** Khaled wants to try Tripo Studio's own tools on them (Segment, Fill Parts, Rig) and will send new files. Then they are fitted: parts that move, or parts of ours.
-2. **With Khaled:** he judges the new look of stage 2 and plays stage 1 with a real mouse. The commits are pushed when he says so.
+2. **With Khaled:** he judges the new look of stage 2 and plays stage 1 with a real mouse.
 3. **Alone:** the twin, then the gorge (19) and the ground of the high grass (15).
 4. **Last:** the builds (with the web build measured with its 23 Tripo models), the trailer with the film of stage 2, the voice over and the gameplay video.

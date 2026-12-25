@@ -1,6 +1,6 @@
 # itch.io: the steps, one by one
 
-For Khaled. The page is already on itch.io, with the design he chose on 2026-12-25 (cream frames, cards side by side).
+For Khaled. The page is already on itch.io, with the design he chose on 2026-12-25 (cream frames, cards side by side). He set it to public that day. It has no game file yet.
 All files are in `media/itch/`. Open `media/itch/preview.html` first: the page should look like that.
 What goes into each field, and why: `submission/itch-paste.md`.
 
@@ -10,7 +10,7 @@ What goes into each field, and why: `submission/itch-paste.md`.
 2. **Description:** replace two pictures with the new files of the same name: `4-five-places.jpg` and `5-how-to-play.jpg`.
 3. **Description:** replace `0-blink.gif`. The cave looks like the game again.
 4. **Screenshots:** delete the old ones. Upload, in this order: `shot-1-village.jpg`, `shot-2-grass.jpg`, `shot-3-gorge.jpg`, `shot-4-cave.jpg`, `shot-5-friend.jpg`, `shot-6-bus.jpg`.
-5. **Credits:** after "the logo," add "the pieces of the menus,". The new menus are made from a ChatGPT picture.
+5. **Credits:** paste the whole text of `credits.html` again and add the links. It is new since 2026-12-25: it names the Tripo models and says that more are planned. Which AI tool did what stands in the box "Statement of AI usage" (text in `submission/itch-paste.md`), not in the description.
 6. **Save.** Leave the visibility as it is.
 
 `6-stuck.jpg`, `7-the-bus.jpg`, the banner, the cover, the background and the other texts stay.
@@ -20,21 +20,21 @@ The order in the description: `0-blink.gif`, the text of `description.html`, `1-
 ## B. When the game is finished
 
 1. The game changed since 2026-12-25? Make the pictures new: `bash media/itch/remake.sh <folder with the newest captures>`. Look at every picture in `preview.html`.
-2. **Credits:** the last text of `credits.html` has a new sentence since 2026-12-25: the 23 models in the game that were made with Tripo 3D, by name. Paste the text again. Every new Tripo model adds its name there.
+2. **Credits:** `credits.html` changes when a new Tripo model stands in the game (its name and the numbers) Paste the text again. When the voices are in, "will be made" becomes "were made" in the "Statement of AI usage".
 3. Pack two zips:
    - `dont-look-away-windows.zip`: everything in `builds/windows/`, except the folder whose name ends in `DontShipItWithYourGame`.
    - `dont-look-away-web.zip`: everything in `builds/web/`. `index.html` must lie at the top of the zip, not inside a folder.
 4. **Uploads:** the web zip, tick "This file will be played in the browser". The Windows zip, tick "Windows".
 5. **Embed options:** embed in page, 960 x 540, fullscreen button on, everything else off.
 
-## C. Check, then make it public
+## C. Check, when the game is on the page
 
 1. No picture may stand in a box. If one does, Background 2 is not exactly `#0f2a33`, or it is see-through.
 2. Click all links.
 3. Press "Run game" and play a minute. Hold the right mouse button: no menu of the browser may open.
 4. Download the Windows zip, unpack it and start it.
 5. Look at the page on a phone.
-6. Go on with `submission/checklist.md`. Making the page public is the last step.
+6. Go on with `submission/checklist.md`. The page itself is public already.
 
 ## Good to know
 
