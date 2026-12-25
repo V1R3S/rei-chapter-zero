@@ -145,13 +145,16 @@ namespace Rei
 
         void OnStep()
         {
-            voices.PlayAt("follower_step", follower.transform.position);
+            // In the gorge the wind is wide and you look forward to jump: there its steps are louder (Khaled, 2026-12-26).
+            voices.PlayAt("follower_step", follower.transform.position, run.Place == 3 ? InTheWind : 1f);
             float behind = Vector3.Distance(follower.transform.position, hero.transform.position);
             if (behind > NearOut) isClose = false;
             if (isClose || behind > NearIn) return;
             isClose = true;
             voices.PlayAt("follower_near", follower.transform.position);
         }
+
+        const float InTheWind = 1.5f; // times as loud
 
         void OnFollower(FollowerState state)
         {
@@ -194,7 +197,25 @@ namespace Rei
             if (Hiding.IsGrassAt(at)) return; // the grass is louder
             voices.Play("step_" + Ground(at), Mathf.Lerp(0.55f, 1f, strength));
             if (IsInRain) voices.Play("step_wet", Mathf.Lerp(0.5f, 1f, strength)); // cloth on wet ground
+            // On the narrow ways of the gorge small stones go over the edge beside your foot (Khaled, 2026-12-26). Only at an edge, and not at every step.
+            if (run.Place != 3 || Time.time < nextGravel || !AtAnEdge(at)) return;
+            nextGravel = Time.time + Random.Range(0.45f, 1f);
+            voices.PlayAt("gravel_edge", at, Mathf.Lerp(0.6f, 1f, strength));
         }
+
+        const float EdgeNear = 0.8f, EdgeDeep = 2.5f; // metres beside the foot, and how deep it goes down there
+        float nextGravel;
+        int floors;
+
+        bool AtAnEdge(Vector3 feet)
+        {
+            if (floors == 0) floors = LayerMask.GetMask("Ground", "Cover");
+            foreach (Vector3 aside in Sides)
+                if (!Physics.Raycast(feet + aside * EdgeNear + Vector3.up * 0.4f, Vector3.down, EdgeDeep, floors, QueryTriggerInteraction.Ignore)) return true;
+            return false;
+        }
+
+        static readonly Vector3[] Sides = { Vector3.left, Vector3.right, Vector3.forward, Vector3.back };
 
         static readonly int Inside = Shader.PropertyToID("_ReiInside");
 

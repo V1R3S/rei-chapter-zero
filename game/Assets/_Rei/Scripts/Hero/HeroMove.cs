@@ -204,7 +204,30 @@ namespace Rei
             if (IsGliding) change = settings.glideForward / settings.glideTurnTime;
             else if (!IsGrounded) change *= settings.airControl;
             flat = Vector3.MoveTowards(flat, target, change * time);
-            return (before + flat) / 2f * time;
+            Vector3 step = (before + flat) / 2f * time;
+            return LooksBack && IsGrounded ? AwayFromTheEdge(step) : step;
+        }
+
+        /// <summary>The player holds the key for looking behind: the view shows what follows, not the way. MouseLook says so.</summary>
+        public bool LooksBack { get; set; }
+
+        static readonly float[] AlongTheEdge = { 25f, -25f, 50f, -50f, 75f, -75f }; // degrees
+
+        // Whoever looks behind does not see where the path ends. So the rabbit does not run over an edge while you hold that key (Khaled: on a thin
+        // path, looking behind must not surprise). It goes on along the edge, or it stops there. A jump is still a jump: you can always throw yourself.
+        Vector3 AwayFromTheEdge(Vector3 step)
+        {
+            if (step == Vector3.zero || !EndsInAFall(step)) return step;
+            foreach (float turn in AlongTheEdge)
+            {
+                Quaternion aside = Quaternion.Euler(0f, turn, 0f);
+                Vector3 other = aside * step * Mathf.Cos(turn * Mathf.Deg2Rad);
+                if (EndsInAFall(other)) continue;
+                flat = aside * flat * Mathf.Cos(turn * Mathf.Deg2Rad);
+                return other;
+            }
+            flat = Vector3.zero;
+            return Vector3.zero;
         }
 
         // Whoever lies on the belly cannot steer. So a throw that landed never slides on into a deep hole.

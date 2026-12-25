@@ -1,25 +1,33 @@
 // Place 3, the gorge: from the back door of the mill over rock towers and a stone hand to the mouth of the cave.
-// Nothing follows you here. You hide in clouds that drift, and behind rocks on the towers.
+// Since 2026-12-26 you run it on narrow ledges, ruined walkways and broken stone bridges, and what follows you comes along (Ledges.cs).
+// The old gorge, where you glided from tower to tower and nothing followed, is all still here, behind one switch.
 public static partial class Map
 {
+    // ONE LINE BRINGS THE OLD GORGE AND THE GLIDE BACK: set this to true, then run tools/world/all.sh. Khaled switched them off on 2026-12-26 until he has played the new gorge.
+    // It decides what Map.Gorge() builds, the ways of the virtual player, where the light looks, if the ears carry you from the gorge on (Rules.cs), and if something follows you there.
+    public const bool GorgeOld = false;
+    public static P[] GorgeWay => GorgeOld ? GorgeWayOld : LedgeWay;
+    public static P[] GorgeFastWay => GorgeOld ? GorgeFastWayOld : LedgeWay; // the new gorge has one way so far
+    static Looks[] GorgeLooks => GorgeOld ? GorgeLooksOld : LedgeLooks;
+
     public static readonly Vector3 GorgeStart = new Vector3(-16.6f, 33.5f, 207f), GorgeLamp = new Vector3(18f, 60f, 372f);
 
     // Behind the rock on every tower you wait for a cloud.
     // One lantern on every island you land on, beside the landing and never on it.
     static readonly (float x, float z, float yaw, char kind)[] gorgeLanterns = { (-16.8f, 224.2f, 200f, 'a'), (-26.6f, 245.4f, 160f, 'b'), (-12f, 263.8f, 210f, 'c'), (-16.8f, 279.2f, 170f, 'a'), (-10.6f, 288f, 200f, 'b'), (-18.2f, 306.2f, 150f, 'c') };
 
-    public static readonly P[] GorgeWay =
+    public static readonly P[] GorgeWayOld =
     {
         new P(-16.6f, 207f), new P(-14.8f, 207.4f), new P(-14.8f, 209.8f), new P(-18.2f, 225.2f, 1, 'g'), new P(-20f, 226.4f), new P(-19.9f, 229f), new P(-28.2f, 246.6f, 2, 'g'), new P(-25f, 246.8f), new P(-24.2f, 250f), new P(-13.4f, 265f, 3, 'g'), new P(-15.9f, 267f), new P(-15.8f, 269.4f), new P(-22.4f, 278.6f, 4, 'g'),
         new P(-18.2f, 280.4f), new P(-11.9f, 289.2f, 5, 'g'), new P(-14f, 289.8f), new P(-19.6f, 307.4f, 0, 'g'), new P(-20f, 313f), new P(-20f, 322f)
     };
     // Straight on, over the column of warm air, past the second tower
-    public static readonly P[] GorgeFastWay =
+    public static readonly P[] GorgeFastWayOld =
     {
         new P(-16.6f, 207f), new P(-14.8f, 207.4f), new P(-14.8f, 209.8f), new P(-18.2f, 225.2f, 1, 'g'), new P(-15.4f, 224.9f), new P(-15.2f, 229.6f), new P(-13.4f, 265f, 3, 'g'), new P(-15.9f, 267f), new P(-15.8f, 269.4f), new P(-11.9f, 289.2f, 5, 'g'), new P(-14f, 289.8f), new P(-19.6f, 307.4f, 0, 'g'), new P(-20f, 313f), new P(-20f, 320f)
     };
 
-    static readonly Looks[] GorgeLooks =
+    static readonly Looks[] GorgeLooksOld =
     {
         new Looks("Mill door and first tower", -60, 30, 200, 224, 16f, (4.4f, 234.6f, 1.2f), (-13.8f, 240.4f, 1.6f), (-16.7f, 232.1f, 0.4f), (-8.6f, 229.1f, 0.7f)),
         new Looks("First to second tower", -60, 30, 224, 245.5f, 16f, (-20.7f, 237.0f, 0.2f), (-27.6f, 247.1f, 0.2f), (-32.4f, 251.5f, 0.7f), (-19.6f, 248.4f, 0.4f)),
@@ -32,10 +40,11 @@ public static partial class Map
     {
         var scene = EditorSceneManager.GetActiveScene(); if (scene.path != ScenePath) return "Open " + ScenePath + " first";
         Materials(); Colors(); mats.Clear(); meshes.Clear(); var world = GameObject.Find("World").transform; Group(world, "Place_3_Gorge");
-        Mill(); Towers(); Temple(); StoneHand(); Air(); FallInto("Fall into the mist", -15f, 4f, 262f, 260f, 9f, 190f);
+        Mill(); Towers(); Temple(); StoneHand(); Air();
+        if (GorgeOld) FallInto("Fall into the mist", -15f, 4f, 262f, 260f, 9f, 190f); else Ledges();
         var hides = T("Hiding places", lightGroup); Physics.SyncTransforms(); foreach (var p in GorgeWay.Where(p => p.hide > 0)) T("Hide " + p.hide, hides, new Vector3(p.x, Height(p.x, p.z, 40f), p.z));
         MakeLooks(lightGroup, GorgeLooks, 4.4f, 1.5f);
-        LanternPosts((x, z) => Height(x, z, 40f), gorgeLanterns);
+        if (GorgeOld) LanternPosts((x, z) => Height(x, z, 40f), gorgeLanterns); else LanternPosts((x, z) => Height(x, z, 40f), ledgeLanterns);
         EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
         return $"gorge built: {blocks.GetComponentsInChildren<Collider>().Length} colliders, {place.GetComponentsInChildren<MeshRenderer>().Length} things";
     }
@@ -84,8 +93,8 @@ public static partial class Map
         Tower("Second tower", "Rock_Tower_2", -27f, 248f, 27.5f, 5f, 822); Unseen("Lean-to", blocks, new Vector3(-27.6f, 28.5f, 248.9f), new Vector3(3.4f, 2.1f, 0.5f), Cover, Quaternion.Euler(-14f, 8f, 0f)); Put("Lean_To", art, new Vector3(-27.6f, 27.5f, 248.9f), 8f); Flag("Wind_Flags_b", -30.4f, 27.5f, 247.4f, 1f, 0.3f); Whole(Put("Bent_Tree_b", art, new Vector3(-24f, 27.5f, 245f), -100f));
         // Somebody camped here and waited for a friend who had no feather
         Put("Camp", art, new Vector3(-29.6f, 27.5f, 246.2f), 200f, 1.15f);
-        // The rope bridge from the mill has torn. It hangs down the first tower.
-        Put("Rope_Bridge", art, new Vector3(-17f, 30.5f, 221.8f)); Put("Rope_Bridge_End", art, new Vector3(-14.4f, 33.5f, 210f));
+        // The rope bridge from the mill has torn. It hangs down the first tower. (In the new gorge a broken bridge of stone stands there.)
+        if (GorgeOld) { Put("Rope_Bridge", art, new Vector3(-17f, 30.5f, 221.8f)); Put("Rope_Bridge_End", art, new Vector3(-14.4f, 33.5f, 210f)); }
         // Rocks out in the mist, far from the way. Their heads are sharp: nobody can land there.
         foreach (var (model, x, y, z, yaw, size) in new[] { ("Rock_Tower_4", 12f, 23f, 292f, -12f, 1f), ("Rock_Needle_a", 2f, 19f, 240f, 30f, 1f), ("Rock_Needle_b", -41f, 21f, 258f, 0f, 1f), ("Rock_Needle_a", -40f, 17f, 292f, 160f, 1.2f), ("Rock_Needle_b", 21f, 24f, 270f, 70f, 1.1f) }) Put(model, art, new Vector3(x, y, z), yaw, size);
         // The waterfall on the left drops into the mist. The walls break off at different heights, no two tops are the same.
@@ -120,8 +129,8 @@ public static partial class Map
 
     static void Air()
     {
-        // Air that climbs: a column of thin pale lines. It lifts whoever was too low. (In the code it is still called warm air.)
-        foreach (var (x, z, top) in new[] { (-14.4f, 245.6f, 35f), (-19.4f, 260f, 32f), (-16.8f, 273.6f, 30f), (-17.4f, 298.4f, 27.5f) })
+        // Air that climbs: a column of thin pale lines. It lifts whoever was too low. (In the code it is still called warm air.) Only where you glide: in the old gorge.
+        foreach (var (x, z, top) in GorgeOld ? new[] { (-14.4f, 245.6f, 35f), (-19.4f, 260f, 32f), (-16.8f, 273.6f, 30f), (-17.4f, 298.4f, 27.5f) } : new (float, float, float)[0])
         {
             var g = T("Warm air", zones, new Vector3(x, 9f, z)); g.gameObject.layer = ZoneLayer; float h = top - 9f; var box = g.gameObject.AddComponent<CapsuleCollider>(); box.isTrigger = true; box.radius = 2.5f; box.height = h + 5f; box.center = Vector3.up * h / 2f; var air = g.gameObject.AddComponent<WarmAir>(); var so = new SerializedObject(air); so.FindProperty("height").floatValue = h; so.ApplyModifiedPropertiesWithoutUndo();
             var beam = T("Air", g); beam.rotation = Quaternion.LookRotation(Vector3.up); beam.localScale = new Vector3(2.5f, 2.5f, h + 5f); /* its rags reach a little higher than it lifts, so you see it against the sky */ beam.gameObject.AddComponent<MeshFilter>().sharedMesh = BeamMesh(); var r = beam.gameObject.AddComponent<MeshRenderer>(); r.sharedMaterial = Mat("Air_Updraft"); r.shadowCastingMode = ShadowCastingMode.Off; r.receiveShadows = false;

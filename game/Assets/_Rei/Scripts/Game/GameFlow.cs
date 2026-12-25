@@ -74,6 +74,7 @@ namespace Rei
             giantsLight.CaughtHero += OnCaughtByLight;
             follower.CaughtHero += OnCaughtByFollower;
             run.StartGame();
+            hero.canGlide = places[0].canGlide; // the ears carry you only from the place that gives them
             Enter(places[0]);
             if (!hasTitle) { StartAt(places[0]); return; }
             Hands(false);

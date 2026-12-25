@@ -32,7 +32,7 @@ public static partial class Map
         var all = new List<Place> { MakePlace(world, "Place_1_Village", 1, Start, LooksOf(world, "Place_1_Village"), Lamp, null, false) };
         if (world.Find("Place_5_Road"))
         {
-            var p = MakePlace(world, "Place_5_Road", 5, RoadStart, LooksOf(world, "Place_5_Road"), RoadLamp, new[] { new Vector3(RoadX, RoadY(405.6f), 405.6f), RoadStart }, true);
+            var p = MakePlace(world, "Place_5_Road", 5, RoadStart, LooksOf(world, "Place_5_Road"), RoadLamp, new[] { new Vector3(RoadX, RoadY(405.6f), 405.6f), RoadStart }, GorgeOld /* the ears carry you only where you got them in the gorge */);
             p.lamp.localScale = Vector3.one * RoadGiant; all.Add(p);
             // On the road it is a little faster while nobody sees it, and it never falls far behind (Khaled, 2026-12-26): 4.95 m/s against your 5.4, and 12 m instead of 15.
             // It still starts behind the closed door and only when you are far enough ahead, so it never appears right behind you from nowhere.
@@ -44,7 +44,8 @@ public static partial class Map
             // It does not come in behind you: it stands between its likenesses, and your way becomes its way when you have walked past it (Follower.BeginStanding)
             p.followerStands = p.followerWay[0]; p.followerStands.name = "It stands here first"; p.followerStands.rotation = Quaternion.Euler(0f, CaveStandYaw, 0f); var past = T("Past the one that stands", p.transform.Find("Rules"), CavePast.center); past.gameObject.layer = ZoneLayer; var pastBox = past.gameObject.AddComponent<BoxCollider>(); pastBox.isTrigger = true; pastBox.size = CavePast.size; p.followerPassed = pastBox; EditorUtility.SetDirty(p);
         }
-        if (world.Find("Place_3_Gorge")) all.Insert(1, MakePlace(world, "Place_3_Gorge", 3, GorgeStart, LooksOf(world, "Place_3_Gorge"), GorgeLamp, null, true));
+        // The new gorge: no glide, and what follows you comes along, out of the mill behind you. The old one: you glide, and nothing follows, because it cannot fly.
+        if (world.Find("Place_3_Gorge")) all.Insert(1, MakePlace(world, "Place_3_Gorge", 3, GorgeStart, LooksOf(world, "Place_3_Gorge"), GorgeLamp, GorgeOld ? null : new[] { new Vector3(-15f, 33.5f, 196.4f), GorgeStart }, GorgeOld));
         if (world.Find("Place_2_Grass"))
         {
             var p = MakePlace(world, "Place_2_Grass", 2, GrassStart, LooksOf(world, "Place_2_Grass"), GrassLamp, new[] { new Vector3(-12f, 47.1f, 106f), GrassStart }, false); p.followerPace = 0.88f; all.Insert(1, p);

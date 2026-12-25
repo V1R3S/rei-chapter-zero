@@ -24,7 +24,7 @@
 public static partial class Player
 {
     static HeroMove hero; static Gamepad pad; static Mouse mouse; static StringBuilder log; static int fps, seed, minutes;
-    static Vector2 stick; static bool jump; static bool failed; static float clock; static bool shots; static string part, filmName; static bool gates; static int gate; static float nextGate; static bool InGate() { float z = Pos.z; return z > 101f && z < 119f || z > 189f && z < 209f || z > 309f && z < 328f || z > 401f && z < 418f; } static string otherWay; static int film = -1; static Follower traced; public static float traceFrom = -99f;
+    static bool lookBack; /* the virtual player holds the key for looking behind: the right mouse button */ static Vector2 stick; static bool jump; static bool failed; static float clock; static bool shots; static string part, filmName; static bool gates; static int gate; static float nextGate; static bool InGate() { float z = Pos.z; return z > 101f && z < 119f || z > 189f && z < 209f || z > 309f && z < 328f || z > 401f && z < 418f; } static string otherWay; static int film = -1; static Follower traced; public static float traceFrom = -99f;
     static Vector3 Pos => hero.transform.position;
     static float Dt => 1f / fps;
     // A moment picture by picture: from, every, how many. (Player.Series = new Vector3(10.2f, 0.05f, 16f)) == default ? "" : await Player.Run("careful4")   -> builds/check/series-00.png ...
@@ -51,9 +51,9 @@ public static partial class Player
         set.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus; set.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView; Application.runInBackground = true;
         var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); pad = InputSystem.AddDevice<Gamepad>("TestPad"); mouse = InputSystem.AddDevice<Mouse>("TestMouse");
         Time.captureDeltaTime = Dt;
-        var done = new TaskCompletionSource<bool>(); int last = -1;
+        var done = new TaskCompletionSource<bool>(); int last = -1; bool heldBack = false; lookBack = false;
         var stack = new Stack<IEnumerator>();
-        stack.Push(what == "toy" ? Toy() : what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "idle" ? Idle() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "cave" ? CaveRules() : what == "feel" ? Feel() : what.StartsWith("grid") ? Grid(what[4] - '0') : what == "switches" ? Switches() : what.StartsWith("whole") ? Whole(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "meet" ? Meet() : what.StartsWith("steps") ? Steps(what[5] - '0') : what == "feather" ? TakeFeather() : what.StartsWith("stand") ? Stand(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("camera") ? CameraWalk() : Shots());
+        stack.Push(what == "toy" ? Toy() : what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "idle" ? Idle() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "cave" ? CaveRules() : what == "ledge" ? LedgeRules() : what == "feel" ? Feel() : what.StartsWith("grid") ? Grid(what[4] - '0') : what == "switches" ? Switches() : what.StartsWith("whole") ? Whole(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "meet" ? Meet() : what.StartsWith("steps") ? Steps(what[5] - '0') : what == "feather" ? TakeFeather() : what.StartsWith("stand") ? Stand(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("camera") ? CameraWalk() : Shots());
         Action tick = null;
         tick = () =>
         {
@@ -77,6 +77,7 @@ public static partial class Player
             var push = Quaternion.Euler(0f, -hero.ViewAngle, 0f) * new Vector3(stick.x, 0f, stick.y); // "stick" is a direction in the world, the hero runs where the view looks
             var state = new GamepadState { leftStick = new Vector2(push.x, push.z) }; if (jump) state = state.WithButton(GamepadButton.South);
             InputSystem.QueueStateEvent(pad, state);
+            if (lookBack != heldBack) { heldBack = lookBack; InputSystem.QueueStateEvent(mouse, heldBack ? new MouseState().WithButton(MouseButton.Right) : new MouseState()); }
         };
         InputSystem.onBeforeUpdate += tick;
         try { await done.Task; }
@@ -317,7 +318,7 @@ public static partial class Player
         while (p < way.Length && clock - began < 150f)
         {
             int before0 = caught; if (it.Mind.State == FollowerState.Walks) close = Mathf.Min(close, it.Mind.Behind);
-            if (careful && (p == 1 || way[p - 1].hide > 0)) { c = p == 1 ? 0 : parts.FindIndex(q => q.hide == way[p - 1].hide); stick = Vector2.zero; float w = 0f; while (w < 12f && caught == before0 && !Map.CanGo(brain, (number == 3 ? parts = Map.Crossings(chosen) : parts)[c].run, 0.12f)) { /* clouds drift: look again every time */ yield return null; w += Dt; if (it.Mind.State == FollowerState.Walks && it.Mind.Behind < 7f) { float s = clock; looks++; yield return Turn(180f, 0.35f, 1.6f); yield return Turn(-180f, 0.35f, 0.1f); w += clock - s; } } waited += w; longest = Mathf.Max(longest, w); }
+            if (careful && (p == 1 || way[p - 1].hide > 0)) { c = p == 1 ? 0 : parts.FindIndex(q => q.hide == way[p - 1].hide); stick = Vector2.zero; float w = 0f; while (w < 12f && caught == before0 && !Map.CanGo(brain, (number == 3 ? parts = Map.Crossings(chosen) : parts)[c].run, 0.12f)) { /* clouds drift: look again every time */ yield return null; w += Dt; /* While it waits for the light it holds the key for looking behind, like a person would: the view swings round in a sixth of a second and what follows stands. It lets go when the way is free. */ bool near = it.Mind.State != FollowerState.Off && it.Mind.State != FollowerState.Hidden && it.Mind.Behind < 10f; if (near && !lookBack) looks++; lookBack = near; } if (lookBack) { lookBack = false; yield return Wait(0.2f); w += 0.2f; } waited += w; longest = Mathf.Max(longest, w); }
             var to = new Vector2(way[p].x, way[p].z); bool jumpHere = way[p].how == 'j'; if (way[p].how == 'g') { stick = Vector2.zero; yield return GlideTo(to, () => caught > before0); } int before = before0; float t = 0f; Vector3 old = Pos;
             // An old door that is still closed: the careful one looks back until there is room below it, the clumsy one runs against it
             var door = UnityEngine.Object.FindObjectsByType<Gate>(FindObjectsInactive.Exclude).FirstOrDefault(g => !g.IsOpen && to.y > g.Entry.z && Pos.z < g.Entry.z);
@@ -399,6 +400,28 @@ public static partial class Player
     {
         float began = clock, next = 0f; int n = 0; while (flow.Now == GameFlow.State.Bus && clock - began < 40f) { if (clock - began >= next) { ScreenCapture.CaptureScreenshot($"../builds/check/end-{n++:00}.png"); var it = UnityEngine.Object.FindAnyObjectByType<Follower>(); log.AppendLine($"  {clock - began:0.00} s: hero {Pos}, camera {Camera.main.transform.position}, looks {Camera.main.transform.eulerAngles}, it {it.Mind.State} {it.Mind.Behind:0.0} m behind at {it.Mind.Position}"); next += n < 30 ? 0.1f : 1f; } yield return null; }
         log.AppendLine($"  the drive out took {clock - began:0.0} s, {n} pictures end-*.png, then {flow.Now}: {flow.Last.lights} lights, {Result.Clock(flow.Last.seconds)}, best {flow.LastWasBest}"); yield return Wait(1.2f); ScreenCapture.CaptureScreenshot("../builds/check/screen-end.png"); yield return null; yield return null;
+    }
+
+    // The promises of the narrow ways in the gorge since 2026-12-26: while you hold the key for looking behind, the rabbit does not run over an edge. Without it, it does,
+    // and then it is back within two seconds. A throw over a gap still works while you look behind.
+    static IEnumerator LedgeRules()
+    {
+        var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); var brain = UnityEngine.Object.FindAnyObjectByType<LightBrain>(); var it = UnityEngine.Object.FindAnyObjectByType<Follower>(); int bad = 0;
+        void Must(bool ok, string what) { if (!ok) { bad++; log.AppendLine("  BROKEN: " + what); } }
+        flow.StartAt(flow.PlaceNumber(3)); yield return Wait(0.8f); brain.IsBlind = true; it.IsHarmless = true;
+        var way = Map.InWorld(Map.GorgeWay); int at = 1; IEnumerator To(int point) { for (; at <= point && !failed; at++) { var to = new Vector2(way[at].x, way[at].z); if (way[at].how == 'j') yield return JumpTo(to, at); else yield return WalkTo(to); } }
+        int onWalkway = Array.FindIndex(way, p => p.hide == 2); yield return To(onWalkway); if (failed) yield break; brain.IsBlind = true;
+        // 1. Looks behind and pushes straight at the edge, then along the walkway with a pull to the side
+        float y = Pos.y; lookBack = true; yield return Wait(0.3f); stick = Vector2.right; yield return Wait(1.5f); log.AppendLine($"looks behind and pushes at the edge for 1.5 s: at {Pos}, {(hero.IsGrounded ? "stands" : "IN THE AIR")}"); Must(hero.IsGrounded && Mathf.Abs(Pos.y - y) < 0.4f, "it ran over the edge while looking behind");
+        stick = new Vector2(0.5f, 0.87f); Vector3 from = Pos; yield return Wait(1.4f); log.AppendLine($"looks behind and runs along it with a pull to the side for 1.4 s: {Vector3.Distance(from, Pos):0.0} m further, at {Pos}, {(hero.IsGrounded ? "stands" : "IN THE AIR")}"); Must(hero.IsGrounded && Mathf.Abs(Pos.y - y) < 0.5f, "it fell while it ran along the walkway looking behind"); Must(Vector3.Distance(from, Pos) > 1.5f, "it did not get on along the edge"); /* after two metres the broken wall of the walkway stops it, not the edge */
+        stick = Vector2.zero; lookBack = false; yield return Wait(0.4f);
+        // 2. Without the key: over the edge, and how long until it is back
+        stick = Vector2.right; float left = -1f, t = 0f; while (t < 4f) { yield return null; t += Dt; if (left < 0f && !hero.IsGrounded) left = t; if (left >= 0f && hero.IsGrounded && flow.Now == GameFlow.State.Playing && !flow.IsFalling && t - left > 0.3f) break; stick = left < 0f ? Vector2.right : Vector2.zero; }
+        log.AppendLine($"without the key, over the edge: back on the ground {t - left:0.00} s after leaving it, at {Pos}"); Must(left >= 0f, "it did not fall without the key"); Must(t - left < 2f, "a fall took longer than two seconds");
+        // 3. The rest of the way with the key held on every piece of walkway: the jumps must still work
+        brain.IsBlind = true; at = 1; for (int i = 1; i < way.Length; i++) if ((new Vector2(way[i].x, way[i].z) - Flat(Pos)).magnitude < (new Vector2(way[at].x, way[at].z) - Flat(Pos)).magnitude) at = i; at++; lookBack = true; yield return To(way.Length - 2); lookBack = false;
+        log.AppendLine(failed ? "  with the key held all the way: did not get through" : $"with the key held all the way from there: reached {Pos}"); Must(!failed, "the way cannot be run while looking behind");
+        it.IsHarmless = false; log.AppendLine($"the narrow ways: {(bad == 0 ? "KEEP THEIR PROMISES" : bad + " BROKEN")}");
     }
 
     // The promises of the cave since 2026-12-26. The one that follows stands between two figures that look like it. It does not move before you have walked past it,

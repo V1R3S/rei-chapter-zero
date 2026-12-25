@@ -1160,3 +1160,20 @@ MonoBehaviour:
     - 0.11220185
     - 0.11220185
     - 0.11220185
+  - name: gravel_edge
+    group: 6
+    loops: 0
+    inSpace: 1
+    far: 16
+    full: 0
+    varies: 1
+    waits: 0
+    seconds: 0.75
+    clips:
+    - {fileID: 8300000, guid: c725e70696d065d41b3f568e50cf4d94, type: 3}
+    - {fileID: 8300000, guid: 3b7a2dedcb3505c46b7f285ceb1be508, type: 3}
+    - {fileID: 8300000, guid: 4ca5722046a35d842ba03d3d16673716, type: 3}
+    gains:
+    - 0.089125104
+    - 0.089125104
+    - 0.089125104

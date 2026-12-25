@@ -59,7 +59,7 @@ namespace Rei
             // A click catches the mouse, or it would hit the edge of the screen before you have turned around.
             if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame) Cursor.lockState = CursorLockMode.Locked;
 
-            if (IsHeld) { back = 0f; return; }
+            if (IsHeld) { back = 0f; hero.LooksBack = false; return; }
             // Measured against the height of the picture, so a big screen turns as far as a small one.
             Vector2 mouse = look.ReadValue<Vector2>() * (settings.lookSpeed * Options.MouseSpeed / Screen.height);
             goal.x += mouse.x;
@@ -69,6 +69,7 @@ namespace Rei
             // The rabbit keeps running where it ran: only the view turns, so you never run back into what follows you.
             bool held = (Keyboard.current?.qKey.isPressed ?? false) || (Mouse.current?.rightButton.isPressed ?? false) || (Gamepad.current?.leftShoulder.isPressed ?? false);
             back = Mathf.MoveTowards(back, held ? 1f : 0f, Time.deltaTime / BackTime);
+            hero.LooksBack = back > 0.15f; // then the rabbit does not run over an edge (HeroMove)
             hero.ViewAngle = turn.x;
         }
     }
