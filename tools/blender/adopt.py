@@ -3,6 +3,7 @@
     blender -b --factory-startup --disable-autoexec -P tools/blender/adopt.py -- look <file.glb>           a sheet of every piece in the file, with its name
     blender -b --factory-startup --disable-autoexec -P tools/blender/adopt.py -- make                      every model of tools/blender/adopted.py
     blender -b --factory-startup --disable-autoexec -P tools/blender/adopt.py -- make Well Bus             only these
+    blender -b --factory-startup --disable-autoexec -P tools/blender/adopt.py -- tripo [Phone_Box]         Khaled's Tripo models of tools/blender/tripo_list.py, written as Tripo_<name>.fbx
 
 The files of other people have pictures laid on them, and every author paints differently. Ours have none: the color sits in
 the points and the material is one of the layers of the world (kit.MAT, drawn by World.shader). So this
@@ -22,7 +23,7 @@ import numpy as np
 import kit
 from mathutils import Matrix, Vector
 
-OUT = os.path.join(kit.ROOT, "game", "Assets", "_Rei", "Art", "Models")
+OUT = os.environ.get("REI_MODELS_OUT") or os.path.join(kit.ROOT, "game", "Assets", "_Rei", "Art", "Models")  # the variable is only for trying a file out without touching the game
 PICTURES = os.path.join(kit.ROOT, "builds", "check", "models")
 
 
@@ -395,11 +396,12 @@ def look(path):
     sheet(files, min(6, len(files)), os.path.join(PICTURES, "look-" + os.path.basename(path).rsplit(".", 1)[0][:40] + ".png"))
 
 
-def make(only):
-    spec = importlib.util.spec_from_file_location("adopted", os.path.join(HERE, "adopted.py"))
+def make(only, which="adopted"):
+    """which: the list to read. "adopted" (models of other makers) or "tripo_list" (Khaled's Tripo models, written as Tripo_<name>.fbx)."""
+    spec = importlib.util.spec_from_file_location(which, os.path.join(HERE, which + ".py"))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    files = []
+    files, before = [], getattr(module, "BEFORE", "")
     for name, entry in module.MODELS.items():
         if only and not any(name.startswith(o) for o in only):
             continue
@@ -420,18 +422,20 @@ def make(only):
         if not obs:
             print(f"SKIPPED {name}: no piece named {take}")
             continue
-        made = adopt(name, obs, **{k: v for k, v in entry.items() if k not in ("file", "take", "drop", "by", "license", "page", "views")})
-        export(name, made)
+        made = adopt(name, obs, **{k: v for k, v in entry.items() if k not in ("file", "take", "drop", "by", "license", "page", "views", "link", "plan")})
+        export(before + name, made)
         for i, view in enumerate(entry.get("views", [(215, 16), (35, 16)])):
             f = os.path.join(PICTURES, f"_{name}-{i}.png")
             shoot(made, f, view, paint)
             files.append(f)
     if files:
-        sheet(files, 4 if len(files) > 4 else len(files), os.path.join(PICTURES, "adopted" + ("-" + only[0] if only else "") + ".png"))
+        sheet(files, 4 if len(files) > 4 else len(files), os.path.join(PICTURES, which.split("_")[0] + ("-" + only[0] if only else "") + ".png"))
 
 
 args = sys.argv[sys.argv.index("--") + 1:]
 if args[0] == "look":
     look(os.path.abspath(args[1]))
+elif args[0] == "tripo":
+    make(args[1:], "tripo_list")
 else:
     make(args[1:])
