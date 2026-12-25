@@ -64,3 +64,6 @@ __pycache__/
 
 # What Tripo exports: far too big for Git (the telephone box has 167 MB). The link in tripo/README.md opens the same model
 /tripo/**/*.glb
+
+# Video projects of Khaled (After Effects): big, private working files, never in Git
+*.aep
