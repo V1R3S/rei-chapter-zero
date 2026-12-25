@@ -106,7 +106,7 @@ Their pictures, their numbers and their links stand on one page: **[What we made
 
 **The list** has 31 numbers. 23 are for stage 1, **the game we hand in**, and 8 for stage 2, "Borrowed Shade", a scene that is in no build. Some numbers are more than one model: the scarecrows are six, the guests three, and the statue has its head apart. So the 31 numbers are 39 models, and all of them are made.
 
-The proof for each finished model lies in one folder, `tripo/<name>/`: the picture, a screenshot of Tripo Studio and, for the 29 models that stand in the game or in the desert scene, a picture from there while it runs. A free camera took these pictures, so they do not show the view of the player.
+The proof for each finished model lies in one folder, `tripo/<name>/`: the picture, a screenshot of Tripo Studio and, for the 29 models that stand in the game or in the desert scene, a picture from there while it runs. A free camera took these pictures, so they do not show the view of the player. The writing of the game and the giant's light are switched off in them.
 
 | # | Model | What it replaces | Picture | Tripo Studio link |
 |---|---|---|---|---|

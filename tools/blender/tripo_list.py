@@ -5,7 +5,7 @@
 The name of an entry is the name of our stand-in that it replaces (game/Assets/_Rei/Art/Models/<name>.fbx).
 file: what Khaled exported from Tripo Studio. It lies in tripo/<name>/original.glb and is not in Git (far too big).
 link: the page of the model in Tripo Studio. It is the proof the jam asks for, so no entry goes into the game without it.
-tall: metres. tris: the most triangles the game model may have. yaw: degrees it is turned, so its front looks the way our stand-in looks.
+tall: metres. sink: metres of it that stand in the ground. tris: the most triangles the game model may have. yaw: degrees it is turned, so its front looks the way our stand-in looks.
 texture: points of its pictures (1024, a hero 2048). reach: how far the bake looks for the high model, as a part of its height (0.02).
 recolor: a function on its colors (numbers from 0 to 1), if one of them does not belong into our night.
 An entry whose file is not there is skipped, so this list may name models that are still to come. The sizes are those of docs/tripo-list.md.
@@ -30,7 +30,7 @@ MODELS = {
     "Temple": dict(file="tripo/Temple/original.glb", link="https://studio.tripo3d.ai/workspace/generate/ad298830-8381-433b-b8bd-87051eada650", tall=6.6, tris=9000, yaw=180),
     "Swing_Tree": dict(file="tripo/Swing_Tree/original.glb", link="https://studio.tripo3d.ai/workspace/generate/77dd21b5-19e9-4cd7-9a1a-e770af7bce9f", tall=8.14, tris=8000, yaw=180),
     "Statue": dict(file="tripo/Statue/original.glb", link="https://studio.tripo3d.ai/workspace/generate/a1cbfadb-cd9e-455f-9a6e-b166e59f2a34", tall=4.88, tris=5000, yaw=180),
-    "Statue_Head": dict(file="tripo/Statue_Head/original.glb", link="https://studio.tripo3d.ai/workspace/generate/2946d07a-6a97-4e2a-90ed-a5cbb3008193", tall=1.0, tris=1500, yaw=180),
+    "Statue_Head": dict(file="tripo/Statue_Head/original.glb", link="https://studio.tripo3d.ai/workspace/generate/2946d07a-6a97-4e2a-90ed-a5cbb3008193", tall=1.0, tris=1500, yaw=260, sink=0.14),  # its face looks at the player who comes (at 180 it looked at the foot of the statue), and its broken neck stands a hand deep in the ground, or it hovers
     "Stall_d": dict(file="tripo/Stall_d/original.glb", link="https://studio.tripo3d.ai/workspace/generate/d93d020f-1667-4142-9215-7c99777c459d", tall=3.5, tris=5000, yaw=180),  # 4 m wide, like the stall it replaces: its roof is the hiding place
     "Petrol_Pump_a": dict(file="tripo/Petrol_Pump_a/original.glb", link="https://studio.tripo3d.ai/workspace/generate/73966973-de5d-4dab-a371-739ab0e33a84", tall=2.33, tris=3000, yaw=180),
     "Scarecrow_1": dict(file="tripo/Scarecrow_1/original.glb", link="https://studio.tripo3d.ai/workspace/generate/8256f2fe-0314-41d7-965f-1c8c88fcd3cf", tall=2.55, tris=2500, yaw=0),  # it looks the way our stand-in looks: at yaw 180 all six stood with their backs to the player

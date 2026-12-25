@@ -18,7 +18,7 @@
 - **What went wrong, and what we learned:**
   - **A tree and five scarecrows came out as pure white shapes.** Things that can fade as a whole wear a special paint, and that paint did not know Tripo's pictures. Now it has a version that does. Learned: a new kind of model has to be tried with every kind of paint we have.
   - **Two models did not fit the place of the old ones.** Tripo's ship has a round keel. It hung in the air until we sank it 1.7 m into the sand. Its clock tower is stout: as tall as ours it would be 14 m wide, so it is 22 m tall instead of 28.9 m. Learned: Tripo does not keep our proportions, so we measure and look before a model stays.
-  - **All six scarecrows stood with their backs to the player.** Each of our stand-ins looks its own way. We turned the new models by 180 degrees, like the telephone box, and for the scarecrows that was wrong. We saw it only when we took their pictures. Now they are turned around. Learned: every model has to be looked at from where the player comes. It is not enough to check that it is there.
+  - **All six scarecrows stood with their backs to the player.** Each of our stand-ins looks its own way. We turned the new models by 180 degrees, like the telephone box, and for the scarecrows that was wrong. We saw it only when we took their pictures. The same look also found the statue's head: its face was turned to the foot of the statue, so nobody could see that it is a head. Now all of them are turned around. Learned: every model has to be looked at from where the player comes. It is not enough to check that it is there.
   - **The screenshots showed too much.** Khaled's screenshots of Tripo Studio had his whole desktop in them. They were cut to the window of Tripo before they went into this public repository. Learned: look at the edges of a picture before you publish it.
 - **What waits, and why:** ten models are made and stand nowhere yet.
   - Eight move in parts, or need parts of ours: the rabbit, what follows you, the giant, the bus, three of its guests and the wind-up camel. Tripo gives one solid piece.
@@ -34,8 +34,8 @@
   - There is no new build yet. The Windows build and the web build are both older than all the Tripo models, and what they cost in the browser is not measured.
   - The rabbit you play, what follows you, the giant and the bus are still our own models.
   - The desert is a scene for the trailer. It is in no build.
-- **Screenshot or clip:** all from 25 December, in `site/assets/devlog/`, from the running game with a free camera
-  - `12-twelve-of-them.jpg`: a sheet of twelve pictures, ten from the game and two from the desert
+- **Screenshot or clip:** all from 25 December, in `site/assets/devlog/`, from the running game or the running desert scene. A free camera took them, so this is not the view you have while you play. The writing of the game and the giant's light are switched off for them
+  - `12-twelve-of-them.jpg`: a sheet of twelve pictures, ten from the game and two from the desert. The rabbit stands beside each model as a measure
   - `12-clock-tower.jpg`: the clock tower with the moon face in the village
   - `12-van.jpg`: the old van on the road, open at the back, with a bed inside
   - `12-mushrooms.jpg`: the mushrooms of the cave

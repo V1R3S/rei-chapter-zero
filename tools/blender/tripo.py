@@ -156,7 +156,7 @@ def make(name, entry):
     co = co.reshape(-1, 3)
     lo, hi = co.min(0), co.max(0)
     scale = entry["tall"] / (hi[2] - lo[2])
-    high.data.transform(Matrix.Scale(scale, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2])))
+    high.data.transform(Matrix.Scale(scale, 4) @ Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2] - entry.get("sink", 0) / scale)))  # sink: metres it stands in the ground
     # the low copy
     only(high)
     bpy.ops.object.duplicate()

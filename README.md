@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="tripo/README.md"><img src="tripo/Phone_Box/2-tripo-studio.webp" alt="Tripo Studio with the finished model of a crooked red telephone box. On the left the painted picture it was made from" width="48%"></a>
-  <a href="tripo/README.md"><img src="tripo/Phone_Box/3-in-game.jpg" alt="The same red telephone box in the running game, on the road at night in the rain. The rabbit stands in front of it in the green light of the giant" width="48%"></a>
+  <a href="tripo/README.md"><img src="tripo/Phone_Box/3-in-game.jpg" alt="The same red telephone box in the running game, on the road at night in the rain. The rabbit stands beside it" width="48%"></a>
 </p>
 <p align="center"><b>39 models made with Tripo 3D, 23 of them in the game.</b> Left: the telephone box in Tripo Studio. Right: the same model in our game.<br><b><a href="tripo/README.md">See every Tripo model, with its pictures and its link</a></b></p>
 
