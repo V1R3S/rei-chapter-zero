@@ -20,12 +20,14 @@ public static partial class Map
         float roof = Mathf.Max(S2Floor(z0), S2Floor(z1)) + tall; Hides(name + ", roof", new Vector3(0f, (roof + top) / 2f, mid), new Vector3(half * 2f, top - roof, deep));
         Box(name + ", ceiling", art, new Vector3(0f, roof + 0.2f, mid), new Vector3(half * 2f + 0.6f, 0.4f, deep), "Works_Stone", NoCollider);   // a ceiling you see: through the unseen roof you looked at the sky
         S2Slabs(name + ", floor", art, z0 - 1.5f, z1 + 1.5f, half * 2f - 0.3f, 0.04f, null, (int)z0);
+        // one slit of light on the door in front of you: it picks out what is carved there
+        S2Shaft(new Vector3(0.9f, roof - 0.1f, z1 - 3.6f), new Vector3(0f, S2Floor(z1 - 1f) + 1.9f, z1 - 0.95f), 0.5f, 0.3f);
     }
 
     // The two doors of a passage and the rule that changes the place: the door behind you falls shut, it gets dark, the next place begins,
     // and the door in front of you opens (Gate.cs). The passage belongs to the place it leads into.
-    // doorA: the door behind you. It waits lifted over the passage, so give it boards only where a wall hides it up there (null: it falls unseen, and it gets dark).
-    static void S2Gate(Place next, S2Parts s2, float z0, float z1, float half = 2.2f, float tall = 4.6f, string doorA = null, string doorB = "Gate_Door_2b")
+    // The doors of stage 2 wait in the sand and come up out of it: a door lifted over its passage stuck out above every wall here.
+    static void S2Gate(Place next, S2Parts s2, float z0, float z1, float half = 2.2f, float tall = 4.6f, string doorA = "Gate_Door_2a", string doorB = "Gate_Door_2b")
     {
         var root = T("Gate", next.transform); float wide = half * 2f;
         Transform Door(string name, string model, float z)
@@ -40,14 +42,15 @@ public static partial class Map
         root.gameObject.layer = ZoneLayer; var zone = root.gameObject.AddComponent<BoxCollider>(); zone.isTrigger = true;
         zone.center = new Vector3(0f, (S2Floor(z0) + S2Floor(z1)) / 2f + tall / 2f, z1 - 2.6f); zone.size = new Vector3(wide, tall + 3f, 1.6f);
         var gate = root.gameObject.AddComponent<Gate>();
-        Set(gate, ("run", UnityEngine.Object.FindAnyObjectByType<RunState>()), ("flow", s2.flow), ("hero", s2.hero), ("next", next), ("entry", entry), ("exit", exit), ("lift", tall + 0.5f));
+        Set(gate, ("run", UnityEngine.Object.FindAnyObjectByType<RunState>()), ("flow", s2.flow), ("hero", s2.hero), ("next", next), ("entry", entry), ("exit", exit), ("lift", -(tall + 1.6f)));
     }
 
     // A place of shade: the thing, the unseen wall that makes its dark, a mark behind it for the pilot, and (under an awning) soft sand.
     static void S2Shade(S2Parts s2, Transform marks, List<SoftSand> soft, string name, string model, float x, float z, float yaw, Vector3 wall, bool softSand, float deep = 0.75f)
     {
         if (model != null) S2Put(model, x, z, yaw);
-        S2Hides(name, x, z, wall); s2.spots.Add(Spot(marks, name, x, z - 3.4f));   // the sun stands ahead: the dark lies behind the thing, towards you
+        float back = model != null && model.StartsWith("Desert_Awning") ? 1.9f : 0f;   // the cloth wall of an awning stands behind its middle
+        S2Hides(name, x, z + back, wall); s2.spots.Add(Spot(marks, name, x, z + back - 3.4f));   // the sun stands ahead: the dark lies behind the thing, towards you
         if (!softSand) return;
         var dice = new System.Random((int)(x * 31 + z)); // rippled and ragged: one clean rectangle looked like a test zone
         for (int i = 0; i < 9; i++) S2Lies("Soft sand under " + name, x + R(dice, -1.4f, 1.4f), z - 10.2f + i * 1.1f + R(dice, -0.3f, 0.3f), R(dice, 1.3f, 2.2f), R(dice, 1.2f, 1.7f), dice.Next(999));
@@ -92,7 +95,8 @@ public static partial class Map
             n++; float x = side * (16.2f + (n % 3) * 0.5f); bool tower = side < 0f && Mathf.Abs(z - 138.2f) < 1f, sunk = side > 0f && Mathf.Abs(z - 128.8f) < 1f;
             if (tower) { S2PutIf("Desert_Tower_Leaning", "Clock_Tower", x - 1f, z, 12f, 1f, 1.2f); S2Hides("Leaning tower", x - 1f, z, new Vector3(4.2f, 14f, 4.2f)); continue; }
             string house = S2Has(houses[n % 3], "Desert_Ruin_Wall"); bool real = house.StartsWith("Desert_House");
-            S2Put(house, x, z, side > 0f ? -90f + (n * 7) % 9 - 4 : 90f + (n * 5) % 9 - 4, real ? 1f : 2.2f, sunk ? 3.4f : real ? 0.9f + (n % 3) * 0.5f : 0f);   // one of them the sand has nearly swallowed
+            float foot = house.EndsWith("_a") ? 1.6f : house.EndsWith("_b") ? 2.1f : 1.1f;   // so far each house stands in the sand: to its door step and its window sills
+            S2Put(house, x, z, side > 0f ? -90f + (n * 7) % 9 - 4 : 90f + (n * 5) % 9 - 4, real ? 1f : 2.2f, sunk ? 3.6f : real ? foot : 0f);   // one of them the sand has nearly swallowed
             S2Hides("House", x, z, new Vector3(6.2f, sunk ? 2.2f : 5f, 7.2f));
             S2Put(n % 2 == 0 ? "Desert_Drift_b" : "Desert_Drift_c", side * 12.6f, z + 3.4f, side > 0f ? 250f : 70f, 1.1f, 0.35f);   // sand piled against the walls
         }
@@ -105,11 +109,7 @@ public static partial class Map
         S2Shade(s2, marks, soft, "Tent of the caravan", "Desert_Tent", 6f, 158f, 0f, new Vector3(5.2f, 3.2f, 0.6f), false);   // firm ground under the tent: the one place where you may rest and look back
         S2Shade(s2, marks, soft, "Last awning", a, -4f, 185f, 0f, new Vector3(4.8f, 3f, 0.5f), true);
         // the street of the weavers: long cloths from house to house. They hide you, and they move.
-        foreach (var (x, z) in new[] { (0f, 168f), (2f, 176f) })
-        {
-            var line = S2PutIf("Desert_Cloth_Line", "Desert_Flags", x, z, 0f, 1f, -3.2f); S2Hides("Hanging cloths", x, z, new Vector3(7f, 3.6f, 0.3f)); s2.spots.Add(Spot(marks, "Behind the cloths", x, z - 3.4f));
-            if (line) foreach (Transform cloth in line) if (cloth.name.StartsWith("Cloth_")) SetVector(Loose(cloth).gameObject.AddComponent<Sway>(), "angle", new Vector3(5f, 0f, 2f));
-        }
+        S2Shade(s2, marks, soft, "Awning in the street of the weavers", b, 4.6f, 170f, 0f, new Vector3(4.8f, 3f, 0.5f), true);
         // the well, firm slabs between the awnings, and what people left
         S2PutIf("Desert_Well_Dry", "Foreign_Barrel", 0.5f, 136f);
         // the old paving of the street: firm, but in the light. It winds from awning to awning and so shows the way.
@@ -117,8 +117,7 @@ public static partial class Map
         S2PutIf("Desert_Tea_Table", "Desert_Jars", 9.4f, 130f, 30f); S2PutIf("Desert_Shoes", null, -12.4f, 148f, 90f); S2PutIf("Desert_Bird_Cage", "Desert_Milestone", 9.8f, 162f, 200f);
         foreach (var (x, z, yaw, kind) in new[] { (1f, 106f, 0f, "Desert_Jar_a"), (-9.6f, 118f, 90f, "Desert_Jars"), (10f, 141f, 30f, "Desert_Palm_a"), (-9.8f, 155f, 200f, "Desert_Jar_b"), (-10.4f, 179f, 0f, "Desert_Palm_b"), (10.6f, 108f, 130f, "Desert_Cactus_a"), (9.6f, 190f, 0f, "Desert_Carousel_Horse"), (-9.4f, 129f, 40f, "Desert_Jar_c") })
             S2Put(kind, x, z, yaw);
-        // cloths over the street, high up: they make the place a room
-        foreach (var (x, z) in new[] { (0f, 121f), (-1f, 140f), (1f, 152f) }) { var high = S2PutIf("Desert_Cloth_Line", "Desert_Flags", x, z, 0f, 1.6f, -5.4f); if (high) foreach (Transform cloth in high) if (cloth.name.StartsWith("Cloth_")) SetVector(Loose(cloth).gameObject.AddComponent<Sway>(), "angle", new Vector3(4f, 0f, 2f)); }
+        // (Cloths hung over the street here. From the camera they were dark rectangles in front of the sky: taken away.)
 
         s2.spots.Add(Spot(marks, "Before the arcade", 0f, 193.4f)); s2.spots.Add(Spot(marks, "In the arcade", 0f, 201.6f));
         // ---- where the giant looks
@@ -126,11 +125,7 @@ public static partial class Map
         Physics.SyncTransforms(); MakeLooks(light, looks, 3.4f, 2.6f);
         var place = MakePlace(world, "Place_2_Town", 2, new Vector3(0f, S2Y(0f, 101.6f) + 0.1f, 101.6f), light.GetComponent<LightPath>(), S2Lamp(148f, 9.5f), new[] { new Vector3(0f, S2Y(0f, 84f), 84f), new Vector3(0f, S2Y(0f, 100f), 100f) }, false);
         place.followerPace = 0.78f; place.followerRoom = 17f; /* gentle: a first showing */ EditorUtility.SetDirty(place);
-        S2Gate(place, s2, 90f, 100f, 2.2f, 4.6f, "Gate_Door_2a");
-        // the tower over the gate: the door that falls behind you waits in it
-        MakeMat("Sandstone_Block", "#7a5a44", L.Stone, 1.4f, 1.1f, true, null, 0f, 0f, false); { var m = Mat("Sandstone_Block"); m.SetFloat("_Wet", 0f); m.SetFloat("_Moss", 0f); EditorUtility.SetDirty(m); }
-        float gy = S2Floor(90f); Box("Tower over the gate", place.transform.Find("Art") ?? place.transform, new Vector3(0f, gy + 9.4f, 91.4f), new Vector3(6.4f, 5.6f, 3.6f), "Sandstone_Block", NoCollider);
-        foreach (float tx in new[] { -2.6f, -0.9f, 0.9f, 2.6f }) Box("Battlement", place.transform.Find("Art") ?? place.transform, new Vector3(tx, gy + 12.6f, 89.9f), new Vector3(0.9f, 0.8f, 0.6f), "Sandstone_Block", NoCollider);
+        S2Gate(place, s2, 90f, 100f);
         return place;
     }
 }

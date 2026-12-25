@@ -60,7 +60,7 @@ public static partial class Map
         string dryPath = Root + "Art/Materials/Paint_Stage2.mat"; AssetDatabase.DeleteAsset(dryPath); var dry = new Material(Mat(Paint)) { name = "Paint_Stage2" };
         dry.SetFloat("_GlowPower", dry.GetFloat("_GlowPower") * 0.22f); dry.SetFloat("_Wet", 0f); dry.SetFloat("_Moss", 0f); AssetDatabase.CreateAsset(dry, dryPath);
         // Bone is the "something white in the sea": a little light of its own, or the ribs are dark slate against the sky.
-        string bonePath = Root + "Art/Materials/Paint_Bone.mat"; AssetDatabase.DeleteAsset(bonePath); var bone = new Material(dry) { name = "Paint_Bone" }; bone.SetFloat("_Lift", 0.3f); AssetDatabase.CreateAsset(bone, bonePath);
+        string bonePath = Root + "Art/Materials/Paint_Bone.mat"; AssetDatabase.DeleteAsset(bonePath); var bone = new Material(dry) { name = "Paint_Bone" }; bone.SetFloat("_Lift", 0.15f); AssetDatabase.CreateAsset(bone, bonePath);
         foreach (var r in world.GetComponentsInChildren<MeshRenderer>(true))
         {
             if (r.sharedMaterial != Mat(Paint) || !r.gameObject.activeInHierarchy) continue; string of = r.transform.parent ? r.transform.parent.name : "";
@@ -98,7 +98,7 @@ public static partial class Map
         {
             View("The caravan road", -200f, 88f, 10.5f, 4.2f, 3f, 46f), View("Gate house", 88f, 103f, 6f, 3f, 2f, 50f, false), View("The sunken town", 103f, 193f, 10.5f, 4.2f, 3f, 46f), View("Arcade", 193f, 207f, 6f, 3f, 2f, 50f, false),
             View("The bone sea", 207f, 303f, 10.5f, 4.4f, 2f, 46f), View("Mouth of the skull", 303f, 320f, 6f, 2.8f, 0f, 54f, false), View("The works", 320f, 390f, 8.5f, 3.2f, 1f, 56f, false), View("Stairs to the clock", 390f, 406f, 6f, 2.8f, -3f, 54f, false),
-            View("The shore", 406f, 900f, 10.5f, 4.2f, 1.5f, 46f),
+            View("The clock", 406f, 446f, 11.5f, 7.6f, 15f, 50f), /* from above: from the height of the rabbit its face was a tiled floor beside a fence */ View("The shore", 446f, 900f, 10.5f, 3.6f, -3f, 46f), /* and here you look up: the giant is right above you */
         };
         EditorUtility.SetDirty(cam);
         Set(UnityEngine.Object.FindAnyObjectByType<CameraRig>(), ("settings", cam)); Set(UnityEngine.Object.FindAnyObjectByType<MouseLook>(FindObjectsInactive.Include), ("settings", cam));

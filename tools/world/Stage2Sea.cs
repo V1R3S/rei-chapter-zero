@@ -10,9 +10,9 @@ public static partial class Map
         S2PutIf("Desert_Arcade", "Village_Gate", 0f, 195f); S2Passage("Arcade", 195f, 205f, 2.2f, 4.2f);
 
         // ---- the quay: the town ends, and below lies the floor of the sea
-        foreach (float x in new[] { -24f, -12.5f, 12.5f, 24f }) { S2PutIf("Desert_Quay", "Desert_Ruin_Wall", x, 211f, 180f, 1f, 7.4f); }
+        foreach (float x in new[] { -20.4f, -8.4f, 8.4f, 20.4f }) S2PutIf("Desert_Quay", "Desert_Ruin_Wall", x, 214.2f, 180f);   /* its top is the level of the town, its foot the sea floor */
         S2PutIf("Desert_Quay_Stairs", "Desert_Ruin_Stairs", 0f, 212f);
-        S2PutIf("Desert_Anchor", "Desert_Spine", -15f, 229f, 35f, 1f, 0.6f);
+        S2PutIf("Desert_Anchor", "Desert_Spine", -16f, 236f, 35f, 1f, 0.2f);
         S2PutIf("Desert_Deck_Chairs", null, 15f, 238f, 200f); S2PutIf("Desert_Umbrella", null, 19f, 262f, 30f);
 
         // ---- the ribs: arches of a church without a roof

@@ -9,7 +9,7 @@ public static partial class Map
     {
         (-90f, 30f), (0f, 30f), (88f, 21f), (100f, 20f),                 // 1 the caravan road, down the pass
         (128f, 20f), (140f, 18f), (160f, 18f), (172f, 15f), (195f, 14.5f),    // 2 the sunken town, in three steps
-        (208f, 13.5f), (234f, 6f), (300f, 3.2f), (306f, 3f),              // 3 the quay, then the floor of the sea
+        (212f, 13.5f), (230f, 6f), (300f, 3.2f), (306f, 3f),              // 3 the stairs of the quay (7.5 m down over 18 m, as the model), then the floor of the sea
         (324f, -6f), (388f, -9f),                                        // 4 stairs down through the skull, then the works under the ground
         (404f, 1f), (470f, 1f), (620f, 1f),                              // 5 stairs up, the clock on the shore, and the ship
     };
@@ -61,6 +61,8 @@ public static partial class Map
     {
         float floor = S2Floor(z), wide = S2Wide(z), d = Mathf.Abs(x) - wide;
         float ripple = (Mathf.PerlinNoise(x * 0.23f + 11f, z * 0.23f + 5f) - 0.5f) * 0.07f;
+        // the quay: beside its stairs the town ends in a wall 7.5 m high, and the floor of the sea begins at its foot
+        if (z > 211.6f && z < 231f && Mathf.Abs(x) > 2.6f) floor = Mathf.Lerp(Along(s2Floor, 211f), Along(s2Floor, 231f) + (231f - z) * 0.012f, Mathf.SmoothStep(0f, 1f, (z - 212.2f) / 1.3f));
         // the cracks in the sea floor: steep sides, a dark bottom far below
         if (S2InRiver(z, out float edge) && Mathf.Abs(x) < wide + 14f)
         {
@@ -120,14 +122,14 @@ public static partial class Map
         for (int j = 0; j < nz; j++) for (int i = 0; i < nx; i++)
         {
             float x = x0 + (i + 0.5f) * cell, z = z0 + (j + 0.5f) * cell; int a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, e = c + 1;
-            bool isClay = z > 233f && z < 306.5f && Mathf.Abs(x) < S2Wide(z) + 7f;
+            bool isClay = z > 214.5f && z < 306.5f && Mathf.Abs(x) < S2Wide(z) + 7f && (z > 231.5f || Mathf.Abs(x) > 3.4f);
             var into = isClay ? clayTris : sandTris; into.Add(a); into.Add(c); into.Add(b); into.Add(b); into.Add(c); into.Add(e);
         }
         // the clay gets its own colors: pale, grey-violet, darker towards its edge
         var clayColors = (Color32[])colors.Clone();
         for (int k = 0; k < points.Length; k++)
         {
-            var p = points[k]; if (p.z < 230f || p.z > 310f) continue; float d = Mathf.Abs(p.x) - S2Wide(p.z), floor = S2Floor(p.z);
+            var p = points[k]; if (p.z < 212f || p.z > 310f) continue; float d = Mathf.Abs(p.x) - S2Wide(p.z), floor = S2Floor(p.z);
             Color c = Color.Lerp(clay, clayDark, Mathf.Clamp01((d + 6f) / 13f)) * (0.9f + 0.2f * Mathf.PerlinNoise(p.x * 0.05f, p.z * 0.05f));
             if (p.y < floor - 2f) c = Color.Lerp(c, new Color(0.1f, 0.08f, 0.13f), Mathf.Clamp01((floor - p.y) / 9f));
             clayColors[k] = S2Tone(c, c, 0f);

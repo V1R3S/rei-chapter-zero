@@ -112,7 +112,7 @@ public static partial class Map
         var way = T("Way of the pilot", zones); foreach (var (x, z) in new[] { (0f, 320.5f), (0f, 334f), (0f, 357f), (0f, 373f), (0f, 387f), (0f, 396f), (0f, 402.6f) }) s2.spots.Add(Spot(way, "Through the works", x, z));
         var place = MakePlace(world, "Place_4_Works", 4, new Vector3(0f, S2Y(0f, 317.6f) + 0.1f, 317.6f), null, null, new[] { new Vector3(0f, S2Y(0f, 298f), 298f), new Vector3(0f, S2Y(0f, 316f), 316f) }, false);
         place.darkness = 0.8f; /* not black: you see the walls, and what sits on the benches */ place.followerPace = 0.9f; place.followerRoom = 14f; EditorUtility.SetDirty(place);
-        S2Gate(place, s2, 305f, 316f, 2.5f, 4.4f, null, "Stone_Door");
+        S2Gate(place, s2, 305f, 316f, 2.5f, 4.4f, "Stone_Door", "Stone_Door");
         return place;
     }
 
@@ -148,7 +148,7 @@ public static partial class Map
         Physics.SyncTransforms(); MakeLooks(light, looks, 3.4f, 2.2f);
         var place = MakePlace(world, "Place_5_Shore", 5, new Vector3(0f, S2Y(0f, 405.4f) + 0.1f, 405.4f), light.GetComponent<LightPath>(), S2Lamp(437f, 13.4f, -26f),   /* the highest and the biggest, and well beside the mast of the ship */ new[] { new Vector3(0f, S2Y(0f, 388f), 388f), new Vector3(0f, S2Y(0f, 403f), 403f) }, false);
         place.followerPace = 0.86f; place.followerRoom = 15f; EditorUtility.SetDirty(place);
-        S2Gate(place, s2, 392f, 404f, 2.3f, 4.6f, null, "Mine_Door_b");
+        S2Gate(place, s2, 392f, 404f, 2.3f, 4.6f, "Mine_Door_a", "Mine_Door_b");
         return place;
     }
 }

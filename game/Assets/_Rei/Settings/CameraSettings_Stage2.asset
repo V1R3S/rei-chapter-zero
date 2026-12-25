@@ -77,12 +77,20 @@ MonoBehaviour:
     down: -3
     lens: 54
     mayLookThrough: 0
-  - name: The shore
+  - name: The clock
     fromZ: 406
+    toZ: 446
+    behind: 11.5
+    above: 7.6
+    down: 15
+    lens: 50
+    mayLookThrough: 1
+  - name: The shore
+    fromZ: 446
     toZ: 900
     behind: 10.5
-    above: 4.2
-    down: 1.5
+    above: 3.6
+    down: -3
     lens: 46
     mayLookThrough: 1
   dampingSide: 0.6
