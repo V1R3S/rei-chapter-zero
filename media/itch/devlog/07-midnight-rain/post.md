@@ -34,6 +34,6 @@ The look is not at the target yet, and nobody has played this version.
 
 ### Made with
 
-Claude Code wrote the code, the shaders and the scripts that build the models in Blender. The textures are from Poly Haven (CC0). The pictures we aim for were painted with an image AI. None of them is in the game.
+Claude Code wrote the code, the shaders and the scripts that build the models in Blender. The textures are from Poly Haven (CC0). The pictures we aim for were painted with ChatGPT. None of them is in the game.
 
 The whole entry: https://v1r3s.github.io/rei-chapter-zero/devlog/07-midnight-rain.html

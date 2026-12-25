@@ -8,7 +8,7 @@ Every model, light and menu is compared with one picture: the key image. **Since
 
 **Where the look comes from**
 
-- Khaled's ten target pictures for Midnight Rain. They were painted with an image AI, are only a direction, and stay private. The concept pictures of the first look are private too, in `art/references/`.
+- Khaled's ten target pictures for Midnight Rain. They were painted with ChatGPT, are only a direction, and stay private. The concept pictures of the first look are private too, in `art/references/`.
 - The colors were read from the target pictures. They are in `art/palette.json`, and `docs/art-bible.md` gives the reason for each one. The old color table that stood here is replaced.
 - What Khaled likes and does not like is in `docs/khaled-taste.md`, each point with its source.
 

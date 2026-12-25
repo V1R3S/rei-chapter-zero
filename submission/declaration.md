@@ -73,6 +73,7 @@ Used for pictures only, with ChatGPT Plus. This is the complete list. Everything
 | Paper | Website | `art/textures/washi-paper.png` |
 | Two older pictures | Nowhere any more | `art/concept/moonlit-lake-circle.png`, `art/ui/fold-here.png` |
 | Concept pictures of the hero, the giant, the bus and the hand | Nowhere. Our models follow them | Private, not in the repository |
+| Ten target pictures for the look "Midnight Rain", and four paintings for the desert of stage 2 | Nowhere. They only showed the direction for the light, the colors and the mood | Private, not in the repository |
 | The pictures for the 39 Tripo models: one for most, two for the stone hand and the old van, three for the rabbit and what follows you | As the 3D models that Tripo Studio made from them: 23 in the game, 6 in the scene of the trailer, 10 not in use yet. All of them on [the Tripo page](../tripo/README.md) | `tripo/<name>/` |
 
 A painted picture is never shown as a picture of the running game.
