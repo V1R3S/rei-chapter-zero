@@ -126,7 +126,7 @@ Khaled's way: **prompt, ChatGPT, Tripo, change it if needed, put it into the gam
    - Change what is needed: size (`tall`), which way it looks (`yaw`), its zero point, the parts that stay ours (table above). Numbers 1 to 4 need their bones or moving parts too. A model that is made but not fitted yet stands in `HELD` in the same file: it is only made when it is named, so it cannot get into the world half finished.
    - Give it a line in `TripoPaints` (`tools/world/Foreign.cs`): how wet, how dull and how mossy it is in our rain.
    - Build the place again: `tools/world/all.sh` for stage 1, `tools/world/run.sh 'Map.Stage2()' 300` for stage 2. `Tripo_<Name>.fbx` then stands in place of the old body by itself (`tools/world/Art.cs`). `Map.Tripo()` says which Tripo models the open scene really shows.
-   - Look at it through the player's camera, before and after. Not better? Then it does not go in.
+   - Look at it through the player's camera, before and after, from where the player comes: does it turn its right side to you? Not better? Then it does not go in.
    - Take the picture `tripo/<Name>/3-in-game.jpg` from the running game.
 6. **Document it everywhere, on the same day,** and only when it is really in the game:
    - `tripo/README.md`, the page that shows the proof, and the row "Tripo 3D" in the `README.md` of the repository
@@ -145,14 +145,16 @@ Khaled's way: **prompt, ChatGPT, Tripo, change it if needed, put it into the gam
 **The way has been walked 29 times now (2026-12-25).** About 5 million faces each became between 1,500 and 12,000 triangles, with Tripo's painted color and its dents baked onto them. What we learned:
 
 - **Tripo's file has the same point several times,** once for each seam of its picture. The points must be joined before triangles can be taken away. Without that, 5 million went down to only 470,000. `tripo.py` does it now.
-- **The telephone box stood back to front.** Its open side has to look at the player who comes: `yaw=180` in its entry. Check this for every model.
+- **The telephone box stood back to front.** Its open side has to look at the player who comes: `yaw=180` in its entry.
+- **All six scarecrows stood with their backs to the player.** Each stand-in looks its own way, so the `yaw=180` of the telephone box was wrong for them. Their entries say `yaw=0` now. Look at every model from where the player comes. It is not enough to see that it is there.
 - **Our rain makes red paint black.** With the usual wetness the box shone like lacquer, so it is only a little wet and a little brighter (`TripoPaints`).
 - **Tripo does not keep our proportions.** Its clock tower is stout: as tall as ours it would be 14 m wide. So it is 22 m tall and 10.6 m wide.
 - **What looks like cover must cover.** The van is 3.0 m tall instead of 2.6 m, because at the planned size it did not cover the hiding place behind it.
 - **A round keel does not stand on sand.** The ship hung in the air, so it lies 1.7 m deep now.
 - **Things that fade need a paint of their own.** The tree and five of the scarecrows first came out pure white. The paint that lets them fade has a version for Tripo's pictures now (`tools/world/Meadow.cs`).
-- **How it was checked:** the models of stage 1 were looked at in the game: the village and the meadow before and after, the temple, the cave and the head of the statue with a free camera, the road while it played. The desert was looked at in nine frames.
-- **Not checked in a picture:** the lying toy rabbit, scarecrows 1 to 5 up close, and in the desert the palms, the cactus, the carousel horses and the fallen tower up close. In the picture of the hay wagon the menu of the title covers most of it.
+- **How it was checked:** the models of stage 1 were looked at in the game: the village and the meadow before and after, the temple, the cave and the head of the statue with a free camera, the road while it played. The desert was looked at in nine frames. Then a free camera took a picture of each of the 29 models in Play mode: `tripo/<Name>/3-in-game.jpg`. These pictures showed that the scarecrows stood the wrong way round.
+- **The sixth scarecrow needs help for its picture.** The game keeps it switched off until you have walked on and look away. For the picture it was switched on.
+- **Not checked:** no person has judged the models in play.
 - **Two or three pictures instead of one:** the rabbit and what follows you were made with "Multi-view" from three pictures, the stone hand and the van from two. The file `1-picture.png` in the folders of the rabbit and of what follows you is an older picture that Tripo never got: the three with the long names were used.
 - **Not measured yet:** the web build with Tripo models in it.
 

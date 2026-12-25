@@ -24,7 +24,7 @@ What stands under "Required" follows the rules on the itch.io page of the jam, a
 - [ ] **Game information:** title, cover image, one main track (`docs/pitch.md` says Action & Adventure), description, core gameplay, target players
   - [ ] A description of 150 characters at most is recommended. The first sentence in `submission/itch-page.md` has 152, the short description 45
 - [ ] **"Beyond Chapter Zero" trailer,** 30 to 90 seconds, with gameplay and concept footage labeled
-- [ ] **Tripo Usage Proof:** which features we used, what we made, "screenshots or other evidence", and the links of the models in Tripo Studio. On 2026-12-25 there are 39 models: 23 in the game, 6 only in the desert scene for the trailer, 10 not fitted yet. The page to show is `tripo/README.md`: pictures, link and numbers of every model. 10 of them still say "picture follows". The table with all links is in `submission/declaration.md`. The list, the prompts and every place to write a new model into: `docs/tripo-list.md`
+- [ ] **Tripo Usage Proof:** which features we used, what we made, "screenshots or other evidence", and the links of the models in Tripo Studio. On 2026-12-25 there are 39 models: 23 in the game, 6 only in the desert scene for the trailer, 10 not fitted yet. The page to show is `tripo/README.md`: pictures, link and numbers of every model. The table with all links is in `submission/declaration.md`. The list, the prompts and every place to write a new model into: `docs/tripo-list.md`
 
 ## Optional
 

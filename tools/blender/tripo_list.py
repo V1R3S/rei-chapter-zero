@@ -33,14 +33,14 @@ MODELS = {
     "Statue_Head": dict(file="tripo/Statue_Head/original.glb", link="https://studio.tripo3d.ai/workspace/generate/2946d07a-6a97-4e2a-90ed-a5cbb3008193", tall=1.0, tris=1500, yaw=180),
     "Stall_d": dict(file="tripo/Stall_d/original.glb", link="https://studio.tripo3d.ai/workspace/generate/d93d020f-1667-4142-9215-7c99777c459d", tall=3.5, tris=5000, yaw=180),  # 4 m wide, like the stall it replaces: its roof is the hiding place
     "Petrol_Pump_a": dict(file="tripo/Petrol_Pump_a/original.glb", link="https://studio.tripo3d.ai/workspace/generate/73966973-de5d-4dab-a371-739ab0e33a84", tall=2.33, tris=3000, yaw=180),
-    "Scarecrow_1": dict(file="tripo/Scarecrow_1/original.glb", link="https://studio.tripo3d.ai/workspace/generate/8256f2fe-0314-41d7-965f-1c8c88fcd3cf", tall=2.55, tris=2500, yaw=180),
-    "Scarecrow_2": dict(file="tripo/Scarecrow_2/original.glb", link="https://studio.tripo3d.ai/workspace/generate/04381b5f-71ff-4dee-a1f0-c03d35eea95f", tall=2.44, tris=2500, yaw=180),
-    "Scarecrow_4": dict(file="tripo/Scarecrow_4/original.glb", link="https://studio.tripo3d.ai/workspace/generate/48f24fa2-74fb-489b-8288-0b0d74759880", tall=2.37, tris=2500, yaw=180),
-    "Scarecrow_5": dict(file="tripo/Scarecrow_5/original.glb", link="https://studio.tripo3d.ai/workspace/generate/b468e945-4dff-449c-8898-6616d03f9626", tall=2.71, tris=2500, yaw=180),
-    "Scarecrow_6": dict(file="tripo/Scarecrow_6/original.glb", link="https://studio.tripo3d.ai/workspace/generate/1150da53-c7bb-45eb-8ce5-5edf638cbfbc", tall=2.42, tris=2500, yaw=180),
+    "Scarecrow_1": dict(file="tripo/Scarecrow_1/original.glb", link="https://studio.tripo3d.ai/workspace/generate/8256f2fe-0314-41d7-965f-1c8c88fcd3cf", tall=2.55, tris=2500, yaw=0),  # it looks the way our stand-in looks: at yaw 180 all six stood with their backs to the player
+    "Scarecrow_2": dict(file="tripo/Scarecrow_2/original.glb", link="https://studio.tripo3d.ai/workspace/generate/04381b5f-71ff-4dee-a1f0-c03d35eea95f", tall=2.44, tris=2500, yaw=0),
+    "Scarecrow_4": dict(file="tripo/Scarecrow_4/original.glb", link="https://studio.tripo3d.ai/workspace/generate/48f24fa2-74fb-489b-8288-0b0d74759880", tall=2.37, tris=2500, yaw=0),
+    "Scarecrow_5": dict(file="tripo/Scarecrow_5/original.glb", link="https://studio.tripo3d.ai/workspace/generate/b468e945-4dff-449c-8898-6616d03f9626", tall=2.71, tris=2500, yaw=0),
+    "Scarecrow_6": dict(file="tripo/Scarecrow_6/original.glb", link="https://studio.tripo3d.ai/workspace/generate/1150da53-c7bb-45eb-8ce5-5edf638cbfbc", tall=2.42, tris=2500, yaw=0),
     "Lantern_Post_a": dict(file="tripo/Lantern_Post_a/original.glb", link="https://studio.tripo3d.ai/workspace/generate/5dcd62f6-54e5-404b-9374-e067bcc39a87", tall=3.29, tris=2500, yaw=180),
     "Luggage_Heap_a": dict(file="tripo/Luggage_Heap_a/original.glb", link="https://studio.tripo3d.ai/workspace/generate/b11cbdd7-ddbd-4076-b9f8-63392a5abce5", tall=2.24, tris=7000, yaw=180),
-    "Scarecrow_3": dict(file="tripo/Scarecrow_3/original.glb", link="https://studio.tripo3d.ai/workspace/generate/cd225062-0dad-4ea4-875f-c0f5ff11eb60", tall=2.27, tris=2500, yaw=180),
+    "Scarecrow_3": dict(file="tripo/Scarecrow_3/original.glb", link="https://studio.tripo3d.ai/workspace/generate/cd225062-0dad-4ea4-875f-c0f5ff11eb60", tall=2.27, tris=2500, yaw=0),
     "Giant": dict(file="tripo/Giant/original.glb", link="https://studio.tripo3d.ai/workspace/generate/7f9e4f4b-52ba-4327-ab68-d27073e51ba9", tall=44.0, tris=20000, yaw=180, texture=2048),  # made, not in the game yet: its head, arms and lids move
     "Bus": dict(file="tripo/Bus/original.glb", link="https://studio.tripo3d.ai/workspace/generate/d1595273-e48b-4e3e-86d6-d235d63c49a6", tall=4.77, tris=12000, yaw=180, texture=2048),  # made, not in the game yet: its door, windows and riders are parts of ours
     "Guest_1": dict(file="tripo/Guest_1/original.glb", link="https://studio.tripo3d.ai/workspace/generate/c50e7099-5a95-4d1e-a27c-6b713b36c118", tall=1.12, tris=4000, yaw=180),  # made, not in the game yet: the lantern in its lap is part of our body
