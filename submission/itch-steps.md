@@ -42,4 +42,5 @@ The order in the description: `0-blink.gif`, the text of `description.html`, `1-
 - **The figures** (rabbit, twin, bus) are photographed in Blender and look plainer than in the game.
 - **The README on GitHub shows eight of these files** straight from `media/itch/`: `banner.jpg`, `1-characters.jpg` and the six `shot-` pictures. New pictures show up there by themselves after the next push. A file with a new name needs a change in `README.md`.
 - **`readme-banner.png` and `share.jpg`** are proposals. They are not in use.
+- **`cover.gif` is a proposal too:** a moving cover (630 x 500, 1.4 MB, five seconds), filmed in the running game. Every time the picture blinks the thing is nearer, and it stands still while the rabbit looks behind itself. To use it, upload it as "Cover image" in place of `cover.png`. It is made by `cover_gif.py` from the seven pictures in `src/cover/`.
 - **The other design** (stitched cloth and tickets, made the same night) is kept in `art/itch/page-tickets-2026-12-25/`, with its own steps. Delete it when nobody wants it any more.
