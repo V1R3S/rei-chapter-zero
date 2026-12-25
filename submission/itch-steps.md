@@ -6,6 +6,8 @@ What goes into each field, and why: `submission/itch-paste.md`.
 
 ## A. Bring the page up to date
 
+**The description is done** (Khaled, 2026-12-25): steps 1, 2, 3 and 5. They stay here for the next time.
+
 1. **Description:** delete the pictures "You", "The giant" and "Your old friend". Upload `1-characters.jpg` in their place.
 2. **Description:** replace two pictures with the new files of the same name: `4-five-places.jpg` and `5-how-to-play.jpg`.
 3. **Description:** replace `0-blink.gif`. The cave looks like the game again.
@@ -15,7 +17,7 @@ What goes into each field, and why: `submission/itch-paste.md`.
 
 `6-stuck.jpg`, `7-the-bus.jpg`, the banner, the cover, the background and the other texts stay.
 
-The order in the description: `0-blink.gif`, the text of `description.html`, `1-characters.jpg`, `4-five-places.jpg`, `5-how-to-play.jpg`, `6-stuck.jpg`, `7-the-bus.jpg`, the text of `credits.html`. There are no numbers 2 and 3: they were the old cards.
+The order in the description: `0-blink.gif`, the text of `description.html`, `1-characters.jpg`, `4-five-places.jpg`, `5-how-to-play.jpg`, `6-stuck.jpg`, `7-the-bus.jpg`, `8-what-you-need.jpg`, the text of `credits.html`. There are no numbers 2 and 3: they were the old cards.
 
 ## B. When the game is finished
 
@@ -38,9 +40,11 @@ The order in the description: `0-blink.gif`, the text of `description.html`, `1-
 
 ## Good to know
 
-- **Four pictures are painted** (cover, banner, your old friend, the bus). When the rabbit or the twin gets a new model, they must be painted again (prompts in `submission/itch-paste.md`).
+- **`8-what-you-need.jpg` is new since 2026-12-25:** what you need in the browser, how the Windows download starts, and what a Windows computer should have. Khaled asked for it as a picture. The numbers are an estimate, and the picture says so. Upload it under `7-the-bus.jpg`. When a laptop was tested, change the numbers in `media/itch/build.mjs` and in the README, then `node media/itch/build.mjs 8-what`.
+
+- **Four pictures are painted** (the still cover `cover.png`, banner, your old friend, the bus). When the rabbit or the twin gets a new model, they must be painted again (prompts in `submission/itch-paste.md`).
 - **The figures** (rabbit, twin, bus) are photographed in Blender and look plainer than in the game.
-- **The README on GitHub shows eight of these files** straight from `media/itch/`: `banner.jpg`, `1-characters.jpg` and the six `shot-` pictures. New pictures show up there by themselves after the next push. A file with a new name needs a change in `README.md`.
+- **The README on GitHub shows nine of these files** straight from `media/itch/`: `banner.jpg`, `cover.gif`, `1-characters.jpg` and the six `shot-` pictures. New pictures show up there by themselves after the next push. A file with a new name needs a change in `README.md`.
 - **`readme-banner.png` and `share.jpg`** are proposals. They are not in use.
-- **`cover.gif` is a proposal too:** a moving cover (630 x 500, 1.4 MB, five seconds), filmed in the running game. Every time the picture blinks the thing is nearer, and it stands still while the rabbit looks behind itself. To use it, upload it as "Cover image" in place of `cover.png`. It is made by `cover_gif.py` from the seven pictures in `src/cover/`.
+- **`cover.gif` is the cover on itch.io** since 2026-12-25: a moving picture (630 x 500, 1.4 MB, five seconds), filmed in the running game. Every time the picture blinks the thing is nearer, and it stands still while the rabbit looks behind itself. `cover.png` is the still one, for places that take no moving picture. It is made by `cover_gif.py` from the seven pictures in `src/cover/`.
 - **The other design** (stitched cloth and tickets, made the same night) is kept in `art/itch/page-tickets-2026-12-25/`, with its own steps. Delete it when nobody wants it any more.

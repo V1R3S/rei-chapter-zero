@@ -1,20 +1,22 @@
 # Handoff
 
-**Updated:** 2026-12-25, after an audit of the repository and its fixes ("The audit", below). For a new session in Claude Code or Codex: read `AGENTS.md`, then this page.
+**Updated:** 2026-12-25, after an audit of the repository, its fixes ("The audit", below), and a section "Made with Tripo" at the top of the README. For a new session in Claude Code or Codex: read `AGENTS.md`, then this page.
 
 ## Goal right now
-The game in the look **Midnight Rain**, on the branch `midnight-rain`, as Khaled wants it after his 35 points (short in `docs/decisions.md`). His word overrides every critic. The four commits of the night (`5015c28`, `4e4aff6`, `ec03016`, `698c8f5`) are explained at the top of `docs/for-khaled.md`. **Where we stopped: Khaled found the look of stage 2 very cheap. It has a new light now, after his four paintings, and waits for his verdict.** Next: that verdict, and Tripo again: 39 models are made, 23 of them stand in the game, and Khaled will send new files for the ten that wait. Builds, trailer, voice over and gameplay video come last.
+The game in the look **Midnight Rain**, on the branch `midnight-rain`, as Khaled wants it after his 35 points (short in `docs/decisions.md`). His word overrides every critic. The four commits of the night (`5015c28`, `4e4aff6`, `ec03016`, `698c8f5`) are explained at the top of `docs/for-khaled.md`. **Where we stopped: Khaled found the look of stage 2 very cheap. It has a new light now, after his four paintings. Nobody will play that stage: he watches it and says what to improve.** Next: his improvements, and Tripo again: 39 models are made, 23 of them stand in the game, and Khaled will send new files for the ten that wait. Builds, trailer, voice over and gameplay video come last.
 
-**Git:** on 2026-12-25 Khaled said "push everything": GitHub `main` and `midnight-rain` are the same and hold everything up to `0d62414` (the Tripo models and their pictures, the moving cover for itch.io, the thirteen devlog posts for itch.io with their covers, the links on the website). No build was made since the telephone box went in: Khaled said not yet.
+**Git:** on 2026-12-25 Khaled said "push everything": GitHub `main` and `midnight-rain` are the same and hold everything up to `db7c99d` (the Tripo models and their pictures, the moving cover for itch.io, the thirteen devlog posts for itch.io with their covers, the links on the website). No build was made since the telephone box went in: Khaled said not yet.
 
 ## The audit of 2026-12-25
 - **Fixed in the texts:** "every final decision" instead of "every decision". 23 texture sets everywhere, and the links of the three desert textures. The well, the mushroom and the mine cart of other makers are called stand-ins. "Not pushed" is gone. There is one credit text for the itch.io page: `media/itch/credits.html`. System requirements and how to start the game are written, with estimated numbers.
-- **Decided by Khaled:** the voices will be made with ElevenLabs, none exists yet. More Tripo models are planned. He set the itch.io page to public, without a game file yet.
+- **Decided by Khaled:** the voices will be made with ElevenLabs, none exists yet. More Tripo models are planned. He set the itch.io page to public, without a game file yet. He says that his ElevenLabs plan allows the use in the game.
+- **Done by Khaled:** the description of the itch.io page. Its release date is right (31 January 2027, 7:59 PM in the UAE). The moving cover `media/itch/cover.gif` is the cover there now. He opened links to the Tripo models signed out, in a private window: none asked for a sign-in. His target pictures and desert paintings were painted with ChatGPT, and `submission/declaration.md` lists them.
+- **Tripo is shown openly:** "Made with Tripo" at the top of the README, `tripo/README.md`, and a page of its own on the website (`site/tripo.html`). The plan for more stands in the README, `tripo/README.md` and `docs/tripo-list.md`.
 - **Still open:**
   - The five pictures on the home page of the website and the screenshots of the itch.io page are older than the Tripo models. They wait for the pictures at the end, together with the builds.
   - A test on an ordinary laptop. Then the numbers of the system requirements are corrected.
-  - Which tool painted Khaled's ten target pictures and his four desert paintings. Then they go into `submission/declaration.md`.
-  - A native reader for the Arabic and the Chinese.
+  - The ten Tripo models that wait, after Khaled has tried Segment, Fill Parts and Rig.
+  - The Arabic and the Chinese. They will change later: Khaled checks every text of the game in `docs/texts-to-check.md`.
   - The credits in the game show their new words only after a new build.
 
 ## Stage 2, where it stands
@@ -31,8 +33,8 @@ The game in the look **Midnight Rain**, on the branch `midnight-rain`, as Khaled
 - **Fixed in it:** the pale lines of the storm across the picture (the storm is only dust now), the camera inside the sundial gate and in the ground below the skull (two new camera rows), the plain road stones, the streaks on the walls of the cracks, sand drifts with their bare back to the player, the step in the far mountains (`Sky.shader`, also gone in stage 1), black and orange heaps of sand, shafts of light that began in mid-air, a wrong shadow beside the skull.
 - **Still open after the new light:** the arch of the town gate is dark inside, in the painting it glows warm. The carpet in the hall shows little weave. The skull, the giant ribs and the sails are smooth and clean. The bus has dust but no rust. Blue streaks on the far dunes, a shadow like stairs on the gate of the sundial. At the ship the mast and the golden beam leave the top of the picture. The crests of the dunes have no warm rim. Nobody has checked the eyes in the dark in a picture.
 - **Still open from the reviews before:** the far gate of the town looks like the gate house. At the quay you see the broken end of a rib when you look back. The edge between dune and clay looks like a saw. The look back up the pass is dark, the bus has no lit windows, and the red rock behind the start is bare. The same ladder, flags and disc repeat on the houses. The backs of the stalls are blank. The rags of the giant ribs are flat spikes. The banks of the cracks are ruler-straight. The shadows on the clock face look like stairs. In the works a sliver of sky may show at the far end of the ceiling (not checked). The twin was in none of the pictures of the second review.
-- **Also open:** no person has played it, it has no sound of its own, the eight lives are not the windows of the bus.
-- **Next for stage 2:** Khaled's verdict on the new look, and the two Tripo models that are made but not fitted yet: the camel and the gate of the sundial. The film for After Effects comes last, with the trailer. Six other Tripo models stand in it since 2026-12-25, so the film shows the scene without them.
+- **Only to be watched:** nobody will play it (Khaled, 2026-12-25). He looks at it and asks for improvements, so "nobody has played it" is not an open point. It has no sound of its own.
+- **Next for stage 2:** Khaled's improvements for the new look, and the two Tripo models that are made but not fitted yet: the camel and the gate of the sundial. The film for After Effects comes last, with the trailer. Six other Tripo models stand in it since 2026-12-25, so the film shows the scene without them.
 
 ## Tripo, where it stands
 - **39 models are made, the whole list, all by Khaled in Tripo Studio on 2026-12-25.** The page to show the jury: `tripo/README.md`, with pictures and the link of each. The status of every number: the table at the top of `docs/tripo-list.md`.
@@ -46,7 +48,7 @@ The game in the look **Midnight Rain**, on the branch `midnight-rain`, as Khaled
 - **The list:** 31 numbers, 23 of them for the jam build (`docs/tripo-list.md`: sizes, prompts, what stays ours, and every step from the prompt to the credits). The pictures of the models in use have a row in the asset log. The pictures of the held models have none yet: they get it when the model comes in.
 - **Other makers:** Tripo models stand in place of the well, the mushroom and the mine cart. The old files are still in the repository as stand-ins, so their makers stay in the credits.
 - **The devlog tells it:** 011 (the telephone box) and 012 (the other 38), in `docs/devlog/`, with pictures in `site/devlog/`.
-- **Not done:** both builds are older than all the Tripo models, so nobody has measured what they cost in the web build. The Arabic and Chinese names of the models in the credits are not checked by a native reader. The text on itch.io itself is Khaled's to change (`submission/itch-steps.md`).
+- **Not done:** both builds are older than all the Tripo models, so nobody has measured what they cost in the web build. The Arabic and Chinese names of the models in the credits are not checked by a native reader (`docs/texts-to-check.md`).
 
 ## Khaled's 35 points
 - **Built:** all except the ones below. New this night: 13 (gate passage, bus board gone), 17 (in the grass the rabbit keeps its ivory and red scarf), 22 (the twin is lifted less out of the dark), 23 and 24 (crystals on the floor, solid pillars), 25 (ears, guests and seats in the bus).
@@ -75,13 +77,13 @@ The game in the look **Midnight Rain**, on the branch `midnight-rain`, as Khaled
 ## Checked
 - By scripts: `node tools/check.mjs game`, the rule tests, the virtual player through the whole game and five side ways, caught nowhere. The pilot through stage 2 in 2:25, caught once, on the state between the two commits of the new light. `check.mjs game` on stage 1 passes after the change to `World.shader`, and its title picture looks as before.
 - By looking at captures, before and after: menus, gate, grass, gorge, bus. Stage 2 in nine frames against Khaled's paintings, by a reviewer after the first of the two commits.
-- **By a person: nothing of this night.** Not the menus, not the look-back key, not the catch camera, not the repaired mouse with a real mouse, not stage 2. No stranger has played the game, and no ordinary laptop is tested.
+- **By a person: nothing of this night.** Not the menus, not the look-back key, not the catch camera, not the repaired mouse with a real mouse. No stranger has played the game, and no ordinary laptop is tested.
 
 ## Open for Khaled
 The decisions and what to do together are in `docs/for-khaled.md`: play it, choose the voices. To ask on the jam's Discord: does a devlog on our own website count as a "social post"? The old question about the 100 MB is answered as far as it can be: the rules name them only for the video. The form opens on 1 January. What `docs/for-khaled.md` says about stage 2 and its film is from before the remake.
 
 ## Next step
 1. **The ten Tripo models that wait.** Khaled wants to try Tripo Studio's own tools on them (Segment, Fill Parts, Rig) and will send new files. Then they are fitted: parts that move, or parts of ours.
-2. **With Khaled:** he judges the new look of stage 2 and plays stage 1 with a real mouse.
+2. **With Khaled:** he watches stage 2 and says what to improve, and plays stage 1 with a real mouse.
 3. **Alone:** the twin, then the gorge (19) and the ground of the high grass (15).
 4. **Last:** the builds (with the web build measured with its 23 Tripo models), the trailer with the film of stage 2, the voice over and the gameplay video.

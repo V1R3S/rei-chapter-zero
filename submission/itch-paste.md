@@ -28,7 +28,7 @@ All files are in `media/itch/`. **Open `media/itch/preview.html` first:** it sho
 | Average session, if there is a field | A few minutes |
 | Community | Comments |
 | Visibility | Public. Khaled set it to public on 2026-12-25, before the game is on the page |
-| Cover image | `cover.png` (630 x 500) |
+| Cover image | `cover.gif` (630 x 500), the moving cover, in use since 2026-12-25. The still one is `cover.png` |
 | Trailer | Empty until there is one |
 | Screenshots, in this order | `shot-1-village.jpg`, `shot-2-grass.jpg`, `shot-3-gorge.jpg`, `shot-4-cave.jpg`, `shot-5-friend.jpg`, `shot-6-bus.jpg` |
 

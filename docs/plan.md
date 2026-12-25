@@ -26,14 +26,14 @@ Steps 3 to 7 and the trailer plan were rewritten on 2026-12-24 for the five plac
 Start these only when the game itself is on track.
 
 - [ ] Submit an early playable version before January 15 for the wishlist Top 10
-- [ ] English, Arabic and Simplified Chinese. Built, Arabic and Chinese need a native reader
+- [ ] English, Arabic and Simplified Chinese. Built. The Arabic and the Chinese will change later: every text stands in `docs/texts-to-check.md`
 - [ ] Playtests with at least five people who have never seen the game
 - [ ] Original logo and animated logo intro
 - [ ] Making-of film from devlog clips
 - [ ] Press kit page with trailer, screenshots and facts
 - [ ] Controller support (the right stick has to turn the view; the left shoulder button already looks behind you). The volume sliders are in, and the camera does not shake
 - [ ] Roadmap to a Steam release
-- [ ] Stage 2, "Borrowed Shade": on Khaled's order the test scene was built again from nothing on 2026-12-25, as five places on real land. A pilot plays it from the bus to the ship, no person has. The second picture review gave 5.5 of 10. It waits for Khaled's eyes, and what is weak stands in `docs/stage-2.md`. It is not part of the entry for the jam and in no build: its pictures are for the trailer
+- [ ] Stage 2, "Borrowed Shade": on Khaled's order the test scene was built again from nothing on 2026-12-25, as five places on real land. A pilot plays it from the bus to the ship. It is only there to be watched: Khaled looks at it and asks for improvements. The second picture review gave 5.5 of 10. What is weak stands in `docs/stage-2.md`. It is not part of the entry for the jam and in no build: its pictures are for the trailer
 
 ## Dates that matter (UAE time)
 

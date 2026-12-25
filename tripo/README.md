@@ -9,6 +9,10 @@
 | [Made, but not in the game yet](#made-but-not-in-the-game-yet-10-models), each for a reason | **10** |
 | **Made with Tripo 3D** | **39** |
 
+**The links open without signing in.** Khaled tried it on 25 December 2026, signed out, in a private window: none asked for a sign-in.
+
+**On our website:** the page [Made with Tripo](https://v1r3s.github.io/rei-chapter-zero/tripo.html).
+
 **What we use:** Tripo Studio, image to 3D, with "HD Model" and the AI model "H3.5". The telephone box also used the trial of "8K Texture". We do not use the Tripo API, and we take no models from the public gallery. Khaled made all of them himself.
 
 **How a model is made**
@@ -103,6 +107,15 @@ A model that moves from "not in the game yet" into the game gets a row in the fi
 Then change the counts: the first line of this page, the small table and the headlines (the links in the small table follow the headlines).
 Every other place to write it into: docs/tripo-list.md, step 6.
 -->
+
+## What comes next
+
+Our plan of 25 December 2026. A model counts only when it really stands there.
+
+1. **Fit the ten models that wait.** They are made, but each one is a single solid piece. In its place it needs parts that move, or parts of ours. Eight go into the game: the rabbit you play, what follows you, the giant, the bus, three of its guests (the mole, the owl and the grandmother sheep) and the stone hand. Two go into the desert scene: the wind-up camel and the gate of the sundial. We will try Tripo Studio's own tools on them: Segment, Fill Parts and Rig.
+2. **Replace more of our own stand-ins.** Where a place still shows a simple shape of ours, a Tripo model can take over, if it looks better there.
+3. **Build the desert, the world of Chapter One, with more Tripo models.** Six stand in it already. We film it for the trailer "Beyond Chapter Zero".
+4. **Show every new model the same way:** its painted picture, its link in Tripo Studio and a picture from the running game.
 
 ## Good to know
 

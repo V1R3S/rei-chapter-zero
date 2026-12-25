@@ -232,7 +232,7 @@ Old wardrobes with mirrors stand in the sand. In a mirror you see your own back,
 
 **State: 2026-12-25, commit `3b1e541`, after the new light (`0e1a619` and `3b1e541`). Both commits are on GitHub since 2026-12-25.** The scene is `game/Assets/_Rei/Scenes/Stage2.unity`. It is built by `tools/world/run.sh 'Map.Stage2()' 500` from the game's own scene (`tools/world/Stage2*.cs`, one file for the land, one for the air, one for each place). Open it and press Play. A pilot plays it. **F1** hands the rabbit to you and back, **F2** hides every writing on the screen (for films), **R** starts again. It is in no build. Stage 1 is not changed by it, except that a step in its sky is gone (see "The last pass before the push").
 
-**No person has played it.** The pilot (`Stage2Pilot.cs`) walks from the bus to the ship. On the state between the two commits of the new light it took 2:25 and was caught once. After the last pass before the push it took 2:23 and was caught once. On the state of `73c2475` it took 2:41 and was caught three times. One commit earlier it took 2:15 and was caught four times. Before that it had stuck in the mouth of the skull, because the door there sank only part of its height.
+**Nobody will play it.** It is there to be watched, for the trailer (Khaled, 2026-12-25). The pilot (`Stage2Pilot.cs`) walks from the bus to the ship. On the state between the two commits of the new light it took 2:25 and was caught once. After the last pass before the push it took 2:23 and was caught once. On the state of `73c2475` it took 2:41 and was caught three times. One commit earlier it took 2:15 and was caught four times. Before that it had stuck in the mouth of the skull, because the door there sank only part of its height.
 
 **The film** is for the trailer. Khaled: "it's not up to play just to watch this part". It is graded in After Effects afterwards. The first film of the remake, `builds/stage2-run.mp4` (private, not in Git, 162 seconds, every writing hidden), shows the state of `73c2475` with the old light. The new one is `builds/stage2-new-look-1080p.mp4` (private, not in Git): the pilot's run from the bus to the ship in 2:29, caught once, 3,565 pictures at 24 per second, 1920x1080, 193 MB, every writing hidden. Its single pictures lie in `builds/stage2-film/` (7 GB, private) for After Effects: a row of pictures loses nothing. A first try at 2560x1440 was thrown away: Unity dropped two of three pictures and the time ran out before the shore.
 
@@ -314,7 +314,6 @@ He gave four paintings as targets for the light, the air and the materials, not 
 - The pilot reached the ship in 2:25, caught once, on the state between the two commits.
 - `node tools/check.mjs game` on stage 1 passes, and its title picture looks as before.
 - **Not measured:** the time for one picture, the number of draw calls (batches) and the size of a build. The brief asks for it.
-- **No person has played it.**
 
 **Still open after it:**
 
@@ -344,7 +343,7 @@ Still open after the second review and the last pass before the push. What the n
 - The shadows on the face of the clock have edges like stairs.
 - At the far end of the hall in the works a sliver of sky may show at the ceiling. The reviewer saw it, and nobody has checked it.
 - The twin was in none of the pictures of the second review. So nobody has judged it in this world yet.
-- Still no sound of its own, and no person has played it.
+- Still no sound of its own.
 
 ## What stands in Blender
 

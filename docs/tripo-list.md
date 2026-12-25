@@ -2,7 +2,7 @@
 
 What Khaled makes with Tripo 3D. The proof, with pictures and links: [tripo/README.md](../tripo/README.md).
 
-**Where it stands on 2026-12-25: all 31 numbers are made.** They are 39 models, because some numbers are more than one. Khaled plans more models from Tripo across the game (2026-12-25).
+**Where it stands on 2026-12-25: all 31 numbers are made.** They are 39 models, because some numbers are more than one. More are planned: [what comes next](#what-comes-next).
 
 | Status | Numbers | Models |
 |---|---|---|
@@ -15,6 +15,15 @@ What Khaled makes with Tripo 3D. The proof, with pictures and links: [tripo/READ
 - **What looks like cover really is cover.** A model is only the look. Under it lies an invisible block that hides you and carries you, and the block does not change. So a model you can hide behind keeps the exact size of its block.
 - **The numbers are names, not an order.** Other documents use them, so they stay. The waves were the order to make them.
 - **Everything about a model lies in one folder:** `tripo/<Name>/`, for example `tripo/Phone_Box/`.
+
+## What comes next
+
+The plan of 25 December 2026. The same plan stands in `README.md` (short) and in `tripo/README.md`: when it changes, change all three.
+
+1. **Fit the ten models that wait.** They are made, but each one is a single solid piece. In its place it needs parts that move, or parts of ours. Eight go into the game: the rabbit you play, what follows you, the giant, the bus, three of its guests (the mole, the owl and the grandmother sheep) and the stone hand. Two go into the desert scene: the wind-up camel and the gate of the sundial. We will try Tripo Studio's own tools on them: Segment, Fill Parts and Rig.
+2. **Replace more of our own stand-ins.** Where a place still shows a simple shape of ours, a Tripo model can take over, if it looks better there.
+3. **Build the desert, the world of Chapter One, with more Tripo models.** Six stand in it already. We film it for the trailer "Beyond Chapter Zero".
+4. **Show every new model the same way:** its painted picture, its link in Tripo Studio and a picture from the running game.
 
 ## Wave A: easy, and it proves the whole way
 
@@ -129,11 +138,11 @@ Khaled's way: **prompt, ChatGPT, Tripo, change it if needed, put it into the gam
    - Look at it through the player's camera, before and after, from where the player comes: does it turn its right side to you? Not better? Then it does not go in.
    - Take the picture `tripo/<Name>/3-in-game.jpg` from the running game.
 6. **Document it everywhere, on the same day,** and only when it is really in the game:
-   - `tripo/README.md`, the page that shows the proof, and the row "Tripo 3D" in the `README.md` of the repository
+   - `tripo/README.md`, the page that shows the proof, and the section "Made with Tripo" in the `README.md` of the repository
    - `docs/asset-log.csv`: a row for the picture from ChatGPT (`tripo/<Name>/1-picture.png`), and a row of its own for `game/Assets/_Rei/Art/Models/Tripo_<Name>.fbx` with Tripo and its version, the plan, the link and the date. The two baked pictures are covered by the row for their folder. `node tools/check.mjs` fails when this row is missing
    - the list `tripoModels` in `game/Assets/_Rei/Scripts/UI/Texts.cs`: its name in all three languages. The credits of the game show it in the line "3D models made with Tripo 3D"
    - `submission/declaration.md`: picture and link in the table, and the sentences with the names and the number of models
-   - `site/index.html`: the marked place
+   - the website: `site/tripo.html` and the marked place in `site/index.html`
    - `submission/credits-to-paste.md` and `media/itch/credits.html`, the one text for the itch.io page. Khaled then changes the credits on itch.io himself (`submission/itch-steps.md`)
    - the devlog: a line in the entry of that day, with the picture
    - a maker whose model was replaced (18, 27 and 28) stays in `LICENSE-ASSETS.md`, `Texts.Others` and the places above as long as the old file is in the repository

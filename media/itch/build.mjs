@@ -160,6 +160,19 @@ const pictures = {
   ...Object.fromEntries(["village", "grass", "gorge", "cave", "friend", "bus"].map((f, i) => ["shot-" + (i + 1) + "-" + f, [1440, 810, "jpg", () => `<img class="abs" src="shot-${f}.webp" style="left:0;top:0;width:1440px"><img class="abs" src="logo.svg" style="right:26px;bottom:22px;width:170px">`]])),
 
   // ---- The end of the page
+  // ---- What the game needs and how it starts. The numbers are an estimate (README, "What you need, and how to start it"): the picture says so
+  "8-what-you-need": [1280, 1126, "jpg", () => {
+    const back = (w, h) => `<rect x="-20" y="-20" width="${w + 40}" height="${h + 40}" fill="${PANEL}"/><circle cx="${w - 90}" cy="70" r="210" fill="${MIST}" opacity=".16"/>`;
+    const lines = (x, y, w, html, size = 37) => text(x + 34, y, w - 68, html, `text-align:center;font-size:${size}px;line-height:1.32`);
+    const box = (x, y, w, h, name, html) => card(x, y, w, h, back(w, h), { r: 30, bend: 7 }) + `<div class="abs" style="left:${x}px;top:${y + 18}px;width:${w}px;text-align:center">${fat(name, 62)}</div>` + lines(x, y + 122, w, html);
+    return `<div class="abs" style="left:0;top:22px;width:1280px;text-align:center">${fat("What you need", 116)}</div>` +
+      box(34, 182, 592, 420, "In your browser", "A computer with a keyboard and a mouse.<br>Chrome, Edge or Firefox.<br><b>Not for phones or tablets.</b><br>Click “Run game”, then go fullscreen.") +
+      box(654, 182, 592, 420, "On Windows", "Download the zip and unpack it.<br>Start <b>DontLookAway.exe</b>.<br>Windows warns you? Click “More info”, then “Run anyway”.") +
+      card(34, 642, 1212, 420, back(1212, 420), { r: 30, bend: 7 }) + `<div class="abs" style="left:34px;top:660px;width:1212px;text-align:center">${fat("Your Windows computer", 62)}</div>` +
+      lines(34, 764, 640, "<b>At least</b><br>Windows 10 or 11, 64-bit<br>4 processor cores, 8 GB of memory<br>Graphics from 2016 or newer<br>500 MB of free space") +
+      lines(640, 764, 606, "<b>For a smooth picture</b><br>A graphics card like the GeForce GTX 1060, or better") +
+      lines(640, 962, 606, "An estimate. We measured it on one strong computer only.", 29);
+  }],
   "7-the-bus": [1280, 960, "jpg", () => card(34, 30, 1206, 804, painting("bus", -16, -12, 1238)) + `<div class="abs" style="left:0;top:792px;width:1280px;text-align:center">${fat("The bus is waiting", 116)}</div>`],
 
   // ---- The joke of the whole game: every time you blink, it is closer. Becomes a GIF

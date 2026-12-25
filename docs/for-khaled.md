@@ -6,7 +6,7 @@
 
 1. **Your game, with a real mouse.** Title, first street, high grass. The new things: the menus from your sheet, hold **Q** or the right mouse button to look behind you, and the view that turns to what has caught you.
 2. **The third film of stage 2**, sent to you in the app. Forget the first two: in the first the camels had no shadows, in the second the rabbit is under the ground from second 33 on (a fault of the soft sand, repaired).
-3. **Stage 2 yourself:** open `Assets/_Rei/Scenes/Stage2.unity`, press Play. It plays alone. **F1**: you play. **R**: again.
+3. **Stage 2:** open `Assets/_Rei/Scenes/Stage2.unity`, press Play. It plays alone, and you only watch it: it is for the trailer, nobody will play it. Tell Claude what to improve. **R**: again.
 
 **What was done**
 
@@ -60,7 +60,7 @@ The two lists below are from 2026-12-24 and still hold.
 - One file for each line: WAV, one voice, no music, no echo (the game adds rain, door and loudspeaker). Three takes, one of them slower than you like.
 - Numbers 1, 4, 6 and 7 are the same voice.
 - **Languages:** the words need Arabic and Chinese too, spoken or as one small line of text. Without that, choose 5 and 6 first: they need no translation.
-- Where the voice comes from: you decided on 2026-12-25 for ElevenLabs. Take a plan that allows it for a public game. A person would have to say yes in writing. Both get a line in `docs/asset-log.csv` and in the credits. For a real child the parents have to say yes: a grown-up with a small voice is easier.
+- Where the voice comes from: you decided on 2026-12-25 for ElevenLabs, and your plan allows it, you say. A person would have to say yes in writing. Both get a line in `docs/asset-log.csv` and in the credits. For a real child the parents have to say yes: a grown-up with a small voice is easier.
 
 ## 2. What would make the entry stronger
 
@@ -72,10 +72,10 @@ The official page and the dates are in `submission/checklist.md` and `docs/plan.
 |---|---|---|
 | A game that can be played | Built for Windows and the web. Nothing is uploaded | Khaled uploads, the steps are in `submission/itch-steps.md` |
 | A web ZIP (recommended), or a Windows ZIP behind a drive link with system requirements and launch instructions | Web 71.9 MB before zipping. Windows ZIP 120.6 MB. The rules name 100 MB only for the video. The two texts are written, with estimated numbers (`submission/itch-paste.md`) | Khaled chooses which one goes into the form. Claude corrects the numbers after a test on an ordinary laptop |
-| **Proof that Tripo was used** | **39 models are made: 23 in the game, 6 only in the desert scene, 10 not fitted yet. The page to show is `tripo/README.md`** | **Claude fits the 10 that are left. See below** |
+| **Proof that Tripo was used** | **39 models are made: 23 in the game, 6 only in the desert scene, 10 not fitted yet. The page to show is `tripo/README.md`, and "Made with Tripo" stands at the top of the README and on the website. The links open without signing in: you tried it on 2026-12-25** | **The 10 that are left: you try Segment, Fill Parts and Rig on them first, then Claude fits them. See below** |
 | Gameplay video under 100 MB, real play only | None yet | Khaled plays and records once the gorge and the high grass are done. Claude makes it small |
 | Trailer, 30 to 90 seconds, with labels | A plan, `media/trailer/plan.md`. Nothing is filmed | Khaled records, Claude cuts it and draws the white-line scenes |
-| Cover | Ready in the new colors, `media/itch/cover.png` | Khaled chooses |
+| Cover | Done for itch.io: the moving cover, `media/itch/cover.gif`. The still one is `media/itch/cover.png` | Look at the jam form in January: does it take a moving picture? |
 | Devlog with tools and outside files | Entries 00 to 12, index in `docs/devlog/README.md`. The rules ask for "links to original social posts" | Khaled asks on Discord if a devlog on our own website counts |
 
 ### The most important thing: Tripo
@@ -83,8 +83,8 @@ The official page and the dates are in `submission/checklist.md` and `docs/plan.
 This is a jam about Tripo, and Claude cannot make the models: it needs your account. **You made 39 of them on 2026-12-25, the whole list, so "more than 30 models made with Tripo" is true now.** The status of every number: `docs/tripo-list.md`.
 
 1. **In the game, 23:** the telephone box, the clock tower, six scarecrows, the lantern post, the moon stall, the well, the statue and its head, the lost toy rabbit, the tree with the swing, the temple, the petrol pump, the mine cart, the mushroom, the ticket booth, the heap of luggage, the hay wagon, the old van. **Only in the desert, 6:** ship, jar, cactus, palm, carousel horse, fallen tower.
-2. **Made, but not in the game yet, 10:** the rabbit, what follows you, the giant, the bus, the mole, the owl, the grandmother sheep, the stone hand, the camel, the gate of the sundial. They need moving parts, or parts of ours, cut and fitted. That is Claude's work.
-3. **Nothing on the list is left for you to make.** You made the cactus twice: the first one is used.
+2. **Made, but not in the game yet, 10:** the rabbit, what follows you, the giant, the bus, the mole, the owl, the grandmother sheep, the stone hand, the camel, the gate of the sundial. They need moving parts, or parts of ours, cut and fitted. You try Tripo Studio's Segment, Fill Parts and Rig when you are back, then Claude fits them.
+3. **Nothing on the list is left for you to make.** You made the cactus twice: the first one is used. What comes after the list: "What comes next" in `docs/tripo-list.md`.
 4. **If you make another one:** picture, model, GLB and one screenshot of Tripo Studio into a folder `tripo/<name>/`, and the link to Claude. Claude does the rest and writes it into every place.
 5. **Not measured yet:** how big the web build is with all these models. The next build shows it.
 
@@ -94,7 +94,7 @@ This is a jam about Tripo, and Claude cannot make the models: it needs your acco
 2. **One ordinary laptop.** Every number we have comes from a very fast computer. The first round judges the build: if it stutters there, nothing else counts.
 3. **Upload early, before January 15.** On that day the wishlists are counted.
 4. **Listen to it once with headphones** (`docs/playtests/listening.md`). Your 35 points say nothing about sound, and for a horror game it is half of the fear.
-5. **Two readers:** one for the Arabic, one for the Chinese. About forty short texts, ten minutes each.
+5. **The Arabic and the Chinese.** You want to change them later. All 73 texts of the game stand in `docs/texts-to-check.md`, with an empty column for your notes. A native reader for the Chinese would still help.
 6. **A making-of in ten seconds:** the same street as boxes, in violet and in the rain. The three pictures already exist (`site/assets/devlog/`), and people love to share this.
 7. **GitHub, two clicks that only you can do:** a share picture as "Social preview" in the settings (`media/itch/share.jpg` has the right size), and one line with the link to the website under "About".
 8. **Ask on Discord:** does a devlog on our own website count as a "social post"? And the first round is blind. "Team Rei" is off the title since tonight. May it stand in the credits inside the game?

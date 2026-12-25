@@ -208,7 +208,7 @@ The narrow lens has a price: in the gorge and on the road you do not always see 
 
 ## Texts
 
-The Arabic and Chinese were written by Claude and still need a native reader.
+The Arabic and Chinese were written by Claude and still need a native reader. All of them side by side: `docs/texts-to-check.md`.
 
 | Key | English | Simplified Chinese | Arabic |
 |---|---|---|---|
@@ -257,7 +257,7 @@ This table is a copy of `Scripts/UI/Texts.cs`, which the game uses. The lines of
 
 The two dangers and the buttons are the ones of stage 1. The one new idea: here the hiding places do not last. Camels roll on, soft sand swallows you when you stand still, a storm comes and goes, the hand of a clock jumps. In the works you cannot hide at all, you can only look back.
 
-It is a test scene of its own, in no build and connected to nothing, and no person has played it yet. The plan, what is built and what is weak: `docs/stage-2.md`. The rules and numbers on this page are for stage 1.
+It is a test scene of its own, in no build and connected to nothing. It is only there to be watched, for the trailer. The plan, what is built and what is weak: `docs/stage-2.md`. The rules and numbers on this page are for stage 1.
 
 ## If time gets short
 

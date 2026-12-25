@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="#made-with-tripo"><b>Made with Tripo</b></a> &nbsp;·&nbsp;
   <a href="#play">Play</a> &nbsp;·&nbsp;
   <a href="#five-places-one-night">Places</a> &nbsp;·&nbsp;
   <a href="#how-it-is-made">How it is made</a> &nbsp;·&nbsp;
@@ -15,12 +16,6 @@
   <a href="https://v1r3s.github.io/rei-chapter-zero/">Website</a>
 </p>
 
-<p align="center">
-  <a href="tripo/README.md"><img src="tripo/Phone_Box/2-tripo-studio.webp" alt="Tripo Studio with the finished model of a crooked red telephone box. On the left the painted picture it was made from" width="48%"></a>
-  <a href="tripo/README.md"><img src="tripo/Phone_Box/3-in-game.jpg" alt="The same red telephone box in the running game, on the road at night in the rain. The rabbit stands beside it" width="48%"></a>
-</p>
-<p align="center"><b>39 models made with Tripo 3D, 23 of them in the game.</b> Left: the telephone box in Tripo Studio. Right: the same model in our game.<br><b><a href="tripo/README.md">See every Tripo model, with its pictures and its link</a></b></p>
-
 You run down a mountain at night to reach the last bus, with a light in front of you that must not see you, and something behind you that only stops while you look at it.
 
 | Your goal | In front of you | Behind you |
@@ -28,6 +23,35 @@ You run down a mountain at night to reach the last bus, with a light in front of
 | A golden beam stands over the bus. Get there. | A stone giant with one lamp. **Pale green:** it searches. **Red:** it sees you. | Something that looks like you. It never moves while you look at it. |
 
 You have one pair of eyes for two dangers. Hiding helps against the light, and while you hide, the other one comes closer.
+
+<p align="center"><img src="media/itch/cover.gif" alt="A moving picture from the running game, with the logo Don't Look Away over it. The small cloth rabbit with the red scarf stands on a wet square at night. Behind it, at a house with a lit window, stands a tall dark toy rabbit. Every time the picture blinks, the dark toy is nearer. It stands still while the rabbit looks at it" width="420"></p>
+<p align="center"><sub>The moving cover of our itch.io page, filmed in the game. Count how often it blinks.</sub></p>
+
+## Made with Tripo
+
+**39 models are made with Tripo 3D, and 23 of them stand in the game.** Of the other 16, 6 stand only in the desert scene for our trailer, and 10 are made and wait. Khaled made all of them in Tripo Studio.
+
+<p align="center"><a href="tripo/README.md"><img src="site/assets/devlog/12-twelve-of-them.jpg" alt="Twelve pictures with a Tripo model in each, the small rabbit beside it. From the game, at night in the rain: two scarecrows, the well, the moon stall, the small temple, the statue without a head, the tree with the swing, the hay wagon, the ticket booth and the petrol pump. From the desert scene: the fat jar and the pincushion cactus" width="100%"></a></p>
+<p align="center"><sub>Twelve of them: ten in the running game, two in the desert scene. Taken with a free camera, so this is not the view you have while you play. The rabbit is still our own model.</sub></p>
+
+**How a model is made:** ChatGPT paints the picture, Tripo Studio turns it into a 3D model with about five million triangles, and a script in Blender makes the small copy for the game.
+
+<p align="center">
+  <a href="tripo/README.md"><img src="tripo/Phone_Box/2-tripo-studio.webp" alt="Tripo Studio with the finished model of a crooked red telephone box. On the left the painted picture it was made from" width="48%"></a>
+  <a href="tripo/README.md"><img src="tripo/Phone_Box/3-in-game.jpg" alt="The same red telephone box in the running game, on the road at night in the rain. The rabbit stands beside it" width="48%"></a>
+</p>
+<p align="center"><sub>Left: the telephone box in Tripo Studio, with its painted picture. Right: the same model in our game, with 3,999 triangles.</sub></p>
+
+**See them all:** [every model with its painted picture and its link in Tripo Studio, and a picture from the game or the desert for each one that stands there](tripo/README.md), or the page [Made with Tripo](https://v1r3s.github.io/rei-chapter-zero/tripo.html) on our website.
+
+**What comes next** (our plan of 25 December 2026):
+
+1. Fit the ten models that wait. Eight go into the game: the rabbit you play, what follows you, the giant, the bus, three of its guests and the stone hand. Two go into the desert: the wind-up camel and the gate of the sundial. They need parts that move, or parts of ours, so we will try Tripo Studio's Segment, Fill Parts and Rig.
+2. Replace more of our own stand-ins with Tripo models, where a place still shows a simple shape of ours.
+3. Build the desert, the world of Chapter One, with more Tripo models, for the trailer "Beyond Chapter Zero".
+4. Show every new model the same way: its painted picture, its link and a picture from the running game.
+
+## Who you meet
 
 <p align="center"><img src="media/itch/1-characters.jpg" alt="Three cards. You: a small cream-colored cloth rabbit with button eyes, long ears and a red scarf. One small rabbit. No weapon. No plan. Excellent ears. The giant: a seated figure of grey stone blocks with one round, pale green lamp in its head. Never stands up. Never sleeps. Only wants to look at you. Your old friend: a tall dark rabbit in a blue cave, one button eye hanging on a thread, one hand raised as if to wave. Very polite. Stands perfectly still while you look at it" width="70%"></p>
 <p align="center"><sub>Cards from our itch.io page. The rabbit and the giant are the models of the game, photographed in Blender, with blurred pictures of the game behind them. Your old friend is painted with ChatGPT.</sub></p>
@@ -91,7 +115,7 @@ The way only leads down. Every place hides you in another way.
   </tr>
 </table>
 
-<sub>These six are from the running game, 25 December 2026. Only the small logo was added. The look still changes.</sub>
+<sub>These six are from the running game, early on 25 December 2026, before the first Tripo model went in. Only the small logo was added. The look still changes.</sub>
 
 ## How it is made
 
@@ -103,7 +127,7 @@ Team Rei makes this game for the [Tripothon S1.5 Game Jam: Chapter Zero](https:/
 | **Claude Code** (Claude Opus 5.6 and Claude Fable 5.2) | Wrote the code, the shaders, the scripts that build our models, the documents and the website. It also reviews the pictures |
 | **Blender** | Builds our own models from those scripts, and makes Tripo's models small enough for the game: `tools/blender/` |
 | **ChatGPT** | The logo, the concept pictures, the team banner, the sheet the menus are cut from, the paper of the website, four painted pictures (two of them are on this page: the banner and your old friend), and the pictures that Tripo turns into models |
-| **Tripo 3D** | Makes 3D models from our pictures (Tripo Studio, image to 3D). On 25 December 2026 there are 39: 23 stand in the game, from the clock tower to the mushrooms of the cave. 6 stand only in the desert scene for our trailer, and 10 are made but not in the game yet: **[every model, with pictures and link](tripo/README.md)**. More are planned |
+| **Tripo 3D** | Makes 3D models from our pictures (Tripo Studio, image to 3D): see **[Made with Tripo](#made-with-tripo)** |
 | **ElevenLabs** (planned) | The voices in the game, in the gameplay video and in the trailer for Chapter One will be made with it. None exists yet |
 | **People** | 8 model makers, 56 sound recordings and 23 texture sets: see [Credits](#credits) |
 
@@ -111,7 +135,7 @@ Every AI-made or outside file in the game stands in [docs/asset-log.csv](docs/as
 
 **Made before the event: nothing.** The jam's own timeline says that game creation begins on 1 December 2026. Our first commit is from 22 December 2026, and everything since then is in the history of this repository. Who made what, tool by tool, and what Tripo made: **[our declaration](submission/declaration.md)**.
 
-**Where it stands:** all five places can be played from the title to the end, with sound and music. Khaled has played it and ordered 35 changes, and most of them are built. A second stage in a desert exists as a test scene, not in the game ([its design](docs/stage-2.md)). Strangers have not played it. The look does not reach our target pictures yet, and an ordinary laptop is not tested. The current step is in [docs/plan.md](docs/plan.md).
+**Where it stands:** all five places can be played from the title to the end, with sound and music. Khaled has played it and ordered 35 changes, and most of them are built. The desert of Chapter One is a scene to look at, for the trailer, and not part of the game ([its design](docs/stage-2.md)). No stranger has played the game yet. The look does not reach our target pictures yet, and an ordinary laptop is not tested. The current step is in [docs/plan.md](docs/plan.md).
 
 ## Devlog
 
