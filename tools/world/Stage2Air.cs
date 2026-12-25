@@ -37,7 +37,7 @@ public static partial class Map
 
         // ---- dust: thin everywhere, and in banks that lie in the hollows and catch the last light
         var night = UnityEngine.Object.FindAnyObjectByType<Rei.Night>();
-        Give(night, ("rim", Hex("#4a2418")), ("skyLow", Hex("#a04a2c")), ("skyTop", Hex("#12112a")), ("mistThin", Hex("#4a3030")), ("mistBank", Hex("#8a4a34"))   /* far things sink into the dark, as in stage 1: a pale distance was the brightest thing in the picture */, ("shade", Hex("#ffffff")), ("mist", new Color(0f, 0f, 0f, 0f)));
+        Give(night, ("insideFog", Hex("#1c1422")), ("rim", Hex("#4a2418")), ("skyLow", Hex("#a04a2c")), ("skyTop", Hex("#12112a")), ("mistThin", Hex("#4a3030")), ("mistBank", Hex("#8a4a34"))   /* far things sink into the dark, as in stage 1: a pale distance was the brightest thing in the picture */, ("shade", Hex("#ffffff")), ("mist", new Color(0f, 0f, 0f, 0f)));
         Set(night, ("wet", 0f), ("puddles", 0f), ("rings", 0f), ("mossAmount", 0f), ("mistThick", 0.0046f), ("bankHides", 0.44f), ("bankCover", 0.38f), ("mistFrom", 30f), ("mistMost", 0.54f), ("ground", (UnityEngine.Object)null));
         EditorUtility.SetDirty(night);
 

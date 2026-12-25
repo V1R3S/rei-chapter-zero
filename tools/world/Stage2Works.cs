@@ -24,7 +24,7 @@ public static partial class Map
         var mesh = new Mesh { name = "Shaft of light" }; mesh.SetVertices(points); mesh.SetUVs(0, uv); mesh.SetTriangles(tris, 0); mesh.RecalculateBounds();
         var shelf = AssetDatabase.LoadAssetAtPath<MeshShelf>(Root + "Art/Craft/Stage2_Land.asset"); AssetDatabase.AddObjectToAsset(mesh, shelf); shelf.shapes = shelf.shapes.Concat(new[] { mesh }).ToArray(); EditorUtility.SetDirty(shelf);
         var go = Show(mesh, "Shaft of light", art, Vector3.zero, Quaternion.identity, NoCollider, mat); go.GetComponent<MeshRenderer>().receiveShadows = false;
-        var lands = T("Where the light lands", art, to + Vector3.up * 0.5f).gameObject.AddComponent<Glow>(); lands.color = new Color(1f, 0.42f, 0.2f) * power; lands.reach = 5.5f;
+        var lands = T("Where the light lands", art, to + Vector3.up * 0.5f).gameObject.AddComponent<Glow>(); lands.color = new Color(1f, 0.46f, 0.22f) * power; lands.reach = 5.5f + power * 2f;
     }
 
     static Place S2Works(Transform world, S2Parts s2)
@@ -35,12 +35,14 @@ public static partial class Map
 
         // ---- the hall: a floor of pale slabs, walls, pillars, a ceiling with cracks. The land under it is the pit (Stage2Land.cs).
         MakeMat("Works_Floor", "#77708c", L.Slab, 1f, 1f, true, null, 0f, 0f, false); { var m = Mat("Works_Floor"); m.SetFloat("_Wet", 0f); m.SetFloat("_Moss", 0f); EditorUtility.SetDirty(m); }
-        Ramp("Floor of the works", blocks, -half - 0.3f, half + 0.3f, 321f, S2Floor(321f) + 0.05f, 390f, S2Floor(390f) + 0.05f, 0.4f, "Works_Floor", Ground);
+        // from where the stairs of the skull end to where the stairs to the clock begin: the floor of the hall is nearly level (a metre in 62)
+        Ramp("Floor of the works", blocks, -half - 0.6f, half + 0.6f, 325.5f, S2Floor(325.5f) + 0.04f, 387.2f, S2Floor(387.2f) + 0.04f, 0.4f, "Works_Floor", Ground);
+        S2Slabs("Stairs into the works", art, 316.5f, 326f, 4.8f, 0.04f, null, 31);
         bool ownWalls = S2Has("Desert_Works_Wall") != null, ownRoof = S2Has("Desert_Works_Ceiling") != null;
         for (float z = 321f; z < 390f; z += 6f) foreach (float side in new[] { -1f, 1f })
         {
             float x = side * (half + 0.1f), y = S2Floor(z + 3f) - 0.4f;
-            if (ownWalls) Put("Desert_Works_Wall", art, new Vector3(x, y, z + 3f), side < 0f ? 90f : -90f);
+            if (ownWalls) Put("Desert_Works_Wall", art, new Vector3(x + side * 0.3f, y, z + 3f), side < 0f ? -90f : 90f);   // its front, with the clocks, looks into the hall
             else Box("Wall of the works", art, new Vector3(x + side * 0.4f, y + 5f, z + 3f), new Vector3(0.8f, 10.5f, 6f), "Works_Stone", NoCollider);
         }
         foreach (float side in new[] { -1f, 1f }) Hides("Wall of the works", new Vector3(side * (half + 4.4f), -3f, 356f), new Vector3(8f, 16f, 82f));
@@ -88,24 +90,26 @@ public static partial class Map
         string[] sitters = { "Desert_Sitter_a", "Desert_Sitter_b", "Desert_Sitter_c" }; int who = 0;
         foreach (float z in new[] { 361f, 365.5f, 370f }) foreach (float side in new[] { -1f, 1f })
         {
-            float x = side * 3.7f; S2PutIf("Desert_Bench", "Old_Bench", x, z, 180f);
-            for (int seat = 0; seat < 3; seat++)
+            float x = side * 3.9f; S2PutIf("Desert_Bench", "Old_Bench", x, z);   // the bench and the ones on it look the way you go: you see their backs
+            for (int seat = 0; seat < 4; seat++)
             {
                 who++; if (z == 365.5f && side > 0f && seat == 0) continue;   // the empty seat, next to the way
-                string model = S2Has(sitters[who % 3]); if (model == null) continue; float sx = x + (seat - 1) * 1.25f * side;
-                var sits = S2Put(model, sx, z, 180f + (who * 37 % 11) - 5);
+                if ((who * 7) % 5 == 0) continue;                             // and here and there nobody waits
+                string model = S2Has(sitters[who % 3]); if (model == null) continue; float sx = x + (seat - 1.5f);
+                var sits = S2Put(model, sx, z, (who * 37 % 9) - 4);
                 var key = sits.Find("Key"); if (key) SetVector(Loose(key).gameObject.AddComponent<Turn>(), "speed", new Vector3(0f, 0f, 9f + who % 4 * 3f));
             }
         }
-        var warm = T("The empty seat is warm", art, new Vector3(2.45f, S2Floor(365.5f) + 0.8f, 365.5f)).gameObject.AddComponent<Glow>(); warm.color = Hex("#ff8a4a") * 0.45f; warm.reach = 2.4f;
+        var warm = T("The empty seat is warm", art, new Vector3(2.4f, S2Floor(365.5f) + 0.8f, 365.5f)).gameObject.AddComponent<Glow>(); warm.color = Hex("#ff8a4a") * 0.45f; warm.reach = 2.4f;
         S2PutIf("Desert_Key_Lost", null, -0.9f, 374f, 40f);
         foreach (var (x, z) in new[] { (-7f, 363f), (7f, 363f), (-6f, 378f), (6f, 378f), (-3f, 384f), (3.4f, 383f) }) Pillar(x, z);
 
         // ---- the last red light falls through cracks in the ceiling. Every shaft lands on something worth seeing.
         S2Shaft(new Vector3(-2.2f, WorksCeiling(326f), 325f), new Vector3(0.4f, S2Floor(329f), 329f), 0.8f, 0.55f);                 // the corridor: on the way
         S2Shaft(new Vector3(3.2f, WorksCeiling(344f), 343f), new Vector3(0.6f, S2Floor(347.5f), 347.5f), 1.1f, 0.6f);               // under the pendulum
-        S2Shaft(new Vector3(-5.6f, WorksCeiling(360f), 359.4f), new Vector3(-3.7f, S2Floor(361f) + 0.6f, 361.3f), 1.2f, 0.75f);     // on the first bench, on their backs
-        S2Shaft(new Vector3(5.4f, WorksCeiling(369f), 368.4f), new Vector3(3.7f, S2Floor(370f) + 0.6f, 370.3f), 1.2f, 0.75f);       // on the last bench
+        S2Shaft(new Vector3(-5.8f, WorksCeiling(360f), 360f), new Vector3(-3.9f, S2Floor(362.4f) + 0.3f, 362.6f), 1.6f, 1.5f);      // in front of the first bench: you see them as dark backs against it
+        S2Shaft(new Vector3(5.6f, WorksCeiling(365f), 364.6f), new Vector3(3.9f, S2Floor(367f) + 0.3f, 367.2f), 1.6f, 1.5f);        // in front of the bench with the empty seat
+        S2Shaft(new Vector3(-5.4f, WorksCeiling(370f), 369f), new Vector3(-3.9f, S2Floor(371.4f) + 0.3f, 371.6f), 1.4f, 1.2f);      // and the last one
         S2Shaft(new Vector3(1.8f, WorksCeiling(386f), 385f), new Vector3(0f, S2Floor(388.5f), 388.5f), 1f, 0.5f);                   // on the foot of the stairs
         S2PutIf("Desert_Hatch_Stairs", "Desert_Ruin_Stairs", 0f, 388f);
 

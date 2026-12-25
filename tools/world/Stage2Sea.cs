@@ -13,7 +13,7 @@ public static partial class Map
         foreach (float x in new[] { -20.4f, -8.4f, 8.4f, 20.4f }) S2PutIf("Desert_Quay", "Desert_Ruin_Wall", x, 214.2f, 180f);   /* its top is the level of the town, its foot the sea floor */
         S2PutIf("Desert_Quay_Stairs", "Desert_Ruin_Stairs", 0f, 212f);
         S2PutIf("Desert_Anchor", "Desert_Spine", -16f, 236f, 35f, 1f, 0.2f);
-        S2PutIf("Desert_Deck_Chairs", null, 15f, 238f, 200f); S2PutIf("Desert_Umbrella", null, 19f, 262f, 30f);
+        S2PutIf("Desert_Deck_Chairs", null, 14f, 240f, 12f); S2PutIf("Desert_Umbrella", null, 18f, 262f, 30f); S2PutIf("Desert_Deck_Chair", null, 16.6f, 263.4f, -20f);   /* they look at the place where the water was */
 
         // ---- the ribs: arches of a church without a roof
         foreach (var (z, size) in new[] { (233f, 1f), (263f, 1.1f), (293f, 0.95f) })
@@ -33,8 +33,9 @@ public static partial class Map
         for (int i = 0; i < S2Rivers.Length; i++)
         {
             var (from, to) = S2Rivers[i]; float mid = (from + to) / 2f, x = bridgeX[i], y = S2Floor(from - 2f);
-            S2PutIf("Desert_Spine_Bridge", "Desert_Spine", x, from - 2f, 90f, S2Has("Desert_Spine_Bridge") != null ? 1f : 2.2f, 0.25f);
-            Unseen("Bridge of bone", blocks, new Vector3(x, y - 0.45f, mid), new Vector3(2.4f, 0.9f, to - from + 5f), Ground);
+            if (S2Has("Desert_Spine_Bridge") != null) Put("Desert_Spine_Bridge", art, new Vector3(x, y - 0.1f, mid), 0f, (to - from + 3.4f) / 14.4f);   // it lies along the way, its ends on both edges
+            else S2Put("Desert_Spine", x, from - 2f, 90f, 2.2f, 0.25f);
+            Unseen("Bridge of bone", blocks, new Vector3(x, y - 0.35f, mid), new Vector3(2.2f, 0.9f, to - from + 4f), Ground);
             s2.spots.Add(Spot(marks, "Before the bridge", x, from - 3f)); s2.spots.Add(Spot(marks, "After the bridge", x, to + 3f));
             FallInto("Into the crack " + (i + 1), 0f, y - 9f, mid, 90f, 4f, to - from);
             // the fast way: broken stairs on the other side of the way. Run up, jump, open your ears: from up there a glide carries over the crack.

@@ -64,9 +64,9 @@ MonoBehaviour:
   - name: The works
     fromZ: 320
     toZ: 390
-    behind: 8.5
-    above: 3.2
-    down: 1
+    behind: 7.6
+    above: 2.1
+    down: -3
     lens: 56
     mayLookThrough: 0
   - name: Stairs to the clock

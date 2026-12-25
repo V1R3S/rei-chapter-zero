@@ -96,7 +96,7 @@ public static partial class Map
             if (tower) { S2PutIf("Desert_Tower_Leaning", "Clock_Tower", x - 1f, z, 12f, 1f, 1.2f); S2Hides("Leaning tower", x - 1f, z, new Vector3(4.2f, 14f, 4.2f)); continue; }
             string house = S2Has(houses[n % 3], "Desert_Ruin_Wall"); bool real = house.StartsWith("Desert_House");
             float foot = house.EndsWith("_a") ? 1.6f : house.EndsWith("_b") ? 2.1f : 1.1f;   // so far each house stands in the sand: to its door step and its window sills
-            S2Put(house, x, z, side > 0f ? -90f + (n * 7) % 9 - 4 : 90f + (n * 5) % 9 - 4, real ? 1f : 2.2f, sunk ? 3.6f : real ? foot : 0f);   // one of them the sand has nearly swallowed
+            S2Put(house, x, z, side > 0f ? 90f + (n * 7) % 9 - 4 : -90f + (n * 5) % 9 - 4, real ? 1f : 2.2f, sunk ? 3.6f : real ? foot : 0f);   /* their fronts, with door and windows, look at the street */   // one of them the sand has nearly swallowed
             S2Hides("House", x, z, new Vector3(6.2f, sunk ? 2.2f : 5f, 7.2f));
             S2Put(n % 2 == 0 ? "Desert_Drift_b" : "Desert_Drift_c", side * 12.6f, z + 3.4f, side > 0f ? 250f : 70f, 1.1f, 0.35f);   // sand piled against the walls
         }

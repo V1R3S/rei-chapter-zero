@@ -38,4 +38,5 @@ Made by Khaled with Tripo Studio from a picture that ChatGPT painted, and change
 ## Textures and sounds by other makers
 
 - 24 material textures from Poly Haven (https://polyhaven.com), all CC0: the list is `art/textures/sources.csv`.
+- Three more from Poly Haven, also CC0, only for stage 2 (a scene that is in no build): `aerial_beach_01` (sand), `mud_cracked_dry_03` (clay) and `sandstone_cracks`. They are in `game/Assets/_Rei/Art/Land/`.
 - 56 recordings from freesound.org, all CC0: every one with its maker and link in `audio/licenses.csv`.

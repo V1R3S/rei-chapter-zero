@@ -10,7 +10,7 @@ public static partial class Map
         (-90f, 30f), (0f, 30f), (88f, 21f), (100f, 20f),                 // 1 the caravan road, down the pass
         (128f, 20f), (140f, 18f), (160f, 18f), (172f, 15f), (195f, 14.5f),    // 2 the sunken town, in three steps
         (212f, 13.5f), (230f, 6f), (300f, 3.2f), (306f, 3f),              // 3 the stairs of the quay (7.5 m down over 18 m, as the model), then the floor of the sea
-        (324f, -6f), (388f, -9f),                                        // 4 stairs down through the skull, then the works under the ground
+        (324f, -6f), (388f, -7f),                                        // 4 stairs down through the skull, then the works under the ground
         (404f, 1f), (470f, 1f), (620f, 1f),                              // 5 stairs up, the clock on the shore, and the ship
     };
     // ---- how far the firm floor reaches to each side of the way: (z, metres)
@@ -19,7 +19,7 @@ public static partial class Map
         (-90f, 9f), (0f, 11f), (84f, 11f), (93f, 6.5f), (101f, 6.5f),    // the pass, then the gate house of the town
         (107f, 12.5f), (188f, 12.5f), (196f, 6f), (205f, 6f),            // the street of the market, then the arcade
         (214f, 26f), (236f, 32f), (298f, 32f), (307f, 7f), (316f, 7f),   // the sea floor, then the mouth of the skull
-        (323f, 8.6f), (387f, 8.6f), (392f, 4.5f), (404f, 4.5f),          // the hall, then the stairs up
+        (323f, 11.2f), (387f, 11.2f), (392f, 4.5f), (404f, 4.5f),        // the pit of the hall (its walls stand 2.5 m inside), then the stairs up
         (411f, 27f), (470f, 27f), (620f, 30f),
     };
     public static readonly float[] S2Crossings = { 22f, 38f, 54f, 70f };   // where the camels cross the road: the dunes open there

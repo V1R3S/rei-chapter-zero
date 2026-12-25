@@ -118,7 +118,7 @@ public static partial class Map
         cam.places = new[]
         {
             View("The caravan road", -200f, 88f, 10.5f, 4.2f, 3f, 46f), View("Gate house", 88f, 103f, 6f, 3f, 2f, 50f, false), View("The sunken town", 103f, 193f, 10.5f, 4.2f, 3f, 46f), View("Arcade", 193f, 207f, 6f, 3f, 2f, 50f, false),
-            View("The bone sea", 207f, 303f, 10.5f, 4.4f, 2f, 46f), View("Mouth of the skull", 303f, 320f, 6f, 2.8f, 0f, 54f, false), View("The works", 320f, 390f, 8.5f, 3.2f, 1f, 56f, false), View("Stairs to the clock", 390f, 406f, 6f, 2.8f, -3f, 54f, false),
+            View("The bone sea", 207f, 303f, 10.5f, 4.4f, 2f, 46f), View("Mouth of the skull", 303f, 320f, 6f, 2.8f, 0f, 54f, false), View("The works", 320f, 390f, 7.6f, 2.1f, -3f, 56f, false), /* low, and looking a little up: the ones on the benches are dark heads against the light, and the hall is close */ View("Stairs to the clock", 390f, 406f, 6f, 2.8f, -3f, 54f, false),
             View("The clock", 406f, 446f, 11.5f, 7.6f, 15f, 50f), /* from above: from the height of the rabbit its face was a tiled floor beside a fence */ View("The shore", 446f, 900f, 12.5f, 3.2f, -7f, 37f), /* and here you look up: the giant is right above you */
         };
         EditorUtility.SetDirty(cam);
