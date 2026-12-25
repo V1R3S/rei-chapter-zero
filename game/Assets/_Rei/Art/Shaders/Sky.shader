@@ -13,6 +13,11 @@ Shader "Rei/Sky"
         _Moon("Moon", Color) = (0.95, 0.92, 1, 1)
         _MoonSize("Size of the moon in degrees", Float) = 3.2
         _Stars("How bright the stars are", Range(0, 1)) = 0.7
+        _SunSize("Stage 2: half the width of the low sun in degrees. 0: no sun, only the moon behind the clouds", Float) = 0
+        _SunCore("Stage 2: the color of that sun, a dull coal", Color) = (0.9, 0.32, 0.14, 1)
+        _Band("How high the color of the horizon reaches (0.75: the night of stage 1)", Range(0.05, 1)) = 0.75
+        _MidColor("Stage 2: a color between horizon and top. Alpha 0: none", Color) = (0, 0, 0, 0)
+        _SunLower("Stage 2: degrees the disc is drawn lower than its light, so the giant sits in front of it", Float) = 0
     }
     SubShader
     {
@@ -28,8 +33,8 @@ Shader "Rei/Sky"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
-                half4 _High, _Ridge1, _Ridge2, _Ridge3, _Cloud, _Moon;
-                float _MoonSize, _Stars;
+                half4 _High, _Ridge1, _Ridge2, _Ridge3, _Cloud, _Moon, _SunCore, _MidColor;
+                float _MoonSize, _Stars, _SunSize, _SunLower, _Band;
             CBUFFER_END
 
             #include "Haze.hlsl"
@@ -64,7 +69,8 @@ Shader "Rei/Sky"
                 float3 way = normalize(input.way);
                 float turn = atan2(way.x, way.z) / 6.28318 + 0.5, up = way.y;
                 half3 low = unity_FogColor.rgb;
-                half3 color = lerp(low, _High.rgb, smoothstep(0.02, 0.75, up));
+                half3 color = lerp(low, _High.rgb, smoothstep(0.02, _Band, up));
+                if (_MidColor.a > 0.0) color = lerp(lerp(low, _MidColor.rgb, smoothstep(0.0, _Band * 0.4, up)), _High.rgb, smoothstep(_Band * 0.3, _Band, up));
 
                 // Rain clouds: two heavy layers that drift, darker where they are thick. The picture is the same soft one that makes the banks of mist.
                 float2 dome = way.xz / max(up + 0.22, 0.12);
@@ -78,11 +84,28 @@ Shader "Rei/Sky"
                 float moon = saturate(dot(way, GetMainLight().direction));
                 color += _Moon.rgb * (pow(moon, 9.0) * 0.16 * (1.0 - cloud * 0.55) + pow(moon, 60.0) * 0.22 * (1.0 - cloud) + pow(moon, 5.0) * 0.08 * cloud * (1.0 - cloud) * 4.0);
 
+                // Stage 2: the sun itself, low and huge, a coal behind bands of dust. The giant sits in front of it. And the first stars, high up.
+                if (_SunSize > 0.0)
+                {
+                    float3 toSun = GetMainLight().direction; float low2 = radians(_SunLower), flat2 = max(length(toSun.xz), 0.0001), high = atan2(toSun.y, flat2) - low2;
+                    toSun = float3(toSun.x / flat2 * cos(high), sin(high), toSun.z / flat2 * cos(high));
+                    float away = acos(clamp(dot(way, toSun), -1.0, 1.0)) * 57.2958;
+                    float disc = smoothstep(_SunSize, _SunSize - 0.3, away);
+                    float bands = 0.8 + 0.2 * sin(up * 70.0 + heavy * 7.0);
+                    half3 coal = _SunCore.rgb * bands * (1.0 - 0.4 * saturate(away / _SunSize) * saturate(away / _SunSize));
+                    color = lerp(color, coal, disc * (1.0 - cloud * 0.45));
+                    color += _SunCore.rgb * (0.22 * exp(-max(away - _SunSize, 0.0) * 0.16));
+                    float2 cell = floor(way.xz / max(up + 0.25, 0.2) * 70.0);
+                    color += step(0.9968, Hash(cell)) * _Stars * smoothstep(0.3, 0.7, up) * (1.0 - cloud) * (0.5 + 0.5 * Hash(cell + 7.0));
+                }
+
                 float soft = max(fwidth(up), 0.0005);
                 float far = 0.05 + Row(turn, 17.0, 1.0) * 0.25, middle = 0.02 + Row(turn, 23.0, 2.0) * 0.19, near = -0.02 + Row(turn, 31.0, 5.0) * 0.14;
                 color = lerp(color, lerp(low, _Ridge1.rgb, saturate(0.35 + up * 6.0)), smoothstep(far + soft, far - soft, up));
                 color = lerp(color, lerp(low, _Ridge2.rgb, saturate(0.45 + up * 7.0)), smoothstep(middle + soft, middle - soft, up));
                 color = lerp(color, lerp(low, _Ridge3.rgb, saturate(0.55 + up * 8.0)), smoothstep(near + soft, near - soft, up));
+                // Stage 2, in a storm of sand: the dust swallows the mountains and the sky too. (The thin mist gets 27 times as thick then.)
+                if (_SunSize > 0.0) color = lerp(color, _ReiMistThin.rgb, saturate((_ReiMistThin.a - 0.012) * 22.0) * 0.94);
                 color += Haze(_WorldSpaceCameraPos, _WorldSpaceCameraPos + way * 900.0);
                 return half4(color, 1.0);
             }

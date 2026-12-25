@@ -18,16 +18,18 @@ public static partial class Map
         so.ApplyModifiedPropertiesWithoutUndo();
 
         // ---- the sun: low, behind the giant, dull red
-        var sun = (GameObject.Find("Moon") ?? GameObject.Find("Sun, low behind the giant")).GetComponent<Light>(); sun.name = "Sun, low behind the giant"; sun.color = Hex("#ffae68"); sun.intensity = 3.9f;   // strong, because it stands so low: flat ground gets little of it, and what faces it burns
+        var sun = (GameObject.Find("Moon") ?? GameObject.Find("Sun, low behind the giant")).GetComponent<Light>(); sun.name = "Sun, low behind the giant"; sun.color = Hex("#ffd49a"); sun.intensity = 3.1f;   /* pale gold, not red: red light on ochre sand gave salmon looking forward and brick looking back. The red is in the sky */   // strong, because it stands so low: flat ground gets little of it, and what faces it burns
         sun.shadows = LightShadows.Soft; sun.shadowStrength = 1f; sun.shadowBias = 0.05f; sun.shadowNormalBias = 0.6f;
         sun.transform.rotation = Quaternion.Euler(SunHigh, 180f - Mathf.Atan2(-LampSide, 200f) * Mathf.Rad2Deg, 0f);
         foreach (var r in GameObject.Find("_Light").transform.Find("Giant").GetComponentsInChildren<Renderer>(true)) r.shadowCastingMode = ShadowCastingMode.Off;   // or its shadow would cover the whole way
 
         // ---- the sky: a low band of embers, plum over it, then indigo and the first stars
         string skyPath = Root + "Art/Materials/Sky_Stage2.mat"; AssetDatabase.DeleteAsset(skyPath); var sky = new Material(Load<Material>("Art/Materials/Sky.mat")) { name = "Sky_Stage2" };
-        sky.SetColor("_High", Hex("#12112a")); sky.SetColor("_Ridge1", Hex("#5a3148")); sky.SetColor("_Ridge2", Hex("#45283f")); sky.SetColor("_Ridge3", Hex("#301d35")); sky.SetColor("_Cloud", Hex("#8a4638")); sky.SetColor("_Moon", Hex("#ff9a58")); sky.SetFloat("_Stars", 0.6f);
+        sky.SetColor("_High", Hex("#0e0d22")); sky.SetColor("_Ridge1", Hex("#3a2238")); sky.SetColor("_Ridge2", Hex("#2c1b30")); sky.SetColor("_Ridge3", Hex("#201428")); sky.SetColor("_Cloud", Hex("#5a2e34")); sky.SetColor("_Moon", Hex("#b0502a")); sky.SetFloat("_Stars", 0.85f);
+        // a narrow band of embers at the ground, plum over it, indigo and stars above. The sun is a dull coal, not the biggest thing in the picture.
+        sky.SetFloat("_Band", 0.42f); sky.SetColor("_MidColor", Hex("#4a2a44")); sky.SetFloat("_SunSize", 6f); sky.SetFloat("_SunLower", 3.5f); sky.SetColor("_SunCore", new Color(0.78f, 0.24f, 0.1f, 1f));
         AssetDatabase.CreateAsset(sky, skyPath);
-        RenderSettings.skybox = sky; RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Exponential; RenderSettings.fogColor = Hex("#a04a2c"); RenderSettings.fogDensity = 0.004f; RenderSettings.sun = sun;
+        RenderSettings.skybox = sky; RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Exponential; RenderSettings.fogColor = Hex("#7c3a26"); RenderSettings.fogDensity = 0.004f; RenderSettings.sun = sun;
         // What the sun does not reach is indigo, never grey or brown: the shade is the place to be, and it must read as its own color.
         RenderSettings.ambientMode = AmbientMode.Trilight; RenderSettings.ambientSkyColor = new Color(0.075f, 0.075f, 0.21f); RenderSettings.ambientEquatorColor = Hex("#40364e"); RenderSettings.ambientGroundColor = Hex("#4a2e2c");
         // The sky lights what looks up, so shadows on the ground are indigo. What stands gets a dusky plum from the side and a warm glow from the sand below:
@@ -35,18 +37,18 @@ public static partial class Map
 
         // ---- dust: thin everywhere, and in banks that lie in the hollows and catch the last light
         var night = UnityEngine.Object.FindAnyObjectByType<Rei.Night>();
-        Give(night, ("rim", Hex("#4a2418")), ("skyLow", Hex("#a04a2c")), ("skyTop", Hex("#12112a")), ("mistThin", Hex("#241a36")), ("mistBank", Hex("#8c4a30"))   /* far things sink into the dark, as in stage 1: a pale distance was the brightest thing in the picture */, ("shade", Hex("#ffffff")), ("mist", new Color(0f, 0f, 0f, 0f)));
-        Set(night, ("wet", 0f), ("puddles", 0f), ("rings", 0f), ("mossAmount", 0f), ("mistThick", 0.0026f), ("bankHides", 0.3f), ("bankCover", 0.3f), ("mistFrom", 45f), ("mistMost", 0.5f), ("ground", (UnityEngine.Object)null));
+        Give(night, ("rim", Hex("#4a2418")), ("skyLow", Hex("#a04a2c")), ("skyTop", Hex("#12112a")), ("mistThin", Hex("#4a3030")), ("mistBank", Hex("#8a4a34"))   /* far things sink into the dark, as in stage 1: a pale distance was the brightest thing in the picture */, ("shade", Hex("#ffffff")), ("mist", new Color(0f, 0f, 0f, 0f)));
+        Set(night, ("wet", 0f), ("puddles", 0f), ("rings", 0f), ("mossAmount", 0f), ("mistThick", 0.0046f), ("bankHides", 0.44f), ("bankCover", 0.38f), ("mistFrom", 30f), ("mistMost", 0.54f), ("ground", (UnityEngine.Object)null));
         EditorUtility.SetDirty(night);
 
         // ---- the grade of the picture: deep shadows that lean to indigo, lights that lean to ember
         string lookPath = Root + "Settings/Look_Stage2.asset"; AssetDatabase.DeleteAsset(lookPath);
         var profile = ScriptableObject.CreateInstance<VolumeProfile>(); AssetDatabase.CreateAsset(profile, lookPath);
         P Get<P>() where P : VolumeComponent { var c = profile.Add<P>(true); AssetDatabase.AddObjectToAsset(c, profile); c.active = true; return c; }
-        var bloom = Get<UnityEngine.Rendering.Universal.Bloom>(); bloom.threshold.Override(1.15f); bloom.intensity.Override(0.8f); bloom.scatter.Override(0.74f); bloom.clamp.Override(8f); bloom.highQualityFiltering.Override(false);
+        var bloom = Get<UnityEngine.Rendering.Universal.Bloom>(); bloom.threshold.Override(1.3f); bloom.intensity.Override(0.35f); bloom.scatter.Override(0.6f);   /* weak: a strong glow from the bright sky lay over the whole picture and lifted every shadow to lilac */ bloom.clamp.Override(8f); bloom.highQualityFiltering.Override(false);
         var edge = Get<UnityEngine.Rendering.Universal.Vignette>(); edge.color.Override(Hex("#07040f")); edge.intensity.Override(0.36f); edge.smoothness.Override(0.5f);
-        var grade = Get<UnityEngine.Rendering.Universal.ColorAdjustments>(); grade.postExposure.Override(0.05f); grade.contrast.Override(14f); grade.saturation.Override(12f);
-        var split = Get<UnityEngine.Rendering.Universal.SplitToning>(); split.shadows.Override(Hex("#3c3ca8")); split.highlights.Override(Hex("#ff9c5a")); split.balance.Override(-10f);
+        var grade = Get<UnityEngine.Rendering.Universal.ColorAdjustments>(); grade.postExposure.Override(0.1f); grade.contrast.Override(20f); grade.saturation.Override(2f);
+        var split = Get<UnityEngine.Rendering.Universal.SplitToning>(); split.shadows.Override(Hex("#4c4c7a")); split.highlights.Override(Hex("#ffd0a0")); split.balance.Override(-45f);
         Get<UnityEngine.Rendering.Universal.Tonemapping>().mode.Override(UnityEngine.Rendering.Universal.TonemappingMode.Neutral);
         EditorUtility.SetDirty(profile);
         var volume = GameObject.Find("_Light").transform.Find("Look").GetComponent<Volume>(); volume.sharedProfile = profile; EditorUtility.SetDirty(volume);

@@ -14,7 +14,8 @@ public static partial class Map
     // Where the giant's lamp is while you are in a place whose middle is at z: 200 m ahead and 44 m above your feet, so it stands a little
     // lower over the horizon (12.4 degrees) than the sun. Then the shadow you see is never longer than the dark that really hides you,
     // and the lamp is still inside the picture: at 17 degrees the camera cut the head of the giant off.
-    static Vector3 S2Lamp(float middle) => new Vector3(LampSide, S2Floor(middle) + 44f, middle + 200f);
+    // high: degrees over the horizon. Behind every door the giant sits higher in the picture: it grows, as in stage 1. Never as high as the sun (14).
+    static Vector3 S2Lamp(float middle, float high = 12.4f, float side = LampSide) => new Vector3(side, S2Floor(middle) + Mathf.Tan(high * Mathf.Deg2Rad) * 200f, middle + 200f);
 
     static GameObject Hides(string name, Vector3 centre, Vector3 size, float yaw = 0f) => Unseen(name, blocks, centre, size, Cover, Quaternion.Euler(0f, yaw, 0f));
     static Transform Spot(Transform on, string name, float x, float z) => T(name, on, new Vector3(x, S2Y(x, z), z));
@@ -54,8 +55,18 @@ public static partial class Map
         // ---- the places
         var s2 = new S2Parts { hero = hero, flow = flow, brain = brain, follower = follower };
         var places = new List<Place> { S2Road(world, s2), S2Town(world, s2), S2Sea(world, s2), S2Works(world, s2), S2Shore(world, s2) };
-        // A lamp on a stall would glow like a warm window of stage 1. Here only the lantern of the ship is warm: these lamps are out.
-        foreach (var lit in world.GetComponentsInChildren<MeshRenderer>(true)) if (lit.sharedMaterial && lit.sharedMaterial.name == "Light_Window" && lit.GetComponentInParent<Place>(true) && lit.transform.parent && lit.transform.parent.name.StartsWith("Desert_")) lit.sharedMaterial = Mat(Paint);
+        // A lamp on a stall glows like a warm window of stage 1 (the glow sits in the points of the model). Here only the lantern of the ship
+        // and the windows of the bus are warm: every other lamp is nearly out. So the models of this stage get a paint of their own.
+        string dryPath = Root + "Art/Materials/Paint_Stage2.mat"; AssetDatabase.DeleteAsset(dryPath); var dry = new Material(Mat(Paint)) { name = "Paint_Stage2" };
+        dry.SetFloat("_GlowPower", dry.GetFloat("_GlowPower") * 0.22f); dry.SetFloat("_Wet", 0f); dry.SetFloat("_Moss", 0f); AssetDatabase.CreateAsset(dry, dryPath);
+        // Bone is the "something white in the sea": a little light of its own, or the ribs are dark slate against the sky.
+        string bonePath = Root + "Art/Materials/Paint_Bone.mat"; AssetDatabase.DeleteAsset(bonePath); var bone = new Material(dry) { name = "Paint_Bone" }; bone.SetFloat("_Lift", 0.3f); AssetDatabase.CreateAsset(bone, bonePath);
+        foreach (var r in world.GetComponentsInChildren<MeshRenderer>(true))
+        {
+            if (r.sharedMaterial != Mat(Paint) || !r.gameObject.activeInHierarchy) continue; string of = r.transform.parent ? r.transform.parent.name : "";
+            if (of.Contains("Lantern") || of == "Bus") continue;
+            r.sharedMaterial = of.StartsWith("Desert_Rib") || of.StartsWith("Desert_Spine") || of.StartsWith("Desert_Skull") || of.StartsWith("Desert_Button") ? bone : dry;
+        }
         // how big the giant is in each place: its feet stand on the land under its lamp
         var giant = GameObject.Find("_Light").transform.Find("Giant"); var lampOfGiant = (Transform)new SerializedObject(brain).FindProperty("lamp").objectReferenceValue;
         float foot = float.MaxValue; foreach (var r in giant.GetComponentsInChildren<Renderer>(true)) foot = Mathf.Min(foot, r.bounds.min.y);
@@ -122,6 +133,8 @@ public static partial class Map
         // The sand that lies soft under an awning: finer and darker than the dunes.
         MakeMat("Sand_Soft", "#ffffff", L.Cloth, 0.6f, 1.2f, true, null, 0f, 0f, false);
         { var m = Load<Material>("Art/Materials/Sand_Soft.mat"); m.SetFloat("_Painted", 1f); m.SetFloat("_Wet", 0f); m.SetFloat("_Moss", 0f); EditorUtility.SetDirty(m); mats.Remove("Sand_Soft"); }
+        // The stone of the works and of every passage: dark, dry, a little warm. Not the blue-grey rock of stage 1.
+        MakeMat("Works_Stone", "#4a4350", L.Stone, 1f, 1f, true, null, 0f, 0f, false); { var m = Mat("Works_Stone"); m.SetFloat("_Wet", 0f); m.SetFloat("_Moss", 0f); EditorUtility.SetDirty(m); }
         // Rock and cliffs of stage 1 (3dmarkus.art, CC BY), dry and warm: the red rock the tunnel comes out of, the stones in the sand.
         S2Pictured("Desert_Cliff", "Art/Foreign/Foreign_Cliff", L.Rock, "#c98f66", 0.45f, 1.1f, 0.04f);
         S2Pictured("Desert_Rock", "Art/Foreign/Foreign_Rock", L.Rock, "#c4906a", 0.45f, 1.1f, 0.04f);

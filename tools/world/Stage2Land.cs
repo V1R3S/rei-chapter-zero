@@ -17,9 +17,9 @@ public static partial class Map
     static readonly (float z, float w)[] s2Wide =
     {
         (-90f, 9f), (0f, 11f), (84f, 11f), (93f, 6.5f), (101f, 6.5f),    // the pass, then the gate house of the town
-        (108f, 20f), (186f, 20f), (196f, 6f), (205f, 6f),                // the square, then the arcade
+        (107f, 12.5f), (188f, 12.5f), (196f, 6f), (205f, 6f),            // the street of the market, then the arcade
         (214f, 26f), (236f, 32f), (298f, 32f), (307f, 7f), (316f, 7f),   // the sea floor, then the mouth of the skull
-        (323f, 13f), (387f, 13f), (392f, 4.5f), (404f, 4.5f),            // the hall, then the stairs up
+        (323f, 8.6f), (387f, 8.6f), (392f, 4.5f), (404f, 4.5f),          // the hall, then the stairs up
         (411f, 27f), (470f, 27f), (620f, 30f),
     };
     public static readonly float[] S2Crossings = { 22f, 38f, 54f, 70f };   // where the camels cross the road: the dunes open there
@@ -102,7 +102,7 @@ public static partial class Map
     {
         const float cell = 1.6f, x0 = -104f, x1 = 104f, z0 = -72f, z1 = 600f;
         int nx = Mathf.RoundToInt((x1 - x0) / cell), nz = Mathf.RoundToInt((z1 - z0) / cell);
-        Color sand = Hex("#b0783c"), crest = Hex("#c88c46"), hollow = Hex("#6e4a34"), road = Hex("#a07e58"), clay = Hex("#a89aa8"), clayDark = Hex("#6f6478"), shore = Hex("#b88660");
+        Color sand = Hex("#9a6a3a"), crest = Hex("#b88446"), hollow = Hex("#5e4234"), road = Hex("#8a7052"), clay = Hex("#9a92b4"), clayDark = Hex("#5e5870"), shore = Hex("#9c7450");
         var points = new Vector3[(nx + 1) * (nz + 1)]; var colors = new Color32[points.Length]; var uv = new Vector2[points.Length];
         for (int j = 0; j <= nz; j++) for (int i = 0; i <= nx; i++)
         {
@@ -201,6 +201,35 @@ public static partial class Map
         Show(mesh, "Seams of the sand", parent, Vector3.zero, Quaternion.identity, NoCollider, Mat("Sand_Seam"));
     }
 
+    // An old way of pale worn slabs that lies on the land and follows it, from z0 to z1. missing: the part of the slabs that the sand has taken (0 to 1).
+    // side(z): how far the middle of the way is from x = 0. It tells where to go without a sign.
+    static void S2Slabs(string name, Transform parent, float z0, float z1, float width, float missing, Func<float, float> side = null, int seed = 3)
+    {
+        var points = new List<Vector3>(); var colors = new List<Color32>(); var uv = new List<Vector2>(); var tris = new List<int>(); var dice = new System.Random(seed);
+        int across = Mathf.Max(1, Mathf.RoundToInt(width / 1.25f)); float wide = width / across;
+        for (float z = z0; z < z1; )
+        {
+            float deep = R(dice, 0.95f, 1.5f), middle = side == null ? 0f : side(z);
+            for (int i = 0; i < across; i++)
+            {
+                if (dice.NextDouble() < missing) continue;
+                float cx = middle - width / 2f + (i + 0.5f) * wide + R(dice, -0.05f, 0.05f), cz = z + deep / 2f, turn = R(dice, -5f, 5f) * Mathf.Deg2Rad, hw = wide / 2f - R(dice, 0.03f, 0.09f), hd = deep / 2f - R(dice, 0.03f, 0.09f);
+                float tone = R(dice, 0.82f, 1.08f); var c = new Color32((byte)(96 * tone), (byte)(78 * tone), (byte)(64 * tone), 255);   /* dull: pale slabs were the brightest thing on the ground */ int k = points.Count;
+                foreach (var (ox, oz) in new[] { (-hw, -hd), (-hw, hd), (hw, hd), (hw, -hd) })
+                {
+                    float x = cx + ox * Mathf.Cos(turn) - oz * Mathf.Sin(turn), zz = cz + ox * Mathf.Sin(turn) + oz * Mathf.Cos(turn);
+                    points.Add(new Vector3(x, S2Y(x, zz) + 0.035f, zz)); colors.Add(c); uv.Add(new Vector2(L.Slab, 0f));
+                }
+                tris.Add(k); tris.Add(k + 1); tris.Add(k + 2); tris.Add(k); tris.Add(k + 2); tris.Add(k + 3);
+            }
+            z += deep;
+        }
+        if (points.Count == 0) return;
+        var mesh = new Mesh { name = name, indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 }; mesh.SetVertices(points); mesh.SetColors(colors); mesh.SetUVs(0, uv); mesh.SetTriangles(tris, 0); mesh.RecalculateNormals(); mesh.RecalculateBounds();
+        var shelf = AssetDatabase.LoadAssetAtPath<MeshShelf>(Root + "Art/Craft/Stage2_Land.asset"); AssetDatabase.AddObjectToAsset(mesh, shelf); shelf.shapes = shelf.shapes.Concat(new[] { mesh }).ToArray(); EditorUtility.SetDirty(shelf);
+        Show(mesh, name, parent, Vector3.zero, Quaternion.identity, NoCollider, Mat("Sand_Seam"));   // the same paint as the seams: color from its points, the stone from its layer
+    }
+
     // The three grounds of stage 2: a picture that repeats over the land, tinted by the points of the land.
     static void S2LandPaints()
     {
@@ -208,5 +237,8 @@ public static partial class Map
         ForeignMat("Land_Clay", L.Mud, "#ffffff", 0.3f, 0f, 0f, 0f, 1.2f, 0f, "Art/Land/");
         ForeignMat("Land_Sandstone", L.Rock, "#ffffff", 0.2f, 0f, 0f, 0f, 1.2f, 0f, "Art/Land/");
         foreach (string name in new[] { "Land_Sand", "Land_Clay", "Land_Sandstone" }) { var m = Load<Material>("Art/Materials/" + name + ".mat"); m.SetFloat("_Land", 1f); m.SetFloat("_SeeThrough", 0f); EditorUtility.SetDirty(m); }
+        // their pictures get small copies for far away (ForeignImport.cs): without them the ripples flickered as fine lines on far dunes
+        foreach (string name in new[] { "Land_Sand", "Land_Clay", "Land_Sandstone" }) foreach (string kind in new[] { "_Color.png", "_Normal.png" })
+        { var imp = (TextureImporter)AssetImporter.GetAtPath(Root + "Art/Land/" + name + kind); if (imp && !imp.mipmapEnabled) AssetDatabase.ImportAsset(Root + "Art/Land/" + name + kind, ImportAssetOptions.ForceUpdate); }
     }
 }

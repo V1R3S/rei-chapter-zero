@@ -37,7 +37,7 @@ public static partial class Map
         // where a cutting ends, a stable of cloth: the camels roll in on one side of the road and out on the other
         foreach (float z in at) foreach (float side in new[] { -1f, 1f })
         {
-            var stable = S2Put("Desert_Tent", side * 33f, z, side > 0f ? 90f : -90f, 1.5f, 0.2f);
+            bool own = S2Has("Desert_Stable") != null; S2Put(own ? "Desert_Stable" : "Desert_Tent", side * 33f, z, side > 0f ? 90f : -90f, own ? 1f : 1.5f, 0.2f);
             S2Hides("Stable", side * 35f, z, new Vector3(4f, 5f, 7f));
         }
 
@@ -47,15 +47,14 @@ public static partial class Map
         S2Put("Desert_Carousel_Horse", 7.4f, 46f, 200f); S2Put("Desert_Drift_b", 8.4f, 46.6f, 80f, 1f, 0.3f);
         foreach (var (x, z, yaw, kind, size) in new[]
         {
-            (-8.6f, 5f, 20f, "Desert_Palm_a", 1f), (8.8f, 14f, 200f, "Desert_Cactus_a", 1f), (-8.4f, 30f, 80f, "Desert_Cactus_b", 1f), (8.6f, 62f, 140f, "Desert_Palm_b", 1.2f),
+            (-8.6f, 5f, 20f, "Desert_Palm_a", 1f), (9.4f, 17f, 200f, "Desert_Cactus_a", 0.9f), (-8.4f, 30f, 80f, "Desert_Cactus_b", 1f), (8.6f, 62f, 140f, "Desert_Palm_b", 1.2f),
             (-9.2f, 47f, 60f, "Desert_Milestone", 1f), (9f, 30f, 0f, "Desert_Milestone", 1f), (-8.8f, 63f, 30f, "Desert_Jar_c", 1f), (8.2f, 78f, 0f, "Desert_Milestone", 1f), (-9f, 86f, 110f, "Desert_Palm_a", 0.9f),
         }) S2Put(kind, x, z, yaw, size);
         foreach (var (x, z, yaw, size) in new[] { (-11f, 12f, 30f, 2.2f), (10.6f, 24f, 200f, 1.6f), (-10.4f, 40f, 120f, 1.8f), (10.2f, 56f, 300f, 2.4f), (-10.6f, 72f, 70f, 1.5f), (9.6f, 86f, 160f, 2f) })
             PutForeign("Foreign_Rock_" + "abc"[(int)(Mathf.Abs(x * 3f + z)) % 3], art, new Vector3(x, S2Y(x, z) - 0.35f * size, z), Quaternion.Euler(0f, yaw, 0f), Vector3.one * size, "Desert_Rock");
 
         // the old road: pale worn slabs, most of them under the sand
-        foreach (var (x, z, yaw, sink) in new[] { (0.6f, 9f, 8f, 0.03f), (-1.2f, 15.5f, 95f, 0.05f), (1.4f, 29f, 3f, 0.04f), (-0.4f, 33f, 88f, 0.06f), (0.8f, 45f, 12f, 0.03f), (-1.5f, 47.5f, 100f, 0.07f), (0.2f, 61f, 5f, 0.04f), (1.6f, 64f, 92f, 0.06f), (-0.8f, 76f, 10f, 0.03f), (0.4f, 84.5f, 85f, 0.04f) })
-            S2Put("Desert_Ruin_Floor", x, z, yaw, 1f, sink);
+        S2Slabs("The old road", art, 1f, 89f, 3.9f, 0.3f, z => 1.5f * Mathf.Sin(z * 0.06f), 7);
         // ---- where the giant looks
         var looks = new[]
         {
@@ -66,6 +65,6 @@ public static partial class Map
         s2.spots.Add(Spot(hides, "Behind the ruined wall", -6.2f, 77.2f));
         s2.spots.Add(Spot(hides, "Before the gate house", 0f, 88.6f)); s2.spots.Add(Spot(hides, "In the gate house", 0f, 96.6f));
         Physics.SyncTransforms(); MakeLooks(light, looks, 3.4f, 2.6f);
-        return MakePlace(world, "Place_1_Road", 1, new Vector3(0f, S2Y(0f, 6f) + 0.1f, 6f), light.GetComponent<LightPath>(), S2Lamp(45f), null, false);
+        return MakePlace(world, "Place_1_Road", 1, new Vector3(0f, S2Y(0f, 6f) + 0.1f, 6f), light.GetComponent<LightPath>(), S2Lamp(45f, 8f), null, false);
     }
 }

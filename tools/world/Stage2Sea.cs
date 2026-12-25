@@ -37,6 +37,10 @@ public static partial class Map
             Unseen("Bridge of bone", blocks, new Vector3(x, y - 0.45f, mid), new Vector3(2.4f, 0.9f, to - from + 5f), Ground);
             s2.spots.Add(Spot(marks, "Before the bridge", x, from - 3f)); s2.spots.Add(Spot(marks, "After the bridge", x, to + 3f));
             FallInto("Into the crack " + (i + 1), 0f, y - 9f, mid, 90f, 4f, to - from);
+            // the fast way: broken stairs on the other side of the way. Run up, jump, open your ears: from up there a glide carries over the crack.
+            float jumpX = -x * 0.75f, top = y + 1.8f; S2Put("Desert_Ruin_Stairs", jumpX, from - 3.2f, 0f, 1.25f, 0.1f);
+            Hide(Ramp("Stairs to jump from", blocks, jumpX - 1.5f, jumpX + 1.5f, from - 5.4f, y, from - 1.6f, top, 0.6f, "Grey_Stone", Ground));
+            Hide(Box("Top of the stairs", blocks, new Vector3(jumpX, top - 0.3f, from - 1.1f), new Vector3(3f, 0.6f, 1.2f), "Grey_Stone", Ground));
             // sand that runs over the edge, as far as you can see
             for (int k = -5; k <= 5; k++) { float sx = k * 7.5f + (k % 2) * 1.3f; if (Mathf.Abs(sx - x) < 3f) continue; S2Put("Desert_Drift_b", sx, from - 0.6f, 180f, 1.2f, 0.55f); S2Put("Desert_Drift_b", sx + 2f, to + 0.6f, 0f, 1.1f, 0.55f); }
         }
@@ -51,7 +55,7 @@ public static partial class Map
         // ---- where the giant looks
         var looks = new[] { new Looks("The bone sea", -34, 34, 180, 320, 10.8f, (0, 220f, 0.5f), (-1, 234f, 0.5f), (4, 250f, 0.5f), (0, 266f, 0.5f), (-4, 281f, 0.5f), (0, 296f, 0.4f)) };
         Physics.SyncTransforms(); MakeLooks(light, looks, 3.6f, 2.2f);
-        var place = MakePlace(world, "Place_3_Sea", 3, new Vector3(0f, S2Y(0f, 206.6f) + 0.1f, 206.6f), light.GetComponent<LightPath>(), S2Lamp(255f), new[] { new Vector3(0f, S2Y(0f, 190f), 190f), new Vector3(0f, S2Y(0f, 205f), 205f) }, true);
+        var place = MakePlace(world, "Place_3_Sea", 3, new Vector3(0f, S2Y(0f, 206.6f) + 0.1f, 206.6f), light.GetComponent<LightPath>(), S2Lamp(255f, 11f), new[] { new Vector3(0f, S2Y(0f, 190f), 190f), new Vector3(0f, S2Y(0f, 205f), 205f) }, true);
         place.followerPace = 0.84f; place.followerRoom = 16f; EditorUtility.SetDirty(place);
         S2Gate(place, s2, 195f, 205f, 2.2f, 4.2f);
         return place;
@@ -61,9 +65,9 @@ public static partial class Map
     static Sandstorm S2Storm(S2Parts s2, float fromZ, float toZ)
     {
         var air = T("Sand in the air", art); var grains = air.gameObject.AddComponent<ParticleSystem>(); var main = grains.main;
-        main.startLifetime = new ParticleSystem.MinMaxCurve(0.9f, 1.5f); main.startSpeed = new ParticleSystem.MinMaxCurve(16f, 30f); main.startSize = new ParticleSystem.MinMaxCurve(0.012f, 0.04f);
-        main.startColor = new Color(0.86f, 0.6f, 0.4f, 0.22f); main.maxParticles = 2600; main.simulationSpace = ParticleSystemSimulationSpace.World;
-        var from = grains.shape; from.shapeType = ParticleSystemShapeType.Box; from.scale = new Vector3(1f, 7f, 34f); from.randomDirectionAmount = 0.12f; air.rotation = Quaternion.Euler(0f, 90f, 0f);
+        main.startLifetime = new ParticleSystem.MinMaxCurve(0.9f, 1.5f); main.startSpeed = new ParticleSystem.MinMaxCurve(16f, 30f); main.startSize = new ParticleSystem.MinMaxCurve(0.01f, 0.07f);
+        main.startColor = new ParticleSystem.MinMaxGradient(new Color(0.72f, 0.52f, 0.36f, 0.14f), new Color(0.84f, 0.62f, 0.42f, 0.3f));   /* sand, not white: pale dashes read as rain */ main.maxParticles = 2600; main.simulationSpace = ParticleSystemSimulationSpace.World;
+        var from = grains.shape; from.shapeType = ParticleSystemShapeType.Box; from.scale = new Vector3(1f, 4.2f, 38f); from.randomDirectionAmount = 0.12f; air.rotation = Quaternion.Euler(0f, 90f, 0f);
         var rate = grains.emission; rate.rateOverTime = 0f;
         var drawn = air.GetComponent<ParticleSystemRenderer>(); drawn.renderMode = ParticleSystemRenderMode.Stretch; drawn.lengthScale = 1.4f; drawn.velocityScale = 0.025f; drawn.shadowCastingMode = ShadowCastingMode.Off;
         string grainPath = Root + "Art/Materials/Stage2_Sand_Grain.mat"; var grain = AssetDatabase.LoadAssetAtPath<Material>(grainPath);
@@ -73,7 +77,7 @@ public static partial class Map
         drawn.sharedMaterial = grain;
         // sand that runs over the ground: it comes before the gust
         var low = UnityEngine.Object.Instantiate(air.gameObject, art); low.name = "Sand that runs over the ground"; var runs = low.GetComponent<ParticleSystem>();
-        { var m = runs.main; m.startSpeed = new ParticleSystem.MinMaxCurve(18f, 30f); m.startSize = new ParticleSystem.MinMaxCurve(0.02f, 0.06f); m.startColor = new Color(0.9f, 0.68f, 0.48f, 0.3f); m.startLifetime = new ParticleSystem.MinMaxCurve(1f, 1.6f); var sh = runs.shape; sh.scale = new Vector3(1f, 0.5f, 46f); }
+        { var m = runs.main; m.startSpeed = new ParticleSystem.MinMaxCurve(18f, 30f); m.startSize = new ParticleSystem.MinMaxCurve(0.02f, 0.06f); m.startColor = new ParticleSystem.MinMaxGradient(new Color(0.7f, 0.5f, 0.34f, 0.16f), new Color(0.82f, 0.6f, 0.4f, 0.32f)); m.startLifetime = new ParticleSystem.MinMaxCurve(1f, 1.6f); var sh = runs.shape; sh.scale = new Vector3(1f, 0.5f, 46f); }
         // clouds of dust: big, soft, rolling from the left over the way. And the wall of them that you see from far away.
         string dustPath = Root + "Art/Materials/Stage2_Dust.mat"; var dustMat = AssetDatabase.LoadAssetAtPath<Material>(dustPath); var dustShader = Shader.Find("Rei/Dust") ?? throw new Exception("Shader Rei/Dust is missing");
         if (!dustMat) { dustMat = new Material(dustShader) { name = "Stage2_Dust" }; AssetDatabase.CreateAsset(dustMat, dustPath); }

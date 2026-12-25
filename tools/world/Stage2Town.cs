@@ -18,11 +18,14 @@ public static partial class Map
         float low = Mathf.Min(S2Floor(z0), S2Floor(z1)) - 2f, top = Mathf.Max(S2Floor(z0), S2Floor(z1)) + 8f, mid = (z0 + z1) / 2f, deep = z1 - z0;
         foreach (float side in new[] { -1f, 1f }) Hides(name + ", wall", new Vector3(side * (half + outTo) / 2f, (low + top) / 2f, mid), new Vector3(outTo - half, top - low, deep));
         float roof = Mathf.Max(S2Floor(z0), S2Floor(z1)) + tall; Hides(name + ", roof", new Vector3(0f, (roof + top) / 2f, mid), new Vector3(half * 2f, top - roof, deep));
+        Box(name + ", ceiling", art, new Vector3(0f, roof + 0.2f, mid), new Vector3(half * 2f + 0.6f, 0.4f, deep), "Works_Stone", NoCollider);   // a ceiling you see: through the unseen roof you looked at the sky
+        S2Slabs(name + ", floor", art, z0 - 1.5f, z1 + 1.5f, half * 2f - 0.3f, 0.04f, null, (int)z0);
     }
 
     // The two doors of a passage and the rule that changes the place: the door behind you falls shut, it gets dark, the next place begins,
     // and the door in front of you opens (Gate.cs). The passage belongs to the place it leads into.
-    static void S2Gate(Place next, S2Parts s2, float z0, float z1, float half = 2.2f, float tall = 4.6f, string doorA = "Gate_Door_2a", string doorB = "Gate_Door_2b")
+    // doorA: the door behind you. It waits lifted over the passage, so give it boards only where a wall hides it up there (null: it falls unseen, and it gets dark).
+    static void S2Gate(Place next, S2Parts s2, float z0, float z1, float half = 2.2f, float tall = 4.6f, string doorA = null, string doorB = "Gate_Door_2b")
     {
         var root = T("Gate", next.transform); float wide = half * 2f;
         Transform Door(string name, string model, float z)
@@ -30,7 +33,8 @@ public static partial class Map
             float y = S2Floor(z) - 0.4f; var d = T(name, root, new Vector3(0f, y, z)); float high = Mathf.Max(S2Floor(z0), S2Floor(z1)) + tall - y;
             var solid = Box("Door", d, new Vector3(0f, high / 2f, 0f), new Vector3(wide, high, 0.35f), "Grey_Wood", Cover); solid.isStatic = false; Hide(solid);
             var body = solid.AddComponent<Rigidbody>(); body.isKinematic = true; body.useGravity = false;
-            Loose(Put(model, d, Vector3.zero)); Loose(Put(model, d, new Vector3(0f, 0f, 0.04f), 180f)); return d;   // boards on both sides: you also look back at it
+            if (model != null) { Loose(Put(model, d, Vector3.zero)); Loose(Put(model, d, new Vector3(0f, 0f, 0.04f), 180f)); }   // boards on both sides: you also look back at it
+            return d;
         }
         var entry = Door("Door behind you", doorA, z0 + 0.35f); var exit = Door("Door in front of you", doorB, z1 - 0.75f);
         root.gameObject.layer = ZoneLayer; var zone = root.gameObject.AddComponent<BoxCollider>(); zone.isTrigger = true;
@@ -81,16 +85,17 @@ public static partial class Map
         S2PutIf("Desert_Gate_House", "Village_Gate", 0f, 90f); S2Passage("Gate house", 90f, 100f);
 
         // ---- the houses around the square: the sand stands in it up to the window sills
+        // They stand close, wall to wall: a street 25 m wide, not a field. Their fronts are the border of the place.
         string[] houses = { "Desert_House_a", "Desert_House_b", "Desert_House_c" }; int n = 0;
-        foreach (var (z, left, right) in new[] { (111f, true, true), (123f, true, false), (135f, false, true), (147f, true, true), (159f, true, true), (172f, false, true), (184f, true, true) })
-            foreach (float side in new[] { -1f, 1f })
-            {
-                if (side < 0f ? !left : !right) continue; float x = side * (23.6f + (n % 3) * 0.6f); string house = S2Has(houses[n % 3], "Desert_Ruin_Wall"); n++;
-                S2Put(house, x, z, side > 0f ? -90f + (n * 7) % 9 - 4 : 90f + (n * 5) % 9 - 4, house.StartsWith("Desert_House") ? 1f : 2.2f, house.StartsWith("Desert_House") ? 1.1f + (n % 3) * 0.5f : 0f);
-                S2Hides("House", x, z, new Vector3(6.2f, 5f, 7.2f));
-            }
-        S2PutIf("Desert_Tower_Leaning", "Clock_Tower", -24.5f, 135f, 12f, 1f, 1.2f); S2Hides("Leaning tower", -24.5f, 135f, new Vector3(4.2f, 14f, 4.2f));
-        S2PutIf("Desert_House_b", "Desert_Ruin_Wall", 23.8f, 123f, -90f, 1f, 3.6f);   // this one the sand has nearly swallowed: only its roof wall looks out
+        for (float z = 110f; z < 192f; z += 9.4f) foreach (float side in new[] { -1f, 1f })
+        {
+            n++; float x = side * (16.2f + (n % 3) * 0.5f); bool tower = side < 0f && Mathf.Abs(z - 138.2f) < 1f, sunk = side > 0f && Mathf.Abs(z - 128.8f) < 1f;
+            if (tower) { S2PutIf("Desert_Tower_Leaning", "Clock_Tower", x - 1f, z, 12f, 1f, 1.2f); S2Hides("Leaning tower", x - 1f, z, new Vector3(4.2f, 14f, 4.2f)); continue; }
+            string house = S2Has(houses[n % 3], "Desert_Ruin_Wall"); bool real = house.StartsWith("Desert_House");
+            S2Put(house, x, z, side > 0f ? -90f + (n * 7) % 9 - 4 : 90f + (n * 5) % 9 - 4, real ? 1f : 2.2f, sunk ? 3.4f : real ? 0.9f + (n % 3) * 0.5f : 0f);   // one of them the sand has nearly swallowed
+            S2Hides("House", x, z, new Vector3(6.2f, sunk ? 2.2f : 5f, 7.2f));
+            S2Put(n % 2 == 0 ? "Desert_Drift_b" : "Desert_Drift_c", side * 12.6f, z + 3.4f, side > 0f ? 250f : 70f, 1.1f, 0.35f);   // sand piled against the walls
+        }
 
         // ---- the market: awnings over soft sand. Every awning has a cloth wall at its back: with the sun this low a roof alone hides nobody.
         string a = S2Has("Desert_Awning_a", "Desert_Stall_a"), b = S2Has("Desert_Awning_b", "Desert_Stall_b");
@@ -107,18 +112,25 @@ public static partial class Map
         }
         // the well, firm slabs between the awnings, and what people left
         S2PutIf("Desert_Well_Dry", "Foreign_Barrel", 0.5f, 136f);
-        foreach (var (x, z, yaw) in new[] { (0.5f, 119f, 10f), (-1f, 131f, 95f), (1.5f, 141.5f, 0f), (0f, 152f, 80f), (-1.5f, 163f, 20f), (0.5f, 180f, 100f) }) S2Put("Desert_Ruin_Floor", x, z, yaw, 1f, 0.02f);
-        S2PutIf("Desert_Tea_Table", "Desert_Jars", 13f, 129f, 30f); S2PutIf("Desert_Shoes", null, -19.6f, 147f, 90f); S2PutIf("Desert_Bird_Cage", "Desert_Milestone", 14f, 161f, 200f);
-        foreach (var (x, z, yaw, kind) in new[] { (1f, 106f, 0f, "Desert_Jar_a"), (-13f, 118f, 90f, "Desert_Jars"), (13f, 140f, 30f, "Desert_Palm_a"), (-13f, 154f, 200f, "Desert_Jar_b"), (14f, 172f, 0f, "Desert_Flags"), (-14f, 178f, 0f, "Desert_Palm_b"), (15f, 108f, 130f, "Desert_Cactus_a"), (12f, 190f, 0f, "Desert_Carousel_Horse"), (-12.5f, 128f, 40f, "Desert_Jar_c") })
+        // the old paving of the street: firm, but in the light. It winds from awning to awning and so shows the way.
+        S2Slabs("Paving of the street", art, 102f, 193f, 3.6f, 0.22f, z => 2.2f * Mathf.Sin((z - 100f) * 0.075f), 21);
+        S2PutIf("Desert_Tea_Table", "Desert_Jars", 9.4f, 130f, 30f); S2PutIf("Desert_Shoes", null, -12.4f, 148f, 90f); S2PutIf("Desert_Bird_Cage", "Desert_Milestone", 9.8f, 162f, 200f);
+        foreach (var (x, z, yaw, kind) in new[] { (1f, 106f, 0f, "Desert_Jar_a"), (-9.6f, 118f, 90f, "Desert_Jars"), (10f, 141f, 30f, "Desert_Palm_a"), (-9.8f, 155f, 200f, "Desert_Jar_b"), (-10.4f, 179f, 0f, "Desert_Palm_b"), (10.6f, 108f, 130f, "Desert_Cactus_a"), (9.6f, 190f, 0f, "Desert_Carousel_Horse"), (-9.4f, 129f, 40f, "Desert_Jar_c") })
             S2Put(kind, x, z, yaw);
+        // cloths over the street, high up: they make the place a room
+        foreach (var (x, z) in new[] { (0f, 121f), (-1f, 140f), (1f, 152f) }) { var high = S2PutIf("Desert_Cloth_Line", "Desert_Flags", x, z, 0f, 1.6f, -5.4f); if (high) foreach (Transform cloth in high) if (cloth.name.StartsWith("Cloth_")) SetVector(Loose(cloth).gameObject.AddComponent<Sway>(), "angle", new Vector3(4f, 0f, 2f)); }
 
         s2.spots.Add(Spot(marks, "Before the arcade", 0f, 193.4f)); s2.spots.Add(Spot(marks, "In the arcade", 0f, 201.6f));
         // ---- where the giant looks
         var looks = new[] { new Looks("The sunken town", -30, 30, 60, 200, 10.8f, (0, 107.8f, 0.5f), (-1, 124.9f, 0.5f), (1, 142f, 0.5f), (0, 158.3f, 0.4f), (1, 174.5f, 0.5f), (-1, 189.9f, 0.4f)) };
         Physics.SyncTransforms(); MakeLooks(light, looks, 3.4f, 2.6f);
-        var place = MakePlace(world, "Place_2_Town", 2, new Vector3(0f, S2Y(0f, 101.6f) + 0.1f, 101.6f), light.GetComponent<LightPath>(), S2Lamp(148f), new[] { new Vector3(0f, S2Y(0f, 84f), 84f), new Vector3(0f, S2Y(0f, 100f), 100f) }, false);
+        var place = MakePlace(world, "Place_2_Town", 2, new Vector3(0f, S2Y(0f, 101.6f) + 0.1f, 101.6f), light.GetComponent<LightPath>(), S2Lamp(148f, 9.5f), new[] { new Vector3(0f, S2Y(0f, 84f), 84f), new Vector3(0f, S2Y(0f, 100f), 100f) }, false);
         place.followerPace = 0.78f; place.followerRoom = 17f; /* gentle: a first showing */ EditorUtility.SetDirty(place);
-        S2Gate(place, s2, 90f, 100f);
+        S2Gate(place, s2, 90f, 100f, 2.2f, 4.6f, "Gate_Door_2a");
+        // the tower over the gate: the door that falls behind you waits in it
+        MakeMat("Sandstone_Block", "#7a5a44", L.Stone, 1.4f, 1.1f, true, null, 0f, 0f, false); { var m = Mat("Sandstone_Block"); m.SetFloat("_Wet", 0f); m.SetFloat("_Moss", 0f); EditorUtility.SetDirty(m); }
+        float gy = S2Floor(90f); Box("Tower over the gate", place.transform.Find("Art") ?? place.transform, new Vector3(0f, gy + 9.4f, 91.4f), new Vector3(6.4f, 5.6f, 3.6f), "Sandstone_Block", NoCollider);
+        foreach (float tx in new[] { -2.6f, -0.9f, 0.9f, 2.6f }) Box("Battlement", place.transform.Find("Art") ?? place.transform, new Vector3(tx, gy + 12.6f, 89.9f), new Vector3(0.9f, 0.8f, 0.6f), "Sandstone_Block", NoCollider);
         return place;
     }
 }

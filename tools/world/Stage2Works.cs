@@ -4,85 +4,115 @@
 // Also here: place 5, the sundial on the shore and the ship (S2Shore).
 public static partial class Map
 {
-    const float WorksCeiling = 2.4f;   // the lower side of the ceiling. Its upper side lies level with the sea floor outside (3.4)
+    const float WorksRoof = 3.0f;      // the unseen slab over the hall that throws its dark: a little under the sea floor outside (3.4)
+    // The ceiling you see, over the floor: low in the corridor and the waiting room, high where the pendulum swings.
+    static float WorksCeiling(float z) => S2Floor(z) + (z > 337f && z < 357f ? 9.4f : 6.3f);
+
+    // A shaft of light through a crack: two sheets crosswise, from the crack down to where it lands, and a glow there.
+    static void S2Shaft(Vector3 from, Vector3 to, float wide, float power)
+    {
+        string path = Root + "Art/Materials/Stage2_Shaft.mat"; var mat = AssetDatabase.LoadAssetAtPath<Material>(path); var shader = Shader.Find("Rei/Shaft") ?? throw new Exception("Shader Rei/Shaft is missing");
+        if (!mat) { mat = new Material(shader) { name = "Stage2_Shaft" }; AssetDatabase.CreateAsset(mat, path); }
+        mat.shader = shader; mat.SetColor("_BaseColor", new Color(0.62f, 0.25f, 0.11f, 1f)); mat.SetFloat("_Dust", 0.6f); EditorUtility.SetDirty(mat);
+        var along = to - from; var a = Vector3.Cross(along, Vector3.forward).normalized; if (a.sqrMagnitude < 0.01f) a = Vector3.right; var b = Vector3.Cross(along, a).normalized;
+        var points = new List<Vector3>(); var uv = new List<Vector2>(); var tris = new List<int>();
+        foreach (var across in new[] { a, b })
+        {
+            int k = points.Count; points.Add(from - across * wide * 0.4f); points.Add(from + across * wide * 0.4f); points.Add(to + across * wide); points.Add(to - across * wide);
+            uv.Add(new Vector2(0f, 0f)); uv.Add(new Vector2(1f, 0f)); uv.Add(new Vector2(1f, 1f)); uv.Add(new Vector2(0f, 1f)); tris.AddRange(new[] { k, k + 1, k + 2, k, k + 2, k + 3 });
+        }
+        var mesh = new Mesh { name = "Shaft of light" }; mesh.SetVertices(points); mesh.SetUVs(0, uv); mesh.SetTriangles(tris, 0); mesh.RecalculateBounds();
+        var shelf = AssetDatabase.LoadAssetAtPath<MeshShelf>(Root + "Art/Craft/Stage2_Land.asset"); AssetDatabase.AddObjectToAsset(mesh, shelf); shelf.shapes = shelf.shapes.Concat(new[] { mesh }).ToArray(); EditorUtility.SetDirty(shelf);
+        var go = Show(mesh, "Shaft of light", art, Vector3.zero, Quaternion.identity, NoCollider, mat); go.GetComponent<MeshRenderer>().receiveShadows = false;
+        var lands = T("Where the light lands", art, to + Vector3.up * 0.5f).gameObject.AddComponent<Glow>(); lands.color = new Color(1f, 0.42f, 0.2f) * power; lands.reach = 5.5f;
+    }
 
     static Place S2Works(Transform world, S2Parts s2)
     {
-        Group(world, "Place_4_Works");
+        Group(world, "Place_4_Works"); const float half = 8.6f;
         // ---- the skull: the way into the ground goes through its mouth
         S2PutIf("Desert_Skull", "Cave_Mouth", 0f, 305f); S2Passage("Mouth of the skull", 305f, 316f, 2.5f, 4.4f, 10f);
 
-        // ---- the hall: walls, pillars, a ceiling with cracks. The land under it is the pit (Stage2Land.cs).
+        // ---- the hall: a floor of pale slabs, walls, pillars, a ceiling with cracks. The land under it is the pit (Stage2Land.cs).
+        MakeMat("Works_Floor", "#77708c", L.Slab, 1f, 1f, true, null, 0f, 0f, false); { var m = Mat("Works_Floor"); m.SetFloat("_Wet", 0f); m.SetFloat("_Moss", 0f); EditorUtility.SetDirty(m); }
+        Ramp("Floor of the works", blocks, -half - 0.3f, half + 0.3f, 321f, S2Floor(321f) + 0.05f, 390f, S2Floor(390f) + 0.05f, 0.4f, "Works_Floor", Ground);
         bool ownWalls = S2Has("Desert_Works_Wall") != null, ownRoof = S2Has("Desert_Works_Ceiling") != null;
-        for (float z = 321f; z < 392f; z += 6f) foreach (float side in new[] { -1f, 1f })
+        for (float z = 321f; z < 390f; z += 6f) foreach (float side in new[] { -1f, 1f })
         {
-            float x = side * 13.2f, y = S2Floor(z) - 0.6f;
+            float x = side * (half + 0.1f), y = S2Floor(z + 3f) - 0.4f;
             if (ownWalls) Put("Desert_Works_Wall", art, new Vector3(x, y, z + 3f), side < 0f ? 90f : -90f);
-            else Box("Wall of the works", art, new Vector3(x + side * 0.4f, y + 5f, z + 3f), new Vector3(0.8f, 10.5f, 6f), "Grey_Cave", NoCollider);
+            else Box("Wall of the works", art, new Vector3(x + side * 0.4f, y + 5f, z + 3f), new Vector3(0.8f, 10.5f, 6f), "Works_Stone", NoCollider);
         }
-        foreach (float side in new[] { -1f, 1f }) Hides("Wall of the works", new Vector3(side * 17.2f, -3f, 356f), new Vector3(8f, 14f, 82f));
+        foreach (float side in new[] { -1f, 1f }) Hides("Wall of the works", new Vector3(side * (half + 4.4f), -3f, 356f), new Vector3(8f, 16f, 82f));
         // the two ends: a wall with the way in, a wall with the stairs out
-        foreach (var (z, half) in new[] { (318.6f, 2.6f), (391.6f, 2.4f) }) foreach (float side in new[] { -1f, 1f })
+        foreach (var (z, open) in new[] { (319.4f, 2.6f), (391.4f, 2.4f) }) foreach (float side in new[] { -1f, 1f })
         {
-            float wide = 13.2f - half, x = side * (half + wide / 2f), y = S2Floor(z) - 0.6f;
-            Box("End of the works", art, new Vector3(x, y + 5f, z), new Vector3(wide, 10.5f, 0.9f), "Grey_Cave", NoCollider); Hides("End of the works", new Vector3(x, y + 5f, z), new Vector3(wide, 11f, 1.2f));
+            float wide = half + 0.5f - open, x = side * (open + wide / 2f), y = S2Floor(z) - 0.6f;
+            Box("End of the works", art, new Vector3(x, y + 5.5f, z), new Vector3(wide, 11f, 0.9f), "Works_Stone", NoCollider); Hides("End of the works", new Vector3(x, y + 5.5f, z), new Vector3(wide, 11.5f, 1.2f));
         }
-        // the ceiling: panels with cracks. Through the cracks falls the last red light.
-        for (float z = 320f; z < 396f; z += 8f) for (int i = -2; i < 2; i++)
+        foreach (float z in new[] { 319.4f, 391.4f }) Box("Over the door", art, new Vector3(0f, S2Floor(z) + 8.2f, z), new Vector3(6f, 6.6f, 0.9f), "Works_Stone", NoCollider);
+        // the ceiling: panels with cracks, lower in the corridor and the waiting room, high over the pendulum
+        for (float z = 320f; z < 392f; z += 8f) for (int i = -1; i <= 0; i++)
         {
-            float x = i * 8f + 4f;
-            if (ownRoof) Put("Desert_Works_Ceiling", art, new Vector3(x, WorksCeiling, z + 4f), ((int)(z + x) % 4) * 90f);
-            else Box("Ceiling of the works", art, new Vector3(x, WorksCeiling + 0.4f, z + 4f), new Vector3(7.6f, 0.8f, 7.6f), "Grey_Cave", NoCollider);
+            float x = i * 8.7f + 4.35f, y = WorksCeiling(z + 4f);
+            if (ownRoof) Put("Desert_Works_Ceiling", art, new Vector3(x, y, z + 4f), Quaternion.Euler(0f, ((int)(z + x) % 4) * 90f, 0f), new Vector3(1.1f, 1f, 1f));
+            else Box("Ceiling of the works", art, new Vector3(x, y + 0.4f, z + 4f), new Vector3(8.5f, 0.8f, 7.7f), "Works_Stone", NoCollider);
         }
-        var roof = Hides("Ceiling of the works", new Vector3(0f, WorksCeiling + 0.6f, 355f), new Vector3(34f, 0.8f, 76f)); roof.GetComponent<MeshRenderer>().enabled = true;   // it throws the shadow that makes the hall dark
+        foreach (float z in new[] { 337f, 357f }) Box("Step in the ceiling", art, new Vector3(0f, S2Floor(z) + 7.9f, z), new Vector3(half * 2f + 1f, 3.4f, 0.8f), "Works_Stone", NoCollider);
+        Hides("Roof over the works", new Vector3(0f, WorksRoof + 0.4f, 355f), new Vector3(30f, 0.8f, 76f));   // it throws the shadow that makes the hall dark
 
         // ---- the corridor of the stopped clocks
         string pillar = S2Has("Desert_Works_Pillar", "Hall_Pillar_a");
-        foreach (var (x, z) in new[] { (-5.4f, 325f), (5.4f, 325f), (-5.4f, 331f), (5.4f, 331f) }) { S2Put(pillar, x, z, x * 13f, 1f, 0.3f); S2Hides("Pillar", x, z, new Vector3(1.6f, 9f, 1.6f)); }
-        if (S2Has("Desert_Clock_Small") != null) foreach (var (x, y, z, yaw) in new[] { (-12.7f, 2.2f, 327f, 90f), (-12.7f, 1.1f, 329.4f, 90f), (12.7f, 2.6f, 326f, -90f), (12.7f, 1.4f, 330.6f, -90f), (-12.7f, 3.1f, 333f, 90f), (12.7f, 0.6f, 334.2f, -90f) })
-            Put("Desert_Clock_Small", art, new Vector3(x, S2Floor(z) + y, z), yaw);
+        void Pillar(float x, float z) { S2Put(pillar, x, z, x * 13f, 1f, 0.3f); S2Hides("Pillar", x, z, new Vector3(1.6f, 9f, 1.6f)); }
+        foreach (var (x, z) in new[] { (-4.4f, 325f), (4.4f, 325f), (-4.4f, 331.5f), (4.4f, 331.5f) }) Pillar(x, z);
+        if (S2Has("Desert_Clock_Small") != null) foreach (var (side, y, z) in new[] { (-1f, 2.2f, 323.4f), (-1f, 1.1f, 327.4f), (1f, 2.6f, 324.6f), (1f, 1.4f, 328.6f), (-1f, 3.1f, 333f), (1f, 0.8f, 334.4f), (1f, 3.4f, 332f), (-1f, 1.7f, 335.6f) })
+            Put("Desert_Clock_Small", art, new Vector3(side * (half - 0.45f), S2Floor(z) + y, z), side < 0f ? 90f : -90f);
 
-        // ---- the hall of the pendulum: it swings across the way. Each time it passes behind you, it hides what follows you.
-        var hangs = T("Pendulum", blocks, new Vector3(0f, WorksCeiling - 0.2f, 346f)); hangs.gameObject.layer = Cover;
+        // ---- the hall of the pendulum: it swings across the way, over your head. Each time it passes behind you, it hides what follows you.
+        float top = WorksCeiling(346f) - 0.2f, reach = top - S2Floor(346f) - 2.9f;
+        var hangs = T("Pendulum", blocks, new Vector3(0f, top, 346f)); hangs.gameObject.layer = Cover; hangs.gameObject.isStatic = false;
         var swings = hangs.gameObject.AddComponent<Rigidbody>(); swings.isKinematic = true; swings.useGravity = false;
-        var bob = hangs.gameObject.AddComponent<BoxCollider>(); float reach = WorksCeiling - 0.2f - S2Floor(346f) - 3.6f; /* over your head: it does not hit you, it hides what is behind you from your eye */ bob.center = new Vector3(0f, -reach, 0f); bob.size = new Vector3(2.6f, 2.6f, 0.7f);
+        var bob = hangs.gameObject.AddComponent<BoxCollider>(); bob.center = new Vector3(0f, -reach, 0f); bob.size = new Vector3(2.6f, 2.6f, 0.7f);
         if (S2Has("Desert_Pendulum") != null) Loose(Put("Desert_Pendulum", hangs, Vector3.zero, Quaternion.identity, Vector3.one * (reach + 1.3f) / 11f));
-        else { Loose(Box("Rod", hangs, new Vector3(0f, -reach / 2f, 0f), new Vector3(0.18f, reach, 0.18f), "Grey_Cave", NoCollider).transform); Loose(Ball("Bob", hangs, new Vector3(0f, -reach, 0f), 1.3f, "Grey_Cave").transform); }
-        var sway = hangs.gameObject.AddComponent<Sway>(); SetVector(sway, "angle", new Vector3(0f, 0f, 33f)); Set(sway, ("time", 6f)); hangs.gameObject.isStatic = false;
-        foreach (var (x, z) in new[] { (-8f, 340f), (8f, 340f), (-8f, 352f), (8f, 352f) }) { S2Put(pillar, x, z, x * 7f, 1f, 0.3f); S2Hides("Pillar", x, z, new Vector3(1.6f, 9f, 1.6f)); }
+        else { Loose(Box("Rod", hangs, new Vector3(0f, -reach / 2f, 0f), new Vector3(0.18f, reach, 0.18f), "Works_Stone", NoCollider).transform); Loose(Ball("Bob", hangs, new Vector3(0f, -reach, 0f), 1.3f, "Works_Stone").transform); }
+        var sway = hangs.gameObject.AddComponent<Sway>(); SetVector(sway, "angle", new Vector3(0f, 0f, 30f)); Set(sway, ("time", 6f));
+        foreach (var (x, z) in new[] { (-6.2f, 340f), (6.2f, 340f), (-6.2f, 352f), (6.2f, 352f) }) Pillar(x, z);
         // gears as high as houses, at the walls. They turn.
-        foreach (var (x, z, model, speed) in new[] { (-11.6f, 344f, "Desert_Gear_a", 7f), (11.6f, 349f, "Desert_Gear_b", -15f), (11.4f, 338f, "Desert_Gear_a", -5f), (-11.6f, 355f, "Desert_Gear_b", 12f) })
+        foreach (var (x, z, model, speed) in new[] { (-half + 0.9f, 344f, "Desert_Gear_a", 7f), (half - 0.9f, 349f, "Desert_Gear_b", -15f), (half - 0.9f, 341f, "Desert_Gear_a", -5f), (-half + 0.9f, 353f, "Desert_Gear_b", 12f) })
         {
             if (S2Has(model) == null) continue; float tall = model.EndsWith("_a") ? 3.8f : 2.2f;
             var gear = Loose(Put(model, art, new Vector3(x, S2Floor(z) + tall, z), x < 0f ? 90f : -90f)); SetVector(gear.gameObject.AddComponent<Turn>(), "speed", new Vector3(0f, 0f, speed));
         }
 
-        // ---- the waiting room: they sit with their backs to you, keys in their backs, and wait. One seat is empty.
+        // ---- the waiting room: they sit with their backs to you, keys in their backs, and wait, right beside the way. One seat is empty.
         string[] sitters = { "Desert_Sitter_a", "Desert_Sitter_b", "Desert_Sitter_c" }; int who = 0;
         foreach (float z in new[] { 361f, 365.5f, 370f }) foreach (float side in new[] { -1f, 1f })
         {
-            float x = side * 4.6f; S2PutIf("Desert_Bench", "Old_Bench", x, z, 180f);
+            float x = side * 3.7f; S2PutIf("Desert_Bench", "Old_Bench", x, z, 180f);
             for (int seat = 0; seat < 3; seat++)
             {
                 who++; if (z == 365.5f && side > 0f && seat == 0) continue;   // the empty seat, next to the way
-                string model = S2Has(sitters[who % 3]); if (model == null) continue; float sx = x + (seat - 1) * 1.25f * -side;
+                string model = S2Has(sitters[who % 3]); if (model == null) continue; float sx = x + (seat - 1) * 1.25f * side;
                 var sits = S2Put(model, sx, z, 180f + (who * 37 % 11) - 5);
                 var key = sits.Find("Key"); if (key) SetVector(Loose(key).gameObject.AddComponent<Turn>(), "speed", new Vector3(0f, 0f, 9f + who % 4 * 3f));
             }
         }
-        var warm = T("The empty seat is warm", art, new Vector3(3.4f, S2Floor(365.5f) + 0.8f, 365.5f)).gameObject.AddComponent<Glow>(); warm.color = Hex("#ff8a4a") * 0.5f; warm.reach = 2.6f;
-        S2PutIf("Desert_Key_Lost", null, -1.2f, 374f, 40f);
-        foreach (var (x, z) in new[] { (-9f, 364f), (9f, 364f), (-7f, 378f), (7f, 378f), (-3f, 384f), (3.4f, 383f) }) { S2Put(pillar, x, z, x * 5f, 1f, 0.3f); S2Hides("Pillar", x, z, new Vector3(1.6f, 9f, 1.6f)); }
+        var warm = T("The empty seat is warm", art, new Vector3(2.45f, S2Floor(365.5f) + 0.8f, 365.5f)).gameObject.AddComponent<Glow>(); warm.color = Hex("#ff8a4a") * 0.45f; warm.reach = 2.4f;
+        S2PutIf("Desert_Key_Lost", null, -0.9f, 374f, 40f);
+        foreach (var (x, z) in new[] { (-7f, 363f), (7f, 363f), (-6f, 378f), (6f, 378f), (-3f, 384f), (3.4f, 383f) }) Pillar(x, z);
 
-        // ---- the red light that falls through the cracks, and the stairs out
-        foreach (var (x, z, power) in new[] { (0f, 328f, 0.7f), (-3f, 346f, 0.9f), (2f, 358f, 0.6f), (-2f, 376f, 0.8f), (0f, 388f, 1.1f) })
-        { var shaft = T("Red light through a crack", art, new Vector3(x, S2Floor(z) + 3.2f, z)).gameObject.AddComponent<Glow>(); shaft.color = Hex("#ff5a2a") * power; shaft.reach = 9f; }
+        // ---- the last red light falls through cracks in the ceiling. Every shaft lands on something worth seeing.
+        S2Shaft(new Vector3(-2.2f, WorksCeiling(326f), 325f), new Vector3(0.4f, S2Floor(329f), 329f), 0.8f, 0.55f);                 // the corridor: on the way
+        S2Shaft(new Vector3(3.2f, WorksCeiling(344f), 343f), new Vector3(0.6f, S2Floor(347.5f), 347.5f), 1.1f, 0.6f);               // under the pendulum
+        S2Shaft(new Vector3(-5.6f, WorksCeiling(360f), 359.4f), new Vector3(-3.7f, S2Floor(361f) + 0.6f, 361.3f), 1.2f, 0.75f);     // on the first bench, on their backs
+        S2Shaft(new Vector3(5.4f, WorksCeiling(369f), 368.4f), new Vector3(3.7f, S2Floor(370f) + 0.6f, 370.3f), 1.2f, 0.75f);       // on the last bench
+        S2Shaft(new Vector3(1.8f, WorksCeiling(386f), 385f), new Vector3(0f, S2Floor(388.5f), 388.5f), 1f, 0.5f);                   // on the foot of the stairs
         S2PutIf("Desert_Hatch_Stairs", "Desert_Ruin_Stairs", 0f, 388f);
 
         var way = T("Way of the pilot", zones); foreach (var (x, z) in new[] { (0f, 320.5f), (0f, 334f), (0f, 357f), (0f, 373f), (0f, 387f), (0f, 396f), (0f, 402.6f) }) s2.spots.Add(Spot(way, "Through the works", x, z));
         var place = MakePlace(world, "Place_4_Works", 4, new Vector3(0f, S2Y(0f, 317.6f) + 0.1f, 317.6f), null, null, new[] { new Vector3(0f, S2Y(0f, 298f), 298f), new Vector3(0f, S2Y(0f, 316f), 316f) }, false);
-        place.darkness = 1f; place.followerPace = 0.9f; place.followerRoom = 14f; EditorUtility.SetDirty(place);
-        S2Gate(place, s2, 305f, 316f, 2.5f, 4.4f, "Stone_Door", "Stone_Door");
+        place.darkness = 0.8f; /* not black: you see the walls, and what sits on the benches */ place.followerPace = 0.9f; place.followerRoom = 14f; EditorUtility.SetDirty(place);
+        S2Gate(place, s2, 305f, 316f, 2.5f, 4.4f, null, "Stone_Door");
         return place;
     }
 
@@ -116,9 +146,9 @@ public static partial class Map
             new Looks("The last run", -30, 30, 447, 620, 10.8f, (0, 453f, 0.4f), (0, 462f, 0.4f), (0, 457f, 0.3f)),
         };
         Physics.SyncTransforms(); MakeLooks(light, looks, 3.4f, 2.2f);
-        var place = MakePlace(world, "Place_5_Shore", 5, new Vector3(0f, S2Y(0f, 405.4f) + 0.1f, 405.4f), light.GetComponent<LightPath>(), S2Lamp(437f), new[] { new Vector3(0f, S2Y(0f, 388f), 388f), new Vector3(0f, S2Y(0f, 403f), 403f) }, false);
+        var place = MakePlace(world, "Place_5_Shore", 5, new Vector3(0f, S2Y(0f, 405.4f) + 0.1f, 405.4f), light.GetComponent<LightPath>(), S2Lamp(437f, 13.4f, -26f),   /* the highest and the biggest, and well beside the mast of the ship */ new[] { new Vector3(0f, S2Y(0f, 388f), 388f), new Vector3(0f, S2Y(0f, 403f), 403f) }, false);
         place.followerPace = 0.86f; place.followerRoom = 15f; EditorUtility.SetDirty(place);
-        S2Gate(place, s2, 392f, 404f, 2.3f, 4.6f, "Mine_Door_a", "Mine_Door_b");
+        S2Gate(place, s2, 392f, 404f, 2.3f, 4.6f, null, "Mine_Door_b");
         return place;
     }
 }
