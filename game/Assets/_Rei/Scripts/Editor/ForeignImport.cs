@@ -12,7 +12,7 @@ namespace Rei.EditorTools
     {
         void OnPreprocessTexture()
         {
-            if (!assetPath.Contains("/_Rei/Art/Foreign/") && !assetPath.Contains("/_Rei/Art/Tripo/")) return;
+            if (!assetPath.Contains("/_Rei/Art/Foreign/") && !assetPath.Contains("/_Rei/Art/Tripo/") && !assetPath.Contains("/_Rei/Art/Land/")) return; // Art/Land: the grounds of stage 2 (sand, clay, sandstone), CC0 from Poly Haven
             var picture = (TextureImporter)assetImporter;
             bool bumps = assetPath.EndsWith("_Normal.png");
             picture.textureType = TextureImporterType.Default;

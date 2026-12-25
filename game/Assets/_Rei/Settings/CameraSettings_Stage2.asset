@@ -13,12 +13,76 @@ MonoBehaviour:
   m_Name: CameraSettings_Stage2
   m_EditorClassIdentifier: Rei::Rei.CameraSettings
   places:
-  - name: The desert
+  - name: The caravan road
     fromZ: -200
-    toZ: 900
+    toZ: 88
     behind: 10.5
     above: 4.2
     down: 3
+    lens: 46
+    mayLookThrough: 1
+  - name: Gate house
+    fromZ: 88
+    toZ: 103
+    behind: 6
+    above: 3
+    down: 2
+    lens: 50
+    mayLookThrough: 0
+  - name: The sunken town
+    fromZ: 103
+    toZ: 193
+    behind: 10.5
+    above: 4.2
+    down: 3
+    lens: 46
+    mayLookThrough: 1
+  - name: Arcade
+    fromZ: 193
+    toZ: 207
+    behind: 6
+    above: 3
+    down: 2
+    lens: 50
+    mayLookThrough: 0
+  - name: The bone sea
+    fromZ: 207
+    toZ: 303
+    behind: 10.5
+    above: 4.4
+    down: 2
+    lens: 46
+    mayLookThrough: 1
+  - name: Mouth of the skull
+    fromZ: 303
+    toZ: 320
+    behind: 6
+    above: 2.8
+    down: 0
+    lens: 54
+    mayLookThrough: 0
+  - name: The works
+    fromZ: 320
+    toZ: 390
+    behind: 8.5
+    above: 3.2
+    down: 1
+    lens: 56
+    mayLookThrough: 0
+  - name: Stairs to the clock
+    fromZ: 390
+    toZ: 406
+    behind: 6
+    above: 2.8
+    down: -3
+    lens: 54
+    mayLookThrough: 0
+  - name: The shore
+    fromZ: 406
+    toZ: 900
+    behind: 10.5
+    above: 4.2
+    down: 1.5
     lens: 46
     mayLookThrough: 1
   dampingSide: 0.6

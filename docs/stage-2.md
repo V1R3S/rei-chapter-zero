@@ -1,25 +1,31 @@
 # Stage 2: Borrowed Shade
 
-- **Status:** a design by Claude from 2026-12-25, and one test scene that was built from it the same night. Khaled asked for a second stage in a completely different world, with the same rabbit and other challenges. The scene is connected to nothing and in no build. A script has played it from start to end, no person has. **What really stands in the scene is in "What is built", near the end.** Everything before that is the design: every number there that is not marked as measured is a guess to start from
+- **Status:** on 2026-12-25 Khaled ordered a complete remake of the test scene. His words: "The levels are not clear in the desert it's more like a walk. Stage 1 has a complete map Stage 2 is empty as hell." "Your fog and storms look ugly there, fix them." "Make it identical in terms of everything in stage 1 ... and even better in terms of graphics and vibe and horror." This file is the plan for that remake, by Claude. **Everything up to "What is built" is the plan. Only "What is built", near the end, says what really stands in the scene.** Numbers that are not marked as measured are guesses to start from. The scene is connected to nothing and in no build: its pictures are for the trailer
 - **Name:** Borrowed Shade
 - **Tagline:** Every shadow hides you. Except the one behind you.
 - **Second line, for the store page:** In the rain you hid in the dark. Here the dark gets up and walks away.
 
-| Other names | Tagline |
-|---|---|
-| **The Long Noon** (the first working title) | The night would not end. Now the sun will not set. |
-| **The Evening That Stayed** | The sun stands still. What is behind you does not. |
-| **Keep to the Shade** | It was here a second ago. |
+## What was wrong with the first scene
 
-"Borrowed Shade" wins because it is also the rule: no shade here is yours. One walks off, one sinks, one is blown away, one turns.
+Claude played it with the pilot once more and looked at nine pictures of the run before writing this.
+
+| What you see | Why it is wrong | What the remake does |
+|---|---|---|
+| One flat orange floor from the first step to the last | Stage 1 is a mountain: you always go down, and every place has its own ground. A flat plate has no way, no step and no end | Real ground with heights: a pass, a sunken town, a dry sea floor, a hall under the sand, a shore. You always go down, as in stage 1 |
+| No borders. You can see the whole stage from the start | "It's more like a walk." A place needs walls, a way in and a way out, or it is no level | Five places with their own borders, and between two places a narrow dark passage with a door that falls shut, as in stage 1 |
+| Blue shapes on orange, everywhere the same | One color pair for 250 m. Stage 1 changes the color of the world behind every door | Every place has its own ground, its own light and one thing nobody forgets |
+| Bright and friendly, like a holiday | The game is creepy. Midnight Rain is dark with few lights. This was neither dark nor creepy | The last minutes before night: the sky is nearly dark, the sun is a dull red coal behind the giant, the shade is deep indigo, and warm light only touches the crests |
+| The fog is one flat orange veil, the storm is a darker picture | It hides the far things and shows no air | Dust that lies in the hollows, light shafts, a storm that comes as a wall you see from far away, with sand that runs over the ground first |
+| Nothing tells who was here | Rich means more to discover. There was nothing to discover | Small stories in every place, as in `docs/map.md` |
+| The giant is a small figure on a far hill | In stage 1 it is the biggest thing in every picture | It sits in the dry sea, straight ahead, bigger behind every door, and right above you at the end |
 
 ## The pitch
 
-The bus comes out of the tunnel and gets stuck in a dried-out sea of sewn sand, where the last hour before night has stopped and will not pass. The giant sits in front of the low sun, so everything throws a long blue shadow towards you, and these shadows are the only places where its light cannot find you. But here the shadows move, and at the end of your own shadow, when you turn around, somebody is standing.
+The bus comes out of the tunnel and gets stuck in a dried-out sea of sewn sand, where the last minutes before night have stopped and will not pass. The giant sits in front of the low sun, so everything throws a long shadow towards you, and these shadows are the only places where its light cannot find you. But here the shadows move, and at the end of your own shadow, when you turn around, somebody is standing.
 
 **What stays:** two dangers, one pair of eyes. Dark hides you from the giant. Looking stops the twin. Run, throw yourself, glide, look. Gold is the goal.
 
-**What is new:** in stage 1 the hiding places stood still and you moved. Here the hiding places move and you have to keep up. That is one idea, shown in four ways, and it needs no new button.
+**What is new:** in stage 1 the hiding places stood still and you moved. Here the hiding places move and you have to keep up. That is one idea, shown in a new way in every place, and it needs no new button.
 
 **Why the rabbit goes on:** the bus is stuck up to its windows. Far away a golden lantern hangs on the mast of a stranded tin ship. The ship has a keyhole. The rabbit has carried a key on its back since the first second of the game, and nobody ever said what it is for.
 
@@ -27,207 +33,186 @@ The bus comes out of the tunnel and gets stuck in a dried-out sea of sewn sand, 
 
 ## The look
 
-**Light story:** the sun stands low, exactly behind the giant, and does not move. When you look forward you see dark blue sides with a thin warm edge: outlines, danger, the way. When you look back, the same world is lit from the front, warm and full of color. So the most beautiful view is always the one behind you, and that is where it stands.
+**One sentence:** the same handmade, repaired toy world, but dry: a dusk that will not end, deep indigo shade on sewn sand, and a dull red sun that only reaches the crests.
 
-**Your own shadow** falls behind you. When you turn around it lies in front of your feet, long and thin, and points at the twin. It costs nothing, the sun does it. This is the picture people will clip.
+**Light story:** the sun stands low, exactly behind the giant, and does not move. It is not bright any more: a coal behind dust. When you look forward you see dark sides with a thin warm edge: outlines, danger, the way. When you look back, the same world is lit from the front, warm and full of color. So the most beautiful view is always the one behind you, and that is where it stands.
+
+**Your own shadow** falls behind you. When you turn around it lies in front of your feet, long and thin, and points at the twin.
 
 | Word | Color | Where |
 |---|---|---|
-| Shade: here you are safe | Deep indigo `#2a2750`, darkest `#1d1b36` | Every shadow on the ground. Never grey, never brown |
-| Sand | Ochre `#c08a50`, crest `#dba96a`, deep `#96663f` | The dunes. They are cloth: seams as long as a street, patches as big as a room |
-| Sandstone | `#b58c62`, `#c9a274` | Walls, arch, stairs, gate |
-| Bone | Grey-rose `#bda98f`, `#a08a78` | Ribs. Greyer than the rabbit, because ivory means "you" |
-| Old tin | Faded turquoise `#4f8c90`, `#6ba09c` | Camels, ship, pointer. Bluer and duller than the giant's light |
-| Rust and brass | `#94532f`, `#a8813a` | Wheels, staples, keys. Brass is dull and never glows |
-| Cloth | Indigo `#3a3a72`, plum `#7b3a4a`, faded orange `#b0714a`, straw `#d0b88c` | Awnings, saddle cloths, tents, flags |
-| Sky | Apricot `#c9764a` at the ground, dusty rose `#8f6070`, indigo `#25234a` above | Duller than gold, so the lantern stays the only gold |
+| Shade: here you are safe | Deep indigo `#1f1d3d`, darkest `#141228` | Every shadow on the ground. Never grey, never brown |
+| Sand in the last light | Burnt ochre `#a8683a`, crest `#d08a4c`, in shade `#3a2f52` | The dunes. They are cloth: seams as long as a street, patches as big as a room |
+| Sandstone | `#8f6a4c`, `#b08458` | Walls, arches, stairs, the town |
+| Bone | Grey-rose `#a99884`, `#8a7868` | The ribs and the skull. Greyer than the rabbit, because ivory means "you" |
+| Old tin | Faded turquoise `#3f7478`, `#5a8e8a` | Camels, ship, the hand of the clock. Bluer and duller than the giant's light |
+| Rust and brass | `#7d4528`, `#94702f` | Wheels, staples, gears. Brass is dull and never glows |
+| Cloth | Indigo `#2f2f62`, plum `#6a3040`, faded orange `#98603c`, straw `#b8a078` | Awnings, saddle cloths, tents, flags |
+| Sky | Ember `#b0522e` in a low band at the ground, dusty plum `#5a3550`, indigo `#15142e` above, the first stars | Duller than gold, so the lantern stays the only gold |
 | Unchanged | Gold `#ffc24a`, pale green `#7dffb0`, red `#ff3b3b`, ivory `#e6d9bd` | Goal, the giant searches, it sees you, you |
 
-**Materials:** sewn cloth, stamped tin, bleached wood, clay, sandstone. Everything is dry: no rain, no puddles, no moss. **Air:** warm dust close to the ground, a little sand that runs over the crests. **Sound:** wind, tin that ticks as it cools, small bells. No rain at all, and after stage 1 that is loud.
-
-**The world is made like the rabbit.** The palms are towers of thread spools. The thorns of the cactus are sewing needles, and the round one is a pincushion. The camels are wind-up toys.
+- **Darker than the first scene, on purpose.** In a bright orange world the pale green light was weak and nothing was creepy. In a dark one the green, the red and the gold are the only strong colors, as in stage 1.
+- **Materials:** sewn cloth, stamped tin, bleached wood, clay, sandstone with real stones in it. Everything is dry: no rain, no puddles, no moss.
+- **Air:** dust lies in the hollows like water. Thin sand runs over the crests. Where the sun comes through a gap, you see its shaft.
+- **Sound:** wind, tin that ticks as it cools, small bells, sand that runs. No rain at all, and after stage 1 that is loud.
+- **The world is made like the rabbit.** The palms are towers of thread spools. The thorns of the cactus are sewing needles. The camels are wind-up toys.
 
 ## Rules of the light (for the builder)
 
-- **The sun and the giant must agree.** The game asks the lamp what is dark, the player looks at the shadow of the sun. So the sun stands behind the lamp, and the drawn shadow must never be longer than the true one. With the **sun 20 degrees high** and the **lamp 60 m high, 200 m ahead of the middle of the area**, the lamp stands lower than the sun everywhere in an area of 60 m (15 to 19 degrees, computed). Behind every gate the giant sits further on, as in stage 1.
+- **The sun and the giant must agree.** The game asks the lamp what is dark, the player looks at the shadow of the sun. So the sun stands behind the lamp, and the drawn shadow must never be longer than the true one: the lamp stands lower over the horizon than the sun (sun 20 degrees, lamp 15 to 19 degrees as seen from the place).
+- **Behind every door the giant sits further on,** as in stage 1, and it grows.
+- **The way goes down towards the giant.** Then no hill in front of you throws its shadow on the way, and the only shade is the shade of things.
+- **Walls along the way must not make a safe lane.** The sun stands nearly straight ahead, so a wall beside the way throws its shadow along itself, not across the way.
 - **The giant itself casts no shadow.** It would cover the whole way.
-- To the side the two differ by up to half a metre at the edge of an area (computed). Keep the way within 12 m of the middle.
-- **A roof alone does not hide you.** With a low sun the shadow of an awning lies seven metres in front of the stall. That is why every stall has a cloth wall at its back that reaches down to the sand.
+- **A roof alone does not hide you.** With a low sun the shadow of an awning lies seven metres in front of the stall. Every stall has a cloth wall at its back that reaches down to the sand.
 - The player sees the shaded side of everything, so a soft violet light from behind the camera is needed, or the world turns black. The rabbit needs its own edge light, as in the cave.
-- **Measured in Blender,** sun 20 degrees high, the whole rabbit in the dark:
+- **What looks like cover really is cover,** and the other way round: what hides you throws a shadow you can see.
 
-| Thing | Where the middle of the rabbit is safe |
-|---|---|
-| Camel from the side | 3.3 m wide, 5 m deep |
-| Stall | 3.2 m wide, 6 to 8 m deep |
-| Tent | 4.4 m wide, 6 m deep |
-| Ruined wall (not under its window) | 3.8 m wide, 7 m deep |
-| Backbone in the sand | 5 m wide, 2.5 m deep |
-| Pointer of the clock, by its angle to the way forward | 15°: 3.6 m wide, 30°: 7.6 m, 45°: 10.7 m, 90°: 15 m. About 6 m deep, 9 m behind its sun |
-| Fallen number | about 1 m wide, 6 m deep: only for an emergency |
+## The whole sea
 
-## The four areas
+Imagine a dry sea at the end of a day, cut like a cake.
 
-One line in the sketches is 3 m, one letter is about 1 m. The way goes up, the giant is far above the top. `:` is shade.
+- **On the edge,** high up, a tunnel comes out of red rock. The bus sticks in a dune, up to its windows.
+- **Below it** an old caravan road runs down a pass between dunes. Toy camels cross it.
+- **At the foot of the pass** lies a small town that the sand has half swallowed. Only roofs, awnings and one tower look out.
+- **Behind the town the ground falls away** to the floor of the dry sea. The bones of something enormous lie there, and storms walk over them.
+- **Under the sea floor** is a hall: the works of a clock as big as a church. It still runs.
+- **On the other side** the stairs come up in the middle of the clock's face, which lies flat on the shore. Behind it stands the gate, and behind the gate the tin ship with the golden lantern.
+- **And in the sea sits the giant,** in front of the sun, bigger behind every door.
 
-### 1. The Caravan: shade that walks (60 m long, 36 m wide)
+You always go down and always forward, about 470 m. You never go back. When you turn around you see the pass high above you and the bus with its windows. Every light that went out is missing there.
 
-**Frogger the other way round: there the traffic kills you, here it is the only safe place.**
+**What connects the places:** gold means the goal. The lantern of the ship is the only gold, and you see it from every open place. There are no signs. Between two places is a narrow, dark passage. The door behind you falls shut, and on the other side the color of the world has changed.
 
-- **What you do:** wind-up tin camels roll across an open plain, row behind row, left and right. You walk inside the shadow of one, wait until it meets the shadow of the next row, and change over.
-- **What is new:** shade with a speed. You run faster than a camel, so you run a little, stop, run a little.
-- **Learned in safety:** the first row is three camels close behind each other, one long shadow of 13 m. They stand still. When you step into their shade, the keys on their backs begin to turn and they set off, slowly. The light does not come here yet.
-- **Then in danger:** the light searches from the second row on. In the last row the keys run down: the ticking gets slower, the camel stops, and winds itself up again. You hear it before it happens.
-- **You hear shade coming:** every camel wears a small bell.
-- **What it looks like:** blue camels in front of a burning sky, their shadows long on the sand, one behind the other like waves.
-- **The twin is not here yet.** One new thing at a time.
+**Two ways through every place:** a safe one on the ground, from shade to shade. And a fast one higher up, over roofs, ribs and gears, nearly always in the light.
 
-```
-z 60              ___[ ARCH ]___
-  54
-  51        [ WALL ]                    a last rest
-  48         ::::::
-  42
-  40   <--C     <--C     <--C           row 4: the keys run down
-  36     ::      ::       ::
-  31      C-->        C-->       C-->   row 3
-  27     ::          ::         ::
-  22  <--C          <--C         <--C   row 2: the light begins
-  18    ::           ::           ::
-  13         C C C -->                  row 1: one long shadow, no light
-   9        :::::::::
-   3     the stuck BUS, up to its windows in the sand
-z  0
-```
+## 1. The caravan road (z 0 to 90, down 9 m)
 
-| Proposal | Value |
-|---|---|
-| Rows | at z 13, 22, 31, 40. Between two shadows lie 3.5 m of light. With the way around the camel that is about 0.9 s (computed) |
-| Speed of the rows | 1.6, 2.2, 2.8, 3.2 m/s (you run 5.4) |
-| Distance from camel to camel | row 1: 4.9 m, then 9, 11 and 13 m |
-| Row 4 | rolls 6 s, ticks slower for 1 s, stands 2.5 s |
-| Ends | at x -22 and 22 the camels go behind a dune and come out again on the other side |
-| Light | 10.8 m/s, half width 3.4 m, 1 s until it has you |
+**The first look.** You stand in front of the stuck bus, in the mouth of the pass. A road of pale worn slabs, half under sand, goes down between two dunes. Far below, where the pass opens, you see roofs, and behind them the dark sea with something white in it. The giant sits in front of a dull red sun. Its green light walks over the road.
 
-### 2. The Sinking Market (56 m long, 34 m wide)
+**The way**
+- **The bus,** up to its windows in the sand, with its eight warm windows. Luggage lies where it fell.
+- **Milestones** beside the road, each with a number of days. The numbers get smaller.
+- **Four crossings.** Wind-up tin camels roll across the road, row behind row, out of one cutting in the dune and into the next. You walk in the shade of one, wait until it meets the shade of the next row, and change over.
+- **A broken carousel horse** stands beside the road and looks back up the pass.
+- **A low ruined wall** before the gate: the last rest.
 
-**In the high grass standing still saved you. Here it swallows you.**
+**What is new:** shade with a speed. **Learned in safety:** the first row is three camels close together, one long shadow. They stand until you step into their shade, then their keys begin to turn. The light does not come here yet. **Then in danger:** the light searches from the second row on, and in the last row the keys run down: you hear the ticking get slower before the camel stops.
 
-- **What you do:** cross an old market from awning to awning. The shade under the awnings is safe from the light, but it lies on soft sand, and whoever stands still sinks. The firm stone slabs lie between them, in the light.
-- **What is new:** hiding costs time. The ground pulls at your feet and the twin comes from behind. Both give you about the same three seconds.
-- **Learned in safety:** the first soft patch is only knee-deep. You sink to the scarf and no further, and next to you a jar goes under with a small sigh. Now you know what soft sand looks like: finer, a little darker, and it trickles towards your feet.
-- **Then in danger:** from the second stall on the sand is deep, and the twin has started to follow. Look back and it stops. The sand does not.
-- **What saves you:** every step lifts you again, a jump frees you at once. So you never wait in the shade, you walk in small circles in it.
-- **One place is firm and dark at the same time:** the big tent, on its carpet. Breathe. Then turn around: the way in frames the evening like a picture, and it stands in the middle of it.
-- **When you sink:** the last you see are two ears. One second later you are back at the last safe place, no life lost, like a fall in stage 1.
+**How you hide:** in the shade of a camel, as fast as it rolls. Behind the wall at the end.
+**The fast way:** over the backs of the camels, from one row to the next, in the light.
+**Small things that tell the story:** a tea glass on a milestone, still full of sand. Tracks of wheels that go in a circle.
+**Colors and ground:** burnt ochre sand, pale slabs, turquoise tin, long indigo shadows.
+**Sound:** bells, ticking, wheels in sand.
+**The end:** the gate house of the town, a dark passage. Inside hang rows of keys on nails. The door falls shut. Then you hear steps that are not yours.
 
-```
-z 56              ___[ ARCH ]___
-  49
-  46        [STALL a]
-  42         ~~~~~~~        ~ soft sand in the shade
-  37                    [ TENT ]        carpet: firm and dark
-  34                     ::::::
-  31               = = =                = stone slabs: firm, but in the light
-  28      [STALL c]
-  24       ~~~~~~~
-  22                = = =
-  19                       [STALL b]
-  15                        ~~~~~~~     from here on deep, and the twin comes
-  14                 = = =
-  10         [STALL a]
-   6          ~~~~~~~  = = =            only knee-deep
-z  0
-```
+## 2. The sunken town (z 100 to 195, down 6 m)
 
-| Proposal | Value |
-|---|---|
-| Sinking | starts after 0.6 s below 0.5 m/s, then 0.25 m each second. At 0.75 m the sand has you: 3.6 s in all (computed) |
-| Coming up | 0.6 m each second while you walk, a jump frees you completely |
-| Walking on soft sand | 4.0 m/s instead of 5.4 |
-| The first patch | 0.3 m deep, it cannot swallow you |
-| Twin | starts at z 15, 15 m behind you, 4.0 m/s: 3.5 s until it is there (computed) |
-| Light | 12.6 m/s, half width 4 m, 0.9 s until it has you |
+**The first look.** A market square between sandstone houses, and the sand stands in it like water in a bath: up to the window sills, in one house up to the roof. Awnings in plum and indigo hang over it. In the middle a dry well. Above the roofs leans a tower with a clock without hands.
 
-### 3. The Storm Wall (64 m long, 30 m wide)
+**The first time you stop or hide here,** the picture closes in between two dark bars, and the rabbit turns around: something stands in the gate you came through. Two seconds, then the way is yours again.
 
-**While it blows, nobody sees you. You see nobody either.**
+**The way**
+- **The first awning** is the potter's. Its shade lies on fine, darker sand that trickles towards your feet. You sink to the scarf and no further, and beside you a jar goes under.
+- **Stone slabs** lie between the stalls: firm, but in the light.
+- **The well** in the middle. Its rope goes down into sand.
+- **The big tent** stands on a carpet: firm and dark at the same time. Breathe. Then turn around.
+- **The street of the weavers:** cloths hang across it from house to house and move. Their shadows move with them.
+- **The last stall,** then stairs down to the arcade.
 
-- **What you do:** go through the ribs of something very big. Gusts of sand run over the way. In a gust the giant is blind: its beam breaks into a green glow. But you are blind too, and what you do not see, walks.
-- **What is new:** danger and help change places every few seconds. In the calm you hide from the light and hold the twin with your eyes. In the gust you run.
-- **The wind is on your side.** It blows towards the goal, from behind. Jump into it, open your ears, and it carries you over a river of falling sand that is too wide for every other jump.
-- **Learned in safety:** the first gust comes while you stand behind a wall. The flags lift first, then sand hisses over the ground, then the green light falls apart. No river yet, and the twin is far away.
-- **Then in danger:** two rivers of sand. Whoever jumps too early falls short, whoever waits has company.
-- **Why you must run in a gust:** in 4 seconds the twin walks 18 m, and it starts 15 m behind you (computed). Nobody can sit out a storm.
-- **What it looks like:** white-grey arches of bone, plum rags in the wind, and for four seconds nothing but orange dust, your scarf, and one green stain in the sky.
+**What is new:** hiding costs time. Whoever stands still in the shade sinks. **Learned in safety:** the first patch is shallow. **Then in danger:** from the second stall on the sand is deep, and the twin follows.
 
-```
-z 64              ___[ GATE ]___
-  61        [ WALL ]
-  58  . . . . . . . . . . . . . . . .
-      ~ ~ ~ river 2, 10 m ~ ~ ~ ~ ~ ~
-  48  . . . . . . . . . . . . . . . .
-  46              (  RIBS  )
-  43     [STAIRS]        [PILLAR]       jump from the top of the stairs
-  37              (  RIBS  )
-  36  . . . . . . . . . . . . . . . .
-      ~ ~ ~ river 1, 12 m ~ ~ ~ ~ ~ ~
-  24  . . . . . . . . . . . . . . . .
-  23              (  RIBS  )
-  19       [BACKBONE]
-  14              (  RIBS  )
-  12                      [ WALL ]      here you wait for the first gust
-z  0
-```
+**How you hide:** under the awnings, but never standing still. In the tent. In the moving shade of the cloths.
+**The fast way:** up the heap of sand at the first house, over the flat roofs and the beams of the awnings.
+**Small things that tell the story:** a table laid for tea, under sand to the rims of the glasses. Seven pairs of shoes in a row in front of a door, one pair very small. An open bird cage.
+**Colors and ground:** sandstone, plum and indigo cloth, pale slabs, darker soft sand.
+**Sound:** cloth in the wind, sand that trickles, a shutter.
+**The end:** the covered arcade of the bazaar, a dark passage with a roof of beams. Light falls through the gaps in stripes. The door falls shut.
 
-| Proposal | Value |
-|---|---|
-| Rhythm | calm 7 s, warning 1.5 s (flags, hissing), gust 4 s, dust settles 0.5 s: 13 s in all |
-| Giant in the gust | blind: its counter stands still and empties |
-| You in the gust | you see 7 m. The twin only stops when it is nearer than that and you look at it |
-| Tailwind on the ground | plus 20%: 6.5 m/s |
-| Glide in the gust | 10 m/s forward, falls 1.0 m/s: about 16 m from flat ground. Without wind just under 10 m (both computed), so a river of 12 m needs the wind |
-| Twin | 4.5 m/s. It cannot fly: it waits at the edge and is on the other side a moment later, as always |
-| Light in the calm | 14.4 m/s, half width 4 m, 0.8 s until it has you |
+## 3. The bone sea (z 205 to 305, down 10 m)
 
-### 4. The Sundial (50 m long, 40 m wide, then 30 m to the ship)
+**The first look.** The town ends at a broken quay, and below it lies the floor of the sea: wide, grey-violet, cracked. The ribs of something enormous stand in it like the arches of a church without a roof. Far out, a wall of dust walks slowly over the plain.
 
-**Tick: run. Tock: look back.**
+**The way**
+- **The quay.** Stairs lead down. An anchor as big as a house lies on its side.
+- **The first ribs.** You wait behind a wall for the first gust: sand runs over the ground, the rags on the ribs lift, then the wall of dust is here, and the green light falls apart.
+- **The first river.** Sand runs into a crack in the sea floor like water over a weir, 12 m wide. In the gust the wind is at your back: jump, open your ears, and it carries you over.
+- **The backbone,** half in the ground: a long low wall of bone.
+- **The second river,** from the top of broken stairs.
+- **The skull.** It is as big as a house and it is not the skull of an animal: it has a seam, and a button as big as a wheel lies beside it. You go in through its mouth.
 
-- **What you do:** the clock tower has fallen over. Its face lies flat in the sand, and its one hand still turns, a wall of old tin 14 m long. You go in at six and out at twelve. On the way there is only one shadow: the hand's. You walk around the clock with it, and so does the twin.
-- **What is new:** both dangers in one rhythm. The hand does not glide, it ticks. On every tick you must run to stay in the shade. In every pause you have two seconds, and they belong to the one behind you.
-- **You choose your lane:** near the middle the hand is slow, but there is little room beside the pin. Outside it is fast, and the shade is deep.
-- **It opens and closes by itself:** at six the shadow is narrow, at nine it is as big as a house, at twelve it is thin as a knife. Nobody has to raise the difficulty, the geometry does it.
-- **Learned in safety:** the hand stands still, just past six, until you step on the clock face. A spring creaks, then the first tick. The light only comes with the third.
-- **If you miss it:** the numbers have fallen off the clock. The 7, the 9 and the 3 stand in the sand and hide you, for a moment. When the hand reaches twelve without you, the spring lets go, it whirs back to six, and you may try again.
-- **The end:** at twelve the hand points at the gate and the door sinks into the sand. The shadow of the gate reaches out 12 m to meet you, and through the open door falls a lane of light. At its end hangs the golden lantern.
-- **The last 30 m** are bare sand. The light comes after you, as on the road in stage 1, and you throw yourself through the hatch of the ship.
+**What is new:** danger and help change places every few seconds. In the calm you hide from the light and hold the twin with your eyes. In the gust the giant is blind, but so are you, and what you do not see, walks. **Learned in safety:** the first gust comes while you stand behind a wall, no river yet, the twin far away.
 
-```
-z 75                        [====  THE SHIP  ====>   (golden lantern)
-  60          bare sand, the light comes after you
-  45               [ GATE  12 ]
-  42                 ::::::::
-  36                                     [ FALLEN TOWER ]
-  33              .  -  '  -  .
-  27           '                 '
-  24   [9]    '  <======= o       '      o the pin at (0, 24)
-  18           '  :::::::        '   [3] the hand is at nine:
-  15              ' - . _ . - '          its shade lies below it
-  11       [7]
-   6                  in at 6
-z  0
-```
+**How you hide:** behind ribs, the backbone, the stairs. In the gust nobody sees anybody.
+**The fast way:** along the tops of the ribs, with one long glide.
+**Small things that tell the story:** an umbrella stuck in the sea floor, open. A row of deck chairs that look at the place where the water was.
+**Colors and ground:** cracked grey-violet clay, pale bone, plum rags, and for four seconds nothing but dust, your scarf, and one green stain in the sky.
+**Sound:** wide wind, the hiss before the gust, bone that hums.
+**The end:** the mouth of the skull. Behind the teeth it is dark, and stairs go down.
 
-| Proposal | Value |
-|---|---|
-| The hand | 14.2 m long, at least 2.1 m high until just before its tip. It turns clockwise seen from above, on the left side of the way: from 195° over 270° (nine) to 360° (twelve) |
-| One tick | 15° in 0.5 s, then 2 s of rest: 11 ticks, about 27 s (computed) |
-| Speed of the shade in a tick | 2.6 m/s at 5 m from the pin, 4.7 m/s at 9 m, 7.3 m/s at the tip (computed). You run 5.4 |
-| Twin | 4.5 m/s, so in one pause without a look it comes 9 m closer (computed) |
-| Back to six | after 3 s at twelve without you, in 5 s, with a warning sound |
-| Light | 16 m/s, half width 3 m, 0.7 s until it has you |
-| Last run | as on the road: its edge stays 1.6 to 2.7 m behind whoever keeps running |
+## 4. The works (z 315 to 395, down 5 m, under the ground)
+
+**The first look.** Dark, close and loud with ticking. No green light any more. You are inside the clock: a hall under the sea floor, with gears as high as houses that turn slowly, and one pendulum that swings through the whole room. Dust hangs in the few shafts of red light that fall through cracks in the ceiling.
+
+**The way**
+- **The stairs down,** and a corridor with a hundred small stopped clocks in the walls. They all show another time.
+- **The hall of the pendulum.** It swings across the way, slowly. Each time it passes behind you, it hides what follows you. Each time you see it again, it is closer.
+- **The waiting room.** Rows of benches. Wind-up figures sit on them with their backs to you, with keys in their backs, and wait. They do not move. One seat is empty, and it is warm.
+- **The big wheel.** Its teeth are steps: you ride up on it.
+- **The stairs up,** with warm red light at their end.
+
+**What is new:** nothing. Here you cannot hide, you can only look at it, as in the cave. **The horror of the stage sits here.**
+
+**How you hide:** you cannot.
+**The fast way:** over the small gears at the side, without one look back.
+**Small things that tell the story:** the empty seat. A key on the floor that fits nobody.
+**Colors and ground:** nearly black indigo, dull brass, red shafts of light, pale floor slabs.
+**Sound:** ticking in many speeds, the pendulum's breath, its steps. No music.
+**The end:** the stairs come up through a hatch in the middle of the clock's face.
+
+## 5. The sundial and the shore (z 405 to 470, flat)
+
+**The first look.** You come up in the middle of a clock face that lies flat on the shore, 30 m wide. The giant sits right above you, and you have to lift your head to see the lamp. The one hand of the clock still turns: a wall of old tin, and its shadow is the only one here. Behind the clock stands the gate, and behind the gate, at last, the ship.
+
+**The way**
+- **The clock.** Tick: the hand jumps, and you run to stay in its shade. Tock: two seconds of rest, and they belong to the one behind you.
+- **The fallen numbers** stand in the sand around it and hide you, for a moment.
+- **The fallen tower** lies beside the clock, with its gears open to the sky.
+- **The gate.** At twelve the hand points at it and its door sinks into the sand.
+- **The last 30 m** are bare sand. The light comes after you, as on the road in stage 1.
+- **The ship.** You throw yourself through its hatch.
+
+**What is new:** both dangers in one rhythm.
+
+**How you hide:** in the shade of the hand, and you must move with it.
+**The fast way:** along the hand itself, on its back.
+**Colors and ground:** pale stone of the clock face, turquoise tin, the darkest sky of the stage, and the only gold.
+**Sound:** one loud tick, and the wind.
+**The end:** the hatch. The lantern lights up.
+
+## The numbers to start from
+
+| | Place 1 | Place 2 | Place 3 | Place 4 | Place 5 |
+|---|---|---|---|---|---|
+| Light: speed, half width, time until it has you | 9.7 m/s, 3.4 m, 1.3 s | 9.7, 3.4, 1.3 | 11, 3.6, 1.1 in the calm | none | 12, 3.2, 1.0 |
+| Twin: speed, how far behind | none | 3.5 m/s, 17 m | 3.8, 16 | 4.0, 15 | 4.0, 15 |
+| The new thing | Rows at 1.6, 2.2, 2.8, 3.2 m/s (you run 5.4) | Sink after 0.6 s of standing, 3 s to the scarf, a jump frees you | Calm 7 s, warning 1.5 s, gust 4 s. Glide in the gust carries 16 m, without it under 10 | Pendulum: one swing in 6 s | One tick is 15 degrees in 0.5 s, then 2 s of rest |
+
+All of these come from the first scene or its design. They are right when the virtual player and then a person have played them, not before.
+
+## The order of the remake
+
+Each step ends with pictures through the player's camera, and the weakest thing in them is the next job.
+
+1. **Ground, sky and air.** One ground for the whole stage with real heights, a sand that looks like sand, the new sky, the dust in the hollows, the light. Proof: pictures from five points of the way. Nothing else is built before this looks like a place.
+2. **Borders and doors.** The five places get their walls, and the four passages their doors. Proof: the virtual player walks from the bus to the ship and cannot leave the way.
+3. **The places, one after the other,** each with its own things, its story and its rules: road, town, bone sea, works, sundial. Proof for each: the virtual player finishes it, and pictures at its three most important points.
+4. **The storm.** A wall that comes, not a darker picture. Proof: a film of one whole gust.
+5. **Horror.** The first look at the twin in the gate, the waiting room, the skull. Proof: pictures, judged by a reviewer who has not seen the plan.
+6. **Review rounds.** Pictures of every place go to an independent reviewer, the weakest thing is fixed, at most three rounds for each place.
+7. **Film for the trailer,** and this file says what is built and what is weak.
+
+**What is not planned:** new buttons, a new enemy, voices, a new menu. Models from Tripo come later, when Khaled makes them: every model here is a stand-in of ours, a model of stage 1, or a CC0 model that is named in `docs/asset-log.csv`.
 
 ## The end of the stage, a proposal for Khaled
 
@@ -237,74 +222,9 @@ It changes what the key means, so Khaled decides. The test scene only needs the 
 
 ## One idea in the drawer: the Mirror Dunes
 
-Old wardrobes with mirrors stand in the sand. In a mirror you see your own back, so for a moment you can hold the twin and still look ahead: the only place in the game where one pair of eyes is enough. But the giant's light jumps off the glass too, right into the shade where you stand. It is the best idea for a fifth area. It is not in the test scene, because a mirror draws the whole world a second time, and that costs too much in the browser. A cheap way would be dull tin that shows only the outline of the twin.
-
-## If only one minute is shown
-
-1. The tunnel, black. Light. The bus slides into the sand and stops. The rabbit hops out, its long shadow behind it.
-2. Three tin camels start to tick, and the rabbit walks into their shade.
-3. A change from row to row, the green light passes one step behind it.
-4. The market: the rabbit sinks to the scarf, jumps free, runs over the slabs into the tent.
-5. It turns around. Warm light, the long shadow, and the twin in the way in.
-6. The flags lift. Orange dust, a jump, open ears, the river of sand below.
-7. Tick, run. Tock, look back. Tick, run.
-8. The door sinks, the lantern, a throw through the hatch. The name of the stage.
+Old wardrobes with mirrors stand in the sand. In a mirror you see your own back, so for a moment you can hold the twin and still look ahead. But the giant's light jumps off the glass too. It is not in the scene, because a mirror draws the whole world a second time, and that costs too much in the browser.
 
 ## What is built
 
-The scene is `game/Assets/_Rei/Scenes/Stage2.unity`, built by `tools/world/run.sh 'Map.Stage2()' 300` (`tools/world/Stage2.cs`). Open it and press Play. A pilot plays it (`Stage2Pilot.cs`). **F1** hands the rabbit to you and back, **R** starts again. The pilot went from start to end in 1:48 and was caught twice, once by the light and once by the twin.
+**Nothing of the remake yet (2026-12-25, morning).** The scene `game/Assets/_Rei/Scenes/Stage2.unity` is still the first one: one flat way of 250 m with four areas, played by a pilot from start to end in 1:49. This part is written again when the remake stands.
 
-It is one long way of 250 m, 54 m wide, on flat sand. The rabbit, the light, the twin, the camera, the lives and the menus are the ones of the game. The sun stands 20 degrees high, behind the giant as you see it from the middle of the way. The lamp stands still, 60 m high at x -48, z 440: the giant does not move on between the areas. It stands to the left, so the golden ray of the ship is not in front of its eye, and dunes hide its foot.
-
-| | Built, with the real numbers | Not as in the design |
-|---|---|---|
-| **Everywhere** | The light moves 9.7 m/s (10.8 times 0.9), half width 3.4 m. It has you after 1 s, from the market on after 1.3 s: a first showing may be gentle. As in stage 1 you have 2.5 s at first, until it has passed near you once while you stood in the dark. From z 60 on the twin follows: 3.5 m/s (4.5 times 0.78), 17 m behind you. The first time it comes near, the two seconds and the card for the key play as in stage 1 | The same speeds in every area. In the design each area has its own |
-| **The caravan** (z 4 to 60) | Four rows at z 13, 22, 31 and 40 with 1.6, 2.2, 2.8 and 3.2 m/s. The first row stands until you are 5.5 m away: three camels, 4.9 m from one to the next. In the other rows it is 15 m. The last row rolls 6 s, slows down for 1 s, stands 2.5 s and winds itself up. The camels leave at x 30 and come in again at x -30 | A tent and flags stand at the start, not the stuck bus. No bells, no ticking |
-| **The sinking market** (z 61 to 115) | Five places of shade, about 10 m apart: a stall, two more, the tent, a last stall. The tent stands on firm ground: there you may rest and look back. The other four lie on soft sand, a ragged patch each. You sink after 0.6 s of standing, and 3 s later the sand puts you back where you came in. No life is lost. When you walk you come up four times as fast as you sank. The first patch pulls you down only 0.3 m and never puts you back | No stone slabs, no sinking jar. You walk as fast as everywhere, and a jump does not free you at once |
-| **The storm wall** (z 117 to 184) | Calm 7 s, warning 1.5 s, gust 4 s, dust settles 0.8 s: 13.3 s in all. The first gust comes about 5 s after you enter. In the gust the giant is blind, and nobody can see the twin, so it walks. Six places of shade, 11 m apart. The grains are thin and of many lengths | No rivers of falling sand, no wind in your back, no glide: you cannot open your ears here. The warning is thicker dust, the flags do not lift |
-| **The sundial** (z 186 to 229) | The pin at z 206, a hand that reaches 14.2 m, 15 degrees in 0.5 s, then 2 s of rest: 11 ticks from 195 to 360 degrees, 27.5 s. At twelve it rests 6 s, swings back in 3 s and begins again. The fallen numbers hide you too | It ticks from the start of the scene and does not wait for you. The gate stands open, its door is fully in the ground. The fallen tower lies beside it, and the face of the clock lies flat in the sand |
-| **The last run and the ship** (z 229 to 254) | Bare sand. The light looks at the last stretch. Behind z 254.5 the light and the twin are held, and a sheet closes the stage: "Every shadow hides you. Except the one behind you. To be continued." | The light does not come after you. The lantern burns from the beginning, with the golden beam over it. No key, no ship that sails |
-
-**Left out everywhere:** the eight lives are not shown as windows of the bus. The sounds are the ones of stage 1 without the rain: no tin, no bells, no sand. Only English words on the last sheet.
-
-**Which shadow hides you:** every thing throws the shadow of its own shape, and what looks like cover is cover.
-
-- Walls, stalls, the tent, the arch, the camels and the hand of the clock hide you with an unseen block. Everything else that stands there (palms, jars, cactuses, ribs, numbers) stops the light in exactly the shape you see.
-- Dunes, heaps of sand, the stone floor and the lantern throw no shadow and hide nobody.
-- The camels and the hand first had no shadow you could see, although they hid the rabbit. For a stage about shadows that was the worst fault it could have. It is fixed, and seen in pictures: long shadows of camels, the hand and the fallen nine. No person has judged it yet.
-
-**Three faults that were found at four in the morning and repaired before the morning** (an Opus reader saw them in pictures of the pilot's run; the repair is seen in pictures of the next run, not by a person):
-
-- **The rabbit sank and did not come up again.** After the first soft patch only its dark spot was left until the end of the run: `SoftSand` moved the body down a little more in every picture. Now the body is set to its depth and comes back up when you walk on. The second film shows the fault, the third does not.
-- **The fallen clock tower was missing.** Its line in `tools/world/Stage2.cs` had landed behind a comment. It lies beside the clock again.
-- **The face of the clock lay under the sand.** It was set 0.42 m into the ground, and its top is only about 0.1 m high. Now 5 cm of it stay over the sand.
-
-**What a reviewer said:** an independent picture reviewer gave the scene a 4 for "would a stranger believe that somebody paid for this". That was on pictures without shadows. It has not been judged again.
-
-**Not tried:** what happens when all eight lives are gone (the game then shows the last window of the village, and the village sleeps in this scene), how it runs in a browser, and if the storm is too thick to play in. 36 of the 37 models stand in the scene: `Desert_Drift_a` was never used.
-
-## What stands in Blender
-
-`tools/blender/models/desert.py` builds 37 models, all named `Desert_...`. The side towards the player is -z.
-
-- `Desert_Camel` has parts of its own: `Camel_Key` turns around z, `Camel_Wheel_1` to `Camel_Wheel_4` turn around x (radius 0.38 m).
-- `Desert_Clock_Hand` turns around its zero point and points to +z. `Desert_Clock_Face` lies flat, you walk on it at 0.10 m.
-- `Desert_Sundial_Gate` has the part `Gate_Door`: move it 3.8 m down to open it.
-- `Desert_Ship`: the hatch is at (-0.8, 1.1, -1.9), the keyhole at (-3.1, 1.4, -2.2), the hook for `Desert_Ship_Lantern` at (1.3, 7.4, -2.4).
-- `Desert_Dune_Ridge` repeats every 40 m along x.
-- From stage 1 fit without a change: the bus and the tunnel mouth, the giant, the twin, crates, carts, bottles, sacks and suitcases. Leave out everything wet, mossy or green.
-
-## Better with Tripo
-
-Khaled makes these with Tripo, in this order, because the player sees them up close. One list with the models of stage 1, and how a model takes the place of its stand-in: `docs/tripo-list.md`. Put this behind every prompt: *one single object, whole object in the picture, three-quarter view, plain light grey background, soft even light, no text.*
-
-| # | What | File it replaces | Where it stands | Prompt for the picture |
-|---|---|---|---|---|
-| 1 | The wind-up camel | `Desert_Camel.fbx`, 2.8 m tall, 4.2 m long. Key and wheels must stay parts of their own | Everywhere in the Caravan, the face of this stage | A vintage wind-up tin toy camel on four small tin wheels, faded turquoise paint flaking off over rust, a sleepy eyelid over a black button eye, a big brass wind-up key in its back, a long patched saddle cloth of indigo and straw-colored fabric with tassels that hangs down almost to the wheels, a small brass bell on a plum collar, visible seams of the pressed tin, slightly crooked, handmade toy world, game asset |
-| 2 | The tin ship | `Desert_Ship.fbx`, 13 m long, 10 m to the top of the mast | The goal, seen from far away and from the hatch | A stranded toy ship of old tin plates, faded turquoise above and rust below, riveted patches in different colors, a small crooked cabin with two round windows and a bent chimney, one mast with a torn sail sewn from many cloths, an open round-cornered hatch in its side with a brass frame, a big brass keyhole plate beside it, dents and scratches, handmade toy world, game asset |
-| 3 | The fallen clock tower | `Desert_Tower_Fallen.fbx`, 20 m long, 6 m thick | Beside the clock, the biggest thing in area 4 | A sandstone clock tower that has fallen over and lies on its side, a pointed roof of dented turquoise tin, a big round hole where the clock face was with brass and iron gears inside, a wide crack held together by huge brass staples, wooden bands around it, one hanging shutter, handmade toy world, game asset |
-| 4 | The carousel horse | `Desert_Carousel_Horse.fbx`, 3 m long, 3.5 m tall with its pole | Beside the way in area 1, and once in the storm | A broken wooden carousel horse that rears up, greyish faded paint with cracks, a carved plum-colored mane, an indigo saddle cloth and a worn leather saddle, a twisted brass pole through its back, one hoof chipped, a sewn patch on its side, melancholic, handmade toy world, game asset |
-| 5 | The gate of the sundial | `Desert_Sundial_Gate.fbx`, 8 m wide, 7.5 m tall. The door must stay a part of its own | The end of area 4 | A heavy gate of two leaning sandstone towers, on top half a sundial made of seven stone and turquoise tin rays with a brass pointer, one ray broken, a door of turquoise boards with a brass sun, two long cloth banners in plum and indigo, brass staples over a crack, handmade toy world, game asset |
-| 6 | The spool palm | `Desert_Palm_a.fbx`, 5.7 m tall | All areas, against the sky | A toy palm tree, its trunk is a crooked tower of old wooden thread spools, some still with plum and indigo yarn on them, stiff leaves of dark green-blue cloth with a stick sewn into each one, balls of yarn instead of coconuts, a bandage around the trunk, handmade toy world, game asset |
-| 7 | The pincushion cactus | `Desert_Cactus_b.fbx`, 1.4 m tall, 2.6 m wide | Beside the way, at the height of the camera | A round cactus that is a stuffed pincushion of dark green-blue cloth with deep ribs and visible stitches, many sewing pins with colored round heads stuck into it, a big plum-colored button with four holes as its flower, one orange patch, a small second one beside it, handmade toy world, game asset |
-| 8 | The fat jar | `Desert_Jar_b.fbx`, 1.5 m tall, 1.4 m wide without its sand | The market, you hide behind it | A big round clay jar, a plum-colored cloth tied over its mouth with rope, a painted turquoise stripe around the belly, one crack held by small brass staples, a sewn cloth patch glued onto the clay, dusty and sun-bleached, handmade toy world, game asset |

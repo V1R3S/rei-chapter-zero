@@ -33,6 +33,7 @@ Shader "Rei/World"
         _Stamp("Stencil bit it stamps where you see it. The rabbit: 4, so its outline behind walls knows where not to draw", Float) = 0
         [Toggle] _Slabs("Slabs on a rock: uv says where they look to, and how far out they come", Float) = 0
         [Toggle] _Textured("A model of another maker: it brings its own painted picture (uv), and gets our wetness, moss, lamps and mist on top", Float) = 0
+        [Toggle] _Land("Ground of stage 2: the picture repeats over the land (uv), and the points of the land tint it: light crests, dark hollows, sewn patches", Float) = 0
         [NoScaleOffset] _ColorMap("Its picture", 2D) = "white" {}
         [NoScaleOffset] _NormalMap("Its bumps", 2D) = "bump" {}
         _Dull("How much of its color is taken away, so it sits in our night", Range(0, 1)) = 0.25
@@ -60,6 +61,7 @@ Shader "Rei/World"
             float _Wind;
             float _SeeThrough;
             float _Textured;
+            float _Land;
             float _Dull;
             float _Cut;
             float _Slabs;
@@ -173,10 +175,10 @@ Shader "Rei/World"
                 float3 size = float3(length(GetObjectToWorldMatrix()._m00_m10_m20), length(GetObjectToWorldMatrix()._m01_m11_m21), length(GetObjectToWorldMatrix()._m02_m12_m22));
                 output.mat.xyz = _Rest > 0.5 ? input.rest : _WorldPattern > 0.5 ? still : input.positionOS.xyz * size;
                 output.matNormal = _Rest > 0.5 ? input.restNormal : _WorldPattern > 0.5 ? output.normalWS : normalize(input.normalOS);
-                output.mat.w = _Painted > 0.5 && _Slabs < 0.5 ? input.uv.x : _Mat;
+                output.mat.w = _Painted > 0.5 && _Slabs < 0.5 && _Land < 0.5 ? input.uv.x : _Mat;
                 // The camera may stand in thick rock and look out of it. Rock has no back, but its slabs have sides: from behind its front a slab is not there.
                 output.inFront = _Slabs > 0.5 && any(input.uv.xyz != 0.0) ? dot(_WorldSpaceCameraPos - TransformObjectToWorld(input.uv.xyz * input.uv.w), TransformObjectToWorldNormal(input.uv.xyz)) : 1.0;
-                output.color = _Painted > 0.5 ? half4(SRGBToLinear(input.color.rgb), input.color.a) : half4(1, 1, 1, 0);
+                output.color = _Painted > 0.5 ? half4(SRGBToLinear(input.color.rgb), input.color.a) : _Land > 0.5 ? half4(SRGBToLinear(input.color.rgb), 0) : half4(1, 1, 1, 0);
                 output.own = input.uv.xy;
                 return output;
             }

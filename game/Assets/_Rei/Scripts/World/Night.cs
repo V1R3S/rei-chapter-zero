@@ -61,10 +61,12 @@ namespace Rei
 
         /// <summary>0 to 1: a storm of sand (stage 2). The thin mist gets thick and comes close, until you see only a few metres.</summary>
         public static float Storm { get; set; }
+        /// <summary>The color of the dust in that storm. Alpha 0 (stage 1 has no storm): the mist keeps its own color and its banks stay as they are.</summary>
+        public static Color StormTint { get; set; }
         float stormWas;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Calm() => Storm = 0f;
+        static void Calm() { Storm = 0f; StormTint = default; }
 
         void OnEnable() => Tell();
         void OnValidate() => Tell();
@@ -83,7 +85,16 @@ namespace Rei
             Shader.SetGlobalVector(Rain, new Vector4(wet, puddles, rings, Detail));
             if (Storm > 0f || stormWas > 0f)
             {
-                Color thin = mistThin.linear; thin.a = mistThick * (1f + Storm * 26f);
+                Color thin = mistThin.linear;
+                if (StormTint.a > 0f)
+                {
+                    // Dust is not a darker picture: it has the color of the last light, and its banks close in until they are one rolling wall.
+                    thin = Color.Lerp(thin, StormTint.linear, Mathf.Clamp01(Storm * 1.3f));
+                    Color bank = Color.Lerp(mistBank.linear, StormTint.linear * 1.6f, Mathf.Clamp01(Storm * 1.3f)); bank.a = Mathf.Lerp(bankHides, 0.9f, Storm);
+                    Shader.SetGlobalColor(MistBank, bank);
+                    Shader.SetGlobalVector(MistShape, new Vector4(1f / Mathf.Max(bankSize, 1f), Mathf.Lerp(bankCover, 0.8f, Storm), Mathf.Lerp(clear.x, 1.5f, Storm), Mathf.Max(clear.y, 0.1f)));
+                }
+                thin.a = mistThick * (1f + Storm * 26f);
                 Shader.SetGlobalColor(MistThin, thin);
                 Shader.SetGlobalVector(MistWind, new Vector4(wind.x, wind.y, Mathf.Lerp(mistFrom, 0.6f, Storm), Mathf.Lerp(mistMost, 0.985f, Storm)));
                 stormWas = Storm;

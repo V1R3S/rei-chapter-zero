@@ -13,6 +13,7 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords:
+  - _PAINTED_ON
   - _WORLDPATTERN_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -34,7 +35,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Bump: 1.6
+    - _Bump: 1.2
     - _Cull: 2
     - _Cut: 0
     - _DstBlend: 0
@@ -43,12 +44,13 @@ Material:
     - _GlowPower: 1.25
     - _GlowTaken: 1
     - _Gone: 0
+    - _Land: 0
     - _Lift: 0
     - _Mat: 6
     - _Moss: 0
-    - _Painted: 0
+    - _Painted: 1
     - _Rest: 0
-    - _Scale: 2.2
+    - _Scale: 0.6
     - _SeeThrough: 0
     - _Slabs: 0
     - _SrcBlend: 1
@@ -58,7 +60,7 @@ Material:
     - _Wind: 0
     - _WorldPattern: 1
     m_Colors:
-    - _BaseColor: {r: 0.65882355, g: 0.4509804, b: 0.24705882, a: 1}
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Emission: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

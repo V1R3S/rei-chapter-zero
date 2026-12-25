@@ -78,6 +78,9 @@ namespace Rei
         {
             Keyboard keys = Keyboard.current;
             if (keys != null && keys.f1Key.wasPressedThisFrame && pilot) { pilot.plays = !pilot.plays; Write(); }
+            // F2: nothing on the screen but the game, for filming. Again: everything is back.
+            if (keys != null && keys.f2Key.wasPressedThisFrame) Bare = !Bare;
+            if (Bare != wasBare) { wasBare = Bare; UIDocument all = FindAnyObjectByType<UIDocument>(); if (all) all.rootVisualElement.style.opacity = Bare ? 0f : 1f; }
             if (keys != null && keys.rKey.wasPressedThisFrame && card != null)
             {
                 ended = false; card.style.display = DisplayStyle.None; card.RemoveFromClassList("in");
@@ -102,6 +105,11 @@ namespace Rei
             yield return null;
             card.AddToClassList("in"); // the mouse stays caught: a free mouse is "pause" to the game, and this sheet has nothing to click
         }
+
+        /// <summary>True: the clock, the lives, the hints and every other writing are hidden. For films of the stage.</summary>
+        public static bool Bare { get; set; }
+        bool wasBare;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void Clear() => Bare = false;
 
         /// <summary>True when the stage is over and its last sheet is shown.</summary>
         public bool Ended => ended;

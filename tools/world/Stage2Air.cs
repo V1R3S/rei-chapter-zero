@@ -1,0 +1,66 @@
+// The air of stage 2 (docs/stage-2.md, "The look"): the last minutes before a night that will not come.
+// Dark, like stage 1, so that the pale green of the giant, its red and the gold of the lantern are the only strong colors.
+// The sun is a dull coal behind the giant: it lights the crests, and everything it does not reach is deep indigo.
+// Stage 1 keeps its own night (Night.cs): this file only writes files with "Stage2" in their names.
+public static partial class Map
+{
+    static UnityEngine.Rendering.RenderPipelineAsset S2Air()
+    {
+        // ---- a pipeline that draws the long shadows of the low sun. The game itself has no sun shadows.
+        string pipePath = Root + "Settings/Stage2_RPAsset.asset";   // kept if it is there: the scene points at this very file, and a new one would leave it with nothing
+        if (!AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(pipePath)) AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(GraphicsSettings.defaultRenderPipeline), pipePath);
+        var pipe = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(pipePath); var so = new SerializedObject(pipe);
+        foreach (var (field, value) in new[] { ("m_MainLightShadowsSupported", 1f), ("m_ShadowDistance", 150f), ("m_ShadowCascadeCount", 3f), ("m_SoftShadowsSupported", 1f), ("m_MainLightShadowmapResolution", 4096f) })
+        {
+            var prop = so.FindProperty(field); if (prop == null) continue;
+            if (prop.propertyType == SerializedPropertyType.Boolean) prop.boolValue = value > 0f; else if (prop.propertyType == SerializedPropertyType.Float) prop.floatValue = value; else prop.intValue = (int)value;
+        }
+        so.ApplyModifiedPropertiesWithoutUndo();
+
+        // ---- the sun: low, behind the giant, dull red
+        var sun = (GameObject.Find("Moon") ?? GameObject.Find("Sun, low behind the giant")).GetComponent<Light>(); sun.name = "Sun, low behind the giant"; sun.color = Hex("#ffae68"); sun.intensity = 3.9f;   // strong, because it stands so low: flat ground gets little of it, and what faces it burns
+        sun.shadows = LightShadows.Soft; sun.shadowStrength = 1f; sun.shadowBias = 0.05f; sun.shadowNormalBias = 0.6f;
+        sun.transform.rotation = Quaternion.Euler(SunHigh, 180f - Mathf.Atan2(-LampSide, 200f) * Mathf.Rad2Deg, 0f);
+        foreach (var r in GameObject.Find("_Light").transform.Find("Giant").GetComponentsInChildren<Renderer>(true)) r.shadowCastingMode = ShadowCastingMode.Off;   // or its shadow would cover the whole way
+
+        // ---- the sky: a low band of embers, plum over it, then indigo and the first stars
+        string skyPath = Root + "Art/Materials/Sky_Stage2.mat"; AssetDatabase.DeleteAsset(skyPath); var sky = new Material(Load<Material>("Art/Materials/Sky.mat")) { name = "Sky_Stage2" };
+        sky.SetColor("_High", Hex("#12112a")); sky.SetColor("_Ridge1", Hex("#5a3148")); sky.SetColor("_Ridge2", Hex("#45283f")); sky.SetColor("_Ridge3", Hex("#301d35")); sky.SetColor("_Cloud", Hex("#8a4638")); sky.SetColor("_Moon", Hex("#ff9a58")); sky.SetFloat("_Stars", 0.6f);
+        AssetDatabase.CreateAsset(sky, skyPath);
+        RenderSettings.skybox = sky; RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Exponential; RenderSettings.fogColor = Hex("#a04a2c"); RenderSettings.fogDensity = 0.004f; RenderSettings.sun = sun;
+        // What the sun does not reach is indigo, never grey or brown: the shade is the place to be, and it must read as its own color.
+        RenderSettings.ambientMode = AmbientMode.Trilight; RenderSettings.ambientSkyColor = new Color(0.075f, 0.075f, 0.21f); RenderSettings.ambientEquatorColor = Hex("#40364e"); RenderSettings.ambientGroundColor = Hex("#4a2e2c");
+        // The sky lights what looks up, so shadows on the ground are indigo. What stands gets a dusky plum from the side and a warm glow from the sand below:
+        // with a blue side light every wall, camel and stall was the same blue, and the world had two colors again.   // weak: flat ground gets so little of the low sun that a strong sky would wash its shadow away
+
+        // ---- dust: thin everywhere, and in banks that lie in the hollows and catch the last light
+        var night = UnityEngine.Object.FindAnyObjectByType<Rei.Night>();
+        Give(night, ("rim", Hex("#4a2418")), ("skyLow", Hex("#a04a2c")), ("skyTop", Hex("#12112a")), ("mistThin", Hex("#241a36")), ("mistBank", Hex("#8c4a30"))   /* far things sink into the dark, as in stage 1: a pale distance was the brightest thing in the picture */, ("shade", Hex("#ffffff")), ("mist", new Color(0f, 0f, 0f, 0f)));
+        Set(night, ("wet", 0f), ("puddles", 0f), ("rings", 0f), ("mossAmount", 0f), ("mistThick", 0.0026f), ("bankHides", 0.3f), ("bankCover", 0.3f), ("mistFrom", 45f), ("mistMost", 0.5f), ("ground", (UnityEngine.Object)null));
+        EditorUtility.SetDirty(night);
+
+        // ---- the grade of the picture: deep shadows that lean to indigo, lights that lean to ember
+        string lookPath = Root + "Settings/Look_Stage2.asset"; AssetDatabase.DeleteAsset(lookPath);
+        var profile = ScriptableObject.CreateInstance<VolumeProfile>(); AssetDatabase.CreateAsset(profile, lookPath);
+        P Get<P>() where P : VolumeComponent { var c = profile.Add<P>(true); AssetDatabase.AddObjectToAsset(c, profile); c.active = true; return c; }
+        var bloom = Get<UnityEngine.Rendering.Universal.Bloom>(); bloom.threshold.Override(1.15f); bloom.intensity.Override(0.8f); bloom.scatter.Override(0.74f); bloom.clamp.Override(8f); bloom.highQualityFiltering.Override(false);
+        var edge = Get<UnityEngine.Rendering.Universal.Vignette>(); edge.color.Override(Hex("#07040f")); edge.intensity.Override(0.36f); edge.smoothness.Override(0.5f);
+        var grade = Get<UnityEngine.Rendering.Universal.ColorAdjustments>(); grade.postExposure.Override(0.05f); grade.contrast.Override(14f); grade.saturation.Override(12f);
+        var split = Get<UnityEngine.Rendering.Universal.SplitToning>(); split.shadows.Override(Hex("#3c3ca8")); split.highlights.Override(Hex("#ff9c5a")); split.balance.Override(-10f);
+        Get<UnityEngine.Rendering.Universal.Tonemapping>().mode.Override(UnityEngine.Rendering.Universal.TonemappingMode.Neutral);
+        EditorUtility.SetDirty(profile);
+        var volume = GameObject.Find("_Light").transform.Find("Look").GetComponent<Volume>(); volume.sharedProfile = profile; EditorUtility.SetDirty(volume);
+        // The title of the game blurs the world behind its logo. This scene has no title: it starts in the game.
+        var blur = GameObject.Find("_Light").transform.Find("Title blur"); if (blur) { blur.GetComponent<Volume>().weight = 0f; EditorUtility.SetDirty(blur.gameObject); }
+        return pipe;
+    }
+    /// One number of the air, for trying it out on the open scene: "sun" (its strength), or a field of Night ("mistMost", "bankHides", ...). Nothing is saved.
+    public static string S2Try(string what, float value)
+    {
+        var night = UnityEngine.Object.FindAnyObjectByType<Rei.Night>();
+        if (what == "sun") RenderSettings.sun.intensity = value; else Set(night, (what, value));
+        night.Tell(); return what + " = " + value;
+    }
+    /// The air again, on the open scene of stage 2: for trying colors without building everything.
+    public static string S2AirAgain() { if (EditorSceneManager.GetActiveScene().path != Stage2Path) return "open the scene of stage 2 first"; S2Air(); UnityEngine.Object.FindAnyObjectByType<Rei.Night>().Tell(); return "air made"; }
+}
