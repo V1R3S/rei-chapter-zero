@@ -5,12 +5,13 @@
 ## Goal right now
 The game in the look **Midnight Rain**, on the branch `midnight-rain`, as Khaled wants it after his 35 points (short in `docs/decisions.md`). His word overrides every critic. The four commits of the night (`5015c28`, `4e4aff6`, `ec03016`, `698c8f5`) are explained at the top of `docs/for-khaled.md`. **Now: Tripo.** Khaled makes the models, Claude brings them into the game. The first one is in.
 
-**Git:** everything up to `4df7ca9` is pushed, and `main` equals `midnight-rain`. The work on Tripo and the documents after it are not committed yet.
+**Git:** everything up to devlog 011 is committed and pushed, and `main` equals `midnight-rain` (2026-12-25). No build was made since the telephone box went in: Khaled said not yet.
 
 ## Tripo, where it stands
 - **The first model is in the game: the telephone box** (number 5), on the road. 4,994,002 faces became 3,999 triangles, with Tripo's color and dents baked onto them. Only the receiver is still ours. The page to show the jury: `tripo/README.md`. The [link](https://studio.tripo3d.ai/workspace/generate/adf87fa5-d277-4078-ac55-947d715430f5) opens without signing in.
 - **How it works:** `tools/blender/tripo.py`, `tripo_list.py`, the swap in `tools/world/Art.cs`, the paint in `TripoPaints` (`Foreign.cs`). See `docs/tech-spec.md`, and what we learned in `docs/tripo-list.md`. `node tools/check.mjs` fails when a Tripo model has no row with its link in the asset log, or when a page still says that there is none.
-- **The list is longer:** 31 numbers in waves, 23 of them for the jam build (`docs/tripo-list.md`: sizes, prompts, what stays ours, and every step from the prompt to the credits). Khaled's ChatGPT pictures for 1 to 4 and 6 to 15 lie in `Rei-Tripo-14/`, not in Git: each belongs into `tripo/<Name>/1-picture.png` when its model is made. Next ones: 6 the clock tower and 7 the scarecrows, then 16 the lantern post.
+- **The list is longer:** 31 numbers in waves, 23 of them for the jam build (`docs/tripo-list.md`: sizes, prompts, what stays ours, and every step from the prompt to the credits). Khaled's ChatGPT pictures for 1 to 4 and 6 to 15 lie in `tripo/<Name>/1-picture.png` already, one folder for each model, not in Git yet: a picture is committed together with its model, with a row in the asset log. The rabbit (1) and what follows you (4) must be painted again first: their ears touch the arms, and Tripo would weld them together. Next ones: 6 the clock tower and 7 the scarecrows, then 16 the lantern post.
+- **The devlog tells it:** `docs/devlog/011-the-first-model-from-tripo.md`, with pictures on `site/devlog/11-the-first-model-from-tripo.html` (online when `main` moves).
 - **Not done:** both builds are older than the telephone box, so nobody has measured what a Tripo model costs in the web build. The Arabic and Chinese name of the box in the credits are not checked by a native reader. The text on itch.io itself is Khaled's to change (`submission/itch-steps.md`).
 
 ## Khaled's 35 points

@@ -1,0 +1,42 @@
+# Devlog 011: The first model from Tripo
+
+- **Date:** 2026-12-25 (the morning after the desert)
+- **Gate:** 3 to 6 again (the look), one single model. No person has played the road since it changed.
+- **What happened:** This is Tripo's jam, and until today no Tripo model was in the game. Everything was a stand-in that our own Blender scripts built, or a model of another maker. Now the first one stands on the road, the fifth place: a crooked red telephone box. Khaled made it in Tripo Studio.
+- **What changed:**
+  - **One fixed way for every model.** A prompt, a picture from ChatGPT, a model from Tripo Studio, change what is needed, put it into the game, write it down everywhere. Khaled wants more than 15 models. [The list](../tripo-list.md) has 31 now, and we go through it in waves, the easy ones first. The telephone box is number 5.
+  - **What Tripo gave.** Tripo Studio, image to 3D, with "HD Model", the AI model "H3.5" and the trial of "8K Texture": 4,994,002 faces in a file of 167 MB. [Open the model](https://studio.tripo3d.ai/workspace/generate/adf87fa5-d277-4078-ac55-947d715430f5). It opens without signing in.
+  - **What the game can afford:** a few thousand triangles, and pictures of 1024 points. So there is a new script, `tools/blender/tripo.py`. It makes a small copy (3,999 triangles) and bakes two pictures from the big model onto it: the color Tripo painted, and its dents and boards as bumps.
+  - **The plan we dropped.** First we wanted to throw Tripo's picture away and keep only colors in the points of the model, like in our own models. But the painted detail is exactly what Tripo gives us.
+  - **The swap.** `tools/world/Art.cs` shows `Tripo_<name>.fbx` in place of the body of our stand-in and keeps only the parts the game moves or lights by their name. Here that is the receiver. It still swings on its curly cord in the doorway, beside Tripo's coin telephone.
+  - **The proof.** [One page](../../tripo/README.md) shows the picture, Tripo Studio, the game, the link and the numbers. The top of the README of the repository leads to it. The credits of the game name the telephone box in three languages.
+  - **A check that remembers it for us.** `node tools/check.mjs` now fails when a Tripo model is in the game and has no link in the asset log, when the list of Tripo models in the credits is empty, or when a main text (README, website, declaration, itch.io page) still says that there is none.
+- **What went wrong, and how we fixed it:**
+  - **The first small copy still had 470,000 triangles.** Tripo's file has the same point several times, once for each seam of its picture. So the triangles on the two sides of a seam do not know each other, and nothing can be taken away there. Now the script joins the points first.
+  - **The box stood back to front.** Its open side has to look at the player who comes. It is turned now, and we look at this for every model.
+  - **Its red went black.** With our usual wet paint the box shone like black lacquer. It has a paint of its own now, warmer and drier.
+- **Also from today, short:**
+  - [Our declaration](../../submission/declaration.md) says what was made before the event (nothing) and who and what made the rest.
+  - The README shows the pictures of our itch.io page.
+  - In the third place a golden card says "New: your ears can carry you", until you have glided once. Khaled had not noticed that he can glide.
+  - We read the rules of the jam again. They name 100 MB only for the video.
+- **How it was checked:** the check of the repository and `node tools/check.mjs game` pass, and so do the 44 Edit Mode tests. The virtual player finished the road and was not caught. **Not played by a person** since the swap.
+- **AI tools or outside assets used:**
+  - ChatGPT painted the picture of the telephone box, ordered by Khaled. The prompt is in [the list](../tripo-list.md#prompts-ready-to-paste).
+  - Tripo 3D turned it into the model: Tripo Studio, image to 3D, "HD Model", "H3.5", trial of "8K Texture". Khaled did this himself.
+  - Claude Code with Claude Fable 5.2 wrote the script that makes the small copy, put the model into the game and gave it its paint.
+  - Claude Code with Claude Opus 5.6 wrote the list, the proof page, the declaration and this entry.
+  - Unity 6 and Blender. No new models of other makers.
+- **Still weak, still open:**
+  - Up close the red walls show a faint grid. It comes from baking onto so few triangles.
+  - It is one model of 31 on the list. All the others are still stand-ins of ours, or models of other makers.
+  - The Windows build and the web build are both older than the box. What it costs in the web build is not measured.
+  - The original of 167 MB is too big for Git and is not in the repository. The link is the source.
+  - No native reader has checked the Arabic and the Chinese of the new line in the credits.
+  - Next: the clock tower and the scarecrows. Khaled has made the ChatGPT pictures for 14 more models already.
+- **Screenshot or clip:** all from 25 December, in `site/assets/devlog/`
+  - `11-phone-box-before.jpg` and `11-phone-box-after.jpg`: our stand-in and Tripo's box at the same spot. Taken in the Unity Editor with a free camera, not through the player's camera
+  - `11-picture.jpg`: the picture from ChatGPT that Tripo got. A painting, not the game
+  - `11-tripo-studio.jpg`: Khaled's screenshot of Tripo Studio
+  - `11-in-game.jpg`: from the running game
+- **Post link:** https://v1r3s.github.io/rei-chapter-zero/devlog/11-the-first-model-from-tripo.html

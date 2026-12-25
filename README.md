@@ -106,9 +106,9 @@ What we did, with which tool, and what went wrong. **[All entries](docs/devlog/R
 
 | | Newest entries |
 |---|---|
+| 11 | [The first model from Tripo](docs/devlog/011-the-first-model-from-tripo.md): a crooked red telephone box, from five million triangles to 3,999 |
 | 10 | [Borrowed shade](docs/devlog/010-borrowed-shade.md): new menus, a hunt for a flicker, and a desert that plays itself |
 | 09 | [Khaled's 35 points](docs/devlog/009-khaleds-35-points.md): he recorded a whole run, and the game got quieter the same night |
-| 08 | [What Khaled saw](docs/devlog/008-what-khaled-saw.md): trees like planks, things from other makers, and a download that measures itself |
 
 ## Look inside
 

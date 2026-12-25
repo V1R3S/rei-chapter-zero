@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 The first model from Tripo · Team Rei devlog</title>
+<meta name="description" content="The first model from Tripo 3D stands in the game: a crooked red telephone box. How five million triangles became 3,999, and what went wrong on the way.">
+<!-- TODO-FILL: remove this line at launch so search engines can list the page -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2a33">
+<meta property="og:title" content="11 The first model from Tripo · Team Rei devlog">
+<meta property="og:description" content="The first model from Tripo 3D stands in the game: a crooked red telephone box. How five million triangles became 3,999, and what went wrong on the way.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://v1r3s.github.io/rei-chapter-zero/devlog/11-the-first-model-from-tripo.html">
+<meta property="og:image" content="https://v1r3s.github.io/rei-chapter-zero/assets/share.jpg">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<!-- A devlog entry. To write the next one, copy this file, then link it from the devlog list in ../index.html -->
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../" aria-label="Team Rei, home"><img src="../assets/seal.webp" width="220" height="224" alt=""><span>Team Rei</span></a>
+    <nav aria-label="Main">
+      <a href="../#devlog" data-for="devlog" aria-current="true">Devlog</a>
+      <a href="../#game" data-for="game about">Game</a>
+      <a href="https://khaled-alkhawaldeh.itch.io/dont-look-away">itch.io <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <a href="https://github.com/V1R3S/rei-chapter-zero">GitHub <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <img class="brush" src="../assets/underline.webp" width="300" height="51" alt="">
+    </nav>
+  </div>
+</div>
+
+<main>
+  <article class="entry">
+    <header>
+      <p class="num">11</p>
+      <h1>The first model from Tripo</h1>
+      <p class="date"><time datetime="2026-12-25">25 December 2026</time></p>
+    </header>
+    <div class="body">
+      <p class="lead">This is a jam about models made with Tripo, and until today not one of them was in our game. Now the first one stands on the road: a crooked red telephone box. It came to us with almost five million triangles. In the game it has 3,999.</p>
+      <figure class="pair">
+        <img src="../assets/devlog/11-phone-box-before.jpg" width="1280" height="720" alt="The road at night in the rain, before: a plain red telephone box with straight, smooth sides and a flat roof. In its black doorway hang a receiver on a cord and a simple telephone with a yellow disc. A wagon and a painted board stand behind it">
+        <img src="../assets/devlog/11-phone-box-after.jpg" width="1280" height="720" alt="The same spot, after: a red telephone box with a dented round roof, flaking paint, an arch over the door and a grey stone foot. Inside you see wooden boards, a small coin telephone on a shelf and the receiver on its cord">
+        <figcaption>The telephone box on the road: first our stand-in, built by a Blender script, then the model from Tripo. Same spot, same camera. Both pictures are from the Unity Editor with a free camera, so this is not the view you have while you play.</figcaption>
+      </figure>
+      <h2>One fixed way</h2>
+      <p>Until this morning everything in the game was a stand-in that our own Blender scripts built, or a model of another maker. Khaled wants more than 15 models from Tripo, and the same way for each of them:</p>
+      <ul>
+        <li><b>A prompt.</b> What the thing is, how worn it is, and how it fits into our world.</li>
+        <li><b>A picture.</b> ChatGPT paints it: one single object on a plain grey background.</li>
+        <li><b>A model.</b> Khaled turns the picture into a 3D model in Tripo Studio.</li>
+        <li><b>The game.</b> We change what is needed, and put it into its place.</li>
+        <li><b>The papers.</b> Link, pictures and numbers go into every text that says how the game is made.</li>
+      </ul>
+      <p>Our list has 31 models now, and we go through it in waves, the easy ones first. The telephone box is number 5.</p>
+      <figure class="pair">
+        <img src="../assets/devlog/11-picture.jpg" width="1024" height="1536" alt="A painted picture on a plain light grey background: a narrow, crooked red telephone box with a dented round roof and flaking paint. Odd boards and old papers are nailed over its left side. Inside are a coin telephone, an empty hook and a shelf, below it a heavy grey stone foot">
+        <figcaption>The picture ChatGPT painted and Khaled gave to Tripo. It is a painting, not the game.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/devlog/11-tripo-studio.jpg" width="1790" height="947" alt="Tripo Studio, a dark window. On the left the painted picture and the settings: HD Model, 8K Texture switched on, AI model H3.5. In the middle the finished red telephone box as a 3D model. At the top right the numbers: 4994002 faces, 2579295 vertices">
+        <figcaption>Khaled’s screenshot of Tripo Studio: the picture on the left, the model in the middle, the number of its faces at the top right.</figcaption>
+      </figure>
+      <p>We used “image to 3D” with “HD Model”, the AI model “H3.5” and the trial of “8K Texture”. You can <a href="https://studio.tripo3d.ai/workspace/generate/adf87fa5-d277-4078-ac55-947d715430f5">open the model in Tripo Studio</a> yourself, without signing in.</p>
+      <h2>From five million to 3,999</h2>
+      <p>Tripo gave us 4,994,002 faces in a file of 167 MB. Our game can afford a few thousand triangles for such a thing, and pictures of 1024 points. So there is a new small program. It makes a copy with very few triangles and then takes two pictures from the big model and lays them onto the small one: the color Tripo painted, and all its dents and boards as bumps that catch the light.</p>
+      <p>Our first plan was a different one. We wanted to throw Tripo’s picture away and only keep simple colors, like in our own models. We dropped that. The painted detail is exactly what Tripo gives us.</p>
+      <h2>Three things that went wrong</h2>
+      <ul>
+        <li><b>Far too many triangles stayed.</b> The first small copy still had 470,000. Tripo’s file has the same point several times, once for each seam of its picture. So the triangles on the two sides of a seam do not know that they are neighbours, and nothing can be taken away there. Now the points are joined first.</li>
+        <li><b>The box stood back to front.</b> Its open side has to look at you when you come. We turned it, and we look at this for every model now.</li>
+        <li><b>Its red went black.</b> With our usual wet paint the box was dark and shiny like lacquer. It has a paint of its own now, warmer and drier.</li>
+      </ul>
+      <h2>On the road</h2>
+      <figure>
+        <img src="../assets/devlog/11-in-game.jpg" width="1280" height="720" alt="The road in the running game. The cloth rabbit with its red scarf stands in the pale green light of the giant, beside the red telephone box from Tripo. Boards are nailed over the side of the box, and the receiver hangs in its doorway. A golden beam stands far behind on the left">
+        <figcaption>From the running game: the rabbit beside the box, in the green light of the giant.</figcaption>
+      </figure>
+      <p>The script that builds our world now looks if there is a Tripo model for a thing. If there is one, it takes the place of our stand-in. Only the parts that move or shine by themselves stay ours. Here that is the receiver: it still swings on its curly cord in the doorway, beside the coin telephone that Tripo made.</p>
+      <h2>Where you can see it all</h2>
+      <p>One page has the picture, Tripo Studio, the game, the link and the numbers: <a href="https://github.com/V1R3S/rei-chapter-zero/blob/main/tripo/README.md">what we made with Tripo</a>. The first page of our project on GitHub leads to it, right at the top. The credits of the game name the telephone box in three languages.</p>
+      <p>We also do not trust our memory. A small check now fails when a Tripo model is in the game and its link is missing in our list of assets, when the credits name no Tripo model at all, or when one of our main texts still says that there is none.</p>
+      <h2>How it was checked</h2>
+      <ul>
+        <li>The game starts and plays without errors, and the 44 tests of its rules pass.</li>
+        <li>A virtual player finished the road and was not caught.</li>
+        <li>No person has played the road since the box was changed.</li>
+      </ul>
+      <h2>What is still weak</h2>
+      <ul>
+        <li>Up close you can see a faint grid on the red walls. It comes from laying the pictures onto so few triangles.</li>
+        <li>It is one model of 31 on our list. All the others are still our own stand-ins, or models of other makers.</li>
+        <li>The Windows download and the browser version are both older than the box. We have not measured what it costs in the browser.</li>
+        <li>The original file with its 167 MB is too big for our project on GitHub, so it is not there. The link to Tripo Studio is the source.</li>
+        <li>Nobody who grew up with Arabic or Chinese has checked the new line in the credits.</li>
+      </ul>
+      <h2>Also today</h2>
+      <ul>
+        <li><b>One declaration.</b> <a href="https://github.com/V1R3S/rei-chapter-zero/blob/main/submission/declaration.md">It says</a> what was made before the event (nothing), and who and what made the rest.</li>
+        <li><b>New pictures on GitHub.</b> The first page of our project shows the pictures of our itch.io page now.</li>
+        <li><b>A golden card for the glide.</b> In the third place it says “New: your ears can carry you”, until you have glided once. Khaled had not noticed that he can.</li>
+        <li><b>The rules, read again.</b> They name 100 MB only for the video.</li>
+      </ul>
+      <p>Next are the clock tower and the scarecrows. Khaled has made the ChatGPT pictures for 14 more models already.</p>
+      <h2>Who made what</h2>
+      <p>Khaled had the picture painted by ChatGPT, made the model with it in Tripo Studio, and decides what stays. Claude Code with the model Fable 5.2 wrote the program that makes the small copy, put the box into the game and gave it its paint. Claude Code with the model Opus 5.6 wrote the list of models, the page with the proof, the declaration and this page. The game runs in Unity 6, and the small copy is made in Blender. No new things from other makers came in; the earlier ones are in <a href="../#credits">the credits</a>.</p>
+    </div>
+  </article>
+  <a class="strip" href="10-borrowed-shade.html"><span class="num">10</span><b>Borrowed shade</b><span class="aside">Previous entry</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+</main>
+
+<footer>
+  <img src="../assets/seal.webp" width="220" height="224" alt="" loading="lazy">
+  <p>© 2026 Team Rei. The code is free to reuse; the art is not.</p>
+  <!-- TODO-FILL: add Steam and social pages here once they exist -->
+  <p class="links"><a href="https://khaled-alkhawaldeh.itch.io/dont-look-away">itch.io</a><a href="https://github.com/V1R3S/rei-chapter-zero">GitHub</a></p>
+</footer>
+
+<script src="../page.js"></script>
+</body>
+</html>

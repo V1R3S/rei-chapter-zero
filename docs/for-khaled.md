@@ -76,7 +76,7 @@ The official page and the dates are in `submission/checklist.md` and `docs/plan.
 | Gameplay video under 100 MB, real play only | None yet | Khaled plays and records once the gorge and the high grass are done. Claude makes it small |
 | Trailer, 30 to 90 seconds, with labels | A plan, `media/trailer/plan.md`. Nothing is filmed | Khaled records, Claude cuts it and draws the white-line scenes |
 | Cover | Ready in the new colors, `media/itch/cover.png` | Khaled chooses |
-| Devlog with tools and outside files | Entries 00 to 10, index in `docs/devlog/README.md`. The rules ask for "links to original social posts" | Khaled asks on Discord if a devlog on our own website counts |
+| Devlog with tools and outside files | Entries 00 to 11, index in `docs/devlog/README.md`. The rules ask for "links to original social posts" | Khaled asks on Discord if a devlog on our own website counts |
 
 ### The most important thing: Tripo
 
