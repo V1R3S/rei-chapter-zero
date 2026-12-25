@@ -66,6 +66,18 @@ From 2026-12-24. The source of every point is `docs/decisions.md` (D).
 - **Credits are short:** who and what in a few lines, and where the rest can be read.
 - **When you look behind you, the rabbit looks too.** One creature, not a camera that turns around a doll.
 
+**In the night to 2026-12-25,** after he saw the first changes. In Claude's words, the newest word again. (D)
+
+- **Menus must look like somebody professional made them.** He disliked the wooden boards, and also the cloth patches Claude put in their place. He made one sheet of pieces himself: the menus use that sheet and nothing beside it.
+- **The logo is right as it is.** Do not touch it.
+- **The team and the jam belong in the credits,** nowhere else in the game.
+- **The title stands still.** A view that moves makes everything behind it restless.
+- **Nothing flickers.** He sees it at once, and he has said it more than once.
+- **Do not ask, do it.** He is tired of questions and of saying things twice. What can be undone gets built, and he hears afterwards what it was. An open question gets a recommendation that is already built.
+- **Keep looking for what is missing** without being told, and say what you found and changed. But do not make the game more complicated, and do not change its core.
+- **Tripo has to be named** as soon as something is made with it. He makes the models and the voices himself.
+- **A second world may be bold.** For stage 2 he wants another world, new challenges and an idea that sounds exciting when you tell it. The rabbit stays.
+
 ## The play
 
 - "Please let me try": movement must feel good without any goal. (R)
@@ -89,7 +101,7 @@ From 2026-12-24. The source of every point is `docs/decisions.md` (D).
 
 ## The interface and the page
 
-- Menus that belong to the world of the game. Khaled liked score cards that look like cut cardboard. (R)
+- Menus that belong to the world of the game. Khaled liked score cards that look like cut cardboard. (R) Since 2026-12-25 they are sewn from his own sheet, see above. (D)
 - Khaled guides the player with a picture, like the map of Hedgerow, not with much text. (R)
 - "The words are really enjoyable": the store page may be funny, with bullets that come from the game. (R)
 - "As a complete presentation, this game wins": one mood from the page to the last screen. (R, about CHORDOSIS)

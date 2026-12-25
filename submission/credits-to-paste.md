@@ -18,7 +18,7 @@ Khaled pastes these himself. Each block is for one place that Claude cannot reac
 Textures: Poly Haven (polyhaven.com), CC0.
 Sounds: 56 recordings from freesound.org, all CC0. The full list is in the repository: audio/licenses.csv.
 Fonts: Baloo Bhaijaan 2 and ZCOOL KuaiLe, SIL Open Font License.
-Code, shaders and the scripts that build the models were written with Claude (Anthropic). The logo, four painted pictures on this page (cover, banner, your old friend, the bus) and concept pictures were made with ChatGPT.
+Code, shaders and the scripts that build the models were written with Claude (Anthropic). The logo, the pieces of the menus, four painted pictures on this page (cover, banner, your old friend, the bus) and concept pictures were made with ChatGPT.
 ```
 
 ## Jam submission form (Tripothon): field for third-party assets and AI use
@@ -34,7 +34,7 @@ Third-party 3D models (all CC BY 4.0, changed by Team Rei):
 "Medieval Market Asset Pack" by vmatthew, https://sketchfab.com/3d-models/medieval-market-asset-pack-006ffc4ac5f34a1782f567b07e6605f2, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 "Stylized Medieval House | FREE" by Sem, https://sketchfab.com/3d-models/stylized-medieval-house-free-92cedcbac4f84083b04e10a6df6ef0f3, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 Textures from Poly Haven (CC0), sounds from freesound.org (CC0), fonts under the SIL Open Font License.
-AI use: code, shaders and model-building scripts written with Claude (Anthropic); logo, four painted pictures on the itch.io page and concept pictures made with ChatGPT; Tripo models: none in the game yet.
+AI use: code, shaders and model-building scripts written with Claude (Anthropic); logo, pieces of the menus, four painted pictures on the itch.io page and concept pictures made with ChatGPT; Tripo models: none in the game yet.
 ```
 
 ## Trailer or video description

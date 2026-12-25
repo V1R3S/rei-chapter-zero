@@ -1,6 +1,40 @@
-# Two lists for Khaled
+# For Khaled
 
-Written on 2026-12-24 by Claude, because you asked: which voices would lift the game, and what else would make the entry stronger. All of it is a proposal. Cross out what you do not want.
+## Good morning (2026-12-25)
+
+**Look at this first**
+
+1. **Your game, with a real mouse.** Title, first street, high grass. The new things: the menus from your sheet, hold **Q** or the right mouse button to look behind you, and the view that turns to what has caught you.
+2. **The third film of stage 2**, sent to you in the app. Forget the first two: in the first the camels had no shadows, in the second the rabbit is under the ground from second 33 on (a fault of the soft sand, repaired).
+3. **Stage 2 yourself:** open `Assets/_Rei/Scenes/Stage2.unity`, press Play. It plays alone. **F1**: you play. **R**: again.
+
+**What was done**
+
+- New menus from your sheet. The title stands still. Team and jam stand only in the credits.
+- The flicker: the cause is found and repaired. Paths lay at exactly the height of the street. Tell me if you still see it anywhere.
+- Your four open questions are answered and built. From your list: 13, 17, 22, 23, 24, 25, and a first answer to 16 and 19: far away lies one dark haze, not a bright sheet.
+- A real bug: the first time something followed you, the game would have paused itself. Repaired, but nobody has tried it with a real mouse.
+- **Two strict reviewers (AI) gave scores** for "would a stranger believe somebody paid for this", before the last fixes:
+  menus 7, village 6, road and bus 6, gorge 5, cave 5, high grass 4, stage 2 without shadows 4, **what follows you 3**.
+- "Borrowed Shade", a desert where the hiding places move: camels, sinking sand, a storm, the hand of a clock. In no build, connected to nothing.
+
+**Only you can decide** (I would keep all of it)
+
+| Question | My advice |
+|---|---|
+| Keep the look-back key, and its card? | Yes. If the card annoys you, take only the card away |
+| Keep the view that turns to what caught you? | Yes, it is a quarter of a second. If it makes you dizzy, it goes |
+| The name "Borrowed Shade"? It already stands on the end card | Yes. Other names are in `docs/stage-2.md` |
+| Which ideas of stage 2 are worth it? | The camels and the clock |
+| Dark blue buttons, or another color? | Dark blue. Then the golden one wins |
+
+**Today, together:** 1. The first Tripo model: list and ready prompts in `docs/tripo-list.md`. Without one we have no proof for the jam. 2. The voices, below. 3. Both builds are being made and measured again: the numbers will stand in `docs/handoff.md`.
+
+**Still weak:** what follows you (gaps at ears and arms, no colored light on it). The gorge. The high grass: plain ground, a path like a flat strip. The giant has no texture. The stones in the gate look like smooth blocks. Rain falls inside the gate, the mill and the cave mouth. In the cave: light without a lamp, and moss as pale as mint. No Tripo model is in the game. No person has tried anything from this night.
+
+---
+
+The two lists below are from 2026-12-24 and still hold.
 
 ## 1. Voices
 
@@ -37,16 +71,16 @@ The official page and the dates are in `submission/checklist.md` and `docs/plan.
 | The jam wants | Today | Who |
 |---|---|---|
 | A game that can be played | Built for Windows and the web. Nothing is uploaded | Khaled uploads, the steps are in `submission/itch-steps.md` |
-| A ZIP under 100 MB | Web 63 MB. Windows 110 MB | Khaled asks on Discord if the limit counts for a download. If yes, Claude makes it smaller |
+| A ZIP under 100 MB | Web 63 MB. Windows 110 MB. Both from before the 35 points | Khaled asks on Discord if the limit counts for a download. If yes, Claude makes it smaller |
 | **Proof that Tripo was used** | **Nothing. No Tripo model is in the game** | **Only Khaled, see below** |
-| Gameplay video under 100 MB, real play only | None yet | Khaled plays and records once the 35 points are built. Claude makes it small |
+| Gameplay video under 100 MB, real play only | None yet | Khaled plays and records once the gorge and the high grass are done. Claude makes it small |
 | Trailer, 30 to 90 seconds, with labels | A plan, `media/trailer/plan.md`. Nothing is filmed | Khaled records, Claude cuts it and draws the white-line scenes |
 | Cover | Ready in the new colors, `media/itch/cover.png` | Khaled chooses |
-| Devlog with tools and outside files | Entries 00 to 09, index in `docs/devlog/README.md` | Done until the next entry |
+| Devlog with tools and outside files | Entries 00 to 10, index in `docs/devlog/README.md` | Done until the next entry |
 
 ### The most important thing: Tripo
 
-This is a jam about Tripo, and we have nothing to show for it. Claude cannot do this part: it needs your account. The list with sizes, file names and ready prompts is `docs/tripo-list.md`.
+This is a jam about Tripo, and we have nothing to show for it. Claude cannot do this part: it needs your account. The list with sizes, file names and ready prompts is `docs/tripo-list.md`. If you want an easy one first to learn the way, take the telephone box (number 5).
 
 1. Make **the rabbit** (number 1 on the list). It is in every second of the game, so one model already counts.
 2. Then **the bus** and **the giant**. After these three, everything big that people remember is from Tripo.
@@ -62,9 +96,9 @@ This is a jam about Tripo, and we have nothing to show for it. Claude cannot do 
 5. **Two readers:** one for the Arabic, one for the Chinese. About forty short texts, ten minutes each.
 6. **A making-of in ten seconds:** the same street as boxes, in violet and in the rain. The three pictures already exist (`site/assets/devlog/`), and people love to share this.
 7. **GitHub, two clicks that only you can do:** the painted share card as "Social preview" in the settings, and one line with the link to the website under "About".
-8. **Ask on Discord:** the first round is blind. May "Team Rei" stand on the title?
+8. **Ask on Discord:** the first round is blind. "Team Rei" is off the title since tonight. May it stand in the credits inside the game?
 9. **Open rights:** some ChatGPT pictures (logo, banner, seal) have an open mark in `docs/asset-log.csv`: nobody has written down yet what your plan allows.
 
 ### What we would not do
 
-No new place, no new enemy, no new button. The game is long enough for the jam, and every hour on Tripo, players and the trailer brings more.
+No new place, no new enemy, no new button in the entry itself. (The key to look behind you is no new power, the mouse could always do it. Stage 2 stays outside.) The game is long enough for the jam, and every hour on Tripo, players and the trailer brings more.

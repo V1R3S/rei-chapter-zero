@@ -1,6 +1,6 @@
 # Stage 2: Borrowed Shade
 
-- **Status:** a proposal for one test scene, written by Claude on 2026-12-25. Khaled asked for a second stage in a completely different world, with the same rabbit and other challenges. Nothing here is connected to the game, and nobody has played it. Every number that is not marked as measured is a guess to start from
+- **Status:** a design by Claude from 2026-12-25, and one test scene that was built from it the same night. Khaled asked for a second stage in a completely different world, with the same rabbit and other challenges. The scene is connected to nothing and in no build. A script has played it from start to end, no person has. **What really stands in the scene is in "What is built", near the end.** Everything before that is the design: every number there that is not marked as measured is a guess to start from
 - **Name:** Borrowed Shade
 - **Tagline:** Every shadow hides you. Except the one behind you.
 - **Second line, for the store page:** In the rain you hid in the dark. Here the dark gets up and walks away.
@@ -250,6 +250,39 @@ Old wardrobes with mirrors stand in the sand. In a mirror you see your own back,
 7. Tick, run. Tock, look back. Tick, run.
 8. The door sinks, the lantern, a throw through the hatch. The name of the stage.
 
+## What is built
+
+The scene is `game/Assets/_Rei/Scenes/Stage2.unity`, built by `tools/world/run.sh 'Map.Stage2()' 300` (`tools/world/Stage2.cs`). Open it and press Play. A pilot plays it (`Stage2Pilot.cs`). **F1** hands the rabbit to you and back, **R** starts again. The pilot went from start to end in 1:48 and was caught twice, once by the light and once by the twin.
+
+It is one long way of 250 m, 54 m wide, on flat sand. The rabbit, the light, the twin, the camera, the lives and the menus are the ones of the game. The sun stands 20 degrees high, behind the giant as you see it from the middle of the way. The lamp stands still, 60 m high at x -48, z 440: the giant does not move on between the areas. It stands to the left, so the golden ray of the ship is not in front of its eye, and dunes hide its foot.
+
+| | Built, with the real numbers | Not as in the design |
+|---|---|---|
+| **Everywhere** | The light moves 9.7 m/s (10.8 times 0.9), half width 3.4 m. It has you after 1 s, from the market on after 1.3 s: a first showing may be gentle. As in stage 1 you have 2.5 s at first, until it has passed near you once while you stood in the dark. From z 60 on the twin follows: 3.5 m/s (4.5 times 0.78), 17 m behind you. The first time it comes near, the two seconds and the card for the key play as in stage 1 | The same speeds in every area. In the design each area has its own |
+| **The caravan** (z 4 to 60) | Four rows at z 13, 22, 31 and 40 with 1.6, 2.2, 2.8 and 3.2 m/s. The first row stands until you are 5.5 m away: three camels, 4.9 m from one to the next. In the other rows it is 15 m. The last row rolls 6 s, slows down for 1 s, stands 2.5 s and winds itself up. The camels leave at x 30 and come in again at x -30 | A tent and flags stand at the start, not the stuck bus. No bells, no ticking |
+| **The sinking market** (z 61 to 115) | Five places of shade, about 10 m apart: a stall, two more, the tent, a last stall. The tent stands on firm ground: there you may rest and look back. The other four lie on soft sand, a ragged patch each. You sink after 0.6 s of standing, and 3 s later the sand puts you back where you came in. No life is lost. When you walk you come up four times as fast as you sank. The first patch pulls you down only 0.3 m and never puts you back | No stone slabs, no sinking jar. You walk as fast as everywhere, and a jump does not free you at once |
+| **The storm wall** (z 117 to 184) | Calm 7 s, warning 1.5 s, gust 4 s, dust settles 0.8 s: 13.3 s in all. The first gust comes about 5 s after you enter. In the gust the giant is blind, and nobody can see the twin, so it walks. Six places of shade, 11 m apart. The grains are thin and of many lengths | No rivers of falling sand, no wind in your back, no glide: you cannot open your ears here. The warning is thicker dust, the flags do not lift |
+| **The sundial** (z 186 to 229) | The pin at z 206, a hand that reaches 14.2 m, 15 degrees in 0.5 s, then 2 s of rest: 11 ticks from 195 to 360 degrees, 27.5 s. At twelve it rests 6 s, swings back in 3 s and begins again. The fallen numbers hide you too | It ticks from the start of the scene and does not wait for you. The gate stands open, its door is fully in the ground. The fallen tower lies beside it, and the face of the clock lies flat in the sand |
+| **The last run and the ship** (z 229 to 254) | Bare sand. The light looks at the last stretch. Behind z 254.5 the light and the twin are held, and a sheet closes the stage: "Every shadow hides you. Except the one behind you. To be continued." | The light does not come after you. The lantern burns from the beginning, with the golden beam over it. No key, no ship that sails |
+
+**Left out everywhere:** the eight lives are not shown as windows of the bus. The sounds are the ones of stage 1 without the rain: no tin, no bells, no sand. Only English words on the last sheet.
+
+**Which shadow hides you:** every thing throws the shadow of its own shape, and what looks like cover is cover.
+
+- Walls, stalls, the tent, the arch, the camels and the hand of the clock hide you with an unseen block. Everything else that stands there (palms, jars, cactuses, ribs, numbers) stops the light in exactly the shape you see.
+- Dunes, heaps of sand, the stone floor and the lantern throw no shadow and hide nobody.
+- The camels and the hand first had no shadow you could see, although they hid the rabbit. For a stage about shadows that was the worst fault it could have. It is fixed, and seen in pictures: long shadows of camels, the hand and the fallen nine. No person has judged it yet.
+
+**Three faults that were found at four in the morning and repaired before the morning** (an Opus reader saw them in pictures of the pilot's run; the repair is seen in pictures of the next run, not by a person):
+
+- **The rabbit sank and did not come up again.** After the first soft patch only its dark spot was left until the end of the run: `SoftSand` moved the body down a little more in every picture. Now the body is set to its depth and comes back up when you walk on. The second film shows the fault, the third does not.
+- **The fallen clock tower was missing.** Its line in `tools/world/Stage2.cs` had landed behind a comment. It lies beside the clock again.
+- **The face of the clock lay under the sand.** It was set 0.42 m into the ground, and its top is only about 0.1 m high. Now 5 cm of it stay over the sand.
+
+**What a reviewer said:** an independent picture reviewer gave the scene a 4 for "would a stranger believe that somebody paid for this". That was on pictures without shadows. It has not been judged again.
+
+**Not tried:** what happens when all eight lives are gone (the game then shows the last window of the village, and the village sleeps in this scene), how it runs in a browser, and if the storm is too thick to play in. 36 of the 37 models stand in the scene: `Desert_Drift_a` was never used.
+
 ## What stands in Blender
 
 `tools/blender/models/desert.py` builds 37 models, all named `Desert_...`. The side towards the player is -z.
@@ -263,7 +296,7 @@ Old wardrobes with mirrors stand in the sand. In a mirror you see your own back,
 
 ## Better with Tripo
 
-Khaled makes these with Tripo, in this order, because the player sees them up close. How a model takes the place of its stand-in is written in `docs/tripo-list.md`. Put this behind every prompt: *one single object, whole object in the picture, three-quarter view, plain light grey background, soft even light, no text.*
+Khaled makes these with Tripo, in this order, because the player sees them up close. One list with the models of stage 1, and how a model takes the place of its stand-in: `docs/tripo-list.md`. Put this behind every prompt: *one single object, whole object in the picture, three-quarter view, plain light grey background, soft even light, no text.*
 
 | # | What | File it replaces | Where it stands | Prompt for the picture |
 |---|---|---|---|---|

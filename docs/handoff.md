@@ -1,64 +1,41 @@
 # Handoff
 
-**Updated:** 2026-12-25, night. For a new session in Claude Code or Codex: read `AGENTS.md`, then this page.
+**Updated:** 2026-12-25, late in the night. For a new session in Claude Code or Codex: read `AGENTS.md`, then this page.
 
 ## Goal right now
-Khaled ordered a new look, **Midnight Rain** (the order and the target pictures are private, in `builds/next-level/`). It is built on the branch `midnight-rain`. **Late on 2026-12-24 Khaled played the whole game, recorded it and wrote 35 points. They come before every older list** (short in the last lines of `docs/decisions.md`, complete in the private `builds/next-level/problems/video-2026-12-24/KHALED.md`). His word overrides every critic. Most of them are built, see below. Khaled has not seen the result yet.
+The game in the look **Midnight Rain**, on the branch `midnight-rain`, as Khaled wants it after his 35 points (short in `docs/decisions.md`). His word overrides every critic. He slept while the last four commits were made (`5015c28`, `4e4aff6`, `ec03016`, `698c8f5`) and has not seen the result. His morning brief is the top of `docs/for-khaled.md`.
 
 ## Khaled's 35 points
-**Built and played by the virtual player on 2026-12-25** (commits `a898d57` and `3e93e0d`): 1 to 12, 14, 17, 18, 20, 21, 27 to 31, 33 to 35, and a part of 32.
-- **Lives, not lights saved** (3, 30): eight lanterns, hidden while you play, down for a few seconds when you lose one.
-- **End card** (29, 31): time, up to three stars (under 2:00, under 3:00, arrived), best time, "Play again", "Back to the title", "Chapter Zero. More is coming." The sentence about the seats stands in the lower bar of the bus film.
-- **One card left** (4): hold Space to glide. "Look behind you" is now a moment of two seconds in the high grass (14, `GameFlow.Notice`): the one exception to "never take the camera away while you play", ordered by Khaled.
-- **Slower** (10): the rabbit runs 5.4 m/s and throws itself with 8.0, what follows walks 4.5, the giant's light moves at 0.9 of its first speed. If you change one of them, change the others too.
-- **Gorge** (18, 20, 21): the glide comes with the place (no feather, no millstone), the lift is thin pale lines of rising air, no clouds. You hide behind what stands on the islands.
-- **Quieter picture** (2, 5, 6, 7, 9, 12): wet ground only glints, no streaks, half the golden beam, a ragged rim on the giant's light.
-- **The rest:** no bus signs beside the way (8), a small tail (11), the rabbit turns around with you (35), menus and credits (27, 28, 33, 34), some things without a meaning gone (32).
-
-**Look at these again, although they are built:** in the newest pictures the rabbit inside the grass still shows as a pale shape (17), one board with a bus still hangs over the village gate (8), and the crystals in the hall of pillars stand on a flat violet plate (23).
-
-**Still open:**
-- 13: two kinds of bricks at the village gate.
-- 15 and 16: the high grass (edges of the patches, plain ground, flat path, scarecrows) and the background of the whole game.
-- 19: the gorge needs the most work of all places.
-- 22: what follows you looks like a loose doll.
-- 23 and 24: things in the cave that float, or that you fall through.
-- 25: ears and materials inside the bus.
-- 26: voices. Khaled records them, the list is in `docs/for-khaled.md`.
-- The rest of 32: more things without a meaning.
+- **Built:** all except the ones below. New this night: 13 (gate passage, bus board gone), 17 (in the grass the rabbit keeps its ivory and red scarf), 22 (the twin is lifted less out of the dark), 23 and 24 (crystals on the floor, solid pillars), 25 (ears, guests and seats in the bus).
+- **First answer, not the last:** 16 and 19. The far distance is one dark haze, so the giant's light reads clearly in the gorge.
+- **Still open:** 15 and 16 (the plain ground and the flat path of the high grass, the field of view), **19 (the gorge, the biggest one)**, 26 (voices: Khaled records them), and the rest of 32 (things without a meaning).
 
 ## State
-- **Look:** a rainy teal night from 24 real materials, stone that glints and wood and cloth that are mostly matte, low fog banks, lighter rain, dark water, a distance that is darker than what is near, a thin golden beam over the bus.
-- **Second round after Khaled's complaints:** every round piece of wood wears bark (`tools/blender/kit.py`), rings only inside real puddles under the open sky, no rain under a roof, no specks around the camera, the village street is 7.2 m wide.
-- **Models of eight other makers** are in the game, all CC BY 4.0 (`LICENSE-ASSETS.md`). New: the goods on the moon stall, barrels, crates, sacks, bottles, a hand cart, a wheel, one far house. Credited in the game, the README, `docs/asset-log.csv`, the website and `submission/credits-to-paste.md`.
-- **Rules fixed after an audit:** after a catch the follower always starts behind the hero on the way the hero came (`Trail.CutBack`, with a test), a jump does not survive a teleport, a catch by the follower ends the red chase of the last sprint, and on a slow computer everything slows down together.
-- **Builds:** the Windows download is the main one, the web build stays. **Both are older than the 35 points: make and measure them again.** Numbers of 2026-12-24: Windows 450 to 830 pictures per second (RTX 3080, 1920 x 1080), no error in its log, 109.7 MB zipped. Web 63.1 MB, 64 pictures per second with the processor four times slower: at the limit.
-- **Checks:** `node tools/check.mjs game` and `node tools/windows-check.mjs` fail when more than 2% of a picture is pink. `Map.Sweep(n)` photographs a whole place, `Map.Portraits(...)` one thing from four sides.
-- **Documents** are carried over to Midnight Rain, also the skills. The README is new. The devlog has an index and all entries from 00 to 09 (`docs/devlog/README.md`), each with a page on the website. The website has the new colors everywhere, also in the drawing on the front page and the share picture, and credits. Links to every used asset: `docs/asset-links.md`. Prompts for painted pictures: `docs/picture-prompts.md`. Two lists for Khaled: `docs/for-khaled.md`.
-- **itch.io:** the pictures are recolored in `media/itch/`, with a step list for Khaled in `submission/itch-steps.md`.
+- **Flicker:** two ways lay at the same height. Crossing ways now lie 2 cm apart. `Map.Gaps` and `Map.Flicker` measure it, `Map.NotSolid` lists things you fall through (`docs/tech-spec.md`).
+- **Menus:** new, from Khaled's sheet `art/ui/menu-kit.webp`, cut by `tools/ui-kit.py`. The rules: `docs/art-bible.md`, "Menus". The names of the team and of the jam stand only in the credits.
+- **Looking back:** hold Q, the right mouse button or the left shoulder button. One card teaches it. When the twin catches you, the view turns to it first.
+- **The mouse:** never switch `MouseLook` off to turn the view, use `IsHeld`. A free mouse means "pause".
+- **Stage 2, "Borrowed Shade":** `Scenes/Stage2.unity`, built by `Map.Stage2()`, played by a pilot. In no build, connected to nothing. Every thing throws its own shadow now. `docs/stage-2.md` says what is built and what is not.
+- **Three faults in stage 2 were found at four in the morning and repaired:** the rabbit stayed under the ground after the first soft sand, the fallen tower was missing, the face of the clock lay under the sand. The third film is the right one.
+- **Two picture reviewers (AI), before the last fixes:** menus 7, village 6, road and bus 6, gorge 5, cave 5, high grass 4, stage 2 without shadows 4, the twin 3. Not judged again since.
+- **Credits:** ready for Tripo (`Texts.TripoModels`, empty). Models of eight other makers, all CC BY 4.0 (`LICENSE-ASSETS.md`).
+- **Builds, made and measured on 2026-12-25 at half past four:** Windows runs (655 to 950 pictures per second at 1080p on an RTX 3080, no errors, no pink), 280.1 MB before zipping (it was 254.9 MB; the zip was not measured again, it was 109.7 MB). Web: 72.1 MB (it was 63.1 MB), 210 pictures per second, no errors. With the processor four times slower one run gave 52 pictures per second, under our limit of 60, but Unity was working on the same computer during that run: BUILDS-RERUN.
 
 ## Not done yet
-- **The open points of the list above.** The documents describe the rules after the 35 points now. Not yet: the text in `submission/itch-page.md` still says "eight lights" and "one golden feather", the pictures of the store page still show signs, streaks and clouds, and `AGENTS.md` does not know the exception to the camera rule (only Khaled changes it).
-- Our skills in `.claude/skills/` still give the old speeds and name bus signs, the feather and clouds. The new lines are proposed, somebody has to be allowed to write them.
-- Not measured again since the rabbit and the light became slower: how long you wait in each place (`Map.Fair()`), how often a blind run is caught, the times through the village, the longest gap you can jump.
-- Fresh reviewers judged sweeps of the map before these changes: village 5, high grass 6, gorge 4 of 10. Not all findings are worked in, and nobody has reviewed the cave and the road.
-- The look does not reach the target pictures. Our own trees with flat crowns still look like paper. Houses, bus and giant are our own shapes.
-- No new key image: `art/concept/key-image.png` and `media/screenshots/` still show the violet look.
-- `AGENTS.md` and `CLAUDE.md` still say "Web target", "free 3D web game" and "paper-and-ink look": Khaled changes rules files himself, the lines are proposed.
-- `tools/check.mjs web` still warns about "our own goal 60 MB", which is cancelled.
+- **Open from the reviews:** the twin has gaps at ears and arms and takes no colored light. The stones of the gate passage read as smooth blocks. Rain falls inside the gate, the mill and the mouth of the cave. In the cave halos have no source and the moss is mint. A shirt on the washing line has loose sleeves. The giant has no texture. The floor of the bus tunnel has a roof material.
+- The new builds: `World.shader` has more variants since stage 2, look at the size.
+- New pictures for the store page, the README and the website: most still show the game before the 35 points. No new key image.
+- Not measured since the rabbit and the light became slower: waiting times (`Map.Fair()`), how often a blind run is caught, the longest gap.
+- `main` still stands on the old version. Khaled decides when it moves to `midnight-rain`.
+- Nobody has judged the pictures again since the fixes.
 
 ## Checked
-- By scripts, with the new rules: `node tools/check.mjs game`, the rule tests, and the virtual player through the whole game and on the roof, forest, gorge, air, pillar and wagon ways: finished everywhere, caught nowhere. The two builds were only checked before the new rules.
-- **By a person:** Khaled played the whole game once, late on 2026-12-24, before these changes. Nobody has played the new speeds, the two-second moment or the new end card. No stranger has played it, nobody has said a word about the sound, and an ordinary laptop is not tested.
+- By scripts: `node tools/check.mjs game`, the rule tests, the virtual player through the whole game and five side ways, caught nowhere. The pilot through stage 2 in 1:48, caught twice.
+- By looking at captures, before and after: menus, gate, grass, gorge, bus, the shadows of stage 2.
+- **By a person: nothing of this night.** Not the menus, not the look-back key, not the catch camera, not the repaired mouse with a real mouse, not stage 2. No stranger has played the game, and no ordinary laptop is tested.
 
 ## Open for Khaled
-- **Tripo:** this is a Tripo jam, and no Tripo model is in the game. Only Khaled can make them: the prompts are in `docs/tripo-list.md`, the rabbit first.
-- **The Windows zip has 110 MB.** Does the jam's limit of 100 MB count for a download?
-- **Three questions:** a key to hold for looking back, a camera turn to the twin on a catch, "Team Rei" on the title during the blind round.
-- **Play the new speeds:** is the rabbit right now, or still too fast? Are two minutes the right limit for three stars?
-- Listen to the game: his 35 points say nothing about the sound.
-- Paint the pictures from `docs/picture-prompts.md`, and choose from the voice lines in `docs/for-khaled.md`.
-- Paste the credits from `submission/credits-to-paste.md`, and do the itch.io page from `submission/itch-steps.md`.
+The decisions and what to do together are in `docs/for-khaled.md`: play it, make the first Tripo models (`docs/tripo-list.md`), choose the voices. And ask on Discord if the 100 MB count for a download.
 
 ## Next step
-The open points of Khaled's list first, the gorge and the high grass before the rest. Then both builds made and measured again, new pictures for the store page and the website, and the biggest difference to the target pictures, place by place.
+With Khaled: he plays stage 1 with a real mouse, then the first Tripo model goes into the game. Alone: the twin, then the gorge (19) and the ground of the high grass (15).

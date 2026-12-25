@@ -28,7 +28,13 @@ namespace Rei
         /// <summary>The soft sand the hero stands in right now, if any.</summary>
         public static SoftSand Under { get; private set; }
 
-        void Awake() => body = hero.GetComponentInChildren<HeroLook>(true).transform;
+        float stoodAt; // where the body hangs when nothing pulls it down
+
+        void Awake() { body = hero.GetComponentInChildren<HeroLook>(true).transform; stoodAt = body.localPosition.y; }
+
+        // The body is set to its depth, never moved by a step: a step in every frame added up, and after the first patch the rabbit
+        // was under the ground for the rest of the stage (an Opus reader found it in the pictures of the film).
+        void Sink(float metres) { Vector3 at = body.localPosition; at.y = stoodAt - metres; body.localPosition = at; }
 
         void OnTriggerEnter(Collider other)
         {
@@ -42,17 +48,18 @@ namespace Rei
         {
             if (other.gameObject != hero.gameObject) return;
             inside = false; stood = 0f; if (Under == this) Under = null;
+            Sink(0f);
         }
 
-        void OnDisable() { if (Under == this) Under = null; }
+        void OnDisable() { if (Under == this) Under = null; if (body) Sink(0f); }
 
         void LateUpdate()
         {
             if (!inside) return;
             bool stands = hero.IsGrounded && new Vector2(hero.Velocity.x, hero.Velocity.z).magnitude < 0.8f && flow.Now == GameFlow.State.Playing;
             stood = stands ? stood + Time.deltaTime : Mathf.MoveTowards(stood, 0f, Time.deltaTime * 4f);
-            if (Sunk > 0f) body.position += Vector3.down * (Sunk * Sunk * deep);
-            if (Sunk >= 1f && putsBack) { stood = 0f; flow.Fell(cameIn + Vector3.up * 0.1f); }
+            Sink(Sunk * Sunk * deep);
+            if (Sunk >= 1f && putsBack) { stood = 0f; Sink(0f); flow.Fell(cameIn + Vector3.up * 0.1f); }
         }
     }
 }

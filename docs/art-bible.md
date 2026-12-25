@@ -16,6 +16,12 @@ Every choice needs a "because". The reason helps more than the rule when a new s
 - **Movement:** A cloth toy with weight: clear steps, a body that leans, ears, scarf, key and tail that are always a little late, because that gives a small shape a character
 - **Sound:** Rain, soft cloth steps on wet stone, small sounds and one deep danger sound, never arcade beeps. The rain is never louder than the follower's steps or the warning of the light
 - **Text:** Round and friendly, like the letters on a toy box: Baloo Bhaijaan 2 for Latin and Arabic, ZCOOL KuaiLe for Chinese, both under the Open Font License. The logo keeps its own fat round letters. A finer type (Cormorant Garamond, Noto Naskh Arabic, Noto Serif SC) is an open proposal: it was not built
+- **Menus:** Sewn, from the one sheet of pieces Khaled made (`art/ui/menu-kit.webp`), in the colors of this page. No wooden boards, no cloth patches, nothing hangs crooked, nothing shines.
+  - A screen is one sheet of night-blue cloth with a pale stitched hem. Under its headline runs a short seam with a red cross. The red cross in its corner closes it.
+  - A button is a ticket. **One golden ticket on every screen:** the start, or the button you are on. Every other button is the same ticket in night-blue. The language you have chosen is a small golden one.
+  - Dark letters on gold, ivory letters on night-blue.
+  - A life is a small lantern. The clock, the cards and the label for skipping are small night-blue tickets, so the golden beam stays the only gold while you play.
+  - The logo keeps its own look. The names of the team and of the jam stand in the credits and nowhere else.
 - **Where the eye goes first in a normal frame:** The hero, then the danger, then the gold
 
 ## Colors are words

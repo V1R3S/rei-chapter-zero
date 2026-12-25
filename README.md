@@ -44,7 +44,8 @@ You have one pair of eyes for two dangers. Hiding helps against the light, and w
 | `W` `A` `S` `D` or arrow keys | Run |
 | `Space` | Jump. You throw your whole body, so look first |
 | Hold `Space` in the air | Glide on your ears, from the third place on |
-| Mouse | Look around, also behind you |
+| Mouse | Look around |
+| Hold `Q` or the right mouse button | Look behind you. The rabbit keeps running |
 | `Esc` | Pause |
 
 You have eight lives, and each one is a lit window in the village behind you. Your time gives you up to three stars: three for less than two minutes.
@@ -86,13 +87,13 @@ Team Rei makes this game for the [Tripothon S1.5 Game Jam: Chapter Zero](https:/
 | **Unity 6** (Universal Render Pipeline) | Runs the game |
 | **Claude Code** (Claude Opus 5.6 and Claude Fable 5.2) | Wrote the code, the shaders, the scripts that build our models, the documents and the website. It also reviews the pictures |
 | **Blender** | Builds our own models from those scripts: `tools/blender/` |
-| **ChatGPT** | The logo, the concept pictures and the team banner |
+| **ChatGPT** | The logo, the concept pictures, the team banner and the sheet the menus are cut from |
 | **Tripo** | Nothing yet. The list of models it will make is [here](docs/tripo-list.md) |
 | **People** | 8 model makers, 56 sound recordings and 23 texture sets: see [Credits](#credits) |
 
 Every AI-made or outside file stands in [docs/asset-log.csv](docs/asset-log.csv) with its source and license.
 
-**Where it stands:** all five places can be played from the title to the end, with sound and music. Khaled has played it and ordered 35 changes, and most of them are built. Strangers have not played it. The look does not reach our target pictures yet, and an ordinary laptop is not tested. The current step is in [docs/plan.md](docs/plan.md).
+**Where it stands:** all five places can be played from the title to the end, with sound and music. Khaled has played it and ordered 35 changes, and most of them are built. A second stage in a desert exists as a test scene, not in the game ([its design](docs/stage-2.md)). Strangers have not played it. The look does not reach our target pictures yet, and an ordinary laptop is not tested. The current step is in [docs/plan.md](docs/plan.md).
 
 ## Devlog
 
@@ -100,9 +101,9 @@ What we did, with which tool, and what went wrong. **[All entries](docs/devlog/R
 
 | | Newest entries |
 |---|---|
+| 10 | [Borrowed shade](docs/devlog/010-borrowed-shade.md): new menus, a hunt for a flicker, and a desert that plays itself |
 | 09 | [Khaled's 35 points](docs/devlog/009-khaleds-35-points.md): he recorded a whole run, and the game got quieter the same night |
 | 08 | [What Khaled saw](docs/devlog/008-what-khaled-saw.md): trees like planks, things from other makers, and a download that measures itself |
-| 07 | [Midnight Rain](docs/devlog/007-midnight-rain.md): the whole look, built again |
 
 ## Look inside
 

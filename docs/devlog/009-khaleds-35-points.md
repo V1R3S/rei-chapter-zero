@@ -15,7 +15,7 @@
   - **Menus.** The world behind the title is soft; the camera stands still and the giant’s green light moves. The logo hangs on no strings. The credits are five short lines with the name of every model maker.
 - **What went wrong, and how we fixed it:**
   - **Speeds hang together.** If only the rabbit becomes slower, the light and the thing behind it become unfair. All three were slowed down together, with one new number for the light (`LightSettings.pace`).
-  - **Ground that flickered.** Two layers of ground fought for the same place far away. The camera now cuts nothing nearer than 30 cm, which makes the depth in the distance three times finer, and paths lie a little higher over the ground.
+  - **Ground that flickered.** Two layers of ground fought for the same place far away. The camera now cuts nothing nearer than 30 cm, which makes the depth in the distance three times finer, and paths lie a little higher over the ground. (Added later: this did not fix it. The real cause is in entry 010.)
   - **The clouds were a hiding place.** Taking them away could have made the gorge unfair. It had been measured without them before, so nothing had to replace them.
 - **How it was checked:** `node tools/check.mjs game` and the rule tests pass. A virtual player finished the whole game and went the ways over the roofs, through the forest, the gorge, the air, the pillars and the wagons: it arrived everywhere and was caught nowhere. Fresh AI reviewers had judged pictures of the whole map before these changes, and their findings about bright water and a pale distance were worked in the same evening. For the new version there are 123 pictures from all five places. No fresh reviewer has judged them yet.
 - **AI tools or outside assets used:**

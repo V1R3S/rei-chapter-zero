@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 Borrowed shade · Team Rei devlog</title>
+<meta name="description" content="New menus, a hunt for a flicker that took three wrong guesses, a bug that only a desert could find, and that desert: a second stage that plays itself.">
+<!-- TODO-FILL: remove this line at launch so search engines can list the page -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2a33">
+<meta property="og:title" content="10 Borrowed shade · Team Rei devlog">
+<meta property="og:description" content="New menus, a hunt for a flicker that took three wrong guesses, a bug that only a desert could find, and that desert: a second stage that plays itself.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://v1r3s.github.io/rei-chapter-zero/devlog/10-borrowed-shade.html">
+<meta property="og:image" content="https://v1r3s.github.io/rei-chapter-zero/assets/share.jpg">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<!-- A devlog entry. To write the next one, copy this file, then link it from the devlog list in ../index.html -->
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../" aria-label="Team Rei, home"><img src="../assets/seal.webp" width="220" height="224" alt=""><span>Team Rei</span></a>
+    <nav aria-label="Main">
+      <a href="../#devlog" data-for="devlog" aria-current="true">Devlog</a>
+      <a href="../#game" data-for="game about">Game</a>
+      <a href="https://khaled-alkhawaldeh.itch.io/dont-look-away">itch.io <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <a href="https://github.com/V1R3S/rei-chapter-zero">GitHub <svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+      <img class="brush" src="../assets/underline.webp" width="300" height="51" alt="">
+    </nav>
+  </div>
+</div>
+
+<main>
+  <article class="entry">
+    <header>
+      <p class="num">10</p>
+      <h1>Borrowed shade</h1>
+      <p class="date"><time datetime="2026-12-25">25 December 2026</time></p>
+    </header>
+    <div class="body">
+      <p class="lead">Khaled went to bed with one wish: a second stage, in a completely different world. While he slept the game got new menus, a flicker was hunted for far too long, and a desert found a bug that no test had seen.</p>
+      <h2>One golden ticket</h2>
+      <figure class="pair">
+        <img src="../assets/devlog/10-pause-before.jpg" width="1280" height="720" alt="The pause before: a dark cloth sheet with a dashed edge, and on it wooden boards as buttons. Continue is a light board, the others are dark">
+        <img src="../assets/devlog/10-pause-after.jpg" width="1280" height="720" alt="The pause after: a night-blue sheet with a stitched hem and a red cross in the corner. Continue is a golden ticket, Start again and Back to the title are dark blue tickets, below them three sliders and three languages">
+        <figcaption>The pause on 25 December, shortly after midnight and about an hour and a half later. Both pictures are from the running game.</figcaption>
+      </figure>
+      <p>Khaled did not like the wooden boards. The cloth patches that came next were no better. So he made one picture with ChatGPT that has all the pieces on it: a stitched panel, a ticket, two lanterns, a seam. A small script cuts them out and gives them the colors of our night.</p>
+      <p>What makes it calm is one rule: every screen has one golden ticket, and that is the button you are on. All others are the same ticket in night-blue. The red cross in the corner closes a sheet.</p>
+      <figure>
+        <img src="../assets/devlog/10-title.jpg" width="1280" height="720" alt="The title: the ivory logo over a soft, rainy village, a golden ticket that says Click to start, three small dark blue tickets for settings, credits and quit, and three languages in the lower right corner. The rabbit stands on the wet street below">
+        <figcaption>The title. The camera stands still now, and the names of the team and of the jam moved into the credits.</figcaption>
+      </figure>
+      <h2>Look behind you</h2>
+      <ul>
+        <li><b>A key for it.</b> Hold Q or the right mouse button, and the view swings round. The rabbit keeps running where it ran, so you never run back into what follows you.</li>
+        <li><b>You see what has caught you.</b> When it comes from behind, the view turns to it for a quarter of a second. Then the dark closes.</li>
+      </ul>
+      <h2>The flicker: three wrong guesses</h2>
+      <p>Khaled saw the ground of the village flicker. We blamed the camera, which cannot tell far things apart exactly, and our last entry says that this was solved. It was not. Then we blamed shadows, then glints on wet stone. Every guess sounded clever, and every one was wrong.</p>
+      <p>What helped was a measure. It takes three pictures with the camera turned by a hair, and counts the points that jump. Then it does the same with one thing switched off. When the paths were off, half of the jumping was gone. The paths to the houses lay at exactly the same height as the street they cross, so both fought for every point they share. Now one of them lies two centimetres lower. That was all.</p>
+      <h2>Borrowed Shade</h2>
+      <figure>
+        <img src="../assets/devlog/10-caravan.jpg" width="1280" height="720" alt="The rabbit runs in the long dark shadow of a blue wind-up camel on wheels, on orange sand. More camels with keys on their backs roll behind it, each with its own shadow. On the left lies the green light of the giant, which sits beside a thin golden beam">
+        <figcaption>The caravan. You walk in the shadow of a camel, and the shadow walks too.</figcaption>
+      </figure>
+      <p>Stage 1 is a rainy night, and the dark stands still. Stage 2 is a desert in the last hour before night. The giant sits in front of the low sun, and again only the dark hides you. But this time the dark does not wait for you:</p>
+      <ul>
+        <li><b>The caravan.</b> Wind-up tin camels roll across the sand, row behind row. You walk in the shade of one and change over to the next.</li>
+        <li><b>The sinking market.</b> The stalls throw good shade, on soft sand. Stand still for a few seconds and it swallows you. Only the ground under the tent is firm.</li>
+        <li><b>The storm.</b> In a gust the giant is blind. You are blind too, and what you cannot see, walks.</li>
+        <li><b>The sundial.</b> A clock tower has fallen over, and its one hand still ticks. You walk around the clock in the shade of the hand.</li>
+      </ul>
+      <figure class="pair">
+        <img src="../assets/devlog/10-market.jpg" width="1280" height="720" alt="The rabbit stands behind a market stall with a striped cloth roof, in a long dark shadow on orange sand. The pale green light of the giant falls right beside it">
+        <img src="../assets/devlog/10-storm.jpg" width="1280" height="720" alt="A storm: orange dust and streaks of sand cover the way, the rabbit and a broken pillar are only faint shapes, and the green light of the giant is washed out">
+        <figcaption>The market, where standing still is dangerous, and a gust of the storm. Both pictures are from before the last repairs.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/devlog/10-clock.jpg" width="1280" height="720" alt="The rabbit stands in a strip of dark shade beside the hand of the clock, a long blue wall of tin boards with a brass sun on it. On the left a fallen number nine throws a long shadow over the orange sand. A gate, a ship and the giant stand behind">
+        <figcaption>The hand of the clock is the wall beside the rabbit. The dark strip at its foot is the only safe place here.</figcaption>
+      </figure>
+      <p>There is no new button. The rabbit, the light and the thing behind you are the ones you know. The scene is a test: it stands alone, it is not in the game, and only Khaled decides if it ever will be. A script plays it, with a gamepad that does not exist. It needs 1:48 to the ship at the end and was caught twice.</p>
+      <figure>
+        <img src="../assets/devlog/10-stage-2-end.jpg" width="1280" height="720" alt="The rabbit stands in front of a stranded toy ship with a patched sail and a golden lantern. On the right a night-blue sheet says: Stage 2, Borrowed Shade. Every shadow hides you. Except the one behind you. To be continued">
+        <figcaption>The end of the test scene.</figcaption>
+      </figure>
+      <h2>What the desert found</h2>
+      <p>In a browser the game cannot hear the Esc key. It only notices that the mouse is free again, and takes that for “pause”. The two seconds in which the rabbit turns around and sees what follows it switched off the script that holds the mouse. So the mouse was free, and a real player would have been paused in the best moment of the game. Our virtual player has no mouse, so every test was green. Now the mouse stays caught while the game turns the view.</p>
+      <p>The desert had a fault of its own as well. The camels and the hand of the clock hid the rabbit, but nobody could see their shade: it was never drawn. In a stage about shadows. The script that plays did not mind, because it asks the rules and not the picture. It was found by looking at the pictures and reading the scene. Now every thing throws the shadow of its own shape and stops the light in that shape, so what looks like cover is cover. You can see it in the two pictures above. No person has judged it yet.</p>
+      <h2>What two reviewers said</h2>
+      <p>Two independent AI reviewers (Claude Opus) looked at the pictures of this night and answered one question: would a stranger believe that somebody paid for this? The menus got a 7, the village and the road with the bus a 6, the gorge and the cave a 5, the high grass a 4. The desert got a 4, on pictures without shadows. What follows you got a 3. After that we fixed the three biggest things, and nobody has given new scores since:</p>
+      <ul>
+        <li><b>The distance.</b> Far away lay a bright cyan sheet, brighter than the ground at your feet, and the green light of the giant drowned in it. Now it is one dark haze, and in the gorge you can read the light.</li>
+        <li><b>The rabbit in the grass.</b> It was a flat grey sticker. Now it keeps its ivory and its red scarf under a thin veil of green.</li>
+        <li><b>The shadows of the desert.</b> Every thing throws its own. The giant also stands to the side now, so the golden ray of the ship no longer covers its eye.</li>
+      </ul>
+      <h2>How it was checked</h2>
+      <ul>
+        <li>The game starts and plays without errors, and the tests of its rules pass.</li>
+        <li>A virtual player finished the whole game and five side ways, and was caught nowhere.</li>
+        <li>No person has tried the new menus, the key, the repaired mouse or the desert. The first one will be Khaled, in the morning.</li>
+      </ul>
+      <h2>What is still open</h2>
+      <ul>
+        <li>What follows you is the weakest thing in the game: it has gaps at its ears and arms, and no colored light falls on it. The gorge and the ground of the high grass need more work, and rain still falls inside the gate, the mill and the mouth of the cave.</li>
+        <li>In the desert many ideas are only on paper: a stuck bus, rivers of falling sand, bells on the camels. Three faults were in the pictures at four in the morning and were repaired the same night: after the first soft sand the rabbit stayed under the ground, the fallen tower was missing, and the face of the clock lay under the sand.</li>
+        <li>The Windows download and the browser version are being built and measured again.</li>
+        <li>This is a jam about models made with Tripo, and no Tripo model is in the game yet. That is the job for today.</li>
+      </ul>
+      <h2>Who made what</h2>
+      <p>Khaled said what is wrong, made the sheet of menu pieces with ChatGPT, wished for the desert, and decides what stays. Claude Code with the model Fable 5.2 changed the game: the code, the menus, the measures and the scene in the desert. Claude Code with the model Opus 5.6 designed the desert on paper, wrote the Blender script that builds its 37 models, and wrote this page. AI made the changes and AI checked them. The game runs in Unity 6. No new things from other makers came in; the earlier ones are in <a href="../#credits">the credits</a>.</p>
+    </div>
+  </article>
+  <a class="strip" href="09-khaleds-35-points.html"><span class="num">09</span><b>Khaled’s 35 points</b><span class="aside">Previous entry</span><svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+</main>
+
+<footer>
+  <img src="../assets/seal.webp" width="220" height="224" alt="" loading="lazy">
+  <p>© 2026 Team Rei. The code is free to reuse; the art is not.</p>
+  <!-- TODO-FILL: add Steam and social pages here once they exist -->
+  <p class="links"><a href="https://khaled-alkhawaldeh.itch.io/dont-look-away">itch.io</a><a href="https://github.com/V1R3S/rei-chapter-zero">GitHub</a></p>
+</footer>
+
+<script src="../page.js"></script>
+</body>
+</html>

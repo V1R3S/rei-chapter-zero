@@ -174,7 +174,7 @@ async function checkWeb() {
   const size = dir => readdirSync(dir, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? size(join(dir, e.name)) : statSync(join(dir, e.name)).size), 0);
   const mb = size(out) / 1e6;
   if (mb > 100) problem(`The build is ${mb.toFixed(1)} MB. The jam allows 100 MB`);
-  else if (mb > 60) warnings.push(`The build is ${mb.toFixed(1)} MB. Our own goal is 60 MB`);
+  else if (mb > 95) warnings.push(`The build is ${mb.toFixed(1)} MB. Our own limit is 95 MB zipped (AGENTS.md); this is the size before zipping`);
   if (settings() !== oldSettings) problem("Building changed a file in game/ProjectSettings or game/Packages. Look at git diff");
   if (problems.length === before) ok(`built in ${Math.round(s.buildTimeMs / 1000)} seconds, ${mb.toFixed(1)} MB`);
   console.log("  next  node tools/serve-web-build.mjs, then play it at http://localhost:8123");
