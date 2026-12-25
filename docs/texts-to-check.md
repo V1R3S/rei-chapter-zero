@@ -1,6 +1,6 @@
 # Texts to check
 
-Every text of the game, 73 in all, copied from the code (`game/Assets/_Rei/Scripts/UI/Texts.cs`) on 2026-12-25: English, Arabic and Simplified Chinese.
+Every text of the game, 73 in all, copied from the code (`game/Assets/_Rei/Scripts/UI/Texts.cs`) on 2026-12-25: English, Arabic and Simplified Chinese. The changes of 2026-12-26 (gorge, cave, road) brought no new text and changed none.
 
 Claude wrote the Arabic and the Chinese. **No native reader has checked them yet.** They will change later.
 
@@ -72,16 +72,18 @@ They stand after the line `madeWithTripo`. In the code they are one list, `tripo
 
 The game shows these nowhere today, so they can wait: `move`, `jump`, `look`, `behind`, `mouse`.
 
+**Not shown while the glide is switched off** (since 2026-12-26, until Khaled has played the new gorge): `glide`, `glideNew` and `space`, the key on the same card. They can wait too. If the glide comes back, they come back with it.
+
 | Name in the code | English | Arabic | Chinese (Simplified) | Khaled's note |
 |---|---|---|---|---|
 | `lookBack` | Hold to look behind you | اضغط مطولاً لتنظر خلفك | 按住回头看 |  |
 | `move` | Move | تحرّك | 移动 |  |
 | `jump` | Jump | اقفز | 跳跃 |  |
 | `look` | Look around | انظر حولك | 环顾四周 |  |
-| `glide` | Hold in the air to glide | اضغط مطولًا في الهواء لتحلّق | 在空中按住即可滑翔 |  |
-| `glideNew` | New: your ears can carry you | جديد: أذناك تحملانك | 新能力：耳朵能带你飞 |  |
+| `glide` (not shown now) | Hold in the air to glide | اضغط مطولًا في الهواء لتحلّق | 在空中按住即可滑翔 |  |
+| `glideNew` (not shown now) | New: your ears can carry you | جديد: أذناك تحملانك | 新能力：耳朵能带你飞 |  |
 | `behind` | Look behind you | انظر خلفك | 看看身后 |  |
-| `space` | Space | المسافة | 空格 |  |
+| `space` (not shown now) | Space | المسافة | 空格 |  |
 | `mouse` | Mouse | الفأرة | 鼠标 |  |
 
 ## Pause
@@ -102,6 +104,8 @@ The game shows this one nowhere today, so it can wait: `pause`.
 ## The bus, the ending and the end card
 
 The game shows this one nowhere today, so it can wait: `lightsSaved`.
+
+**`everyoneThere` means more since 2026-12-26.** It is shown when all eight lights still burn. Now what follows you stands in the aisle at the end of that picture, and the sentence still stands under it. So "everyone" should work for both: all the guests, and the one that nobody invited.
 
 | Name in the code | English | Arabic | Chinese (Simplified) | Khaled's note |
 |---|---|---|---|---|

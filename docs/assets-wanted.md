@@ -48,14 +48,15 @@ Needs: wide and open, one big mill, and figures that could be something else.
 
 ## 3. The gorge
 
-Needs: height, wind and long glides from rock to rock.
+Needs: height, wind and narrow ways of broken stone from rock to rock, with something behind you. (Until 2026-12-26 it was long glides. The glide is switched off, not deleted: `Map.GorgeOld` in `tools/world/Gorge.cs`.)
 
 | Group | Models in `gorge.py` | Tripo later |
 |---|---|---|
 | Rocks to land on | Four rock towers, two needles, the stone hand |  |
+| Bridges and walkways | The two halves of the broken bridge (Bridge_Up, Bridge_Down), used again and narrower. The walkways, their broken walls and the posts are plain stone blocks made in Unity (`tools/world/Ledges.cs`): no moss, no fallen stones, no story yet |  |
 | Landmarks | Temple with a broken roof, Cave_Mouth like an open mouth | 1 |
-| Stories | Camp of somebody who waited, with a stretched bed sheet (Lean_To) that hides you, Stone_Finger, torn Rope_Bridge, Flour_Sacks, Wind_Flags |  |
-| Nature | Bent trees, waterfall, and the rising air that lifts you (made in Unity). The clouds are gone since 2026-12-25 |  |
+| Stories | Camp of somebody who waited, with a stretched bed sheet (Lean_To) that hides you, Stone_Finger, Flour_Sacks, Wind_Flags. The torn Rope_Bridge stands only in the old gorge |  |
+| Nature | Bent trees and a waterfall. The rising air that lifts you (made in Unity) belongs to the glide and is switched off with it. The clouds are gone since 2026-12-25 |  |
 
 ## 4. The cave
 
@@ -91,7 +92,7 @@ In the game since 2026-12-24, all under CC BY 4.0 and changed by Team Rei. The l
 
 ## Not models
 
-Sky, clouds, rain, light, mist, the rising air, water, dust, smoke and the ground are made in Unity. The village walls, cobbles and cliffs are computed by `tools/world/Craft.cs` from the blocks, so they always fit.
+Sky, clouds, rain, light, mist, the rising air (switched off with the glide), water, dust, smoke and the ground are made in Unity. The village walls, cobbles and cliffs are computed by `tools/world/Craft.cs` from the blocks, so they always fit.
 
 ## Reference pictures for Tripo
 

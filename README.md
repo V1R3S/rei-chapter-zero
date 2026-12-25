@@ -109,7 +109,7 @@ The way only leads down. Every place hides you in another way.
     <td width="50%"><img src="media/itch/shot-2-grass.jpg" alt="The high grass. The rabbit runs past a lantern under a big tree with a swing. Tall grass and a pond lie ahead, and the grass in front shines in the green light of the giant"><br><sub>2. The high grass</sub></td>
   </tr>
   <tr>
-    <td><img src="media/itch/shot-3-gorge.jpg" alt="The gorge. The rabbit hangs in the air with its ears spread, between a huge stone hand and a small ruined temple with a bell and a lantern. The lamp of the giant searches in the mist, and the golden beam stands behind it"><br><sub>3. The gorge</sub></td>
+    <td><img src="media/itch/shot-3-gorge.jpg" alt="The gorge. The rabbit runs along a narrow walkway of old stone with a piece of broken wall beside it, high over the mist. Ahead lie a small island with a patched lean-to and a ruined temple with a lantern. The lamp of the giant searches with its pale green light"><br><sub>3. The gorge</sub></td>
     <td><img src="media/itch/shot-4-cave.jpg" alt="The cave. The rabbit, seen from behind, runs over a dark wet floor between high walls of blue stone. Two big spotted mushrooms stand on the left, and a blue light glows behind one of them"><br><sub>4. The cave</sub></td>
   </tr>
   <tr>
@@ -118,7 +118,7 @@ The way only leads down. Every place hides you in another way.
   </tr>
 </table>
 
-<sub>These six are from the running game, early on 25 December 2026, before the first Tripo model went in. Only the small logo was added. The look still changes.</sub>
+<sub>These six are from the running game. Five are from early on 25 December 2026, before the first Tripo model went in. The gorge is from 26 December, after its way was built new. Only the small logo was added. The look still changes.</sub>
 
 ## How it is made
 

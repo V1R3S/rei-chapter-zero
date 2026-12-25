@@ -18,6 +18,8 @@ const MIST = "#5f9199"; // the teal side of letters and cards, as in the logo
 const IVORY = "#f1e7d0"; // the face of the letters, rims, keys and speech bubbles
 const TEXT = "#efe6cf";
 const GOLD = "#ffc24a"; // what matters in a sentence
+// ONE LINE BRINGS THE GLIDE BACK ONTO THE CARDS: true, when Map.GorgeOld is true in the game again (tools/world/Gorge.cs). Khaled switched the glide off on 2026-12-26 until he has played the new gorge.
+const GLIDE = false;
 const WARM = "#ffab45"; // windows and lanterns
 const SEARCH = "#7dffb0"; // the giant's light
 
@@ -106,7 +108,8 @@ const pictures = {
 
   // ---- The way down: two and two side by side, the road with the bus wide below
   "4-five-places": [1280, 1690, "jpg", () => {
-    const P = [["shot-village", "The village", "Hide behind it.", 0.5], ["grass", "The high grass", "Hide inside it.<br>Do not wiggle.", 0.3], ["shot-gorge", "The gorge", "Two ears.<br>One long way down.", 0.62], ["cave", "The cave", "No light here.<br>Also nowhere to hide.", 0.55], ["road", "The road", "Run.", 0.5]];
+    // Since 2026-12-26 the gorge is a narrow way with something behind you, and the cave is full of figures that look like it. GLIDE (below) brings the old lines and pictures back.
+    const P = [["shot-village", "The village", "Hide behind it.", 0.5], ["grass", "The high grass", "Hide inside it.<br>Do not wiggle.", 0.3], GLIDE ? ["shot-gorge-glide", "The gorge", "Two ears.<br>One long way down.", 0.62] : ["shot-gorge", "The gorge", "One thin way.<br>It comes along.", 0.5], GLIDE ? ["cave-before", "The cave", "No light here.<br>Also nowhere to hide.", 0.55] : ["cave", "The cave", "No light here.<br>Which one is real?", 0.5], ["road", "The road", "Run.", 0.5]];
     let s = `<div class="abs" style="left:0;top:24px;width:1280px;text-align:center">${fat("Five places, one night", 104)}</div>`;
     P.forEach(([file, name, line, across], i) => {
       const last = i === 4, x = 32 + (i % 2) * 638, y = 176 + (i >> 1) * 514, w = last ? 1216 : 578, h = last ? 420 : 460;
@@ -122,12 +125,14 @@ const pictures = {
   // One tile for every key: the rabbit does it, the big word says it. The words are the ones of the game (Texts.cs)
   "5-how-to-play": [1280, 1200, "jpg", () => {
     const mouse = (arrows) => `<svg width="${arrows ? 250 : 80}" height="96" viewBox="${arrows ? "0 0 250" : "85 0 80"} 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="91" y="5" width="68" height="86" rx="34" fill="${IVORY}"/>${arrows ? "" : `<path d="M125 5q34 0 34 37h-34z" fill="${GOLD}"/>`}<path d="M125 8v34M94 42h62" stroke="${DEEP}" stroke-width="6"/><rect x="91" y="5" width="68" height="86" rx="34" stroke="${DEEP}" stroke-width="7"/>${arrows ? `<path d="M66 48H14M32 28L12 48l20 20M184 48h52M218 28l20 20-20 20" stroke="${GOLD}" stroke-width="12"/>` : ""}</svg>`;
+    // The glide is switched off in the game since 2026-12-26 (Map.GorgeOld in tools/world/Gorge.cs). With GLIDE its tile is back, and the last row is as it was.
     const tiles = [
       ["run", "Run", `${key("W")}${key("A")}${key("S")}${key("D")}`, "or the arrow keys"],
-      ["jump", "Jump", key("Space", 260), "a short press"],
-      ["glide", "Glide", key("Hold Space", 330), "in the air, later on"],
+      ["jump", "Jump", key("Space", 260), GLIDE ? "a short press" : "over every gap"],
+      ...(GLIDE ? [["glide", "Glide", key("Hold Space", 330), "in the air, later on"]] : []),
       ["look", "Look around", mouse(true), "with the mouse"],
     ];
+    const wide = GLIDE ? 452 : 246; // the wide tile: beside the fourth one, or alone in the middle
     const back = (w) => `<rect x="-20" y="-20" width="${w + 40}" height="520" fill="${PANEL}"/><circle cx="188" cy="${w > 400 ? 226 : 130}" r="230" fill="${MIST}" opacity=".22"/><circle cx="188" cy="${w > 400 ? 226 : 130}" r="150" fill="${MIST}" opacity=".25"/>`;
     const row = (html) => `<div style="zoom:.8;height:104px;display:flex;justify-content:center;align-items:center;margin-left:5px">${html}</div>`;
     const bright = 'style="filter:brightness(1.22)"', w = 376, h = 452;
@@ -138,9 +143,9 @@ const pictures = {
         `<div class="abs" style="left:${x}px;top:${y + 238}px;width:${w}px;text-align:center">${fat(word, 56)}</div><div class="abs" style="left:${x}px;top:${y + 306}px;width:${w}px">${row(keys)}</div>` + text(x, y + 395, w, more, "text-align:center;font-size:35px");
     });
     // The key nobody can guess gets the wide tile
-    return s + card(452, 684, 788, h, back(788) + `<image href="back.webp" x="8" y="62" width="360" height="330" preserveAspectRatio="xMidYMid meet" ${bright}/>`, { r: 30, bend: 7 }) +
-      `<div class="abs" style="left:800px;top:738px;width:430px;text-align:center">${fat("Look\nbehind you", 72)}</div>` +
-      `<div class="abs" style="left:800px;top:912px;width:430px"><div style="display:flex;justify-content:center;align-items:center;gap:14px;font-size:44px">Hold ${key("Q")}or ${mouse(false)}</div></div>` + text(800, 1036, 430, "<b>You keep running.</b>", "text-align:center;font-size:40px");
+    return s + card(wide, 684, 788, h, back(788) + `<image href="back.webp" x="8" y="62" width="360" height="330" preserveAspectRatio="xMidYMid meet" ${bright}/>`, { r: 30, bend: 7 }) +
+      `<div class="abs" style="left:${wide + 348}px;top:738px;width:430px;text-align:center">${fat("Look\nbehind you", 72)}</div>` +
+      `<div class="abs" style="left:${wide + 348}px;top:912px;width:430px"><div style="display:flex;justify-content:center;align-items:center;gap:14px;font-size:44px">Hold ${key("Q")}or ${mouse(false)}</div></div>` + text(wide + 348, 1036, 430, "<b>You keep running.</b>", "text-align:center;font-size:40px");
   }],
 
   // ---- Help, in the words of the players

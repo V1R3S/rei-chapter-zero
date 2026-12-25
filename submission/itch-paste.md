@@ -97,7 +97,7 @@ The captures are in `builds/next-level/progress/set-4/` (private, not in Git).
 |---|---|
 | `1-village-walk-10.png` | `shot-1-village`, the first of the five places, blurred behind "You" |
 | `2-high-grass-walk-13.png` | `shot-2-grass` |
-| `3-gorge-walk-08.png` | `shot-3-gorge`, the third place |
+| `3-gorge-walk-08.png` | It was `shot-3-gorge`, the third place, with the glide. Since 2026-12-26 that picture and the gorge on the card of the five places come from a capture of the new gorge, and the cave on that card from a new capture with the three figures. The old two are kept as `media/itch/src/shot-gorge-glide.webp` and `cave-before.webp` |
 | `4-cave-walk-05.png` | `shot-4-cave` |
 | `4-cave-walk-18.png` | `shot-5-friend` |
 | `5-road-walk-15.png` | `shot-6-bus` |

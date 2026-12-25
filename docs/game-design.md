@@ -4,7 +4,7 @@ Name: Don't Look Away. New direction from Khaled on 2026-12-23: one map with fiv
 
 **You are small, it is night, and the last bus leaves from the bottom of the mountain. In front of you a giant searches with its light. Behind you something follows, and it only stops while you look at it. Two dangers, one pair of eyes.**
 
-Khaled decided: the village on top of the mountain, five connected places that all look and hide differently, something that follows you, the jump as a throw, no dash, the bus at the end. Everything else here is Claude’s proposal. Khaled played it once from start to end (2026-12-24) and ordered 35 changes. The rules on this page are the ones after them, with what he answered in the night to 2026-12-25: a key to look behind you, a view that turns to what has caught you, a tease on the end card. No stranger has played it. The cube tests of gate 2 decide.
+Khaled decided: the village on top of the mountain, five connected places that all look and hide differently, something that follows you, the jump as a throw, no dash, the bus at the end. Everything else here is Claude’s proposal. Khaled played it once from start to end (2026-12-24) and ordered 35 changes. The rules on this page are the ones after them, with what he answered in the night to 2026-12-25: a key to look behind you, a view that turns to what has caught you, a tease on the end card. In the night to 2026-12-26 places 3, 4 and 5 changed on his order, because they did not carry the idea far enough (two dangers, one pair of eyes): the gorge has narrow ways and something follows you there, the cave is full of figures that look like it, the road is a run, and it slips into the bus behind you. No person has played that yet. No stranger has played the game. The cube tests of gate 2 decide.
 
 ## Khaled’s rules
 
@@ -16,7 +16,7 @@ Khaled's own words from 2026-12-22. Every gate is judged against them. If a chan
 | Distinctive stylized art direction | A rainy teal night, gold only for the goal and the way, one pale green light. Real worn materials on crooked toy shapes. | Gate 3 |
 | One immediately understandable objective | Get to the bus. A golden beam stands over it, and you see it from every open place. | Gate 2 |
 | Two or three interconnected mechanics | Three: the light in front, the thing behind, and how you move. You can watch only one danger at a time. | Gate 2 |
-| Satisfying movement | Run, throw yourself, glide. Tested alone in a grey room before anything else. | Gate 2 |
+| Satisfying movement | Run and throw yourself. Tested alone in a grey room before anything else. The glide is switched off since 2026-12-26 (Khaled), until he has played the new gorge: see "Numbers". | Gate 2 |
 | Three to five minutes of interesting gameplay | Five places of 35 to 45 seconds for a new player, then the bus. An estimate, not measured. | Gate 5 |
 | A meaningful ending | The bus takes everyone whose light still burns. You see the empty seats. | Gate 5 |
 | Enjoyable even without understanding the story | You can play without reading a word. The rules are light, dark, and what is behind you. | Gate 2 |
@@ -32,7 +32,7 @@ Khaled's own words from 2026-12-22. Every gate is judged against them. If a chan
 
 - **Goal:** get down the mountain and into the bus.
 - **The light in front:** about a second in it and you are caught. In every place the time gets a little shorter: 1 s in the village, 0.6 s on the road. Whoever stands in the open for 4 s draws it closer.
-- **The thing behind:** it walks exactly where you walked. What you can see of it never moves: it has a body only while you look at it. Look away and it is gone, and only its footprints come closer, left and right, with a little dust. From 12 m on the edge of the picture darkens, a little more with every step, so you also notice it without sound. Every time you look back it stands nearer, in another pose. If it touches you, you are caught.
+- **The thing behind:** it walks exactly where you walked. What you can see of it never moves: it has a body only while you look at it. Look away and it is gone, and only its footprints come closer, left and right, with a little dust. (One exception: in the cave the real one stands at its place, for everybody to see, until you have walked past it.) From 12 m on the edge of the picture darkens, a little more with every step, so you also notice it without sound. Every time you look back it stands nearer, in another pose. If it touches you, you are caught.
 - **Hiding helps only against the light.** While you hide, the other one comes closer. So nobody can wait for ever.
 - **Caught:** if it was the thing behind you, the view first swings round to it in 0.26 s, so you see what has you (`GameFlow.Caught`). Then a round eye closes around you, a small sign shows who it was (a red lamp, or the two eyes of the twin), one house in the village goes dark, and within two seconds you are back at your last safe place.
 - **You have eight lives,** shown as eight lanterns in the corner. They are hidden while you play. When you lose one they come down, one lantern flickers and goes out, and after about 4.5 seconds they are gone again (`LightsLeft.cs`). Each life is also a house of the village and a seat in the bus.
@@ -46,7 +46,7 @@ Khaled's own words from 2026-12-22. Every gate is judged against them. If a chan
 - **Which house goes dark:** always the next one in a fixed order, so the lights on the mountain go out one after the other.
 - **Water, or a fall:** one second later you are back at your last safe place. No life is lost.
 - **Last safe place:** the last point on the ground where the light would not see you standing, for half a second, or the last gate. So high grass counts, also when you ran through it. In the cave it is the last hall you entered. A dark wall or house within 10 m that you ran past counts too, even when you did not stop there.
-- **After a catch** the light looks elsewhere for 1.5 s, at a point at least 22 m from where it caught you, and the follower starts again behind you, 15 m, in the cave 10.5 m, always on the way you came (`Trail.CutBack`), never in front of you or beside you. If it catches you in the last sprint, the red chase ends too. Light and follower both wait until you have walked one metre, after a catch and at the start of every place. So you can always look around in peace first, and nobody loses a life while the hero just stands there.
+- **After a catch** the light looks elsewhere for 1.5 s, at a point at least 22 m from where it caught you, and the follower starts again behind you, 15 m, on the road 12 m, in the cave 10.5 m, always on the way you came (`Trail.CutBack`), never in front of you or beside you. If you wake up in the cave before the place where it stands first, it stands there again. If it catches you in the last sprint, the red chase ends too. Light and follower both wait until you have walked one metre, after a catch and at the start of every place. So you can always look around in peace first, and nobody loses a life while the hero just stands there.
 - **On a slow computer everything slows down together.** No picture counts as more than 0.05 s (`GameFlow`), so the light and the follower never gain on a hero who runs.
 - **The clock** starts with the first key press and ends when you are in the bus.
 - **Best result:** the shorter time. How many lives are left does not count any more: the timer is for racing friends (Khaled).
@@ -63,13 +63,17 @@ One map, always downhill. Every place has its own ground, its own things, and it
 |---|---|---|---|---|---|---|
 | 1 | **The village** on top of the mountain. Stone and warm windows. | **Behind** houses and walls | Slow | No | The light, and that dark is safe | The village gate. You hear steps behind you |
 | 2 | **The high grass.** Terraces of grass taller than you, scarecrows, a mill. | **Inside** the grass, but only while you stand still. On the last terrace in the turning shadows of the mill | Normal | Yes, for the first time | The follower. Standing still is safe from one and dangerous with the other | A mill at the cliff |
-| 3 | **The gorge.** Rock towers and a huge stone hand above a sea of mist. | **Behind what stands on the islands:** a rock, a stretched bed sheet, the wall of the temple, a finger, a nail. In the air nothing hides you | Normal | No. It cannot fly | The glide: you get it when you come in, and a golden card says so and shows the key: hold Space. A short time to breathe, and the most beautiful picture | The mouth of the cave |
-| 4 | **The cave.** Glowing mushrooms, deep cracks. | **You cannot hide.** You can only look at it | None. The giant cannot see in here | Yes, and here it is at home | Being alone with it. Every corner breaks your view, and then it walks | The old mine door |
-| 5 | **The road.** Rails, rusty wagons, a dead petrol station, and the giant right above you. | **Beside wagons** that roll. The hiding place moves | Fast | Yes | Both at once. Then 40 m without any cover | You throw yourself into the bus |
+| 3 | **The gorge.** Broken stone bridges and narrow walkways between rock towers, a temple and a huge stone hand, above a sea of mist. | **Behind what stands beside the way:** a rock, a stretched bed sheet, the last post of a bridge, the wall of the temple, a finger, a nail, and on two walkways a piece of their own wall | Normal | Yes. It comes out of the mill behind you | An edge: you run along it while you look behind you. A fall costs a second and no life. The light never reaches the first bridge: a short time to breathe, and the most beautiful picture | The mouth of the cave |
+| 4 | **The cave.** Glowing mushrooms, deep cracks, and nine figures that look exactly like what follows you. | **You cannot hide.** You can only look at it | None. The giant cannot see in here | Yes, and here it is at home. It stands between two of the figures until you have walked past it | Which one is real? The figures never move, and it does not move while you look at it. Every corner breaks your view, and then it walks | The old mine door |
+| 5 | **The road.** Rails, rusty wagons, a dead petrol station, and the giant right above you. | **Beside wagons** that roll. The hiding place moves | Fast, and faster from the middle on | Yes, a little faster and closer than before | Both at once, with no time left. Then 40 m without any cover | At the door you have to look forward, and you climb into the bus |
 
-**The bus.** It stands across the road, so you see its warm windows and the open door in front of you. The engine runs. The light sweeps after you down the road, right behind your heels as long as you run. You throw yourself in, the door closes, and the bus drives between the giant’s feet out of the haunted place.
+**The bus.** It stands across the road, so you see its warm windows and the open door in front of you. It pulls you from the first step: the warm light of its door lies on the wet road, you hear its engine from the mine door on, and it honks once when you step out. The light sweeps after you down the road, right behind your heels as long as you run.
 
-**The ending, a proposal:** you look out of the back window. On the mountain the windows burn that you have not lost. Everyone who lived behind one of them sits in the bus. For every house that went dark a seat stays empty. In the lower dark bar of the film stands one sentence about the seats, where it means something. When the bus drives into the tunnel, something sits down in one of the empty seats. If you still have all eight lives, there is no free seat for it. So the perfect game is the only one in which you really escape. Then the passengers greet you: one lantern after the other jumps up, from the last row to the first, twice.
+**At the door the title pays off** (Khaled, 2026-12-26). To climb in you have to look forward, for about two seconds: a hop onto the step, a moment, the dive. That is when what follows you slips into the bus behind you. You hear its steps come up the road to the door and see a little dust, never itself. From the door on nothing can catch you. The door closes, and the bus drives between the giant’s feet out of the haunted place.
+
+**The ending, a proposal:** you look out of the back window. On the mountain the windows burn that you have not lost. Everyone who lived behind one of them sits in the bus. For every house that went dark a seat stays empty. In the lower dark bar of the film stands one sentence about the seats, where it means something. When the bus drives into the tunnel, what follows you sits down in one of the empty seats. If you still have all eight lives, there is no free seat for it. Then the passengers greet you: one lantern after the other jumps up, from the last row to the first, twice. After that it stands in the aisle behind the rabbit, and the sentence says “Everyone is on the bus”.
+
+**Khaled still has to say:** until 2026-12-26 the perfect game was the only one in which you really escaped, because with all eight lives it stayed behind on the road. That was Claude’s proposal. Now it is in the bus every time. He can have the old end back.
 
 ## The first minute
 
@@ -85,10 +89,11 @@ One map, always downhill. Every place has its own ground, its own things, and it
 ## The follower
 
 - It walks along the trail that the hero leaves. So it needs no path finding and can never get stuck, and it is simple to build.
-- **Seen** means: the hero looks towards it, it is inside the picture, and at least two of four points on its body are free to the camera or to the eyes of the hero. What you have found once you do not lose behind a post. Around a corner it walks. Only looking back stops it. When you run and the camera sees the way behind the hero, you see its footprints there, never itself.
-- **It never falls back further than 15 m,** in the cave 10.5 m. When it is further away it hurries, and nobody sees that. So standing still is just as dangerous after a long run as at the start, and in the cave you have less than two seconds.
-- **It only stands on ground.** Where your way goes through the air, it waits at the edge and is on the other side a moment later. It never stands right in front of the camera. In a new place it comes through the closed door behind you, and only when you are far enough ahead.
-- **In the grass it is a little slower** (4.0 m/s), because there you meet it for the first time, together with the light. In the cave it is a little faster than you (5.6 m/s, you run 5.4), because there it is the only danger: who runs without a mistake gets through, one stumble and you have to look back. On the road it has its normal speed (4.5 m/s).
+- **Seen** means: the hero looks towards it, it is inside the picture, and at least two of four points on its body are free to the camera or to the eyes of the hero. What you have found once you do not lose behind a post. Around a corner it walks. Only looking back stops it. Looking at one of the figures in the cave does not. When you run and the camera sees the way behind the hero, you see its footprints there, never itself.
+- **It never falls back further than 15 m,** on the road 12 m, in the cave 10.5 m. When it is further away it hurries, and nobody sees that. So standing still is just as dangerous after a long run as at the start, and in the cave you have less than two seconds.
+- **It only stands on ground.** Where your way goes through the air, it waits at the edge and is on the other side a moment later. So it crosses every ledge and every gap of the gorge. It never stands right in front of the camera. In a new place it comes through the closed door behind you, and only when you are far enough ahead. The cave is the one exception.
+- **In the cave it does not come in behind you: “which one is real?”** (Khaled, 2026-12-26). Nine figures stand there that look exactly like it. They never move, make no sound and cannot catch you (`Likeness.cs`). The real one stands behind the first crack between two of them. It starts only when you are about ten metres of your way past it and it is not in the picture. Near it you may stand as long as you like. In the cave the real one only stands in three quiet poses, the same as the figures (`TwinStance.cs`): straight, the head on its shoulder, one arm a little raised. One figure leans on a wall, the real one never does. So only the place tells you which one it is.
+- **In the grass it is a little slower** (4.0 m/s), because there you meet it for the first time, together with the light. In the cave it is a little faster than you (5.6 m/s, you run 5.4), because there it is the only danger: who runs without a mistake gets through, one stumble and you have to look back. In the gorge it has its normal speed (4.5 m/s). On the road it is a tenth faster than that (4.95 m/s) and stays closer.
 - **The mine door makes you look back.** At the end of the cave stands an old, heavy door. It wakes up when you are 14.5 m away and creeps up by 24 cm a second. Warm light falls out below it, over the pillars behind you. The follower is faster than the door: you have to turn round and hold it with your eyes, and the light on the pillars tells you when you can go. After about 4 seconds there is room for you. It opens again from the start after a catch.
 - It is slower than you, except in the cave. Whoever runs gets away, whoever hides or hesitates does not.
 - **The first time, the game shows it to you** (`GameFlow.Notice`). In the high grass, when it comes nearer than 13 m, which happens the first time you stop or hide, the rabbit stops. Two dark bars close in like in a film, the view turns to what stands behind you, holds for a second and turns back: about two seconds in all. Nothing can catch you meanwhile, and the light stands still. After that it is dangerous. It happens once in a game. Who has already looked at it from near does not get it.
@@ -96,12 +101,12 @@ One map, always downhill. Every place has its own ground, its own things, and it
 - **Right after it, one card names the key:** "Hold to look behind you", Q. It stays for 8 seconds at most, and goes as soon as you have used the key (`Hints.cs`). It comes only after this scene, so once in a game.
 - Nothing else reminds you, and the old door at the end of the cave cannot be passed without looking back. If new players understand that, only the test with people can say.
 - **In the high grass you hear it rustle,** also when you stand still yourself.
-- **You must hear it.** You cannot see both dangers, so its steps get louder when it is near and stop when it stops. The light has its own tone. Without sound this idea does not work.
+- **You must hear it.** You cannot see both dangers, so its steps get louder when it is near and stop when it stops. In the gorge they are 1.5 times as loud, because the wind is wide and you look forward to jump. The light has its own tone. Without sound this idea does not work.
 - It is the dark twin of the rabbit, sewn wrong: 2.2 m high and too thin, the seam across its face, button eyes that do not match, one ear too long and one torn off, stuffing that shows.
 
 ## Numbers
 
-Tune them in the settings asset while playing, then correct them here. **Changed on 2026-12-25:** Khaled found the rabbit too fast and its jump too long for something so small. It is a tenth slower now, and what follows and the giant's light became a tenth slower with it, so every way stays as fair as it was. A virtual player has played every way with the new numbers and was not caught. No person has played them yet.
+Tune them in the settings asset while playing, then correct them here. **Changed on 2026-12-25:** Khaled found the rabbit too fast and its jump too long for something so small. It is a tenth slower now, and what follows and the giant's light became a tenth slower with it, to keep every way as fair as it was. A virtual player has played every way with the new numbers and was not caught. No person has played them yet. **Changed again on 2026-12-26:** the gorge, the cave and the road. The tool that measures how fair the light is still let the rabbit run 6 m/s until that night: see "Where the light looks".
 
 | What | Value | Why |
 |---|---|---|
@@ -112,17 +117,19 @@ Tune them in the settings asset while playing, then correct them here. **Changed
 | Jump without a direction | Straight up, 1.35 m. A short press gives 78% of it | For ledges. Lower and softer since Midnight Rain: Khaled asked for it |
 | Limits for building | Ledges up to 1.0 m are easy, from 1.3 m on impossible. Gaps up to 4.2 m are easy, more than 5.2 m is hard (computed) | The measured limits belong to the throw of 8.5 m/s: 4.5 m easy, 5.5 m hard, 5.1 m that ends 1.0 m higher works every time, 1.28 m up over 4.6 m does not. With 8.0 m/s every throw is 6% shorter. The virtual player still gets over every gap of the map. Measure again before you build a longer one |
 | Forgiveness | A jump still works 0.10 s after the edge, and a press 0.12 s too early counts | Players never notice it. They only feel good |
-| Glide | Hold Space in the air. Falls 1.6 m/s, flies 8 m/s. You have it from the gorge on (`GameFlow.Enter`) | 5 m forward for every metre down. No object gives it: a feather on a stone said nothing to the player (Khaled) |
-| Rising air (in the code: `WarmAir`) | Four columns with 2.5 m radius in the gorge, lift you at 7 m/s | You need them there. You see thin pale lines that climb, nothing else: "literally just air" (Khaled) |
-| Light | A real cone, 3 to 4.5 m to each side. It falls flat, so the spot is about four times as long. Its rim on the ground is ragged and drifts a little, but what catches you is still the clean cone. Holds 0.3 to 0.8 s, then moves 10.8 to 16.2 m/s with a soft start and stop: the speed of the place times 0.9 (`LightSettings.pace`) | It searches the part where you are |
+| Narrow ways in the gorge | Walkways 1.7 to 1.8 m wide, bridges 2.2 to 2.6 m. They carry you 22 cm further on each side than you see. Eight jumps of 2.4 to 3 m. Each goes along the piece you land on, and that piece is 4 m long or more (`tools/world/Ledges.cs`) | They look narrower than they are. A throw flies 3.4 to 5.8 m, and then the rabbit slides. The first draft had ledges across the jump, and the virtual player flew over them |
+| Glide. **Switched off since 2026-12-26** | The switch is `Map.GorgeOld` in `tools/world/Gorge.cs`: set it to true and run `tools/world/all.sh`, and the old gorge, the key, the golden card and the rising air are back. Khaled decides after he has played the new gorge. With the switch on: hold Space in the air, falls 1.6 m/s, flies 8 m/s, from the gorge on (`GameFlow.Enter`) | 5 m forward for every metre down. No object gives it: a feather on a stone said nothing to the player (Khaled) |
+| Rising air (in the code: `WarmAir`). **Switched off with the glide** | Four columns with 2.5 m radius in the old gorge, lift you at 7 m/s | You need them there. You see thin pale lines that climb, nothing else: "literally just air" (Khaled) |
+| Light | A real cone, 3 to 4.5 m to each side. It falls flat, so the spot is about four times as long. Its rim on the ground is ragged and drifts a little, but what catches you is still the clean cone. Holds 0.2 to 1.6 s, then moves 10.8 to 16.2 m/s, on the second half of the road 19.8 m/s, with a soft start and stop: the speed of the place times 0.9 (`LightSettings.pace`) | It searches the part where you are |
 | Caught by the light | Village 1 s, high grass 0.9 s, gorge 0.8 s, road 0.6 s. In the dark the counter empties twice as fast | The first 40% of that time it is only suspicious: that is your warning. In the first part of the village everything takes 2.5 s, until the light has once passed near you while you stood still in the dark. Only the ground under you counts: where it is dark you are safe, also when your ears look over the wall |
 | Standing in the open | After 4 s the light comes to look at that spot, then it goes on with its round | Nobody waits for ever in the middle of a path |
 | It has lost you | It looks where it saw you last, where you ran, and at two hiding places beside it. 2.5 s, with the follower 1.5 s | You can stay in the dark or double back |
-| Follower | 4.5 m/s, in the grass 4.0 m/s (0.88 of it), in the cave 5.6 m/s (1.24 of it). Starts 15 m behind you, in the cave 10.5 m, never falls back further, catches at 1.2 m. You see it only in steps of 1.9 m, each with a new pose | You can stand still for about 3 s, in the grass 3.5 s, in the cave 1.7 s (computed) |
+| Follower | 4.5 m/s, in the grass 4.0 m/s (0.88 of it), in the cave 5.6 m/s (1.24 of it), on the road 4.95 m/s (1.1 of it). Starts 15 m behind you, on the road 12 m, in the cave 10.5 m, never falls back further, catches at 1.2 m. You see it only in steps of 1.9 m, each with a new pose | You can stand still for about 3 s, in the grass 3.5 s, on the road 2.2 s, in the cave 1.7 s (computed) |
 | Grass | Hides you when you are slower than 0.5 m/s. Islands of 5 to 7 m, 1.4 to 1.8 m high | Taller than you, so you see that it can hide you |
 | Wagons | 3 m long, 2.2 m high, roll at 4 m/s | Slower than you run, so you have to wait beside them |
-| Look behind you | Hold Q, the right mouse button or the left shoulder button of a gamepad. The view swings round in 0.16 s, and back when you let go (`MouseLook.cs`) | Only the view turns. The rabbit keeps running where it ran, so nobody runs back into what follows. It is as good as turning the mouse: what the view sees stands still |
+| Look behind you | Hold Q, the right mouse button or the left shoulder button of a gamepad. The view swings round in 0.16 s, and back when you let go (`MouseLook.cs`) | Only the view turns. The rabbit keeps running where it ran, so nobody runs back into what follows. While you hold the key it does not run over an edge: it goes on along the edge or stops. A throw still works (`HeroMove.AwayFromTheEdge`, since 2026-12-26). It is as good as turning the mouse: what the view sees stands still |
 | Last 40 m | The light comes after you. While you run, its edge stays 1.6 to 2.7 m behind you. When you stop, it comes at 4.6 m/s | It feels like the end, but whoever keeps running makes it |
+| Climbing into the bus | About two seconds: the view turns to the door in 0.3 s, a hop onto the step 0.5 s, a moment there 0.45 s, the dive 0.5 s (`GameFlow.DriveOut`) | You have to look forward, and that is when it slips in behind you. Nothing can catch you any more |
 | Stars | Three under 2:00, two under 3:00, one for arriving | A reason to race. Khaled's own run took under four minutes. If two minutes is right, only players can say |
 | Caught from behind | The view turns to it in 0.26 s, before the dark closes | You see what has caught you. The way back still takes under two seconds in all |
 | Return | Under 2 s | A mistake costs a life, not your patience |
@@ -138,9 +145,9 @@ Metres. x is right, y is up, z is forward, always towards the giant and the bus.
 | Gate: village gate with a dark passage | 104 to 114 | 47.5 to 45.5 | 4 m, at x -14 to -10 |  |  |
 | 2 High grass | 114 to 194 | 45.5 to 33.5, six terraces of 2 m, then a ramp to the mill | Open slope, 30 m wide, its middle at about x -14. The left half of the last terrace has slid into the gorge | (14, 80, 249) | 9 grass islands, a big hay ball, then the shadows of the sails |
 | Gate: the mill | 194 to 206 | 33.5 | 5.4 m |  |  |
-| 3 Gorge | 206 to 314 | 33.5 to 20 | Six landing places: four rock towers and two fingers of the stone hand. Four columns of rising air | (18, 60, 372) | 5, all on the islands: a rock, a bed sheet, the wall of the temple, a finger, a nail. No clouds any more. The gorge had been measured fair without them |
+| 3 Gorge | 206 to 314 | 33.5 to 20 | A broken bridge from the mill, a walkway with a bend, a long broken bridge to the temple, short pieces of walkway to the hand and the broken finger, a last walkway to the mouth. Between them two rock towers, the temple tower and the stone hand, as before | (18, 60, 372) | 8: a rock, a piece of wall, a bed sheet, the last post of the long bridge, the wall of the temple, a finger, a nail, a piece of wall. `Map.DarkOn("gorge")` says that all of them are dark |
 | Gate: the mouth of the cave | 314 to 325 | 20 | 5 m |  |  |
-| 4 Cave | 325 to 404 | 20 to 4 | Three halls, corridors of 5 m (7.5 m where they go sideways, so the camera has room), a corner every 15 to 20 m, a crack of 4 m and a hall without a floor with four broken pillars | None | None |
+| 4 Cave | 325 to 404 | 20 to 4 | Three halls, corridors of 5 m (7.5 m where they go sideways, so the camera has room), a corner every 15 to 20 m, a crack of 4 m and a hall without a floor with four broken pillars. Nine figures: two beside the real one behind the first crack, two at the ends of corridors, two on shelves in the walls of the deep hall, three in the last hall | None | None |
 | Gate: the mine door | 404 to 414 | 4 to 2 | 4 m |  |  |
 | 5 Road | 414 to 504 | 2 to 0 | Road 6 m wide, rails beside it. No cover from z 464 on | (0, 36, 554) | 5 wagons, 2 broken walls, a car |
 | Bus | 504 | 0 | Stands across the road, the open door towards the player |  |  |
@@ -154,14 +161,28 @@ Metres. x is right, y is up, z is forward, always towards the giant and the bus.
 - **You see the village from everywhere except the cave.** It stands on the top, so every light that goes out is visible when you look back. That gives looking back a second reason. From the road it is 450 m away, so there it is drawn 1.9 times as big and a little to the side, or nobody could count the windows.
 - **Keep the view to the bus free.** You see its windows from the first second, exactly through the first street. So near x 0 nothing in the later places may be higher than `64 - 0.12 × (z + 9)`: 49 at z 114, 39 at z 194, 25 at z 314, 14 at z 404. Higher things stand left of x -4. That is why the lamp stands on the right.
 - **Distances between two hiding places:** 8 to 20 m. Only the broken bridge is longer: 24 m.
-- **Two ways through every place:** a safe one on the ground and a fast one higher up. This makes the places rich without a new rule or a new key.
+- **Two ways through every place:** a safe one on the ground and a fast one higher up. This makes the places rich without a new rule or a new key. The new gorge has only one way so far.
 - **No signs show the way.** The golden beam over the bus and the lanterns do (Khaled had the bus signs taken away, and the last one, the lit board over the village gate, is gone too). The timetable at the gate stays: it tells of the one bus and does not point anywhere.
 - **Everything that stands somewhere has a reason,** or it goes. Taken away on 2026-12-25: lantern posts in the cave (one stays in the mine) and on the road, crystals on walls, loose flower pots, two of three far houses, firs on stone cubes beside the high grass, the pale plates on the gorge islands, a washing line that hung twice.
 - **The exact place of every cube** is set while building, one place at a time, and tested by playing it.
 
 ## Where the light looks
 
-Each part has its own list of points. The light holds at a point, moves to the next one, and starts again after the last one. The points were moved by a script until every stretch was fair: at most about two seconds of waiting, and a blind run is caught in 20 to 45 of 100 cases. That was measured before the rabbit and the light became a tenth slower together, and has not been measured again.
+Each part has its own list of points. The light holds at a point, moves to the next one, and starts again after the last one. The points are moved by a script until every stretch is fair: at most about two seconds of waiting, and a run that never looks is caught in part of the cases.
+
+**Measured on 2026-12-26 with the true speed of the rabbit** (`Map.Fair`):
+
+| Stretch | Caught in 100 blind runs | Longest wait |
+|---|---|---|
+| Gorge, the first bridge | 0, the light never reaches it | 0 s |
+| Gorge, the other stretches up to the last hiding place | 30 to 42 | 2.3 s |
+| Gorge, from the last hiding place to the mouth | 0, the cliff keeps the light away | 0 s |
+| Road, start to hiding place 1 | 0 | 0 s |
+| Road, hiding place 1 to 2 | 45 | 1.9 s |
+| Road, hiding place 2 to the last cover | 42 | 2.0 s |
+| Road, over the wagons | 25 | not written down |
+
+**The older numbers were too kind, in every place.** The tool (`tools/world/Time.cs`) still let the rabbit run 6 m/s after it had become slower (5.4 m/s) on 2026-12-25. This page used to say "20 to 45 of 100" for all places. **The village and the high grass were measured with the true speed later that night, and nothing was changed there.** The village, on its safe way: 0 to 44 of 100 blind runs are caught, and you wait 2.9 s at most. The high grass: 0 to 47 of 100, and on one stretch, from hiding place 2 to 3, you may wait up to 3.5 s. That is more than the two seconds we want.
 
 **The light turns to the next part only while you are hidden.** Otherwise it would jump at you in the middle of an open stretch, and nobody could have seen that coming.
 
@@ -169,14 +190,14 @@ Each part has its own list of points. The light holds at a point, moves to the n
 |---|---|---|---|
 | 1 Village | 3.4 m | 10.8 m/s | Searches street by street, seven parts with three to five points each. The start and the first crossing are never lit |
 | 2 High grass | 4.5 m | 12.6 m/s | Seven parts with four points each |
-| 3 Gorge | 4.4 m | 14.4 m/s | Five parts. Jumps from tower to tower and looks into the gaps between them |
-| 5 Road | 3 m | 16.2 m/s | Runs up and down the road. After z 464 it comes after you |
+| 3 Gorge | 4.4 m | 14.4 m/s | Seven parts with four points each. Sweeps the walkways and bridges and looks into the gaps between them. The first bridge is never lit, and neither are the last 22 m before the mouth |
+| 5 Road | 3 m | 16.2 m/s, from hiding place 2 (z 442) on 19.8 m/s | Three parts with four points each. Runs up and down the road, pale green while it searches. All its stops of one round together take 1.7 and 1.9 s in the first two parts and 1.2 s in the last one, before 2026-12-26 it was 2.4 to 2.7 s. After z 464 it comes after you |
 
-In the builder (`tools/world/`) these speeds stand as 12, 14, 16 and 18. The game multiplies them by 0.9.
+In the builder (`tools/world/`) these speeds stand as 12, 14, 16, 18 and 22. The game multiplies them by 0.9.
 
 ## Camera
 
-Behind and a little above the hero. Without the mouse it looks towards the giant. The mouse turns it all the way around, a little behind your hand like a heavy film camera, and W runs where you look. Khaled chose this after playing the test room. When you stand still and look behind you, the rabbit turns around and looks there too, and a jump goes where it looks. The key for looking back (Q, right mouse button, left shoulder button) is something else: it turns only the view, for as long as you hold it, and the rabbit runs on. When a house or a wall is in the way, it rises and looks over it, or it stays behind the house, and the hero shows through it as a pale outline (`Ghost.shader`). Nothing is cut open or dissolves into dots: only what hangs within 0.85 m of the lens is cut away, with one clean edge (`SeeThrough.hlsl`). Only where both do not help, as in the cave, it comes in over the shoulder. Under the roofs of the market hall and the tree house it ducks and looks out from below.
+Behind and a little above the hero. Without the mouse it looks towards the giant. The mouse turns it all the way around, a little behind your hand like a heavy film camera, and W runs where you look. Khaled chose this after playing the test room. When you stand still and look behind you, the rabbit turns around and looks there too, and a jump goes where it looks. The key for looking back (Q, right mouse button, left shoulder button) is something else: it turns only the view, for as long as you hold it, and the rabbit runs on, but not over an edge. At the door of the bus the view turns forward by itself and stays there while the rabbit climbs in. When a house or a wall is in the way, it rises and looks over it, or it stays behind the house, and the hero shows through it as a pale outline (`Ghost.shader`). Nothing is cut open or dissolves into dots: only what hangs within 0.85 m of the lens is cut away, with one clean edge (`SeeThrough.hlsl`). Only where both do not help, as in the cave, it comes in over the shoulder. Under the roofs of the market hall and the tree house it ducks and looks out from below.
 
 | Where | Behind the hero | Above | Looks | Lens |
 |---|---|---|---|---|
@@ -189,21 +210,21 @@ Behind and a little above the hero. Without the mouse it looks towards the giant
 | From the bridge to the gate | 9 m | 3.3 m | 3.4° up, so the lamp stays in the picture | 51° |
 | Gorge | 9.5 m | 3.5 m | 1.5° down | 47° |
 | Cave | 8 m | 2.7 m | 3° up | 58° |
-| Gliding | 10% further | 10% higher | tilts 3° in turns | the same: the lens never changes for a jump, a glide or a landing |
+| Gliding (switched off since 2026-12-26) | 10% further | 10% higher | tilts 3° in turns | the same: the lens never changes for a jump, a glide or a landing |
 | With the mouse | the same | the same | 15° up, 10° down, all the way around, 0.22 s behind the hand | the same |
 
 The narrow lens has a price: in the gorge and on the road you do not always see the lamp. The beam and its spot on the ground stay visible. Watch in the test with players if they understand where the light comes from.
 
 ## Screens
 
-- **While you play:** nothing. The eight lanterns in the top left corner are your lives, and they only come down for a few seconds when you lose one. From the second game on a small clock stands in the top right corner. Two cards exist, and each goes for ever once you have done it. “Hold to look behind you” with the key Q is a small night-blue ticket in the lower left corner, right after the scene in which the rabbit sees what follows it (8 seconds at most). The other one comes with the glide, when you enter the gorge: a **golden** card in the upper middle of the screen. Over it stands “New: your ears can carry you”, on it the key Space and “Hold in the air to glide”. It stays until you have glided for half a second, because it is the only new thing the game gives you on the way (Khaled had not noticed that he could glide).
+- **While you play:** nothing. The eight lanterns in the top left corner are your lives, and they only come down for a few seconds when you lose one. From the second game on a small clock stands in the top right corner. One card is shown, and it goes for ever once you have done it: “Hold to look behind you” with the key Q, a small night-blue ticket in the lower left corner, right after the scene in which the rabbit sees what follows it (8 seconds at most). A second card belongs to the glide and is **switched off with it** since 2026-12-26. With the switch on it comes when you enter the gorge: a **golden** card in the upper middle of the screen. Over it stands “New: your ears can carry you”, on it the key Space and “Hold in the air to glide”. It stays until you have glided for half a second (Khaled had not noticed that he could glide).
 - **Something follows you:** two dark film bars for about two seconds, no text (see “The follower”).
 - **Title:** the living village, soft, seen by a camera that stands still while the giant’s green light searches it, so the letters are the sharpest thing in the picture. The logo (a picture, the same in every language, without strings), “Click to start” as the one golden ticket, and settings (sound, music, mouse speed, language, and how fine the picture is: chooses by itself, fine or fast) and credits as small night-blue ones. The Windows build also has “Quit” here, and in the settings a switch between full screen and window. The languages stand bottom right. **No name of the team and no name of the jam:** both are only in the credits (Khaled).
 - **Credits:** five short lines: who made it and for which jam, which AI did what, every maker of a model by name, textures and sounds, and where everything stands in full. A sixth line names the models made with Tripo 3D that are really in the game (`Texts.TripoModels`), since 2026-12-25. Under them the addresses of the GitHub repository and the website.
 - **Pause:** continue, start again, back to the title, sound, music, mouse speed, language. The camera never shakes and nothing flashes, so there is no switch for it. “Sound” makes everything quieter, “Music” only the music.
 - **How the menus look:** a sheet of night-blue cloth with a stitched hem, tickets as buttons, and a short seam with a red cross under every headline. One ticket on each screen is golden: the start, or the button you are on (and the language you have chosen). The red cross in the corner of a sheet closes it. The rules are in `docs/art-bible.md`.
 - **No life left:** the last window of the village. Its light dies, and somebody else looks out of it. Then you are back in your place with four lives.
-- **In the bus:** the drive out is a film between two dark bars. In the lower one stands one sentence, for about six seconds: “Everyone is on the bus”, “An empty seat never stays empty” or “Most of the windows are dark”.
+- **In the bus:** the drive out is a film between two dark bars. They close in when the door shuts: the climb before it is still the game. First you see the bus drive off, from the empty road, then the mountain out of the back window, then the seats. In the lower bar stands one sentence, from about ten seconds after you have reached the door to the end of the seats: “Everyone is on the bus”, “An empty seat never stays empty” or “Most of the windows are dark”.
 - **End:** the village from above with the windows that still burn, and a small card: up to three stars, your time, the best time, “Play again”, “Back to the title”, and under them “Chapter Zero. More is coming.” and in gold “Next stop: Borrowed Shade.” That is the name of stage 2 (`docs/stage-2.md`).
 
 ## Texts
@@ -226,10 +247,10 @@ The Arabic and Chinese were written by Claude and still need a native reader. Al
 | screen (Windows) | Screen | 屏幕 | الشاشة |
 | screenFull | Full | 全屏 | كاملة |
 | screenWindow | Window | 窗口 | نافذة |
-| glideNew (over the golden card) | New: your ears can carry you | 新能力：耳朵能带你飞 | جديد: أذناك تحملانك |
-| glide (on the golden card) | Hold in the air to glide | 在空中按住即可滑翔 | اضغط مطولًا في الهواء لتحلّق |
+| glideNew (over the golden card, not shown while the glide is switched off) | New: your ears can carry you | 新能力：耳朵能带你飞 | جديد: أذناك تحملانك |
+| glide (on the golden card, not shown while the glide is switched off) | Hold in the air to glide | 在空中按住即可滑翔 | اضغط مطولًا في الهواء لتحلّق |
 | lookBack | Hold to look behind you | 按住回头看 | اضغط مطولاً لتنظر خلفك |
-| space | Space | 空格 | المسافة |
+| space (the key on the golden card, not shown either) | Space | 空格 | المسافة |
 | paused | Paused | 已暂停 | توقف مؤقت |
 | goOn | Continue | 继续 | متابعة |
 | startAgain | Start again | 重新开始 | ابدأ من جديد |
@@ -239,7 +260,7 @@ The Arabic and Chinese were written by Claude and still need a native reader. Al
 | sure | Sure? Press again | 确定吗？再按一次 | متأكد؟ اضغط مرة أخرى |
 | nightWon | The night won | 黑夜赢了 | انتصر الليل |
 | everyWindowDark | Every window is dark | 所有的窗户都黑了 | كل النوافذ مظلمة |
-| everyoneThere (in the bus, 8 lives) | Everyone is on the bus | 大家都上车了 | الجميع في الحافلة |
+| everyoneThere (in the bus, 8 lives. It still stands there when it stands in the aisle) | Everyone is on the bus | 大家都上车了 | الجميع في الحافلة |
 | emptySeat (in the bus, 4 to 7) | An empty seat never stays empty | 空座位不会一直空着 | المقعد الفارغ لا يبقى فارغًا |
 | mostDark (in the bus, 1 to 3) | Most of the windows are dark | 大多数窗户都黑了 | معظم النوافذ مظلمة |
 | playAgain | Play again | 再玩一次 | العب مرة أخرى |
@@ -249,7 +270,7 @@ The Arabic and Chinese were written by Claude and still need a native reader. Al
 | best | Best | 最佳 | الأفضل |
 | newBest | Your best so far | 你的最好成绩 | أفضل نتيجة لك حتى الآن |
 
-This table is a copy of `Scripts/UI/Texts.cs`, which the game uses. The lines of the credits are only there. The texts of the cards that are gone (walk, jump, look, pause, the old "Look behind you") and "Lights saved" still lie in that file, but nothing shows them.
+This table is a copy of `Scripts/UI/Texts.cs`, which the game uses. The lines of the credits are only there. The texts of the cards that are gone (walk, jump, look, pause, the old "Look behind you") and "Lights saved" still lie in that file, but nothing shows them. The same is true for the three texts of the glide card, as long as the glide is switched off.
 
 ## Stage 2
 

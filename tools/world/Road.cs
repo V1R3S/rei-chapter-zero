@@ -18,14 +18,15 @@ public static partial class Map
     static readonly Looks[] RoadLooks =
     {
         // Found by Map.Tune("road", 800, 1.8f, 0.45f, 3.5f, "wagons") on 2026-12-26, with the rabbit at its true 5.4 m/s: the light looks at both sides in turn, so you can see your moment coming.
-        // Measured by Map.Fair: start to 1 never caught. 1 to 2: 44 of 100 blind runs caught, at most 1.7 s of waiting for a run that gets through. 2 to the last cover: 44, at most 1.6 s. Over the wagons 26 of 100.
+        // Measured by Map.Fair after the road was built again from these lines: start to 1 never caught. 1 to 2: 45 of 100 blind runs caught, at most 1.9 s of waiting for a run that gets through. 2 to the last cover: 42, at most 2.0 s. Over the wagons 25 of 100.
+        // The stops of the last round were shortened by hand afterwards (1.2 s in all, the first two rounds have 1.7 and 1.9): from the middle on the light is faster and stays for a shorter time.
         // Before that day the tool said 0, 0 and 46 with up to 2.7 s, but it still let the rabbit run 6 m/s, so those numbers were too kind.
         new Looks("Upper road", -30, 20, 400, 426, 18f, (-18.2f, 454.0f, 0.6f), (-0.8f, 426.7f, 0.6f), (9.8f, 436.1f, 0.3f), (-2.9f, 437.0f, 0.2f)),
         new Looks("Petrol station", -30, 20, 426, 442.4f, 18f, (-10.7f, 441.8f, 1.3f), (-0.6f, 449.3f, 0.2f), (2.3f, 436.8f, 0.2f), (-10.5f, 460.5f, 0.2f)),
         // From about the middle of the road the light is faster and stays for a shorter time (Khaled, 2026-12-26): everything you learned, with no time left.
         // It still searches pale green, and every stretch stays crossable with good timing (Map.Fair).
         // The border lies at hiding place 2: the light only turns to its next round while you stand in the dark (LightPath.At).
-        new Looks("Loading house", -30, 20, 442.4f, 470, 22f, (-9.0f, 443.3f, 0.2f), (15.0f, 462.5f, 1.0f), (-2.2f, 451.1f, 0.2f), (-8.1f, 440.4f, 0.7f)),
+        new Looks("Loading house", -30, 20, 442.4f, 470, 22f, (-9.0f, 443.3f, 0.2f), (15.0f, 462.5f, 0.5f), (-2.2f, 451.1f, 0.2f), (-8.1f, 440.4f, 0.3f)),
     };
 
     static Transform Group(Transform world, string name)

@@ -1,6 +1,6 @@
 # The map in words
 
-A walk from the first house to the bus. Written on 2026-12-23 for Khaled, for ChatGPT, and for whoever builds the places. The colors, the rain and the things of other makers were carried over to Midnight Rain on 2026-12-24: `docs/art-bible.md` decides the look. Left and right are always seen by someone who walks down the mountain. The exact numbers are in `docs/game-design.md`, the models in `docs/assets-wanted.md`, the picture prompts of the old violet look in `prompts/chatgpt-images.md`. Claude’s proposal: Khaled played it once (2026-12-24), and he can change every line. What he ordered after that run is worked in (2026-12-25).
+A walk from the first house to the bus. Written on 2026-12-23 for Khaled, for ChatGPT, and for whoever builds the places. The colors, the rain and the things of other makers were carried over to Midnight Rain on 2026-12-24: `docs/art-bible.md` decides the look. Left and right are always seen by someone who walks down the mountain. The exact numbers are in `docs/game-design.md`, the models in `docs/assets-wanted.md`, the picture prompts of the old violet look in `prompts/chatgpt-images.md`. Claude’s proposal: Khaled played it once (2026-12-24), and he can change every line. What he ordered after that run is worked in (2026-12-25), and so is what he ordered for the gorge, the cave and the road in the night to 2026-12-26. That part no person has played yet.
 
 ## The whole mountain
 
@@ -8,7 +8,7 @@ Imagine one big mountain at night, cut like a cake, so you see everything from t
 
 - **On the top**, right under a white summit, lies a small village with eight warm houses. It is night, and it rains everywhere under the open sky. On its right side stands a forest. Below its edges you see only clouds and the tops of other mountains.
 - **Below it** the slope is cut into six wide steps, like stairs for a giant. High grass grows on them. At the edge of the last step stands a mill.
-- **Behind the mill the mountain breaks off.** A deep gorge full of mist. Tall rock towers stick out of it like broken columns.
+- **Behind the mill the mountain breaks off.** A deep gorge full of mist. Tall rock towers stick out of it like broken columns, with broken bridges and narrow walkways of old stone between them.
 - **On the other side of the gorge** is a hole in the rock, like an open mouth. A cave leads down through the inside of the mountain.
 - **At the foot** the cave opens to an old road. At its end stands a bus with warm windows, across the road, with its door open to you.
 - **Behind the bus** sits the giant, as big as a hill. The only way out goes between its feet.
@@ -59,38 +59,44 @@ You always go down and always forward, about 500 m. You never go back. When you 
 **The fast way:** throw yourself from wall to wall, over the grass, without touching the ground between.
 **Colors and ground:** blue-green grass with silver tips, dark soil, pale stone walls.
 **Sound:** the grass. It rustles when you run, and also when you do not.
-**The end:** the mill. Inside, wooden wheels turn as high as a house. The back door leads into nothing. Here your ears can open: hold Space, and you glide.
+**The end:** the mill. Inside, wooden wheels turn as high as a house. The back door leads out onto the edge of the gorge, to a stone bridge that has lost its middle.
 
 ## 3. The gorge
 
-**The first look.** You stand in the open door of the mill, and below you is a sea of mist, lit by the moon. Rock towers rise from it, one behind the other, each a little lower, with earth and grass on top. The air between them is empty and clear. It is quiet. Nothing follows you here, because it cannot fly.
+New since 2026-12-26: narrow ledges, and something follows you (Khaled). Before, you glided from tower to tower and were alone. The old gorge is switched off, not deleted (`Map.GorgeOld` in `tools/world/Gorge.cs`).
+
+**The first look.** You stand in the open door of the mill, and below you is a sea of mist, lit by the moon. Rock towers rise from it, one behind the other, each a little lower, with earth and grass on top. Old stone bridges and walkways lead from one to the next, and all of them are broken. For the length of the first bridge the light does not come here: a short breath. Then you hear steps in the mill behind you.
 
 **The way**
-- You jump, open your ears and glide to the first tower. A torn rope bridge hangs from it.
-- On the towers grow bent trees, and long cloth flags show you the wind.
-- In four places the air rises: thin pale lines that climb, nothing else. It lifts you up again.
-- On the third tower stands a small temple with a broken roof.
-- **The fourth and fifth tower are not towers.** They are the fingers of a huge stone hand that sticks out of the mist. You land on its palm. So there was another giant once.
-- On the left a waterfall drops into the mist. You never hear it hit the ground.
+- **The first bridge** is broad and has lost its middle. One jump, and you are on the first tower.
+- **A ruined walkway,** as wide as a door, leads with one bend to the second tower. On the giant’s side a piece of its wall still stands. Somebody camped on the tower: a bed sheet is stretched there.
+- **The long bridge** goes across the gorge to the temple. A piece is missing near the tower. At its far end one post of its gate still stands, the other one has fallen.
+- **The third tower** carries the small temple with the broken roof.
+- **What comes then is not a tower.** Short pieces of walkway lead to a huge stone hand that sticks out of the mist. You run over its palm, past the forefinger, and jump to the tip of a finger that broke off. So there was another giant once.
+- **The last walkway** leads to the mouth of the cave. A piece of its wall still stands too.
+- On the towers grow bent trees, and long cloth flags show you the wind. On the left a waterfall drops into the mist. You never hear it hit the ground.
+- Every jump is short and goes along the piece you land on. Whoever falls is back after about one second.
 
-**How you hide:** on the islands, behind a rock, a bed sheet that somebody has stretched, the wall of the temple, a finger, a nail. In the air nothing hides you: you look where the light goes, and then you fly.
-**The fast way:** from the first tower straight to the temple, through one column of rising air, and then past the hand. Whoever flies there is in the open for longer.
-**Colors and ground:** deep teal and blue, rock held by brass staples, islands of earth with grass.
-**Sound:** wide wind, flags, your ears in the air. This is the place for the most beautiful music.
+**What follows you** comes out of the mill and takes the same way, over every ledge and every gap.
+**How you hide:** behind a rock, a bed sheet that somebody has stretched, the last post of the long bridge, the wall of the temple, a finger, a nail, and on two walkways behind a piece of their own wall. While you wait there for the light, you hold with your eyes what stands on the bridge behind you.
+**The fast way:** there is none yet. The new gorge has one way.
+**Colors and ground:** deep teal and blue, rock held by brass staples, islands of earth with grass, walkways of old grey stone.
+**Sound:** wide wind, flags, small stones that go over the edge beside your foot. The steps behind you are louder here than in other places.
 **The end:** the opposite wall of rock has a mouth with stone teeth. You land on its tongue and go in.
 
 ## 4. The cave
 
-**The first look.** Dark, narrow and close. No green light any more, and for one second that feels good. Then you hear the steps again, now with an echo. Big mushrooms glow blue-green and are your only light.
+**The first look.** Dark, narrow and close. No green light any more, and for one second that feels good. No steps either. Big mushrooms glow blue-green and are your only light. Then you see it, on the other side of the first crack: it stands there and waits. And beside it stand two more.
 
 **The way**
-- **The mushroom hall.** Mushrooms as big as umbrellas, a few dark puddles, drops from the ceiling. The first crack in the ground, easy to cross.
-- A crooked corridor. Behind every corner you lose sight of it, and then it walks.
-- **The deep hall.** The floor is gone. Broken pillars stand in the black, and you throw yourself from one to the next. You must look forward to jump. And you know what is behind you. Far below lies a still lake. It glows, and the walls and pillars sink into that glow, so you see how deep it is.
+- **The mushroom hall.** Mushrooms as big as umbrellas, a few dark puddles, drops from the ceiling. The first crack in the ground, easy to cross. **Behind it stand three figures side by side, and all three look like what follows you.** The real one stands in the middle. It does not move while you walk past it, and also not while you stand near it. When you are about ten metres further and do not look, you hear its first steps.
+- A crooked corridor. Behind every corner you lose sight of it, and then it walks. At the ends of the corridors stand two more figures. They never move. But while you stare at them, the real one comes closer.
+- **The deep hall.** The floor is gone. Broken pillars stand in the black, and you throw yourself from one to the next. You must look forward to jump. And you know what is behind you. Two figures stand on shelves in the walls, where nobody can go, and watch you jump. Far below lies a still lake. It glows, and the walls and pillars sink into that glow, so you see how deep it is.
 - An old mine corridor with wooden supports, lamps that no longer burn, and the first rails. Between its two doors one lantern still burns: the first warm light after the cave.
-- **The hall of pillars.** Stone pillars stand close together like a forest, with pale crystals growing out of them. They are not all the same: rabbits on one side, eyes on the other, on some somebody scratched the rabbits out, and one is broken. Every pillar hides it for a moment. Each time you see it again, it is closer.
+- **The hall of pillars.** Stone pillars stand close together like a forest, with pale crystals growing out of them. They are not all the same: rabbits on one side, eyes on the other, on some somebody scratched the rabbits out, and one is broken. Every pillar hides it for a moment. Each time you see it again, it is closer. The last three figures stand here: one beside the old door, two at the far wall. When you turn round at the door, you have to find the right one.
 
-**How you hide:** you cannot. You can only look at it.
+**How you hide:** you cannot. You can only look at it. Looking at one of the nine figures does not help. They make no sound and cannot catch you.
+**When it catches you,** it starts again a little behind you on your way. If you wake up before the three figures, it stands between them again.
 **The fast way:** through the deep hall on the smaller pillars at the side, without one look back.
 **Colors and ground:** nearly black teal, dark rough stone with a few puddles, cyan mushrooms, violet crystals (only here, and they grow out of the ground or a pillar, never on a bare wall), and gold through the cracks near the exit. It does not rain in here, it drips.
 **Sound:** drops, echo, your breath, its steps. No music.
@@ -98,7 +104,7 @@ You always go down and always forward, about 500 m. You never go back. When you 
 
 ## 5. The road
 
-**The first look.** The door opens, and the sky is enormous. The giant sits right above you. Its feet stand left and right of the road, each as big as five houses, and you have to lift your head to see the lamp. At the end of the road stands the bus, with its door open.
+**The first look.** The door opens, and the sky is enormous. The giant sits right above you. Its feet stand left and right of the road, each as big as five houses, and you have to lift your head to see the lamp. At the end of the road stands the bus, with its door open. It honks once when you step out. Its engine you have heard since the mine door, and the light of its door lies warm on the wet road.
 
 **The way**
 - An old loading station with a crane. Rusty wagons roll slowly along the rails on their own, one after the other, and push through an old rubber curtain into its dark.
@@ -106,15 +112,18 @@ You always go down and always forward, about 500 m. You never go back. When you 
 - A small, dead petrol station with a roof on thin pillars. A telephone box. Its receiver hangs down and swings.
 - A big faded sign with a happy family and the name of the village.
 - Two broken walls, a car without wheels, and cracks in the road where grass grows.
+- **From the second hiding place on the giant’s light is faster.** It still searches in pale green. What follows you is a little faster than in the gorge and stays closer behind you.
 - **Then almost nothing.** Forty metres of empty road. One street lamp has fallen across it and lies on broken blocks: jump over it or run around it. Beside it a cold fire and a chalk game: somebody waited here for the bus. The red edge of the light runs right behind you.
 - Luggage stands in two heaps left and right of the bus, so the only way is the open door.
 
 **How you hide:** beside the rolling wagons, on the dark side, as fast as they roll. Later behind the walls and the car.
 **The fast way:** over the wagons, from roof to roof.
 **Colors and ground:** wet slabs and cracked asphalt, rust, cold mist, and at the end the golden beam and the warmest light of the whole game.
-**Sound:** rails, wires, a motor that runs and waits for you.
-**The end:** the light comes after you, and the steps too. You run, you throw yourself, and you land on your belly between the seats. The door closes.
+**Sound:** rails, wires, a motor that runs and waits for you, louder with every step. From the middle of the road the music pulls tighter.
+**The end:** the light comes after you, and the steps too. At the door you have to look forward to climb in: a hop onto the step, a moment, and you dive in and land on your belly. It takes about two seconds. Behind you the steps come up the road, all the way to the door. You do not see what makes them. Then the door closes, and you hear only the rain on the roof and the engine.
 
 ## The drive out
 
-The bus turns and drives between the giant’s feet into a tunnel. You look out of the back window. There is the whole mountain, and you see every place you came through, one above the other. On the top burn the windows you have not lost. Beside you sits everyone who lived behind one of them. The other seats are empty. In the dark bar under the picture stands one sentence: “An empty seat never stays empty.” Then it gets dark in the tunnel.
+The bus turns and drives between the giant’s feet into a tunnel. You look out of the back window. There is the whole mountain, and you see every place you came through, one above the other. On the top burn the windows you have not lost. The road behind you is empty: nothing stands there and looks after you. Beside you sits everyone who lived behind one of them. The other seats are empty. In the dark bar under the picture stands one sentence: “An empty seat never stays empty.” Then it gets dark in the tunnel, and when the light is back, what followed you sits in one of the empty seats.
+
+**With all eight lights** no seat is free. Everyone greets you with a lantern. Then it gets dark for a moment, and it stands in the aisle behind the rabbit. Under the picture stands: “Everyone is on the bus.”
