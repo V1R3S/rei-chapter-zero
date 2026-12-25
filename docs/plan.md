@@ -6,7 +6,7 @@
 
 ## Gates
 
-- [x] **0. Setup:** Unity project opens, and an empty web build runs in a browser (2026-12-22, Unity 6000.6.9f1, 9.6 MB zipped). The newest sizes of the web and the Windows build are in `docs/handoff.md`. The rules of the jam name 100 MB only for the video (`submission/checklist.md`)
+- [x] **0. Setup:** Unity project opens, and an empty web build runs in a browser (2026-12-22, Unity 6000.6.9f1, 9.6 MB zipped). The newest sizes of the web and the Windows build are in `docs/handoff.md`. The jam allows 100 MB for a web ZIP (`submission/checklist.md`)
 - [ ] **1. [Pitch](steps/1-pitch.md):** written in `pitch.md`, and a stranger understands it. The six answers are chosen by Claude for now, waiting for Khaled
 - [ ] **2. [Grey-box](steps/2-grey-box.md):** fun with plain cubes
   - [ ] Cube test 1: moving. Built and measured, waiting for Khaled to play it

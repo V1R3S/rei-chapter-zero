@@ -96,7 +96,7 @@ Before you start, say what will prove that the task worked. Then use the cheapes
 - Put our files in `game/Assets/_Rei/`. Leave third-party packages in their own folders.
 - Every color comes from the art bible through one shared palette. No default materials, sky, light or UI.
 - Small scripts with one job each. Rules that can be tested without a scene get an Edit Mode test.
-- Limits: the zipped web build under 95 MB. That is our own limit: the jam names a size limit only for the video (100 MB). Textures 1024, hero assets 2048. 60 pictures per second with the processor slowed down four times.
+- Limits: the zipped web build under 95 MB (the jam allows 100 for a web ZIP). Textures 1024, hero assets 2048. 60 pictures per second with the processor slowed down four times.
 
 ## Assets and Git
 

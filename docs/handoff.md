@@ -80,7 +80,7 @@ The game in the look **Midnight Rain**, on the branch `midnight-rain`, as Khaled
 - **By a person: nothing of this night.** Not the menus, not the look-back key, not the catch camera, not the repaired mouse with a real mouse. No stranger has played the game, and no ordinary laptop is tested.
 
 ## Open for Khaled
-The decisions and what to do together are in `docs/for-khaled.md`: play it, choose the voices. To ask on the jam's Discord: does a devlog on our own website count as a "social post"? The old question about the 100 MB is answered as far as it can be: the rules name them only for the video. The form opens on 1 January. What `docs/for-khaled.md` says about stage 2 and its film is from before the remake.
+The decisions and what to do together are in `docs/for-khaled.md`: play it, choose the voices. The devlog question is answered by the event page (2026-12-26): text and screenshots count. So is the one about the 100 MB: they are the limit for a web ZIP, and no size is named for a Windows ZIP behind a link. The same page says that players play the web version on the event site, so the web build needs the same care as the Windows one (`submission/checklist.md`). The form opens on 1 January. What `docs/for-khaled.md` says about stage 2 and its film is from before the remake.
 
 ## Next step
 1. **The ten Tripo models that wait.** Khaled wants to try Tripo Studio's own tools on them (Segment, Fill Parts, Rig) and will send new files. Then they are fitted: parts that move, or parts of ours.

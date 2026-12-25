@@ -9,22 +9,29 @@
 | **Submissions close** | **January 31, 2027, 7:59 PM** (23:59 UTC+8). Until then we may change the entry, afterwards nothing is accepted |
 | Awards are announced | March 15, 2027 |
 
-What stands under "Required" follows the rules on the itch.io page of the jam, as Khaled copied them on 2026-12-25.
+What stands under "Required" follows the rules on the itch.io page of the jam, as Khaled copied them on 2026-12-25, and the event page itself, as Khaled showed it on 2026-12-26. Where the two differ, the event page counts: it is where we hand in.
+
+**What the event page adds (2026-12-26):**
+
+- **The web version is the one people play.** Approved games stand in the "Global Arcade", where players play "directly on the official event website without downloads or external redirects". Players' Choice is decided there. A Windows ZIP is "Option 2", for a game that is "not suitable for web deployment". Claude recommends handing in the web version and giving it the same care as the Windows one. Khaled decides when the form opens.
+- **Handing in early helps.** First Play Fest "opens with submissions" on January 1 and runs to February 17. An early entry collects player votes for longer, and it may be changed until January 31.
+- **Peer review, February 4 to 17:** team representatives review other games, 3 to 15 minutes each with written feedback. Expect to be given about eight.
+- **Not for us:** the HolyMolly co-jam (registration closed on 2026-12-25, and it wants the game built with their tool). Optional: $10 for a post with 100 likes or more, $200 at most, through Khaled's own accounts.
 
 ## Required
 
-- [ ] **Devlog:** "links to original social posts" that show the main steps, and every framework, outside asset and AI tool. The text about the AI tools is ready to paste: `submission/declaration.md`
-  - [ ] **Open question for the jam's Discord (Khaled):** our devlog is on our website and in the repository. Does that count as a "social post"?
+- [ ] **Devlog:** "Text, screenshots or video (social links accepted) documenting the development journey and third-party usage", so the main steps and every framework, outside asset and AI tool. The text about the AI tools is ready to paste: `submission/declaration.md`
+  - [x] The old question for Discord is answered by the event page: text and screenshots count, so our devlog on the website, in the repository and on itch.io is enough. Social posts are extra
 - [ ] **The game, one of these two.** Khaled chooses which one goes into the form: the rules recommend the web, our main version since 2026-12-24 is Windows
   - [ ] **Web ZIP** (recommended). `index.html` at the top of the ZIP, under 95 MB (our own limit, `AGENTS.md`). The web build had 71.9 MB on 2026-12-25, measured before zipping. It is older than the card for the glide: build and measure again
   - [ ] **Windows ZIP** behind a drive link. On 2026-12-25 it had 120.6 MB as Windows counts (126,508,020 bytes)
   - [ ] **System requirements and launch instructions for the Windows ZIP.** The rules ask for both. The text is written since 2026-12-25 and ready to paste: `submission/itch-paste.md`, "How to start it, and what it needs". Its numbers are an estimate, because the game was only measured on one strong computer (RTX 3080). Still open: test an ordinary laptop, then correct the numbers
-  - [ ] The rules name no size limit for the game, only for the video. Look at the form when it opens
-- [ ] **Gameplay video,** real gameplay only, 100 MB at most
+  - [ ] The event page asks for a web ZIP "under 100 MB". It names no size for a Windows ZIP behind a link. Look at the form when it opens
+- [ ] **Gameplay video,** real gameplay only, "captured directly from your submitted game". The itch.io page of the jam names 100 MB at most, the event page names no size: stay under 100 MB
 - [ ] **Game information:** title, cover image, one main track (`docs/pitch.md` says Action & Adventure), description, core gameplay, target players
-  - [ ] A description of 150 characters at most is recommended. The first sentence in `submission/itch-page.md` has 152, the short description 45
+  - [ ] The event page recommends a concept description "within 150 words" (not characters, as this list said before). The first sentence in `submission/itch-page.md` has 152 characters, the short description 45, so there is room for more
 - [ ] **"Beyond Chapter Zero" trailer,** 30 to 90 seconds, with gameplay and concept footage labeled. The desert of stage 2 is only there to be watched in it: nobody will play that scene
-- [ ] **Tripo Usage Proof:** which features we used, what we made, "screenshots or other evidence", and the links of the models in Tripo Studio. On 2026-12-25 there are 39 models: 23 in the game, 6 only in the desert scene for the trailer, 10 not fitted yet. The page to show is `tripo/README.md`: pictures, link and numbers of every model. The website has one too: https://v1r3s.github.io/rei-chapter-zero/tripo.html. The links open without signing in: Khaled tried it signed out, in a private window, on 2026-12-25. The table with all links is in `submission/declaration.md`. The list, the prompts and every place to write a new model into: `docs/tripo-list.md`
+- [ ] **Tripo Usage Proof:** the event page says "Select the 3D assets used in your game directly from Tripo Studio", so the models are picked inside the form. Hand in with the Tripo account that made them, and delete no model from it. Our own proof is extra on top: which features we used, what we made, "screenshots or other evidence", and the links of the models in Tripo Studio. On 2026-12-25 there are 39 models: 23 in the game, 6 only in the desert scene for the trailer, 10 not fitted yet. The page to show is `tripo/README.md`: pictures, link and numbers of every model. The website has one too: https://v1r3s.github.io/rei-chapter-zero/tripo.html. The links open without signing in: Khaled tried it signed out, in a private window, on 2026-12-25. The table with all links is in `submission/declaration.md`. The list, the prompts and every place to write a new model into: `docs/tripo-list.md`
 
 ## Optional
 

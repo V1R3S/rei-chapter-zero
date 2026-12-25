@@ -20,7 +20,7 @@
   - [Our declaration](../../submission/declaration.md) says what was made before the event (nothing) and who and what made the rest.
   - The README shows the pictures of our itch.io page.
   - In the third place a golden card says "New: your ears can carry you", until you have glided once. Khaled had not noticed that he can glide.
-  - We read the rules of the jam again. They name 100 MB only for the video.
+  - We read the rules of the jam again. They name 100 MB only for the video. (Wrong, as the event page showed on 2026-12-26: 100 MB is the limit for a web ZIP.)
 - **How it was checked:** the check of the repository and `node tools/check.mjs game` pass, and so do the 44 Edit Mode tests. The virtual player finished the road and was not caught. **Not played by a person** since the swap.
 - **AI tools or outside assets used:**
   - ChatGPT painted the picture of the telephone box, ordered by Khaled. The prompt is in [the list](../tripo-list.md#prompts-ready-to-paste).

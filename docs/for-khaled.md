@@ -71,12 +71,12 @@ The official page and the dates are in `submission/checklist.md` and `docs/plan.
 | The jam wants | Today | Who |
 |---|---|---|
 | A game that can be played | Built for Windows and the web. Nothing is uploaded | Khaled uploads, the steps are in `submission/itch-steps.md` |
-| A web ZIP (recommended), or a Windows ZIP behind a drive link with system requirements and launch instructions | Web 71.9 MB before zipping. Windows ZIP 120.6 MB. The rules name 100 MB only for the video. The two texts are written, with estimated numbers (`submission/itch-paste.md`) | Khaled chooses which one goes into the form. Claude corrects the numbers after a test on an ordinary laptop |
+| A web ZIP (recommended), or a Windows ZIP behind a drive link with system requirements and launch instructions | Web 71.9 MB before zipping. Windows ZIP 120.6 MB. The event page asks for a web ZIP under 100 MB and names no size for a Windows ZIP behind a link. The two texts are written, with estimated numbers (`submission/itch-paste.md`) | Khaled chooses which one goes into the form. Claude corrects the numbers after a test on an ordinary laptop |
 | **Proof that Tripo was used** | **39 models are made: 23 in the game, 6 only in the desert scene, 10 not fitted yet. The page to show is `tripo/README.md`, and "Made with Tripo" stands at the top of the README and on the website. The links open without signing in: you tried it on 2026-12-25** | **The 10 that are left: you try Segment, Fill Parts and Rig on them first, then Claude fits them. See below** |
 | Gameplay video under 100 MB, real play only | None yet | Khaled plays and records once the gorge and the high grass are done. Claude makes it small |
 | Trailer, 30 to 90 seconds, with labels | A plan, `media/trailer/plan.md`. Nothing is filmed | Khaled records, Claude cuts it and draws the white-line scenes |
 | Cover | Done for itch.io: the moving cover, `media/itch/cover.gif`. The still one is `media/itch/cover.png` | Look at the jam form in January: does it take a moving picture? |
-| Devlog with tools and outside files | Entries 00 to 12, index in `docs/devlog/README.md`. The rules ask for "links to original social posts" | Khaled asks on Discord if a devlog on our own website counts |
+| Devlog with tools and outside files | Entries 00 to 12, index in `docs/devlog/README.md`. The event page asks for "Text, screenshots or video (social links accepted)" | Nothing: our devlog counts as it is |
 
 ### The most important thing: Tripo
 
@@ -97,7 +97,7 @@ This is a jam about Tripo, and Claude cannot make the models: it needs your acco
 5. **The Arabic and the Chinese.** You want to change them later. All 73 texts of the game stand in `docs/texts-to-check.md`, with an empty column for your notes. A native reader for the Chinese would still help.
 6. **A making-of in ten seconds:** the same street as boxes, in violet and in the rain. The three pictures already exist (`site/assets/devlog/`), and people love to share this.
 7. **GitHub, two clicks that only you can do:** a share picture as "Social preview" in the settings (`media/itch/share.jpg` has the right size), and one line with the link to the website under "About".
-8. **Ask on Discord:** does a devlog on our own website count as a "social post"? And the first round is blind. "Team Rei" is off the title since tonight. May it stand in the credits inside the game?
+8. **Ask on Discord:** the first round is blind. (The devlog question is answered by the event page since 2026-12-26: text and screenshots count.) "Team Rei" is off the title since tonight. May it stand in the credits inside the game?
 9. **Rights, settled on 2026-12-25:** the terms of OpenAI and of Anthropic give you what ChatGPT and Claude made, and name no limit on commercial use. Both pages stand in `docs/asset-log.csv`. Only the line for Tripo is still open.
 
 ### What we would not do

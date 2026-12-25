@@ -296,7 +296,7 @@ Only inside `#if DEBUG`. Never F5, F11, F12 or Ctrl, because the browser uses th
 
 | Build | Size | Speed | Notes |
 |---|---|---|---|
-| Windows (main) | 255 MB unpacked, **109.7 MB zipped** (level0 75 MB, Managed 35 MB) | 450 to 830 pictures per second at 1920 x 1080, measured by the exe itself in all five places | No error in its log. The rules of the jam name 100 MB only for the video (`submission/checklist.md`) |
+| Windows (main) | 255 MB unpacked, **109.7 MB zipped** (level0 75 MB, Managed 35 MB) | 450 to 830 pictures per second at 1920 x 1080, measured by the exe itself in all five places | No error in its log. The jam's 100 MB are for a web ZIP. No size is named for a Windows ZIP behind a link (`submission/checklist.md`) |
 | Web | 63.1 MB | 280 pictures per second, 64 with the processor four times slower (14.8 ms of work for each picture) | At the limit of 60, not safely over it. Only a few seconds of play are measured |
 
 The old goal "web build under 60 MB" is cancelled: the limits are the ones in `AGENTS.md` (95 MB zipped). An ordinary laptop is still not tested, and no stranger has played either build. The older numbers follow.

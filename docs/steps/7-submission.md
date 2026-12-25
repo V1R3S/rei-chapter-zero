@@ -10,7 +10,7 @@ The first round judges only the build. So this comes last, but it must be ready.
 
 **What the jam wants**
 
-- The game: a web ZIP (recommended), or a Windows ZIP behind a drive link with system requirements and launch instructions. The rules name 100 MB only for the video. Every point with its newest numbers: `submission/checklist.md`.
+- The game: a web ZIP (recommended), or a Windows ZIP behind a drive link with system requirements and launch instructions. The event page asks for a web ZIP under 100 MB and names no size for a Windows ZIP behind a link. Players play the web version on the event site, so it is the one to hand in if Khaled agrees. Every point with its newest numbers: `submission/checklist.md`.
 - A gameplay video under 100 MB. Real play only.
 - Name, cover, track (Action & Adventure), description, main actions, who it is for.
 - Devlog with the tools and outside files you used.
