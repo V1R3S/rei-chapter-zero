@@ -46,7 +46,7 @@ Material:
     - _DstBlend: 0
     - _Dull: 0.25
     - _Fog: 1
-    - _GlowPower: 0.275
+    - _GlowPower: 1.0625
     - _GlowTaken: 1
     - _Gone: 0
     - _Land: 0
@@ -58,6 +58,7 @@ Material:
     - _PatternSize: 5
     - _PatternStrength: 0.1
     - _Rest: 0
+    - _Ripple: 0
     - _Scale: 1
     - _SeeThrough: 1
     - _Slabs: 0

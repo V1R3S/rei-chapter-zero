@@ -13,7 +13,8 @@ public static partial class Map
     {
         string path = Root + "Art/Materials/Stage2_Shaft.mat"; var mat = AssetDatabase.LoadAssetAtPath<Material>(path); var shader = Shader.Find("Rei/Shaft") ?? throw new Exception("Shader Rei/Shaft is missing");
         if (!mat) { mat = new Material(shader) { name = "Stage2_Shaft" }; AssetDatabase.CreateAsset(mat, path); }
-        mat.shader = shader; mat.SetColor("_BaseColor", new Color(0.62f, 0.25f, 0.11f, 1f)); mat.SetFloat("_Dust", 0.6f); EditorUtility.SetDirty(mat);
+        mat.shader = shader; mat.SetColor("_BaseColor", new Color(0.5f, 0.23f, 0.1f, 1f)); mat.SetFloat("_Dust", 0.6f); EditorUtility.SetDirty(mat);
+        if (above > 0f) wide *= 1.3f;   // in the hall: broad, as in Khaled's painting, and it lands in a pool of light
         from -= (to - from).normalized * above;   // it comes from above the beams of the ceiling: under them it began in the middle of the air
         var along = to - from; var a = Vector3.Cross(along, Vector3.forward).normalized; if (a.sqrMagnitude < 0.01f) a = Vector3.right; var b = Vector3.Cross(along, a).normalized;
         var points = new List<Vector3>(); var uv = new List<Vector2>(); var tris = new List<int>();
@@ -25,7 +26,7 @@ public static partial class Map
         var mesh = new Mesh { name = "Shaft of light" }; mesh.SetVertices(points); mesh.SetUVs(0, uv); mesh.SetTriangles(tris, 0); mesh.RecalculateBounds();
         var shelf = AssetDatabase.LoadAssetAtPath<MeshShelf>(Root + "Art/Craft/Stage2_Land.asset"); AssetDatabase.AddObjectToAsset(mesh, shelf); shelf.shapes = shelf.shapes.Concat(new[] { mesh }).ToArray(); EditorUtility.SetDirty(shelf);
         var go = Show(mesh, "Shaft of light", art, Vector3.zero, Quaternion.identity, NoCollider, mat); go.GetComponent<MeshRenderer>().receiveShadows = false;
-        var lands = T("Where the light lands", art, to + Vector3.up * 0.5f).gameObject.AddComponent<Glow>(); lands.color = new Color(1f, 0.46f, 0.22f) * power; lands.reach = 5.5f + power * 2f;
+        var lands = T("Where the light lands", art, to + Vector3.up * 0.5f).gameObject.AddComponent<Glow>(); lands.color = new Color(1f, 0.5f, 0.24f) * (power * 0.8f + 0.25f); lands.reach = 6f + power * 1.5f;
     }
 
     static Place S2Works(Transform world, S2Parts s2)
@@ -35,7 +36,7 @@ public static partial class Map
         S2PutIf("Desert_Skull", "Cave_Mouth", 0f, 305f); S2Passage("Mouth of the skull", 305f, 316f, 2.5f, 4.4f, 10f);
 
         // ---- the hall: a floor of pale slabs, walls, pillars, a ceiling with cracks. The land under it is the pit (Stage2Land.cs).
-        MakeMat("Works_Floor", "#77708c", L.Slab, 1f, 1f, true, null, 0f, 0f, false); { var m = Mat("Works_Floor"); m.SetFloat("_Wet", 0f); m.SetFloat("_Moss", 0f); EditorUtility.SetDirty(m); }
+        MakeMat("Works_Floor", "#5e2e2c", L.Cloth,   /* a worn red carpet, as in the painting: lilac slabs were cold and plain */ 1f, 1f, true, null, 0f, 0f, false); { var m = Mat("Works_Floor"); m.SetFloat("_Wet", 0f); m.SetFloat("_Moss", 0f); EditorUtility.SetDirty(m); }
         // from where the stairs of the skull end to where the stairs to the clock begin: the floor of the hall is nearly level (a metre in 62)
         Ramp("Floor of the works", blocks, -half - 0.6f, half + 0.6f, 325.5f, S2Floor(325.5f) + 0.04f, 387.2f, S2Floor(387.2f) + 0.04f, 0.4f, "Works_Floor", Ground);
         S2Slabs("Stairs into the works", art, 316.5f, 326f, 4.8f, 0.04f, null, 31);
@@ -101,6 +102,8 @@ public static partial class Map
                 var key = sits.Find("Key"); if (key) SetVector(Loose(key).gameObject.AddComponent<Turn>(), "speed", new Vector3(0f, 0f, 9f + who % 4 * 3f));
             }
         }
+        // somebody stands in the dark between the walls of clocks and looks at you. Walk there: nobody.
+        foreach (var (x, z, high) in new[] { (-9.6f, 348f, 1.5f), (9.4f, 361f, 0.9f), (-9.5f, 378f, 1.2f) }) S2Eyes(s2, new Vector3(x, S2Floor(z) + high, z));
         var warm = T("The empty seat is warm", art, new Vector3(2.4f, S2Floor(365.5f) + 0.8f, 365.5f)).gameObject.AddComponent<Glow>(); warm.color = Hex("#ff8a4a") * 0.45f; warm.reach = 2.4f;
         S2PutIf("Desert_Key_Lost", null, -0.9f, 374f, 40f);
         foreach (var (x, z) in new[] { (-7f, 363f), (7f, 363f), (-6f, 378f), (6f, 378f), (-3f, 384f), (3.4f, 383f) }) Pillar(x, z);
@@ -135,15 +138,21 @@ public static partial class Map
         { var thing = S2Put(kind, x, z, yaw); if (kind.StartsWith("Desert_Hour")) { Casts(thing); S2Hides("Fallen number", x, z, new Vector3(1.6f, 2.8f, 0.5f), yaw); } }
         var hand = T("Hand of the clock", blocks, pin); hand.gameObject.layer = Cover; var turns = hand.gameObject.AddComponent<Rigidbody>(); turns.isKinematic = true; turns.useGravity = false; turns.interpolation = RigidbodyInterpolation.Interpolate;
         var blade = hand.gameObject.AddComponent<BoxCollider>(); blade.center = new Vector3(0f, 2f, 6.2f); blade.size = new Vector3(0.7f, 4f, 16f); s2.hand = hand.gameObject.AddComponent<ClockHand>(); Casts(Loose(Put("Desert_Clock_Hand", hand, Vector3.zero, 0f)));
+        S2Lantern(new Vector3(1.2f, S2Floor(444f) + 4.15f, 443.1f), 1.3f, 7f, 0.5f);
         var gate = S2Put("Desert_Sundial_Gate", 0f, 444f); foreach (var door in gate.GetComponentsInChildren<Transform>().Where(t => t.name == "Gate_Door")) door.localPosition += Vector3.down * 7f;   // it stands open: all of it in the ground
         foreach (float x in new[] { -3.4f, 3.4f }) S2Hides("Side of the gate", x, 444f, new Vector3(2.8f, 7f, 2.6f));
 
         // ---- the last run, and the ship with the golden lantern
-        S2Put("Desert_Ship", 0f, 477f); S2Hides("Ship", 0f, 477.5f, new Vector3(14.5f, 6f, 6f)); Put("Desert_Ship_Lantern", art, new Vector3(1.3f, S2Floor(477f) + 7.4f, 474.6f), 0f);
-        S2Put("Desert_Drift_c", -9f, 473f, 20f, 1f, 0.2f); S2Put("Desert_Drift_b", 9f, 474f, 340f, 1f, 0.2f);
-        s2.goal = Spot(zones, "Hatch of the ship", -0.8f, 472.2f);
+        // Khaled, 2026-12-25: "The ship looks very small and unrealistic." It is 1.4 times its size now (at 1.6 it hid the giant and its mast left the picture): a hull you look up at. Its side stays where it was.
+        float ship = 1.4f, shipZ = 478.5f; var lanternAt = new Vector3(1.3f * ship, S2Floor(shipZ) + 7.4f * ship, shipZ - 2.4f * ship);
+        S2Put("Desert_Ship", 0f, shipZ, 0f, ship); S2Hides("Ship", 0f, shipZ + 0.5f, new Vector3(14.5f * ship, 6f * ship, 6f * ship)); Put("Desert_Ship_Lantern", art, lanternAt, 0f, ship);
+        { var gold = T("Light of the ship's lantern", art, lanternAt + Vector3.down * ship).gameObject.AddComponent<Glow>(); gold.color = Hex("#ffc04a") * 0.75f; gold.reach = 5.5f;   /* small: at 13 m it painted the whole blue hull green */ }
+        // the hatch is the strongest invitation of the whole stage: honey light falls out of it onto the plank and the sand
+        { var hatch = T("Light out of the hatch", art, new Vector3(-0.8f * ship, S2Floor(473f) + 0.8f, 471.4f)).gameObject.AddComponent<Glow>(); hatch.color = Hex("#ffb445") * 1.6f; hatch.reach = 6.5f; }
+        S2Put("Desert_Drift_c", -14f, 474.5f, 20f, 1.5f, 0.3f); S2Put("Desert_Drift_b", 14.5f, 475.5f, 340f, 1.5f, 0.3f);
+        s2.goal = Spot(zones, "Hatch of the ship", -0.8f * ship, 472.2f);
         var beam = UnityEngine.Object.FindAnyObjectByType<GoldBeam>(FindObjectsInactive.Include);
-        if (beam) { var copy = UnityEngine.Object.Instantiate(beam.gameObject, art); copy.name = "Gold beam over the ship"; copy.transform.position = new Vector3(1.3f, S2Floor(477f) + 8f, 474.6f); copy.SetActive(true); }
+        if (beam) { var copy = UnityEngine.Object.Instantiate(beam.gameObject, art); copy.name = "Gold beam over the ship"; copy.transform.position = lanternAt + Vector3.up * 0.6f; copy.SetActive(true); }
 
         var looks = new[]
         {

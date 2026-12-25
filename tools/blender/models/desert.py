@@ -1274,11 +1274,20 @@ def Desert_Ship():
     patch(m, (0.6, 1.9, -7), (0, 0, 1), 0.7, 0.5, FADED, spin=-6, every=0.17, lift=0.05, hit=hit)  # cloth on tin: whoever mended this had only cloth left
     # ---- the open hatch: warm light, this is where you want to go
     g = hit((-0.75, 0.95, -7), (0, 0, 1))
-    m.push(tuple(g[0] + Vector((0, 0, -0.02))), (8, 0, 0))
+    # It stands a hand out of the hull: sunk into the curved plates, half of its light was hidden behind them.
+    # And it is a room, not a sheet: a bright floor, a dim ceiling, and the dark outline of a crate somebody left inside.
+    m.push(tuple(g[0] + Vector((0, 0, -0.30))), (8, 0, 0))
     m.box((0, 0.05, 0.02), (1.66, 1.66, 0.06), "#ff9c3c", bevel=0, crooked=0, vary=0, glow=0.75)
+    m.box((0, 0.62, -0.02), (1.66, 0.52, 0.03), "#b4571f", bevel=0, crooked=0, vary=0, glow=0.38)
+    m.box((0, 0.26, -0.02), (1.66, 0.22, 0.03), "#de7a2c", bevel=0, crooked=0, vary=0, glow=0.55)
+    m.box((0, -0.60, -0.02), (1.66, 0.36, 0.03), "#ffd27a", bevel=0, crooked=0, vary=0, glow=0.95)
+    for x in (-0.42, 0.08, 0.5):
+        m.box((x, -0.60, -0.04), (0.025, 0.36, 0.02), "#7a3c14", bevel=0, crooked=0, vary=0, glow=0.2)
+    m.box((0.46, -0.20, -0.05), (0.44, 0.46, 0.03), "#2a140c", bevel=0, crooked=0.02, vary=0)
+    m.box((0.36, 0.13, -0.05), (0.26, 0.22, 0.03), "#2a140c", bevel=0, crooked=0.03, vary=0)
     for s in (-1, 1):
-        m.box((s * 0.88, 0.05, -0.10), (0.18, 1.95, 0.34), BRASS, bevel=0.03, crooked=0.015)
-        m.box((0, 0.05 + s * 0.90, -0.10), (1.90, 0.18, 0.34), BRASS, bevel=0.03, crooked=0.015)
+        m.box((s * 0.88, 0.05, 0.05), (0.18, 1.95, 0.75), BRASS, bevel=0.03, crooked=0.015)
+        m.box((0, 0.05 + s * 0.90, 0.05), (1.90, 0.18, 0.75), BRASS, bevel=0.03, crooked=0.015)
     m.box((-1.36, 0.10, -0.62), (0.10, 1.60, 1.30), TIN2, rot=(0, 22, 0), bevel=0.03, crooked=0.02, mat="paintmetal")  # its door stands open
     m.pop()
     # ---- the keyhole

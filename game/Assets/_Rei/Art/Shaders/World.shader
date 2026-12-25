@@ -35,6 +35,7 @@ Shader "Rei/World"
         [Toggle] _Textured("A model of another maker: it brings its own painted picture (uv), and gets our wetness, moss, lamps and mist on top", Float) = 0
         [Toggle] _Land("Ground of stage 2: the picture repeats over the land (uv), and the points of the land tint it: light crests, dark hollows, sewn patches", Float) = 0
         _LandSize("Ground of stage 2: how many meters one picture covers. On a steep wall the picture hangs down the wall at this size instead of being pulled long", Float) = 6.5
+        _Ripple("Ground of stage 2: fine waves the wind has drawn in the sand. They catch a low sun", Range(0, 1.5)) = 0
         [NoScaleOffset] _ColorMap("Its picture", 2D) = "white" {}
         [NoScaleOffset] _NormalMap("Its bumps", 2D) = "bump" {}
         _Dull("How much of its color is taken away, so it sits in our night", Range(0, 1)) = 0.25
@@ -64,6 +65,7 @@ Shader "Rei/World"
             float _Textured;
             float _Land;
             float _LandSize;
+            float _Ripple;
             float _Dull;
             float _Cut;
             float _Slabs;
@@ -275,6 +277,15 @@ Shader "Rei/World"
                     half meet = 1.0 - (1.0 - abs(onTop * 2.0 - 1.0)) * step(0.5, _Land);   // where the picture from above and the one on the wall meet, the bumps fade: no edge of light on a slope
                     half3 theirs = normalize(right * (longest * bump.x * _Bump * meet) + up * (longest * bump.y * _Bump * meet) + flat * max(bump.z, 0.2));
                     normal = normalize(theirs + (normal - flat) * 0.4);
+                }
+                if (_Land > 0.5 && _Ripple > 0.0)
+                {
+                    // Wind ripples: fine waves across the way, bent by a soft noise so no two run alike. They are gone on steep sand, far away,
+                    // and wherever one wave is smaller than a few points of the screen (there they would only flicker).
+                    float bend = SAMPLE_TEXTURE2D(_ReiNoise, sampler_ReiNoise, input.positionWS.xz * 0.031).r;
+                    float phase = (input.positionWS.x * 0.3 + input.positionWS.z) * 15.0 + bend * 11.0;
+                    half calm = _Ripple * smoothstep(0.62, 0.92, flat.y) * saturate(1.0 - distance(input.positionWS, _WorldSpaceCameraPos) / 42.0) * saturate(1.6 - fwidth(phase) * 0.9);
+                    normal = normalize(normal + half3(0.3, 0.0, 1.0) * (cos(phase) * 0.3 * calm));
                 }
                 half rough = shape.b, joints = lerp(1.0, shape.a, 0.75), height = paint.a;
 

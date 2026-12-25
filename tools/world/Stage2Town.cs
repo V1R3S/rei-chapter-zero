@@ -20,6 +20,7 @@ public static partial class Map
         float roof = Mathf.Max(S2Floor(z0), S2Floor(z1)) + tall; Hides(name + ", roof", new Vector3(0f, (roof + top) / 2f, mid), new Vector3(half * 2f, top - roof, deep));
         Box(name + ", ceiling", art, new Vector3(0f, roof + 0.2f, mid), new Vector3(half * 2f + 0.6f, 0.4f, deep), "Works_Stone", NoCollider);   // a ceiling you see: through the unseen roof you looked at the sky
         S2Slabs(name + ", floor", art, z0 - 1.5f, z1 + 1.5f, half * 2f - 0.3f, 0.04f, null, (int)z0);
+        S2Lantern(new Vector3(half - 0.5f, roof - 0.02f, z0 + 1.3f), 1.5f, 8f, 0.48f);   // the way goes on: a lantern under the arch, and its light on the stones
         // one slit of light on the door in front of you: it picks out what is carved there
         S2Shaft(new Vector3(0.9f, roof - 0.1f, z1 - 3.6f), new Vector3(0f, S2Floor(z1 - 1f) + 1.9f, z1 - 0.95f), 0.5f, 0.3f);
     }
@@ -49,6 +50,7 @@ public static partial class Map
     static void S2Shade(S2Parts s2, Transform marks, List<SoftSand> soft, string name, string model, float x, float z, float yaw, Vector3 wall, bool softSand, float deep = 0.75f)
     {
         if (model != null) S2Put(model, x, z, yaw);
+        if (model != null && (model.StartsWith("Desert_Awning") || model.StartsWith("Desert_Stall"))) S2Lantern(new Vector3(x + (x > 0f ? -1.7f : 1.7f), S2Y(x, z - 1f) + 2.25f, z - 1f));   // somebody left it burning under the cloth
         float back = model != null && model.StartsWith("Desert_Awning") ? 1.9f : 0f;   // the cloth wall of an awning stands behind its middle
         S2Hides(name, x, z + back, wall); s2.spots.Add(Spot(marks, name, x, z + back - 3.4f));   // the sun stands ahead: the dark lies behind the thing, towards you
         if (!softSand) return;
@@ -62,13 +64,17 @@ public static partial class Map
     static void S2Lies(string name, float x, float z, float radius, float stretch, int seed)
     {
         const int sides = 18, rings = 3; var points = new List<Vector3>(); var colors = new List<Color32>(); var uv = new List<Vector2>(); var tris = new List<int>();
-        var tone = new Color32(118, 78, 58, 255);
-        Vector3 On(float px, float pz) => new Vector3(px, S2Y(px, pz) + 0.018f, pz);
-        points.Add(On(x, z)); colors.Add(tone); uv.Add(new Vector2(L.Cloth, 0f));
+        // The same sand as the land, only darker in its middle: at its rim it has the color of the land, so it has no edge. A patch with a paint
+        // of its own looked like a hole in the picture. Each patch lies a hair higher than the last one: where two overlap, nothing flickers.
+        Color sand = Color.Lerp(Hex("#9c7430"), Hex("#94702e"), 0.55f); float lift = 0.014f + (seed % 9) * 0.004f;
+        Color32 Tone(float px, float pz, float dark) { var c = sand * (0.9f + 0.2f * S2Patch(px, pz, out _)) * dark; return new Color32((byte)(c.r * 255f), (byte)(c.g * 255f), (byte)(c.b * 255f), 255); }
+        Vector3 On(float px, float pz) => new Vector3(px, S2Y(px, pz) + lift, pz);
+        points.Add(On(x, z)); colors.Add(Tone(x, z, 0.62f)); uv.Add(new Vector2(x / 6.5f, z / 6.5f));
         for (int r = 1; r <= rings; r++) for (int i = 0; i < sides; i++)
         {
             float a = i * Mathf.PI * 2f / sides, wobble = 0.8f + 0.4f * Mathf.PerlinNoise(seed + i * 0.7f, 0.5f), far = radius * r / rings * (r == rings ? wobble : 1f);
-            points.Add(On(x + Mathf.Cos(a) * far, z + Mathf.Sin(a) * far * stretch)); colors.Add(tone); uv.Add(new Vector2(L.Cloth, 0f));
+            float px = x + Mathf.Cos(a) * far, pz = z + Mathf.Sin(a) * far * stretch;
+            points.Add(On(px, pz)); colors.Add(Tone(px, pz, r == rings ? 1f : r == rings - 1 ? 0.74f : 0.64f)); uv.Add(new Vector2(px / 6.5f, pz / 6.5f));
         }
         for (int i = 0; i < sides; i++) { tris.Add(0); tris.Add(1 + (i + 1) % sides); tris.Add(1 + i); }
         for (int r = 1; r < rings; r++) for (int i = 0; i < sides; i++)
@@ -78,7 +84,7 @@ public static partial class Map
         }
         var mesh = new Mesh { name = name }; mesh.SetVertices(points); mesh.SetColors(colors); mesh.SetUVs(0, uv); mesh.SetTriangles(tris, 0); mesh.RecalculateNormals(); mesh.RecalculateBounds();
         var shelf = AssetDatabase.LoadAssetAtPath<MeshShelf>(Root + "Art/Craft/Stage2_Land.asset"); AssetDatabase.AddObjectToAsset(mesh, shelf); shelf.shapes = shelf.shapes.Concat(new[] { mesh }).ToArray(); EditorUtility.SetDirty(shelf);
-        Show(mesh, name, art, Vector3.zero, Quaternion.identity, NoCollider, Mat("Sand_Soft"));
+        Show(mesh, name, art, Vector3.zero, Quaternion.identity, NoCollider, Mat("Land_Sand"));
     }
 
     static Place S2Town(Transform world, S2Parts s2)
@@ -111,9 +117,9 @@ public static partial class Map
         // the street of the weavers: long cloths from house to house. They hide you, and they move.
         S2Shade(s2, marks, soft, "Awning in the street of the weavers", b, 4.6f, 170f, 0f, new Vector3(4.8f, 3f, 0.5f), true);
         // the well, firm slabs between the awnings, and what people left
-        S2PutIf("Desert_Well_Dry", "Foreign_Barrel", 0.5f, 136f);
+        S2PutIf("Desert_Well_Dry", "Foreign_Barrel", 0.5f, 136f); S2Eyes(s2, new Vector3(0.5f, S2Y(0.5f, 136f) + 0.7f, 136f));   // down in the dry well, looking up
         // somebody left a lamp burning: two doorways are a little warm. Dim, and not gold: the lantern of the ship stays the only gold.
-        foreach (var (x, z) in new[] { (-9.6f, 129f), (9.6f, 166.5f) }) { var lamp = T("A lamp left burning", art, new Vector3(x, S2Y(x, z) + 1.3f, z)).gameObject.AddComponent<Glow>(); lamp.color = Hex("#ff8a4a") * 0.55f; lamp.reach = 4.5f; }
+        foreach (var (x, z) in new[] { (-9.6f, 129f), (9.6f, 166.5f) }) S2Lantern(new Vector3(x * 1.03f, S2Y(x, z) + 2.2f, z), 1.1f, 6f, 0.42f);
         // the old paving of the street: firm, but in the light. It winds from awning to awning and so shows the way.
         S2Slabs("Paving of the street", art, 102f, 193f, 3.6f, 0.5f, z => 2.2f * Mathf.Sin((z - 100f) * 0.075f), 21);
         S2PutIf("Desert_Tea_Table", "Desert_Jars", 9.4f, 130f, 30f); S2PutIf("Desert_Shoes", null, -12.4f, 148f, 90f); S2PutIf("Desert_Bird_Cage", "Desert_Milestone", 9.8f, 162f, 200f);

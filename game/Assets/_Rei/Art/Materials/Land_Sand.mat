@@ -36,7 +36,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Bump: 1.1
+    - _Bump: 1.7
     - _Cull: 2
     - _Cut: 0
     - _DstBlend: 0
@@ -52,6 +52,7 @@ Material:
     - _Moss: 0
     - _Painted: 0
     - _Rest: 0
+    - _Ripple: 0.8
     - _Scale: 1
     - _SeeThrough: 0
     - _Slabs: 0
@@ -62,7 +63,7 @@ Material:
     - _Wind: 0
     - _WorldPattern: 1
     m_Colors:
-    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColor: {r: 0.8862745, g: 0.7529412, b: 0.63529414, a: 1}
     - _Emission: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

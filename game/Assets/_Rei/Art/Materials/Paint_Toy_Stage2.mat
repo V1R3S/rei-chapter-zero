@@ -57,6 +57,7 @@ Material:
     - _PatternSize: 1.2
     - _PatternStrength: 0.05
     - _Rest: 1
+    - _Ripple: 0
     - _Scale: 2.3
     - _SeeThrough: 0
     - _Slabs: 0

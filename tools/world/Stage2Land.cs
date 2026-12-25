@@ -255,12 +255,66 @@ public static partial class Map
     // The three grounds of stage 2: a picture that repeats over the land, tinted by the points of the land.
     static void S2LandPaints()
     {
-        ForeignMat("Land_Sand", L.Cloth, "#ffffff", 0.25f, 0f, 0f, 0f, 1.1f, 0f, "Art/Land/");
+        ForeignMat("Land_Sand", L.Cloth, "#e2c0a2",   /* a little darker and warmer than the beach in its picture */ 0.25f, 0f, 0f, 0f, 1.7f,   /* ripples that catch the low sun */ 0f, "Art/Land/");
         ForeignMat("Land_Clay", L.Mud, "#ffffff", 0.3f, 0f, 0f, 0f, 1.2f, 0f, "Art/Land/");
         ForeignMat("Land_Sandstone", L.Rock, "#ffffff", 0.2f, 0f, 0f, 0f, 1.2f, 0f, "Art/Land/");
-        foreach (string name in new[] { "Land_Sand", "Land_Clay", "Land_Sandstone" }) { var m = Load<Material>("Art/Materials/" + name + ".mat"); m.SetFloat("_Land", 1f); m.SetFloat("_LandSize", name == "Land_Sandstone" ? SlabPicture : 6.5f); m.SetFloat("_SeeThrough", 0f); EditorUtility.SetDirty(m); }
+        foreach (string name in new[] { "Land_Sand", "Land_Clay", "Land_Sandstone" }) { var m = Load<Material>("Art/Materials/" + name + ".mat"); m.SetFloat("_Land", 1f); m.SetFloat("_LandSize", name == "Land_Sandstone" ? SlabPicture : 6.5f); m.SetFloat("_Ripple", name == "Land_Sand" ? 0.8f : 0f); m.SetFloat("_SeeThrough", 0f); EditorUtility.SetDirty(m); }
         // their pictures get small copies for far away (ForeignImport.cs): without them the ripples flickered as fine lines on far dunes
         foreach (string name in new[] { "Land_Sand", "Land_Clay", "Land_Sandstone" }) foreach (string kind in new[] { "_Color.png", "_Normal.png" })
         { var imp = (TextureImporter)AssetImporter.GetAtPath(Root + "Art/Land/" + name + kind); if (imp && !imp.mipmapEnabled) AssetDatabase.ImportAsset(Root + "Art/Land/" + name + kind, ImportAssetOptions.ForceUpdate); }
+    }
+    // The color of the land at a point, as S2Land gives it to its own points: for what lies on the land and must not show an edge.
+    static Color S2ToneOfLand(float x, float z, out bool isClay)
+    {
+        Color sand = Hex("#9c7430"), crest = Hex("#ba8c3a"), hollow = Hex("#5c4628"), road = Hex("#94702e"), clay = Hex("#9a92b4"), clayDark = Hex("#5e5870"), shore = Hex("#9c7450");
+        float d = Mathf.Abs(x) - S2Wide(z);
+        isClay = z > 214.5f && z < 306.5f && Mathf.Abs(x) < S2Wide(z) + 7f && (z > 231.5f || Mathf.Abs(x) > 3.4f);
+        if (isClay) return Color.Lerp(clay, clayDark, Mathf.Clamp01((d + 6f) / 13f)) * (0.9f + 0.2f * Mathf.PerlinNoise(x * 0.05f, z * 0.05f));
+        float tone = S2Patch(x, z, out float seam), high = S2Crest(x, z) * Mathf.Clamp01((d - 1f) / 14f);
+        Color c = d < 0f ? Color.Lerp(sand, road, 0.55f) : Color.Lerp(Color.Lerp(hollow, sand, Mathf.Clamp01(high * 2.2f + 0.25f)), crest, Mathf.Clamp01(high * 1.8f - 0.75f));
+        if (z > 404f) c = Color.Lerp(c, shore, d < 0f ? 0.7f : 0.3f);
+        return c * (0.9f + 0.2f * tone);
+    }
+
+    // Where a thing stands, the ground is darker: the low sun does not get in under it, and sand gathers at its foot. It is the land's own
+    // sand, darker towards the foot of the thing and with the land's own color at its rim, so it has no edge. Without it every camel,
+    // post and wall stood on the sand like a toy on a table.
+    static void S2Contacts(IEnumerable<Place> places, Transform parent)
+    {
+        var points = new[] { new List<Vector3>(), new List<Vector3>() }; var colors = new[] { new List<Color32>(), new List<Color32>() }; var uvs = new[] { new List<Vector2>(), new List<Vector2>() }; var tris = new[] { new List<int>(), new List<int>() };
+        string[] skip = { "Eyes", "Lantern", "Gold beam", "Dune", "Drift", "Soft sand", "Shaft", ", floor", ", ceiling", "Paving", "The old road", "Stairs into", "Clock_Face", "Ruin_Floor", "Seam", "Glow", "light" };
+        const int sides = 20; float[] ring = { 0.55f, 0.82f, 1f }, dark = { 0.5f, 0.6f, 1f }; int count = 0;
+        foreach (var p in places) foreach (Transform thing in p.transform.Find("Art"))
+        {
+            if (!thing.gameObject.activeInHierarchy || skip.Any(thing.name.Contains) || thing.GetComponent<ParticleSystem>()) continue;
+            var rs = thing.GetComponentsInChildren<MeshRenderer>().Where(r => r.enabled && r.sharedMaterial && !r.sharedMaterial.name.StartsWith("Land_") && !r.sharedMaterial.name.StartsWith("Sand_") && !r.sharedMaterial.name.StartsWith("Stage2_")).ToArray(); if (rs.Length == 0) continue;
+            var box = rs[0].bounds; foreach (var r in rs) box.Encapsulate(r.bounds);
+            float x = box.center.x, z = box.center.z, ground = S2Y(x, z);
+            if (z > 318f && z < 392f) continue;   // in the hall they stand on a carpet
+            if (box.min.y > ground + 0.5f || box.max.y < ground + 0.35f || box.extents.x > 14f || box.extents.z > 14f) continue;   // it hangs, it lies flat, or it is a piece of the land
+            S2ToneOfLand(x, z, out bool onClay); int m = onClay ? 1 : 0; float rx = box.extents.x + 0.5f, rz = box.extents.z + 0.5f, lift = 0.03f + (count++ % 11) * 0.003f; int k = points[m].Count;
+            void Add(float px, float pz, float shade)
+            {
+                var tone = S2ToneOfLand(px, pz, out _) * shade; points[m].Add(new Vector3(px, S2Y(px, pz) + lift, pz)); uvs[m].Add(new Vector2(px / 6.5f, pz / 6.5f));
+                colors[m].Add(new Color32((byte)(Mathf.Clamp01(tone.r) * 255f), (byte)(Mathf.Clamp01(tone.g) * 255f), (byte)(Mathf.Clamp01(tone.b) * 255f), 255));
+            }
+            Add(x, z, dark[0]);
+            for (int r = 0; r < ring.Length; r++) for (int i = 0; i < sides; i++) { float turn = i * Mathf.PI * 2f / sides; Add(x + Mathf.Cos(turn) * rx * ring[r], z + Mathf.Sin(turn) * rz * ring[r], dark[r]); }
+            for (int i = 0; i < sides; i++) { tris[m].Add(k); tris[m].Add(k + 1 + (i + 1) % sides); tris[m].Add(k + 1 + i); }
+            for (int r = 1; r < ring.Length; r++) for (int i = 0; i < sides; i++)
+            {
+                int q0 = k + 1 + (r - 1) * sides + i, q1 = k + 1 + (r - 1) * sides + (i + 1) % sides, q2 = q0 + sides, q3 = q1 + sides;
+                tris[m].Add(q0); tris[m].Add(q1); tris[m].Add(q2); tris[m].Add(q1); tris[m].Add(q3); tris[m].Add(q2);
+            }
+        }
+        var shelf = AssetDatabase.LoadAssetAtPath<MeshShelf>(Root + "Art/Craft/Stage2_Land.asset");
+        for (int kind = 0; kind < 2; kind++)
+        {
+            if (points[kind].Count == 0) continue;
+            var mesh = new Mesh { name = kind == 0 ? "Sand is darker where things stand" : "Clay is darker where things stand", indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+            mesh.SetVertices(points[kind]); mesh.SetColors(colors[kind]); mesh.SetUVs(0, uvs[kind]); mesh.SetTriangles(tris[kind], 0); mesh.RecalculateNormals(); mesh.RecalculateBounds();
+            AssetDatabase.AddObjectToAsset(mesh, shelf); shelf.shapes = shelf.shapes.Concat(new[] { mesh }).ToArray(); EditorUtility.SetDirty(shelf);
+            Show(mesh, mesh.name, parent, Vector3.zero, Quaternion.identity, NoCollider, Mat(kind == 0 ? "Land_Sand" : "Land_Clay")).GetComponent<MeshRenderer>().shadowCastingMode = ShadowCastingMode.Off;
+        }
     }
 }

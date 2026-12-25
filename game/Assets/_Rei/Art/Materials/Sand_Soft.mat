@@ -51,6 +51,7 @@ Material:
     - _Moss: 0
     - _Painted: 1
     - _Rest: 0
+    - _Ripple: 0
     - _Scale: 0.6
     - _SeeThrough: 0
     - _Slabs: 0

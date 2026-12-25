@@ -29,6 +29,27 @@ public static partial class Map
     // An unseen block that hides you, standing on the land: its foot is 1 m in the ground so no light gets under it on a slope.
     static GameObject S2Hides(string name, float x, float z, Vector3 size, float yaw = 0f) => Hides(name, new Vector3(x, S2Y(x, z) + size.y / 2f - 0.5f, z), new Vector3(size.x, size.y + 1f, size.z), yaw);
 
+    // A lantern somebody left burning: the small model of the ship's lantern on its hook (at), and its honey light on what is near.
+    // Warm is the softer sister of the gold: it says somebody was here, or the way goes on. Between two of them it stays dark.
+    static void S2Lantern(Vector3 at, float strength = 1.3f, float reach = 6.5f, float size = 0.46f, string color = "#ffb445")
+    {
+        var lamp = Put("Desert_Ship_Lantern", art, at, Quaternion.Euler(0f, at.x * 37f + at.z * 11f, 0f), Vector3.one * size); lamp.name = "Desert_Lantern, left burning";
+        var glow = T("Glow", lamp, Vector3.zero).gameObject.AddComponent<Glow>(); glow.transform.localPosition = Vector3.down; glow.color = Hex(color) * strength; glow.reach = reach;
+        // It hangs on its hook and the wind moves it, and its light with it. Every third one has not much oil left: it stutters.
+        int nr = Mathf.Abs(Mathf.RoundToInt(at.x * 7f + at.z * 3f)); var sway = lamp.gameObject.AddComponent<Sway>(); Give(sway, ("angle", new Vector3(4f + nr % 3, 0f, 3f + nr % 4))); Set(sway, ("time", 2.9f + (nr % 5) * 0.35f));
+        if (nr % 3 == 0) Set(lamp.gameObject.AddComponent<Flicker>(), ("glow", glow), ("glass", lamp.GetComponentInChildren<Renderer>()), ("burns", 5.5f), ("stutters", 0.5f));
+    }
+
+    // Two eyes in a dark place (EyesInTheDark.cs). Pale and warm: never the green of the giant, never its red.
+    static void S2Eyes(S2Parts s2, Vector3 at, float apart = 0.17f, float big = 0.085f)
+    {
+        if (!AssetDatabase.LoadAssetAtPath<Material>(Root + "Art/Materials/Light_Eye.mat")) MakeLight("Light_Eye", "#ffe6b0");
+        var root = T("Eyes in the dark", art, at); var eyes = root.gameObject.AddComponent<EyesInTheDark>();
+        var l = Ball("Eye", root, at, big, "Light_Eye").transform; var r = Ball("Eye", root, at, big, "Light_Eye").transform; l.localPosition = Vector3.left * apart / 2f; r.localPosition = Vector3.right * apart / 2f;
+        foreach (var eye in new[] { l, r }) { eye.localScale = new Vector3(big, big * 1.25f, big * 0.4f); var rend = eye.GetComponent<MeshRenderer>(); rend.shadowCastingMode = ShadowCastingMode.Off; rend.receiveShadows = false; }
+        Set(eyes, ("hero", s2.hero), ("left", l), ("right", r));
+    }
+
     public static string Stage2()
     {
         AssetDatabase.Refresh();   // models that Blender has just written
@@ -57,10 +78,11 @@ public static partial class Map
         // ---- the places
         var s2 = new S2Parts { hero = hero, flow = flow, brain = brain, follower = follower };
         var places = new List<Place> { S2Road(world, s2), S2Town(world, s2), S2Sea(world, s2), S2Works(world, s2), S2Shore(world, s2) };
+        S2DustAround(s2, world);
         // What you see is what hides you. Every thing throws the shadow of its own shape, and things that stand alone stop the giant's light
         // in exactly that shape. The unseen blocks stay (the dark behind a stall is at least as big as the shadow you see), but they draw no
         // shadow of their own any more: a clean rectangle on the sand looked like a test zone. Passages and the hall keep theirs: they must be dark.
-        string[] noShadow = { "Dune", "Drift", "Clock_Face", "Lantern", "Ruin_Floor" }, alone = { "Desert_Palm", "Desert_Cactus", "Desert_Jar", "Desert_Rib", "Desert_Spine", "Desert_Hour", "Desert_Milestone", "Desert_Carousel", "Desert_Ruin_Pillar", "Desert_Ruin_Arch", "Desert_Anchor", "Desert_Button", "Desert_Umbrella", "Desert_Deck", "Desert_Bird", "Desert_Well" };
+        string[] noShadow = { "Dune", "Drift", "Clock_Face", "Lantern", "Ruin_Floor", "Eyes" }, alone = { "Desert_Palm", "Desert_Cactus", "Desert_Jar", "Desert_Rib", "Desert_Spine", "Desert_Hour", "Desert_Milestone", "Desert_Carousel", "Desert_Ruin_Pillar", "Desert_Ruin_Arch", "Desert_Anchor", "Desert_Button", "Desert_Umbrella", "Desert_Deck", "Desert_Bird", "Desert_Well" };
         foreach (var p in places)
         {
             foreach (var block in p.transform.Find("Blocks").GetComponentsInChildren<MeshRenderer>(true))
@@ -79,7 +101,7 @@ public static partial class Map
         // A lamp on a stall glows like a warm window of stage 1 (the glow sits in the points of the model). Here only the lantern of the ship
         // and the windows of the bus are warm: every other lamp is nearly out. So the models of this stage get a paint of their own.
         string dryPath = Root + "Art/Materials/Paint_Stage2.mat"; AssetDatabase.DeleteAsset(dryPath); var dry = new Material(Mat(Paint)) { name = "Paint_Stage2" };
-        dry.SetFloat("_GlowPower", dry.GetFloat("_GlowPower") * 0.22f); dry.SetFloat("_Wet", 0f); dry.SetFloat("_Moss", 0f); AssetDatabase.CreateAsset(dry, dryPath);
+        dry.SetFloat("_GlowPower", dry.GetFloat("_GlowPower") * 0.85f);   /* they burn again (2026-12-25): with every lamp nearly out the town had no life and nothing to be afraid for */ dry.SetFloat("_Wet", 0f); dry.SetFloat("_Moss", 0f); AssetDatabase.CreateAsset(dry, dryPath);
         // Bone is the "something white in the sea": a little light of its own, or the ribs are dark slate against the sky.
         string bonePath = Root + "Art/Materials/Paint_Bone.mat"; AssetDatabase.DeleteAsset(bonePath); var bone = new Material(dry) { name = "Paint_Bone" }; bone.SetFloat("_Lift", 0.15f); AssetDatabase.CreateAsset(bone, bonePath);
         // Heaps of sand and far dunes were smooth bright orange lumps on the darker land: they get the color of the land.
@@ -115,6 +137,7 @@ public static partial class Map
             skin.sharedMaterials = own; EditorUtility.SetDirty(skin);
         }
 
+        Physics.SyncTransforms(); S2Contacts(places, world.Find("Land of stage 2") ?? world);
         // ---- who runs the scene
         var cam = AssetDatabase.LoadAssetAtPath<CameraSettings>(Root + "Settings/CameraSettings_Stage2.asset"); if (!cam) { cam = ScriptableObject.CreateInstance<CameraSettings>(); AssetDatabase.CreateAsset(cam, Root + "Settings/CameraSettings_Stage2.asset"); }
         CameraSettings.Place View(string name, float from, float to, float behind, float above, float down, float lens, bool open = true) => new CameraSettings.Place { name = name, fromZ = from, toZ = to, behind = behind, above = above, down = down, lens = lens, mayLookThrough = open };

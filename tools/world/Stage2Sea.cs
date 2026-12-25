@@ -87,4 +87,13 @@ public static partial class Map
         Set(storm, ("hero", s2.hero), ("giantsLight", s2.brain), ("follower", s2.follower), ("clouds", clouds), ("runs", runs), ("wall", wall), ("sun", sun)); s2.storm = storm;
         return storm;
     }
+    // Thin warm dust low over the sand, around the rabbit (DustAround.cs). It needs the dust paint of the storm.
+    static void S2DustAround(S2Parts s2, Transform under)
+    {
+        var ps = Particles("Dust that drifts over the sand", under, Vector3.zero, "Stage2_Dust", false, 90, 0f, new Vector2(7f, 10f), new Vector2(6f, 10f), "#ffffff", Curve(0f, 0.7f, 1f, 1.25f)); ps.GetComponent<ParticleSystemRenderer>().sortingFudge = 0f;
+        var shape = ps.shape; shape.enabled = true; shape.shapeType = ParticleSystemShapeType.Box; shape.scale = new Vector3(8f, 1.2f, 60f);
+        var v = ps.velocityOverLifetime; v.enabled = true; v.space = ParticleSystemSimulationSpace.World; v.x = new ParticleSystem.MinMaxCurve(1.6f, 3.2f); v.y = new ParticleSystem.MinMaxCurve(-0.05f, 0.25f); v.z = new ParticleSystem.MinMaxCurve(-0.4f, 0.4f);
+        var main = ps.main; main.startRotation = new ParticleSystem.MinMaxCurve(0f, 6.28f); main.playOnAwake = true; main.simulationSpace = ParticleSystemSimulationSpace.World; Fade(ps, 0.1f);
+        var around = ps.gameObject.AddComponent<DustAround>(); Set(around, ("hero", s2.hero), ("dust", ps));
+    }
 }

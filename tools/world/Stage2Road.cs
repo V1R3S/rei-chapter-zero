@@ -15,6 +15,7 @@ public static partial class Map
         /* a drift leans with its flat back (+z) on something: here on the sides and the nose of the bus. Turned away, the back stood there as a bare brown wedge */ S2Put("Desert_Drift_c", -3f, -7.4f, 104f, 1.3f, 0.3f); S2Put("Desert_Drift_b", 0.9f, -9.5f, 284f, 1.4f, 0.2f); S2Put("Desert_Drift_b", 0.1f, -2.3f, 194f, 1f, 0.25f);
         S2Put("Luggage_Heap_a", 4.6f, -2.6f, 150f, 0.9f, 0.5f); S2Put("Suitcase_a", 2.6f, 1.6f, 40f, 1f, 0.12f); S2Put("Suitcase_b", -3.4f, 2.4f, 210f, 1f, 0.2f);
         S2Put("Desert_Milestone", 3.6f, 9f, 20f);
+        S2Eyes(s2, new Vector3(1.6f, S2Y(1.6f, -27f) + 1.1f, -27.5f));   // in the tunnel the bus came out of: you only see them if you look back
 
         // ---- the four crossings. The dunes open there (Stage2Land.cs, S2Crossings), and a row of camels rolls through.
         void Row(string name, float z, float speed, float[] xs, float rolls, float stands, float wakes)

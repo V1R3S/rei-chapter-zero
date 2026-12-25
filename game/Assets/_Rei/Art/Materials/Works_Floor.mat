@@ -46,10 +46,11 @@ Material:
     - _Land: 0
     - _LandSize: 6.5
     - _Lift: 0
-    - _Mat: 13
+    - _Mat: 6
     - _Moss: 0
     - _Painted: 0
     - _Rest: 0
+    - _Ripple: 0
     - _Scale: 1
     - _SeeThrough: 0
     - _Slabs: 0
@@ -60,7 +61,7 @@ Material:
     - _Wind: 0
     - _WorldPattern: 1
     m_Colors:
-    - _BaseColor: {r: 0.46666667, g: 0.4392157, b: 0.54901963, a: 1}
+    - _BaseColor: {r: 0.36862746, g: 0.18039216, b: 0.17254902, a: 1}
     - _Emission: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
