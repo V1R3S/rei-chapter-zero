@@ -58,6 +58,10 @@ namespace Rei
         int blocks;
         bool isStatue, isLeft, isResting;
         Vector3 restsFor; // where the hero stood when it began to wait
+        // The cave: it stands among figures that look like it, until you have walked past it and look away.
+        Transform standsAt;
+        Collider pastIt;
+        bool isWaiting, standsThere;
 
         void Awake()
         {
@@ -75,7 +79,9 @@ namespace Rei
         /// <summary>Comes from here, along these points, as soon as the hero is far enough away.</summary>
         public void Begin(Transform[] lead, float pace, float room)
         {
-            isStatue = isOnStage = false;
+            isStatue = isOnStage = standsThere = isWaiting = false;
+            standsAt = null;
+            Mind.StandsFirst = false;
             Mind.Pace = pace;
             Mind.Room = room;
             look.localScale = Vector3.one * (1f + Taller * (RunState.AllLights - (run ? run.Lights : RunState.AllLights)));
@@ -83,6 +89,47 @@ namespace Rei
             Trail.Add(hero.transform.position);
             Mind.Begin();
             Rest();
+        }
+
+        /// <summary>
+        /// The cave. It does not come in behind you: it stands at this place, between figures that look like it, and does not move, also when
+        /// you look away. Whoever is in 'past' has walked past it. From then on your way is its way, and when you are far enough ahead and
+        /// do not look, it starts. Only then it is what it is everywhere else.
+        /// </summary>
+        public void BeginStanding(Transform stands, Collider past, float pace, float room)
+        {
+            isStatue = isOnStage = standsThere = false;
+            standsAt = stands;
+            pastIt = past;
+            Mind.Pace = pace;
+            Mind.Room = room;
+            Mind.StandsFirst = true;
+            float size = 1f + Taller * (RunState.AllLights - (run ? run.Lights : RunState.AllLights));
+            look.localScale = Vector3.one * size;
+            foreach (Likeness one in FindObjectsByType<Likeness>(FindObjectsInactive.Include)) one.BeAsTallAs(size);
+            WaitThere();
+        }
+
+        void WaitThere()
+        {
+            isWaiting = true;
+            Trail.Begin(new[] { standsAt.position });
+            Mind.Begin();
+            Rest();
+            StandThere();
+        }
+
+        // It stands at its place, and you see all of it, like the others beside it.
+        void StandThere()
+        {
+            if (standsThere) return;
+            standsThere = isOnStage = true;
+            look.gameObject.SetActive(true);
+            transform.SetPositionAndRotation(standsAt.position, standsAt.rotation);
+            look.localRotation = TwinStance.Set(stance, TwinStance.Straight, 1f);
+            rig.Stand();
+            stance.Onto(rig);
+            lastPose = TwinStance.Straight;
         }
 
         void Rest()
@@ -95,7 +142,7 @@ namespace Rei
         public void SwitchOff()
         {
             Mind.SwitchOff();
-            isStatue = isOnStage = IsSeen = false;
+            isStatue = isOnStage = IsSeen = standsThere = isWaiting = false;
             look.gameObject.SetActive(false);
         }
 
@@ -107,6 +154,7 @@ namespace Rei
         {
             Mind.SwitchOff();
             isStatue = isOnStage = true;
+            standsThere = isWaiting = false;
             look.gameObject.SetActive(true);
             transform.SetPositionAndRotation(place, Quaternion.LookRotation(new Vector3(at.x - place.x, 0f, at.z - place.z)));
         }
@@ -119,6 +167,19 @@ namespace Rei
 
         void Pose()
         {
+            if (Mind.StandsFirst)
+            {
+                // In the cave it stands as quietly as the figures that look like it. Only where it stands tells you which one it is.
+                int quiet;
+                do quiet = UnityEngine.Random.Range(0, TwinStance.Free); while (quiet == lastPose);
+                lastPose = quiet;
+                isLeft = !isLeft;
+                look.localRotation = Quaternion.Euler(0f, UnityEngine.Random.Range(-6f, 6f), 0f) * TwinStance.Set(stance, quiet, isLeft ? 1f : -1f);
+                stance.Turn(Bone.EarL1, UnityEngine.Random.Range(-10f, 14f), 0f, UnityEngine.Random.Range(-6f, 22f)); stance.Turn(Bone.EarL2, 0f, 0f, UnityEngine.Random.Range(-8f, 20f)); stance.Turn(Bone.EarR1, UnityEngine.Random.Range(-8f, 8f), 0f, UnityEngine.Random.Range(-14f, 8f));
+                rig.Stand();
+                stance.Onto(rig);
+                return;
+            }
             float near = Mathf.InverseLerp(16f, 3f, Mind.Behind), side = isLeft ? 1f : -1f;
             isLeft = !isLeft;
             float Some(float from, float to) => UnityEngine.Random.Range(from, to);
@@ -175,7 +236,10 @@ namespace Rei
         // The hero was put back after a catch or a fall. It starts far behind again.
         void CutBack()
         {
+            if (isWaiting) return; // it still stands where it stood: you have not walked past it yet
             Trail.CutBack(hero.transform.position);
+            // Put back to before its place: it waits there again, or it would come at you from the front.
+            if (standsAt && Trail.Count <= 2 && !pastIt.bounds.Contains(hero.transform.position)) { standsThere = false; WaitThere(); IsSeen = false; return; }
             if (Mind.State != FollowerState.Off) Mind.Begin();
             IsSeen = false;
             Rest();
@@ -191,6 +255,13 @@ namespace Rei
 
         void Walk()
         {
+            if (isWaiting)
+            {
+                // Until you have walked past it, it is a figure like the others. Your way becomes its way from there.
+                IsSeen = CanSee(transform.position) && InFront(transform.position);
+                if (!pastIt.bounds.Contains(hero.transform.position) || !hero.IsGrounded) return;
+                isWaiting = false;
+            }
             if (hero.IsGrounded) Trail.Add(hero.transform.position);
             if ((hero.transform.position - restsFor).sqrMagnitude > FirstStep * FirstStep) isResting = false;
             Vector3 at = look.gameObject.activeSelf ? transform.position : Mind.Position;
@@ -200,6 +271,9 @@ namespace Rei
             // It must never pop up in the picture, not even behind the hero.
             Mind.Step(isResting ? 0f : Time.deltaTime, Mind.State == FollowerState.Hidden ? inPicture : IsSeen, hero.transform.position);
             hasCaught |= Mind.Caught && !IsHarmless;
+            // It has not left its place yet: there it stands for everybody to see. When it leaves, nobody looks, so nobody sees one of the figures go.
+            if (standsAt && Mind.State == FollowerState.Hidden && Mind.Metre < 0.05f) { StandThere(); return; }
+            if (standsThere) { standsThere = isOnStage = false; look.gameObject.SetActive(false); gone = 1f; }
             Show();
             if (Mind.Stepped) Stepped?.Invoke();
             if (Mind.State != last) { last = Mind.State; Changed?.Invoke(last); }

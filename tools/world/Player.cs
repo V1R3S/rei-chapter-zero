@@ -53,7 +53,7 @@ public static partial class Player
         Time.captureDeltaTime = Dt;
         var done = new TaskCompletionSource<bool>(); int last = -1;
         var stack = new Stack<IEnumerator>();
-        stack.Push(what == "toy" ? Toy() : what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "idle" ? Idle() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "feel" ? Feel() : what.StartsWith("grid") ? Grid(what[4] - '0') : what == "switches" ? Switches() : what.StartsWith("whole") ? Whole(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "meet" ? Meet() : what.StartsWith("steps") ? Steps(what[5] - '0') : what == "feather" ? TakeFeather() : what.StartsWith("stand") ? Stand(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("camera") ? CameraWalk() : Shots());
+        stack.Push(what == "toy" ? Toy() : what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "idle" ? Idle() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "cave" ? CaveRules() : what == "feel" ? Feel() : what.StartsWith("grid") ? Grid(what[4] - '0') : what == "switches" ? Switches() : what.StartsWith("whole") ? Whole(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "meet" ? Meet() : what.StartsWith("steps") ? Steps(what[5] - '0') : what == "feather" ? TakeFeather() : what.StartsWith("stand") ? Stand(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("camera") ? CameraWalk() : Shots());
         Action tick = null;
         tick = () =>
         {
@@ -399,6 +399,44 @@ public static partial class Player
     {
         float began = clock, next = 0f; int n = 0; while (flow.Now == GameFlow.State.Bus && clock - began < 40f) { if (clock - began >= next) { ScreenCapture.CaptureScreenshot($"../builds/check/end-{n++:00}.png"); log.AppendLine($"  {clock - began:0.00} s: hero {Pos}, camera {Camera.main.transform.position}, looks {Camera.main.transform.eulerAngles}"); next += n < 12 ? 0.1f : 1f; } yield return null; }
         log.AppendLine($"  the drive out took {clock - began:0.0} s, {n} pictures end-*.png, then {flow.Now}: {flow.Last.lights} lights, {Result.Clock(flow.Last.seconds)}, best {flow.LastWasBest}"); yield return Wait(1.2f); ScreenCapture.CaptureScreenshot("../builds/check/screen-end.png"); yield return null; yield return null;
+    }
+
+    // The promises of the cave since 2026-12-26. The one that follows stands between two figures that look like it. It does not move before you have walked past it,
+    // not while you are near it, and not while you look at it. Looking at one of the others does not hold it. Pictures: builds/check/cave-*.png
+    static IEnumerator CaveRules()
+    {
+        var it = UnityEngine.Object.FindAnyObjectByType<Follower>(); var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); var run = UnityEngine.Object.FindAnyObjectByType<RunState>(); int caught = 0, steps = 0, moved = 0, popped = 0, bad = 0; Vector3 last = default; bool wasSeen = false, wasThere = false;
+        Action hit = () => caught++; Action foot = () => steps++; it.CaughtHero += hit; it.Stepped += foot; flow.StartAt(flow.PlaceNumber(4)); yield return Wait(0.8f); Vector3 place = Map.CaveStand;
+        string Say() => $"{it.Mind.State}, seen {it.IsSeen}, you see its body {it.HasBody}, {Vector3.Distance(it.transform.position, place):0.0} m from its place, {it.Mind.Behind:0.0} m of way behind, {steps} steps heard";
+        void Must(bool ok, string what) { if (!ok) { bad++; log.AppendLine("  BROKEN: " + what); } }
+        IEnumerator Watch(IEnumerator what)
+        {
+            var st = new Stack<IEnumerator>(); st.Push(what);
+            while (st.Count > 0 && !failed)
+            {
+                var top = st.Peek(); if (!top.MoveNext()) { st.Pop(); continue; } if (top.Current is IEnumerator inner) { st.Push(inner); continue; }
+                yield return null;
+                bool there = it.HasBody && it.IsSeen;
+                if (there && wasSeen && Vector3.Distance(last, it.transform.position) > 0.001f) moved++; // it moved while somebody looked
+                if (there && !wasThere && !wasSeen && it.Mind.State == FollowerState.Stands && Vector3.Distance(it.transform.position, place) > 0.5f) popped++; // counted for the log only: it has a body only while you look
+                wasSeen = there; wasThere = it.HasBody; last = it.transform.position;
+            }
+        }
+        yield return Watch(WalkTo(new Vector2(-20f, 331.4f))); stick = Vector2.zero; yield return Watch(Turn(180f, 0.4f, 5f)); log.AppendLine("before the crack, 5 s with the back to it: " + Say()); Must(it.Mind.State == FollowerState.Hidden && steps == 0 && Vector3.Distance(it.transform.position, place) < 0.05f, "it moved before you walked past it"); yield return Watch(Turn(-180f, 0.4f, 0.4f));
+        ScreenCapture.CaptureScreenshot("../builds/check/cave-1-across-the-crack.png"); yield return Wait(0.1f);
+        yield return Watch(JumpTo(new Vector2(-20.6f, 338.2f), 1)); yield return Watch(WalkTo(new Vector2(-23.4f, 339.6f))); stick = Vector2.zero; yield return Watch(Turn(-90f, 0.4f, 5f)); log.AppendLine("past it, 5 m away, 5 s without looking: " + Say()); Must(it.Mind.State == FollowerState.Hidden && steps == 0, "it started while you were still near it");
+        yield return Watch(Turn(180f, 0.4f, 0.6f)); ScreenCapture.CaptureScreenshot("../builds/check/cave-2-the-three.png"); yield return Wait(0.1f); log.AppendLine("  looks at the three: " + Say()); Must(it.HasBody && it.IsSeen, "you do not see it at its place");
+        // Walks backwards to the far corner of the hall with the eyes on it: more than ten metres of way, and it must stay
+        yield return Watch(WalkTo(new Vector2(-29f, 338.6f))); stick = Vector2.zero; yield return Watch(Wait(4f)); log.AppendLine($"11 m of way from it, 4 s with the eyes on it (trail {it.Trail.Length:0.0} m): " + Say()); Must(it.Mind.State == FollowerState.Hidden && steps == 0 && it.HasBody, "it left its place while you looked at it");
+        float away = clock; yield return Watch(Turn(-180f, 0.4f, 0f)); while (it.Mind.State == FollowerState.Hidden && clock - away < 6f) yield return Watch(Wait(Dt)); log.AppendLine($"  looks away: it walks after {clock - away:0.0} s. " + Say()); Must(it.Mind.State != FollowerState.Hidden, "it never started");
+        yield return Watch(Wait(0.6f)); yield return Watch(Turn(180f, 0.35f, 0.5f)); ScreenCapture.CaptureScreenshot("../builds/check/cave-3-one-is-missing.png"); yield return Wait(0.1f); log.AppendLine("  looks back: " + Say()); Must(it.Mind.State == FollowerState.Stands && it.IsSeen, "looking at it does not hold it"); float held = it.Mind.Behind; yield return Watch(Wait(2f)); Must(Mathf.Abs(it.Mind.Behind - held) < 0.01f, "it came closer while you looked at it");
+        // Down the corridor. At its end stands a likeness: you stand and stare at that one, and the real one comes
+        yield return Watch(Turn(-90f, 0.35f, 0f)); /* the view looks down the corridor again */ int before = caught; yield return Watch(WalkTo(new Vector2(-27.5f, 342.2f))); yield return Watch(WalkTo(new Vector2(-27.5f, 347f))); stick = Vector2.zero; float stare = clock; ScreenCapture.CaptureScreenshot("../builds/check/cave-4-the-one-ahead.png");
+        while (caught == before && clock - stare < 8f) yield return Watch(Wait(Dt)); log.AppendLine($"stands in the corridor and stares at the one ahead: caught after {clock - stare:0.0} s, {steps} steps heard"); Must(caught > before, "staring at a likeness held the real one");
+        while (flow.Now != GameFlow.State.Playing) yield return null; yield return Wait(0.5f); log.AppendLine($"  back at {Pos}, {run.Lights} lights. It: " + Say());
+        yield return Watch(Turn(180f, 0.35f, 0.6f)); ScreenCapture.CaptureScreenshot("../builds/check/cave-5-after-the-catch.png"); yield return Wait(0.1f); log.AppendLine("  looks behind after the catch: " + Say()); yield return Watch(Turn(-180f, 0.35f, 0f));
+        log.AppendLine($"the cave: {(bad == 0 ? "KEEPS ITS PROMISES" : bad + " BROKEN")}. It moved {moved} times while somebody looked");
+        it.CaughtHero -= hit; it.Stepped -= foot;
     }
 
     // Three players in the test room of the follower: one runs and never looks, one stands still, one looks back at corners.

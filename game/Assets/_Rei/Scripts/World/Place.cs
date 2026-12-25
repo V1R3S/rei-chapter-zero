@@ -17,6 +17,8 @@ namespace Rei
         [Tooltip("The way it comes from, up to the start.")] public Transform[] followerWay = new Transform[0];
         [Tooltip("Part of its full speed. Slower where the player meets it for the first time.")] [Range(0.5f, 1f)] public float followerPace = 1f;
         [Tooltip("Metres behind the hero where it starts and stays while the hero runs. Less: you may stand still for a shorter time.")] [Range(6f, 20f)] public float followerRoom = 15f;
+        [Tooltip("The cave: it does not come in behind you. It stands here, between figures that look like it, until you have walked past it and look away.")] public Transform followerStands;
+        [Tooltip("Whoever is in here has walked past it.")] public Collider followerPassed;
 
         [Header("Light")]
         [Tooltip("0: under the open sky. 1: deep in the mountain, only small lights.")] [Range(0f, 1f)] public float darkness;

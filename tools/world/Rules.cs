@@ -37,7 +37,9 @@ public static partial class Map
         }
         if (world.Find("Place_4_Cave"))
         {
-            var p = MakePlace(world, "Place_4_Cave", 4, CaveStart, null, null, new[] { new Vector3(-20f, 20f, 316f), CaveStart }, false, CaveMarks); p.darkness = 1f; p.followerPace = 1.24f; /* a little faster than you: one stumble, and you have to look back */ all.Insert(1, p);
+            var p = MakePlace(world, "Place_4_Cave", 4, CaveStart, null, null, new[] { CaveStand }, false, CaveMarks); p.darkness = 1f; p.followerPace = 1.24f; /* a little faster than you: one stumble, and you have to look back */ all.Insert(1, p);
+            // It does not come in behind you: it stands between its likenesses, and your way becomes its way when you have walked past it (Follower.BeginStanding)
+            p.followerStands = p.followerWay[0]; p.followerStands.name = "It stands here first"; p.followerStands.rotation = Quaternion.Euler(0f, CaveStandYaw, 0f); var past = T("Past the one that stands", p.transform.Find("Rules"), CavePast.center); past.gameObject.layer = ZoneLayer; var pastBox = past.gameObject.AddComponent<BoxCollider>(); pastBox.isTrigger = true; pastBox.size = CavePast.size; p.followerPassed = pastBox; EditorUtility.SetDirty(p);
         }
         if (world.Find("Place_3_Gorge")) all.Insert(1, MakePlace(world, "Place_3_Gorge", 3, GorgeStart, LooksOf(world, "Place_3_Gorge"), GorgeLamp, null, true));
         if (world.Find("Place_2_Grass"))

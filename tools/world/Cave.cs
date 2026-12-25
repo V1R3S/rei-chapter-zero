@@ -8,6 +8,25 @@ public static partial class Map
 
     static readonly float[] CaveViews = { -40f, 90f, 0f, 0f, 90f }; // degrees: from there you look along the way
 
+    // The one that follows does not come in behind you any more (Khaled, 2026-12-26). It stands here, behind the first crack, between two figures that look
+    // exactly like it, and you have to walk past it. Whoever is in the box has done that.
+    public static readonly Vector3 CaveStand = new Vector3(-17.9f, 20f, 340.9f); const float CaveStandYaw = 188f;
+    static readonly Bounds CavePast = new Bounds(new Vector3(-26.4f, 19f, 342f), new Vector3(9.2f, 12f, 9.6f));
+
+    // Figures that look like it and never move: x, z, where they look, how they stand (TwinStance: 0 straight, 1 head on the shoulder, 2 one arm a little raised, 3 leans on a wall), to which side.
+    // Never in the way. Two flank the real one. Some stand ahead of you, at the end of a corridor and beside a mushroom: you stare forward, and the real one gains ground.
+    // Some stand along the walls of the last hall: when you turn round at the old door, one quick look is not enough.
+    static readonly (float x, float z, float yaw, int stance, bool left, float y)[] CaveLikenesses =
+    {
+        (-19.4f, 341.2f, 174f, 1, true, float.NaN), (-16.4f, 341.3f, 200f, 2, false, float.NaN), // beside the real one
+        (-28.9f, 354.1f, 172f, 2, true, float.NaN),   // the end of the corridor down: you run straight at it
+        (-10.7f, 354.2f, 262f, 0, false, float.NaN),  // the end of the corridor across. Not in the corner behind your next turn: there the camera stands
+        (-26.7f, 373.0f, 100f, 1, false, 12.2f), (-3.3f, 375.3f, 262f, 3, true, 12.2f), // on two shelves in the walls of the deep hall, where nobody can go: they watch you jump
+        // The last hall. The camera follows you eight metres further south, so nothing stands in its lane. One waits beside the old door. Two stand at the far wall,
+        // each beside a crystal, in the gaps between the pillars: you see them from the door when you turn round, far behind the real one.
+        (-5.4f, 401.6f, 152f, 1, false, float.NaN), (-7.9f, 388.3f, 14f, 2, false, float.NaN), (-0.4f, 388.4f, 350f, 0, true, float.NaN)
+    };
+
     public static readonly P[] CaveWay =
     {
         new P(-20f, 326.6f), new P(-20f, 332.2f), new P(-20.6f, 338.2f, 0, 'j'), new P(-27.5f, 342f), new P(-27.5f, 352.4f), new P(-12.6f, 352.4f), new P(-12.4f, 362f), new P(-10f, 366.7f), new P(-8.5f, 373f, 0, 'j'), new P(-9.3f, 374f), new P(-13.5f, 379.2f, 0, 'j'), new P(-14.5f, 378.8f), new P(-20f, 376.6f, 0, 'j'), new P(-20.6f, 377.2f), new P(-22.8f, 383f, 0, 'j'),
@@ -36,7 +55,7 @@ public static partial class Map
         var scene = EditorSceneManager.GetActiveScene(); if (scene.path != ScenePath) return "Open " + ScenePath + " first";
         foreach (var stray in scene.GetRootGameObjects().Where(g => g.name == "Glow").ToArray()) UnityEngine.Object.DestroyImmediate(stray); // glows of signs that are gone: they lay at the middle of the world
         Materials(); mats.Clear(); meshes.Clear(); var world = GameObject.Find("World").transform; Group(world, "Place_4_Cave");
-        CaveMouth(); CaveRock(); Shell(); CaveFloors(); MushroomHall(); DeepHall(); Mine(); HallOfPillars();
+        CaveMouth(); CaveRock(); Shell(); CaveFloors(); MushroomHall(); DeepHall(); Mine(); HallOfPillars(); Likenesses();
         // Gold comes in from the exit: the way out is the one warm thing you see across the last hall.
         Shine(art, new Vector3(RoadX, 6.2f, 403.2f), "#ffc24a", 0.9f, 6.5f);
         // Old miners' lanterns beside the way: amber in the blue, one in every room, never where you wait in the dark.
@@ -113,6 +132,23 @@ public static partial class Map
         Put("Mine_Door_Frame_a", art, new Vector3(-2.5f, 4f, 402.5f));
     }
 
+    // The same model, the same cloth and the same shadow as the one that follows. Likeness.cs puts each into its pose once.
+    static void Likenesses()
+    {
+        var g = T("Likenesses", place); var file = Load<GameObject>("Art/Models/Twin.fbx") ?? throw new Exception("No model Twin"); var dark = Load<Material>("Art/Materials/Paint_Twin.mat") ?? throw new Exception("No Paint_Twin: Map.Rules() makes it");
+        foreach (var (x, z, yaw, stance, left, up) in CaveLikenesses)
+        {
+            float y = float.IsNaN(up) ? CaveFloor(x, z) : up; var root = T("Likeness", g, new Vector3(x, y, z), Quaternion.Euler(0f, yaw, 0f));
+            var twin = (GameObject)PrefabUtility.InstantiatePrefab(file); twin.name = "Twin"; twin.transform.SetParent(root, false); var rig = twin.AddComponent<ToyRig>();
+            var skin = twin.GetComponentInChildren<SkinnedMeshRenderer>() ?? throw new Exception("Twin.fbx has no skin"); skin.sharedMaterial = dark; skin.updateWhenOffscreen = true; skin.shadowCastingMode = ShadowCastingMode.On; skin.receiveShadows = false;
+            var spot = GameObject.CreatePrimitive(PrimitiveType.Cylinder); spot.name = "Shadow on the ground"; UnityEngine.Object.DestroyImmediate(spot.GetComponent<Collider>()); spot.transform.SetParent(root, false); var disc = spot.GetComponent<MeshRenderer>(); disc.sharedMaterial = Load<Material>("Art/Materials/Shadow.mat"); disc.shadowCastingMode = ShadowCastingMode.Off; disc.receiveShadows = false; Set(spot.AddComponent<GroundShadow>(), ("other", root), ("disc", disc), ("ground", 1 << Ground | 1 << Cover));
+            Set(root.gameObject.AddComponent<Likeness>(), ("rig", rig), ("skin", skin), ("stance", stance), ("toItsLeft", left));
+        }
+        // The one on the shelf: a ledge in the wall, and a small light beside it, like the other shelves down there
+        Crag("Shelf of the one that watches", art, -27.1f, 373.0f, 3.2f, 3.6f, 9.6f, 12.2f, 1.2f, 7531, "Grey_Cave", NoCollider); Shroom(art, 'd', -26.5f, 374.3f, 130f, 0.8f, true, 12.1f);
+        Crag("Shelf of the one that watches", art, -2.9f, 375.3f, 3.2f, 3.6f, 9.6f, 12.2f, 1.2f, 7532, "Grey_Cave", NoCollider); Shroom(art, 'd', -3.4f, 373.9f, 20f, 0.75f, true, 12.1f);
+    }
+
     static void FallInto(string name, float x, float y, float z, float w, float h, float d)
     {
         var fall = T(name, zones, new Vector3(x, y, z)); fall.gameObject.layer = ZoneLayer; var box = fall.gameObject.AddComponent<BoxCollider>(); box.isTrigger = true; box.size = new Vector3(w, h, d); Set(fall.gameObject.AddComponent<FallZone>(), ("hero", UnityEngine.Object.FindAnyObjectByType<HeroMove>(FindObjectsInactive.Include)));
@@ -169,7 +205,7 @@ public static partial class Map
         // Behind you on the left the oldest one with its family, on the right two that lean on each other
         Shroom(a, 'a', -27.0f, 328.3f, 20f, 1.12f); Shroom(a, 'c', -28.6f, 331.1f, 75f, 0.85f); Shroom(a, 'e', -25.2f, 329.9f, 0f, 1f, false); Shroom(a, 'b', -14.6f, 330.2f, -55f, 1.15f); Shroom(a, 'e', -16.6f, 331.3f, 140f, 1.1f, false); Shroom(a, 'e', -17.2f, 326.9f, 60f, 1.2f);
         // Behind the crack
-        Shroom(a, 'a', -14.9f, 340.0f, 130f, 1.25f); Shroom(a, 'd', -17.2f, 341.4f, 200f, 0.9f, false); Shroom(a, 'c', -28.7f, 339.0f, -80f, 0.9f); Shroom(a, 'e', -22.4f, 341.6f, 220f, 0.9f, false);
+        Shroom(a, 'a', -14.9f, 340.0f, 130f, 1.25f); Shroom(a, 'd', -13.5f, 338.6f, 200f, 0.9f, false); /* it stood where the three figures stand now */ Shroom(a, 'e', -16.9f, 339.3f, 20f, 1.15f); Shroom(a, 'e', -19.9f, 340.5f, 150f, 0.9f); /* small lights at their feet: dark cloth needs a light from the front, or the three are one black spot */ Shroom(a, 'c', -28.7f, 339.0f, -80f, 0.9f); Shroom(a, 'e', -22.4f, 341.6f, 220f, 0.9f, false);
         foreach (var (model, x, z, yaw) in new[] { ("Puddle_a", -23.5f, 327.7f, 20f), ("Puddle_b", -17.6f, 329.4f, 70f), ("Puddle_a", -18.1f, 339.9f, 112f) }) Put(model, a, new Vector3(x, 20.01f, z), yaw);
         // Others tried this way before: one ear of cloth, and small mushrooms have grown around it
         Shroom(a, 'f', -23.0f, 330.9f, 70f, 1f, false); Put("Lost_Ear", a, new Vector3(-23.0f, 20f, 330.9f), 116f);
@@ -180,7 +216,7 @@ public static partial class Map
         foreach (var (model, x, y, z, size) in new[] { ("Root_a", -24.4f, 28.6f, 326.4f, 1.5f), ("Root_b", -16.2f, 28.4f, 341.2f, 1.4f), ("Root_a", -26f, 25.6f, 348.4f, 1f), ("Root_b", -14.2f, 21.2f, 354.2f, 1f) }) Put(model, a, new Vector3(x, y, z), x * 53f % 360f, size);
         LitSign("Sign behind the crack", -24.1f, 20f, 341.5f, -8f, -1);
         // The corridors: one light at every corner. Three black eyes lie in a row on a stone
-        Shroom(a, 'd', -29.1f, 346.4f, 10f, 0.95f, true, CaveFloor(-29.1f, 346.4f) - 0.08f); Shroom(a, 'c', -29.0f, 353.8f, 48f, 0.8f); Put("Lost_Buttons", a, new Vector3(-27.5f, 17f, 354.3f), 14f); Shroom(a, 'e', -20.1f, 354.2f, 0f, 1.25f, true, CaveFloor(-20.1f, 354.2f) - 0.13f);
+        Shroom(a, 'd', -29.1f, 346.4f, 10f, 0.95f, true, CaveFloor(-29.1f, 346.4f) - 0.08f); Shroom(a, 'c', -29.2f, 350.9f, 48f, 0.8f); /* moved up the corridor: a figure stands in the corner now, and this is its light */ Put("Lost_Buttons", a, new Vector3(-27.5f, 17f, 354.3f), 14f); Shroom(a, 'e', -20.1f, 354.2f, 0f, 1.25f, true, CaveFloor(-20.1f, 354.2f) - 0.13f);
         /* no crystal on the wall here: it floated at head height (Khaled) */ Shroom(a, 'b', -10.9f, 350.2f, -70f, 0.72f); Shroom(a, 'd', -14.3f, 360.4f, -14f, 1.1f, true, CaveFloor(-14.3f, 360.4f) - 0.08f);
     }
 

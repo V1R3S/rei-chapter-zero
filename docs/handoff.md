@@ -2,6 +2,15 @@
 
 **Updated:** 2026-12-25, after an audit of the repository, its fixes ("The audit", below), and a section "Made with Tripo" at the top of the README. For a new session in Claude Code or Codex: read `AGENTS.md`, then this page.
 
+## The night of 2026-12-26: places 3, 4 and 5 (Khaled's order, in work)
+Khaled: places 3, 4 and 5 do not carry the idea far enough (two dangers, one pair of eyes). The order of the night: cave, then road, then gorge, one finished before the next, a local commit after each, nothing pushed. His whole order is the first message of that night in the session record, and the decisions are the lines of 2026-12-26 in `docs/decisions.md`.
+
+- **The cave is done (commit "feat: the cave").** Nine figures that look exactly like what follows you stand in it and never move (`Likeness.cs`, placed by `CaveLikenesses` in `tools/world/Cave.cs`). The real one does not come in behind you any more: it stands behind the first crack between two of them, and starts only when you are about ten metres of way past it and do not look (`Follower.BeginStanding`, `FollowerMind.StandsFirst`, `Place.followerStands`). In the cave it only stands in three quiet poses (`TwinStance.cs`), like the figures. After a catch it starts 10.5 m behind you on your way as before; if you wake up at the first mark, it stands at its place again.
+  - **Checked by scripts:** `Player.Run("cave")` plays the six promises (it does not move before you have passed it, not while you are near, not while you look; looking at a likeness does not hold it; after a catch it stands at its place) and says KEEPS ITS PROMISES. `careful4` 29.0 s and not caught, as before. `clumsy4` is caught once at the old door, as before. 46 rule tests pass, two of them new. `check.mjs game` passes.
+  - **Looked at by Claude:** pictures from the player's camera, before and after, in `builds/check/night2/` (private).
+  - **Not played by a person.** Weak: from the side the three in the first hall are dark on dark. The figure on the left shelf of the deep hall is hard to see. Nobody has heard if the first steps explain it.
+- **Next: the road, then the gorge.** If this section still says so, the night stopped here.
+
 ## Goal right now
 The game in the look **Midnight Rain**, on the branch `midnight-rain`, as Khaled wants it after his 35 points (short in `docs/decisions.md`). His word overrides every critic. The four commits of the night (`5015c28`, `4e4aff6`, `ec03016`, `698c8f5`) are explained at the top of `docs/for-khaled.md`. **Where we stopped: Khaled found the look of stage 2 very cheap. It has a new light now, after his four paintings. Nobody will play that stage: he watches it and says what to improve.** Next: his improvements, and Tripo again: 39 models are made, 23 of them stand in the game, and Khaled will send new files for the ten that wait. Builds, trailer, voice over and gameplay video come last.
 

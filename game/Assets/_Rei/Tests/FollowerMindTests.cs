@@ -48,6 +48,37 @@ namespace Rei.Tests
             return -1f;
         }
 
+        // The cave: it stands at the first point of the way and stays there, however long you look, until you are far enough past it and look away.
+        [Test]
+        public void WhereItStandsFirstItStaysUntilYouLookAway()
+        {
+            trail.Begin(new[] { Vector3.zero });
+            hero = Vector3.zero;
+            mind.StandsFirst = true;
+            mind.Room = 10.5f;
+            mind.Begin();
+            Run(4f, true, Vector3.forward * 5.4f); // you run away from it and look at it all the time
+            Assert.AreEqual(FollowerState.Hidden, mind.State);
+            Assert.AreEqual(0f, mind.Metre, 0.001f, "what you look at has not moved");
+            Run(0.1f, false, Vector3.forward * 5.4f);
+            Assert.AreEqual(FollowerState.Walks, mind.State);
+            Assert.Less(mind.Metre, 1.5f, "it starts from where it stood");
+        }
+
+        [Test]
+        public void WhereItStandsFirstItDoesNotStartWhileYouAreNear()
+        {
+            trail.Begin(new[] { Vector3.zero });
+            hero = Vector3.zero;
+            mind.StandsFirst = true;
+            mind.Room = 10.5f;
+            mind.Begin();
+            Run(1.5f, false, Vector3.forward * 5.4f); // 8 m past it, and you do not look
+            Assert.AreEqual(FollowerState.Hidden, mind.State);
+            Run(5f, false, Vector3.zero);
+            Assert.AreEqual(FollowerState.Hidden, mind.State, "near it you may stand as long as you like");
+        }
+
         [Test]
         public void ItIsSilentAndHiddenFirst()
         {

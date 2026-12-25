@@ -223,7 +223,8 @@ namespace Rei
             giantsLight.HasFollower = place.hasFollower;
             giantsLight.IsNew = place.number == 1;
             follower.Mind.IsNew = place.number == 2; // the first time that somebody follows you
-            if (place.hasFollower) follower.Begin(place.followerWay, place.followerPace, place.followerRoom);
+            if (place.hasFollower && place.followerStands) follower.BeginStanding(place.followerStands, place.followerPassed, place.followerPace, place.followerRoom);
+            else if (place.hasFollower) follower.Begin(place.followerWay, place.followerPace, place.followerRoom);
             else follower.SwitchOff();
             giantsLight.NeedsHelp = follower.NeedsHelp = false;
             safePlace.Begin(place);

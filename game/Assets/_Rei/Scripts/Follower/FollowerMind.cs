@@ -36,6 +36,11 @@ namespace Rei
 
         /// <summary>The first meeting is safe: until the player has once looked at it from near, it stops a little behind you and waits.</summary>
         public bool IsNew { get; set; }
+        /// <summary>
+        /// The cave: it does not come in behind you. It stands at the first point of the way, and stays there while you are near
+        /// or look at it. Only when you are far enough past it and look away, it starts from there.
+        /// </summary>
+        public bool StandsFirst { get; set; }
 
         float quiet, sinceStep, waited, seenFor, begun;
 
@@ -53,6 +58,7 @@ namespace Rei
             quiet = settings.silence;
             begun = trail.Length;
             Caught = false;
+            Metre = Mathf.Max(0f, trail.Length - Room);
         }
 
         public void SwitchOff() => State = FollowerState.Off;
@@ -68,7 +74,7 @@ namespace Rei
             if (State == FollowerState.Hidden)
             {
                 quiet -= time;
-                Metre = Mathf.Max(0f, trail.Length - Room);
+                if (!StandsFirst) Metre = Mathf.Max(0f, trail.Length - Room); // where it stands first, it stays until it walks: what you see never moves
                 // It never appears in the picture, and it waits until you are far enough ahead.
                 if (quiet > 0f || seen || Behind < Room - 0.5f || trail.Length < begun + Awake) return;
                 State = FollowerState.Walks;
