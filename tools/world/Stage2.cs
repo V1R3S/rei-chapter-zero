@@ -55,17 +55,38 @@ public static partial class Map
         // ---- the places
         var s2 = new S2Parts { hero = hero, flow = flow, brain = brain, follower = follower };
         var places = new List<Place> { S2Road(world, s2), S2Town(world, s2), S2Sea(world, s2), S2Works(world, s2), S2Shore(world, s2) };
+        // What you see is what hides you. Every thing throws the shadow of its own shape, and things that stand alone stop the giant's light
+        // in exactly that shape. The unseen blocks stay (the dark behind a stall is at least as big as the shadow you see), but they draw no
+        // shadow of their own any more: a clean rectangle on the sand looked like a test zone. Passages and the hall keep theirs: they must be dark.
+        string[] noShadow = { "Dune", "Drift", "Clock_Face", "Lantern", "Ruin_Floor" }, alone = { "Desert_Palm", "Desert_Cactus", "Desert_Jar", "Desert_Rib", "Desert_Spine", "Desert_Hour", "Desert_Milestone", "Desert_Carousel", "Desert_Ruin_Pillar", "Desert_Ruin_Arch", "Desert_Anchor", "Desert_Button", "Desert_Umbrella", "Desert_Deck", "Desert_Bird", "Desert_Well" };
+        foreach (var p in places)
+        {
+            foreach (var block in p.transform.Find("Blocks").GetComponentsInChildren<MeshRenderer>(true))
+                if (block.shadowCastingMode == ShadowCastingMode.ShadowsOnly && !block.name.Contains(", wall") && !block.name.Contains(", roof") && !block.name.Contains("works")) block.enabled = false;
+            foreach (Transform thing in p.transform.Find("Art"))
+            {
+                if (noShadow.Any(thing.name.Contains) || thing.GetComponent<ParticleSystem>()) continue;
+                foreach (var r in thing.GetComponentsInChildren<MeshRenderer>(true))
+                {
+                    if (!r.sharedMaterial || r.sharedMaterial.name.StartsWith("Sand_") || r.sharedMaterial.name.StartsWith("Stage2_")) continue;
+                    r.shadowCastingMode = ShadowCastingMode.On;
+                    if (alone.Any(thing.name.StartsWith) && !r.GetComponent<Collider>()) { r.gameObject.layer = Cover; r.gameObject.AddComponent<MeshCollider>().sharedMesh = r.GetComponent<MeshFilter>().sharedMesh; }
+                }
+            }
+        }
         // A lamp on a stall glows like a warm window of stage 1 (the glow sits in the points of the model). Here only the lantern of the ship
         // and the windows of the bus are warm: every other lamp is nearly out. So the models of this stage get a paint of their own.
         string dryPath = Root + "Art/Materials/Paint_Stage2.mat"; AssetDatabase.DeleteAsset(dryPath); var dry = new Material(Mat(Paint)) { name = "Paint_Stage2" };
         dry.SetFloat("_GlowPower", dry.GetFloat("_GlowPower") * 0.22f); dry.SetFloat("_Wet", 0f); dry.SetFloat("_Moss", 0f); AssetDatabase.CreateAsset(dry, dryPath);
         // Bone is the "something white in the sea": a little light of its own, or the ribs are dark slate against the sky.
         string bonePath = Root + "Art/Materials/Paint_Bone.mat"; AssetDatabase.DeleteAsset(bonePath); var bone = new Material(dry) { name = "Paint_Bone" }; bone.SetFloat("_Lift", 0.15f); AssetDatabase.CreateAsset(bone, bonePath);
+        // Heaps of sand and far dunes were smooth bright orange lumps on the darker land: they get the color of the land.
+        string heapPath = Root + "Art/Materials/Paint_Heap.mat"; AssetDatabase.DeleteAsset(heapPath); var heap = new Material(dry) { name = "Paint_Heap" }; heap.SetColor("_BaseColor", new Color(0.56f, 0.5f, 0.46f, 1f)); AssetDatabase.CreateAsset(heap, heapPath);
         foreach (var r in world.GetComponentsInChildren<MeshRenderer>(true))
         {
             if (r.sharedMaterial != Mat(Paint) || !r.gameObject.activeInHierarchy) continue; string of = r.transform.parent ? r.transform.parent.name : "";
             if (of.Contains("Lantern") || of == "Bus") continue;
-            r.sharedMaterial = of.StartsWith("Desert_Rib") || of.StartsWith("Desert_Spine") || of.StartsWith("Desert_Skull") || of.StartsWith("Desert_Button") ? bone : dry;
+            r.sharedMaterial = of.StartsWith("Desert_Rib") || of.StartsWith("Desert_Spine") || of.StartsWith("Desert_Skull") || of.StartsWith("Desert_Button") ? bone : of.StartsWith("Desert_Drift") || of.StartsWith("Desert_Dune") ? heap : dry;
         }
         // how big the giant is in each place: its feet stand on the land under its lamp
         var giant = GameObject.Find("_Light").transform.Find("Giant"); var lampOfGiant = (Transform)new SerializedObject(brain).FindProperty("lamp").objectReferenceValue;
@@ -98,7 +119,7 @@ public static partial class Map
         {
             View("The caravan road", -200f, 88f, 10.5f, 4.2f, 3f, 46f), View("Gate house", 88f, 103f, 6f, 3f, 2f, 50f, false), View("The sunken town", 103f, 193f, 10.5f, 4.2f, 3f, 46f), View("Arcade", 193f, 207f, 6f, 3f, 2f, 50f, false),
             View("The bone sea", 207f, 303f, 10.5f, 4.4f, 2f, 46f), View("Mouth of the skull", 303f, 320f, 6f, 2.8f, 0f, 54f, false), View("The works", 320f, 390f, 8.5f, 3.2f, 1f, 56f, false), View("Stairs to the clock", 390f, 406f, 6f, 2.8f, -3f, 54f, false),
-            View("The clock", 406f, 446f, 11.5f, 7.6f, 15f, 50f), /* from above: from the height of the rabbit its face was a tiled floor beside a fence */ View("The shore", 446f, 900f, 10.5f, 3.6f, -3f, 46f), /* and here you look up: the giant is right above you */
+            View("The clock", 406f, 446f, 11.5f, 7.6f, 15f, 50f), /* from above: from the height of the rabbit its face was a tiled floor beside a fence */ View("The shore", 446f, 900f, 12.5f, 3.2f, -7f, 37f), /* and here you look up: the giant is right above you */
         };
         EditorUtility.SetDirty(cam);
         Set(UnityEngine.Object.FindAnyObjectByType<CameraRig>(), ("settings", cam)); Set(UnityEngine.Object.FindAnyObjectByType<MouseLook>(FindObjectsInactive.Include), ("settings", cam));

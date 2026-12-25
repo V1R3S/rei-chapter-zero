@@ -88,10 +88,10 @@ MonoBehaviour:
   - name: The shore
     fromZ: 446
     toZ: 900
-    behind: 10.5
-    above: 3.6
-    down: -3
-    lens: 46
+    behind: 12.5
+    above: 3.2
+    down: -7
+    lens: 37
     mayLookThrough: 1
   dampingSide: 0.6
   dampingUp: 0.7
