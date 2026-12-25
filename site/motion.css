@@ -48,6 +48,7 @@
   /* Night: the title rises like the moon, the gold line lights like a lantern, the trailer opens like a shutter. */
   .pitch.in h2 { animation: moonrise 1.2s cubic-bezier(.2, .7, .2, 1) backwards; }
   .pitch.in .words { animation: rise .8s var(--ease) .4s backwards; }
+  .pitch.in .play { animation: rise .8s var(--ease) .7s backwards; }
   .pitch.in .soon { animation: lantern .9s linear 1s backwards; }
   .trailer.in { animation: shutter .9s cubic-bezier(.7, 0, .2, 1) .15s backwards; }
   .trailer.in > :is(img, svg) { animation: settle 1.6s var(--ease) .3s backwards; }
