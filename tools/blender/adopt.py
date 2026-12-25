@@ -3,7 +3,6 @@
     blender -b --factory-startup --disable-autoexec -P tools/blender/adopt.py -- look <file.glb>           a sheet of every piece in the file, with its name
     blender -b --factory-startup --disable-autoexec -P tools/blender/adopt.py -- make                      every model of tools/blender/adopted.py
     blender -b --factory-startup --disable-autoexec -P tools/blender/adopt.py -- make Well Bus             only these
-    blender -b --factory-startup --disable-autoexec -P tools/blender/adopt.py -- tripo [Phone_Box]         Khaled's Tripo models of tools/blender/tripo_list.py, written as Tripo_<name>.fbx
 
 The files of other people have pictures laid on them, and every author paints differently. Ours have none: the color sits in
 the points and the material is one of the layers of the world (kit.MAT, drawn by World.shader). So this
@@ -397,7 +396,7 @@ def look(path):
 
 
 def make(only, which="adopted"):
-    """which: the list to read. "adopted" (models of other makers) or "tripo_list" (Khaled's Tripo models, written as Tripo_<name>.fbx)."""
+    """which: the list to read, a file beside this one. Khaled's Tripo models do not come through here: tools/blender/tripo.py keeps their pictures."""
     spec = importlib.util.spec_from_file_location(which, os.path.join(HERE, which + ".py"))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -435,7 +434,5 @@ def make(only, which="adopted"):
 args = sys.argv[sys.argv.index("--") + 1:]
 if args[0] == "look":
     look(os.path.abspath(args[1]))
-elif args[0] == "tripo":
-    make(args[1:], "tripo_list")
 else:
     make(args[1:])

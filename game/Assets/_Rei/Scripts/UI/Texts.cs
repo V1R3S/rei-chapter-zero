@@ -90,7 +90,12 @@ namespace Rei
         public static string ModelsBy => In(modelsBy);
         public static string MadeWithTripo => In(madeWithTripo);
         /// <summary>What was made with Tripo 3D and stands in the game. Empty until the first such model is in: the credits never claim what is not true.</summary>
-        public static readonly string[] TripoModels = { };
+        /// Every name here has its link and its pictures in tripo/README.md and its line in docs/asset-log.csv (tools/check.mjs looks).
+        public static string[] TripoModels => System.Array.ConvertAll(tripoModels, In);
+        static readonly string[][] tripoModels =
+        {
+            new[] { "the telephone box", "كشك الهاتف", "电话亭" },
+        };
         public static string RestShort => In(restShort);
         public static string MoreAt => In(moreAt);
         public static string ComingSoon => In(comingSoon);

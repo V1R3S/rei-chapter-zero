@@ -5,19 +5,31 @@ public static partial class Map
 {
     // layer: what it is made of for the rain (how wet and shiny it gets, if moss grows on it). tint and dull pull its colors into the night.
     // cut > 0: leaf cards. They are see-through where their picture is empty, and they are seen from both sides.
-    static void ForeignMat(string piece, int layer, string tint = "#aeb9be", float dull = 0.3f, float wet = 0.8f, float moss = 0.5f, float cut = 0f, float bump = 1f, float lift = 0f)
+    static void ForeignMat(string piece, int layer, string tint = "#aeb9be", float dull = 0.3f, float wet = 0.8f, float moss = 0.5f, float cut = 0f, float bump = 1f, float lift = 0f, string folder = "Art/Foreign/")
     {
         MakeMat(piece, tint, layer, 1f, bump, true, null, 0f, 0f, true); var m = Load<Material>("Art/Materials/" + piece + ".mat");
         m.SetFloat("_Textured", 1f); m.SetFloat("_Painted", 0f);
-        m.SetTexture("_ColorMap", Load<Texture2D>("Art/Foreign/" + piece + "_Color.png") ?? throw new Exception("No picture " + piece + "_Color.png: tools/blender/foreign.py makes it"));
-        m.SetTexture("_NormalMap", Load<Texture2D>("Art/Foreign/" + piece + "_Normal.png"));
+        m.SetTexture("_ColorMap", Load<Texture2D>(folder + piece + "_Color.png") ?? throw new Exception("No picture " + folder + piece + "_Color.png: tools/blender/foreign.py or tripo.py makes it"));
+        m.SetTexture("_NormalMap", Load<Texture2D>(folder + piece + "_Normal.png"));
         m.SetFloat("_Dull", dull); m.SetFloat("_Wet", wet); m.SetFloat("_Moss", moss); m.SetFloat("_Cut", cut); m.SetFloat("_Cull", cut > 0f ? 0f : 2f); m.SetFloat("_Lift", lift); if (cut > 0f) m.SetFloat("_SeeThrough", 0.5f);
         EditorUtility.SetDirty(m); mats.Remove(piece);
+    }
+
+    // Khaled's models from Tripo 3D (tools/blender/tripo.py, the list with every link is tools/blender/tripo_list.py). Each brings the picture Tripo painted
+    // and the bumps of its high model. A line here is only needed for a model that is really in Art/Models: one that is still to come is skipped.
+    static void TripoMat(string name, int layer, string tint = "#aeb9be", float dull = 0.3f, float wet = 0.8f, float moss = 0.5f, float bump = 1f, float lift = 0f)
+    {
+        if (Load<GameObject>("Art/Models/Tripo_" + name + ".fbx")) ForeignMat("Tripo_" + name, layer, tint, dull, wet, moss, 0f, bump, lift, "Art/Tripo/");
+    }
+    static void TripoPaints()
+    {
+        TripoMat("Phone_Box", L.Wood, "#ecd9d2", 0.1f, 0.15f, 0.1f, 0.7f, 0.1f); /* warm, only a little wet and a little lifted: with the usual wetness its red went black and shiny like lacquer */
     }
 
     // Every model of another maker gets its paint here. Atelier.Paints() calls it.
     static void ForeignPaints()
     {
+        TripoPaints();
         ForeignMat("Foreign_Well", L.Stone, "#7f8c90", 0.55f, 0.9f, 0.45f); // its red roof is pulled down to dark wet tiles: the market must not shout
         ForeignMat("Foreign_Mushroom", L.Plain, "#c4d6da", 0.05f, 0.9f, 0f, 0f, 1f, 0.55f); // it glows from inside: the lamp of the cave
         ForeignMat("Foreign_Minecart", L.Wood, "#aab3b6", 0.3f, 0.8f, 0.2f);
@@ -38,7 +50,7 @@ public static partial class Map
     static Transform PutForeign(string model, Transform parent, Vector3 at, Quaternion rot, Vector3 scale, string paint = null)
     {
         var g = T(model, parent, at, rot); g.localScale = scale;
-        foreach (var part in Parts(model)) Show(part.mesh, part.name, g, part.at, Quaternion.identity, NoCollider, Mat(paint ?? part.name));
+        foreach (var part in Parts(model)) Show(part.mesh, part.name, g, part.at, Quaternion.identity, NoCollider, Mat(paint ?? part.paint ?? part.name));
         return g;
     }
 

@@ -54,6 +54,16 @@ function checkRepo() {
     .filter(f => !log.some(entry => entry === f || (entry.endsWith("/") && f.startsWith(entry))))
     .forEach(f => problem(`${f} has no line in docs/asset-log.csv`));
 
+  // A Tripo model in the game needs its proof in the same commit: the jam asks for it, and a missing declaration can cost the entry
+  const tripo = files.filter(f => /^game\/Assets\/_Rei\/Art\/Models\/Tripo_[^/]+\.fbx$/.test(f));
+  if (tripo.length) {
+    const rows = read("docs/asset-log.csv").split(/\r?\n/);
+    for (const f of tripo) if (!rows.some(row => row.startsWith(f + ",") && row.includes("tripo3d.ai"))) problem(`${f} has no line of its own in docs/asset-log.csv with its Tripo Studio link`);
+    if (/tripoModels\s*=\s*\{\s*\}/i.test(read("game/Assets/_Rei/Scripts/UI/Texts.cs"))) problem(`${tripo.length} Tripo model(s) in the game, but Texts.TripoModels is empty: the credits do not name them`);
+    for (const doc of ["submission/declaration.md", "README.md", "site/index.html", "submission/itch-page.md"])
+      if (/no (Tripo )?model (made with Tripo 3D )?is in the game|Tripo[^\n|]*\|\s*Nothing yet|Tripo 3D: none yet/i.test(read(doc))) problem(`${doc} still says that no Tripo model is in the game`);
+  }
+
   // The rules load in every session, so they stay short, and what they point to must exist
   const rules = ["AGENTS.md", "CLAUDE.md", ...files.filter(f => /^\.claude\/.*\.md$/.test(f))];
   const lines = read("AGENTS.md").split("\n").length + read("CLAUDE.md").split("\n").length;

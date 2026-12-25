@@ -4,14 +4,15 @@ using UnityEngine;
 namespace Rei.EditorTools
 {
     /// <summary>
-    /// The pictures of models that other people made (Art/Foreign, written by tools/blender/foreign.py): never bigger than 1024 points,
+    /// The pictures of models that other people made (Art/Foreign, written by tools/blender/foreign.py) and of Khaled's models
+    /// from Tripo 3D (Art/Tripo, written by tools/blender/tripo.py): never bigger than 1024 points,
     /// with small copies for far away. The bumps are read as plain numbers: World.shader works out their frame itself.
     /// </summary>
     public class ForeignImport : AssetPostprocessor
     {
         void OnPreprocessTexture()
         {
-            if (!assetPath.Contains("/_Rei/Art/Foreign/")) return;
+            if (!assetPath.Contains("/_Rei/Art/Foreign/") && !assetPath.Contains("/_Rei/Art/Tripo/")) return;
             var picture = (TextureImporter)assetImporter;
             bool bumps = assetPath.EndsWith("_Normal.png");
             picture.textureType = TextureImporterType.Default;

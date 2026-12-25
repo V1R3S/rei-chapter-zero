@@ -61,3 +61,6 @@ __pycache__/
 
 # Khaled's downloads: 2 GB of other people's models, never in this public repository
 /new-assets/
+
+# What Tripo exports: far too big for Git (the telephone box has 167 MB). The link in tripo/README.md opens the same model
+/tripo/**/*.glb
