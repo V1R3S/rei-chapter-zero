@@ -76,17 +76,20 @@ You have eight lives, and each one is a lit window in the village behind you. Yo
 
 Three to five minutes, planned. In English, العربية and 简体中文.
 
-### What you need, and how to start it
+### Requirements, and how to start it
 
 The game will be on the [itch.io page](https://khaled-alkhawaldeh.itch.io/dont-look-away). It is not there yet. This is how it will start:
 
 - **In your browser:** a desktop or laptop computer with a keyboard and a mouse, and a current Chrome, Edge or Firefox. Phones and tablets do not work. Open the page, click "Run game", wait until it has loaded, then click the fullscreen button in the corner.
 - **On Windows:** download the zip, unpack it (right-click, "Extract all") and double-click `DontLookAway.exe`. The first time, Windows may say "Windows protected your PC", because the game is not signed: click "More info", then "Run anyway".
 
-| | What it needs on Windows (an estimate: it was measured on one strong computer only) |
-|---|---|
-| **At least** | Windows 10 or 11, 64-bit. A processor with four cores, 8 GB of memory, graphics from about 2016 or newer with DirectX 11 (for example Intel UHD 620 or GeForce GTX 750 Ti; on such a computer a smaller window helps) and 500 MB of free space |
-| **For a smooth picture at 1080p** | A graphics card like the GeForce GTX 1060 or better |
+| | Minimum | Recommended |
+|---|---|---|
+| **System** | Windows 10 or 11, 64-bit | Windows 10 or 11, 64-bit |
+| **Processor** | Four cores | Four cores |
+| **Memory** | 8 GB | 8 GB |
+| **Graphics** | From about 2016 or newer, with DirectX 11 (for example Intel UHD 620 or GeForce GTX 750 Ti) | GeForce GTX 1060 or better |
+| **Free space** | 500 MB | 500 MB |
 
 ## Five places, one night
 

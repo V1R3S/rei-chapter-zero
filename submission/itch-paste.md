@@ -49,14 +49,16 @@ There are no numbers 2 and 3: they were the old cards, now all in `1-characters.
 
 ## How to start it, and what it needs
 
-To paste when the game is on the page: under the credits, and into the jam form if the Windows zip goes in there. The numbers are an estimate. The game was measured on one strong computer only (RTX 3080), so correct them after the test on an ordinary laptop.
+To paste when the game is on the page: under the credits, and into the jam form if the Windows zip goes in there. For us only, not for the page: the game was measured on one strong computer (RTX 3080), so correct the numbers after the test on an ordinary laptop. Khaled does not want the word "estimate" on the page (2026-12-25).
 
 ```text
 In your browser: a desktop or laptop computer with a keyboard and a mouse, and a current Chrome, Edge or Firefox. Phones and tablets do not work. Open the page, click "Run game", wait until it has loaded, then click the fullscreen button in the corner.
 
 On Windows: download the zip, unpack it (right-click, "Extract all") and double-click DontLookAway.exe. The first time, Windows may say "Windows protected your PC", because the game is not signed: click "More info", then "Run anyway".
 
-What it needs (an estimate: it was measured on one strong computer only): Windows 10 or 11, 64-bit. At least a processor with four cores, 8 GB of memory, graphics from about 2016 or newer with DirectX 11 (for example Intel UHD 620 or GeForce GTX 750 Ti; on such a computer a smaller window helps) and 500 MB of free space. For a smooth picture at 1080p: a graphics card like the GeForce GTX 1060 or better.
+Minimum: Windows 10 or 11, 64-bit. A processor with four cores, 8 GB of memory, graphics from about 2016 or newer with DirectX 11 (for example Intel UHD 620 or GeForce GTX 750 Ti) and 500 MB of free space.
+
+Recommended: the same, with a graphics card like the GeForce GTX 1060 or better.
 ```
 
 ## "Edit theme"

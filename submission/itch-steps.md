@@ -17,7 +17,7 @@ What goes into each field, and why: `submission/itch-paste.md`.
 
 `6-stuck.jpg`, `7-the-bus.jpg`, the banner, the cover, the background and the other texts stay.
 
-The order in the description: `0-blink.gif`, the text of `description.html`, `1-characters.jpg`, `4-five-places.jpg`, `5-how-to-play.jpg`, `6-stuck.jpg`, `7-the-bus.jpg`, `8-what-you-need.jpg`, the text of `credits.html`. There are no numbers 2 and 3: they were the old cards.
+The order in the description: `0-blink.gif`, the text of `description.html`, `1-characters.jpg`, `4-five-places.jpg`, `5-how-to-play.jpg`, `6-stuck.jpg`, `7-the-bus.jpg`, `8-requirements.jpg`, the text of `credits.html`. There are no numbers 2 and 3: they were the old cards.
 
 ## B. When the game is finished
 
@@ -40,7 +40,7 @@ The order in the description: `0-blink.gif`, the text of `description.html`, `1-
 
 ## Good to know
 
-- **`8-what-you-need.jpg` is new since 2026-12-25:** what you need in the browser, how the Windows download starts, and what a Windows computer should have. Khaled asked for it as a picture. The numbers are an estimate, and the picture says so. Upload it under `7-the-bus.jpg`. When a laptop was tested, change the numbers in `media/itch/build.mjs` and in the README, then `node media/itch/build.mjs 8-what`.
+- **`8-requirements.jpg` is new since 2026-12-25:** "Minimum" and "Recommended" above, "In browser" and "On Windows" below. Khaled asked for it as a picture, with these words and without the word "estimate". Upload it under `7-the-bus.jpg`. The numbers were measured on one strong computer only: when a laptop was tested, change them in `media/itch/build.mjs`, in the README and in `submission/itch-paste.md`, then `node media/itch/build.mjs 8-req`. There is no Mac version: the Unity here has no Mac module, and without a Mac nobody could test or sign it.
 
 - **Four pictures are painted** (the still cover `cover.png`, banner, your old friend, the bus). When the rabbit or the twin gets a new model, they must be painted again (prompts in `submission/itch-paste.md`).
 - **The figures** (rabbit, twin, bus) are photographed in Blender and look plainer than in the game.
