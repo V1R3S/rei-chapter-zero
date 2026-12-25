@@ -226,5 +226,36 @@ Old wardrobes with mirrors stand in the sand. In a mirror you see your own back,
 
 ## What is built
 
-**Nothing of the remake yet (2026-12-25, morning).** The scene `game/Assets/_Rei/Scenes/Stage2.unity` is still the first one: one flat way of 250 m with four areas, played by a pilot from start to end in 1:49. This part is written again when the remake stands.
+**State: 2026-12-25, after one night and morning of the remake.** The scene is `game/Assets/_Rei/Scenes/Stage2.unity`. It is built by `tools/world/run.sh 'Map.Stage2()' 500` from the game's own scene (`tools/world/Stage2*.cs`, one file for the land, one for the air, one for each place). Open it and press Play. A pilot plays it. **F1** hands the rabbit to you and back, **F2** hides every writing on the screen (for films), **R** starts again. It is in no build, and stage 1 is not changed by it.
 
+**No person has played it.** The pilot (`Stage2Pilot.cs`) walks from the bus to the ship in about two and a half minutes and is caught three to five times. Pictures were judged once by an independent reviewer (4 of 10, before most of what stands below was done) and by Claude through the game's camera after every step.
+
+| | What stands | Not as in the plan |
+|---|---|---|
+| **The land** | One ground of 470 m with real heights (`Stage2Land.cs`): the pass (down 9 m), the town in three steps, a quay wall 7.5 m high with stairs, the sea floor with two cracks 13 m deep, the pit of the works, the shore. Rippled sand, cracked clay, seams with stitches near the way, wheel tracks at the crossings, an old way of worn slabs | The seams are thin and hard to see. No sand that runs into the cracks |
+| **The air** | Sun 14 degrees high, pale gold, shadows four times as long as things. A dull red sun in the sky, low behind the giant, a band of embers, plum, indigo, stars. Dust in the far, banks in the hollows. Every thing throws the shadow of its own shape | The lit sand leans to mauve, not to ochre. No dust at the feet of the rabbit, no footprints |
+| **The giant** | It sits 200 m ahead of every place, in front of the sun, and higher in the picture behind every door: 8, 9.5, 11 and 13.4 degrees | It never tops the frame: its lamp must stay under the sun, or shadows would lie |
+| **Doors** | Four passages with two doors each (`Gate.cs`, as in stage 1). The doors wait in the sand and rise out of it. A slit of light falls on each | They are the doors of stage 1 (wood, stone, the mine) |
+| **1 The caravan road** (z 0 to 90) | The stuck bus under the red rock, four crossings with wind-up camels (1.6, 2.2, 2.8, 3.2 m/s; the first row waits for you, the last runs down), stables of cloth where the cuttings end, a ruined wall, the gate house with the keys | No bells, no ticking. No fast way over the camels. The eight windows of the bus do not go dark with your lives |
+| **2 The sunken town** (z 100 to 195) | A street of 16 sandstone houses (three kinds), the leaning tower, five awnings over soft sand (the first is shallow), one tent on firm ground, the dry well, a tea table, the shoes, a bird cage, the arcade. From here something follows | No fast way over the roofs: the houses have only a block around them. The cloths over the street were taken away again |
+| **3 The bone sea** (z 205 to 305) | The quay and its stairs, an anchor, deck chairs, three arches of giant ribs with rags, five places of shade, two cracks with a bridge of bone each (the safe way) and stairs to jump and glide from (the fast way), the skull. The storm: calm 7 s, warning 1.5 s, gust 4 s. A wall of dust walks in from the left, sand runs over the ground first, clouds roll through, the sun dims, the dust swallows sky and mountains | No wind in your back: a glide carries as far as always. The rags do not lift before the gust |
+| **4 The works** (z 316 to 404) | Stairs down through the mouth of the skull. A hall 17 m wide under the sea floor: walls and pillars full of stopped clocks, a floor of slabs, a ceiling with cracks, shafts of red light, a pendulum that swings over your head, four turning gears, three rows of benches with wind-up figures whose keys turn, one empty seat, a lost key, stairs up. No giant here | The pendulum hides nothing yet from what follows you: nobody has tried it. The figures never move. No way over the small gears |
+| **5 The shore** (z 405 to 470) | You come up at the six of the clock. Its face, the hand that ticks (15 degrees in 0.5 s, 2 s of rest), the fallen numbers and the fallen tower, the gate, the last run, the ship with the golden lantern. A last sheet closes the stage | The gate stands open from the start. The lantern burns from the start. No key, no ship that sails |
+
+**Left out everywhere:** sound (it is stage 1 without the rain: no wind, no tin, no bells, no ticking), the eight lives as windows of the bus, other languages on the last sheet, Tripo models (every model is built by our Blender scripts: `desert.py`, `desert_town.py`, `desert_works.py`, 76 models, or comes from stage 1).
+
+**Which shadow hides you:** what looks like cover is cover. Walls, awnings, the tent, camels, houses and the hand of the clock hide you with an unseen block. Things that stand alone (palms, jars, ribs, numbers, the anchor) stop the giant's light in exactly the shape you see. Dunes and heaps of sand hide nobody.
+
+**Not tried:** what happens when all eight lives are gone; how it runs in a browser (it has 3 more texture sets and sun shadows, and nobody measured it); whether the storm is too thick to play in; whether a person finds the way.
+
+## What stands in Blender
+
+Three files build the models, all named `Desert_...`: `tools/blender/models/desert.py` (37, from the first night), `desert_town.py` (17: gate house, houses, tower, arcade, awnings, quay ...) and `desert_works.py` (22: skull, ribs, bridges, gears, pendulum, walls, benches, the figures ...). The side towards the player is -z. Each docstring says size, zero point and parts.
+
+- `Desert_Camel`: `Camel_Key` turns around z, `Camel_Wheel_1` to `_4` around x.
+- `Desert_Clock_Hand` turns around its zero point and points to +z. `Desert_Clock_Face` lies flat.
+- `Desert_Sundial_Gate` has the part `Gate_Door`.
+- `Desert_Sitter_a/b/c` have the part `Key`. `Desert_Rib_Giant` has `Rag_1`, `Rag_2`. `Desert_Clock_Small` has two hands.
+- `Desert_Gear_a/b` stand upright with their zero at the axle. `Desert_Pendulum` hangs from its zero.
+
+Which of them Tripo should make instead, and the prompts: `docs/tripo-list.md`, numbers 8 to 15.
