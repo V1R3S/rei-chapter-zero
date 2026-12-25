@@ -55,14 +55,22 @@ MonoBehaviour:
     mayLookThrough: 1
   - name: Mouth of the skull
     fromZ: 303
-    toZ: 320
+    toZ: 309.5
     behind: 6
     above: 2.8
     down: 0
     lens: 54
     mayLookThrough: 0
+  - name: Down into the works
+    fromZ: 313
+    toZ: 330
+    behind: 6
+    above: 4.6
+    down: 12
+    lens: 54
+    mayLookThrough: 0
   - name: The works
-    fromZ: 320
+    fromZ: 334
     toZ: 390
     behind: 7.6
     above: 2.1
@@ -79,14 +87,22 @@ MonoBehaviour:
     mayLookThrough: 0
   - name: The clock
     fromZ: 406
-    toZ: 446
+    toZ: 440
     behind: 11.5
     above: 5.2
     down: 6
     lens: 50
     mayLookThrough: 1
+  - name: Gate of the sundial
+    fromZ: 440
+    toZ: 460
+    behind: 6
+    above: 2.4
+    down: -2
+    lens: 50
+    mayLookThrough: 0
   - name: The shore
-    fromZ: 446
+    fromZ: 460
     toZ: 900
     behind: 12.5
     above: 3.2

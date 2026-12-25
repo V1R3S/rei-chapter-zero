@@ -51,11 +51,13 @@ Shader "Rei/Sky"
 
             float Hash(float2 p) { p = frac(p * float2(123.34, 345.45)); p += dot(p, p + 34.345); return frac(p.x * p.y); }
             // Points with straight lines between them. It meets itself after `round` steps, so the row has no seam.
-            float Peaks(float x, float round, float seed) { float i = floor(x), f = frac(x); return lerp(Hash(float2(fmod(i, round), seed)), Hash(float2(fmod(i + 1.0, round), seed)), f); }
+            // Back to 0 after `round` steps. fmod(17, 17) gave 17 on the graphics card (it divides by multiplying), and so the mountains had a step right behind you.
+            float Wrap(float i, float round) { return i - round * floor((i + 0.5) / round); }
+            float Peaks(float x, float round, float seed) { float i = floor(x), f = frac(x); return lerp(Hash(float2(Wrap(i, round), seed)), Hash(float2(Wrap(i + 1.0, round), seed)), f); }
             float Smooth(float x, float seed) { float i = floor(x), f = frac(x); f = f * f * (3.0 - 2.0 * f); return lerp(Hash(float2(i, seed)), Hash(float2(i + 1.0, seed)), f); }
 
             // The same, but it meets itself after `round` steps, so the sky has no seam. round must be whole.
-            float Around(float x, float round, float seed) { float i = floor(x), f = frac(x); f = f * f * (3.0 - 2.0 * f); return lerp(Hash(float2(fmod(i + round * 4.0, round), seed)), Hash(float2(fmod(i + 1.0 + round * 4.0, round), seed)), f); }
+            float Around(float x, float round, float seed) { float i = floor(x), f = frac(x); f = f * f * (3.0 - 2.0 * f); return lerp(Hash(float2(Wrap(i, round), seed)), Hash(float2(Wrap(i + 1.0, round), seed)), f); }
 
             // Height of a row of mountains, in the unit of way.y. turn goes round once from 0 to 1, and count must be whole or the ends do not meet.
             float Row(float turn, float count, float seed)

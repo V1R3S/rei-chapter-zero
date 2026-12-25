@@ -12,7 +12,7 @@ public static partial class Map
         S2Hides("Stuck bus", -1.2f, -8f, new Vector3(4.2f, 3.2f, 11.4f), 14f);
         Unseen("Behind the start", blocks, new Vector3(0f, S2Y(0f, -16f) + 5f, -16f), new Vector3(60f, 14f, 1f), Ground);
         foreach (float side in new[] { -1f, 1f }) Unseen("Edge of the land", blocks, new Vector3(side * 46f, 20f, 300f), new Vector3(1f, 90f, 700f), Ground);
-        S2Put("Desert_Drift_c", -5.2f, -6.5f, 60f, 1.3f, 0.3f); S2Put("Desert_Drift_b", 3.2f, -10f, 200f, 1.4f, 0.2f); S2Put("Desert_Drift_b", -2f, -3.2f, 120f, 1f, 0.25f);
+        /* a drift leans with its flat back (+z) on something: here on the sides and the nose of the bus. Turned away, the back stood there as a bare brown wedge */ S2Put("Desert_Drift_c", -3f, -7.4f, 104f, 1.3f, 0.3f); S2Put("Desert_Drift_b", 0.9f, -9.5f, 284f, 1.4f, 0.2f); S2Put("Desert_Drift_b", 0.1f, -2.3f, 194f, 1f, 0.25f);
         S2Put("Luggage_Heap_a", 4.6f, -2.6f, 150f, 0.9f, 0.5f); S2Put("Suitcase_a", 2.6f, 1.6f, 40f, 1f, 0.12f); S2Put("Suitcase_b", -3.4f, 2.4f, 210f, 1f, 0.2f);
         S2Put("Desert_Milestone", 3.6f, 9f, 20f);
 

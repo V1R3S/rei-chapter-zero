@@ -64,7 +64,7 @@ public static partial class Map
         foreach (var p in places)
         {
             foreach (var block in p.transform.Find("Blocks").GetComponentsInChildren<MeshRenderer>(true))
-                if (block.shadowCastingMode == ShadowCastingMode.ShadowsOnly && !block.name.Contains(", wall") && !block.name.Contains(", roof") && !block.name.Contains("works")) block.enabled = false;
+                if (block.shadowCastingMode == ShadowCastingMode.ShadowsOnly && (!block.name.Contains(", wall") && !block.name.Contains(", roof") && !block.name.Contains("works") || block.name == "Mouth of the skull, wall")) block.enabled = false;   // the skull throws its own shadow: the blocks beside its mouth laid a ruler-straight dark field on the sea floor
             foreach (Transform thing in p.transform.Find("Art"))
             {
                 if (noShadow.Any(thing.name.Contains) || thing.GetComponent<ParticleSystem>()) continue;
@@ -83,7 +83,7 @@ public static partial class Map
         // Bone is the "something white in the sea": a little light of its own, or the ribs are dark slate against the sky.
         string bonePath = Root + "Art/Materials/Paint_Bone.mat"; AssetDatabase.DeleteAsset(bonePath); var bone = new Material(dry) { name = "Paint_Bone" }; bone.SetFloat("_Lift", 0.15f); AssetDatabase.CreateAsset(bone, bonePath);
         // Heaps of sand and far dunes were smooth bright orange lumps on the darker land: they get the color of the land.
-        string heapPath = Root + "Art/Materials/Paint_Heap.mat"; AssetDatabase.DeleteAsset(heapPath); var heap = new Material(dry) { name = "Paint_Heap" }; heap.SetColor("_BaseColor", new Color(0.74f, 0.66f, 0.5f, 1f)); heap.SetFloat("_Lift", 0.05f); AssetDatabase.CreateAsset(heap, heapPath);
+        string heapPath = Root + "Art/Materials/Paint_Heap.mat"; AssetDatabase.DeleteAsset(heapPath); var heap = new Material(dry) { name = "Paint_Heap" }; heap.SetColor("_BaseColor", new Color(0.66f, 0.56f, 0.42f, 1f)); heap.SetFloat("_Lift", 0.2f);   /* a little light of their own: with the sun ahead their near side was black, and behind you they burned orange */ AssetDatabase.CreateAsset(heap, heapPath);
         foreach (var r in world.GetComponentsInChildren<MeshRenderer>(true))
         {
             if (r.sharedMaterial != Mat(Paint) || !r.gameObject.activeInHierarchy) continue; string of = r.transform.parent ? r.transform.parent.name : "";
@@ -121,8 +121,8 @@ public static partial class Map
         cam.places = new[]
         {
             View("The caravan road", -200f, 88f, 10.5f, 4.2f, 3f, 46f), View("Gate house", 88f, 103f, 6f, 3f, 2f, 50f, false), View("The sunken town", 103f, 193f, 10.5f, 4.2f, 3f, 46f), View("Arcade", 193f, 207f, 6f, 3f, 2f, 50f, false),
-            View("The bone sea", 207f, 303f, 10.5f, 4.4f, 2f, 46f), View("Mouth of the skull", 303f, 320f, 6f, 2.8f, 0f, 54f, false), View("The works", 320f, 390f, 7.6f, 2.1f, -3f, 56f, false), /* low, and looking a little up: the ones on the benches are dark heads against the light, and the hall is close */ View("Stairs to the clock", 390f, 406f, 6f, 2.8f, -3f, 54f, false),
-            View("The clock", 406f, 446f, 11.5f, 5.2f, 6f, 50f), /* from above: from the height of the rabbit its face was a tiled floor beside a fence */ View("The shore", 446f, 900f, 12.5f, 3.2f, -7f, 37f), /* and here you look up: the giant is right above you */
+            View("The bone sea", 207f, 303f, 10.5f, 4.4f, 2f, 46f), View("Mouth of the skull", 303f, 309.5f, 6f, 2.8f, 0f, 54f, false), /* low, under its teeth */ View("Down into the works", 313f, 330f, 6f, 4.6f, 12f, 54f, false), /* the way falls steeply here: a low camera behind you stood in the ground */ View("The works", 334f, 390f, 7.6f, 2.1f, -3f, 56f, false), /* low, and looking a little up: the ones on the benches are dark heads against the light, and the hall is close */ View("Stairs to the clock", 390f, 406f, 6f, 2.8f, -3f, 54f, false),
+            View("The clock", 406f, 440f, 11.5f, 5.2f, 6f, 50f), /* from above: from the height of the rabbit its face was a tiled floor beside a fence */ View("Gate of the sundial", 440f, 460f, 6f, 2.4f, -2f, 50f, false), /* close and low through the gate: the far camera of the shore stood inside its stones */ View("The shore", 460f, 900f, 12.5f, 3.2f, -7f, 37f), /* and here you look up: the giant is right above you */
         };
         EditorUtility.SetDirty(cam);
         Set(UnityEngine.Object.FindAnyObjectByType<CameraRig>(), ("settings", cam)); Set(UnityEngine.Object.FindAnyObjectByType<MouseLook>(FindObjectsInactive.Include), ("settings", cam));

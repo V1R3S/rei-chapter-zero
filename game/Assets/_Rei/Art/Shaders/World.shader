@@ -34,6 +34,7 @@ Shader "Rei/World"
         [Toggle] _Slabs("Slabs on a rock: uv says where they look to, and how far out they come", Float) = 0
         [Toggle] _Textured("A model of another maker: it brings its own painted picture (uv), and gets our wetness, moss, lamps and mist on top", Float) = 0
         [Toggle] _Land("Ground of stage 2: the picture repeats over the land (uv), and the points of the land tint it: light crests, dark hollows, sewn patches", Float) = 0
+        _LandSize("Ground of stage 2: how many meters one picture covers. On a steep wall the picture hangs down the wall at this size instead of being pulled long", Float) = 6.5
         [NoScaleOffset] _ColorMap("Its picture", 2D) = "white" {}
         [NoScaleOffset] _NormalMap("Its bumps", 2D) = "bump" {}
         _Dull("How much of its color is taken away, so it sits in our night", Range(0, 1)) = 0.25
@@ -62,6 +63,7 @@ Shader "Rei/World"
             float _SeeThrough;
             float _Textured;
             float _Land;
+            float _LandSize;
             float _Dull;
             float _Cut;
             float _Slabs;
@@ -247,18 +249,31 @@ Shader "Rei/World"
                 if (_Textured > 0.5)
                 {
                     half4 own = SAMPLE_TEXTURE2D(_ColorMap, sampler_ColorMap, input.own);
+                    float2 ownAt = input.own, ownDx = ddx(input.own), ownDy = ddy(input.own); half onTop = 1.0;
+                    if (_Land > 0.5)
+                    {
+                        // The land's picture is laid from above. On the wall of a crack or the steep side of a dune that pulled it into
+                        // long streaks. There it hangs down the wall instead, and between the two it fades.
+                        float3 steep = abs(flat), at = input.positionWS / _LandSize;
+                        float2 wallAt = steep.x > steep.z ? at.zy : at.xy;
+                        float2 wallDx = steep.x > steep.z ? ddx(at.zy) : ddx(at.xy), wallDy = steep.x > steep.z ? ddy(at.zy) : ddy(at.xy);
+                        onTop = smoothstep(0.3, 0.5, steep.y);   // only walls: the side of a dune keeps the picture from above
+                        if (onTop < 1.0) own = lerp(SAMPLE_TEXTURE2D_GRAD(_ColorMap, sampler_ColorMap, wallAt, wallDx, wallDy), own, onTop);
+                        if (onTop < 0.5) { ownAt = wallAt; ownDx = wallDx; ownDy = wallDy; }
+                    }
                     if (own.a < _Cut) discard;
                     if (_Cut > 0.0) flat = normal = lerp(flat, half3(0.0, 1.0, 0.0), 0.5); // a leaf card has two sides: light it from above, not from its face
                     half grey = dot(own.rgb, half3(0.3, 0.55, 0.15));
                     albedo = tint * lerp(own.rgb, grey, _Dull) * lerp(1.0, saturate(paint.rgb * 2.0), 0.4);
-                    half3 bump = SAMPLE_TEXTURE2D(_NormalMap, sampler_NormalMap, input.own).xyz * 2.0 - 1.0;
+                    half3 bump = SAMPLE_TEXTURE2D_GRAD(_NormalMap, sampler_NormalMap, ownAt, ownDx, ownDy).xyz * 2.0 - 1.0;
                     // No tangents are stored: the frame of the picture is worked out from how place and uv change across the screen.
                     float3 dp1 = ddx(input.positionWS), dp2 = ddy(input.positionWS);
-                    float2 du1 = ddx(input.own), du2 = ddy(input.own);
+                    float2 du1 = ownDx, du2 = ownDy;
                     float3 side2 = cross(dp2, flat), side1 = cross(flat, dp1);
                     float3 right = side2 * du1.x + side1 * du2.x, up = side2 * du1.y + side1 * du2.y;
                     float longest = rsqrt(max(max(dot(right, right), dot(up, up)), 1e-12));
-                    half3 theirs = normalize(right * (longest * bump.x * _Bump) + up * (longest * bump.y * _Bump) + flat * max(bump.z, 0.2));
+                    half meet = 1.0 - (1.0 - abs(onTop * 2.0 - 1.0)) * step(0.5, _Land);   // where the picture from above and the one on the wall meet, the bumps fade: no edge of light on a slope
+                    half3 theirs = normalize(right * (longest * bump.x * _Bump * meet) + up * (longest * bump.y * _Bump * meet) + flat * max(bump.z, 0.2));
                     normal = normalize(theirs + (normal - flat) * 0.4);
                 }
                 half rough = shape.b, joints = lerp(1.0, shape.a, 0.75), height = paint.a;

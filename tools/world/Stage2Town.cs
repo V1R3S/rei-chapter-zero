@@ -98,7 +98,7 @@ public static partial class Map
             float foot = house.EndsWith("_a") ? 1.6f : house.EndsWith("_b") ? 2.1f : 1.1f;   // so far each house stands in the sand: to its door step and its window sills
             S2Put(house, x, z, side > 0f ? 90f + (n * 7) % 9 - 4 : -90f + (n * 5) % 9 - 4, real ? 1f : 2.2f, sunk ? 3.6f : real ? foot : 0f);   /* their fronts, with door and windows, look at the street */   // one of them the sand has nearly swallowed
             S2Hides("House", x, z, new Vector3(6.2f, sunk ? 2.2f : 5f, 7.2f));
-            S2Put(n % 2 == 0 ? "Desert_Drift_b" : "Desert_Drift_c", side * 9.8f, z + 3.4f, side > 0f ? 250f : 70f, 1.1f, 0.35f);   // sand piled against the walls
+            if (real) S2Put(n % 2 == 0 ? "Desert_Drift_b" : "Desert_Drift_a", side * 10.3f, z + (n % 3 - 1) * 1.1f, (side > 0f ? 90f : 270f) + (n * 5) % 13 - 6, n % 2 == 0 ? 1.1f : 1.5f, 0.2f);   // sand piled against the walls: its flat back is in the wall. It looked at the street before, a bare brown wedge at every house
         }
 
         // ---- the market: awnings over soft sand. Every awning has a cloth wall at its back: with the sun this low a roof alone hides nobody.

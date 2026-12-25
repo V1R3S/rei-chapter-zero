@@ -59,9 +59,9 @@ namespace Rei
                 sun.intensity = sunWas * Mathf.Lerp(1f, sunLeft, Strength);
             }
             float warning = isIn && clock > calm - 1.2f && clock < calm + warns + blows ? 1f : 0f;
-            if (sand) { var flow = sand.emission; flow.rateOverTime = 900f * Strength; sand.transform.position = new Vector3(at.x - 18f, at.y + 2.5f, at.z + 5f); }
+            if (sand) { var flow = sand.emission; flow.rateOverTime = 320f * Strength; sand.transform.position = new Vector3(at.x - 18f, at.y + 2.5f, at.z + 5f); }
             if (clouds) { var flow = clouds.emission; flow.rateOverTime = 46f * Mathf.Clamp01((Strength - 0.1f) * 1.4f); clouds.transform.position = new Vector3(at.x - 26f, at.y + 3f, at.z + 6f); }
-            if (runs) { var flow = runs.emission; flow.rateOverTime = 260f * Mathf.Max(warning * 0.7f, Strength); runs.transform.position = new Vector3(at.x - 22f, at.y + 0.25f, at.z + 8f); }
+            if (runs) { var flow = runs.emission; flow.rateOverTime = 70f * Mathf.Max(warning * 0.7f, Strength); runs.transform.position = new Vector3(at.x - 22f, at.y + 0.45f, at.z + 8f); }
             if (wall)
             {
                 // Far out on the left while it is calm, and closer with every second. In the warning it runs the last stretch, then it is over you and gone.

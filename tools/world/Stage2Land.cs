@@ -205,6 +205,7 @@ public static partial class Map
 
     // An old way of pale worn slabs that lies on the land and follows it, from z0 to z1. missing: the part of the slabs that the sand has taken (0 to 1).
     // side(z): how far the middle of the way is from x = 0. It tells where to go without a sign.
+    const float SlabPicture = 2.4f;   // meters that one picture of sandstone covers on the slabs
     static void S2Slabs(string name, Transform parent, float z0, float z1, float width, float missing, Func<float, float> side = null, int seed = 3)
     {
         var points = new List<Vector3>(); var colors = new List<Color32>(); var uv = new List<Vector2>(); var tris = new List<int>(); var dice = new System.Random(seed);
@@ -216,31 +217,39 @@ public static partial class Map
             {
                 if (dice.NextDouble() < missing) continue;
                 float cx = middle - width / 2f + (i + 0.5f) * wide + R(dice, -0.22f, 0.22f), cz = z + deep / 2f + R(dice, -0.2f, 0.2f), turn = R(dice, -14f, 14f) * Mathf.Deg2Rad, hw = wide / 2f - R(dice, 0.05f, 0.22f), hd = deep / 2f - R(dice, 0.05f, 0.22f);
-                float up = R(dice, 0.01f, 0.1f), lean = R(dice, -0.05f, 0.05f);   // a stone with thickness: some stand a hand high, some the sand has nearly taken, and none lies level
-                float tone = R(dice, 0.82f, 1.08f); var c = new Color32((byte)(96 * tone), (byte)(78 * tone), (byte)(64 * tone), 255);   /* dull: pale slabs were the brightest thing on the ground */ int k = points.Count;
-                var dark = new Color32((byte)(c.r * 0.55f), (byte)(c.g * 0.55f), (byte)(c.b * 0.6f), 255);
-                var ring = new List<Vector3>();
-                foreach (var (ox, oz) in new[] { (-hw, -hd), (-hw, hd), (hw, hd), (hw, -hd) })
+                float up = R(dice, 0.02f, 0.11f), leanX = R(dice, -0.05f, 0.05f), leanZ = R(dice, -0.04f, 0.04f);   // a stone with thickness: some stand a hand high, some the sand has nearly taken, and none lies level
+                // Sandstone, a little paler than the sand around it and each stone of its own tone. Plain grey squares were cards laid on the ground.
+                float tone = R(dice, 0.8f, 1.12f); var c = new Color32((byte)(168 * tone), (byte)(142 * tone), (byte)(112 * tone), 255); int k = points.Count;
+                var dark = new Color32((byte)(c.r * 0.5f), (byte)(c.g * 0.5f), (byte)(c.b * 0.55f), 255);
+                // Broken by hand and worn by wind: five to seven corners, none of them square.
+                int corners = dice.Next(5, 8); float spin = R(dice, 0f, 6.28f); var ring = new List<Vector3>();
+                Vector3 On(float ox, float oz)
                 {
                     float x = cx + ox * Mathf.Cos(turn) - oz * Mathf.Sin(turn), zz = cz + ox * Mathf.Sin(turn) + oz * Mathf.Cos(turn);
-                    ring.Add(new Vector3(x, S2Y(x, zz) + up + lean * ox, zz));
+                    return new Vector3(x, S2Y(x, zz) + up + leanX * ox + leanZ * oz, zz);
                 }
-                foreach (var p in ring) { points.Add(p); colors.Add(c); uv.Add(new Vector2(L.Slab, 0f)); }
-                tris.Add(k); tris.Add(k + 1); tris.Add(k + 2); tris.Add(k); tris.Add(k + 2); tris.Add(k + 3);
-                for (int e = 0; e < 4; e++)   // its four sides, down into the sand
+                for (int n = 0; n < corners; n++)
                 {
-                    Vector3 a = ring[e], b = ring[(e + 1) % 4]; int q = points.Count;
-                    points.Add(a); points.Add(b); points.Add(b + Vector3.down * 0.2f); points.Add(a + Vector3.down * 0.2f);
-                    for (int n = 0; n < 4; n++) { colors.Add(dark); uv.Add(new Vector2(L.Slab, 0f)); }
+                    float a = spin - n * 6.2832f / corners + R(dice, -0.2f, 0.2f), far = R(dice, 0.86f, 1.16f);
+                    ring.Add(On(Mathf.Cos(a) * hw * 1.14f * far, Mathf.Sin(a) * hd * 1.14f * far));
+                }
+                points.Add(On(0f, 0f)); colors.Add(c); uv.Add(Vector2.zero);
+                foreach (var p in ring) { points.Add(p); colors.Add(c); uv.Add(Vector2.zero); }
+                for (int n = 0; n < corners; n++) { tris.Add(k); tris.Add(k + 1 + n); tris.Add(k + 1 + (n + 1) % corners); }
+                for (int e = 0; e < corners; e++)   // its sides, down into the sand
+                {
+                    Vector3 a = ring[e], b = ring[(e + 1) % corners]; int q = points.Count;
+                    points.Add(a); points.Add(b); points.Add(b + Vector3.down * 0.25f); points.Add(a + Vector3.down * 0.25f);
+                    for (int n = 0; n < 4; n++) { colors.Add(dark); uv.Add(Vector2.zero); }
                     tris.Add(q); tris.Add(q + 2); tris.Add(q + 1); tris.Add(q); tris.Add(q + 3); tris.Add(q + 2);
                 }
             }
             z += deep;
         }
         if (points.Count == 0) return;
-        var mesh = new Mesh { name = name, indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 }; mesh.SetVertices(points); mesh.SetColors(colors); mesh.SetUVs(0, uv); mesh.SetTriangles(tris, 0); mesh.RecalculateNormals(); mesh.RecalculateBounds();
+        var mesh = new Mesh { name = name, indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 }; for (int i = 0; i < points.Count; i++) uv[i] = new Vector2(points[i].x / SlabPicture, points[i].z / SlabPicture);   /* the picture of the stone lies over all of them by where they are, so no two are alike */ mesh.SetVertices(points); mesh.SetColors(colors); mesh.SetUVs(0, uv); mesh.SetTriangles(tris, 0); mesh.RecalculateNormals(); mesh.RecalculateBounds();
         var shelf = AssetDatabase.LoadAssetAtPath<MeshShelf>(Root + "Art/Craft/Stage2_Land.asset"); AssetDatabase.AddObjectToAsset(mesh, shelf); shelf.shapes = shelf.shapes.Concat(new[] { mesh }).ToArray(); EditorUtility.SetDirty(shelf);
-        Show(mesh, name, parent, Vector3.zero, Quaternion.identity, NoCollider, Mat("Sand_Seam"));   // the same paint as the seams: color from its points, the stone from its layer
+        Show(mesh, name, parent, Vector3.zero, Quaternion.identity, NoCollider, Mat("Land_Sandstone"));   // sandstone with its cracks, tinted by the points of each stone
     }
 
     // The three grounds of stage 2: a picture that repeats over the land, tinted by the points of the land.
@@ -249,7 +258,7 @@ public static partial class Map
         ForeignMat("Land_Sand", L.Cloth, "#ffffff", 0.25f, 0f, 0f, 0f, 1.1f, 0f, "Art/Land/");
         ForeignMat("Land_Clay", L.Mud, "#ffffff", 0.3f, 0f, 0f, 0f, 1.2f, 0f, "Art/Land/");
         ForeignMat("Land_Sandstone", L.Rock, "#ffffff", 0.2f, 0f, 0f, 0f, 1.2f, 0f, "Art/Land/");
-        foreach (string name in new[] { "Land_Sand", "Land_Clay", "Land_Sandstone" }) { var m = Load<Material>("Art/Materials/" + name + ".mat"); m.SetFloat("_Land", 1f); m.SetFloat("_SeeThrough", 0f); EditorUtility.SetDirty(m); }
+        foreach (string name in new[] { "Land_Sand", "Land_Clay", "Land_Sandstone" }) { var m = Load<Material>("Art/Materials/" + name + ".mat"); m.SetFloat("_Land", 1f); m.SetFloat("_LandSize", name == "Land_Sandstone" ? SlabPicture : 6.5f); m.SetFloat("_SeeThrough", 0f); EditorUtility.SetDirty(m); }
         // their pictures get small copies for far away (ForeignImport.cs): without them the ripples flickered as fine lines on far dunes
         foreach (string name in new[] { "Land_Sand", "Land_Clay", "Land_Sandstone" }) foreach (string kind in new[] { "_Color.png", "_Normal.png" })
         { var imp = (TextureImporter)AssetImporter.GetAtPath(Root + "Art/Land/" + name + kind); if (imp && !imp.mipmapEnabled) AssetDatabase.ImportAsset(Root + "Art/Land/" + name + kind, ImportAssetOptions.ForceUpdate); }

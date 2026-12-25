@@ -226,21 +226,21 @@ Old wardrobes with mirrors stand in the sand. In a mirror you see your own back,
 
 ## What is built
 
-**State: 2026-12-25, after the second picture review and the changes it brought (commit `73c2475`).** The scene is `game/Assets/_Rei/Scenes/Stage2.unity`. It is built by `tools/world/run.sh 'Map.Stage2()' 500` from the game's own scene (`tools/world/Stage2*.cs`, one file for the land, one for the air, one for each place). Open it and press Play. A pilot plays it. **F1** hands the rabbit to you and back, **F2** hides every writing on the screen (for films), **R** starts again. It is in no build, and stage 1 is not changed by it.
+**State: 2026-12-25, after the last pass before the push, which came after commit `73c2475`.** The scene is `game/Assets/_Rei/Scenes/Stage2.unity`. It is built by `tools/world/run.sh 'Map.Stage2()' 500` from the game's own scene (`tools/world/Stage2*.cs`, one file for the land, one for the air, one for each place). Open it and press Play. A pilot plays it. **F1** hands the rabbit to you and back, **F2** hides every writing on the screen (for films), **R** starts again. It is in no build. Stage 1 is not changed by it, except that a step in its sky is gone (see "The last pass before the push").
 
 **No person has played it.** The pilot (`Stage2Pilot.cs`) walks from the bus to the ship. On the state of `73c2475` it took 2:41 and was caught three times; that run is the film `builds/stage2-run.mp4` (private, not in Git, 162 seconds, every writing hidden). One commit earlier it took 2:15 and was caught four times. Before that it had stuck in the mouth of the skull, because the door there sank only part of its height.
 
-**Two independent picture reviews: 4 of 10, then 5.5 of 10.** The first one was before most of what stands below was done. The second one said: "now a level, and it has a mood". The works are the best place, 7 of 10. The near ground "looks like a prototype". What changed after the second review was seen only by Claude, through the game's camera.
+**Two independent picture reviews: 4 of 10, then 5.5 of 10.** The first one was before most of what stands below was done. The second one said: "now a level, and it has a mood". The works are the best place, 7 of 10. The near ground "looks like a prototype". What changed after the second review was seen only by Claude, through the game's camera. A third reviewer then hunted only for glitches and careless things: see "The last pass before the push", below the table.
 
 | | What stands | Not as in the plan |
 |---|---|---|
-| **The land** | One ground of 470 m with real heights (`Stage2Land.cs`): the pass (down 9 m), the town in three steps, a quay wall 7.5 m high with stairs, the sea floor with two cracks 13 m deep, the pit of the works, the shore. Rippled sand, cracked clay, seams with stitches near the way, wheel tracks at the crossings, an old road of few, thick, crooked stones | The seams are thin and hard to see. No sand that runs into the cracks |
+| **The land** | One ground of 470 m with real heights (`Stage2Land.cs`): the pass (down 9 m), the town in three steps, a quay wall 7.5 m high with stairs, the sea floor with two cracks 13 m deep, the pit of the works, the shore. Rippled sand, cracked clay, seams with stitches near the way, wheel tracks at the crossings, an old road of broken sandstone flags, each with its own tone | The seams are thin and hard to see. No sand that runs into the cracks |
 | **The air** | Sun 14 degrees high, pale gold, shadows four times as long as things. The lit sand is ochre (a violet tint in the shadows had turned it mauve), and the dark sides of things can be read. A dull red sun in the sky, low behind the giant, a band of embers, plum, indigo, stars as small points. Dust in the far, banks in the hollows, none near the rabbit. Every thing throws the shadow of its own shape | No dust at the feet of the rabbit, no footprints |
 | **The giant** | It sits 200 m ahead of every place, in the sea up to its hips, in front of the sun, and higher in the picture behind every door: 8, 9.5, 11 and 13.4 degrees. It is one and a half times as big as its true size would be | It never tops the frame: its lamp must stay under the sun (14 degrees), or shadows would lie. So it was made bigger and sunk, not lifted |
 | **Doors** | Four passages with two doors each (`Gate.cs`, as in stage 1). The doors wait in the sand and rise out of it, and they sink their whole height. A slit of light falls on each | They are the doors of stage 1 (wood, stone, the mine) |
 | **1 The caravan road** (z 0 to 90) | The stuck bus under the red rock, four crossings with wind-up camels (1.6, 2.2, 2.8, 3.2 m/s; the first row waits for you, the last runs down), stables of cloth where the cuttings end, a ruined wall, the gate house with the keys | No bells, no ticking. No fast way over the camels. The eight windows of the bus do not go dark with your lives |
 | **2 The sunken town** (z 100 to 195) | A street with about 19 m between the house fronts, 17 sandstone houses (three kinds), two doorways with a little warm light, the leaning tower, five awnings over soft sand (the first is shallow), one tent on firm ground, the dry well, a tea table, the shoes, a bird cage, the arcade. From here something follows | No fast way over the roofs: the houses have only a block around them. The cloths over the street were taken away again |
-| **3 The bone sea** (z 205 to 305) | The quay and its stairs, an anchor, deck chairs, three arches of giant ribs with rags, five places of shade, two cracks with a bridge of bone each (the safe way) and stairs to jump and glide from (the fast way), the skull. The storm: calm 7 s, warning 1.5 s, gust 4 s. A wall of dust walks in from the left, sand runs over the ground first in long, thin, low streaks, clouds roll through, the sun dims, the dust swallows sky and mountains. The air stays clear around the rabbit | No wind in your back: a glide carries as far as always. The rags do not lift before the gust |
+| **3 The bone sea** (z 205 to 305) | The quay and its stairs, an anchor, deck chairs, three arches of giant ribs with rags, five places of shade, two cracks with a bridge of bone each (the safe way) and stairs to jump and glide from (the fast way), the skull. The storm: calm 7 s, warning 1.5 s, gust 4 s. A wall of dust walks in from the left, sand runs over the ground first in low, soft veils, clouds roll through, the sun dims, the dust swallows sky and mountains. The air stays clear around the rabbit | No wind in your back: a glide carries as far as always. The rags do not lift before the gust |
 | **4 The works** (z 316 to 404) | Stairs down through the mouth of the skull. A hall 17 m wide under the sea floor: walls and pillars full of stopped clocks, a floor of slabs, a ceiling with cracks that is closed to the walls, shafts of red light, a pendulum that swings over your head, four turning gears, three rows of benches with wind-up figures whose keys turn, one empty seat, a lost key, stairs up. No giant here | The pendulum hides nothing yet from what follows you: nobody has tried it. The figures never move. No way over the small gears |
 | **5 The shore** (z 405 to 470) | You come up at the six of the clock. Its face, the hand that ticks (15 degrees in 0.5 s, 2 s of rest), the fallen numbers and the fallen tower, the gate, the last run, the ship with the golden lantern. Over the clock the camera is low, so its face, the gate, the ship and the giant stand in one line. A last sheet closes the stage | The gate stands open from the start. The lantern burns from the start. No key, no ship that sails |
 
@@ -250,17 +250,50 @@ Old wardrobes with mirrors stand in the sand. In a mirror you see your own back,
 
 **Not tried:** what happens when all eight lives are gone; how it runs in a browser (it has 3 more texture sets and sun shadows, and nobody measured it); whether the storm is too thick to play in; whether a person finds the way.
 
+### The last pass before the push
+
+On 2026-12-25 Khaled asked for one more look before the push: pictures from all over the map, no glitches, nothing careless, nothing without a purpose. Claude took about 60 pictures in Play mode along the whole way, forward, backward and sideways in all five places. A third independent reviewer (Opus) hunted only for glitches, careless things and things without a purpose. Asked whether this looks like a finished game at a glance, the reviewer said "not yet". That was before the fixes below. The fixes were seen only by Claude, through the game's camera. No reviewer has judged them.
+
+**Fixed:**
+
+- **The storm drew thin pale lines across the whole picture,** like a broken screen. The sand that runs over the ground and the flying grains were thin, stretched particles. Now the running sand is low, soft veils of dust, and the flying grains are gone. Dust alone carries the storm.
+- **On the shore the camera stood inside the stones of the gate** after you had passed it. A new camera row, "Gate of the sundial" (z 440 to 460), is close and low and leads through the gate.
+- **On the steep way from the skull into the works the camera stood in the ground.** A new camera row, "Down into the works" (z 313 to 330), is higher and looks down. The mouth of the skull keeps its low camera under the teeth, up to z 309.5.
+- **The road stones were plain grey squares,** like cards laid on the ground. Now they are broken sandstone flags with five to seven corners. Each has its own tone, and the picture of cracked sandstone lies over them (`Land_Sandstone`).
+- **On the walls of the two cracks the ground picture was pulled into long streaks.** Where the land is steeper than about 60 to 70 degrees, the picture now hangs down the wall (`_LandSize` in `World.shader`). It works only when `_Land` is on, so stage 1 does not change.
+- **Many sand drifts were turned the wrong way.** A drift has a flat, closed back (its +z side) that must lean on something. In the town, at the bus, at the ship and along the cracks this bare back faced the player as a plain brown wedge. All are turned now. In the town they are smaller and sit in the house walls. Along the cracks they are no longer an even row of copies.
+- **The far mountains had a vertical step in the sky,** exactly behind you when you look back up the way. On the graphics card `fmod(17, 17)` gave 17 and not 0. `Sky.shader` now wraps with `floor`. The same step is gone from the sky of stage 1.
+- **Heaps of sand were black on the side away from the sun,** and burned orange when you looked back. They have a little light of their own now, and a duller color.
+- **The shafts of light in the works began in the middle of the air.** They start 2.5 m higher now, above the beams of the ceiling.
+- **The unseen blocks beside the mouth of the skull drew a shadow of their own.** They do not any more. The skull throws its own.
+
+**Looked at and left as it is:**
+
+- The long dark field with straight sides in front of the skull is the skull's own shadow. The sun stands only 14 degrees high.
+- The pale green pool on the ground is the giant's light, and red means that it sees you. These are rules of the game.
+- The rounded thing with a rail on the deck is a part of the ship, not a second bus.
+- The dry well stands in the middle of the town street on purpose.
+
+Pilot after this pass: from the bus to the ship in 2:23, caught once (at the clock), no errors in the console. `node tools/check.mjs game` on stage 1 passes after the changes to the two shared shaders, and its title picture looks as before.
+
 ### What a reviewer still finds
 
-Points of the second review that are still open:
+Still open after the second review and the last pass:
 
-- The stones of the old road are still plain.
 - The far gate of the town looks like the gate house at its start.
-- Shafts of light begin in mid-air.
 - When you look back at the quay, you see the broken end of a rib.
 - The edge where a dune meets the clay looks like the teeth of a saw.
 - The look back up the pass is dark, and the bus has no lit windows. The plan wants the view behind you to be the most beautiful one.
-- The twin was in none of the pictures. So nobody has judged it in this world yet.
+- The red rock wall behind the start is bare.
+- The same ladder, three flags and striped disc come again and again on the houses, on both sides of the street.
+- The backs of the market stalls are blank when you look back.
+- The patches of soft sand under the awnings have hard, cut edges.
+- The two giant ribs are smooth and plain beside the small ribs, which have a texture. Their rags are flat spikes.
+- The banks of the two cracks are as straight as a ruler.
+- The shadows on the face of the clock have edges like stairs.
+- At the far end of the hall in the works a sliver of sky may show at the ceiling. The reviewer saw it, and nobody has checked it.
+- The twin was in none of the pictures of the second review. So nobody has judged it in this world yet.
+- Still no sound of its own, and no person has played it.
 
 ## What stands in Blender
 

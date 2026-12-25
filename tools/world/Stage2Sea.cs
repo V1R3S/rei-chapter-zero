@@ -43,9 +43,10 @@ public static partial class Map
             Hide(Ramp("Stairs to jump from", blocks, jumpX - 1.5f, jumpX + 1.5f, from - 5.4f, y, from - 1.6f, top, 0.6f, "Grey_Stone", Ground));
             Hide(Box("Top of the stairs", blocks, new Vector3(jumpX, top - 0.3f, from - 1.1f), new Vector3(3f, 0.6f, 1.2f), "Grey_Stone", Ground));
             // sand that runs over the edge, as far as you can see
-            for (int k = -5; k <= 5; k++) { float sx = k * 7.5f + (k % 2) * 1.3f; if (Mathf.Abs(sx - x) < 3f) continue; S2Put("Desert_Drift_b", sx, from - 0.6f, 180f, 1.2f, 0.55f); S2Put("Desert_Drift_b", sx + 2f, to + 0.6f, 0f, 1.1f, 0.55f); }
+            // Its flat back is the edge of the crack, where the sand has broken off. Not a row: some are big, some small, some are gone.
+            for (int k = -5; k <= 5; k++) { float sx = k * 7.5f + (k % 2) * 1.3f + ((k * 37 + i * 11) % 5 - 2) * 0.9f; if (Mathf.Abs(sx - x) < 3f || Mathf.Abs(sx - jumpX) < 3.5f) continue; if ((k + i * 2 + 10) % 3 != 0) S2Put((k + 7) % 2 == 0 ? "Desert_Drift_b" : "Desert_Drift_a", sx, from - 0.3f, (k * 23) % 17 - 8, 1f + ((k + 6) % 3) * 0.3f, 0.3f); if ((k + i + 11) % 3 != 0) S2Put((k + 8) % 2 == 0 ? "Desert_Drift_b" : "Desert_Drift_a", sx + 2f, to + 0.3f, 180f + (k * 19) % 17 - 8, 1f + ((k + 7) % 3) * 0.25f, 0.3f); }
         }
-        foreach (var (x, z, yaw, kind) in new[] { (-13f, 236f, 0f, "Desert_Rib"), (13f, 244f, 90f, "Desert_Drift_c"), (-14f, 262f, 30f, "Desert_Rib"), (15f, 272f, 0f, "Desert_Rib"), (-16f, 291f, 200f, "Desert_Drift_b"), (12f, 300f, 0f, "Desert_Milestone") })
+        foreach (var (x, z, yaw, kind) in new[] { (-13f, 236f, 0f, "Desert_Rib"), (13f, 244f, 90f, "Desert_Drift_c"), (-14f, 262f, 30f, "Desert_Rib"), (15f, 272f, 0f, "Desert_Rib"), (-16f, 291f, 280f, "Desert_Drift_b"), (12f, 300f, 0f, "Desert_Milestone") })
             S2Put(kind, x, z, yaw, 1f, 0.1f);
         S2PutIf("Desert_Button_Big", null, -11f, 301f, 20f, 1f, 0.2f);
 
@@ -65,20 +66,7 @@ public static partial class Map
     // The storm of the bone sea. What you see of it is made in Sandstorm.cs; here are the grains that fly.
     static Sandstorm S2Storm(S2Parts s2, float fromZ, float toZ)
     {
-        var air = T("Sand in the air", art); var grains = air.gameObject.AddComponent<ParticleSystem>(); var main = grains.main;
-        main.startLifetime = new ParticleSystem.MinMaxCurve(0.9f, 1.5f); main.startSpeed = new ParticleSystem.MinMaxCurve(16f, 30f); main.startSize = new ParticleSystem.MinMaxCurve(0.008f, 0.03f);
-        main.startColor = new ParticleSystem.MinMaxGradient(new Color(0.72f, 0.52f, 0.36f, 0.14f), new Color(0.84f, 0.62f, 0.42f, 0.3f));   /* sand, not white: pale dashes read as rain */ main.maxParticles = 2600; main.simulationSpace = ParticleSystemSimulationSpace.World;
-        var from = grains.shape; from.shapeType = ParticleSystemShapeType.Box; from.scale = new Vector3(1f, 2.6f, 38f); from.randomDirectionAmount = 0.12f; air.rotation = Quaternion.Euler(0f, 90f, 0f);
-        var rate = grains.emission; rate.rateOverTime = 0f;
-        var drawn = air.GetComponent<ParticleSystemRenderer>(); drawn.renderMode = ParticleSystemRenderMode.Stretch; drawn.lengthScale = 2f; drawn.velocityScale = 0.07f;   /* long thin streaks of many lengths, low over the ground */ drawn.shadowCastingMode = ShadowCastingMode.Off;
-        string grainPath = Root + "Art/Materials/Stage2_Sand_Grain.mat"; var grain = AssetDatabase.LoadAssetAtPath<Material>(grainPath);
-        if (!grain) { grain = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit")) { name = "Stage2_Sand_Grain" }; AssetDatabase.CreateAsset(grain, grainPath); }
-        grain.SetFloat("_Surface", 1f); grain.SetColor("_BaseColor", Color.white); grain.renderQueue = 3000; grain.SetOverrideTag("RenderType", "Transparent");
-        grain.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha); grain.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha); grain.SetInt("_ZWrite", 0); grain.EnableKeyword("_SURFACE_TYPE_TRANSPARENT"); EditorUtility.SetDirty(grain);
-        drawn.sharedMaterial = grain;
-        // sand that runs over the ground: it comes before the gust
-        var low = UnityEngine.Object.Instantiate(air.gameObject, art); low.name = "Sand that runs over the ground"; var runs = low.GetComponent<ParticleSystem>();
-        { var m = runs.main; m.startSpeed = new ParticleSystem.MinMaxCurve(18f, 30f); m.startSize = new ParticleSystem.MinMaxCurve(0.02f, 0.06f); m.startColor = new ParticleSystem.MinMaxGradient(new Color(0.7f, 0.5f, 0.34f, 0.16f), new Color(0.82f, 0.6f, 0.4f, 0.32f)); m.startLifetime = new ParticleSystem.MinMaxCurve(1f, 1.6f); var sh = runs.shape; sh.scale = new Vector3(1f, 0.5f, 46f); }
+        // No grains that fly as dashes any more: in every picture they lay over it like noise on a screen. Dust alone carries the storm.
         // clouds of dust: big, soft, rolling from the left over the way. And the wall of them that you see from far away.
         string dustPath = Root + "Art/Materials/Stage2_Dust.mat"; var dustMat = AssetDatabase.LoadAssetAtPath<Material>(dustPath); var dustShader = Shader.Find("Rei/Dust") ?? throw new Exception("Shader Rei/Dust is missing");
         if (!dustMat) { dustMat = new Material(dustShader) { name = "Stage2_Dust" }; AssetDatabase.CreateAsset(dustMat, dustPath); }
@@ -92,9 +80,11 @@ public static partial class Map
         }
         var clouds = Dust("Clouds of dust", 420, new Vector2(2.2f, 3.4f), new Vector2(6f, 11f), "#ffffff", new Vector3(3f, 7f, 56f), new Vector2(12f, 19f), 0.34f);
         var wall = Dust("Wall of dust", 520, new Vector2(5f, 8f), new Vector2(18f, 32f), "#ffffff", new Vector3(8f, 10f, 190f), new Vector2(0.5f, 2.5f), 0.62f);
+        // sand that runs over the ground: it comes before the gust. Low soft veils, not lines
+        var runs = Dust("Sand that runs over the ground", 260, new Vector2(1.1f, 1.7f), new Vector2(1.4f, 2.8f), "#ffffff", new Vector3(2f, 0.5f, 46f), new Vector2(17f, 27f), 0.2f);
         var storm = T("Storm", zones).gameObject.AddComponent<Sandstorm>(); storm.fromZ = fromZ; storm.toZ = toZ;
         var sun = (GameObject.Find("Moon") ?? GameObject.Find("Sun, low behind the giant")).GetComponent<Light>();
-        Set(storm, ("hero", s2.hero), ("giantsLight", s2.brain), ("follower", s2.follower), ("sand", grains), ("clouds", clouds), ("runs", runs), ("wall", wall), ("sun", sun)); s2.storm = storm;
+        Set(storm, ("hero", s2.hero), ("giantsLight", s2.brain), ("follower", s2.follower), ("clouds", clouds), ("runs", runs), ("wall", wall), ("sun", sun)); s2.storm = storm;
         return storm;
     }
 }

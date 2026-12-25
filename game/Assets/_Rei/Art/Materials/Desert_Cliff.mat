@@ -45,6 +45,7 @@ Material:
     - _GlowTaken: 1
     - _Gone: 0
     - _Land: 0
+    - _LandSize: 6.5
     - _Lift: 0.04
     - _Mat: 2
     - _Moss: 0

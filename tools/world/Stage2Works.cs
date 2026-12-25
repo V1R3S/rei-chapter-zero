@@ -9,11 +9,12 @@ public static partial class Map
     static float WorksCeiling(float z) => S2Floor(z) + (z > 337f && z < 357f ? 8.2f : 6.3f);
 
     // A shaft of light through a crack: two sheets crosswise, from the crack down to where it lands, and a glow there.
-    static void S2Shaft(Vector3 from, Vector3 to, float wide, float power)
+    static void S2Shaft(Vector3 from, Vector3 to, float wide, float power, float above = 0f)
     {
         string path = Root + "Art/Materials/Stage2_Shaft.mat"; var mat = AssetDatabase.LoadAssetAtPath<Material>(path); var shader = Shader.Find("Rei/Shaft") ?? throw new Exception("Shader Rei/Shaft is missing");
         if (!mat) { mat = new Material(shader) { name = "Stage2_Shaft" }; AssetDatabase.CreateAsset(mat, path); }
         mat.shader = shader; mat.SetColor("_BaseColor", new Color(0.62f, 0.25f, 0.11f, 1f)); mat.SetFloat("_Dust", 0.6f); EditorUtility.SetDirty(mat);
+        from -= (to - from).normalized * above;   // it comes from above the beams of the ceiling: under them it began in the middle of the air
         var along = to - from; var a = Vector3.Cross(along, Vector3.forward).normalized; if (a.sqrMagnitude < 0.01f) a = Vector3.right; var b = Vector3.Cross(along, a).normalized;
         var points = new List<Vector3>(); var uv = new List<Vector2>(); var tris = new List<int>();
         foreach (var across in new[] { a, b })
@@ -105,12 +106,12 @@ public static partial class Map
         foreach (var (x, z) in new[] { (-7f, 363f), (7f, 363f), (-6f, 378f), (6f, 378f), (-3f, 384f), (3.4f, 383f) }) Pillar(x, z);
 
         // ---- the last red light falls through cracks in the ceiling. Every shaft lands on something worth seeing.
-        S2Shaft(new Vector3(-2.2f, WorksCeiling(326f), 325f), new Vector3(0.4f, S2Floor(329f), 329f), 0.8f, 0.55f);                 // the corridor: on the way
-        S2Shaft(new Vector3(3.2f, WorksCeiling(344f), 343f), new Vector3(0.6f, S2Floor(347.5f), 347.5f), 1.1f, 0.6f);               // under the pendulum
-        S2Shaft(new Vector3(-5.8f, WorksCeiling(360f), 360f), new Vector3(-3.9f, S2Floor(362.4f) + 0.3f, 362.6f), 1.6f, 1.5f);      // in front of the first bench: you see them as dark backs against it
-        S2Shaft(new Vector3(5.6f, WorksCeiling(365f), 364.6f), new Vector3(3.9f, S2Floor(367f) + 0.3f, 367.2f), 1.6f, 1.5f);        // in front of the bench with the empty seat
-        S2Shaft(new Vector3(-5.4f, WorksCeiling(370f), 369f), new Vector3(-3.9f, S2Floor(371.4f) + 0.3f, 371.6f), 1.4f, 1.2f);      // and the last one
-        S2Shaft(new Vector3(1.8f, WorksCeiling(386f), 385f), new Vector3(0f, S2Floor(388.5f), 388.5f), 1f, 0.5f);                   // on the foot of the stairs
+        S2Shaft(new Vector3(-2.2f, WorksCeiling(326f), 325f), new Vector3(0.4f, S2Floor(329f), 329f), 0.8f, 0.55f, 2.5f);                 // the corridor: on the way
+        S2Shaft(new Vector3(3.2f, WorksCeiling(344f), 343f), new Vector3(0.6f, S2Floor(347.5f), 347.5f), 1.1f, 0.6f, 2.5f);               // under the pendulum
+        S2Shaft(new Vector3(-5.8f, WorksCeiling(360f), 360f), new Vector3(-3.9f, S2Floor(362.4f) + 0.3f, 362.6f), 1.6f, 1.5f, 2.5f);      // in front of the first bench: you see them as dark backs against it
+        S2Shaft(new Vector3(5.6f, WorksCeiling(365f), 364.6f), new Vector3(3.9f, S2Floor(367f) + 0.3f, 367.2f), 1.6f, 1.5f, 2.5f);        // in front of the bench with the empty seat
+        S2Shaft(new Vector3(-5.4f, WorksCeiling(370f), 369f), new Vector3(-3.9f, S2Floor(371.4f) + 0.3f, 371.6f), 1.4f, 1.2f, 2.5f);      // and the last one
+        S2Shaft(new Vector3(1.8f, WorksCeiling(386f), 385f), new Vector3(0f, S2Floor(388.5f), 388.5f), 1f, 0.5f, 2.5f);                   // on the foot of the stairs
         S2PutIf("Desert_Hatch_Stairs", "Desert_Ruin_Stairs", 0f, 388f);
 
         var way = T("Way of the pilot", zones); foreach (var (x, z) in new[] { (0f, 320.5f), (0f, 334f), (0f, 357f), (0f, 373f), (0f, 387f), (0f, 396f), (0f, 402.6f) }) s2.spots.Add(Spot(way, "Through the works", x, z));
@@ -139,7 +140,7 @@ public static partial class Map
 
         // ---- the last run, and the ship with the golden lantern
         S2Put("Desert_Ship", 0f, 477f); S2Hides("Ship", 0f, 477.5f, new Vector3(14.5f, 6f, 6f)); Put("Desert_Ship_Lantern", art, new Vector3(1.3f, S2Floor(477f) + 7.4f, 474.6f), 0f);
-        S2Put("Desert_Drift_c", -9f, 473f, 20f, 1f, 0.2f); S2Put("Desert_Drift_b", 9f, 474f, 200f, 1f, 0.2f);
+        S2Put("Desert_Drift_c", -9f, 473f, 20f, 1f, 0.2f); S2Put("Desert_Drift_b", 9f, 474f, 340f, 1f, 0.2f);
         s2.goal = Spot(zones, "Hatch of the ship", -0.8f, 472.2f);
         var beam = UnityEngine.Object.FindAnyObjectByType<GoldBeam>(FindObjectsInactive.Include);
         if (beam) { var copy = UnityEngine.Object.Instantiate(beam.gameObject, art); copy.name = "Gold beam over the ship"; copy.transform.position = new Vector3(1.3f, S2Floor(477f) + 8f, 474.6f); copy.SetActive(true); }
