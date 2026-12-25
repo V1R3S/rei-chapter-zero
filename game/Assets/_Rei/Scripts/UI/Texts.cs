@@ -35,7 +35,7 @@ namespace Rei
             restUse = { "Textures: Poly Haven, CC0. Sounds: 56 recordings from freesound.org, all CC0. Letters: Baloo Bhaijaan 2 and ZCOOL KuaiLe, SIL Open Font License. Made with Unity and Blender.",
                 "الخامات: Poly Haven، ‏CC0. الأصوات: 56 تسجيلًا من freesound.org، كلها CC0. الخطوط: Baloo Bhaijaan 2 و ZCOOL KuaiLe، رخصة SIL Open Font. صُنعت باستخدام Unity و Blender.",
                 "贴图：Poly Haven，CC0。声音：来自 freesound.org 的 56 段录音，均为 CC0。字体：Baloo Bhaijaan 2 和 ZCOOL KuaiLe，SIL 开放字体许可。使用 Unity 和 Blender 制作。" },
-            move = { "Move", "تحرّك", "移动" }, jump = { "Jump", "اقفز", "跳跃" }, look = { "Look around", "انظر حولك", "环顾四周" }, glide = { "Hold to glide", "اضغط مطولًا لتحلّق", "按住滑翔" }, behind = { "Look behind you", "انظر خلفك", "看看身后" },
+            move = { "Move", "تحرّك", "移动" }, jump = { "Jump", "اقفز", "跳跃" }, look = { "Look around", "انظر حولك", "环顾四周" }, glide = { "Hold in the air to glide", "اضغط مطولًا في الهواء لتحلّق", "在空中按住即可滑翔" }, glideNew = { "New: your ears can carry you", "جديد: أذناك تحملانك", "新能力：耳朵能带你飞" }, behind = { "Look behind you", "انظر خلفك", "看看身后" },
             space = { "Space", "المسافة", "空格" }, mouse = { "Mouse", "الفأرة", "鼠标" },
             paused = { "Paused", "توقف مؤقت", "已暂停" }, goOn = { "Continue", "متابعة", "继续" }, startAgain = { "Start again", "ابدأ من جديد", "重新开始" }, sure = { "Sure? Press again", "متأكد؟ اضغط مرة أخرى", "确定吗？再按一次" }, pause = { "Pause", "إيقاف مؤقت", "暂停" },
             sound = { "Sound", "الصوت", "声音" }, music = { "Music", "الموسيقى", "音乐" }, mouseSpeed = { "Mouse speed", "سرعة الفأرة", "鼠标速度" },
@@ -112,6 +112,8 @@ namespace Rei
         public static string Jump => In(jump);
         public static string Look => In(look);
         public static string Glide => In(glide);
+        /// <summary>The line over the glide card: you can do something new from here on.</summary>
+        public static string GlideNew => In(glideNew);
         public static string Behind => In(behind);
         public static string Space => In(space);
         public static string Mouse => In(mouse);

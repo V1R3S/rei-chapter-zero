@@ -126,6 +126,14 @@
 .key--wide { padding-left: 24px; padding-right: 24px; }
 .hint-text { font-size: 27px; margin-left: 14px; margin-right: 4px; color: #e6d9bd; }
 
+/* The one new thing you get on the way, the glide: in the middle, in gold, until you have done it */
+.hints-middle { position: absolute; left: 0; right: 0; top: 16%; align-items: center; } /* in the upper part: at the bottom it lay over the rabbit */
+.hint-title { height: 44px; padding: 0; margin-bottom: 4px; font-size: 30px; color: #ffd98a; -unity-text-align: middle-center; text-shadow: 0 2px 6px rgba(3, 12, 16, 0.9); opacity: 0; transition-property: opacity; transition-duration: 0.5s; }
+.hint-title--on { opacity: 1; }
+.hint--new { padding: 24px 70px 28px 58px; translate: 0 24px; background-image: url("Pieces/Kit_Ticket_Wide.png"); -unity-slice-scale: 0.6px; }
+.hint--new.hint--on { translate: 0 0; }
+.hint--new > .hint-text { font-size: 32px; color: #2a1c10; margin-left: 18px; }
+.hint--new .key { min-width: 58px; height: 58px; font-size: 26px; background-color: #fff6dc; }
 .arabic .hint { flex-direction: row-reverse; padding: 20px 46px 22px 54px; translate: 20px 0; }
 .arabic .hint--on { translate: 0 0; }
 .arabic .hint-text { margin-left: 4px; margin-right: 14px; }

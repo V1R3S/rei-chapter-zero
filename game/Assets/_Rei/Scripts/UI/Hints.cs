@@ -12,7 +12,6 @@ namespace Rei
     public class Hints : MonoBehaviour
     {
         const float GlideFor = 0.5f; // seconds until we believe that you know it
-        const float ShowFor = 12f; // seconds the hint stays on the ground
         const long FadeTime = 550; // milliseconds, a little longer than in Screens.uss
 
         [SerializeField] GameFlow flow;
@@ -23,8 +22,9 @@ namespace Rei
         static bool knowsGlide, knowsLookBack;
         const float LookBackFor = 8f; // seconds the card for the key that looks behind stays
 
-        VisualElement row, glide, lookBack;
-        float glided, glideShown, lookedBack, lookBackUntil = -1f;
+        VisualElement row, middle, glide, lookBack;
+        Label glideTitle;
+        float glided, lookedBack, lookBackUntil = -1f;
         MouseLook view;
         bool sawIt; // the moment in which the rabbit sees what follows it has begun
 
@@ -36,6 +36,11 @@ namespace Rei
             row = new VisualElement { pickingMode = PickingMode.Ignore };
             row.AddToClassList("hints");
             Layers.Put(GetComponent<UIDocument>().rootVisualElement, row, Layers.Hints);
+            // The glide is the one new thing the game gives you on the way. It is told in the middle of the picture, in gold, and it stays
+            // until you have glided: Khaled played the gorge and never learned that he could (a small card in the corner for 12 seconds).
+            middle = new VisualElement { pickingMode = PickingMode.Ignore };
+            middle.AddToClassList("hints-middle");
+            Layers.Put(GetComponent<UIDocument>().rootVisualElement, middle, Layers.Hints);
             Texts.Changed += Write;
             view = FindAnyObjectByType<MouseLook>(FindObjectsInactive.Include);
             flow.Noticing += Noticed;
@@ -47,12 +52,18 @@ namespace Rei
             Texts.Changed -= Write;
             flow.Noticing -= Noticed;
             row.RemoveFromHierarchy();
+            middle.RemoveFromHierarchy();
         }
 
         void Write()
         {
             row.Clear();
-            glide = Hint(row, Texts.Glide, Texts.Space);
+            middle.Clear();
+            glideTitle = new Label(Texts.GlideNew) { pickingMode = PickingMode.Ignore };
+            glideTitle.AddToClassList("hint-title");
+            middle.Add(glideTitle);
+            glide = Hint(middle, Texts.Glide, Texts.Space);
+            glide.AddToClassList("hint--new");
             lookBack = Hint(row, Texts.LookBack, "Q");
         }
 
@@ -93,8 +104,9 @@ namespace Rei
             bool plays = !flow.IsPaused && (flow.Now == GameFlow.State.Opening || flow.Now == GameFlow.State.Playing);
             if (plays && hero.IsGliding) glided += Time.deltaTime;
             knowsGlide |= glided > GlideFor;
-            if (plays && hero.canGlide && hero.IsGrounded) glideShown += Time.deltaTime;
-            Show(glide, plays && hero.canGlide && !knowsGlide && (!hero.IsGrounded || glideShown < ShowFor));
+            bool teach = plays && hero.canGlide && !knowsGlide; // until you have done it once
+            Show(glide, teach);
+            glideTitle.EnableInClassList("hint-title--on", teach);
             if (plays && view && view.LooksBack) lookedBack += Time.deltaTime;
             knowsLookBack |= lookedBack > 0.4f;
             Show(lookBack, plays && !knowsLookBack && Time.time < lookBackUntil);
