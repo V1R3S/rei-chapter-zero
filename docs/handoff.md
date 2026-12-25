@@ -26,7 +26,7 @@ The game in the look **Midnight Rain**, on the branch `midnight-rain`, as Khaled
 - The new builds: `World.shader` has more variants since stage 2, look at the size.
 - New pictures for the store page, the README and the website: most still show the game before the 35 points. No new key image.
 - Not measured since the rabbit and the light became slower: waiting times (`Map.Fair()`), how often a blind run is caught, the longest gap.
-- `main` still stands on the old version. Khaled decides when it moves to `midnight-rain`.
+- `main` was moved forward to `midnight-rain` on 2026-12-25 before five in the morning, after every check had passed (the task of the night asked for it). Moving `main` also publishes the website from `site/`, with devlogs 008 to 010.
 - Nobody has judged the pictures again since the fixes.
 
 ## Checked
