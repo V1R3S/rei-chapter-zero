@@ -28,9 +28,9 @@
 | Which ideas of stage 2 are worth it? | The camels and the clock |
 | Dark blue buttons, or another color? | Dark blue. Then the golden one wins |
 
-**Today, together:** 1. The first Tripo model: list and ready prompts in `docs/tripo-list.md`. Without one we have no proof for the jam. 2. The voices, below. 3. Both builds are being made and measured again: the numbers will stand in `docs/handoff.md`.
+**Today, together:** 1. The Tripo models: your telephone box is in the game (`tripo/README.md`). Your pictures for the clock tower and the scarecrow are painted, so these two can go to Tripo next. List and ready prompts: `docs/tripo-list.md`. 2. The voices, below. 3. Both builds were measured again: the numbers stand in `docs/handoff.md`.
 
-**Still weak:** what follows you (gaps at ears and arms, no colored light on it). The gorge. The high grass: plain ground, a path like a flat strip. The giant has no texture. The stones in the gate look like smooth blocks. Rain falls inside the gate, the mill and the cave mouth. In the cave: light without a lamp, and moss as pale as mint. No Tripo model is in the game. No person has tried anything from this night.
+**Still weak:** what follows you (gaps at ears and arms, no colored light on it). The gorge. The high grass: plain ground, a path like a flat strip. The giant has no texture. The stones in the gate look like smooth blocks. Rain falls inside the gate, the mill and the cave mouth. In the cave: light without a lamp, and moss as pale as mint. No person has tried anything from this night.
 
 ---
 
@@ -71,21 +71,22 @@ The official page and the dates are in `submission/checklist.md` and `docs/plan.
 | The jam wants | Today | Who |
 |---|---|---|
 | A game that can be played | Built for Windows and the web. Nothing is uploaded | Khaled uploads, the steps are in `submission/itch-steps.md` |
-| A ZIP under 100 MB | Web 63 MB. Windows 110 MB. Both from before the 35 points | Khaled asks on Discord if the limit counts for a download. If yes, Claude makes it smaller |
-| **Proof that Tripo was used** | **Nothing. No Tripo model is in the game** | **Only Khaled, see below** |
+| A web ZIP (recommended), or a Windows ZIP behind a drive link with system requirements and launch instructions | Web 71.9 MB before zipping. Windows ZIP 120.6 MB. The rules name 100 MB only for the video. The two texts are not written | Khaled chooses which one goes into the form. Claude writes the texts after a test on an ordinary laptop |
+| **Proof that Tripo was used** | **One model is in the game, the telephone box. The page to show is `tripo/README.md`** | **Khaled makes the next ones, Claude brings them in. See below** |
 | Gameplay video under 100 MB, real play only | None yet | Khaled plays and records once the gorge and the high grass are done. Claude makes it small |
 | Trailer, 30 to 90 seconds, with labels | A plan, `media/trailer/plan.md`. Nothing is filmed | Khaled records, Claude cuts it and draws the white-line scenes |
 | Cover | Ready in the new colors, `media/itch/cover.png` | Khaled chooses |
-| Devlog with tools and outside files | Entries 00 to 10, index in `docs/devlog/README.md` | Done until the next entry |
+| Devlog with tools and outside files | Entries 00 to 10, index in `docs/devlog/README.md`. The rules ask for "links to original social posts" | Khaled asks on Discord if a devlog on our own website counts |
 
 ### The most important thing: Tripo
 
-This is a jam about Tripo, and we have nothing to show for it. Claude cannot do this part: it needs your account. The list with sizes, file names and ready prompts is `docs/tripo-list.md`. If you want an easy one first to learn the way, take the telephone box (number 5).
+This is a jam about Tripo, and Claude cannot make the models: it needs your account. The list has 31 numbers now, 23 for the jam build, with sizes and ready prompts: `docs/tripo-list.md`.
 
-1. Make **the rabbit** (number 1 on the list). It is in every second of the game, so one model already counts.
-2. Then **the bus** and **the giant**. After these three, everything big that people remember is from Tripo.
-3. Keep the project in Tripo Studio and copy its link. The link is the proof.
-4. Export it and tell Claude. Claude puts it on the skeleton, into our colors and into the game, and writes the link into `docs/asset-log.csv`.
+1. **Wave A, easy:** the telephone box is in the game. Next: clock tower, two scarecrows, lantern post, the moon stall, the stone hand, the petrol pump, the lost toy rabbit.
+2. **Wave B, the charm:** the grandmother sheep and the owl from the bus, the tree with the swing, the temple, the statue, and more.
+3. **Wave C, the big ones:** the rabbit, what follows you, the bus, the giant. After these, everything that people remember is from Tripo.
+4. **Your part for each one:** picture, model, GLB and one screenshot of Tripo Studio into a folder `tripo/<name>/`, and the link to Claude. Claude does the rest and writes it into every place.
+5. **After each wave we look at the game.** When the pictures stop getting better, we stop.
 
 ### After that, sorted by what it brings
 
@@ -96,7 +97,7 @@ This is a jam about Tripo, and we have nothing to show for it. Claude cannot do 
 5. **Two readers:** one for the Arabic, one for the Chinese. About forty short texts, ten minutes each.
 6. **A making-of in ten seconds:** the same street as boxes, in violet and in the rain. The three pictures already exist (`site/assets/devlog/`), and people love to share this.
 7. **GitHub, two clicks that only you can do:** a share picture as "Social preview" in the settings (`media/itch/share.jpg` has the right size), and one line with the link to the website under "About".
-8. **Ask on Discord:** the first round is blind. "Team Rei" is off the title since tonight. May it stand in the credits inside the game?
+8. **Ask on Discord:** does a devlog on our own website count as a "social post"? And the first round is blind. "Team Rei" is off the title since tonight. May it stand in the credits inside the game?
 9. **Rights, settled on 2026-12-25:** the terms of OpenAI and of Anthropic give you what ChatGPT and Claude made, and name no limit on commercial use. Both pages stand in `docs/asset-log.csv`. Only the line for Tripo is still open.
 
 ### What we would not do

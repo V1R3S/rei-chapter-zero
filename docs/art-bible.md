@@ -20,7 +20,7 @@ Every choice needs a "because". The reason helps more than the rule when a new s
   - A screen is one sheet of night-blue cloth with a pale stitched hem. Under its headline runs a short seam with a red cross. The red cross in its corner closes it.
   - A button is a ticket. **One golden ticket on every screen:** the start, or the button you are on. Every other button is the same ticket in night-blue. The language you have chosen is a small golden one.
   - Dark letters on gold, ivory letters on night-blue.
-  - A life is a small lantern. The clock, the cards and the label for skipping are small night-blue tickets, so the golden beam stays the only gold while you play.
+  - A life is a small lantern. The clock, the cards and the label for skipping are small night-blue tickets, so the golden beam stays the only gold while you play. One exception since 2026-12-25: the card that tells you about the glide is golden, until you have glided once.
   - The logo keeps its own look. The names of the team and of the jam stand in the credits and nowhere else.
 - **Where the eye goes first in a normal frame:** The hero, then the danger, then the gold
 

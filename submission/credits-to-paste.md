@@ -1,6 +1,6 @@
 # Credits to paste
 
-Khaled pastes these himself. Each block is for one place that Claude cannot reach. They name every model of another maker that is in the game today (2026-12-24). When a model is added or removed, this file changes with it: the source of truth is `LICENSE-ASSETS.md`. What was made before the event and what each AI tool did is told in full in `submission/declaration.md`.
+Khaled pastes these himself. Each block is for one place that Claude cannot reach. They name every model of another maker that is in the game today (2026-12-24). When a model is added or removed, this file changes with it: the source of truth is `LICENSE-ASSETS.md`. What was made before the event and what each AI tool did is told in full in `submission/declaration.md`. Every new Tripo model gets its name into all three blocks below.
 
 ## itch.io page: at the end of the description, under a heading "Credits"
 
@@ -15,6 +15,7 @@ Khaled pastes these himself. Each block is for one place that Claude cannot reac
 "Medieval Market Asset Pack" by vmatthew, https://sketchfab.com/3d-models/medieval-market-asset-pack-006ffc4ac5f34a1782f567b07e6605f2, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 "Stylized Medieval House | FREE" by Sem, https://sketchfab.com/3d-models/stylized-medieval-house-free-92cedcbac4f84083b04e10a6df6ef0f3, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 
+3D model made with Tripo 3D (Tripo Studio, image to 3D, changed by Team Rei): the telephone box. Pictures and link: https://github.com/V1R3S/rei-chapter-zero/blob/main/tripo/README.md
 Textures: Poly Haven (polyhaven.com), CC0.
 Sounds: 56 recordings from freesound.org, all CC0. The full list is in the repository: audio/licenses.csv.
 Fonts: Baloo Bhaijaan 2 and ZCOOL KuaiLe, SIL Open Font License.
@@ -34,12 +35,12 @@ Third-party 3D models (all CC BY 4.0, changed by Team Rei):
 "Medieval Market Asset Pack" by vmatthew, https://sketchfab.com/3d-models/medieval-market-asset-pack-006ffc4ac5f34a1782f567b07e6605f2, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 "Stylized Medieval House | FREE" by Sem, https://sketchfab.com/3d-models/stylized-medieval-house-free-92cedcbac4f84083b04e10a6df6ef0f3, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 Textures from Poly Haven (CC0), sounds from freesound.org (CC0), fonts under the SIL Open Font License.
-AI use: code, shaders and model-building scripts written with Claude (Anthropic); logo, pieces of the menus, four painted pictures on the itch.io page and concept pictures made with ChatGPT; Tripo models: none in the game yet (December 25, 2026), 15 are planned.
+AI use: code, shaders and model-building scripts written with Claude (Anthropic); logo, pieces of the menus, four painted pictures on the itch.io page and concept pictures made with ChatGPT; 3D model made with Tripo 3D: the telephone box (Tripo Studio, image to 3D, changed by Team Rei). Pictures and link: https://github.com/V1R3S/rei-chapter-zero/blob/main/tripo/README.md
 Made before the event: nothing.
 ```
 
 ## Trailer or video description
 
 ```
-3D models by misiek13, a_wilczek, Skylar Muffin, Citron Legacy, rudolfs, 3dmarkus.art, vmatthew and Sem (Sketchfab, CC BY 4.0, changed by Team Rei). Full credits: https://github.com/V1R3S/rei-chapter-zero/blob/main/LICENSE-ASSETS.md
+3D models by misiek13, a_wilczek, Skylar Muffin, Citron Legacy, rudolfs, 3dmarkus.art, vmatthew and Sem (Sketchfab, CC BY 4.0, changed by Team Rei). Telephone box made with Tripo 3D. Full credits: https://github.com/V1R3S/rei-chapter-zero/blob/main/LICENSE-ASSETS.md
 ```

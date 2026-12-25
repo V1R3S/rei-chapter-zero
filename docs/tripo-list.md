@@ -1,22 +1,65 @@
 # Models for Tripo
 
-What Khaled makes with Tripo 3D, most useful first. **No Tripo model is in the game yet (2026-12-25).** Everything on this list is a stand-in that a Blender script built. The jam wants proof that Tripo was used, so one finished model counts more than ten good plans.
+What Khaled makes with Tripo 3D, in the order to make it. **One model is in the game: the telephone box (number 5, since 2026-12-25).** The proof, with pictures and link: [tripo/README.md](../tripo/README.md). Most other things on this list are still stand-ins that a Blender script built, and three are models of other makers. The jam wants proof that Tripo was used, so one finished model counts more than ten good plans.
 
-- **Only stage 1 is in the build for the jam.** Numbers 1 to 7 count for it. Numbers 8 to 15 belong to stage 2, a test scene that is in no build: make them for fun or for later.
-- **Want an easy one first?** Take number 5, the telephone box. It has no skeleton and nothing on it moves, so it shows whether the whole way works, from the picture to the credits.
-- **Before that, one test:** can your Tripo plan export the model? Try it with one small rock (`docs/steps/4-beauty-corner.md`).
+- **31 numbers: 23 for the game we hand in (stage 1), 8 for stage 2.** Stage 2 is a test scene that is in no build.
+- **More models are welcome, but each one must earn its place.** After each wave we look at the game. We stop when the pictures stop getting better.
+- **What looks like cover really is cover.** A model is only the look. Under it lies an invisible block that hides you and carries you, and the block does not change. So a model you can hide behind keeps the exact size of its block.
+- **The numbers are names, not an order.** Other documents use them, so they stay. The order is the waves.
+- **Everything about a model lies in one folder:** `tripo/<Name>/`, for example `tripo/Phone_Box/`.
 
-## The list
+## Wave A: easy, and it proves the whole way
+
+Nothing on these has bones. Number 5 is done. Khaled's pictures for 6 and 7 are painted already, so these two can go to Tripo next. After them number 16.
+
+| # | What | Stage | Where it stands | Why Tripo helps | File it replaces | Size | Triangles at most |
+|---|---|---|---|---|---|---|---|
+| 5 | The telephone box. **In the game since 2026-12-25** | 1 | The road, right beside the way, before the petrol station | You run past it very close, and one of the planned voices comes out of it | `Phone_Box.fbx`. The receiver stays ours, it swings | 1.05 m wide, 2.5 m tall | 4 000 (it has 3 999) |
+| 16 | The lantern post | 1 | Beside the way: 4 in the village, 3 in the high grass, 2 in the gorge | One model that you see again and again. It leads you on, so it should look made by hand | `Lantern_Post_a.fbx`. Its sisters `_b` and `_c` stay ours, so no two neighbours are the same | 3.3 m tall, 1.2 m wide. The lantern hangs 0.6 m to the right of the pole | 2 500 |
+| 6 | The clock tower with the moon face | 1 | The last square of the village, and the skyline of the first street | The highest thing in the village, and people remember a face | `Clock_Tower.fbx` | 16 m tall, 5 m wide | 9 000 |
+| 7 | The scarecrows | 1 | On the second and third step of the high grass, at the height of your eyes | Rough cloth, straw and sewn faces. Two different ones are enough to begin | `Scarecrow_1.fbx` to `Scarecrow_6.fbx` | 1.9 to 2.3 m tall | 2 500 each |
+| 17 | A market stall: the moon stall | 1 | The market, on the right, close to the well. It is the stall you run towards | Cloth that hangs, worn boards and old tin: a script makes all three too flat | `Stall_d.fbx`. The goods on its counter stay, they are from the market pack of vmatthew. The other two stalls stay ours | 4.1 m wide, 3 m deep, 3 m tall. A hiding place | 5 000 |
+| 19 | The stone hand | 1 | The fourth island of the gorge. You land on its palm and hide behind its fingers | The picture of the gorge that people remember, and the gorge is the biggest open point of Khaled's list | `Stone_Hand.fbx`. The long arm below it, down into the mist, stays ours | 13.7 m from the thumb to the little finger, 10 m deep, fingertips 7.6 m above the palm. A hiding place | 12 000 |
+| 25 | The petrol pump | 1 | The dead petrol station on the road | Flaking enamel, a dial like a face, a hose: a small thing with character | `Petrol_Pump_a.fbx`. The broken one beside it, `Petrol_Pump_b`, stays ours | 1.1 m wide, 0.8 m deep, 2.3 m tall with its glass ball. A hiding place | 3 000 |
+| 22 | The lost toy rabbit | 1 | On its back, on the stairs down to the tower square | Small, but it is another toy like you. Real worn cloth makes it sad instead of simple | `Toy_Rabbit.fbx` | 0.66 m tall when it stands. Claude lays it down | 2 000 |
+
+## Wave B: the charm
+
+Things with a story. Make them when wave A stands in the game and looks better than before.
+
+| # | What | Stage | Where it stands | Why Tripo helps | File it replaces | Size | Triangles at most |
+|---|---|---|---|---|---|---|---|
+| 29 | The guests of the bus: first the grandmother sheep, then the owl, the mole last | 1 | On their seats, in the film at the end | Dressed animals of cloth, near the camera, in the last pictures people take home | `Guest_8.fbx`, then `Guest_3.fbx`, then `Guest_1.fbx`: **one picture and one model for each**. The lantern in their lap stays ours | Sheep 1.05 m, owl 1.1 m, mole 1.2 m from the feet to the top, 0.7 m wide | 4 000 each |
+| 23 | The tree with the swing | 1 | The only tree in the middle of the high grass | Bark, bandages and the marks of a growing child on one old trunk | `Swing_Tree.fbx`. The part `Swing` stays ours, it moves by itself | 9.5 m wide, 8.1 m tall. The trunk is a hiding place | 8 000 |
+| 20 | The small temple | 1 | On the third tower of the gorge | A ruin lives from its breaks: broken columns, cracks and a carved hand | `Temple.fbx`. The part `Bell` stays ours, it swings | 9.2 m wide, 6.8 m tall, 6.9 m deep. A hiding place | 9 000 |
+| 21 | The statue that waves goodbye with a suitcase | 1 | The square before the clock tower. Its head lies beside it and looks up at the clock | The folds of a coat, and a face. It tells the story of the village in one look | `Statue.fbx` and `Statue_Head.fbx`: **two pictures, two models** | Statue 4.9 m tall with its base, 2.2 m wide. The base is a hiding place. Head 1.1 m | 5 000 and 1 500 |
+| 18 | The well of the market | 1 | The middle of the market, close to your way | The heart of the first big place | `Foreign_Well.fbx`: the model of misiek13, who then leaves the credits | 3.5 m wide, 4 m tall, 2.4 m deep. A hiding place | 6 000 |
+| 24 | The hay wagon | 1 | The market, on the way to the ravine | Hay is hard to build from smooth shapes | `Hay_Wagon.fbx` | 5.4 m long with its drawbar, 3 m tall with the fork. A hiding place: **the hay is exactly 3 x 1.8 x 1.6 m, from 0.5 to 2.3 m above the ground** | 5 000 |
+| 26 | The old car | 1 | In the middle of the road. You come from behind and look into its open back | Round metal with dents and rust. Somebody slept in it, and you should see that at once | `Car.fbx` | 2.2 m wide, 4.8 m long, 2.6 m tall. A hiding place | 9 000 |
+| 27 | The mine cart with crystals | 1 | The last hall of the cave, where the rails once ended | Wood, iron and crystal in one thing | `Foreign_Minecart.fbx`: the model of Skylar Muffin, who then leaves the credits | In the game 1 m wide, 1.2 m tall, 1.9 m long | 4 000 |
+| 28 | The umbrella mushroom | 1 | All over the cave, about twenty times in different sizes. The mushrooms are its lamps | One model changes the whole place | `Foreign_Mushroom.fbx`: the model of a_wilczek, who then leaves the credits | In the game from about 1 to 4 m tall, nearly as wide as tall | 3 000 |
+| 30 | The ticket booth | 1 | At the old cable car, on the right edge of the village | Crooked boards and a shutter that got stuck: a joke that needs small detail | `Ticket_Booth.fbx` | 2.3 m wide with its roof, 2.6 m tall, 2 m deep. A hiding place | 4 000 |
+| 31 | The heap of luggage | 1 | Left of the bus. It closes the way past it | The last thing before the door: everybody wanted to come along | `Luggage_Heap_a.fbx` | 3.9 m wide, 1.9 m tall, 1.8 m deep | 7 000 |
+
+**Numbers 18, 27 and 28 replace a model of another maker,** not a stand-in of ours: our own `Well`, `Mine_Cart` and `Mushroom_a` stand nowhere. The name of the folder and of the entry is the name of that model, for example `tripo/Foreign_Well/`, and the swap works for it too. It goes in only if it looks better than what is there. Then its maker leaves the credits in every place (step 6).
+
+**The bus has eight guests,** one for each house and each life: 1 the mole, 2 the mouse, 3 the owl, 4 the hedgehog, 5 the badger, 6 the fox, 7 the frog, 8 the grandmother sheep. Every life you lose empties one seat, and it begins with number 1. So the sheep is always in the bus, you see the owl only with at least six lives, and the mole only with all eight. That is why the sheep comes first. If these three work, the others can follow: the frog, the fox, the badger, the hedgehog, the mouse.
+
+## Wave C: hard, and with the biggest effect
+
+They have bones or parts that move, so Claude has more work with each of them. Make them when the way is known.
 
 | # | What | Stage | Where it stands | Why Tripo helps | File it replaces | Size | Triangles at most |
 |---|---|---|---|---|---|---|---|
 | 1 | The rabbit | 1 | In the middle of every picture | You look at its back for the whole game. Real folds, worn linen and a soft shape are what a script does worst | `Rabbit.fbx` | 1.0 m tall with hanging ears, 0.7 m wide | 12 000 |
+| 4 | What follows you | 1 | Behind you, as near as 2.6 m to the lens | Khaled says it looks like loose parts. One body of sewn cloth cures that | `Twin.fbx` | 2.1 m tall with ears | 12 000 |
 | 2 | The bus | 1 | The end of the road. You see its windows from the first second, and you jump into it | It is the goal. Dents, flaking paint and tied suitcases make it an old bus and not a box | `Bus.fbx` | 11.7 m long, 3.7 m wide, 4.8 m tall with luggage | 12 000 |
 | 3 | The giant | 1 | Above every place except the cave | The biggest shape in the game. Ours is stacked blocks | `Giant.fbx` | 44 m tall sitting | 20 000 |
-| 4 | What follows you | 1 | Behind you, as near as 2.6 m to the lens | Khaled says it looks like loose parts. One body of sewn cloth cures that | `Twin.fbx` | 2.1 m tall with ears | 12 000 |
-| 5 | The telephone box | 1 | The road, right beside the way, before the petrol station | You run past it very close, and one of the planned voices comes out of it | `Phone_Box.fbx`. The receiver stays ours, it swings | 1.05 m wide, 2.5 m tall | 4 000 |
-| 6 | The clock tower with the moon face | 1 | The last square of the village, and the skyline of the first street | The highest thing in the village, and people remember a face | `Clock_Tower.fbx` | 16 m tall, 5 m wide | 9 000 |
-| 7 | The scarecrows | 1 | On the second and third step of the high grass, at the height of your eyes | Rough cloth, straw and sewn faces. Two different ones are enough to begin | `Scarecrow_1.fbx` to `Scarecrow_6.fbx` | 1.9 to 2.3 m tall | 2 500 each |
+
+## Later: stage 2, the jam build does not need them
+
+| # | What | Stage | Where it stands | Why Tripo helps | File it replaces | Size | Triangles at most |
+|---|---|---|---|---|---|---|---|
 | 8 | The wind-up camel | 2 | Fifteen of them, in four rows, right at the start | You walk right behind them, in their shade. It is the face of stage 2 | `Desert_Camel.fbx`. Key and wheels must stay parts of their own | 2.8 m tall, 4.2 m long | 6 000 |
 | 9 | The tin ship | 2 | The goal at the end | Riveted patches and dents, seen from far away and from the hatch | `Desert_Ship.fbx` | 13 m long, 10 m to the top of the mast | 12 000 |
 | 10 | The fallen clock tower | 2 | Left of the sundial | The biggest thing in that place, with gears inside | `Desert_Tower_Fallen.fbx` | 20 m long, 6 m thick | 9 000 |
@@ -26,28 +69,249 @@ What Khaled makes with Tripo 3D, most useful first. **No Tripo model is in the g
 | 14 | The pincushion cactus | 2 | Twice beside the way, at the height of the camera | Stitches and pins need fine detail | `Desert_Cactus_b.fbx` | 1.4 m tall, 2.6 m wide | 4 000 |
 | 15 | The fat jar | 2 | Beside the stalls of the market | A simple shape that lives from its surface | `Desert_Jar_b.fbx` | 1.5 m tall, 1.4 m wide | 3 000 |
 
-The numbers of triangles for 5 and for 8 to 15 are proposals by Claude.
+The numbers of triangles for 5, for 8 to 15 and for 16 to 31 are proposals by Claude. The sizes of 16 to 31 are measured from the files that stand there today.
+
+## What stays ours, and what must fit
+
+For Claude, before a model goes in. The invisible blocks are in `tools/world/`, and nobody changes them for a model. Sizes are width x height x depth. The zero point is the point of a model that is put on its place in the world: for most things the middle of the foot. Where ours is somewhere else, it stands here.
+
+| # | Stays ours | Must fit |
+|---|---|---|
+| 5 | The part `Receiver`: it hangs on its cord in the doorway and swings | The box: 1.05 x 2.5 x 1.05 m |
+| 16 | The light. The code puts it 0.62 m to the right of the pole, 2.55 m high | The lantern hangs where the light is, and its panes must shine: they are pale yellow so that Claude finds them. Zero point: the foot of the pole |
+| 17 | The goods on the counter (`Foreign_Goods`). The code puts them there | The counter: 3 x 1.35 x 0.7 m, closed down to the ground, flat on top because the goods lie on it. The cloth roof: 4 x 3 m, 2.6 m high |
+| 18 | Nothing moves | The round wall: 2.6 m across, 1.3 m tall |
+| 19 | The arm that goes 28 m down into the mist. Today it is one piece with the hand: Claude cuts it off | The palm is flat, 9.6 x 8.4 m, and you land on it. Four fingers and the thumb stand on their own blocks. Zero point: the middle of the palm |
+| 20 | The part `Bell`: it swings under the beam | Five columns, the beam, the back wall and the fallen plate stand on their own blocks. Zero point: the middle of the rock it stands on |
+| 21 | Nothing moves | The base: 2.2 x 1.8 x 2 m. The head: 0.95 m on each side, you can stand on it |
+| 22 | Nothing moves | It lies along one step, nothing hangs in the air |
+| 23 | The part `Swing`: it moves by itself, 2.5 m to the right of the trunk | The trunk: 1.24 m thick. The bare branch must be 4.2 m high, where the ropes begin. Zero point: the foot of the trunk |
+| 24 | Nothing moves | The hay: 3 x 1.8 x 1.6 m, from 0.5 to 2.3 m. The light passes below it, so nothing closes the space between the wheels |
+| 25 | Nothing moves | 1.1 x 1.95 x 0.8 m without the glass ball |
+| 26 | The door that lies on the road. Today it is one piece with the car: Claude cuts it off | The body: 2.1 x 2.1 x 3.2 m. The front: 2 x 1.2 x 1.3 m |
+| 27 | The violet light | The block: 1.3 x 0.9 x 1.9 m. The file itself is 1 m tall, the code makes it 1.2 times as big |
+| 28 | The blue light under each hat | The file itself must be exactly 1 m tall: the code gives each mushroom its own size, and sets smaller ones beside some. No block: in the cave nothing hides you |
+| 29 | The lantern. Its glass is the part `Lantern_glass`, its metal is one piece with the body: Claude cuts it off first | The paws end where the lantern is. Zero point: the seat under them, the feet hang lower |
+| 30 | Nothing moves | 1.8 x 2.4 x 1.4 m |
+| 31 | The birdcage on top, if we want to keep it: bars that thin are hard for Tripo | 3.9 x 1.8 x 1.5 m. Nobody may get past it |
+
+The bones for 1 and 4 and the parts of 3 stand at the end of this page, the parts of 2 (door, lamps, windows) in `docs/assets-wanted.md`.
 
 ## From the picture into the game
 
-1. **ChatGPT paints it.** Paste a prompt from below. Attach `site/assets/devlog/07-after.jpg` for stage 1, so the style fits, or `site/assets/devlog/10-caravan.jpg` for stage 2. For the rabbit, the giant and the twin ask for more views afterwards: "the same object from the left and from the back, same size, same grey background".
-2. **Tripo makes the model:** image to 3D, about twice the number of triangles from the list. Take it only if you know what it is when it is just a black shape, and if it has no holes.
-3. **Copy the link of the project in Tripo Studio.** The link is the proof for the jam.
-4. **Export it as GLB into `art/models/raw/`** and tell Claude: which number, the link, your plan.
-5. **Claude does the rest:** size, triangles, our colors, the skeleton for 1 and 4, the separate parts, then the FBX with the name of the stand-in in `game/Assets/_Rei/Art/Models/`. It must have the same size, stand on the ground at its zero point and look the same way. Then `tools/world/all.sh` for stage 1 or `tools/world/run.sh 'Map.Stage2()' 300` for stage 2. A model with its own painted picture gets a material of its own.
-6. **Into the credits, only when it is really in the game:**
-   - its name into `Texts.TripoModels` in `game/Assets/_Rei/Scripts/UI/Texts.cs`. The line "3D models made with Tripo 3D" then shows by itself, in all three languages
-   - a line in `docs/asset-log.csv`: file, Tripo and its version, plan, link, date, where it is used
-   - the row "Tripo" in the README, the marked place on the website, `submission/credits-to-paste.md`
+Khaled's way: **prompt, ChatGPT, Tripo, change it if needed, put it into the game and document it everywhere.** Here it is with every small step. `<Name>` is the name of the file it replaces, for example `Phone_Box` or `Foreign_Well`.
 
-The way from a real Tripo file into the game has never been tried. The first one may take longer.
+**Khaled**
+
+1. **Prompt.** Copy it from this page. Attach `site/assets/devlog/07-after.jpg` for stage 1, so the style fits, or `site/assets/devlog/10-caravan.jpg` for stage 2.
+2. **ChatGPT paints it.** Say yes or no before it costs Tripo credits. For the rabbit, the giant and the twin ask for more views afterwards: "the same object from the left and from the back, same size, same grey background".
+3. **Tripo Studio makes the model:** image to 3D. Keep it only if you know what it is when it is just a black shape, and if it has no holes. The telephone box was made with "HD Model", the AI model "H3.5" and the trial of "8K Texture". Then take the proof, at once:
+   - copy the link of the project in Tripo Studio. Open it once in a private window: somebody who is not signed in must see the model
+   - take one screenshot of the model in Tripo Studio. The jam asks for "screenshots or other evidence"
+4. **Export it as GLB, make the folder `tripo/<Name>/`,** put the picture, the GLB and the screenshot into it, and send Claude the number and the link. The names of the files do not matter, Claude renames them. The GLB may be big: it stays on your computer and does not go to GitHub.
+
+**Claude**
+
+5. **Put it into the game, and change what is needed.**
+   - Name the files `1-picture.png`, `2-tripo-studio.webp` (or `.png`) and `original.glb`.
+   - Write the entry with its link into `tools/blender/tripo_list.py`, then run `blender -b --factory-startup --disable-autoexec -P tools/blender/tripo.py -- <Name>`. It makes a small model and bakes the painted color and the bumps of the big one onto it, so the detail stays: `game/Assets/_Rei/Art/Models/Tripo_<Name>.fbx`, and `Tripo_<Name>_Color.png` and `Tripo_<Name>_Normal.png` in `game/Assets/_Rei/Art/Tripo/`.
+   - Change what is needed: size (`tall`), which way it looks (`yaw`), its zero point, the parts that stay ours (table above). Numbers 1 to 4 need their bones or moving parts too.
+   - Give it a line in `TripoPaints` (`tools/world/Foreign.cs`): how wet, how dull and how mossy it is in our rain.
+   - Build the place again: `tools/world/all.sh` for stage 1, `tools/world/run.sh 'Map.Stage2()' 300` for stage 2. `Tripo_<Name>.fbx` then stands in place of the old body by itself (`tools/world/Art.cs`). `Map.Tripo()` says which Tripo models the open scene really shows.
+   - Look at it through the player's camera, before and after. Not better? Then it does not go in.
+   - Take the picture `tripo/<Name>/3-in-game.jpg` from the running game.
+6. **Document it everywhere, on the same day,** and only when it is really in the game:
+   - `tripo/README.md`, the page that shows the proof, and the row "Tripo 3D" in the `README.md` of the repository
+   - `docs/asset-log.csv`: a row for the picture from ChatGPT (`tripo/<Name>/1-picture.png`), and a row of its own for `game/Assets/_Rei/Art/Models/Tripo_<Name>.fbx` with Tripo and its version, the plan, the link and the date. The two baked pictures are covered by the row for their folder. `node tools/check.mjs` fails when this row is missing
+   - the list `tripoModels` in `game/Assets/_Rei/Scripts/UI/Texts.cs`: its name in all three languages. The credits of the game show it in the line "3D models made with Tripo 3D"
+   - `submission/declaration.md`: picture and link in the table, and the sentences with the names and the number of models
+   - `site/index.html`: the marked place
+   - `submission/credits-to-paste.md`, `submission/itch-page.md` and `media/itch/credits.html`. Khaled then changes the credits on itch.io himself (`submission/itch-steps.md`)
+   - the devlog: a line in the entry of that day, with the picture
+   - only for 18, 27 and 28: the old maker leaves `LICENSE-ASSETS.md`, `Texts.Others` and the places above
+
+**After each wave:** play the game, compare the pictures, and measure the web build again (`node tools/check.mjs web`, `node tools/browser-check.mjs`). On 2026-12-25, before the first Tripo model, it had 71.9 MB, and 63 pictures per second with the processor four times slower. Our limits are 95 MB and 60 pictures. Every Tripo model brings two pictures of its own, so there is not room for everything.
+
+**What was missing in the short way and is new here:** a yes or no before it costs credits, the test with the black shape, the link and the screenshot as proof, building the place again, the look through the player's camera, the picture from the game, the rows in the asset log, and measuring after each wave.
+
+**The way has been walked once now (2026-12-25), with the telephone box.** 4,994,002 faces became 3,999 triangles, with Tripo's painted color and its dents baked onto them. What we learned:
+
+- **Tripo's file has the same point several times,** once for each seam of its picture. The points must be joined before triangles can be taken away. Without that, 5 million went down to only 470,000. `tripo.py` does it now.
+- **The model stood back to front.** Its open side has to look at the player who comes: `yaw=180` in its entry. Check this for every model.
+- **Our rain makes red paint black.** With the usual wetness the box shone like lacquer, so it is only a little wet and a little brighter (`TripoPaints`).
+- **Not measured yet:** the web build with a Tripo model in it.
+
+## What Tripo's terms say
+
+Read on 2026-12-25 at https://www.tripo3d.ai/terms (last updated 13 November 2026, sections 5.2.1 to 5.2.3).
+
+| Who made the model | Whose it is | Who else may use it |
+|---|---|---|
+| Somebody on the free plan | The maker gives up the rights. It is public by default | Everybody, also to earn money, without naming anybody |
+| Somebody on a paid plan | The maker's. It may be private | If it is public: others only for themselves, not to earn money |
+
+**For us:** we take no models from the public gallery. They are not "what we made with Tripo", and we cannot always see which of the two kinds they are. We make our own.
+
+The link of our telephone box opens without signing in. For the proof that is good, because the jam can look at it.
+
+**Not known yet:** if the 25,000 credits of the jam count as "paid". As far as we can see, both answers are fine for our game: either everybody may use the model, or it is ours.
 
 ## Prompts, ready to paste
+
+In the same order: wave A, wave B, wave C, later. Light is added in the game, so nothing in a new picture may shine. Pale green and glowing red belong to the giant, bright gold belongs to the goal and the way (`docs/art-bible.md`). If ChatGPT paints them onto something else, ask again.
+
+### Wave A
+
+**5. The telephone box**
+
+```text
+An old red telephone box from a toy world, narrow and a little crooked, dark red paint flaking off over rust, a heavy grey stone foot, open at the front, its window panes gone and closed from outside with odd boards and old yellowed papers, a small worn coin telephone inside with an empty hook and no receiver, a dented round roof, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**16. The lantern post**
+
+```text
+A crooked village lantern post, one thick old wooden pole that leans a little, a crack in it mended with two odd planks, one of bare wood and one with flaking dark teal paint, tied on with strips of worn cloth, three grey stones around its foot, a short bent iron arm at the top that points to the right, a small six-sided brass lantern that hangs straight down from it on a short thick chain, its panes are plain pale yellow glass, the lamp is not lit, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, seen straight from the front, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**6. The clock tower with the moon face**
+
+```text
+A crooked village clock tower of plaster and dark timber, a slate roof that leans, a big round clock face painted like a sleepy moon with one hand missing, brass staples across a crack, a small lantern over the door, wet and worn, stylized handmade toy world, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**7. A scarecrow** (change the coat, the hat and the face for each one)
+
+```text
+A scarecrow on a wooden stake, a sack head with stitched eyes, an old coat and a hat, straw at the cuffs, arms spread on a cross bar, a little creepy, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, seen straight from the front, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**17. A market stall: the moon stall**
+
+```text
+An old market stall, four crooked wooden posts, a long heavy counter closed down to the ground with worn upright planks, the flat counter top is empty, a sagging cloth roof in dark plum red with a few darker stripes, its front edge cut into round tongues, one patch sewn onto the cloth with big stitches, a crescent moon cut by hand out of old tin and painted in worn ivory that hangs on two short cords from the middle of the front edge, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**19. The stone hand**
+
+```text
+The left hand of a colossal stone giant that sticks out of the ground, the palm lies flat like a table, the four thick square fingers stand up at its far edge with their tips bent a little forward, the thumb stands on the left, all of it made of big cut blocks of dark grey slate with a crack at every joint, held together by huge brass staples, flat stone fingernails, the nail of the little finger is missing, a dull tarnished brass ring without its stone on the longest finger, short dark bluish-green grass in the cracks, a short thick wrist, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+Then ask for a second view: "the same object from the back, same size, same grey background".
+
+**25. The petrol pump**
+
+```text
+An old petrol pump, a narrow box with a round top, dark rust-red enamel that flakes off, iron bands and an iron foot, a round dial like a clock face with one needle and five plain marks, no numbers, a thick black hose that hangs down in a loop and ends in a nozzle on the right side, a dull milky glass ball on its head, not lit, standing a little crooked, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**22. The lost toy rabbit**
+
+```text
+A small lost toy rabbit, flat and worn out from being held too much, faded greyish mauve cloth, long soft ears, two small dark button eyes, its belly mended with a patch of plum-colored cloth and big stitches, a little stuffing at one seam, no scarf, no key, no clothes, standing straight with arms and legs a little apart, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, seen straight from the front, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+### Wave B
+
+**29. The guests, first picture: the grandmother sheep**
+
+```text
+A plush old grandmother sheep toy that sits upright with its short legs stretched forward, sewn from worn cloth, a dark grey face, thick curls of pale grey wool on its head, two curled straw-colored horns, soft ears that hang down, two small black bead eyes under pale stitched eyebrows, a plain grey dress, a dark red shawl around its shoulders held by a small dull brooch, both dark paws held close together in front of its belly, the paws are empty, visible seams, very old and very kind, stylized, soft worn cloth, no fur, game asset. One single object, the whole object in the picture, seen straight from the front, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**29. The guests, second picture: the owl**
+
+```text
+A plush owl toy that sits upright with its short legs stretched forward, sewn from worn grey cloth, two pointed ear tufts, two big round pale eye patches, the right one with a black bead eye and the left one with a rust-brown button sewn on in its place, a small rust-brown beak, a thick dark green knitted scarf twice around its neck, soft wings that lie over its arms, straw-colored feet and paws, both paws held close together in front of its belly, the paws are empty, visible seams, old and patient, stylized, soft worn cloth, no fur, game asset. One single object, the whole object in the picture, seen straight from the front, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**29. The guests, third picture: the mole**
+
+```text
+A plush mole toy that sits upright with its short legs stretched forward, sewn from worn dark grey cloth, a coat of faded teal cloth with two straw-colored buttons, a big soft dull pink nose, tiny black bead eyes behind thick round wire glasses, a dark red hat with a wide brim, a rust-brown band and one small dark green leaf in it, both pink paws held close together in front of its belly, the paws are empty, visible seams, kind and a little lost, stylized, soft worn cloth, no fur, game asset. One single object, the whole object in the picture, seen straight from the front, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**23. The tree with the swing**
+
+```text
+One old leaning tree, a thick trunk with rough bark and wide roots, an old cloth bandage tied around the trunk, five short pale knife marks above each other on the trunk like the marks that measure a growing child, the last one much too high, one broken branch stump, one long strong bare branch that reaches out to the right, a wide crown of a few big thick clumps of dark bluish-green leaves, no single thin leaves, no swing, no rope, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**20. The small temple**
+
+```text
+A small ruined temple of pale grey stone on a low square floor of cracked slabs, three thick whole columns at the back carry a heavy cracked beam and a gable that has lost its right corner, two plates of the old roof still lie on it, two broken columns at the front, the left one very short, the right one about half as tall as the whole ones, between the left columns at the back stands a piece of wall with a big open hand carved into it, in front of it a low stone shelf with a clay bowl and three burned-down candles, one fallen plate of the roof leans on the right edge, brass staples across the cracks, no bell, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**21. The statue, first picture: without its head**
+
+```text
+A weathered stone statue of a traveller without a head, broken off at the collar, a long heavy coat blown to one side by the wind, one arm raised to wave goodbye, a suitcase in the other hand, on a big square stepped stone base with a blank iron plate, a little moss on the edges, everything in one worn grey stone, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**21. The statue, second picture: the head**
+
+```text
+The broken-off stone head of a friendly traveller statue, round, with a brimmed stone hat, a thick nose, two round hollow eyes and a small carved smile, a rough broken edge at the neck, a little moss on one side, everything in one worn grey stone, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**18. The well**
+
+```text
+An old village well, a thick round wall of worn grey stone blocks with a wide rim, moss in the joints, a crack held together by brass staples, two stout wooden posts with braces, a small crooked roof of dark slate-blue wooden shingles, one shingle has slipped, a wooden winch with a rope and a crank, a wooden bucket with iron hoops that stands on the rim, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**24. The hay wagon**
+
+```text
+An old wooden hay wagon with four thick spoked wheels, one spoke is missing, low side rails on short stakes, loaded with one big dense block of dull straw-colored hay with straight sides, as long and as wide as the wagon, a wooden pitchfork stuck into the top, a drawbar that rests on the ground, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**26. The old car**
+
+```text
+A round old van that will never drive again, it has no wheels and stands on four piles of bricks, faded teal-grey above and dark plum red below with a worn trim line, a round nose with two fenders, one headlamp missing with its wire hanging out, dark cracked windows, an empty rack on the roof, rust patches and dents, the back is wide open without doors and inside lies a mattress with a straw-colored blanket and a plum-colored blanket, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, three-quarter view from the back and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+From the back, because that is the side you run towards. Then ask for a second view: "the same object from the front, same size, same grey background".
+
+**27. The mine cart**
+
+```text
+An old wooden mine cart with iron corner bands, big bolts and a dented iron rim, small thick iron wheels, one wheel has come off and that corner rests on a stone, filled with broken dark rock, three thick dull violet crystals grow out of it, the crystals do not shine, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**28. The umbrella mushroom**
+
+```text
+One single mushroom as big as an umbrella tree, a thick pale stem that bends a little, a torn ring of skin around its neck, a wide drooping hat in dark teal with a few big pale spots, thick pale cyan gills below the hat, it does not shine, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from below, so that the gills can be seen, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**30. The ticket booth**
+
+```text
+A narrow old wooden ticket booth, walls of odd upright planks, most in faded teal and some in plum, crooked corner posts, a small window with a wide wooden sill, its dark red shutter has come down half way and is stuck, a blank yellowed paper hangs crooked in the window, a small brass bell beside it, a flat roof of dark red boards that leans forward, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**31. The heap of luggage**
+
+```text
+A big heap of old suitcases and trunks, packed close together like a wall, wide at the bottom, in worn rust, plum, brown and straw colors, leather straps and dull metal corners, a rolled-up carpet leans against the left side, a closed umbrella sticks out on the right, all of it pushed together into one solid pile, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+### Wave C
 
 **1. The rabbit**
 
 ```text
 A small handmade plush rabbit toy of worn ivory linen, long soft ears that hang down to its hips, two black button eyes of different size, a visible hand-sewn seam down the back of the head and the belly, one ear mended with red cross-stitches, a leather patch on the hip, a dark crimson knitted scarf with two loose ends, a small golden key on its back, a small tail of the same cloth, stubby arms and legs, standing in a T-pose with ears hanging, stylized, soft worn cloth, no fur, game asset. One single object, the whole object in the picture, seen straight from the front, plain light grey background, soft even light, no shadow on the ground, no text.
+```
+
+**4. What follows you**
+
+```text
+The dark twin of a plush rabbit toy, twice as tall and too thin, made of black-teal cloth sewn together wrong, one ear much longer than the other and torn, one big white button eye and one small one hanging on a thread, a crooked row of pale stitches down the chest, long arms that reach its knees, no scarf, standing in a T-pose, creepy but still a toy, stylized, game asset. One single object, the whole object in the picture, seen straight from the front, plain light grey background, soft even light, no shadow on the ground, no text.
 ```
 
 **2. The bus**
@@ -62,29 +326,7 @@ An old round 1940s country coach, cream above and dark red below with brass trim
 A colossal sitting giant made of stacked wet dark slate boulders held together by huge brass staples and iron bands, moss in the joints, hunched shoulders, heavy hands with three thick fingers resting on its knees, a round head with a single round lantern eye with brass lids, small pine trees growing on its shoulders, stylized, handmade toy world, game asset. One single object, the whole object in the picture, seen straight from the front, plain light grey background, soft even light, no shadow on the ground, no text.
 ```
 
-**4. What follows you**
-
-```text
-The dark twin of a plush rabbit toy, twice as tall and too thin, made of black-teal cloth sewn together wrong, one ear much longer than the other and torn, one big white button eye and one small one hanging on a thread, a crooked row of pale stitches down the chest, long arms that reach its knees, no scarf, standing in a T-pose, creepy but still a toy, stylized, game asset. One single object, the whole object in the picture, seen straight from the front, plain light grey background, soft even light, no shadow on the ground, no text.
-```
-
-**5. The telephone box**
-
-```text
-An old red telephone box from a toy world, narrow and a little crooked, dark red paint flaking off over rust, a heavy grey stone foot, open at the front, its window panes gone and closed from outside with odd boards and old yellowed papers, a small worn coin telephone inside with an empty hook and no receiver, a dented round roof, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
-```
-
-**6. The clock tower with the moon face**
-
-```text
-A crooked village clock tower of plaster and dark timber, a slate roof that leans, a big round clock face painted like a sleepy moon with one hand missing, brass staples across a crack, a small lantern over the door, wet and worn, stylized handmade toy world, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
-```
-
-**7. A scarecrow** (change the coat, the hat and the face for each one)
-
-```text
-A scarecrow on a wooden stake, a sack head with stitched eyes, an old coat and a hat, straw at the cuffs, arms spread on a cross bar, a little creepy, stylized handmade toy world, wet and worn, game asset. One single object, the whole object in the picture, seen straight from the front, plain light grey background, soft even light, no shadow on the ground, no text.
-```
+### Later: stage 2
 
 **8. The wind-up camel**
 
@@ -134,7 +376,7 @@ A round cactus that is a stuffed pincushion of dark green-blue cloth with deep r
 A big round clay jar, a plum-colored cloth tied over its mouth with rope, a painted turquoise stripe around the belly, one crack held by small brass staples, a sewn cloth patch glued onto the clay, dusty and sun-bleached, handmade toy world, game asset. One single object, the whole object in the picture, three-quarter view from the front and a little from above, plain light grey background, soft even light, no shadow on the ground, no text.
 ```
 
-## Later, if there is time
+## Also possible, if there is time
 
 | What | File | Size | Triangles at most | Prompt |
 |---|---|---|---|---|

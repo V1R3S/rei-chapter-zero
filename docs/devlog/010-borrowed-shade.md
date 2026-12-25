@@ -37,6 +37,6 @@
   - What follows you is the weakest thing in the game: gaps at its ears and arms, and it takes no colored light. The ground of the high grass is plain and its path a flat strip. Rain still falls inside the gate, the mill and the mouth of the cave. The gorge needs more than a better distance.
   - Both builds are being made and measured again.
   - In stage 2 the way is there, but not all ideas are: no stuck bus, no rivers of sand, no bells. Three faults were in the pictures at four in the morning and were repaired the same night: after the first soft sand the rabbit stayed under the ground, the fallen tower was missing, and the face of the clock lay under the sand. `docs/stage-2.md` says exactly what is built.
-  - No Tripo model is in the game, and this is a Tripo jam. The list for tomorrow is `docs/tripo-list.md`.
+  - No Tripo model is in the game, and this is a Tripo jam. The list for tomorrow is `docs/tripo-list.md`. (Added later the same day: the first one is in, a telephone box. [What we made with Tripo 3D](../../tripo/README.md).)
 - **Screenshot or clip:** `site/assets/devlog/10-title.jpg`, `10-pause-before.jpg`, `10-pause-after.jpg`, `10-caravan.jpg`, `10-market.jpg`, `10-storm.jpg`, `10-clock.jpg`, `10-stage-2-end.jpg` (25 December, after midnight)
 - **Post link:** https://v1r3s.github.io/rei-chapter-zero/devlog/10-borrowed-shade.html

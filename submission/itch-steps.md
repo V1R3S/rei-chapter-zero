@@ -20,7 +20,7 @@ The order in the description: `0-blink.gif`, the text of `description.html`, `1-
 ## B. When the game is finished
 
 1. The game changed since 2026-12-25? Make the pictures new: `bash media/itch/remake.sh <folder with the newest captures>`. Look at every picture in `preview.html`.
-2. Models made with Tripo 3D in the game? Add a sentence about them to the credits.
+2. **Credits:** the last text of `credits.html` has a new sentence since 2026-12-25: the telephone box was made with Tripo 3D. Paste the text again. Every new Tripo model adds its name there.
 3. Pack two zips:
    - `dont-look-away-windows.zip`: everything in `builds/windows/`, except the folder whose name ends in `DontShipItWithYourGame`.
    - `dont-look-away-web.zip`: everything in `builds/web/`. `index.html` must lie at the top of the zip, not inside a folder.

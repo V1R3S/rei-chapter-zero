@@ -1,21 +1,35 @@
 # Submission checklist
 
-Official page: https://studio.tripo3d.ai/event/gamejam-2027
-Closes January 31, 2027 at 23:59 UTC+8, which is 7:59 PM in the UAE.
+**Hand in here:** https://studio.tripo3d.ai/event/gamejam-2027. The version on this page at the deadline is the one that counts. The [itch.io page of the jam](https://itch.io/jam/tripo-game-jam-chapter-zero) is extra, for updates.
+
+| When | Time in the UAE |
+|---|---|
+| Submissions open on itch.io | December 31, 2026, 8:00 PM |
+| The form on the event page opens | January 1, 2027. Until then nobody knows its exact fields |
+| **Submissions close** | **January 31, 2027, 7:59 PM** (23:59 UTC+8). Until then we may change the entry, afterwards nothing is accepted |
+| Awards are announced | March 15, 2027 |
+
+What stands under "Required" follows the rules on the itch.io page of the jam, as Khaled copied them on 2026-12-25.
 
 ## Required
 
-- [ ] Playable web game link
-- [ ] Game ZIP under 100 MB. On 2026-12-24 the web ZIP had 63.1 MB and the Windows ZIP, our main version, 109.7 MB: ask if the limit counts for a download, or make it smaller. Both numbers are older than Khaled's 35 points and the new menus: build and measure again
-- [ ] Gameplay video, 100 MB maximum, real gameplay only
-- [ ] Title, cover image, main track, description, core gameplay, target players
-- [ ] Devlog, including outside assets and AI tools used. The text about the AI tools is ready to paste: `submission/declaration.md`
-- [ ] Tripo usage proof, with assets linked from Tripo Studio. No Tripo model is in the game yet: the list and the prompts are in `docs/tripo-list.md`. When the first one is in: its name into `Texts.TripoModels` (the credits then show it), a line in `docs/asset-log.csv`, its picture and its link into the table in `submission/declaration.md`
-- [ ] "Beyond Chapter Zero" trailer, 30 to 90 seconds, with gameplay and concept footage labeled
+- [ ] **Devlog:** "links to original social posts" that show the main steps, and every framework, outside asset and AI tool. The text about the AI tools is ready to paste: `submission/declaration.md`
+  - [ ] **Open question for the jam's Discord (Khaled):** our devlog is on our website and in the repository. Does that count as a "social post"?
+- [ ] **The game, one of these two.** Khaled chooses which one goes into the form: the rules recommend the web, our main version since 2026-12-24 is Windows
+  - [ ] **Web ZIP** (recommended). `index.html` at the top of the ZIP, under 95 MB (our own limit, `AGENTS.md`). The web build had 71.9 MB on 2026-12-25, measured before zipping. It is older than the card for the glide: build and measure again
+  - [ ] **Windows ZIP** behind a drive link. On 2026-12-25 it had 120.6 MB as Windows counts (126,508,020 bytes)
+  - [ ] **New: system requirements and launch instructions for the Windows ZIP.** The rules ask for both, and nobody has written them. The game was only measured on one strong computer (RTX 3080), so test an ordinary laptop first
+  - [ ] The rules name no size limit for the game, only for the video. Look at the form when it opens
+- [ ] **Gameplay video,** real gameplay only, 100 MB at most
+- [ ] **Game information:** title, cover image, one main track (`docs/pitch.md` says Action & Adventure), description, core gameplay, target players
+  - [ ] A description of 150 characters at most is recommended. The first sentence in `submission/itch-page.md` has 152, the short description 45
+- [ ] **"Beyond Chapter Zero" trailer,** 30 to 90 seconds, with gameplay and concept footage labeled
+- [ ] **Tripo Usage Proof:** which features we used, what we made, "screenshots or other evidence", and the links of the models in Tripo Studio. One model is in the game since 2026-12-25, the telephone box. The page to show is `tripo/README.md`: pictures, link and numbers of every model. The table with all links is in `submission/declaration.md`. The list, the prompts and every place to write a new model into: `docs/tripo-list.md`
 
 ## Optional
 
-- [ ] Roadmap
+- [ ] Roadmap or publishing plans
+- [ ] Special awards that could fit us: "Best Use of Tripo", "Best Solo Developer" and "Best First Game". The rules add: "development documentation required"
 - [ ] Better World Award box, if the game fits
 
 ## Before uploading
@@ -26,10 +40,10 @@ Closes January 31, 2027 at 23:59 UTC+8, which is 7:59 PM in the UAE.
 - [ ] Played on an ordinary laptop
 - [ ] Someone who has never seen it finished it without help
 - [ ] No console errors
-- [ ] What was made before the event (nothing) and every AI tool is declared, in the form and on the store page: paste `submission/declaration.md`. Read it again on that day, and change every "will" about Tripo to "was"
+- [ ] What was made before the event (nothing) and every AI tool is declared, in the form and on the store page: paste `submission/declaration.md`, its last part says what goes where. Read it again on that day, and take out every line of the Tripo table that was not made
 - [ ] Shadows of the giant's light are visible in the uploaded build
 - [ ] Played once with a real mouse, in the download and in the browser: the game must not pause by itself when the rabbit first sees what follows it. Hold the right mouse button in the browser too: no browser menu may open
-- [ ] English, Simplified Chinese and Arabic read by a native reader (new since 2026-12-25: the card for looking behind you, the line about Borrowed Shade, the line about Tripo)
+- [ ] English, Simplified Chinese and Arabic read by a native reader (new since 2026-12-25: the card for looking behind you, the card for the glide with its line "New: your ears can carry you", the line about Borrowed Shade, the line about Tripo, and in it the name of the telephone box: كشك الهاتف, 电话亭)
 - [ ] Asked on Discord if the team name may appear inside the game, because the first round is blind. Since 2026-12-25 it stands only in the credits, not on the title: ask if the credits are fine too
 - [ ] Store page follows `submission/itch-page.md` and the steps in `submission/itch-steps.md`, trailer follows `media/trailer/plan.md`
 - [ ] Every model of another maker is credited on the store page, in the jam form and under the video: the texts are in `submission/credits-to-paste.md`, the truth is `LICENSE-ASSETS.md`

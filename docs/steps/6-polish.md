@@ -55,7 +55,7 @@ After the deadline only technical fixes are allowed.
 - Play the web build from start to end in Chrome, Edge and Firefox.
 - Play on the laptop, once with a slow internet connection.
 - No red line in the browser console.
-- The web ZIP is under 100 MB (63.1 MB on 2026-12-24), and `index.html` is at the top level of it. The Windows ZIP had 109.7 MB on 2026-12-24: Khaled has to find out if the jam's limit counts for a download, or it must get smaller.
+- The web ZIP is under 100 MB (63.1 MB on 2026-12-24), and `index.html` is at the top level of it. The Windows ZIP had 120.6 MB on 2026-12-25. The rules name 100 MB only for the video, and a Windows ZIP goes behind a drive link (`submission/checklist.md`).
 - Search the repo for `TODO-FILL`. Nothing may be left.
 - Download the uploaded version again and play that one.
 

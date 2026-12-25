@@ -15,6 +15,12 @@
   <a href="https://v1r3s.github.io/rei-chapter-zero/">Website</a>
 </p>
 
+<p align="center">
+  <a href="tripo/README.md"><img src="tripo/Phone_Box/2-tripo-studio.webp" alt="Tripo Studio with the finished model of a crooked red telephone box. On the left the painted picture it was made from" width="48%"></a>
+  <a href="tripo/README.md"><img src="tripo/Phone_Box/3-in-game.jpg" alt="The same red telephone box in the running game, on the road at night in the rain. The rabbit stands in front of it in the green light of the giant" width="48%"></a>
+</p>
+<p align="center"><b>We make models with Tripo 3D.</b> Left: the telephone box in Tripo Studio. Right: the same model in our game.<br><b><a href="tripo/README.md">See every Tripo model, with its pictures and its link</a></b></p>
+
 You run down a mountain at night to reach the last bus, with a light in front of you that must not see you, and something behind you that only stops while you look at it.
 
 | Your goal | In front of you | Behind you |
@@ -83,9 +89,9 @@ Team Rei makes this game for the [Tripothon S1.5 Game Jam: Chapter Zero](https:/
 |---|---|
 | **Unity 6** (Universal Render Pipeline) | Runs the game |
 | **Claude Code** (Claude Opus 5.6 and Claude Fable 5.2) | Wrote the code, the shaders, the scripts that build our models, the documents and the website. It also reviews the pictures |
-| **Blender** | Builds our own models from those scripts: `tools/blender/` |
-| **ChatGPT** | The logo, the concept pictures, the team banner, the sheet the menus are cut from, the paper of the website, and four painted pictures (two of them are on this page: the banner and your old friend) |
-| **Tripo 3D** | Nothing yet (25 December 2026). The 15 models it will make are [here](submission/declaration.md#3-tripo-3d) |
+| **Blender** | Builds our own models from those scripts, and makes Tripo's models small enough for the game: `tools/blender/` |
+| **ChatGPT** | The logo, the concept pictures, the team banner, the sheet the menus are cut from, the paper of the website, four painted pictures (two of them are on this page: the banner and your old friend), and the pictures that Tripo turns into models |
+| **Tripo 3D** | Makes 3D models from our pictures (Tripo Studio, image to 3D). 31 are on our list and 1 is in the game, the telephone box (25 December 2026): **[pictures, links and numbers](tripo/README.md)** |
 | **People** | 8 model makers, 56 sound recordings and 23 texture sets: see [Credits](#credits) |
 
 Every AI-made or outside file stands in [docs/asset-log.csv](docs/asset-log.csv) with its source and license.
@@ -113,6 +119,7 @@ docs/          Pitch, game design, art bible, plan, decisions, devlog
 site/          The website
 art/, audio/   Sources of pictures and sounds
 media/         Screenshots and trailer
+tripo/         What we made with Tripo 3D: the picture, Tripo Studio, the game
 submission/    Texts and checklist for the jam
 prompts/       Instructions for AI tools
 ```

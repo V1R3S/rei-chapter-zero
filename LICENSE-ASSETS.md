@@ -27,6 +27,14 @@ These models are in the game under the license **Creative Commons Attribution 4.
 | Medieval Market Asset Pack | vmatthew | https://sketchfab.com/3d-models/medieval-market-asset-pack-006ffc4ac5f34a1782f567b07e6605f2 | CC BY 4.0 | `Foreign_Goods, Foreign_Barrel, Foreign_Crate, Foreign_Sacks, Foreign_Bottles, Foreign_Handcart, Foreign_Wheel` | On the market and in the gardens of the village: the goods on the counter of the moon stall, barrels, crates, sacks and jars, bottles, a hand cart and a cart wheel. Each thing got one new picture, painted again from its many |
 | Stylized Medieval House \| FREE | Sem | https://sketchfab.com/3d-models/stylized-medieval-house-free-92cedcbac4f84083b04e10a6df6ef0f3 | CC BY 4.0 | `Foreign_House` | One tall house up on the rocks above the village, where no way leads. Its green roof is dark red now |
 
+## Models made with Tripo 3D
+
+| Model | Link | File | Where in the game |
+|---|---|---|---|
+| The telephone box | [Tripo Studio](https://studio.tripo3d.ai/workspace/generate/adf87fa5-d277-4078-ac55-947d715430f5) | `Tripo_Phone_Box` | On the road, before the petrol station |
+
+Made by Khaled with Tripo Studio from a picture that ChatGPT painted, and changed by Team Rei: size, far fewer triangles, smaller pictures. More about it: [tripo/README.md](tripo/README.md). [Tripo's terms](https://www.tripo3d.ai/terms) decide who may use such a model. We do not know yet if they count ours as made on a free plan (then everybody may use it) or on a paid plan (then it is ours). Where they give everybody the right to use it, our "please do not reuse" above does not take that away.
+
 ## Textures and sounds by other makers
 
 - 24 material textures from Poly Haven (https://polyhaven.com), all CC0: the list is `art/textures/sources.csv`.

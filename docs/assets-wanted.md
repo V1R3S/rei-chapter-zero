@@ -76,7 +76,7 @@ Needs: the last way, wide and empty. The world of people is over, but the bus st
 |---|---|---|
 | Landmark | Petrol_Station with Petrol_Sign, Loading_Station with a crane | 2 |
 | Cover | Three wagons, Car, broken walls, moving boxes |  |
-| Stories | Family_Sign with a scratched face, Phone_Box with a hanging receiver, one shoe, suitcases, Bus_Stop, Cold_Fire, Chalk_Game. Luggage_Heap_a and _b close the way past the bus |  |
+| Stories | Family_Sign with a scratched face, Phone_Box with a hanging receiver (since 2026-12-25 the box is from Tripo, the receiver is ours), one shoe, suitcases, Bus_Stop, Cold_Fire, Chalk_Game. Luggage_Heap_a and _b close the way past the bus |  |
 | Road | Slabs, cracks, white lines, lamps (one flickers, Street_Lamp_e has fallen across the road), poles with wires, dead bushes |  |
 
 ## Models of other makers
@@ -146,8 +146,4 @@ ChatGPT says that these are CC0. **We have not checked them.** Read the license 
 
 ## Where the Tripo credits go
 
-1. **First:** rabbit, giant, what follows you, bus, stone hand
-2. **Then:** mill, temple, mouth of the cave
-3. **Not for:** barrels, fences, plants, ordinary houses
-
-The jam wants to see that Tripo was used. Tonight nothing was made with Tripo, so this is still open for Khaled.
+Since 2026-12-25 the order stands in `docs/tripo-list.md`: easy things first, then the ones with charm, then rabbit, follower, bus and giant. Where the columns "Tripo later" above say something else, that list is right. Not for: barrels, fences, small plants.

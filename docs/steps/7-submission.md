@@ -10,11 +10,11 @@ The first round judges only the build. So this comes last, but it must be ready.
 
 **What the jam wants**
 
-- A link to the game in the browser, and a ZIP under 100 MB. Since 2026-12-24 our main version is the Windows download and the web build stays. On that day the web ZIP had 63.1 MB and the Windows ZIP 109.7 MB: if the jam form wants one file under 100 MB, it is the web ZIP. **Open for Khaled:** does the limit count for a download?
+- The game: a web ZIP (recommended), or a Windows ZIP behind a drive link with system requirements and launch instructions. The rules name 100 MB only for the video. Every point with its newest numbers: `submission/checklist.md`.
 - A gameplay video under 100 MB. Real play only.
 - Name, cover, track (Action & Adventure), description, main actions, who it is for.
 - Devlog with the tools and outside files you used.
-- Proof for Tripo: the links from the asset log. **No Tripo model is in the game yet.** Only Khaled can make them: the list and the prompts are in `docs/tripo-list.md`.
+- Proof for Tripo: `tripo/README.md` with pictures, links and numbers, and the table in `submission/declaration.md`. One model is in the game since 2026-12-25, the telephone box. The list and the prompts for the next ones are in `docs/tripo-list.md`.
 - The trailer, 30 to 90 seconds, with labels for gameplay and concept.
 - Everything before January 31, 7:59 PM.
 

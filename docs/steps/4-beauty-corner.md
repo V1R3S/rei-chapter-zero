@@ -4,7 +4,9 @@ Made from the build guide on 2026-12-23. In these files "you" is Khaled. Inside 
 
 ## Step 8. Find and make the models
 
-**State 2026-12-24:** the corner is the village. Most of its models are made by Claude in Blender (`tools/blender/`, list in `docs/assets-wanted.md`). Since the evening of that day the best-looking free models of other makers are in the game too, each with the picture its maker painted and with credit everywhere (`LICENSE-ASSETS.md`, `tools/blender/foreign.py`). No Tripo model is in the game yet. The way below is for the models that Khaled wants to make in Tripo later. A Tripo model replaces ours when it has the same name and size.
+**State 2026-12-24:** the corner is the village. Most of its models are made by Claude in Blender (`tools/blender/`, list in `docs/assets-wanted.md`). Since the evening of that day the best-looking free models of other makers are in the game too, each with the picture its maker painted and with credit everywhere (`LICENSE-ASSETS.md`, `tools/blender/foreign.py`). The first Tripo model is in the game since 2026-12-25 (`tripo/README.md`). The way below is for the models that Khaled wants to make in Tripo later. A Tripo model replaces ours when it has the same name and size.
+
+**Newer than this page (2026-12-25):** the way from a prompt to the finished model in the game now stands in `docs/tripo-list.md`. It keeps the painted colors of the Tripo model, so the color code below is not needed any more, and its files lie in `tripo/<name>/`. Where the two pages say different things, that one is right. The test with the rock is not needed either: Khaled exported the telephone box, made with the AI model "H3.5", as GLB.
 
 **Test this first.** Make one small rock with Smart Mesh in Tripo and try to export it. [Tripo’s fact sheet](https://www.tripo3d.ai/blog/tripo-fact-sheet-models-features-export-integrations) says that the free plan can export only H2.5 models. Our asset log says you have the free plan with jam credits. If the export is locked, use H2.5. Our script below brings those models down to a small size as well.
 
@@ -291,7 +293,7 @@ Since 2026-12-24 the Windows download build is the main one, and the web build s
 | Limit | Good | Stop and fix | Now |
 |---|---|---|---|
 | Web download | Under 95 MB zipped | The jam allows 100 | 63.1 MB. The old goal of 30 and the stop at 60 are cancelled |
-| Windows download | Under 100 MB zipped, if the jam's limit counts for a download: **open for Khaled** | | 109.7 MB zipped, 255 MB unpacked |
+| Windows download | The rules of the jam name no limit for it | | 109.7 MB zipped, 255 MB unpacked. On 2026-12-25: 120.6 MB zipped, 280 MB unpacked |
 | Web: pictures per second, processor 4 times slower | 60 | Under 30 | 64, at the limit (14.8 ms of work for each picture) |
 | Windows: pictures per second at 1920 x 1080, RTX 3080 | 60 | Under 30 | 450 to 830, no error in its log |
 | Lights with shadows | 1 | 2 | 1 |
