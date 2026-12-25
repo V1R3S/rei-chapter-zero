@@ -33,7 +33,7 @@ Start these only when the game itself is on track.
 - [ ] Press kit page with trailer, screenshots and facts
 - [ ] Controller support (the right stick has to turn the view; the left shoulder button already looks behind you). The volume sliders are in, and the camera does not shake
 - [ ] Roadmap to a Steam release
-- [ ] Stage 2, "Borrowed Shade": a test scene exists. It is not an entry for the jam and costs no time before the entry stands
+- [ ] Stage 2, "Borrowed Shade": on Khaled's order the test scene was built again from nothing on 2026-12-25, as five places on real land. A pilot plays it from the bus to the ship, no person has. The second picture review gave 5.5 of 10. It waits for Khaled's eyes, and what is weak stands in `docs/stage-2.md`. It is not part of the entry for the jam and in no build: its pictures are for the trailer
 
 ## Dates that matter (UAE time)
 

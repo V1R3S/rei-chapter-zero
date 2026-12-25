@@ -253,7 +253,11 @@ This table is a copy of `Scripts/UI/Texts.cs`, which the game uses. The lines of
 
 ## Stage 2
 
-"Borrowed Shade" is a second stage in another world, a desert in the last hour before night. It is one test scene of its own, in no build and connected to nothing. What it is and what is built: `docs/stage-2.md`. The rules on this page are for stage 1.
+"Borrowed Shade" is a second stage in another world: a dried-out sea of sand in the last minutes before night. On 2026-12-25 it was built again from nothing, as five places on real land with dark passages and doors between them: the caravan road, the sunken town, the bone sea, the works of a clock under the ground, and the sundial on the shore.
+
+The two dangers and the buttons are the ones of stage 1. The one new idea: here the hiding places do not last. Camels roll on, soft sand swallows you when you stand still, a storm comes and goes, the hand of a clock jumps. In the works you cannot hide at all, you can only look back.
+
+It is a test scene of its own, in no build and connected to nothing, and no person has played it yet. The plan, what is built and what is weak: `docs/stage-2.md`. The rules and numbers on this page are for stage 1.
 
 ## If time gets short
 
