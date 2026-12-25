@@ -24,7 +24,7 @@ The game in the look **Midnight Rain**, on the branch `midnight-rain`, as Khaled
 ## Not done yet
 - **Open from the reviews:** the twin has gaps at ears and arms and takes no colored light. The stones of the gate passage read as smooth blocks. Rain falls inside the gate, the mill and the mouth of the cave. In the cave halos have no source and the moss is mint. A shirt on the washing line has loose sleeves. The giant has no texture. The floor of the bus tunnel has a roof material.
 - The new builds: `World.shader` has more variants since stage 2, look at the size.
-- New pictures for the store page, the README and the website: most still show the game before the 35 points. No new key image.
+- New pictures for the website: most still show the game before the 35 points. The README shows the new pictures of the itch.io page since 2026-12-25 (`media/itch/`). No new key image.
 - Not measured since the rabbit and the light became slower: waiting times (`Map.Fair()`), how often a blind run is caught, the longest gap.
 - `main` was moved forward to `midnight-rain` on 2026-12-25 before five in the morning, after every check had passed (the task of the night asked for it). Moving `main` also publishes the website from `site/`, with devlogs 008 to 010.
 - Nobody has judged the pictures again since the fixes.

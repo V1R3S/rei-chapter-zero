@@ -95,9 +95,9 @@ This is a jam about Tripo, and we have nothing to show for it. Claude cannot do 
 4. **Listen to it once with headphones** (`docs/playtests/listening.md`). Your 35 points say nothing about sound, and for a horror game it is half of the fear.
 5. **Two readers:** one for the Arabic, one for the Chinese. About forty short texts, ten minutes each.
 6. **A making-of in ten seconds:** the same street as boxes, in violet and in the rain. The three pictures already exist (`site/assets/devlog/`), and people love to share this.
-7. **GitHub, two clicks that only you can do:** the painted share card as "Social preview" in the settings, and one line with the link to the website under "About".
+7. **GitHub, two clicks that only you can do:** a share picture as "Social preview" in the settings (`media/itch/share.jpg` has the right size), and one line with the link to the website under "About".
 8. **Ask on Discord:** the first round is blind. "Team Rei" is off the title since tonight. May it stand in the credits inside the game?
-9. **Open rights:** some ChatGPT pictures (logo, banner, seal) have an open mark in `docs/asset-log.csv`: nobody has written down yet what your plan allows.
+9. **Rights, settled on 2026-12-25:** the terms of OpenAI and of Anthropic give you what ChatGPT and Claude made, and name no limit on commercial use. Both pages stand in `docs/asset-log.csv`. Only the line for Tripo is still open.
 
 ### What we would not do
 

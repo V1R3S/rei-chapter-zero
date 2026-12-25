@@ -1,5 +1,7 @@
 # Picture prompts for Khaled
 
+**The README does not wait for these pictures any more (Khaled's decision, 2026-12-25).** It shows the pictures of the itch.io page from `media/itch/`. The prompts stay here only in case somebody wants to paint one after all. What is said below about places in the README is no longer true.
+
 Claude cannot paint. These prompts are for your image tool (ChatGPT). They match the look of the game, `docs/art-bible.md`. The old prompts in `prompts/chatgpt-images.md` belong to the violet look from before 2026-12-24: do not use them for new pictures.
 
 **How to do it**

@@ -1,6 +1,6 @@
 # Credits to paste
 
-Khaled pastes these himself. Each block is for one place that Claude cannot reach. They name every model of another maker that is in the game today (2026-12-24). When a model is added or removed, this file changes with it: the source of truth is `LICENSE-ASSETS.md`.
+Khaled pastes these himself. Each block is for one place that Claude cannot reach. They name every model of another maker that is in the game today (2026-12-24). When a model is added or removed, this file changes with it: the source of truth is `LICENSE-ASSETS.md`. What was made before the event and what each AI tool did is told in full in `submission/declaration.md`.
 
 ## itch.io page: at the end of the description, under a heading "Credits"
 
@@ -34,7 +34,8 @@ Third-party 3D models (all CC BY 4.0, changed by Team Rei):
 "Medieval Market Asset Pack" by vmatthew, https://sketchfab.com/3d-models/medieval-market-asset-pack-006ffc4ac5f34a1782f567b07e6605f2, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 "Stylized Medieval House | FREE" by Sem, https://sketchfab.com/3d-models/stylized-medieval-house-free-92cedcbac4f84083b04e10a6df6ef0f3, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 Textures from Poly Haven (CC0), sounds from freesound.org (CC0), fonts under the SIL Open Font License.
-AI use: code, shaders and model-building scripts written with Claude (Anthropic); logo, pieces of the menus, four painted pictures on the itch.io page and concept pictures made with ChatGPT; Tripo models: none in the game yet.
+AI use: code, shaders and model-building scripts written with Claude (Anthropic); logo, pieces of the menus, four painted pictures on the itch.io page and concept pictures made with ChatGPT; Tripo models: none in the game yet (December 25, 2026), 15 are planned.
+Made before the event: nothing.
 ```
 
 ## Trailer or video description

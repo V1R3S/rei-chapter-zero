@@ -1,0 +1,38 @@
+/* Don't Look Away: Custom CSS for the page on itch.io.
+   itch.io unlocks "Custom CSS" for an account only when you ask its support. The page is finished without it: the pictures carry the look.
+   With it, the parts that itch.io draws itself are sewn too: the page is a patch on the cloth behind it, buttons are golden tickets,
+   screenshots and downloads have a hem, headings a seam with a red cross.
+   No pictures and no fonts are loaded from here, so there is nothing to upload for it. */
+
+/* The page is sewn onto the dark cloth */
+.inner_column { border-radius: 22px; outline: 3px dashed rgba(230, 217, 189, .7); outline-offset: 11px; box-shadow: 0 0 0 22px #0d2730, 0 0 0 24px #1f5262, 0 30px 80px 24px rgba(0, 0, 0, .55); }
+.header img { border-radius: 22px 22px 0 0; }
+
+/* Words */
+.formatted_description { font-size: 17px; line-height: 1.6; text-align: center; }
+.formatted_description h3 { margin: 6px 0 14px; color: #efe6cf; font-size: 23px; line-height: 1.5; font-weight: 700; }
+.formatted_description img { display: block; margin: 0 auto; }
+.formatted_description a, .game_info_panel_widget a { color: #ffc24a; text-decoration: underline dashed; text-underline-offset: 4px; }
+.formatted_description a:hover, .game_info_panel_widget a:hover { color: #fff6dc; }
+
+/* A heading, and under it the seam with the red cross */
+.inner_column h2 { color: #efe6cf; text-align: center; font-weight: 800; }
+.inner_column h2::after { content: "\2715"; display: block; width: 210px; height: 26px; margin: 4px auto 14px; color: #c0313a; font-size: 19px; line-height: 26px;
+  background: repeating-linear-gradient(90deg, #e6d9bd 0 14px, transparent 14px 21px) 0 50% / 84px 3px no-repeat, repeating-linear-gradient(90deg, #e6d9bd 0 14px, transparent 14px 21px) 100% 50% / 84px 3px no-repeat; }
+
+/* Every button is a golden ticket: a half circle cut out at both sides, dark thread */
+.button, .load_iframe_btn { padding: 13px 38px; height: auto; border: 0; border-radius: 11px; box-shadow: none; color: #2a1c10; text-shadow: none; font-weight: 800; line-height: 1.3;
+  background: radial-gradient(circle 8px at 0 50%, transparent 97%, #e9b24c) 0 0 / 51% 100% no-repeat, radial-gradient(circle 8px at 100% 50%, transparent 97%, #e9b24c) 100% 0 / 51% 100% no-repeat;
+  outline: 2px dashed #2a1c10; outline-offset: -10px; transition: transform .12s ease-out, filter .12s ease-out; }
+.button:hover, .load_iframe_btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
+.button:active, .load_iframe_btn:active { transform: translateY(2px); }
+
+/* Screenshots are sewn on */
+.screenshot_list img { border: 0; border-radius: 16px; outline: 2px dashed #e6d9bd; outline-offset: -10px; box-shadow: 0 0 0 4px #1f5262; transition: outline-color .12s; }
+.screenshot_list a:hover img { outline-color: #ffc24a; }
+
+/* A download is a ticket of the night */
+.upload { padding: 16px 20px; margin: 0 0 14px; border-radius: 16px; background: #14323c; box-shadow: 0 0 0 3px #1f5262; outline: 2px dashed rgba(230, 217, 189, .8); outline-offset: -9px; }
+
+@media (max-width: 1040px) { .inner_column, .header img { border-radius: 0; } .inner_column { outline: 0; box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .button, .load_iframe_btn { transition: none; } }

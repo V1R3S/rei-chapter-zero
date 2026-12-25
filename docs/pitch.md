@@ -9,7 +9,7 @@
 - **Track:** Action & Adventure
 - **The 3 to 5 minutes, start to end:** The village on top of the mountain: hide behind houses. The high grass: hide inside it, but only while you stand still, and now something follows you. The gorge: glide from island to island, and hide behind what stands on them. The cave: no light, no hiding, only you and the thing behind you. The road under the giant: hide beside rolling wagons, run the last 40 metres and throw yourself into the bus.
 - **The moment people will clip and share:** you look back in the cave, and it stands right there, perfectly still.
-- **What the full game would add:** the bus drives to the next place. The rest is `TODO-FILL` (Khaled)
+- **What the full game would add:** the bus drives to the next place. The plan today (2026-12-25): the next stop is **Borrowed Shade**, a dried-out sea of sand in the last hour before night. The same rabbit, the same two dangers and no new button, but one new idea: now the hiding places move. You walk in the shade of wind-up camels, cross sand that swallows whoever stands still, run while a storm blinds the giant, and follow the shadow of a huge clock hand to a stranded tin ship. The ship has a keyhole, and the rabbit has always carried a key. Today it is only a test scene, in no build (`docs/stage-2.md`)
 
 ## Six open questions
 

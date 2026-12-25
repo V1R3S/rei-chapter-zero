@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Preview of the itch.io page</title>
+<!-- Made by build.mjs. Do not change it here: change description.html, credits.html or custom.css and run "node media/itch/build.mjs preview" -->
+<style>
+/* What itch.io does by itself with the values of "Edit theme". Only roughly */
+* { box-sizing: border-box; } html { scroll-padding-top: 60px; }
+body { margin: 0; background: #0b2129 url(background.jpg) 50% 0; color: #efe6cf; font: 16px/1.5 Lato, "Segoe UI", sans-serif; }
+.wrapper { padding: 40px 0 60px; } .inner_column { width: 960px; max-width: 100%; margin: auto; background: #0f2a33; }
+.header img, .formatted_description img { display: block; width: 100%; } a { color: #ffc24a; } h2 { margin: 26px 0 12px; font-size: 24px; } h3 { margin: 6px 0 14px; padding: 0 24px; font-size: 20px; line-height: 1.5; }
+.game_frame { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; background: url(shot-1-village.jpg) 50% / cover; } .game_frame::before { content: ""; position: absolute; inset: 0; background: #0b2129b0; }
+.button { position: relative; display: inline-block; padding: 8px 14px; border: 0; border-radius: 4px; background: #ffc24a; color: #0b2129; font: 700 16px/1.4 Lato, "Segoe UI", sans-serif; cursor: pointer; }
+.columns { display: flex; } .left_col { flex: 1; min-width: 0; } .right_col { width: 335px; padding: 20px 20px 20px 0; } .screenshot_list img { display: block; width: 100%; margin-bottom: 14px; }
+.formatted_description p { margin: 0 0 16px; padding: 0 24px; } .formatted_description p:has(img) { padding: 0; margin-bottom: 8px; } .uploads { padding: 0 24px 24px; } .upload { display: flex; align-items: center; gap: 18px; margin-bottom: 12px; } .upload small { opacity: .7; }
+/* The bar and the note are not part of the page */
+.bar { position: sticky; top: 0; z-index: 9; display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: center; padding: 10px 20px; background: #e6d9bd; color: #2a1c10; font: 600 14px/1.4 "Segoe UI", sans-serif; } .bar label { cursor: pointer; } .bar span { opacity: .75; font-weight: 400; }
+mark { background: #a3242b; color: #fff; padding: 2px 6px; } .list { width: 960px; max-width: 100%; margin: 50px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; } .list div { flex: 1; min-width: 260px; } .list img { width: 315px; height: 250px; }
+body.narrow .wrapper { width: 390px; margin: auto; padding-top: 0; } body.narrow .columns { display: block; } body.narrow .right_col { width: auto; padding: 14px; } body.wide .right_col { display: none; }
+@media (max-width: 700px) { .columns { display: block; } .right_col { width: auto; padding: 14px; } }
+</style>
+<link rel="stylesheet" href="custom.css" id="sewn" disabled>
+<body class="wide">
+<div class="bar"><b>Preview, not the real page.</b>
+<label><input type="checkbox" id="css"> with Custom CSS <span>(only when itch.io has unlocked it)</span></label>
+<label><input type="checkbox" id="side"> screenshots at the side</label>
+<label><input type="checkbox" id="phone"> phone</label></div>
+<div class="wrapper"><div class="inner_column">
+<div class="header"><img src="banner.jpg" alt="Don't Look Away"></div>
+<div class="game_frame"><button class="button load_iframe_btn">Run game</button></div>
+<div class="columns"><div class="left_col column"><div class="formatted_description user_formatted" style="padding-top:20px;text-align:center">
+<p><img src="0-blink.gif" alt="An eye blinks. Every time it opens, a torn cloth rabbit stands closer."></p>
+<h3>Run down a mountain on a rainy night.<br>Hide from a light that must not see you.<br>And turn around in time for the thing that only moves when you look away.</h3>
+<p><strong>Free. A few minutes long.</strong> The Windows download looks best, the browser version starts at once.<br>English, العربية, 简体中文. Headphones on, lights off.</p>
+<p><img src="1-two-dangers.jpg" alt="Two dangers, one pair of eyes. In front of you: the giant. Behind you: your old friend."></p>
+<p><img src="2-you.jpg" alt="You: one small rabbit, eight lanterns, eight lives."></p>
+<p><img src="3-five-places.jpg" alt="Five places, one night: the village, the high grass, the gorge, the cave, the road. Then the last bus."></p>
+<p><img src="4-how-to-play.jpg" alt="How to play"></p>
+<p><img src="5-stuck.jpg" alt="Stuck?"></p>
+<p><img src="6-the-bus.jpg" alt="The bus is waiting"></p>
+<p><img src="7-credits.jpg" alt="Credits"></p>
+<p>Made by <strong>Team Rei</strong> for <a href="https://itch.io/jam/tripo-game-jam-chapter-zero">Tripothon S1.5 "Chapter Zero"</a>. The idea, the story and every decision are ours. How it was made: <a href="https://v1r3s.github.io/rei-chapter-zero/">our website and devlog</a>.</p>
+<p><strong>AI helped, and we say where.</strong> The code and the programs that build our own models were written with Claude. The logo, the concept pictures, the pieces of the menus and four painted pictures on this page (cover, banner, your old friend, the bus) were made with ChatGPT.</p>
+<p><strong>3D models made with Tripo 3D:</strong> none yet. <mark>TODO-FILL (Khaled): put the names of the Tripo models here, then delete "none yet" and this mark.</mark></p>
+<p><strong>3D models by other makers,</strong> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed by us (size, fewer triangles, smaller textures, new colors): <a href="https://sketchfab.com/3d-models/stylized-well-bc11fc89daa3483ebe4261daa3a9dea6">Stylized Well</a> by misiek13 (Michał Solarek), <a href="https://sketchfab.com/3d-models/stylized-mushroom-2-8ce597d39bc44bcd9a12db1d48fa3c1f">Stylized Mushroom (2)</a> by a_wilczek (Agata Wilczek), <a href="https://sketchfab.com/3d-models/stylized-minecart-e9b653438dc54c41adc2ded0fd1dfcea">Stylized Minecart</a> by Skylar Muffin, <a href="https://sketchfab.com/3d-models/stylized-crystals-dda6045d4c384b60a0b3659a86398126">Stylized Crystals</a> by Citron Legacy, <a href="https://sketchfab.com/3d-models/handpainted-tree-pack-d246b8b4439d44c6adc854ebc5ffc5ba">Handpainted Tree Pack</a> by rudolfs, <a href="https://sketchfab.com/3d-models/stylized-rocks-and-cliffs-pack-game-ready-fd45191815c14261b873dcd8e32ed376">Stylized Rocks and Cliffs Pack - Game Ready</a> by 3dmarkus.art, <a href="https://sketchfab.com/3d-models/medieval-market-asset-pack-006ffc4ac5f34a1782f567b07e6605f2">Medieval Market Asset Pack</a> by vmatthew, <a href="https://sketchfab.com/3d-models/stylized-medieval-house-free-92cedcbac4f84083b04e10a6df6ef0f3">Stylized Medieval House | FREE</a> by Sem.</p>
+<p>Textures: Poly Haven (CC0). Sounds: freesound.org (CC0). Letters: Baloo Bhaijaan 2 and ZCOOL KuaiLe (SIL Open Font License). Built with Unity and Blender.</p>
+<p>In words, for everyone who cannot see the pictures: WASD or the arrow keys to run, Space to jump, hold Space in the air to glide, the mouse to look around, hold Q or the right mouse button to look behind you, Esc to pause.</p>
+</div>
+<div class="uploads"><h2>Download</h2><div class="upload"><a class="button">Download</a><div><b>dont-look-away-windows.zip</b> <small>Windows</small></div></div></div>
+</div><div class="right_col column"><div class="screenshot_list"><a href="shot-1-village.jpg"><img src="shot-1-village.jpg" alt=""></a><a href="shot-2-grass.jpg"><img src="shot-2-grass.jpg" alt=""></a><a href="shot-3-gorge.jpg"><img src="shot-3-gorge.jpg" alt=""></a><a href="shot-4-cave.jpg"><img src="shot-4-cave.jpg" alt=""></a><a href="shot-5-friend.jpg"><img src="shot-5-friend.jpg" alt=""></a><a href="shot-6-bus.jpg"><img src="shot-6-bus.jpg" alt=""></a></div></div></div>
+</div>
+<div class="list"><img src="cover.png" alt=""><div><b>Don't Look Away</b><br>The last bus leaves tonight. Don't look away.<br><small>Not part of the page: this is the cover, as itch.io shows it in its lists.</small></div></div>
+</div>
+<script>
+const on = (id, f) => { const box = document.getElementById(id); box.checked = location.hash.includes(id); const set = () => f(box.checked); box.onchange = set; set(); };
+on("css", (v) => { document.getElementById("sewn").disabled = !v; });
+on("side", (v) => document.body.classList.toggle("wide", !v));
+on("phone", (v) => document.body.classList.toggle("narrow", v));
+</script></html>

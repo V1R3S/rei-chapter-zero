@@ -43,7 +43,8 @@ Build it at gate 7. The first reviewers judge only the build.
 
 - Made by Team Rei for Tripothon S1.5 "Chapter Zero". The idea, the story and every decision are ours. Built with Unity and Blender.
 - The code and the programs that build our own models were written with Claude. The logo, the concept pictures, the pieces of the menus and four painted pictures on the page were made with ChatGPT.
-- 3D models made with Tripo 3D: none yet (2026-12-25). TODO-FILL (Khaled): the names, as soon as the first one is in the game.
+- Made before the event: nothing. The event says that game creation begins on 2026-12-01, and our first commit is from 2026-12-22. The full text for the page and the form, with everything each AI tool did: `submission/declaration.md`.
+- 3D models made with Tripo 3D: none yet (2026-12-25). 15 are planned, 7 of them for the jam build: the rabbit, the bus, the giant, what follows you, the telephone box, the clock tower and the scarecrows. TODO-FILL (Tripo): the names that are really in the game, as soon as the first one is.
 - 3D models by other makers, CC BY 4.0, changed by us: Stylized Well by misiek13 (Michał Solarek), Stylized Mushroom (2) by a_wilczek (Agata Wilczek), Stylized Minecart by Skylar Muffin, Stylized Crystals by Citron Legacy, Handpainted Tree Pack by rudolfs, Stylized Rocks and Cliffs Pack - Game Ready by 3dmarkus.art, Medieval Market Asset Pack by vmatthew, Stylized Medieval House | FREE by Sem. The truth is `LICENSE-ASSETS.md`.
 - Textures: Poly Haven (CC0). Sounds: freesound.org (CC0, every one is listed in `audio/licenses.csv`). Letters: Baloo Bhaijaan 2 and ZCOOL KuaiLe, SIL Open Font License.
 

@@ -1,9 +1,5 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="site/assets/logo.svg">
-    <img src=".github/assets/logo.svg" alt="Don't Look Away" width="440">
-  </picture>
-</p>
+<p align="center"><img src="media/itch/banner.jpg" alt="Don't Look Away, in big cream letters over a village at night. A small cream-colored cloth rabbit with a red scarf stands on a stone path and looks worried. Right behind it leans a tall dark rabbit, sewn together badly, with one button eye that hangs on a thread. Far behind them a stone giant shines a pale green light from the one lamp in its head" width="100%"></p>
+<p align="center"><sub>Painted by Khaled with ChatGPT, with the logo laid over it. The pictures from the running game are <a href="#five-places-one-night">further down</a>.</sub></p>
 
 <p align="center">
   <b>It moves when you look away.</b><br>
@@ -19,18 +15,16 @@
   <a href="https://v1r3s.github.io/rei-chapter-zero/">Website</a>
 </p>
 
-<!-- TODO-FILL (Khaled): PICTURE 1, the hero banner. Paint it with prompt 1 in docs/picture-prompts.md, save it as .github/assets/hero.jpg (1600 x 800), and put it in place of the picture below. A painted picture must not be called "from the running game". -->
-<p align="center"><img src="site/assets/devlog/07-after.jpg" alt="A rainy teal night in a toy village. A small cloth rabbit hides behind a pile of logs. The pale green light of a stone giant sweeps over the street, and a golden beam stands far away" width="100%"></p>
-<p align="center"><sub>From the running game, 24 December 2026. The rabbit waits behind the logs until the light has passed.</sub></p>
-
 You run down a mountain at night to reach the last bus, with a light in front of you that must not see you, and something behind you that only stops while you look at it.
 
-<!-- TODO-FILL (Khaled): PICTURES 3, three small square pictures over the three columns below: prompt 3 in docs/picture-prompts.md, files .github/assets/goal.jpg, giant.jpg and twin.jpg. -->
 | Your goal | In front of you | Behind you |
 |---|---|---|
 | A golden beam stands over the bus. Get there. | A stone giant with one lamp. **Pale green:** it searches. **Red:** it sees you. | Something that looks like you. It never moves while you look at it. |
 
 You have one pair of eyes for two dangers. Hiding helps against the light, and while you hide, the other one comes closer.
+
+<p align="center"><img src="media/itch/1-characters.jpg" alt="Three cards. You: a small cream-colored cloth rabbit with button eyes, long ears and a red scarf. One small rabbit. No weapon. No plan. Excellent ears. The giant: a seated figure of grey stone blocks with one round, pale green lamp in its head. Never stands up. Never sleeps. Only wants to look at you. Your old friend: a tall dark rabbit in a blue cave, one button eye hanging on a thread, one hand raised as if to wave. Very polite. Stands perfectly still while you look at it" width="70%"></p>
+<p align="center"><sub>Cards from our itch.io page. The rabbit and the giant are the models of the game, photographed in Blender, with blurred pictures of the game behind them. Your old friend is painted with ChatGPT.</sub></p>
 
 ## Play
 
@@ -66,17 +60,20 @@ The way only leads down. Every place hides you in another way.
 
 <table>
   <tr>
-    <td width="50%"><img src="site/assets/devlog/08-market-after.jpg" alt="The market of the village in the rain: a stall with a dark red cloth roof and a counter full of goods, a well with a crooked roof, and lit windows"><br><sub>The village</sub></td>
-    <td width="50%"><img src="site/assets/devlog/07-gorge.jpg" alt="The gorge: the rabbit glides on its ears to a small island with a tent, and the giant searches with its green light"><br><sub>The gorge</sub></td>
+    <td width="50%"><img src="media/itch/shot-1-village.jpg" alt="The market of the village in the rain. The rabbit runs past a green house with a lit window, towards a stall with a dark red roof and a well. The giant sits behind the village, and its green light lies across the ground on the left. A golden beam stands in the distance"><br><sub>1. The village</sub></td>
+    <td width="50%"><img src="media/itch/shot-2-grass.jpg" alt="The high grass. The rabbit runs past a lantern under a big tree with a swing. Tall grass and a pond lie ahead, and the grass in front shines in the green light of the giant"><br><sub>2. The high grass</sub></td>
   </tr>
   <tr>
-    <td><img src="site/assets/devlog/07-cave.jpg" alt="A dark cave with a wet stone floor, blue-green mushrooms and one amber lantern on a post"><br><sub>The cave</sub></td>
-    <td><img src="site/assets/devlog/07-road.jpg" alt="The road in the rain: wet asphalt mirrors a lantern, and the green light of the giant lies across the way to the bus"><br><sub>The road</sub></td>
+    <td><img src="media/itch/shot-3-gorge.jpg" alt="The gorge. The rabbit hangs in the air with its ears spread, between a huge stone hand and a small ruined temple with a bell and a lantern. The lamp of the giant searches in the mist, and the golden beam stands behind it"><br><sub>3. The gorge</sub></td>
+    <td><img src="media/itch/shot-4-cave.jpg" alt="The cave. The rabbit, seen from behind, runs over a dark wet floor between high walls of blue stone. Two big spotted mushrooms stand on the left, and a blue light glows behind one of them"><br><sub>4. The cave</sub></td>
+  </tr>
+  <tr>
+    <td><img src="media/itch/shot-6-bus.jpg" alt="The end of the road. The rabbit is one jump away from the open door of an old bus with lit windows and the outlines of its guests. The golden beam stands over it. The giant sits right behind the bus, and its lamp is red: it has seen the rabbit"><br><sub>5. The road, and the bus</sub></td>
+    <td><img src="media/itch/shot-5-friend.jpg" alt="What follows you, very close: a tall dark cloth rabbit with a sewn face, one big white button eye and a small one that hangs. It stands in a dark hall with violet crystals and thick pillars with carved rabbits"><br><sub>And what follows you, here in the cave</sub></td>
   </tr>
 </table>
-<!-- TODO-FILL (Khaled): after the next round of changes, new captures of all five places. The high grass has no picture yet. -->
 
-<sub>All pictures are from the running game, 24 December 2026. The look still changes.</sub>
+<sub>These six are from the running game, 25 December 2026. Only the small logo was added. The look still changes.</sub>
 
 ## How it is made
 
@@ -87,11 +84,13 @@ Team Rei makes this game for the [Tripothon S1.5 Game Jam: Chapter Zero](https:/
 | **Unity 6** (Universal Render Pipeline) | Runs the game |
 | **Claude Code** (Claude Opus 5.6 and Claude Fable 5.2) | Wrote the code, the shaders, the scripts that build our models, the documents and the website. It also reviews the pictures |
 | **Blender** | Builds our own models from those scripts: `tools/blender/` |
-| **ChatGPT** | The logo, the concept pictures, the team banner and the sheet the menus are cut from |
-| **Tripo** | Nothing yet. The list of models it will make is [here](docs/tripo-list.md) |
+| **ChatGPT** | The logo, the concept pictures, the team banner, the sheet the menus are cut from, the paper of the website, and four painted pictures (two of them are on this page: the banner and your old friend) |
+| **Tripo 3D** | Nothing yet (25 December 2026). The 15 models it will make are [here](submission/declaration.md#3-tripo-3d) |
 | **People** | 8 model makers, 56 sound recordings and 23 texture sets: see [Credits](#credits) |
 
 Every AI-made or outside file stands in [docs/asset-log.csv](docs/asset-log.csv) with its source and license.
+
+**Made before the event: nothing.** The jam's own timeline says that game creation begins on 1 December 2026. Our first commit is from 22 December 2026, and everything since then is in the history of this repository. Who made what, tool by tool, and what Tripo will make: **[our declaration](submission/declaration.md)**.
 
 **Where it stands:** all five places can be played from the title to the end, with sound and music. Khaled has played it and ordered 35 changes, and most of them are built. A second stage in a desert exists as a test scene, not in the game ([its design](docs/stage-2.md)). Strangers have not played it. The look does not reach our target pictures yet, and an ordinary laptop is not tested. The current step is in [docs/plan.md](docs/plan.md).
 

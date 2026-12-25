@@ -1,6 +1,6 @@
 # Devlog
 
-How Don't Look Away is made, step by step, with everything that went wrong. Every entry says exactly what was done and with which tool. The same entries with pictures are on the [website](https://v1r3s.github.io/rei-chapter-zero/#devlog).
+How Don't Look Away is made, step by step, with everything that went wrong. Every entry says exactly what was done and with which tool. All of it in one place, and what Tripo 3D will make: [our declaration](../../submission/declaration.md). The same entries with pictures are on the [website](https://v1r3s.github.io/rei-chapter-zero/#devlog).
 
 | | Entry | In one line | Made with | With pictures |
 |---|---|---|---|---|
