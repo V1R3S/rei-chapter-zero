@@ -22,7 +22,9 @@ public static partial class Map
     // Shade that moves has to be seen: the model itself throws the shadow.
     static Transform Casts(Transform model) { foreach (var r in model.GetComponentsInChildren<MeshRenderer>(true)) r.shadowCastingMode = ShadowCastingMode.On; return model; }
     // A model that stands on the land, wherever the land is. sink: metres it is buried.
-    static Transform S2Put(string model, float x, float z, float yaw = 0f, float scale = 1f, float sink = 0f) => Put(model, art, new Vector3(x, S2Y(x, z) - sink, z), yaw, scale);
+    // The small things of the first night stand on a heap of bright orange sand of their own. The land is darker now: the heap goes under it.
+    static readonly string[] onAHeap = { "Desert_Palm", "Desert_Milestone", "Desert_Cactus", "Desert_Jar", "Desert_Carousel", "Desert_Rib", "Desert_Hour", "Desert_Ruin" };
+    static Transform S2Put(string model, float x, float z, float yaw = 0f, float scale = 1f, float sink = 0f) => Put(model, art, new Vector3(x, S2Y(x, z) - sink - (sink == 0f && onAHeap.Any(model.StartsWith) && !model.Contains("Floor") && !model.Contains("Giant") ? 0.16f * scale : 0f), z), yaw, scale);
     static Transform S2Put(string model, float x, float z, Quaternion rot, float scale = 1f, float sink = 0f) => Put(model, art, new Vector3(x, S2Y(x, z) - sink, z), rot, Vector3.one * scale);
     // An unseen block that hides you, standing on the land: its foot is 1 m in the ground so no light gets under it on a slope.
     static GameObject S2Hides(string name, float x, float z, Vector3 size, float yaw = 0f) => Hides(name, new Vector3(x, S2Y(x, z) + size.y / 2f - 0.5f, z), new Vector3(size.x, size.y + 1f, size.z), yaw);
@@ -81,7 +83,7 @@ public static partial class Map
         // Bone is the "something white in the sea": a little light of its own, or the ribs are dark slate against the sky.
         string bonePath = Root + "Art/Materials/Paint_Bone.mat"; AssetDatabase.DeleteAsset(bonePath); var bone = new Material(dry) { name = "Paint_Bone" }; bone.SetFloat("_Lift", 0.15f); AssetDatabase.CreateAsset(bone, bonePath);
         // Heaps of sand and far dunes were smooth bright orange lumps on the darker land: they get the color of the land.
-        string heapPath = Root + "Art/Materials/Paint_Heap.mat"; AssetDatabase.DeleteAsset(heapPath); var heap = new Material(dry) { name = "Paint_Heap" }; heap.SetColor("_BaseColor", new Color(0.56f, 0.5f, 0.46f, 1f)); AssetDatabase.CreateAsset(heap, heapPath);
+        string heapPath = Root + "Art/Materials/Paint_Heap.mat"; AssetDatabase.DeleteAsset(heapPath); var heap = new Material(dry) { name = "Paint_Heap" }; heap.SetColor("_BaseColor", new Color(0.74f, 0.66f, 0.5f, 1f)); heap.SetFloat("_Lift", 0.05f); AssetDatabase.CreateAsset(heap, heapPath);
         foreach (var r in world.GetComponentsInChildren<MeshRenderer>(true))
         {
             if (r.sharedMaterial != Mat(Paint) || !r.gameObject.activeInHierarchy) continue; string of = r.transform.parent ? r.transform.parent.name : "";
@@ -92,7 +94,8 @@ public static partial class Map
         var giant = GameObject.Find("_Light").transform.Find("Giant"); var lampOfGiant = (Transform)new SerializedObject(brain).FindProperty("lamp").objectReferenceValue;
         float foot = float.MaxValue; foreach (var r in giant.GetComponentsInChildren<Renderer>(true)) foot = Mathf.Min(foot, r.bounds.min.y);
         float lampUp = (lampOfGiant.position.y - foot) / giant.localScale.y;
-        foreach (var p in places) if (p.lamp) { var at = p.lamp.position; p.lamp.localScale = Vector3.one * ((at.y - (S2Y(at.x, at.z) - 4f)) / lampUp); EditorUtility.SetDirty(p.lamp); }
+        // One and a half times as big as that: it sits in the sea up to its hips, and the dust hides where it ends. At its true size it was a figurine.
+        foreach (var p in places) if (p.lamp) { var at = p.lamp.position; p.lamp.localScale = Vector3.one * (1.5f * (at.y - (S2Y(at.x, at.z) - 4f)) / lampUp); EditorUtility.SetDirty(p.lamp); }
         SetList(flow, "places", places.Cast<UnityEngine.Object>());
         // The game moves the giant when a place begins. Here it already sits where place 1 wants it, so pictures of the scene that is not running are true.
         giant.localScale = places[0].lamp.localScale; giant.position += places[0].lamp.position - lampOfGiant.position;
@@ -119,7 +122,7 @@ public static partial class Map
         {
             View("The caravan road", -200f, 88f, 10.5f, 4.2f, 3f, 46f), View("Gate house", 88f, 103f, 6f, 3f, 2f, 50f, false), View("The sunken town", 103f, 193f, 10.5f, 4.2f, 3f, 46f), View("Arcade", 193f, 207f, 6f, 3f, 2f, 50f, false),
             View("The bone sea", 207f, 303f, 10.5f, 4.4f, 2f, 46f), View("Mouth of the skull", 303f, 320f, 6f, 2.8f, 0f, 54f, false), View("The works", 320f, 390f, 7.6f, 2.1f, -3f, 56f, false), /* low, and looking a little up: the ones on the benches are dark heads against the light, and the hall is close */ View("Stairs to the clock", 390f, 406f, 6f, 2.8f, -3f, 54f, false),
-            View("The clock", 406f, 446f, 11.5f, 7.6f, 15f, 50f), /* from above: from the height of the rabbit its face was a tiled floor beside a fence */ View("The shore", 446f, 900f, 12.5f, 3.2f, -7f, 37f), /* and here you look up: the giant is right above you */
+            View("The clock", 406f, 446f, 11.5f, 5.2f, 6f, 50f), /* from above: from the height of the rabbit its face was a tiled floor beside a fence */ View("The shore", 446f, 900f, 12.5f, 3.2f, -7f, 37f), /* and here you look up: the giant is right above you */
         };
         EditorUtility.SetDirty(cam);
         Set(UnityEngine.Object.FindAnyObjectByType<CameraRig>(), ("settings", cam)); Set(UnityEngine.Object.FindAnyObjectByType<MouseLook>(FindObjectsInactive.Include), ("settings", cam));

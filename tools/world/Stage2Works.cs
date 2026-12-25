@@ -6,7 +6,7 @@ public static partial class Map
 {
     const float WorksRoof = 3.0f;      // the unseen slab over the hall that throws its dark: a little under the sea floor outside (3.4)
     // The ceiling you see, over the floor: low in the corridor and the waiting room, high where the pendulum swings.
-    static float WorksCeiling(float z) => S2Floor(z) + (z > 337f && z < 357f ? 9.4f : 6.3f);
+    static float WorksCeiling(float z) => S2Floor(z) + (z > 337f && z < 357f ? 8.2f : 6.3f);
 
     // A shaft of light through a crack: two sheets crosswise, from the crack down to where it lands, and a glow there.
     static void S2Shaft(Vector3 from, Vector3 to, float wide, float power)

@@ -92,7 +92,7 @@ namespace Rei
                     thin = Color.Lerp(thin, StormTint.linear, Mathf.Clamp01(Storm * 1.3f));
                     Color bank = Color.Lerp(mistBank.linear, StormTint.linear * 1.6f, Mathf.Clamp01(Storm * 1.3f)); bank.a = Mathf.Lerp(bankHides, 0.9f, Storm);
                     Shader.SetGlobalColor(MistBank, bank);
-                    Shader.SetGlobalVector(MistShape, new Vector4(1f / Mathf.Max(bankSize, 1f), Mathf.Lerp(bankCover, 0.8f, Storm), Mathf.Lerp(clear.x, 1.5f, Storm), Mathf.Max(clear.y, 0.1f)));
+                    Shader.SetGlobalVector(MistShape, new Vector4(1f / Mathf.Max(bankSize, 1f), Mathf.Lerp(bankCover, 0.8f, Storm), Mathf.Lerp(clear.x, 4.5f, Storm), Mathf.Max(clear.y, 0.1f)));
                 }
                 thin.a = mistThick * (1f + Storm * 26f);
                 Shader.SetGlobalColor(MistThin, thin);

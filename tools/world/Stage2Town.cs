@@ -92,13 +92,13 @@ public static partial class Map
         string[] houses = { "Desert_House_a", "Desert_House_b", "Desert_House_c" }; int n = 0;
         for (float z = 110f; z < 192f; z += 9.4f) foreach (float side in new[] { -1f, 1f })
         {
-            n++; float x = side * (16.2f + (n % 3) * 0.5f); bool tower = side < 0f && Mathf.Abs(z - 138.2f) < 1f, sunk = side > 0f && Mathf.Abs(z - 128.8f) < 1f;
+            n++; float x = side * (13.2f + (n % 3) * 0.4f); bool tower = side < 0f && Mathf.Abs(z - 138.2f) < 1f, sunk = side > 0f && Mathf.Abs(z - 128.8f) < 1f;
             if (tower) { S2PutIf("Desert_Tower_Leaning", "Clock_Tower", x - 1f, z, 12f, 1f, 1.2f); S2Hides("Leaning tower", x - 1f, z, new Vector3(4.2f, 14f, 4.2f)); continue; }
             string house = S2Has(houses[n % 3], "Desert_Ruin_Wall"); bool real = house.StartsWith("Desert_House");
             float foot = house.EndsWith("_a") ? 1.6f : house.EndsWith("_b") ? 2.1f : 1.1f;   // so far each house stands in the sand: to its door step and its window sills
             S2Put(house, x, z, side > 0f ? 90f + (n * 7) % 9 - 4 : -90f + (n * 5) % 9 - 4, real ? 1f : 2.2f, sunk ? 3.6f : real ? foot : 0f);   /* their fronts, with door and windows, look at the street */   // one of them the sand has nearly swallowed
             S2Hides("House", x, z, new Vector3(6.2f, sunk ? 2.2f : 5f, 7.2f));
-            S2Put(n % 2 == 0 ? "Desert_Drift_b" : "Desert_Drift_c", side * 12.6f, z + 3.4f, side > 0f ? 250f : 70f, 1.1f, 0.35f);   // sand piled against the walls
+            S2Put(n % 2 == 0 ? "Desert_Drift_b" : "Desert_Drift_c", side * 9.8f, z + 3.4f, side > 0f ? 250f : 70f, 1.1f, 0.35f);   // sand piled against the walls
         }
 
         // ---- the market: awnings over soft sand. Every awning has a cloth wall at its back: with the sun this low a roof alone hides nobody.
@@ -112,8 +112,10 @@ public static partial class Map
         S2Shade(s2, marks, soft, "Awning in the street of the weavers", b, 4.6f, 170f, 0f, new Vector3(4.8f, 3f, 0.5f), true);
         // the well, firm slabs between the awnings, and what people left
         S2PutIf("Desert_Well_Dry", "Foreign_Barrel", 0.5f, 136f);
+        // somebody left a lamp burning: two doorways are a little warm. Dim, and not gold: the lantern of the ship stays the only gold.
+        foreach (var (x, z) in new[] { (-9.6f, 129f), (9.6f, 166.5f) }) { var lamp = T("A lamp left burning", art, new Vector3(x, S2Y(x, z) + 1.3f, z)).gameObject.AddComponent<Glow>(); lamp.color = Hex("#ff8a4a") * 0.55f; lamp.reach = 4.5f; }
         // the old paving of the street: firm, but in the light. It winds from awning to awning and so shows the way.
-        S2Slabs("Paving of the street", art, 102f, 193f, 3.6f, 0.22f, z => 2.2f * Mathf.Sin((z - 100f) * 0.075f), 21);
+        S2Slabs("Paving of the street", art, 102f, 193f, 3.6f, 0.5f, z => 2.2f * Mathf.Sin((z - 100f) * 0.075f), 21);
         S2PutIf("Desert_Tea_Table", "Desert_Jars", 9.4f, 130f, 30f); S2PutIf("Desert_Shoes", null, -12.4f, 148f, 90f); S2PutIf("Desert_Bird_Cage", "Desert_Milestone", 9.8f, 162f, 200f);
         foreach (var (x, z, yaw, kind) in new[] { (1f, 106f, 0f, "Desert_Jar_a"), (-9.6f, 118f, 90f, "Desert_Jars"), (10f, 141f, 30f, "Desert_Palm_a"), (-9.8f, 155f, 200f, "Desert_Jar_b"), (-10.4f, 179f, 0f, "Desert_Palm_b"), (10.6f, 108f, 130f, "Desert_Cactus_a"), (9.6f, 190f, 0f, "Desert_Carousel_Horse"), (-9.4f, 129f, 40f, "Desert_Jar_c") })
             S2Put(kind, x, z, yaw);

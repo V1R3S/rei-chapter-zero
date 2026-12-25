@@ -66,11 +66,11 @@ public static partial class Map
     static Sandstorm S2Storm(S2Parts s2, float fromZ, float toZ)
     {
         var air = T("Sand in the air", art); var grains = air.gameObject.AddComponent<ParticleSystem>(); var main = grains.main;
-        main.startLifetime = new ParticleSystem.MinMaxCurve(0.9f, 1.5f); main.startSpeed = new ParticleSystem.MinMaxCurve(16f, 30f); main.startSize = new ParticleSystem.MinMaxCurve(0.01f, 0.07f);
+        main.startLifetime = new ParticleSystem.MinMaxCurve(0.9f, 1.5f); main.startSpeed = new ParticleSystem.MinMaxCurve(16f, 30f); main.startSize = new ParticleSystem.MinMaxCurve(0.008f, 0.03f);
         main.startColor = new ParticleSystem.MinMaxGradient(new Color(0.72f, 0.52f, 0.36f, 0.14f), new Color(0.84f, 0.62f, 0.42f, 0.3f));   /* sand, not white: pale dashes read as rain */ main.maxParticles = 2600; main.simulationSpace = ParticleSystemSimulationSpace.World;
-        var from = grains.shape; from.shapeType = ParticleSystemShapeType.Box; from.scale = new Vector3(1f, 4.2f, 38f); from.randomDirectionAmount = 0.12f; air.rotation = Quaternion.Euler(0f, 90f, 0f);
+        var from = grains.shape; from.shapeType = ParticleSystemShapeType.Box; from.scale = new Vector3(1f, 2.6f, 38f); from.randomDirectionAmount = 0.12f; air.rotation = Quaternion.Euler(0f, 90f, 0f);
         var rate = grains.emission; rate.rateOverTime = 0f;
-        var drawn = air.GetComponent<ParticleSystemRenderer>(); drawn.renderMode = ParticleSystemRenderMode.Stretch; drawn.lengthScale = 1.4f; drawn.velocityScale = 0.025f; drawn.shadowCastingMode = ShadowCastingMode.Off;
+        var drawn = air.GetComponent<ParticleSystemRenderer>(); drawn.renderMode = ParticleSystemRenderMode.Stretch; drawn.lengthScale = 2f; drawn.velocityScale = 0.07f;   /* long thin streaks of many lengths, low over the ground */ drawn.shadowCastingMode = ShadowCastingMode.Off;
         string grainPath = Root + "Art/Materials/Stage2_Sand_Grain.mat"; var grain = AssetDatabase.LoadAssetAtPath<Material>(grainPath);
         if (!grain) { grain = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit")) { name = "Stage2_Sand_Grain" }; AssetDatabase.CreateAsset(grain, grainPath); }
         grain.SetFloat("_Surface", 1f); grain.SetColor("_BaseColor", Color.white); grain.renderQueue = 3000; grain.SetOverrideTag("RenderType", "Transparent");

@@ -54,7 +54,7 @@ public static partial class Map
             PutForeign("Foreign_Rock_" + "abc"[(int)(Mathf.Abs(x * 3f + z)) % 3], art, new Vector3(x, S2Y(x, z) - 0.35f * size, z), Quaternion.Euler(0f, yaw, 0f), Vector3.one * size, "Desert_Rock");
 
         // the old road: pale worn slabs, most of them under the sand
-        S2Slabs("The old road", art, 1f, 89f, 3.9f, 0.3f, z => 1.5f * Mathf.Sin(z * 0.06f), 7);
+        S2Slabs("The old road", art, 1f, 89f, 3.9f, 0.58f, z => 1.5f * Mathf.Sin(z * 0.06f), 7);
         // ---- where the giant looks
         var looks = new[]
         {

@@ -95,8 +95,8 @@ Shader "Rei/Sky"
                     half3 coal = _SunCore.rgb * bands * (1.0 - 0.4 * saturate(away / _SunSize) * saturate(away / _SunSize));
                     color = lerp(color, coal, disc * (1.0 - cloud * 0.45));
                     color += _SunCore.rgb * (0.22 * exp(-max(away - _SunSize, 0.0) * 0.16));
-                    float2 cell = floor(way.xz / max(up + 0.25, 0.2) * 70.0);
-                    color += step(0.9968, Hash(cell)) * _Stars * smoothstep(0.3, 0.7, up) * (1.0 - cloud) * (0.5 + 0.5 * Hash(cell + 7.0));
+                    float2 sky2 = way.xz / max(up + 0.25, 0.2) * 300.0, cell = floor(sky2), inCell = frac(sky2) - 0.5;   // small round points, not squares
+                    color += step(0.9975, Hash(cell)) * smoothstep(0.32, 0.1, length(inCell)) * _Stars * smoothstep(0.25, 0.6, up) * (1.0 - cloud) * (0.4 + 0.6 * Hash(cell + 7.0));
                 }
 
                 float soft = max(fwidth(up), 0.0005);

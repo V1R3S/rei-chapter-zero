@@ -81,8 +81,8 @@ MonoBehaviour:
     fromZ: 406
     toZ: 446
     behind: 11.5
-    above: 7.6
-    down: 15
+    above: 5.2
+    down: 6
     lens: 50
     mayLookThrough: 1
   - name: The shore

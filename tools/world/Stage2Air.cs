@@ -27,18 +27,18 @@ public static partial class Map
         string skyPath = Root + "Art/Materials/Sky_Stage2.mat"; AssetDatabase.DeleteAsset(skyPath); var sky = new Material(Load<Material>("Art/Materials/Sky.mat")) { name = "Sky_Stage2" };
         sky.SetColor("_High", Hex("#0e0d22")); sky.SetColor("_Ridge1", Hex("#3a2238")); sky.SetColor("_Ridge2", Hex("#2c1b30")); sky.SetColor("_Ridge3", Hex("#201428")); sky.SetColor("_Cloud", Hex("#5a2e34")); sky.SetColor("_Moon", Hex("#b0502a")); sky.SetFloat("_Stars", 0.85f);
         // a narrow band of embers at the ground, plum over it, indigo and stars above. The sun is a dull coal, not the biggest thing in the picture.
-        sky.SetFloat("_Band", 0.42f); sky.SetColor("_MidColor", Hex("#4a2a44")); sky.SetFloat("_SunSize", 6f); sky.SetFloat("_SunLower", 3.5f); sky.SetColor("_SunCore", new Color(0.78f, 0.24f, 0.1f, 1f));
+        sky.SetFloat("_Band", 0.42f); sky.SetColor("_MidColor", Hex("#4a2a44")); sky.SetFloat("_SunSize", 6f); sky.SetFloat("_SunLower", 3.5f); sky.SetColor("_SunCore", new Color(0.5f, 0.17f, 0.09f, 1f));   /* dull: the lamp of the giant is the only red that may shout */
         AssetDatabase.CreateAsset(sky, skyPath);
         RenderSettings.skybox = sky; RenderSettings.fog = true; RenderSettings.fogMode = FogMode.Exponential; RenderSettings.fogColor = Hex("#7c3a26"); RenderSettings.fogDensity = 0.004f; RenderSettings.sun = sun;
         // What the sun does not reach is indigo, never grey or brown: the shade is the place to be, and it must read as its own color.
-        RenderSettings.ambientMode = AmbientMode.Trilight; RenderSettings.ambientSkyColor = new Color(0.075f, 0.075f, 0.21f); RenderSettings.ambientEquatorColor = Hex("#40364e"); RenderSettings.ambientGroundColor = Hex("#4a2e2c");
+        RenderSettings.ambientMode = AmbientMode.Trilight; RenderSettings.ambientSkyColor = new Color(0.075f, 0.075f, 0.21f); RenderSettings.ambientEquatorColor = Hex("#5c4c66"); RenderSettings.ambientGroundColor = Hex("#5e3e34");   /* enough to read the dark sides of camels, houses and dunes: black sides were the darkest thing on the road, and dunes hide nobody */
         // The sky lights what looks up, so shadows on the ground are indigo. What stands gets a dusky plum from the side and a warm glow from the sand below:
         // with a blue side light every wall, camel and stall was the same blue, and the world had two colors again.   // weak: flat ground gets so little of the low sun that a strong sky would wash its shadow away
 
         // ---- dust: thin everywhere, and in banks that lie in the hollows and catch the last light
         var night = UnityEngine.Object.FindAnyObjectByType<Rei.Night>();
-        Give(night, ("insideFog", Hex("#1c1422")), ("rim", Hex("#4a2418")), ("skyLow", Hex("#a04a2c")), ("skyTop", Hex("#12112a")), ("mistThin", Hex("#4a3030")), ("mistBank", Hex("#8a4a34"))   /* far things sink into the dark, as in stage 1: a pale distance was the brightest thing in the picture */, ("shade", Hex("#ffffff")), ("mist", new Color(0f, 0f, 0f, 0f)));
-        Set(night, ("wet", 0f), ("puddles", 0f), ("rings", 0f), ("mossAmount", 0f), ("mistThick", 0.0046f), ("bankHides", 0.44f), ("bankCover", 0.38f), ("mistFrom", 30f), ("mistMost", 0.54f), ("ground", (UnityEngine.Object)null));
+        Give(night, ("insideFog", Hex("#1c1422")), ("rim", Hex("#4a2418")), ("skyLow", Hex("#a04a2c")), ("skyTop", Hex("#12112a")), ("mistThin", Hex("#3c2e26")), ("mistBank", Hex("#7a4a30")), ("clear", new Vector2(30f, 26f))   /* no bank near you: over the road it lay on every shadow and made it pale */   /* far things sink into the dark, as in stage 1: a pale distance was the brightest thing in the picture */, ("shade", Hex("#ffffff")), ("mist", new Color(0f, 0f, 0f, 0f)));
+        Set(night, ("wet", 0f), ("puddles", 0f), ("rings", 0f), ("mossAmount", 0f), ("mistThick", 0.0046f), ("bankHides", 0.34f), ("bankCover", 0.34f), ("mistFrom", 30f), ("mistMost", 0.54f), ("ground", (UnityEngine.Object)null));
         EditorUtility.SetDirty(night);
 
         // ---- the grade of the picture: deep shadows that lean to indigo, lights that lean to ember
@@ -48,7 +48,7 @@ public static partial class Map
         var bloom = Get<UnityEngine.Rendering.Universal.Bloom>(); bloom.threshold.Override(1.3f); bloom.intensity.Override(0.35f); bloom.scatter.Override(0.6f);   /* weak: a strong glow from the bright sky lay over the whole picture and lifted every shadow to lilac */ bloom.clamp.Override(8f); bloom.highQualityFiltering.Override(false);
         var edge = Get<UnityEngine.Rendering.Universal.Vignette>(); edge.color.Override(Hex("#07040f")); edge.intensity.Override(0.36f); edge.smoothness.Override(0.5f);
         var grade = Get<UnityEngine.Rendering.Universal.ColorAdjustments>(); grade.postExposure.Override(0.1f); grade.contrast.Override(20f); grade.saturation.Override(2f);
-        var split = Get<UnityEngine.Rendering.Universal.SplitToning>(); split.shadows.Override(Hex("#4c4c7a")); split.highlights.Override(Hex("#ffd0a0")); split.balance.Override(-45f);
+        var split = Get<UnityEngine.Rendering.Universal.SplitToning>(); split.shadows.Override(Hex("#74748a")); split.highlights.Override(Hex("#ffd8a8")); split.balance.Override(-10f);   /* nearly none in the shadows: a strong violet there lay on the mid-tones too and turned the lit sand mauve */
         Get<UnityEngine.Rendering.Universal.Tonemapping>().mode.Override(UnityEngine.Rendering.Universal.TonemappingMode.Neutral);
         EditorUtility.SetDirty(profile);
         var volume = GameObject.Find("_Light").transform.Find("Look").GetComponent<Volume>(); volume.sharedProfile = profile; EditorUtility.SetDirty(volume);

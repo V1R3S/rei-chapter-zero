@@ -17,7 +17,7 @@ public static partial class Map
     static readonly (float z, float w)[] s2Wide =
     {
         (-90f, 9f), (0f, 11f), (84f, 11f), (93f, 6.5f), (101f, 6.5f),    // the pass, then the gate house of the town
-        (107f, 12.5f), (188f, 12.5f), (196f, 6f), (205f, 6f),            // the street of the market, then the arcade
+        (107f, 9.6f), (188f, 9.6f), (196f, 6f), (205f, 6f),              // the street of the market, then the arcade
         (214f, 26f), (236f, 32f), (298f, 32f), (307f, 7f), (316f, 7f),   // the sea floor, then the mouth of the skull
         (323f, 11.2f), (387f, 11.2f), (392f, 4.5f), (404f, 4.5f),        // the pit of the hall (its walls stand 2.5 m inside), then the stairs up
         (411f, 27f), (470f, 27f), (620f, 30f),
@@ -104,7 +104,7 @@ public static partial class Map
     {
         const float cell = 1.6f, x0 = -104f, x1 = 104f, z0 = -72f, z1 = 600f;
         int nx = Mathf.RoundToInt((x1 - x0) / cell), nz = Mathf.RoundToInt((z1 - z0) / cell);
-        Color sand = Hex("#9a6a3a"), crest = Hex("#b88446"), hollow = Hex("#5e4234"), road = Hex("#8a7052"), clay = Hex("#9a92b4"), clayDark = Hex("#5e5870"), shore = Hex("#9c7450");
+        Color sand = Hex("#9c7430"), crest = Hex("#ba8c3a"), hollow = Hex("#5c4628"), road = Hex("#94702e"); /* yellower: with the first tints the lit sand came out salmon, not ochre */ Color clay = Hex("#9a92b4"), clayDark = Hex("#5e5870"), shore = Hex("#9c7450");
         var points = new Vector3[(nx + 1) * (nz + 1)]; var colors = new Color32[points.Length]; var uv = new Vector2[points.Length];
         for (int j = 0; j <= nz; j++) for (int i = 0; i <= nx; i++)
         {
@@ -215,14 +215,25 @@ public static partial class Map
             for (int i = 0; i < across; i++)
             {
                 if (dice.NextDouble() < missing) continue;
-                float cx = middle - width / 2f + (i + 0.5f) * wide + R(dice, -0.05f, 0.05f), cz = z + deep / 2f, turn = R(dice, -5f, 5f) * Mathf.Deg2Rad, hw = wide / 2f - R(dice, 0.03f, 0.09f), hd = deep / 2f - R(dice, 0.03f, 0.09f);
+                float cx = middle - width / 2f + (i + 0.5f) * wide + R(dice, -0.22f, 0.22f), cz = z + deep / 2f + R(dice, -0.2f, 0.2f), turn = R(dice, -14f, 14f) * Mathf.Deg2Rad, hw = wide / 2f - R(dice, 0.05f, 0.22f), hd = deep / 2f - R(dice, 0.05f, 0.22f);
+                float up = R(dice, 0.01f, 0.1f), lean = R(dice, -0.05f, 0.05f);   // a stone with thickness: some stand a hand high, some the sand has nearly taken, and none lies level
                 float tone = R(dice, 0.82f, 1.08f); var c = new Color32((byte)(96 * tone), (byte)(78 * tone), (byte)(64 * tone), 255);   /* dull: pale slabs were the brightest thing on the ground */ int k = points.Count;
+                var dark = new Color32((byte)(c.r * 0.55f), (byte)(c.g * 0.55f), (byte)(c.b * 0.6f), 255);
+                var ring = new List<Vector3>();
                 foreach (var (ox, oz) in new[] { (-hw, -hd), (-hw, hd), (hw, hd), (hw, -hd) })
                 {
                     float x = cx + ox * Mathf.Cos(turn) - oz * Mathf.Sin(turn), zz = cz + ox * Mathf.Sin(turn) + oz * Mathf.Cos(turn);
-                    points.Add(new Vector3(x, S2Y(x, zz) + 0.035f, zz)); colors.Add(c); uv.Add(new Vector2(L.Slab, 0f));
+                    ring.Add(new Vector3(x, S2Y(x, zz) + up + lean * ox, zz));
                 }
+                foreach (var p in ring) { points.Add(p); colors.Add(c); uv.Add(new Vector2(L.Slab, 0f)); }
                 tris.Add(k); tris.Add(k + 1); tris.Add(k + 2); tris.Add(k); tris.Add(k + 2); tris.Add(k + 3);
+                for (int e = 0; e < 4; e++)   // its four sides, down into the sand
+                {
+                    Vector3 a = ring[e], b = ring[(e + 1) % 4]; int q = points.Count;
+                    points.Add(a); points.Add(b); points.Add(b + Vector3.down * 0.2f); points.Add(a + Vector3.down * 0.2f);
+                    for (int n = 0; n < 4; n++) { colors.Add(dark); uv.Add(new Vector2(L.Slab, 0f)); }
+                    tris.Add(q); tris.Add(q + 2); tris.Add(q + 1); tris.Add(q); tris.Add(q + 3); tris.Add(q + 2);
+                }
             }
             z += deep;
         }
