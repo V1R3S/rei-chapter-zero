@@ -34,6 +34,9 @@ public static partial class Map
         {
             var p = MakePlace(world, "Place_5_Road", 5, RoadStart, LooksOf(world, "Place_5_Road"), RoadLamp, new[] { new Vector3(RoadX, RoadY(405.6f), 405.6f), RoadStart }, true);
             p.lamp.localScale = Vector3.one * RoadGiant; all.Add(p);
+            // On the road it is a little faster while nobody sees it, and it never falls far behind (Khaled, 2026-12-26): 4.95 m/s against your 5.4, and 12 m instead of 15.
+            // It still starts behind the closed door and only when you are far enough ahead, so it never appears right behind you from nowhere.
+            p.followerPace = 1.1f; p.followerRoom = 12f; EditorUtility.SetDirty(p);
         }
         if (world.Find("Place_4_Cave"))
         {

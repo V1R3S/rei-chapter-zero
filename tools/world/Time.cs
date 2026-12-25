@@ -2,7 +2,7 @@
 // for every moment: how long do you have to wait until you can cross without being caught? Works without Play mode.
 public static partial class Map
 {
-    const float Tick = 1f / 30f, Speed = 6f, Patience = 12f; // seconds, metres per second, seconds
+    const float Tick = 1f / 30f, Speed = 5.4f, Patience = 12f; // seconds, metres per second (MoveSettings.runSpeed: it was still 6 here after the rabbit had become slower on 2026-12-25, so every number of this file was too kind until 2026-12-26), seconds
 
     // Which place we measure. In(5) switches everything here and in Check.cs to the road.
     // Worked out each time: a static field could be filled before the numbers it needs.

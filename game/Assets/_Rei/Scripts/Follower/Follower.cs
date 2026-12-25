@@ -62,6 +62,9 @@ namespace Rei
         Transform standsAt;
         Collider pastIt;
         bool isWaiting, standsThere;
+        // The door of the bus: it comes up the road behind the hero, who has to look forward.
+        bool slipsIn;
+        float slipSpeed;
 
         void Awake()
         {
@@ -79,7 +82,7 @@ namespace Rei
         /// <summary>Comes from here, along these points, as soon as the hero is far enough away.</summary>
         public void Begin(Transform[] lead, float pace, float room)
         {
-            isStatue = isOnStage = standsThere = isWaiting = false;
+            isStatue = isOnStage = standsThere = isWaiting = slipsIn = false;
             standsAt = null;
             Mind.StandsFirst = false;
             Mind.Pace = pace;
@@ -98,7 +101,7 @@ namespace Rei
         /// </summary>
         public void BeginStanding(Transform stands, Collider past, float pace, float room)
         {
-            isStatue = isOnStage = standsThere = false;
+            isStatue = isOnStage = standsThere = slipsIn = false;
             standsAt = stands;
             pastIt = past;
             Mind.Pace = pace;
@@ -142,8 +145,22 @@ namespace Rei
         public void SwitchOff()
         {
             Mind.SwitchOff();
-            isStatue = isOnStage = IsSeen = standsThere = isWaiting = false;
+            isStatue = isOnStage = IsSeen = standsThere = isWaiting = slipsIn = false;
             look.gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// The hero climbs into the bus and has to look forward, for so many seconds. Behind it the steps come up the road, all the way to
+        /// this place at the door: it slips in. Nobody sees its body, and it cannot catch anybody any more.
+        /// </summary>
+        public void SlipIn(Vector3 door, float seconds)
+        {
+            if (Mind.State == FollowerState.Off) return;
+            isStatue = isOnStage = standsThere = isWaiting = false;
+            Trail.Add(hero.transform.position);
+            Trail.Add(door);
+            slipsIn = true;
+            slipSpeed = Mathf.Max(Mind.Behind, 1f) / Mathf.Max(seconds, 0.1f);
         }
 
         /// <summary>It stops where it is and cannot catch anybody, until the next Begin.</summary>
@@ -248,6 +265,17 @@ namespace Rei
         void LateUpdate()
         {
             if (Time.deltaTime <= 0f) return;
+            if (slipsIn)
+            {
+                // Only its steps: prints on the wet road and their sound, from where it is. The picture never shows it move.
+                IsSeen = false;
+                gone = 1f;
+                Mind.Slip(Time.deltaTime, slipSpeed);
+                transform.position = Mind.Position;
+                if (Mind.Stepped) Stepped?.Invoke();
+                Fade();
+                return;
+            }
             if (isStatue) IsSeen = !IsHidden && CanSee(transform.position) && InFront(transform.position);
             else if (!IsHeld) Walk();
             Fade();

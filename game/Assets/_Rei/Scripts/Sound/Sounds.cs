@@ -61,6 +61,7 @@ namespace Rei
             follower.Changed += OnFollower;
             follower.CaughtHero += OnCaught;
             flow.BusWokeUp += Honk;
+            flow.BusCalls += HonkNear;
             flow.GlideGiven += OnFeather;
             flow.Changed += OnFlow;
             flow.PausedChanged += OnPause;
@@ -86,6 +87,7 @@ namespace Rei
             follower.Changed -= OnFollower;
             follower.CaughtHero -= OnCaught;
             flow.BusWokeUp -= Honk;
+            flow.BusCalls -= HonkNear;
             flow.GlideGiven -= OnFeather;
             flow.Changed -= OnFlow;
             flow.PausedChanged -= OnPause;
@@ -251,6 +253,8 @@ namespace Rei
         // ------------------------------------------------------------ doors, bus, menus
 
         void Honk() => voices.PlayAt("bus_honk", bus.position, 0.6f, 0f, true);
+        // You step out onto the road, and it honks once from the end of it: it is there, and it waits for you.
+        void HonkNear() => voices.PlayAt("bus_honk", bus.position, 1f, 0.5f, true);
         void OnGateFell(Vector3 at) => voices.PlayAt("gate_falls", at);
         void OnGateOpens(Vector3 at) => voices.PlayAt("gate_opens", at);
         void OnTouched() => voices.Touch("button_over");

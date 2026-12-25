@@ -20,6 +20,8 @@ namespace Rei
         [SerializeField] Transform waitingBus;
 
         Loop idle, drive, tunnel;
+        /// <summary>The bus is in the tunnel: no rain drums on its roof there.</summary>
+        public static bool InTunnel { get; private set; }
         float sinceLeft = -1f, nextRattle;
         bool isInTunnel;
 
@@ -54,14 +56,14 @@ namespace Rei
         void OnLeaves()
         {
             sinceLeft = 0f;
-            isInTunnel = false;
+            isInTunnel = InTunnel = false;
             nextRattle = 6f;
             voices.Play("bus_leave");
         }
 
         void OnTunnel()
         {
-            isInTunnel = true;
+            isInTunnel = InTunnel = true;
             voices.Hush(IntoTunnel, "bus_leave");
         }
 
@@ -83,6 +85,7 @@ namespace Rei
                 return;
             }
             sinceLeft = -1f; // the engine fades out. The music plays to its end, behind the result
+            InTunnel = false;
             if (state != GameFlow.State.Playing) return;
             StopMusic(0.4f); // "Play again"
             voices.Hush(0.4f, "box_wrong");

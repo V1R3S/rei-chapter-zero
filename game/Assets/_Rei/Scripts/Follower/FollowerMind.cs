@@ -64,6 +64,22 @@ namespace Rei
         public void SwitchOff() => State = FollowerState.Off;
 
         /// <summary>
+        /// The door of the bus. The hero has to look forward to climb in, and nobody can look at it now: it comes all the way to the end of
+        /// the trail, however far that is, and it cannot catch anybody any more. You only see and hear its steps.
+        /// </summary>
+        public void Slip(float time, float metresPerSecond)
+        {
+            Caught = Stepped = false;
+            if (State == FollowerState.Off || time <= 0f) return;
+            State = FollowerState.Walks;
+            float way = Mathf.Min(metresPerSecond * time, trail.Length - Metre);
+            if (way <= 0f) return;
+            Metre += way;
+            sinceStep += way;
+            if (sinceStep >= settings.stepLength) { sinceStep -= settings.stepLength; Stepped = true; }
+        }
+
+        /// <summary>
         /// One step. seen: the player looks at it, or would look at it if it appeared now.
         /// </summary>
         public void Step(float time, bool seen, Vector3 hero)

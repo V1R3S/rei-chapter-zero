@@ -16,6 +16,10 @@ namespace Rei
         [Tooltip("Degrees the two leaves stand open.")] [SerializeField] Vector2 open = new Vector2(9f, -14f);
 
         public Vector3 Inside => inside.position;
+        /// <summary>The ground right in front of the door: the last step of what comes behind you lands here.</summary>
+        public Vector3 Foot => new Vector3(inside.position.x, 0f, transform.position.z + 0.25f);
+        /// <summary>The step of the bus, half way up.</summary>
+        public Vector3 Step => new Vector3(inside.position.x, inside.position.y * 0.5f, transform.position.z + 0.85f);
 
         void Awake() => flow.Changed += Open;
         void OnDestroy() => flow.Changed -= Open;

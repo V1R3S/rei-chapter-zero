@@ -132,17 +132,23 @@ public static partial class Map
         Put("Mine_Door_Frame_a", art, new Vector3(-2.5f, 4f, 402.5f));
     }
 
+    // One figure that looks like the one that follows: the same model and the same cloth. Likeness.cs puts it into its pose once. Also the one in the aisle of the bus (End.cs).
+    static void MakeLikeness(Transform root, int stance, bool left)
+    {
+        var file = Load<GameObject>("Art/Models/Twin.fbx") ?? throw new Exception("No model Twin"); var dark = Load<Material>("Art/Materials/Paint_Twin.mat") ?? throw new Exception("No Paint_Twin: Map.Rules() makes it");
+        var twin = (GameObject)PrefabUtility.InstantiatePrefab(file); twin.name = "Twin"; twin.transform.SetParent(root, false); var rig = twin.AddComponent<ToyRig>();
+        var skin = twin.GetComponentInChildren<SkinnedMeshRenderer>() ?? throw new Exception("Twin.fbx has no skin"); skin.sharedMaterial = dark; skin.updateWhenOffscreen = true; skin.shadowCastingMode = ShadowCastingMode.On; skin.receiveShadows = false;
+        Set(root.gameObject.AddComponent<Likeness>(), ("rig", rig), ("skin", skin), ("stance", stance), ("toItsLeft", left));
+    }
+
     // The same model, the same cloth and the same shadow as the one that follows. Likeness.cs puts each into its pose once.
     static void Likenesses()
     {
-        var g = T("Likenesses", place); var file = Load<GameObject>("Art/Models/Twin.fbx") ?? throw new Exception("No model Twin"); var dark = Load<Material>("Art/Materials/Paint_Twin.mat") ?? throw new Exception("No Paint_Twin: Map.Rules() makes it");
+        var g = T("Likenesses", place);
         foreach (var (x, z, yaw, stance, left, up) in CaveLikenesses)
         {
-            float y = float.IsNaN(up) ? CaveFloor(x, z) : up; var root = T("Likeness", g, new Vector3(x, y, z), Quaternion.Euler(0f, yaw, 0f));
-            var twin = (GameObject)PrefabUtility.InstantiatePrefab(file); twin.name = "Twin"; twin.transform.SetParent(root, false); var rig = twin.AddComponent<ToyRig>();
-            var skin = twin.GetComponentInChildren<SkinnedMeshRenderer>() ?? throw new Exception("Twin.fbx has no skin"); skin.sharedMaterial = dark; skin.updateWhenOffscreen = true; skin.shadowCastingMode = ShadowCastingMode.On; skin.receiveShadows = false;
+            float y = float.IsNaN(up) ? CaveFloor(x, z) : up; var root = T("Likeness", g, new Vector3(x, y, z), Quaternion.Euler(0f, yaw, 0f)); MakeLikeness(root, stance, left);
             var spot = GameObject.CreatePrimitive(PrimitiveType.Cylinder); spot.name = "Shadow on the ground"; UnityEngine.Object.DestroyImmediate(spot.GetComponent<Collider>()); spot.transform.SetParent(root, false); var disc = spot.GetComponent<MeshRenderer>(); disc.sharedMaterial = Load<Material>("Art/Materials/Shadow.mat"); disc.shadowCastingMode = ShadowCastingMode.Off; disc.receiveShadows = false; Set(spot.AddComponent<GroundShadow>(), ("other", root), ("disc", disc), ("ground", 1 << Ground | 1 << Cover));
-            Set(root.gameObject.AddComponent<Likeness>(), ("rig", rig), ("skin", skin), ("stance", stance), ("toItsLeft", left));
         }
         // The one on the shelf: a ledge in the wall, and a small light beside it, like the other shelves down there
         Crag("Shelf of the one that watches", art, -27.1f, 373.0f, 3.2f, 3.6f, 9.6f, 12.2f, 1.2f, 7531, "Grey_Cave", NoCollider); Shroom(art, 'd', -26.5f, 374.3f, 130f, 0.8f, true, 12.1f);

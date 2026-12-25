@@ -121,6 +121,7 @@ namespace Rei
         readonly System.Collections.Generic.List<VisualElement> hangers = new System.Collections.Generic.List<VisualElement>();
         Label start, skip, said;
         bool noticing; // the two seconds in which the rabbit sees what follows it: the dark bars of a film
+        const float BarsAfter = 1.9f, SaidAfter = 10.1f; // seconds after the hero has reached the door: the bars close in, and the one sentence of the ending comes (it was 8.5 before the climb took two seconds)
         float inBus;
         VisualElement film, skipFill;
 
@@ -188,7 +189,7 @@ namespace Rei
             Switch(title, state == GameFlow.State.Title);
             Switch(night, state == GameFlow.State.NightWon);
             Switch(end, state == GameFlow.State.End);
-            film.EnableInClassList("film--on", state == GameFlow.State.Bus || noticing);
+            film.EnableInClassList("film--on", noticing); // the bars of the drive out come when the hero is in the bus (Update): the climb is still the game
             // The first game has no clock: nobody should hurry before they know the way.
             bool plays = state == GameFlow.State.Opening || state == GameFlow.State.Playing || state == GameFlow.State.Caught;
             Switch(clock, plays && Result.GamesFinished > 0);
@@ -199,7 +200,7 @@ namespace Rei
         void Notice(bool on)
         {
             noticing = on;
-            film.EnableInClassList("film--on", on || flow.Now == GameFlow.State.Bus);
+            film.EnableInClassList("film--on", on || inBus > BarsAfter);
         }
 
         void ShowResult()
@@ -231,7 +232,9 @@ namespace Rei
             skip.EnableInClassList("skip--on", held > 0.02f);
             inBus = flow.Now == GameFlow.State.Bus ? inBus + Time.deltaTime : 0f;
             if (inBus > 0f && said.text.Length == 0) { said.text = Texts.Seats(run.Lights); Texts.Direct(said); }
-            said.EnableInClassList("film-line--on", inBus > 8.5f && inBus < 14.5f);
+            // While the hero climbs into the bus you still see the whole road in front of the door, and the steps that come up behind it. The film begins when the door shuts.
+            if (flow.Now == GameFlow.State.Bus) film.EnableInClassList("film--on", inBus > BarsAfter);
+            said.EnableInClassList("film-line--on", inBus > SaidAfter); // it stays to the end of the seats: it means the most when the last one has sat down, or stands there
             skipFill.style.width = Length.Percent(held * 100f);
         }
 

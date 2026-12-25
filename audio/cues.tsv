@@ -94,7 +94,7 @@ phone_hangs-1	phone_hangs	details	0	1	10	0	-24	0.263107	0	0
 phone_hangs-2	phone_hangs	details	0	1	10	0	-23	0.229070	0	0
 phone_hangs-3	phone_hangs	details	0	1	10	0	-22.5	0.229070	0	0
 bus_honk	bus_honk	bus	0	1	120	0	-14	0.900000	0	0
-bus_engine	bus_engine	bus	1	1	25	0	-12	12.000000	0	0
+bus_engine	bus_engine	bus	1	1	95	3	-12	12.000000	0	0
 bus_leave	bus_leave	bus	0	0	0	0	-7	9.114603	0	1
 bus_drive	bus_drive	bus	1	0	0	0	-7	8.000000	0	1
 tunnel	tunnel	bus	1	0	0	0	-7	8.000000	0	1

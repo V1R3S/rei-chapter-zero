@@ -14,7 +14,8 @@ namespace Rei
         public enum State { Title, Opening, Playing, Caught, NightWon, Bus, End }
 
         const float Freeze = 0.15f, FadeOut = 0.25f, FadeIn = 0.25f; // seconds. Together with the sign of who it was under two seconds
-        const float LeapTime = 0.42f, Breath = 0.2f; // seconds: into the bus, and one look at the door that is shut
+        const float LeapTime = 0.5f, Breath = 0.45f; // seconds: into the bus, and one look at the door that is shut
+        const float TurnForward = 0.3f, StepTime = 0.5f, OnStep = 0.45f; // seconds: the view turns to the door, the hop onto the step, and the moment on it. With the leap about two seconds
         const int LightsAfterNight = 4;
         const float OpeningBeam = 2.4f; // times brighter, so everybody sees who puts out the first light
 
@@ -50,6 +51,8 @@ namespace Rei
         public event Action<State> Changed;
         public event Action<bool> PausedChanged;
         public event Action BusWokeUp, GlideGiven;
+        /// <summary>The hero steps out onto the road, and the bus honks once: it is there, and it waits.</summary>
+        public event Action BusCalls;
         /// <summary>True while the short moment runs in which the rabbit turns around and sees what follows it.</summary>
         public event Action<bool> Noticing;
         bool hasNoticed;
@@ -212,6 +215,7 @@ namespace Rei
         public void Enter(Place place)
         {
             Here = place;
+            if (place.number == places.Length && place.number > 1 && Now == State.Playing) BusCalls?.Invoke();
             // The ears open with the place that needs them (Khaled: no object gives the glide, the feather and its stone are gone).
             if (place.canGlide && !hero.canGlide) { hero.canGlide = true; GlideGiven?.Invoke(); }
             hero.HoldUp(FloorComesBack);
@@ -347,10 +351,22 @@ namespace Rei
             wantsSkip = holdsToSkip = false;
             Go(State.Bus);
             Hold(true);
-            Hands(false);
+            hadMouse = false;
+            // The ending pays off the title (Khaled, 2026-12-26). To climb in you have to look forward, for about two seconds: the view turns to the door and
+            // stays there. That is when it slips into the bus behind you. You see and hear its steps come up the road, all the way to the door, and never
+            // itself. From the door on nothing can catch you: the light and the follower are held, and the state is no longer Playing.
+            look.IsHeld = true;
+            follower.SlipIn(door.Foot, TurnForward + StepTime + OnStep + LeapTime);
+            float from = look.Turn.x;
+            for (float t = 0f; t < TurnForward; t += Time.deltaTime) { look.Face(Mathf.LerpAngle(from, 0f, Mathf.SmoothStep(0f, 1f, t / TurnForward))); yield return null; }
+            look.Face(0f);
+            yield return hero.LeapTo(door.Step, StepTime, false);
+            yield return new WaitForSeconds(OnStep);
             yield return hero.LeapTo(door.Inside, LeapTime);
             yield return door.Shut();
             yield return new WaitForSeconds(Breath);
+            look.IsHeld = false;
+            Hands(false);
             yield return veil.Fade(1f, FadeOut);
             hero.gameObject.SetActive(false);
             giantsLight.IsHeld = false;

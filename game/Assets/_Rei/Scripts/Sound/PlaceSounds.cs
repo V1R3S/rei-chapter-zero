@@ -16,6 +16,8 @@ namespace Rei
         const float IntoSilence = 0.4f;                            // seconds: in the bus, and when the night has won
         const float StillFor = 3.5f;                               // seconds you stand in the grass before something else moves
         const float RainTime = 1.2f, UnderRoof = 0.3f;             // seconds, and what is left of the open rain under a roof
+        const float TenseFrom = 448f, TenseAt = 478f;              // metres along the road: from its middle on the music pulls tighter, up to the last run
+        const float CalmStrings = 0.45f, TenseDrone = 0.8f, InTheBus = 0.85f; // how loud: the strings on the first half of the road, the drone at its end, the rain on the roof of the bus
         static readonly int Inside = Shader.PropertyToID("_ReiInside");
 
         class Air
@@ -110,6 +112,7 @@ namespace Rei
             near.Add("rain_roof");
             if (run.Place == 5)
             {
+                near.Add("drone");
                 foreach (string name in Ride) near.Add(name);
                 for (int i = 1; i <= RunState.AllLights; i++) near.Add("light_saved-" + i);
                 near.Add(Places[0].air); // the last picture shows the village again
@@ -144,6 +147,7 @@ namespace Rei
                 float open = isEnd ? 1f : 1f - Shader.GetGlobalFloat(Inside), roof = isEnd ? 0f : Roof.Over(hero.transform.position, out _);
                 rain.Volume = IsDry ? 0f : open * Mathf.Lerp(1f, UnderRoof, roof) * (isInCloud ? 0.5f : 1f);
                 roofRain.Volume = IsDry ? 0f : open * roof;
+                roofRain.FadeIn = RainTime;
                 if (isInCloud) cloud.Volume = 1f;
                 if (!isEnd)
                     foreach (var (name, volume) in here.music)
@@ -152,6 +156,22 @@ namespace Rei
                         if (!loop.IsPlaying) loop.Offset = clock;
                         loop.Volume = volume;
                     }
+                // The road: everything you learned, with no time left. From its middle on the strings come up and the drone of the grass comes back under them.
+                if (!isEnd && run.Place == 5)
+                {
+                    float tense = Mathf.InverseLerp(TenseFrom, TenseAt, hero.transform.position.z);
+                    loops["strings"].Volume = Mathf.Lerp(CalmStrings, 1f, tense);
+                    Loop under = loops["drone"];
+                    if (tense > 0f && !under.IsPlaying) under.Offset = clock;
+                    under.Volume = TenseDrone * tense;
+                }
+            }
+            // The moment you are inside, all of that drops away: only the rain on the roof of the bus is left, dull, and the engine.
+            else if (flow.Now == GameFlow.State.Bus && !RideSounds.InTunnel && !IsDry)
+            {
+                roofRain.Volume = InTheBus;
+                roofRain.FadeIn = IntoSilence;
+                roofRain.FadeOut = RainTime;
             }
             if (flow.Now == GameFlow.State.Playing) Alive();
             if (tidyAt < 0f || Time.time < tidyAt) return;

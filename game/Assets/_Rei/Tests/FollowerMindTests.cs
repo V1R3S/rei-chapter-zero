@@ -79,6 +79,24 @@ namespace Rei.Tests
             Assert.AreEqual(FollowerState.Hidden, mind.State, "near it you may stand as long as you like");
         }
 
+        // The door of the bus: the hero has to look forward, and it comes all the way. You hear its steps, and it catches nobody.
+        [Test]
+        public void AtTheDoorOfTheBusItComesAllTheWayAndCatchesNobody()
+        {
+            Run(3f, false, Vector3.forward * 5.4f);
+            float behind = mind.Behind;
+            Assert.Greater(behind, 5f);
+            int steps = 0;
+            for (float t = 0f; t < 1.8f; t += Frame)
+            {
+                mind.Slip(Frame, behind / 1.75f);
+                if (mind.Stepped) steps++;
+                Assert.IsFalse(mind.Caught, "from the door on nothing catches you");
+            }
+            Assert.AreEqual(0f, mind.Behind, 0.01f, "it is at the door");
+            Assert.GreaterOrEqual(steps, 4, "you hear it come");
+        }
+
         [Test]
         public void ItIsSilentAndHiddenFirst()
         {

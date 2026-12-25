@@ -397,7 +397,7 @@ public static partial class Player
     // Pictures of the drive out, one every second, and one of the result.
     static IEnumerator DriveOut(GameFlow flow)
     {
-        float began = clock, next = 0f; int n = 0; while (flow.Now == GameFlow.State.Bus && clock - began < 40f) { if (clock - began >= next) { ScreenCapture.CaptureScreenshot($"../builds/check/end-{n++:00}.png"); log.AppendLine($"  {clock - began:0.00} s: hero {Pos}, camera {Camera.main.transform.position}, looks {Camera.main.transform.eulerAngles}"); next += n < 12 ? 0.1f : 1f; } yield return null; }
+        float began = clock, next = 0f; int n = 0; while (flow.Now == GameFlow.State.Bus && clock - began < 40f) { if (clock - began >= next) { ScreenCapture.CaptureScreenshot($"../builds/check/end-{n++:00}.png"); var it = UnityEngine.Object.FindAnyObjectByType<Follower>(); log.AppendLine($"  {clock - began:0.00} s: hero {Pos}, camera {Camera.main.transform.position}, looks {Camera.main.transform.eulerAngles}, it {it.Mind.State} {it.Mind.Behind:0.0} m behind at {it.Mind.Position}"); next += n < 30 ? 0.1f : 1f; } yield return null; }
         log.AppendLine($"  the drive out took {clock - began:0.0} s, {n} pictures end-*.png, then {flow.Now}: {flow.Last.lights} lights, {Result.Clock(flow.Last.seconds)}, best {flow.LastWasBest}"); yield return Wait(1.2f); ScreenCapture.CaptureScreenshot("../builds/check/screen-end.png"); yield return null; yield return null;
     }
 

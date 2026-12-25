@@ -33,6 +33,7 @@ namespace Rei
         [SerializeField] Transform[] seats;
         [SerializeField] GameObject[] people;
         [Tooltip("The same shape that has followed you, sitting.")] [SerializeField] GameObject guest;
+        [Tooltip("The same shape, standing in the aisle: when every seat is taken, it is in the bus all the same.")] [SerializeField] GameObject guestStands;
 
         [Header("What stays behind")]
         [SerializeField] Follower follower;
@@ -79,6 +80,7 @@ namespace Rei
             Shader.SetGlobalFloat(RainFrom, NoRain);
             bool guestComes = run.Lights < RunState.AllLights;
             if (guestComes) GuestComes?.Invoke();
+            if (guestStands) guestStands.SetActive(false);
             yield return null;
             yield return veil.Fade(0f, 0.35f);
             yield return Wait(guestComes ? seatsTime + wrongTime : seatsTime, skip);
@@ -92,7 +94,19 @@ namespace Rei
                 yield return veil.Fade(0f, 0.08f);
                 yield return Wait(guestTime, skip);
             }
-            else yield return Greet(skip);
+            else
+            {
+                yield return Greet(skip);
+                // Nobody is missing, and no seat is free. It slipped in behind you all the same (Khaled, 2026-12-26): it stands in the aisle.
+                GuestComes?.Invoke();
+                yield return Wait(wrongTime, skip);
+                yield return veil.Fade(1f, 0.08f);
+                if (guestStands) guestStands.SetActive(true);
+                GuestSatDown?.Invoke();
+                yield return Wait(darkTime, skip);
+                yield return veil.Fade(0f, 0.08f);
+                yield return Wait(guestTime, skip);
+            }
             yield return veil.Fade(1f, 0.6f);
             Block(true);
             // Behind the result: the village where it began, with the lights that still burn. The giant does not sit there any more.
@@ -137,6 +151,7 @@ namespace Rei
             int dark = RunState.AllLights - run.Lights;
             for (int i = 0; i < people.Length; i++) people[i].SetActive(i >= dark);
             guest.SetActive(false);
+            if (guestStands) guestStands.SetActive(false);
             guest.transform.SetPositionAndRotation(seats[0].position, seats[0].rotation);
             driven = 0f;
             length = 0f;
@@ -161,7 +176,7 @@ namespace Rei
             seatsView.SetActive(false);
             endView.SetActive(false);
             Shader.SetGlobalFloat(RainFrom, 0f);
-            follower.StandAt(lastPlace.position, way[0].position);
+            follower.SwitchOff(); // it does not stay behind on the road any more: it slipped into the bus behind you (GameFlow.DriveOut)
             Block(false);
             drives = true;
             isInTunnel = false;

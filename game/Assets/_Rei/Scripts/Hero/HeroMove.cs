@@ -236,7 +236,7 @@ namespace Rei
         }
 
         /// <summary>The last leap, through the open door of the bus. Nobody steers it, and nothing is in its way.</summary>
-        public IEnumerator LeapTo(Vector3 place, float seconds)
+        public IEnumerator LeapTo(Vector3 place, float seconds, bool inside = true)
         {
             Vector3 from = transform.position, way = (place - from) / seconds;
             float high = Mathf.Max(from.y, place.y) + LeapOver, up = high - from.y, down = high - place.y;
@@ -244,7 +244,8 @@ namespace Rei
             body.enabled = false;
             flat = new Vector3(way.x, 0f, way.z);
             if (flat != Vector3.zero) Facing = flat.normalized;
-            IsLeaping = IsInside = IsThrown = true;
+            IsLeaping = true;
+            IsInside = IsThrown = inside; // a hop onto the step of the bus is no dive, and the camera still follows it
             IsGrounded = IsGliding = false;
             getUp = 0f;
             for (float t = 0f; t < 1f; t += Time.deltaTime / seconds)

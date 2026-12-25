@@ -724,8 +724,8 @@ MonoBehaviour:
     group: 7
     loops: 1
     inSpace: 1
-    far: 25
-    full: 0
+    far: 95
+    full: 3
     varies: 0
     waits: 0
     seconds: 12

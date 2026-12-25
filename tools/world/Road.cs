@@ -17,9 +17,15 @@ public static partial class Map
 
     static readonly Looks[] RoadLooks =
     {
-        // Found by Map.Tune("road", 400): the light looks at both sides in turn, so you can see your moment coming
-        new Looks("Upper road", -30, 20, 400, 426, 18f, (-16.1f, 453.9f, 0.9f), (0.9f, 427.8f, 0.5f), (9.7f, 435.4f, 0.5f), (-3.0f, 434.6f, 0.5f)),
-        new Looks("Petrol station", -30, 20, 426, 470, 18f, (-15.4f, 450.4f, 1.2f), (3.5f, 457.2f, 0.5f), (5.9f, 436.7f, 0.7f), (-11.3f, 467.1f, 0.3f)),
+        // Found by Map.Tune("road", 800, 1.8f, 0.45f, 3.5f, "wagons") on 2026-12-26, with the rabbit at its true 5.4 m/s: the light looks at both sides in turn, so you can see your moment coming.
+        // Measured by Map.Fair: start to 1 never caught. 1 to 2: 44 of 100 blind runs caught, at most 1.7 s of waiting for a run that gets through. 2 to the last cover: 44, at most 1.6 s. Over the wagons 26 of 100.
+        // Before that day the tool said 0, 0 and 46 with up to 2.7 s, but it still let the rabbit run 6 m/s, so those numbers were too kind.
+        new Looks("Upper road", -30, 20, 400, 426, 18f, (-18.2f, 454.0f, 0.6f), (-0.8f, 426.7f, 0.6f), (9.8f, 436.1f, 0.3f), (-2.9f, 437.0f, 0.2f)),
+        new Looks("Petrol station", -30, 20, 426, 442.4f, 18f, (-10.7f, 441.8f, 1.3f), (-0.6f, 449.3f, 0.2f), (2.3f, 436.8f, 0.2f), (-10.5f, 460.5f, 0.2f)),
+        // From about the middle of the road the light is faster and stays for a shorter time (Khaled, 2026-12-26): everything you learned, with no time left.
+        // It still searches pale green, and every stretch stays crossable with good timing (Map.Fair).
+        // The border lies at hiding place 2: the light only turns to its next round while you stand in the dark (LightPath.At).
+        new Looks("Loading house", -30, 20, 442.4f, 470, 22f, (-9.0f, 443.3f, 0.2f), (15.0f, 462.5f, 1.0f), (-2.2f, 451.1f, 0.2f), (-8.1f, 440.4f, 0.7f)),
     };
 
     static Transform Group(Transform world, string name)
@@ -201,6 +207,9 @@ public static partial class Map
         foreach (var (x, z, size, n) in new[] { (-9.4f, 477.4f, 1.7f, 61), (-8.7f, 479.6f, 0.9f, 62), (7.7f, 470.2f, 1.4f, 63), (7.3f, 491.2f, 1.9f, 64), (6.5f, 493.1f, 0.9f, 65), (-8.4f, 492.2f, 1.2f, 66) }) Boulder(x, RoadY(z) - 0.1f, z, size, n);
         // Behind the door the side of the bus is full of suitcases: nobody can get in there
         Luggage(a);
+        // The bus pulls you from the first step (Khaled, 2026-12-26): the light of its open door lies on the wet road and reaches towards you, and its headlights lie on the stones beside its nose.
+        // Warm, the softer sister of the gold: here the way ends. Nothing else on the road is warm.
+        var pull = T("Light of the bus", a); Shine(pull, new Vector3(RoadX - 0.05f, 0.9f, 500.6f), "#ffb445", 1.15f, 9.5f); Shine(pull, new Vector3(RoadX - 0.05f, 0.5f, 496.6f), "#ffb445", 0.5f, 7f); Shine(pull, new Vector3(-8.6f, 0.6f, 502.2f), "#ffc24a", 0.9f, 6f);
         // What did not fit into the bus closes both sides of it. So nobody runs past the bus into the empty valley
         Put("Luggage_Heap_a", a, new Vector3(-9.7f, 0f, 503.4f), 14f); Put("Luggage_Heap_b", a, new Vector3(5.5f, 0f, 503.3f), 190f);
         // Like the bus they throw no shadow into the light: at the end it never lets go of you, and a box of dark would lie before the door
