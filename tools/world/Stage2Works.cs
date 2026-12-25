@@ -145,7 +145,7 @@ public static partial class Map
         // ---- the last run, and the ship with the golden lantern
         // Khaled, 2026-12-25: "The ship looks very small and unrealistic." It is 1.4 times its size now (at 1.6 it hid the giant and its mast left the picture): a hull you look up at. Its side stays where it was.
         float ship = 1.4f, shipZ = 478.5f; var lanternAt = new Vector3(1.3f * ship, S2Floor(shipZ) + 7.4f * ship, shipZ - 2.4f * ship);
-        S2Put("Desert_Ship", 0f, shipZ, 0f, ship); S2Hides("Ship", 0f, shipZ + 0.5f, new Vector3(14.5f * ship, 6f * ship, 6f * ship)); Put("Desert_Ship_Lantern", art, lanternAt, 0f, ship);
+        S2Put("Desert_Ship", 0f, shipZ, 0f, ship, 1.7f);   /* Tripo's ship has a round keel: standing on the sand it hung in the air. It lies 1.7 m deep in it */ S2Hides("Ship", 0f, shipZ + 0.5f, new Vector3(14.5f * ship, 6f * ship, 6f * ship)); Put("Desert_Ship_Lantern", art, lanternAt, 0f, ship);
         { var gold = T("Light of the ship's lantern", art, lanternAt + Vector3.down * ship).gameObject.AddComponent<Glow>(); gold.color = Hex("#ffc04a") * 0.75f; gold.reach = 5.5f;   /* small: at 13 m it painted the whole blue hull green */ }
         // the hatch is the strongest invitation of the whole stage: honey light falls out of it onto the plank and the sand
         { var hatch = T("Light out of the hatch", art, new Vector3(-0.8f * ship, S2Floor(473f) + 0.5f, 473f)).gameObject.AddComponent<Glow>(); hatch.color = Hex("#ffb445") * 2.1f; hatch.reach = 5.2f;   /* at the foot of the plank: a pool on the sand, not a light on the hull */ }

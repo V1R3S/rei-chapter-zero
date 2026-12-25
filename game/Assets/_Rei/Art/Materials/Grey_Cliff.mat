@@ -47,6 +47,8 @@ Material:
     - _GlowPower: 1.25
     - _GlowTaken: 1
     - _Gone: 0
+    - _Land: 0
+    - _LandSize: 6.5
     - _Lift: 0
     - _Mat: 2
     - _Moss: 0.5
@@ -54,6 +56,7 @@ Material:
     - _PatternSize: 14
     - _PatternStrength: 0.22
     - _Rest: 0
+    - _Ripple: 0
     - _Scale: 1.6
     - _SeeThrough: 1
     - _Slabs: 0

@@ -24,6 +24,17 @@ public static partial class Map
     static void TripoPaints()
     {
         TripoMat("Phone_Box", L.Wood, "#ecd9d2", 0.1f, 0.15f, 0.1f, 0.7f, 0.1f); /* warm, only a little wet and a little lifted: with the usual wetness its red went black and shiny like lacquer */
+        // The models of 2026-12-25. Tripo painted them, so each keeps its colors: only a little duller, a little wet, and lifted a little out of the night.
+        foreach (int n in new[] { 1, 2, 3, 4, 5, 6 }) TripoMat("Scarecrow_" + n, L.Cloth, "#e2dcd6", 0.15f, 0.25f, 0f, 0.7f, 0.08f);
+        TripoMat("Lantern_Post_a", L.Wood, "#e4dcd4", 0.1f, 0.3f, 0.1f, 0.7f, 0.05f); TripoMat("Stall_d", L.Wood, "#e2d8d2", 0.1f, 0.3f, 0.05f, 0.7f, 0.06f); TripoMat("Ticket_Booth", L.Wood, "#e2dad4", 0.1f, 0.3f, 0.05f, 0.7f, 0.06f);
+        TripoMat("Clock_Tower", L.Plaster, "#dcd6d0", 0.15f, 0.4f, 0.2f, 0.8f, 0.05f); TripoMat("Petrol_Pump_a", L.PaintMetal, "#e8d8d2", 0.1f, 0.2f, 0.05f, 0.7f, 0.08f); TripoMat("Luggage_Heap_a", L.Leather, "#ded6d0", 0.15f, 0.3f, 0f, 0.7f, 0.06f);
+        TripoMat("Foreign_Well", L.Stone, "#c9d0d2", 0.25f, 0.6f, 0.35f, 0.8f, 0.02f); TripoMat("Statue", L.Stone, "#c6ccd0", 0.3f, 0.6f, 0.4f, 0.8f, 0.02f); TripoMat("Statue_Head", L.Stone, "#c6ccd0", 0.3f, 0.6f, 0.4f, 0.8f, 0.02f); TripoMat("Temple", L.Stone, "#c6ccd0", 0.3f, 0.6f, 0.4f, 0.8f, 0.02f);
+        TripoMat("Foreign_Minecart", L.Wood, "#c8ccce", 0.25f, 0.6f, 0.15f, 0.8f, 0.03f); TripoMat("Foreign_Mushroom", L.Plain, "#d6e2e4", 0.05f, 0.5f, 0f, 1f, 0.5f); /* it glows from inside, like the one it replaces: the lamp of the cave */
+        TripoMat("Swing_Tree", L.Bark, "#b8c8c2", 0.25f, 0.5f, 0.2f, 0.8f, 0.03f); TripoMat("Toy_Rabbit", L.Cloth, "#e6dcdc", 0.1f, 0.25f, 0f, 0.6f, 0.12f);
+        TripoMat("Hay_Wagon", L.Wood, "#e2d8d0", 0.1f, 0.35f, 0.05f, 0.7f, 0.05f); TripoMat("Car", L.PaintMetal, "#e4d8d2", 0.1f, 0.3f, 0.1f, 0.7f, 0.06f);
+        // stage 2 is dry: no wet, no moss
+        TripoMat("Desert_Jar_b", L.Plain, "#f0e6dc", 0.05f, 0f, 0f, 0.8f, 0.05f); TripoMat("Desert_Cactus_b", L.Cloth, "#ece4da", 0.05f, 0f, 0f, 0.8f, 0.05f); TripoMat("Desert_Palm_a", L.Cloth, "#ece4da", 0.05f, 0f, 0f, 0.8f, 0.05f);
+        TripoMat("Desert_Carousel_Horse", L.Wood, "#ece4da", 0.05f, 0f, 0f, 0.8f, 0.06f); TripoMat("Desert_Tower_Fallen", L.Stone, "#e6ded2", 0.1f, 0f, 0f, 0.8f, 0.03f); TripoMat("Desert_Ship", L.PaintMetal, "#ece4da", 0.05f, 0f, 0f, 0.8f, 0.08f);
     }
 
     // Every model of another maker gets its paint here. Atelier.Paints() calls it.

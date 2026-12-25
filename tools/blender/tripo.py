@@ -148,6 +148,8 @@ def make(name, entry):
     count = len(high.data.polygons)
     print("READ %s: %d faces, %d materials, in %.0f s" % (name, count, len(high.data.materials), time.time() - start), flush=True)
     # as big as the entry says, turned as it says, standing on the ground in its own middle
+    if entry.get("lies"):  # it lies on its back in the game: its face looks up, its head points away
+        high.data.transform(Matrix.Rotation(math.radians(-90), 4, "X"))
     high.data.transform(Matrix.Rotation(math.radians(entry.get("yaw", 0)), 4, "Z"))
     co = np.empty(len(high.data.vertices) * 3, dtype=np.float32)
     high.data.vertices.foreach_get("co", co)
@@ -224,5 +226,5 @@ listed = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(listed)
 wanted = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 for name, entry in listed.MODELS.items():
-    if not wanted or name in wanted:
+    if name in wanted or not wanted and name not in getattr(listed, "HELD", []):
         make(name, entry)

@@ -24,7 +24,7 @@ What stands under "Required" follows the rules on the itch.io page of the jam, a
 - [ ] **Game information:** title, cover image, one main track (`docs/pitch.md` says Action & Adventure), description, core gameplay, target players
   - [ ] A description of 150 characters at most is recommended. The first sentence in `submission/itch-page.md` has 152, the short description 45
 - [ ] **"Beyond Chapter Zero" trailer,** 30 to 90 seconds, with gameplay and concept footage labeled
-- [ ] **Tripo Usage Proof:** which features we used, what we made, "screenshots or other evidence", and the links of the models in Tripo Studio. One model is in the game since 2026-12-25, the telephone box. The page to show is `tripo/README.md`: pictures, link and numbers of every model. The table with all links is in `submission/declaration.md`. The list, the prompts and every place to write a new model into: `docs/tripo-list.md`
+- [ ] **Tripo Usage Proof:** which features we used, what we made, "screenshots or other evidence", and the links of the models in Tripo Studio. On 2026-12-25 there are 39 models: 23 in the game, 6 only in the desert scene for the trailer, 10 not fitted yet. The page to show is `tripo/README.md`: pictures, link and numbers of every model. 10 of them still say "picture follows". The table with all links is in `submission/declaration.md`. The list, the prompts and every place to write a new model into: `docs/tripo-list.md`
 
 ## Optional
 
@@ -40,10 +40,10 @@ What stands under "Required" follows the rules on the itch.io page of the jam, a
 - [ ] Played on an ordinary laptop
 - [ ] Someone who has never seen it finished it without help
 - [ ] No console errors
-- [ ] What was made before the event (nothing) and every AI tool is declared, in the form and on the store page: paste `submission/declaration.md`, its last part says what goes where. Read it again on that day, and take out every line of the Tripo table that was not made
+- [ ] What was made before the event (nothing) and every AI tool is declared, in the form and on the store page: paste `submission/declaration.md`, its last part says what goes where. Read it again on that day, and fill what the Tripo table still leaves open
 - [ ] Shadows of the giant's light are visible in the uploaded build
 - [ ] Played once with a real mouse, in the download and in the browser: the game must not pause by itself when the rabbit first sees what follows it. Hold the right mouse button in the browser too: no browser menu may open
-- [ ] English, Simplified Chinese and Arabic read by a native reader (new since 2026-12-25: the card for looking behind you, the card for the glide with its line "New: your ears can carry you", the line about Borrowed Shade, the line about Tripo, and in it the name of the telephone box: كشك الهاتف, 电话亭)
+- [ ] English, Simplified Chinese and Arabic read by a native reader (new since 2026-12-25: the card for looking behind you, the card for the glide with its line "New: your ears can carry you", the line about Borrowed Shade, the line about Tripo, and in it the names of the models)
 - [ ] Asked on Discord if the team name may appear inside the game, because the first round is blind. Since 2026-12-25 it stands only in the credits, not on the title: ask if the credits are fine too
 - [ ] Store page follows `submission/itch-page.md` and the steps in `submission/itch-steps.md`, trailer follows `media/trailer/plan.md`
 - [ ] Every model of another maker is credited on the store page, in the jam form and under the video: the texts are in `submission/credits-to-paste.md`, the truth is `LICENSE-ASSETS.md`

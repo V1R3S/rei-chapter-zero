@@ -44,11 +44,14 @@ Material:
     - _GlowPower: 1.25
     - _GlowTaken: 1
     - _Gone: 0
+    - _Land: 0
+    - _LandSize: 6.5
     - _Lift: 0.09
     - _Mat: 6
     - _Moss: 0
     - _Painted: 1
     - _Rest: 1
+    - _Ripple: 0
     - _Scale: 0.8
     - _SeeThrough: 0
     - _Slabs: 0

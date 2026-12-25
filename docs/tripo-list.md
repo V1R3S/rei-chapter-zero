@@ -1,75 +1,83 @@
 # Models for Tripo
 
-What Khaled makes with Tripo 3D, in the order to make it. **One model is in the game: the telephone box (number 5, since 2026-12-25).** The proof, with pictures and link: [tripo/README.md](../tripo/README.md). Most other things on this list are still stand-ins that a Blender script built, and three are models of other makers. The jam wants proof that Tripo was used, so one finished model counts more than ten good plans.
+What Khaled makes with Tripo 3D. The proof, with pictures and links: [tripo/README.md](../tripo/README.md).
 
-- **31 numbers: 23 for the game we hand in (stage 1), 8 for stage 2.** Stage 2 is a test scene that is in no build.
-- **More models are welcome, but each one must earn its place.** After each wave we look at the game. We stop when the pictures stop getting better.
+**Where it stands on 2026-12-25: all 31 numbers are made.** They are 39 models, because some numbers are more than one.
+
+| Status | Numbers | Models |
+|---|---|---|
+| **In the game** | 5, 6, 7 (six), 16, 17, 18, 20, 21 (two), 22, 23, 24, 25, 26, 27, 28, 30, 31 | 23 |
+| **In the trailer scene** (stage 2) | 9, 10, 11, 13, 14, 15 | 6 |
+| **Made, held**: ready in Tripo, not fitted yet | 1, 2, 3, 4, 8, 12, 19, 29 (three) | 10 |
+
+- **31 numbers: 23 for the game we hand in (stage 1), 8 for stage 2.** Stage 2 is a scene for the trailer that is in no build.
+- **Each model must earn its place.** A model that looks worse than ours does not go in.
 - **What looks like cover really is cover.** A model is only the look. Under it lies an invisible block that hides you and carries you, and the block does not change. So a model you can hide behind keeps the exact size of its block.
-- **The numbers are names, not an order.** Other documents use them, so they stay. The order is the waves.
+- **The numbers are names, not an order.** Other documents use them, so they stay. The waves were the order to make them.
 - **Everything about a model lies in one folder:** `tripo/<Name>/`, for example `tripo/Phone_Box/`.
 
 ## Wave A: easy, and it proves the whole way
 
-Nothing on these has bones. Number 5 is done. Khaled's pictures for 6 and 7 are painted already, so these two can go to Tripo next. After them number 16.
+Nothing on these has bones. All of them are in the game, except number 19, which is held.
 
 | # | What | Stage | Where it stands | Why Tripo helps | File it replaces | Size | Triangles at most |
 |---|---|---|---|---|---|---|---|
 | 5 | The telephone box. **In the game since 2026-12-25** | 1 | The road, right beside the way, before the petrol station | You run past it very close, and one of the planned voices comes out of it | `Phone_Box.fbx`. The receiver stays ours, it swings | 1.05 m wide, 2.5 m tall | 4 000 (it has 3 999) |
-| 16 | The lantern post | 1 | Beside the way: 4 in the village, 3 in the high grass, 2 in the gorge | One model that you see again and again. It leads you on, so it should look made by hand | `Lantern_Post_a.fbx`. Its sisters `_b` and `_c` stay ours, so no two neighbours are the same | 3.3 m tall, 1.2 m wide. The lantern hangs 0.6 m to the right of the pole | 2 500 |
-| 6 | The clock tower with the moon face | 1 | The last square of the village, and the skyline of the first street | The highest thing in the village, and people remember a face | `Clock_Tower.fbx` | 16 m tall, 5 m wide | 9 000 |
-| 7 | The scarecrows | 1 | On the second and third step of the high grass, at the height of your eyes | Rough cloth, straw and sewn faces. Two different ones are enough to begin | `Scarecrow_1.fbx` to `Scarecrow_6.fbx` | 1.9 to 2.3 m tall | 2 500 each |
-| 17 | A market stall: the moon stall | 1 | The market, on the right, close to the well. It is the stall you run towards | Cloth that hangs, worn boards and old tin: a script makes all three too flat | `Stall_d.fbx`. The goods on its counter stay, they are from the market pack of vmatthew. The other two stalls stay ours | 4.1 m wide, 3 m deep, 3 m tall. A hiding place | 5 000 |
-| 19 | The stone hand | 1 | The fourth island of the gorge. You land on its palm and hide behind its fingers | The picture of the gorge that people remember, and the gorge is the biggest open point of Khaled's list | `Stone_Hand.fbx`. The long arm below it, down into the mist, stays ours | 13.7 m from the thumb to the little finger, 10 m deep, fingertips 7.6 m above the palm. A hiding place | 12 000 |
-| 25 | The petrol pump | 1 | The dead petrol station on the road | Flaking enamel, a dial like a face, a hose: a small thing with character | `Petrol_Pump_a.fbx`. The broken one beside it, `Petrol_Pump_b`, stays ours | 1.1 m wide, 0.8 m deep, 2.3 m tall with its glass ball. A hiding place | 3 000 |
-| 22 | The lost toy rabbit | 1 | On its back, on the stairs down to the tower square | Small, but it is another toy like you. Real worn cloth makes it sad instead of simple | `Toy_Rabbit.fbx` | 0.66 m tall when it stands. Claude lays it down | 2 000 |
+| 16 | The lantern post. **In the game since 2026-12-25** | 1 | Beside the way, seven times: 3 in the village, 3 in the high grass, 1 in the gorge | One model that you see again and again. It leads you on, so it should look made by hand | `Lantern_Post_a.fbx`. Its sisters `_b` and `_c` stay ours, so no two neighbours are the same | 3.3 m tall, 1.2 m wide. The lantern hangs 0.6 m to the right of the pole | 2 500 (it has 2 498) |
+| 6 | The clock tower with the moon face. **In the game since 2026-12-25** | 1 | The last square of the village, and the skyline of the first street | The highest thing in the village, and people remember a face | `Clock_Tower.fbx` | 22 m tall, 10.6 m wide. Ours was 28.9 m and thin | 9 000 |
+| 7 | The scarecrows. **In the game since 2026-12-25**, all six | 1 | On the second and third step of the high grass, at the height of your eyes | Rough cloth, straw and sewn faces | `Scarecrow_1.fbx` to `Scarecrow_6.fbx` | 2.3 to 2.7 m tall | 2 500 each |
+| 17 | A market stall: the moon stall. **In the game since 2026-12-25** | 1 | The market, on the right, close to the well. It is the stall you run towards | Cloth that hangs, worn boards and old tin: a script makes all three too flat | `Stall_d.fbx`. The goods on its counter stay, they are from the market pack of vmatthew. The other two stalls stay ours | 4.1 m wide, 3 m deep, 3 m tall. A hiding place | 5 000 |
+| 19 | The stone hand. **Made, held**: ours is one piece with the arm below it, and the palm of Tripo's hand is tilted, but you land on it | 1 | The fourth island of the gorge. You land on its palm and hide behind its fingers | The picture of the gorge that people remember, and the gorge is the biggest open point of Khaled's list | `Stone_Hand.fbx`. The long arm below it, down into the mist, stays ours | 13.7 m from the thumb to the little finger, 10 m deep, fingertips 7.6 m above the palm. A hiding place | 12 000 |
+| 25 | The petrol pump. **In the game since 2026-12-25** | 1 | The dead petrol station on the road | Flaking enamel, a dial like a face, a hose: a small thing with character | `Petrol_Pump_a.fbx`. The broken one beside it, `Petrol_Pump_b`, stays ours | 1.1 m wide, 0.8 m deep, 2.3 m tall with its glass ball. A hiding place | 3 000 |
+| 22 | The lost toy rabbit. **In the game since 2026-12-25** | 1 | On its back, on the stairs down to the tower square | Small, but it is another toy like you. Real worn cloth makes it sad instead of simple | `Toy_Rabbit.fbx` | 0.66 m tall when it stands. It lies on its back | 2 000 |
 
 ## Wave B: the charm
 
-Things with a story. Make them when wave A stands in the game and looks better than before.
+Things with a story. All of them are in the game, except 29, which is held.
 
 | # | What | Stage | Where it stands | Why Tripo helps | File it replaces | Size | Triangles at most |
 |---|---|---|---|---|---|---|---|
-| 29 | The guests of the bus: first the grandmother sheep, then the owl, the mole last | 1 | On their seats, in the film at the end | Dressed animals of cloth, near the camera, in the last pictures people take home | `Guest_8.fbx`, then `Guest_3.fbx`, then `Guest_1.fbx`: **one picture and one model for each**. The lantern in their lap stays ours | Sheep 1.05 m, owl 1.1 m, mole 1.2 m from the feet to the top, 0.7 m wide | 4 000 each |
-| 23 | The tree with the swing | 1 | The only tree in the middle of the high grass | Bark, bandages and the marks of a growing child on one old trunk | `Swing_Tree.fbx`. The part `Swing` stays ours, it moves by itself | 9.5 m wide, 8.1 m tall. The trunk is a hiding place | 8 000 |
-| 20 | The small temple | 1 | On the third tower of the gorge | A ruin lives from its breaks: broken columns, cracks and a carved hand | `Temple.fbx`. The part `Bell` stays ours, it swings | 9.2 m wide, 6.8 m tall, 6.9 m deep. A hiding place | 9 000 |
-| 21 | The statue that waves goodbye with a suitcase | 1 | The square before the clock tower. Its head lies beside it and looks up at the clock | The folds of a coat, and a face. It tells the story of the village in one look | `Statue.fbx` and `Statue_Head.fbx`: **two pictures, two models** | Statue 4.9 m tall with its base, 2.2 m wide. The base is a hiding place. Head 1.1 m | 5 000 and 1 500 |
-| 18 | The well of the market | 1 | The middle of the market, close to your way | The heart of the first big place | `Foreign_Well.fbx`: the model of misiek13, who then leaves the credits | 3.5 m wide, 4 m tall, 2.4 m deep. A hiding place | 6 000 |
-| 24 | The hay wagon | 1 | The market, on the way to the ravine | Hay is hard to build from smooth shapes | `Hay_Wagon.fbx` | 5.4 m long with its drawbar, 3 m tall with the fork. A hiding place: **the hay is exactly 3 x 1.8 x 1.6 m, from 0.5 to 2.3 m above the ground** | 5 000 |
-| 26 | The old car | 1 | In the middle of the road. You come from behind and look into its open back | Round metal with dents and rust. Somebody slept in it, and you should see that at once | `Car.fbx` | 2.2 m wide, 4.8 m long, 2.6 m tall. A hiding place | 9 000 |
-| 27 | The mine cart with crystals | 1 | The last hall of the cave, where the rails once ended | Wood, iron and crystal in one thing | `Foreign_Minecart.fbx`: the model of Skylar Muffin, who then leaves the credits | In the game 1 m wide, 1.2 m tall, 1.9 m long | 4 000 |
-| 28 | The umbrella mushroom | 1 | All over the cave, about twenty times in different sizes. The mushrooms are its lamps | One model changes the whole place | `Foreign_Mushroom.fbx`: the model of a_wilczek, who then leaves the credits | In the game from about 1 to 4 m tall, nearly as wide as tall | 3 000 |
-| 30 | The ticket booth | 1 | At the old cable car, on the right edge of the village | Crooked boards and a shutter that got stuck: a joke that needs small detail | `Ticket_Booth.fbx` | 2.3 m wide with its roof, 2.6 m tall, 2 m deep. A hiding place | 4 000 |
-| 31 | The heap of luggage | 1 | Left of the bus. It closes the way past it | The last thing before the door: everybody wanted to come along | `Luggage_Heap_a.fbx` | 3.9 m wide, 1.9 m tall, 1.8 m deep | 7 000 |
+| 29 | The guests of the bus: the grandmother sheep, the owl and the mole. **Made, held**: the lantern in their lap is still one piece with our bodies | 1 | On their seats, in the film at the end | Dressed animals of cloth, near the camera, in the last pictures people take home | `Guest_8.fbx`, then `Guest_3.fbx`, then `Guest_1.fbx`: **one picture and one model for each**. The lantern in their lap stays ours | Sheep 1.05 m, owl 1.1 m, mole 1.2 m from the feet to the top, 0.7 m wide | 4 000 each |
+| 23 | The tree with the swing. **In the game since 2026-12-25** | 1 | The only tree in the middle of the high grass | Bark, bandages and the marks of a growing child on one old trunk | `Swing_Tree.fbx`. The part `Swing` stays ours, it moves by itself | 9.5 m wide, 8.1 m tall. The trunk is a hiding place | 8 000 |
+| 20 | The small temple. **In the game since 2026-12-25** | 1 | On the third tower of the gorge | A ruin lives from its breaks: broken columns, cracks and a carved hand | `Temple.fbx`. The part `Bell` stays ours, it swings | 9.2 m wide, 6.8 m tall, 6.9 m deep. A hiding place | 9 000 |
+| 21 | The statue that waves goodbye with a suitcase, and its head. **In the game since 2026-12-25** | 1 | The square before the clock tower. Its head lies beside it and looks up at the clock | The folds of a coat, and a face. It tells the story of the village in one look | `Statue.fbx` and `Statue_Head.fbx`: **two pictures, two models** | Statue 4.9 m tall with its base, 2.2 m wide. The base is a hiding place. Head 1.1 m | 5 000 and 1 500 |
+| 18 | The well of the market. **In the game since 2026-12-25** | 1 | The middle of the market, close to your way | The heart of the first big place | `Foreign_Well.fbx`: the model of misiek13 | 3.5 m wide, 4 m tall, 2.4 m deep. A hiding place | 6 000 |
+| 24 | The hay wagon. **In the game since 2026-12-25** | 1 | The market, on the way to the ravine | Hay is hard to build from smooth shapes | `Hay_Wagon.fbx` | 5.4 m long with its drawbar, 3 m tall with the fork. A hiding place: **the hay is exactly 3 x 1.8 x 1.6 m, from 0.5 to 2.3 m above the ground** | 5 000 |
+| 26 | The old car. **In the game since 2026-12-25** | 1 | In the middle of the road. You come from behind and look into its open back | Round metal with dents and rust. Somebody slept in it, and you should see that at once | `Car.fbx` | 2.2 m wide, 4.8 m long. Planned 2.6 m tall, it is 3.0 m, so that it covers the hiding place | 9 000 |
+| 27 | The mine cart with crystals. **In the game since 2026-12-25** | 1 | The last hall of the cave, where the rails once ended | Wood, iron and crystal in one thing | `Foreign_Minecart.fbx`: the model of Skylar Muffin | In the game 1 m wide, 1.2 m tall, 1.9 m long | 4 000 (it has 3 999) |
+| 28 | The umbrella mushroom. **In the game since 2026-12-25** | 1 | All over the cave, 29 times in different sizes. The mushrooms are its lamps | One model changes the whole place | `Foreign_Mushroom.fbx`: the model of a_wilczek | In the game from about 1 to 4 m tall, nearly as wide as tall | 3 000 |
+| 30 | The ticket booth. **In the game since 2026-12-25** | 1 | At the old cable car, on the right edge of the village | Crooked boards and a shutter that got stuck: a joke that needs small detail | `Ticket_Booth.fbx` | 2.3 m wide with its roof, 2.6 m tall, 2 m deep. A hiding place | 4 000 |
+| 31 | The heap of luggage. **In the game since 2026-12-25** | 1 | Left of the bus. It closes the way past it. It also stands at the bus of stage 2 | The last thing before the door: everybody wanted to come along | `Luggage_Heap_a.fbx` | 3.9 m wide, 1.9 m tall, 1.8 m deep | 7 000 |
 
-**Numbers 18, 27 and 28 replace a model of another maker,** not a stand-in of ours: our own `Well`, `Mine_Cart` and `Mushroom_a` stand nowhere. The name of the folder and of the entry is the name of that model, for example `tripo/Foreign_Well/`, and the swap works for it too. It goes in only if it looks better than what is there. Then its maker leaves the credits in every place (step 6).
+**Numbers 18, 27 and 28 replaced a model of another maker,** not a stand-in of ours: our own `Well`, `Mine_Cart` and `Mushroom_a` stand nowhere. The name of the folder and of the entry is the name of that model, for example `tripo/Foreign_Well/`, and the swap works for it too. The old models are no longer shown in the game, but their files are still in the repository as stand-ins, so misiek13, Skylar Muffin and a_wilczek keep their credits and licenses.
 
-**The bus has eight guests,** one for each house and each life: 1 the mole, 2 the mouse, 3 the owl, 4 the hedgehog, 5 the badger, 6 the fox, 7 the frog, 8 the grandmother sheep. Every life you lose empties one seat, and it begins with number 1. So the sheep is always in the bus, you see the owl only with at least six lives, and the mole only with all eight. That is why the sheep comes first. If these three work, the others can follow: the frog, the fox, the badger, the hedgehog, the mouse.
+**The bus has eight guests,** one for each house and each life: 1 the mole, 2 the mouse, 3 the owl, 4 the hedgehog, 5 the badger, 6 the fox, 7 the frog, 8 the grandmother sheep. Every life you lose empties one seat, and it begins with number 1. So the sheep is always in the bus, you see the owl only with at least six lives, and the mole only with all eight. That is why the sheep goes in first. If these three work, the others can follow: the frog, the fox, the badger, the hedgehog, the mouse.
 
 ## Wave C: hard, and with the biggest effect
 
-They have bones or parts that move, so Claude has more work with each of them. Make them when the way is known.
+They have bones or parts that move, so Claude has more work with each of them. None of them is in the game yet.
 
 | # | What | Stage | Where it stands | Why Tripo helps | File it replaces | Size | Triangles at most |
 |---|---|---|---|---|---|---|---|
-| 1 | The rabbit | 1 | In the middle of every picture | You look at its back for the whole game. Real folds, worn linen and a soft shape are what a script does worst | `Rabbit.fbx` | 1.0 m tall with hanging ears, 0.7 m wide | 12 000 |
-| 4 | What follows you | 1 | Behind you, as near as 2.6 m to the lens | Khaled says it looks like loose parts. One body of sewn cloth cures that | `Twin.fbx` | 2.1 m tall with ears | 12 000 |
-| 2 | The bus | 1 | The end of the road. You see its windows from the first second, and you jump into it | It is the goal. Dents, flaking paint and tied suitcases make it an old bus and not a box | `Bus.fbx` | 11.7 m long, 3.7 m wide, 4.8 m tall with luggage | 12 000 |
-| 3 | The giant | 1 | Above every place except the cave | The biggest shape in the game. Ours is stacked blocks | `Giant.fbx` | 44 m tall sitting | 20 000 |
+| 1 | The rabbit. **Made, held**: in the game its ears, arms, legs and scarf move, so this one body has to be cut first | 1 | In the middle of every picture | You look at its back for the whole game. Real folds, worn linen and a soft shape are what a script does worst | `Rabbit.fbx` | 1.0 m tall with hanging ears, 0.7 m wide | 12 000 |
+| 4 | What follows you. **Made, held**: it moves in parts too | 1 | Behind you, as near as 2.6 m to the lens | Khaled says it looks like loose parts. One body of sewn cloth cures that | `Twin.fbx` | 2.1 m tall with ears | 12 000 |
+| 2 | The bus. **Made, held**: its door, its windows and the riders inside are parts of ours | 1 | The end of the road. You see its windows from the first second, and you jump into it | It is the goal. Dents, flaking paint and tied suitcases make it an old bus and not a box | `Bus.fbx` | 11.7 m long, 3.7 m wide, 4.8 m tall with luggage | 12 000 |
+| 3 | The giant. **Made, held**: its head, arms and eyelids move as parts of their own | 1 | Above every place except the cave | The biggest shape in the game. Ours is stacked blocks | `Giant.fbx` | 44 m tall sitting | 20 000 |
 
-## Later: stage 2, the jam build does not need them
+## Stage 2: for the trailer, the jam build does not need them
 
 | # | What | Stage | Where it stands | Why Tripo helps | File it replaces | Size | Triangles at most |
 |---|---|---|---|---|---|---|---|
-| 8 | The wind-up camel | 2 | Fifteen of them, in four rows, right at the start | You walk right behind them, in their shade. It is the face of stage 2 | `Desert_Camel.fbx`. Key and wheels must stay parts of their own | 2.8 m tall, 4.2 m long | 6 000 |
-| 9 | The tin ship | 2 | The goal at the end | Riveted patches and dents, seen from far away and from the hatch | `Desert_Ship.fbx` | 13 m long, 10 m to the top of the mast | 12 000 |
-| 10 | The fallen clock tower | 2 | Left of the sundial | The biggest thing in that place, with gears inside | `Desert_Tower_Fallen.fbx` | 20 m long, 6 m thick | 9 000 |
-| 11 | The carousel horse | 2 | Right of the way, where the market ends | Carved wood with cracked paint, the saddest thing in the desert | `Desert_Carousel_Horse.fbx` | 3 m long, 3.5 m tall with its pole | 6 000 |
-| 12 | The gate of the sundial | 2 | Behind the clock, you run through it | It is seen from far away as the way out | `Desert_Sundial_Gate.fbx`. The door must stay a part of its own | 8 m wide, 7.5 m tall | 9 000 |
-| 13 | The spool palm | 2 | Three times beside the way, against the sky | The tower of thread spools tells at once what this world is made of | `Desert_Palm_a.fbx` | 5.7 m tall | 5 000 |
-| 14 | The pincushion cactus | 2 | Twice beside the way, at the height of the camera | Stitches and pins need fine detail | `Desert_Cactus_b.fbx` | 1.4 m tall, 2.6 m wide | 4 000 |
-| 15 | The fat jar | 2 | Beside the stalls of the market | A simple shape that lives from its surface | `Desert_Jar_b.fbx` | 1.5 m tall, 1.4 m wide | 3 000 |
+| 8 | The wind-up camel. **Made, held**: its key and wheels turn | 2 | Fifteen of them, in four rows, right at the start | You walk right behind them, in their shade. It is the face of stage 2 | `Desert_Camel.fbx`. Key and wheels must stay parts of their own | 2.8 m tall, 4.2 m long | 6 000 |
+| 9 | The tin ship. **In the trailer scene since 2026-12-25** | 2 | The goal at the end | Riveted patches and dents, seen from far away and from the hatch | `Desert_Ship.fbx` | 13 m long, 10 m to the top of the mast. It lies 1.7 m deep in the sand | 12 000 |
+| 10 | The fallen clock tower. **In the trailer scene since 2026-12-25** | 2 | Left of the sundial | The biggest thing in that place, with gears inside | `Desert_Tower_Fallen.fbx` | 18.7 m long, 6 m thick | 9 000 (it has 8 999) |
+| 11 | The carousel horse. **In the trailer scene since 2026-12-25** | 2 | Beside the way, two times | Carved wood with cracked paint, the saddest thing in the desert | `Desert_Carousel_Horse.fbx` | 3 m long, 3.5 m tall with its pole | 6 000 |
+| 12 | The gate of the sundial. **Made, held**: its door must sink into the ground | 2 | Behind the clock, you run through it | It is seen from far away as the way out | `Desert_Sundial_Gate.fbx`. The door must stay a part of its own | 8 m wide, 7.5 m tall | 9 000 |
+| 13 | The spool palm. **In the trailer scene since 2026-12-25** | 2 | Four times beside the way, against the sky | The tower of thread spools tells at once what this world is made of | `Desert_Palm_a.fbx` | 5.4 m tall | 5 000 (it has 4 999) |
+| 14 | The pincushion cactus. **In the trailer scene since 2026-12-25**. Khaled made it twice, the first one is used | 2 | Beside the caravan road, at the height of the camera | Stitches and pins need fine detail | `Desert_Cactus_b.fbx` | 1.4 m tall, 2.6 m wide | 4 000 |
+| 15 | The fat jar. **In the trailer scene since 2026-12-25** | 2 | Beside the stalls of the market | A simple shape that lives from its surface | `Desert_Jar_b.fbx` | 1.5 m tall, 1.4 m wide | 3 000 |
 
-The numbers of triangles for 5, for 8 to 15 and for 16 to 31 are proposals by Claude. The sizes of 16 to 31 are measured from the files that stand there today.
+The numbers of triangles for 5, for 8 to 15 and for 16 to 31 are proposals by Claude. The sizes of 16 to 31 are measured from the models that stood there before. The height that each Tripo model really has is in `tools/blender/tripo_list.py` (`tall`).
 
 ## What stays ours, and what must fit
 
@@ -115,7 +123,7 @@ Khaled's way: **prompt, ChatGPT, Tripo, change it if needed, put it into the gam
 5. **Put it into the game, and change what is needed.**
    - Name the files `1-picture.png`, `2-tripo-studio.webp` (or `.png`) and `original.glb`.
    - Write the entry with its link into `tools/blender/tripo_list.py`, then run `blender -b --factory-startup --disable-autoexec -P tools/blender/tripo.py -- <Name>`. It makes a small model and bakes the painted color and the bumps of the big one onto it, so the detail stays: `game/Assets/_Rei/Art/Models/Tripo_<Name>.fbx`, and `Tripo_<Name>_Color.png` and `Tripo_<Name>_Normal.png` in `game/Assets/_Rei/Art/Tripo/`.
-   - Change what is needed: size (`tall`), which way it looks (`yaw`), its zero point, the parts that stay ours (table above). Numbers 1 to 4 need their bones or moving parts too.
+   - Change what is needed: size (`tall`), which way it looks (`yaw`), its zero point, the parts that stay ours (table above). Numbers 1 to 4 need their bones or moving parts too. A model that is made but not fitted yet stands in `HELD` in the same file: it is only made when it is named, so it cannot get into the world half finished.
    - Give it a line in `TripoPaints` (`tools/world/Foreign.cs`): how wet, how dull and how mossy it is in our rain.
    - Build the place again: `tools/world/all.sh` for stage 1, `tools/world/run.sh 'Map.Stage2()' 300` for stage 2. `Tripo_<Name>.fbx` then stands in place of the old body by itself (`tools/world/Art.cs`). `Map.Tripo()` says which Tripo models the open scene really shows.
    - Look at it through the player's camera, before and after. Not better? Then it does not go in.
@@ -128,18 +136,25 @@ Khaled's way: **prompt, ChatGPT, Tripo, change it if needed, put it into the gam
    - `site/index.html`: the marked place
    - `submission/credits-to-paste.md`, `submission/itch-page.md` and `media/itch/credits.html`. Khaled then changes the credits on itch.io himself (`submission/itch-steps.md`)
    - the devlog: a line in the entry of that day, with the picture
-   - only for 18, 27 and 28: the old maker leaves `LICENSE-ASSETS.md`, `Texts.Others` and the places above
+   - a maker whose model was replaced (18, 27 and 28) stays in `LICENSE-ASSETS.md`, `Texts.Others` and the places above as long as the old file is in the repository
 
-**After each wave:** play the game, compare the pictures, and measure the web build again (`node tools/check.mjs web`, `node tools/browser-check.mjs`). On 2026-12-25, before the first Tripo model, it had 71.9 MB, and 63 pictures per second with the processor four times slower. Our limits are 95 MB and 60 pictures. Every Tripo model brings two pictures of its own, so there is not room for everything.
+**After each wave:** play the game, compare the pictures, and measure the web build again (`node tools/check.mjs web`, `node tools/browser-check.mjs`). On 2026-12-25, before the first Tripo model, it had 71.9 MB, and 63 pictures per second with the processor four times slower. Our limits are 95 MB and 60 pictures. Every Tripo model brings two pictures of its own, and nobody has measured it yet with 23 of them in the game.
 
 **What was missing in the short way and is new here:** a yes or no before it costs credits, the test with the black shape, the link and the screenshot as proof, building the place again, the look through the player's camera, the picture from the game, the rows in the asset log, and measuring after each wave.
 
-**The way has been walked once now (2026-12-25), with the telephone box.** 4,994,002 faces became 3,999 triangles, with Tripo's painted color and its dents baked onto them. What we learned:
+**The way has been walked 29 times now (2026-12-25).** About 5 million faces each became between 1,500 and 12,000 triangles, with Tripo's painted color and its dents baked onto them. What we learned:
 
 - **Tripo's file has the same point several times,** once for each seam of its picture. The points must be joined before triangles can be taken away. Without that, 5 million went down to only 470,000. `tripo.py` does it now.
-- **The model stood back to front.** Its open side has to look at the player who comes: `yaw=180` in its entry. Check this for every model.
+- **The telephone box stood back to front.** Its open side has to look at the player who comes: `yaw=180` in its entry. Check this for every model.
 - **Our rain makes red paint black.** With the usual wetness the box shone like lacquer, so it is only a little wet and a little brighter (`TripoPaints`).
-- **Not measured yet:** the web build with a Tripo model in it.
+- **Tripo does not keep our proportions.** Its clock tower is stout: as tall as ours it would be 14 m wide. So it is 22 m tall and 10.6 m wide.
+- **What looks like cover must cover.** The van is 3.0 m tall instead of 2.6 m, because at the planned size it did not cover the hiding place behind it.
+- **A round keel does not stand on sand.** The ship hung in the air, so it lies 1.7 m deep now.
+- **Things that fade need a paint of their own.** The tree and five of the scarecrows first came out pure white. The paint that lets them fade has a version for Tripo's pictures now (`tools/world/Meadow.cs`).
+- **How it was checked:** the models of stage 1 were looked at in the game: the village and the meadow before and after, the temple, the cave and the head of the statue with a free camera, the road while it played. The desert was looked at in nine frames.
+- **Not checked in a picture:** the lying toy rabbit, scarecrows 1 to 5 up close, and in the desert the palms, the cactus, the carousel horses and the fallen tower up close. In the picture of the hay wagon the menu of the title covers most of it.
+- **Two or three pictures instead of one:** the rabbit and what follows you were made with "Multi-view" from three pictures, the stone hand and the van from two. The file `1-picture.png` in the folders of the rabbit and of what follows you is an older picture that Tripo never got: the three with the long names were used.
+- **Not measured yet:** the web build with Tripo models in it.
 
 ## What Tripo's terms say
 

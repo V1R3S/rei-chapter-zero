@@ -153,7 +153,15 @@ public static partial class Map
     // The hero shines through its edge, so it needs no hole in front of the hero.
     static void NoHoles(Transform wall) { foreach (var r in wall.GetComponentsInChildren<MeshRenderer>()) r.sharedMaterial = Mat("Paint_Solid"); }
 
-    static Transform Whole(Transform tree) { Loose(tree).gameObject.AddComponent<WholeFade>(); foreach (var r in tree.GetComponentsInChildren<MeshRenderer>()) r.sharedMaterial = Mat("Paint_Whole"); return tree; }
+    static Transform Whole(Transform tree) { Loose(tree).gameObject.AddComponent<WholeFade>(); foreach (var r in tree.GetComponentsInChildren<MeshRenderer>()) r.sharedMaterial = WholeOf(r.sharedMaterial); return tree; }
+    // The paint of a thing that fades as a whole. A model from Tripo keeps its own picture: with our paint for painted models it was a white shape that glowed.
+    static Material WholeOf(Material now)
+    {
+        if (!now || !now.name.StartsWith("Tripo_")) return Mat("Paint_Whole");
+        string path = Root + "Art/Materials/" + now.name + "_Whole.mat"; AssetDatabase.DeleteAsset(path); var whole = Load<Material>("Art/Materials/Paint_Whole.mat"); var copy = new Material(now) { name = now.name + "_Whole" };
+        foreach (string number in new[] { "_SeeThrough", "_SrcBlend", "_DstBlend", "_ZWrite" }) if (whole.HasProperty(number) && copy.HasProperty(number)) copy.SetFloat(number, whole.GetFloat(number));
+        copy.renderQueue = whole.renderQueue; AssetDatabase.CreateAsset(copy, path); return copy;
+    }
 
     // One tree in the middle, and a swing that moves although nobody sits on it
     static void SwingTree()

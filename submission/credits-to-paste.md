@@ -1,6 +1,6 @@
 # Credits to paste
 
-Khaled pastes these himself. Each block is for one place that Claude cannot reach. They name every model of another maker that is in the game today (2026-12-24). When a model is added or removed, this file changes with it: the source of truth is `LICENSE-ASSETS.md`. What was made before the event and what each AI tool did is told in full in `submission/declaration.md`. Every new Tripo model gets its name into all three blocks below.
+Khaled pastes these himself. Each block is for one place that Claude cannot reach. They name every model of another maker whose file is in the repository today (2026-12-25). The well, the mushroom and the mine cart are no longer shown in the game, Tripo models stand in their place. Their files are still there as stand-ins, so their makers stay. When a model is added or removed, this file changes with it: the source of truth is `LICENSE-ASSETS.md`. What was made before the event and what each AI tool did is told in full in `submission/declaration.md`. Every new Tripo model gets its name into all three blocks below.
 
 ## itch.io page: at the end of the description, under a heading "Credits"
 
@@ -15,7 +15,7 @@ Khaled pastes these himself. Each block is for one place that Claude cannot reac
 "Medieval Market Asset Pack" by vmatthew, https://sketchfab.com/3d-models/medieval-market-asset-pack-006ffc4ac5f34a1782f567b07e6605f2, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 "Stylized Medieval House | FREE" by Sem, https://sketchfab.com/3d-models/stylized-medieval-house-free-92cedcbac4f84083b04e10a6df6ef0f3, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 
-3D model made with Tripo 3D (Tripo Studio, image to 3D, changed by Team Rei): the telephone box. Pictures and link: https://github.com/V1R3S/rei-chapter-zero/blob/main/tripo/README.md
+3D models made with Tripo 3D (Tripo Studio, image to 3D, changed by Team Rei): the telephone box, the clock tower, six scarecrows, the lantern post, the moon stall, the well, the statue and its head, the lost toy rabbit, the tree with the swing, the small temple, the petrol pump, the mine cart, the mushroom, the ticket booth, the hay wagon, the old van and the heap of luggage. Pictures and links: https://github.com/V1R3S/rei-chapter-zero/blob/main/tripo/README.md
 Textures: Poly Haven (polyhaven.com), CC0.
 Sounds: 56 recordings from freesound.org, all CC0. The full list is in the repository: audio/licenses.csv.
 Fonts: Baloo Bhaijaan 2 and ZCOOL KuaiLe, SIL Open Font License.
@@ -35,12 +35,12 @@ Third-party 3D models (all CC BY 4.0, changed by Team Rei):
 "Medieval Market Asset Pack" by vmatthew, https://sketchfab.com/3d-models/medieval-market-asset-pack-006ffc4ac5f34a1782f567b07e6605f2, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 "Stylized Medieval House | FREE" by Sem, https://sketchfab.com/3d-models/stylized-medieval-house-free-92cedcbac4f84083b04e10a6df6ef0f3, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), changed by Team Rei
 Textures from Poly Haven (CC0), sounds from freesound.org (CC0), fonts under the SIL Open Font License.
-AI use: code, shaders and model-building scripts written with Claude (Anthropic); logo, pieces of the menus, four painted pictures on the itch.io page and concept pictures made with ChatGPT; 3D model made with Tripo 3D: the telephone box (Tripo Studio, image to 3D, changed by Team Rei). Pictures and link: https://github.com/V1R3S/rei-chapter-zero/blob/main/tripo/README.md
+AI use: code, shaders and model-building scripts written with Claude (Anthropic); logo, pieces of the menus, four painted pictures on the itch.io page and concept pictures made with ChatGPT; 39 3D models made with Tripo 3D (Tripo Studio, image to 3D, changed by Team Rei). 23 are in the game: the telephone box, the clock tower, six scarecrows, the lantern post, the moon stall, the well, the statue and its head, the lost toy rabbit, the tree with the swing, the small temple, the petrol pump, the mine cart, the mushroom, the ticket booth, the hay wagon, the old van and the heap of luggage. 6 are only in the desert scene of the trailer: the tin ship, the fat jar, the pincushion cactus, the spool palm, the carousel horse and the fallen clock tower. 10 are made but not used yet. Pictures and links: https://github.com/V1R3S/rei-chapter-zero/blob/main/tripo/README.md
 Made before the event: nothing.
 ```
 
 ## Trailer or video description
 
 ```
-3D models by misiek13, a_wilczek, Skylar Muffin, Citron Legacy, rudolfs, 3dmarkus.art, vmatthew and Sem (Sketchfab, CC BY 4.0, changed by Team Rei). Telephone box made with Tripo 3D. Full credits: https://github.com/V1R3S/rei-chapter-zero/blob/main/LICENSE-ASSETS.md
+3D models by misiek13, a_wilczek, Skylar Muffin, Citron Legacy, rudolfs, 3dmarkus.art, vmatthew and Sem (Sketchfab, CC BY 4.0, changed by Team Rei). 29 models made with Tripo 3D: 23 from the game and 6 from the desert scene. Full credits: https://github.com/V1R3S/rei-chapter-zero/blob/main/LICENSE-ASSETS.md
 ```

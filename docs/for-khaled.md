@@ -28,7 +28,7 @@
 | Which ideas of stage 2 are worth it? | The camels and the clock |
 | Dark blue buttons, or another color? | Dark blue. Then the golden one wins |
 
-**Today, together:** 1. The Tripo models: your telephone box is in the game (`tripo/README.md`). Your pictures for the clock tower and the scarecrow are painted, so these two can go to Tripo next. List and ready prompts: `docs/tripo-list.md`. 2. The voices, below. 3. Both builds were measured again: the numbers stand in `docs/handoff.md`.
+**Today, together:** 1. The Tripo models: all 39 are made, 23 stand in the game and 6 in the desert (`tripo/README.md`). See part 2 below. 2. The voices, below. 3. Both builds were measured again: the numbers stand in `docs/handoff.md`.
 
 **Still weak:** what follows you (gaps at ears and arms, no colored light on it). The gorge. The high grass: plain ground, a path like a flat strip. The giant has no texture. The stones in the gate look like smooth blocks. Rain falls inside the gate, the mill and the cave mouth. In the cave: light without a lamp, and moss as pale as mint. No person has tried anything from this night.
 
@@ -72,7 +72,7 @@ The official page and the dates are in `submission/checklist.md` and `docs/plan.
 |---|---|---|
 | A game that can be played | Built for Windows and the web. Nothing is uploaded | Khaled uploads, the steps are in `submission/itch-steps.md` |
 | A web ZIP (recommended), or a Windows ZIP behind a drive link with system requirements and launch instructions | Web 71.9 MB before zipping. Windows ZIP 120.6 MB. The rules name 100 MB only for the video. The two texts are not written | Khaled chooses which one goes into the form. Claude writes the texts after a test on an ordinary laptop |
-| **Proof that Tripo was used** | **One model is in the game, the telephone box. The page to show is `tripo/README.md`** | **Khaled makes the next ones, Claude brings them in. See below** |
+| **Proof that Tripo was used** | **39 models are made: 23 in the game, 6 only in the desert scene, 10 not fitted yet. The page to show is `tripo/README.md`** | **Claude fits the 10 that are left. See below** |
 | Gameplay video under 100 MB, real play only | None yet | Khaled plays and records once the gorge and the high grass are done. Claude makes it small |
 | Trailer, 30 to 90 seconds, with labels | A plan, `media/trailer/plan.md`. Nothing is filmed | Khaled records, Claude cuts it and draws the white-line scenes |
 | Cover | Ready in the new colors, `media/itch/cover.png` | Khaled chooses |
@@ -80,13 +80,13 @@ The official page and the dates are in `submission/checklist.md` and `docs/plan.
 
 ### The most important thing: Tripo
 
-This is a jam about Tripo, and Claude cannot make the models: it needs your account. The list has 31 numbers now, 23 for the jam build, with sizes and ready prompts: `docs/tripo-list.md`.
+This is a jam about Tripo, and Claude cannot make the models: it needs your account. **You made 39 of them on 2026-12-25, the whole list, so "more than 30 models made with Tripo" is true now.** The status of every number: `docs/tripo-list.md`.
 
-1. **Wave A, easy:** the telephone box is in the game. Next: clock tower, two scarecrows, lantern post, the moon stall, the stone hand, the petrol pump, the lost toy rabbit.
-2. **Wave B, the charm:** the grandmother sheep and the owl from the bus, the tree with the swing, the temple, the statue, and more.
-3. **Wave C, the big ones:** the rabbit, what follows you, the bus, the giant. After these, everything that people remember is from Tripo.
-4. **Your part for each one:** picture, model, GLB and one screenshot of Tripo Studio into a folder `tripo/<name>/`, and the link to Claude. Claude does the rest and writes it into every place.
-5. **After each wave we look at the game.** When the pictures stop getting better, we stop.
+1. **In the game, 23:** the telephone box, the clock tower, six scarecrows, the lantern post, the moon stall, the well, the statue and its head, the lost toy rabbit, the tree with the swing, the temple, the petrol pump, the mine cart, the mushroom, the ticket booth, the heap of luggage, the hay wagon, the old van. **Only in the desert, 6:** ship, jar, cactus, palm, carousel horse, fallen tower.
+2. **Made, but not in the game yet, 10:** the rabbit, what follows you, the giant, the bus, the mole, the owl, the grandmother sheep, the stone hand, the camel, the gate of the sundial. They need moving parts, or parts of ours, cut and fitted. That is Claude's work.
+3. **Nothing on the list is left for you to make.** You made the cactus twice: the first one is used.
+4. **If you make another one:** picture, model, GLB and one screenshot of Tripo Studio into a folder `tripo/<name>/`, and the link to Claude. Claude does the rest and writes it into every place.
+5. **Not measured yet:** how big the web build is with all these models. The next build shows it.
 
 ### After that, sorted by what it brings
 

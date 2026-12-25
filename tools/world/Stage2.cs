@@ -181,6 +181,7 @@ public static partial class Map
     }
     static void S2Paints()
     {
+        TripoPaints();   // the models Khaled made with Tripo bring their own pictures (Foreign.cs)
         // The sand that lies soft under an awning: finer and darker than the dunes.
         MakeMat("Sand_Soft", "#ffffff", L.Cloth, 0.6f, 1.2f, true, null, 0f, 0f, false);
         { var m = Load<Material>("Art/Materials/Sand_Soft.mat"); m.SetFloat("_Painted", 1f); m.SetFloat("_Wet", 0f); m.SetFloat("_Moss", 0f); EditorUtility.SetDirty(m); mats.Remove("Sand_Soft"); }

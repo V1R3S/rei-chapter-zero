@@ -14,7 +14,7 @@ The first round judges only the build. So this comes last, but it must be ready.
 - A gameplay video under 100 MB. Real play only.
 - Name, cover, track (Action & Adventure), description, main actions, who it is for.
 - Devlog with the tools and outside files you used.
-- Proof for Tripo: `tripo/README.md` with pictures, links and numbers, and the table in `submission/declaration.md`. One model is in the game since 2026-12-25, the telephone box. The list and the prompts for the next ones are in `docs/tripo-list.md`.
+- Proof for Tripo: `tripo/README.md` with pictures, links and numbers, and the table in `submission/declaration.md`. On 2026-12-25 there are 39 models: 23 in the game, 6 only in the desert scene for the trailer, 10 not fitted yet. The list and the prompts are in `docs/tripo-list.md`.
 - The trailer, 30 to 90 seconds, with labels for gameplay and concept.
 - Everything before January 31, 7:59 PM.
 

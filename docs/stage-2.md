@@ -216,7 +216,7 @@ Each step ends with pictures through the player's camera, and the weakest thing 
 6. **Review rounds.** Pictures of every place go to an independent reviewer, the weakest thing is fixed, at most three rounds for each place.
 7. **Film for the trailer,** and this file says what is built and what is weak.
 
-**What is not planned:** new buttons, a new enemy, voices, a new menu. Models from Tripo come later, when Khaled makes them: every model here is a stand-in of ours, a model of stage 1, or a CC0 model that is named in `docs/asset-log.csv`.
+**What is not planned:** new buttons, a new enemy, voices, a new menu. Every model here is a stand-in of ours, a model of stage 1, or a CC0 model that is named in `docs/asset-log.csv`. Since 2026-12-25 six are from Tripo: the ship, the fat jar, the cactus, the palm, the carousel horse and the fallen tower (`tripo/README.md`).
 
 ## The end of the stage, a proposal for Khaled
 
@@ -251,7 +251,7 @@ Old wardrobes with mirrors stand in the sand. In a mirror you see your own back,
 | **4 The works** (z 316 to 404) | Stairs down through the mouth of the skull. A hall 17 m wide under the sea floor: walls and pillars full of stopped clocks, a worn red carpet, a ceiling with cracks that is closed to the walls, broad shafts of red light that reach the floor, with fine lint in them and a pool where each one lands, three pairs of pale eyes between the walls of clocks, a pendulum that swings over your head, four turning gears, three rows of benches with wind-up figures whose keys turn, one empty seat, a lost key, stairs up. No giant here | The pendulum hides nothing yet from what follows you: nobody has tried it. The figures never move. No way over the small gears |
 | **5 The shore** (z 405 to 470) | You come up at the six of the clock. Its face, the hand that ticks (15 degrees in 0.5 s, 2 s of rest), the fallen numbers and the fallen tower, the gate of chalky stone, the last run, the ship with the golden lantern, 1.4 times its first size. Its hatch is a lit room, with a pool of light at the foot of the plank. Over the clock the camera is low, so its face, the gate, the ship and the giant stand in one line. A last sheet closes the stage | The gate stands open from the start. The lantern burns from the start. No key, no ship that sails |
 
-**Left out everywhere:** sound (it is stage 1 without the rain: no wind, no tin, no bells, no ticking), the eight lives as windows of the bus, other languages on the last sheet, Tripo models (every model is built by our Blender scripts: `desert.py`, `desert_town.py`, `desert_works.py`, 76 models, or comes from stage 1).
+**Left out everywhere:** sound (it is stage 1 without the rain: no wind, no tin, no bells, no ticking), the eight lives as windows of the bus, other languages on the last sheet, Tripo models (when this was written, every model was built by our Blender scripts: `desert.py`, `desert_town.py`, `desert_works.py`, 76 models, or came from stage 1. Later the same day six Tripo models took the place of ours).
 
 **Which shadow hides you:** what looks like cover is cover. Walls, awnings, the tent, camels, houses and the hand of the clock hide you with an unseen block. Things that stand alone (palms, jars, ribs, numbers, the anchor) stop the giant's light in exactly the shape you see. Dunes and heaps of sand hide nobody.
 
@@ -356,4 +356,4 @@ Three files build the models, all named `Desert_...`: `tools/blender/models/dese
 - `Desert_Sitter_a/b/c` have the part `Key`. `Desert_Rib_Giant` has `Rag_1`, `Rag_2`. `Desert_Clock_Small` has two hands.
 - `Desert_Gear_a/b` stand upright with their zero at the axle. `Desert_Pendulum` hangs from its zero.
 
-Which of them Tripo should make instead, and the prompts: `docs/tripo-list.md`, numbers 8 to 15.
+Which of them Tripo made instead, which are held back, and the prompts: `docs/tripo-list.md`, numbers 8 to 15.

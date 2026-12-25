@@ -19,7 +19,7 @@
   <a href="tripo/README.md"><img src="tripo/Phone_Box/2-tripo-studio.webp" alt="Tripo Studio with the finished model of a crooked red telephone box. On the left the painted picture it was made from" width="48%"></a>
   <a href="tripo/README.md"><img src="tripo/Phone_Box/3-in-game.jpg" alt="The same red telephone box in the running game, on the road at night in the rain. The rabbit stands in front of it in the green light of the giant" width="48%"></a>
 </p>
-<p align="center"><b>We make models with Tripo 3D.</b> Left: the telephone box in Tripo Studio. Right: the same model in our game.<br><b><a href="tripo/README.md">See every Tripo model, with its pictures and its link</a></b></p>
+<p align="center"><b>39 models made with Tripo 3D, 23 of them in the game.</b> Left: the telephone box in Tripo Studio. Right: the same model in our game.<br><b><a href="tripo/README.md">See every Tripo model, with its pictures and its link</a></b></p>
 
 You run down a mountain at night to reach the last bus, with a light in front of you that must not see you, and something behind you that only stops while you look at it.
 
@@ -91,12 +91,12 @@ Team Rei makes this game for the [Tripothon S1.5 Game Jam: Chapter Zero](https:/
 | **Claude Code** (Claude Opus 5.6 and Claude Fable 5.2) | Wrote the code, the shaders, the scripts that build our models, the documents and the website. It also reviews the pictures |
 | **Blender** | Builds our own models from those scripts, and makes Tripo's models small enough for the game: `tools/blender/` |
 | **ChatGPT** | The logo, the concept pictures, the team banner, the sheet the menus are cut from, the paper of the website, four painted pictures (two of them are on this page: the banner and your old friend), and the pictures that Tripo turns into models |
-| **Tripo 3D** | Makes 3D models from our pictures (Tripo Studio, image to 3D). 31 are on our list and 1 is in the game, the telephone box (25 December 2026): **[pictures, links and numbers](tripo/README.md)** |
+| **Tripo 3D** | Makes 3D models from our pictures (Tripo Studio, image to 3D). On 25 December 2026 there are 39: 23 stand in the game, from the clock tower to the mushrooms of the cave. 6 stand only in the desert scene for our trailer, and 10 are made but not in the game yet: **[every model, with pictures and link](tripo/README.md)** |
 | **People** | 8 model makers, 56 sound recordings and 23 texture sets: see [Credits](#credits) |
 
-Every AI-made or outside file stands in [docs/asset-log.csv](docs/asset-log.csv) with its source and license.
+Every AI-made or outside file in the game stands in [docs/asset-log.csv](docs/asset-log.csv) with its source and license.
 
-**Made before the event: nothing.** The jam's own timeline says that game creation begins on 1 December 2026. Our first commit is from 22 December 2026, and everything since then is in the history of this repository. Who made what, tool by tool, and what Tripo will make: **[our declaration](submission/declaration.md)**.
+**Made before the event: nothing.** The jam's own timeline says that game creation begins on 1 December 2026. Our first commit is from 22 December 2026, and everything since then is in the history of this repository. Who made what, tool by tool, and what Tripo made: **[our declaration](submission/declaration.md)**.
 
 **Where it stands:** all five places can be played from the title to the end, with sound and music. Khaled has played it and ordered 35 changes, and most of them are built. A second stage in a desert exists as a test scene, not in the game ([its design](docs/stage-2.md)). Strangers have not played it. The look does not reach our target pictures yet, and an ordinary laptop is not tested. The current step is in [docs/plan.md](docs/plan.md).
 
@@ -135,7 +135,7 @@ Good places to start: [the pitch](docs/pitch.md), [the look](docs/art-bible.md),
 
 ## Credits
 
-**3D models by other makers,** all under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and changed by Team Rei (size, fewer triangles, smaller pictures, new colors):
+**3D models by other makers,** all under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and changed by Team Rei (size, fewer triangles, smaller pictures, new colors). The first three are no longer shown in the game: Tripo models stand in their place since 25 December 2026. Their files are still in this repository as stand-ins, so their makers stay here:
 
 | Model | Maker |
 |---|---|

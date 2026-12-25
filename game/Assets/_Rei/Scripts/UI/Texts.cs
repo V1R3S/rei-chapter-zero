@@ -95,6 +95,22 @@ namespace Rei
         static readonly string[][] tripoModels =
         {
             new[] { "the telephone box", "كشك الهاتف", "电话亭" },
+            new[] { "the clock tower", "برج الساعة", "钟楼" },
+            new[] { "the six scarecrows", "الفزّاعات الست", "六个稻草人" },
+            new[] { "the lantern posts", "أعمدة الفوانيس", "灯柱" },
+            new[] { "the moon stall", "كشك القمر", "月亮摊位" },
+            new[] { "the well", "البئر", "水井" },
+            new[] { "the statue and its head", "التمثال ورأسه", "雕像和它的头" },
+            new[] { "the lost toy rabbit", "الأرنب اللعبة الضائع", "丢失的玩具兔" },
+            new[] { "the tree with the swing", "شجرة الأرجوحة", "秋千树" },
+            new[] { "the small temple", "المعبد الصغير", "小神庙" },
+            new[] { "the petrol pump", "مضخة الوقود", "加油泵" },
+            new[] { "the mine cart", "عربة المنجم", "矿车" },
+            new[] { "the mushrooms", "الفطر", "蘑菇" },
+            new[] { "the ticket booth", "كشك التذاكر", "售票亭" },
+            new[] { "the heap of luggage", "كومة الأمتعة", "行李堆" },
+            new[] { "the hay wagon", "عربة القش", "干草车" },
+            new[] { "the old van", "الشاحنة القديمة", "旧面包车" },
         };
         public static string RestShort => In(restShort);
         public static string MoreAt => In(moreAt);

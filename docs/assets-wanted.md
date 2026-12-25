@@ -1,6 +1,6 @@
 # What each place needs
 
-For the five places in `docs/map.md`. In the night to 2026-12-24 Claude built every model on this list in Blender, so the game has no grey cubes any more. Khaled can replace any of them later, for example with Tripo (`docs/tripo-list.md`). Since the evening of 2026-12-24 some of them are replaced by models of other makers: see "Models of other makers" below.
+For the five places in `docs/map.md`. In the night to 2026-12-24 Claude built every model on this list in Blender, so the game has no grey cubes any more. Khaled can replace any of them later, for example with Tripo (`docs/tripo-list.md`). Since 2026-12-25 23 models in the game are from Tripo: `tripo/README.md` shows which. Since the evening of 2026-12-24 some of them are replaced by models of other makers: see "Models of other makers" below.
 
 **How to replace a model**
 

@@ -103,6 +103,8 @@ Material:
     - _GlowPower: 1.25
     - _GlowTaken: 1
     - _Gone: 0
+    - _Land: 0
+    - _LandSize: 6.5
     - _Lift: 0
     - _Mat: 2
     - _Moss: 0.5
@@ -112,6 +114,7 @@ Material:
     - _QueueOffset: 0
     - _ReceiveShadows: 1
     - _Rest: 0
+    - _Ripple: 0
     - _Scale: 4
     - _ScreenSpaceReflectionsContributeTransparent: 1
     - _SeeThrough: 0

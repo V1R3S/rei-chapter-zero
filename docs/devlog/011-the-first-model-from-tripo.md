@@ -15,6 +15,7 @@
   - **The first small copy still had 470,000 triangles.** Tripo's file has the same point several times, once for each seam of its picture. So the triangles on the two sides of a seam do not know each other, and nothing can be taken away there. Now the script joins the points first.
   - **The box stood back to front.** Its open side has to look at the player who comes. It is turned now, and we look at this for every model.
   - **Its red went black.** With our usual wet paint the box shone like black lacquer. It has a paint of its own now, warmer and drier.
+- **Later the same day:** Khaled made 38 more models in Tripo Studio, so there are 39. 23 stand in the game now, 6 stand only in the desert scene for the trailer, and 10 are not fitted yet. All of them, with pictures and links: [the Tripo page](../../tripo/README.md). The rest of this entry tells how the first one was made.
 - **Also from today, short:**
   - [Our declaration](../../submission/declaration.md) says what was made before the event (nothing) and who and what made the rest.
   - The README shows the pictures of our itch.io page.
