@@ -5,11 +5,12 @@ using UnityEngine;
 namespace Rei
 {
     /// <summary>
-    /// The drive out, a short film in three pictures. First from the road, over the shoulder of what has followed you: the bus
-    /// leaves without it. Then out of the back window: on the mountain burn the lights you have saved, and it stands on the road
-    /// and gets small. The bus goes between the giant's feet into the tunnel. Then the seats, in the tunnel: one for every house. Whoever still had a
+    /// The drive out, a short film. First from the road: the bus pulls away. Then out of the back window: on the mountain burn the
+    /// lights you have saved. Nothing stands on the road any more: it slipped into the bus behind you (GameFlow.DriveOut). The bus goes between the giant's feet into the tunnel. Then the seats, in the tunnel: one for every house. Whoever still had a
     /// light sits there and holds it. The other seats stay empty, and that is one seat too many. When nobody is missing, they
     /// greet you: one light after the other jumps up, from the last row to the first.
+    /// What followed you is in the bus too (Khaled, 2026-12-26). Nobody looks at it, nobody moves away: they greet on while it stands in the aisle, and
+    /// the one beside the empty seat does not notice who sits down there. Only the rabbit turns its head to it. That is the last picture.
     /// The place where this happens is only switched on for the ending.
     /// </summary>
     public class Ending : MonoBehaviour
@@ -34,6 +35,8 @@ namespace Rei
         [SerializeField] GameObject[] people;
         [Tooltip("The same shape that has followed you, sitting.")] [SerializeField] GameObject guest;
         [Tooltip("The same shape, standing in the aisle: when every seat is taken, it is in the bus all the same.")] [SerializeField] GameObject guestStands;
+        [Tooltip("The rabbit at the back window. At the very end it is the only one that turns its head to what came along.")] [SerializeField] ToySits rabbit;
+        [Tooltip("The last picture: the rabbit at its window, seen from the aisle.")] [SerializeField] GameObject lastLook;
 
         [Header("What stays behind")]
         [SerializeField] Follower follower;
@@ -44,6 +47,7 @@ namespace Rei
         [SerializeField] float seatsTime = 2.6f;
         [Tooltip("So much longer you look at the seats when somebody is missing: the music box needs it up to its wrong note.")] [SerializeField] float wrongTime = 1.1f;
         [SerializeField] float darkTime = 0.45f, guestTime = 2.4f;
+        [Tooltip("The last picture: until the rabbit begins to turn, how long its head needs, and how long you see it look.")] [SerializeField] float lookAfter = 0.8f, lookTurn = 1.3f, lookHold = 1.5f;
 
         const float NextGreets = 0.17f, GreetTime = 0.62f, Hop = 0.13f, Brighter = 2.4f; // seconds, seconds, metres, times
 
@@ -93,10 +97,11 @@ namespace Rei
                 yield return Wait(darkTime, skip);
                 yield return veil.Fade(0f, 0.08f);
                 yield return Wait(guestTime, skip);
+                yield return LastLook(guest.transform, skip);
             }
             else
             {
-                yield return Greet(skip);
+                yield return Greet(skip, 2, 0.8f);
                 // Nobody is missing, and no seat is free. It slipped in behind you all the same (Khaled, 2026-12-26): it stands in the aisle.
                 GuestComes?.Invoke();
                 yield return Wait(wrongTime, skip);
@@ -105,7 +110,9 @@ namespace Rei
                 GuestSatDown?.Invoke();
                 yield return Wait(darkTime, skip);
                 yield return veil.Fade(0f, 0.08f);
-                yield return Wait(guestTime, skip);
+                // They greet on while it stands in the aisle behind them. Nobody turns round.
+                yield return Greet(skip, 1, 0.3f);
+                yield return LastLook(guestStands ? guestStands.transform : guest.transform, skip);
             }
             yield return veil.Fade(1f, 0.6f);
             Block(true);
@@ -114,16 +121,29 @@ namespace Rei
             Shader.SetGlobalFloat(RainFrom, 0f);
             drives = false;
             seatsView.SetActive(false);
+            if (lastLook) lastLook.SetActive(false);
             endView.SetActive(true);
             yield return null;
         }
 
-        IEnumerator Greet(Func<bool> skip)
+        // A cut, no fade: the same moment at the other end of the bus. The rabbit still looks out of the back window. Then it turns its head to the one
+        // that came along, and the picture closes on that.
+        IEnumerator LastLook(Transform it, Func<bool> skip)
+        {
+            if (!lastLook || !rabbit || skip()) yield break;
+            seatsView.SetActive(false);
+            lastLook.SetActive(true);
+            yield return Wait(lookAfter, skip);
+            rabbit.LookRoundAt(it.position, lookTurn);
+            yield return Wait(lookTurn + lookHold, skip);
+        }
+
+        IEnumerator Greet(Func<bool> skip, int rounds, float after)
         {
             Glow[] lights = Array.ConvertAll(people, one => one.GetComponentInChildren<Glow>(true));
             Color[] colors = Array.ConvertAll(lights, one => one.color);
             float all = NextGreets * (people.Length - 1) + GreetTime;
-            for (int round = 0; round < 2; round++)
+            for (int round = 0; round < rounds; round++)
                 for (float t = 0f; t < all && !skip(); t += Time.deltaTime)
                 {
                     for (int i = 0; i < people.Length; i++)
@@ -143,7 +163,7 @@ namespace Rei
                 people[i].transform.localScale = Vector3.one;
                 lights[i].color = colors[i];
             }
-            yield return Wait(0.8f, skip);
+            yield return Wait(after, skip);
         }
 
         void Prepare()
@@ -152,6 +172,8 @@ namespace Rei
             for (int i = 0; i < people.Length; i++) people[i].SetActive(i >= dark);
             guest.SetActive(false);
             if (guestStands) guestStands.SetActive(false);
+            if (lastLook) lastLook.SetActive(false);
+            if (rabbit) rabbit.LookAhead();
             guest.transform.SetPositionAndRotation(seats[0].position, seats[0].rotation);
             driven = 0f;
             length = 0f;

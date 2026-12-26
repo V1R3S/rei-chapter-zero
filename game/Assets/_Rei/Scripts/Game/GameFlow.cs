@@ -282,9 +282,13 @@ namespace Rei
             if (Now == State.Playing) yield return veil.Fade(0f, FadeIn);
         }
 
+        /// <summary>Everything holds its breath: a catch is being shown, or the rabbit climbs into the bus.</summary>
+        public bool Holds { get; private set; }
+
         // Everything holds its breath.
         void Hold(bool on)
         {
+            Holds = on;
             hero.enabled = !on;
             giantsLight.IsHeld = follower.IsHeld = on;
         }

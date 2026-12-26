@@ -77,13 +77,14 @@ public static partial class Map
         var root = T("Ending", world); var stage = T("Stage", root); var ending = root.gameObject.AddComponent<Ending>();
         var points = T("Way of the bus", stage); var way = WayOut.Select((p, i) => T("Point " + (i + 1), points, p)).ToArray();
         var tunnel = T("Tunnel", stage, Mouth); void Tu(string n, float x0, float x1, float y0, float y1, float z0, float z1, string mat = "Grey_Giant") => B(n, tunnel, x0, x1, y0, y1, z0, z1, mat, NoCollider);
-        Tu("Wall left", -9f, -2.6f, -1f, 8f, 0.2f, 270f); Tu("Wall right", 2.6f, 9f, -1f, 8f, 0.2f, 270f); Tu("Ceiling", -9f, 9f, 6.1f, 9f, 0.4f, 270f); Tu("End", -5f, 5f, -1f, 7f, 269f, 270f); Tu("Path piece", -2.6f, 2.6f, -0.3f, 0.02f, 0f, 270f, "Grey_Roof");
-        for (float z = 9f; z < 266f; z += 9f) { Put(z % 18f < 1f ? "Tunnel_Rib_a" : "Tunnel_Rib_b", tunnel, new Vector3(0f, 0f, z)); Tu("Path paint", -0.1f, 0.1f, 0f, 0.05f, z, z + 2.2f, "Grey_Pale"); }
+        // 360 m long (it was 270): the film in the bus is four seconds longer since the rabbit looks round at the end, and the bus drove out through the end of the tunnel.
+        Tu("Wall left", -9f, -2.6f, -1f, 8f, 0.2f, 360f); Tu("Wall right", 2.6f, 9f, -1f, 8f, 0.2f, 360f); Tu("Ceiling", -9f, 9f, 6.1f, 9f, 0.4f, 360f); Tu("End", -5f, 5f, -1f, 7f, 359f, 360f); Tu("Path piece", -2.6f, 2.6f, -0.3f, 0.02f, 0f, 360f, "Grey_Roof");
+        for (float z = 9f; z < 356f; z += 9f) { Put(z % 18f < 1f ? "Tunnel_Rib_a" : "Tunnel_Rib_b", tunnel, new Vector3(0f, 0f, z)); Tu("Path paint", -0.1f, 0.1f, 0f, 0.05f, z, z + 2.2f, "Grey_Pale"); }
 
         // The bus from the inside. Its middle is on the way, +z is where it drives.
         var bus = T("Bus from the inside", stage, WayOut[0]); Loose(Put("Bus_Inside", bus, Vector3.zero)); // with the seats: the middle of each is written below
         // The rabbit kneels on the last bench with its paws at the window and looks back: the same toy as outside, on its skeleton (ToySits).
-        SeatedToy("Rabbit", T("Hero on the last bench", bus, new Vector3(-0.7f, 1.1f, -3.98f), Quaternion.Euler(0f, 180f, 0f)), "Paint_Toy", ToySits.How.KneelsAtTheWindow, 1f);
+        var rabbit = SeatedToy("Rabbit", T("Hero on the last bench", bus, new Vector3(-0.7f, 1.1f, -3.98f), Quaternion.Euler(0f, 180f, 0f)), "Paint_Toy", ToySits.How.KneelsAtTheWindow, 1f);
         // Eight seats: the first house sits next to the camera
         var seats = new List<UnityEngine.Object>(); var people = new List<UnityEngine.Object>(); float[] tall = { 1f, 0.76f, 1.04f, 0.95f, 1.02f, 1.08f, 0.74f, 0.98f }; // how big each of them is
         for (int i = 0; i < 8; i++)
@@ -94,18 +95,23 @@ public static partial class Map
             Loose(Put("Guest_" + (i + 1), p, Vector3.zero)); Shine(p, new Vector3(0f, 0.62f, 0.62f) * t, "#ffb445", 0.75f, 2.9f);
         }
         // The one that was not invited. The same shape as outside, sitting.
-        // With all eight lights no seat is free. It slipped into the bus behind you all the same (Khaled, 2026-12-26): it stands in the aisle, behind the rabbit, and looks at it.
-        var stands = T("Guest who stands", bus, new Vector3(0.04f, 0.56f, -1.1f), Quaternion.Euler(0f, 186f, 0f)); stands.localScale = Vector3.one * 0.8f; MakeLikeness(T("Likeness", stands), TwinStance.Tilted, true); stands.gameObject.SetActive(false);
+        // With all eight lights no seat is free. It slipped into the bus behind you all the same (Khaled, 2026-12-26): it stands at the end of the aisle, a step behind the rabbit, and looks at it.
+        // (First it stood further in front, at z -1.1: there it stood between the last camera and the rabbit.)
+        var stands = T("Guest who stands", bus, new Vector3(0.15f, 0.56f, -3f), Quaternion.Euler(0f, 221f, 0f)); stands.localScale = Vector3.one * 0.8f; MakeLikeness(T("Likeness", stands), TwinStance.Tilted, true); stands.gameObject.SetActive(false);
         var guest = T("Guest", bus); SeatedToy("Twin", guest, "Paint_Twin", ToySits.How.SitsAndTurnsToYou, 0.7f); // the model is twice as tall as the rabbit: so it is a little too big for its seat
 
         CinemachineCamera Eye(string name, Transform on, Vector3 at, Vector3 turn, float lens) { var c = T(name, on, at, Quaternion.Euler(turn)).gameObject.AddComponent<CinemachineCamera>(); c.Lens = LensSettings.Default; c.Lens.FieldOfView = lens; c.Lens.NearClipPlane = 0.1f; c.Lens.FarClipPlane = 1200f; c.Priority = 100; return c; }
-        // The first picture: low on the road, over the shoulder of what followed you. The bus leaves without it.
+        // The first picture: low on the road. The bus pulls away. What followed you is not there any more: it slipped in behind you.
         var road = Eye("Camera on the road", stage, new Vector3(-0.3f, 1.45f, 487.4f), Vector3.zero, 34f); road.transform.LookAt(new Vector3(-2.3f, 2.1f, 530f));
         var back = Eye("Camera to the back window", bus, new Vector3(0.1f, 1.9f, -1.5f), new Vector3(-2.5f, 180f, 0f), 37f); var rows = Eye("Camera to the seats", bus, new Vector3(0f, 2.62f, 4.3f), new Vector3(16f, 180f, 0f), 50f);
+        // The last picture (Khaled, 2026-12-26): from the aisle to the rabbit at its window. What came along stands dark in front on the left, or sits in its seat behind the camera.
+        // Nobody else looks at it. The rabbit turns its head to it, and the picture closes.
+        // It looks down the aisle from the side of the seats: so nobody who sits is between it and the rabbit.
+        var look = Eye("Camera of the last look", bus, new Vector3(0.7f, 2.2f, 0.2f), new Vector3(6.5f, 194f, 0f), 26f);
         // Behind the result: the village where it began. The giant has left, its light searches far away.
         var last = Eye("Camera of the end", stage, new Vector3(-2f, 82f, -16f), new Vector3(15f, 15f, 0f), 46f); /* found with Map.EndEye(): a lit window of all eight houses is on the left, the card on the right */
         foreach (var brain in UnityEngine.Object.FindObjectsByType<CinemachineBrain>()) { brain.DefaultBlend = new CinemachineBlendDefinition(CinemachineBlendDefinition.Styles.Cut, 0f); EditorUtility.SetDirty(brain); }
-        var ui = GameObject.Find("UI"); Set(ending, ("run", UnityEngine.Object.FindAnyObjectByType<RunState>()), ("veil", ui.GetComponent<Veil>()), ("stage", stage.gameObject), ("waitingBus", world.Find("Bus").gameObject), ("bus", bus), ("roadView", road.gameObject), ("backWindow", back.gameObject), ("seatsView", rows.gameObject), ("endView", last.gameObject), ("guest", guest.gameObject), ("guestStands", stands.gameObject), ("follower", UnityEngine.Object.FindAnyObjectByType<Follower>(FindObjectsInactive.Include)), ("lastPlace", T("Where the follower stands", root, new Vector3(-1.4f, 0f, 492f))));
+        var ui = GameObject.Find("UI"); Set(ending, ("run", UnityEngine.Object.FindAnyObjectByType<RunState>()), ("veil", ui.GetComponent<Veil>()), ("stage", stage.gameObject), ("waitingBus", world.Find("Bus").gameObject), ("bus", bus), ("roadView", road.gameObject), ("backWindow", back.gameObject), ("seatsView", rows.gameObject), ("endView", last.gameObject), ("guest", guest.gameObject), ("guestStands", stands.gameObject), ("rabbit", rabbit.GetComponent<ToySits>()), ("lastLook", look.gameObject), ("follower", UnityEngine.Object.FindAnyObjectByType<Follower>(FindObjectsInactive.Include)), ("lastPlace", T("Where the follower stands", root, new Vector3(-1.4f, 0f, 492f))));
         // Whoever told the old ending what to do must know the new one
         Set(UnityEngine.Object.FindAnyObjectByType<GameFlow>(), ("ending", ending));
         var body = (Transform)new SerializedObject(UnityEngine.Object.FindAnyObjectByType<LightBrain>()).FindProperty("giant").objectReferenceValue; SetList(ending, "inTheWay", body.GetComponentsInChildren<MeshRenderer>(true).Where(r => r.name == "Giant" || r.name == "Belly").Append(world.Find("Place_5_Road/Art/Tunnel under the giant/Dark in the tunnel").GetComponent<MeshRenderer>()));

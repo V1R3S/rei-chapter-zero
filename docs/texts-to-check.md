@@ -1,10 +1,23 @@
 # Texts to check
 
-Every text of the game, 73 in all, copied from the code (`game/Assets/_Rei/Scripts/UI/Texts.cs`) on 2026-12-25: English, Arabic and Simplified Chinese. The changes of 2026-12-26 (gorge, cave, road) brought no new text and changed none.
+Every text of the game, 77 in all, copied from the code (`game/Assets/_Rei/Scripts/UI/Texts.cs`) on 2026-12-25: English, Arabic and Simplified Chinese. The gorge, the cave and the road of the night to 2026-12-26 brought no new text and changed none. **Later that day four came in: what the rabbit thinks in the gates.** They stand right below, because they are the ones Khaled wants to rewrite.
 
 Claude wrote the Arabic and the Chinese. **No native reader has checked them yet.** They will change later.
 
 **To correct one:** write the new words into the last column, or just tell Claude the name in the first column and the new words.
+
+## What the rabbit thinks in the four gates
+
+New on 2026-12-26. The English lines are Khaled's first drafts, used as they are. The Arabic and the Chinese are translations by Claude. One line in each gate, once in a game. The village itself has no line, because nothing follows you there yet.
+
+**When you rewrite one:** never say what it is that follows the rabbit. Keep it short: a line stays 1.3 seconds and 0.06 more for each letter of the English text, about three seconds, in every language. After a change of a Chinese line the font file must be made again (`Map.Fonts()`), because it holds only the letters we use. Tell Claude, then it happens.
+
+| Name in the code | Where it shows | English | Arabic | Chinese (Simplified) | Khaled's note |
+|---|---|---|---|---|---|
+| `thought1` | The village gate, where you first hear steps | Nobody is there. Nobody is ever there. | لا أحد هناك. لا أحد هناك أبدًا. | 那里没有人。从来都没有人。 |  |
+| `thought2` | The mill, after you have seen it in the grass | It only stands still while I look. | لا يقف ساكنًا إلا وأنا أنظر إليه. | 只有我看着它，它才不动。 |  |
+| `thought3` | The mouth of the cave, after it followed you across the gorge | It knows every step I take. | يعرف كل خطوة أخطوها. | 我走的每一步，它都知道。 |  |
+| `thought4` | The mine door, after the cave | If I reach the bus, it stays here. | إن وصلتُ إلى الحافلة، سيبقى هنا. | 只要我赶到巴士，它就会留在这里。 |  |
 
 ## Title and settings
 
@@ -72,7 +85,7 @@ They stand after the line `madeWithTripo`. In the code they are one list, `tripo
 
 The game shows these nowhere today, so they can wait: `move`, `jump`, `look`, `behind`, `mouse`.
 
-**Not shown while the glide is switched off** (since 2026-12-26, until Khaled has played the new gorge): `glide`, `glideNew` and `space`, the key on the same card. They can wait too. If the glide comes back, they come back with it.
+**Not shown while the glide is switched off** (since 2026-12-26. Khaled keeps the new gorge, so it stays off): `glide`, `glideNew` and `space`, the key on the same card. They can wait too. If the glide comes back, they come back with it.
 
 | Name in the code | English | Arabic | Chinese (Simplified) | Khaled's note |
 |---|---|---|---|---|
@@ -105,7 +118,7 @@ The game shows this one nowhere today, so it can wait: `pause`.
 
 The game shows this one nowhere today, so it can wait: `lightsSaved`.
 
-**`everyoneThere` means more since 2026-12-26.** It is shown when all eight lights still burn. Now what follows you stands in the aisle at the end of that picture, and the sentence still stands under it. So "everyone" should work for both: all the guests, and the one that nobody invited.
+**`everyoneThere` means more since 2026-12-26.** It is shown when all eight lights still burn. Now what follows you stands in the aisle at the end of that picture, and the sentence still stands under it, also under the last picture, where the rabbit turns its head. So "everyone" should work for both: all the guests, and the one that nobody invited.
 
 | Name in the code | English | Arabic | Chinese (Simplified) | Khaled's note |
 |---|---|---|---|---|

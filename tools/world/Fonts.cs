@@ -33,6 +33,8 @@ public static partial class Map
     {
         string ascii = string.Concat(Enumerable.Range(32, 95).Select(i => (char)i)) + "·’–…×"; string zh = string.Concat(typeof(Texts).GetFields(System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public).Where(f => f.FieldType == typeof(string[])).SelectMany(f => ((string[])f.GetValue(null))[2]));
         var sb = new StringBuilder(); sb.AppendLine(MakeFont("Rei_Latin", "BalooBhaijaan2.ttf", 4 << 16, 72, 1024, ascii, "H")); sb.AppendLine(MakeFont("Rei_Chinese", "ZCOOLKuaiLe.ttf", 0, 72, 1024, string.Concat(zh.Where(c => c > 0x2000)), "中", AssetDatabase.LoadAssetAtPath<UnityEngine.TextCore.Text.FontAsset>(Root + "UI/Fonts/Rei_Latin.asset"))); sb.AppendLine(MakeArabic("Rei_Arabic", "BalooBhaijaan2.ttf", 4 << 16));
+        // The Editor still holds the old letters after this: without a reload of the scripts every text throws a NullReferenceException in Play mode (found 2026-12-26, the game check failed with it).
+        sb.AppendLine("NOW RELOAD THE SCRIPTS before you play: unity command script eval --code 'UnityEditor.EditorUtility.RequestScriptReload(); return 1;'");
         AssetDatabase.SaveAssets(); AssetDatabase.ImportAsset(Root + "UI/Screens.uss", ImportAssetOptions.ForceUpdate); return sb.ToString();
     }
 }

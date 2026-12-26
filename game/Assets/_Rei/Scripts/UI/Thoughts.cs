@@ -7,8 +7,9 @@ namespace Rei
     /// <summary>
     /// One thought of the rabbit in each of the four gates: a small ivory line at the lower edge, without a box, like the sentence
     /// of the bus film. It comes when the door falls shut behind the rabbit, once in a game, and goes by itself. The player keeps
-    /// the controls the whole time. A line never shows while something can catch you: a gate is dark and safe, and if the light
-    /// or what follows gets near after the gate, the line goes at once.
+    /// the controls the whole time. A line never shows while something can catch you. In the gate nothing can. But a gate is a second
+    /// and a half of running, and a line needs three seconds to be read: so the safety of the gate lasts as long as its line. Until the
+    /// line has gone, the light does not look and what follows does not walk, also for somebody who stops behind the door to read.
     /// The lines are in Texts.cs. A voice needs no new code: a sound called thought_1 to thought_4 in audio/cues.tsv is played
     /// with its line (thought_1_ar or thought_1_zh for another language), and the line stays as long as the voice speaks.
     /// </summary>
@@ -21,7 +22,6 @@ namespace Rei
         const float Reading = 1.3f, PerLetter = 0.06f; // seconds for every line, and for each letter of its English text
         const float AfterVoice = 0.5f;                 // seconds the line stays when the voice has ended
         const float Fades = 0.5f;                      // seconds, as in Screens.uss
-        const float TooNear = 7f;                      // metres of way between the rabbit and what follows it
 
         [SerializeField] GameFlow flow;
         [SerializeField] RunState run;
@@ -30,14 +30,15 @@ namespace Rei
 
         /// <summary>A thought begins, 1 to 4. Whoever has a voice for it says how many seconds it speaks.</summary>
         public static event Func<int, float> Said;
-        /// <summary>A thought has gone. With its number, the seconds it was there, and whether a danger took it away early.</summary>
-        public static event Action<int, float, bool> Gone;
+        /// <summary>A thought has gone. With its number and the seconds it was there.</summary>
+        public static event Action<int, float> Gone;
 
         /// <summary>The thought on the screen now, 1 to 4, or 0.</summary>
         public int Now { get; private set; }
 
         Label line;
         float left, shown;
+        bool holds; // the next place has begun, and its dangers wait for the line
         readonly bool[] said = new bool[5];
 
         void OnEnable()
@@ -61,10 +62,14 @@ namespace Rei
         }
 
         // A new game begins in the village: every thought can come once more.
-        void OnPlace(int place) { if (place == 1) Array.Clear(said, 0, said.Length); }
+        void OnPlace(int place)
+        {
+            if (place == 1) Array.Clear(said, 0, said.Length);
+            if (Now != 0 && place == Now + 1) holds = true; // the door in front opens while the line is still there
+        }
 
         // The drive out, the end, the title: no thought stays over them.
-        void OnState(GameFlow.State state) { if (state != GameFlow.State.Playing) Leave(false); }
+        void OnState(GameFlow.State state) { if (state != GameFlow.State.Playing) Leave(); }
 
         // The door falls shut behind the rabbit: nobody can see in, and what follows stands still (GameFlow.LeavePlace).
         void Think(int nextPlace)
@@ -73,6 +78,7 @@ namespace Rei
             if (!On || number < 1 || number > 4 || said[number] || flow.Now != GameFlow.State.Playing) return;
             said[number] = true;
             Now = number;
+            holds = false;
             shown = 0f;
             float voice = 0f;
             if (Said != null) foreach (Func<int, float> one in Said.GetInvocationList()) voice = Mathf.Max(voice, one(number));
@@ -93,20 +99,19 @@ namespace Rei
             if (Now == 0) return;
             shown += Time.deltaTime;
             left -= Time.deltaTime;
-            if (left <= Fades) Leave(false);
-            else if (IsDanger) Leave(true);
+            if (left <= 0f) Leave();
+            else if (left <= Fades) line.RemoveFromClassList("thought--on"); // it fades, and is still protected until it is gone
+            // Said every frame: a place that begins switches both on.
+            if (holds && Now != 0 && !flow.Holds) giantsLight.IsHeld = follower.IsHeld = true;
         }
 
-        // Something could catch the rabbit: the light has noticed it or lies on it, or what follows is close behind.
-        bool IsDanger =>
-            giantsLight.IsLit || giantsLight.State == LightState.Suspicious || giantsLight.State == LightState.Seen || giantsLight.State == LightState.Chase
-            || follower.Mind.State == FollowerState.Walks && follower.Mind.Behind < TooNear;
-
-        void Leave(bool early)
+        void Leave()
         {
             if (Now == 0) return;
             line.RemoveFromClassList("thought--on");
-            Gone?.Invoke(Now, shown, early);
+            if (holds && !flow.Holds) giantsLight.IsHeld = follower.IsHeld = false; // a catch that is being shown, or the climb into the bus, lets go of them itself
+            holds = false;
+            Gone?.Invoke(Now, shown);
             Now = 0;
         }
     }

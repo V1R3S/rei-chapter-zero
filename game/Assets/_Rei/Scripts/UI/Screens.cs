@@ -123,6 +123,7 @@ namespace Rei
         bool noticing; // the two seconds in which the rabbit sees what follows it: the dark bars of a film
         const float BarsAfter = 1.9f, SaidAfter = 10.1f; // seconds after the hero has reached the door: the bars close in, and the one sentence of the ending comes (it was 8.5 before the climb took two seconds)
         float inBus;
+        bool wroteSaid; // the sentence of this drive is written. Before, it was only written into an empty line: whoever played twice read the sentence of the first drive again
         VisualElement film, skipFill;
 
         void Hang(VisualElement parent, bool small)
@@ -231,7 +232,8 @@ namespace Rei
             float held = flow.SkipHeld;
             skip.EnableInClassList("skip--on", held > 0.02f);
             inBus = flow.Now == GameFlow.State.Bus ? inBus + Time.deltaTime : 0f;
-            if (inBus > 0f && said.text.Length == 0) { said.text = Texts.Seats(run.Lights); Texts.Direct(said); }
+            if (inBus <= 0f) wroteSaid = false;
+            else if (!wroteSaid) { wroteSaid = true; said.text = Texts.Seats(run.Lights); Texts.Direct(said); }
             // While the hero climbs into the bus you still see the whole road in front of the door, and the steps that come up behind it. The film begins when the door shuts.
             if (flow.Now == GameFlow.State.Bus) film.EnableInClassList("film--on", inBus > BarsAfter);
             said.EnableInClassList("film-line--on", inBus > SaidAfter); // it stays to the end of the seats: it means the most when the last one has sat down, or stands there

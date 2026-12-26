@@ -1,6 +1,6 @@
 # The map in words
 
-A walk from the first house to the bus. Written on 2026-12-23 for Khaled, for ChatGPT, and for whoever builds the places. The colors, the rain and the things of other makers were carried over to Midnight Rain on 2026-12-24: `docs/art-bible.md` decides the look. Left and right are always seen by someone who walks down the mountain. The exact numbers are in `docs/game-design.md`, the models in `docs/assets-wanted.md`, the picture prompts of the old violet look in `prompts/chatgpt-images.md`. Claude’s proposal: Khaled played it once (2026-12-24), and he can change every line. What he ordered after that run is worked in (2026-12-25), and so is what he ordered for the gorge, the cave and the road in the night to 2026-12-26. That part no person has played yet.
+A walk from the first house to the bus. Written on 2026-12-23 for Khaled, for ChatGPT, and for whoever builds the places. The colors, the rain and the things of other makers were carried over to Midnight Rain on 2026-12-24: `docs/art-bible.md` decides the look. Left and right are always seen by someone who walks down the mountain. The exact numbers are in `docs/game-design.md`, the models in `docs/assets-wanted.md`, the picture prompts of the old violet look in `prompts/chatgpt-images.md`. Claude’s proposal: Khaled played it once (2026-12-24), and he can change every line. What he ordered after that run is worked in (2026-12-25), and so is what he ordered for the gorge, the cave and the road in the night to 2026-12-26. That part no person has played yet, and neither what came later that day: walkways that fall, old planks that do not hold for long, one thought of the rabbit in each gate, and a new last picture.
 
 ## The whole mountain
 
@@ -15,7 +15,7 @@ Imagine one big mountain at night, cut like a cake, so you see everything from t
 
 You always go down and always forward, about 500 m. You never go back. When you turn around, you see the village high above you, smaller each time. Every light that went out is missing there.
 
-**What connects the places:** gold always means the goal or the way. A tall golden beam stands over the bus, thin and calm, and you see it from every open place. Warm windows and lanterns are its softer sisters: they lead on. There are no signs. Between two places is always a narrow, dark passage. The door behind you closes, you hear only your own steps, and on the other side the color of the world has changed.
+**What connects the places:** gold always means the goal or the way. A tall golden beam stands over the bus, thin and calm, and you see it from every open place. Warm windows and lanterns are its softer sisters: they lead on. There are no signs. Between two places is always a narrow, dark passage. The door behind you closes, you hear only your own steps, and on the other side the color of the world has changed. In each of these four passages the rabbit thinks one short line. It stands low in the picture, small and ivory, and goes by itself. Until it is gone, nothing can catch you.
 
 **Two ways through every place:** a safe one on the ground, from hiding place to hiding place. And a fast one higher up, for players who throw themselves from thing to thing and never stop.
 
@@ -38,7 +38,7 @@ You always go down and always forward, about 500 m. You never go back. When you 
 **Small things that tell the story:** eight plates on the table and nobody there. A door that is still open. A toy on the stairs. Smoke from only one chimney.
 **Colors and ground:** a dark teal night. Wet cobbles that glint a little near a lantern, plaster and mossy stone walls, roofs of red and dark tiles, warm windows, dark bluish-green trees and lawns.
 **Sound:** rain, wind, a loose shutter, one bell that never finishes its ring.
-**The end:** the village gate, a dark passage of ten metres. On the wall hangs the timetable: only one bus is left. The door falls shut. Then you hear steps that are not yours.
+**The end:** the village gate, a dark passage of ten metres. On the wall hangs the timetable: only one bus is left. The door falls shut. Then you hear steps that are not yours. The rabbit thinks: “Nobody is there. Nobody is ever there.”
 
 ## 2. The high grass
 
@@ -59,7 +59,7 @@ You always go down and always forward, about 500 m. You never go back. When you 
 **The fast way:** throw yourself from wall to wall, over the grass, without touching the ground between.
 **Colors and ground:** blue-green grass with silver tips, dark soil, pale stone walls.
 **Sound:** the grass. It rustles when you run, and also when you do not.
-**The end:** the mill. Inside, wooden wheels turn as high as a house. The back door leads out onto the edge of the gorge, to a stone bridge that has lost its middle.
+**The end:** the mill. Inside, wooden wheels turn as high as a house. The rabbit thinks: “It only stands still while I look.” The back door leads out onto the edge of the gorge, to a stone bridge that has lost its middle.
 
 ## 3. The gorge
 
@@ -69,20 +69,21 @@ New since 2026-12-26: narrow ledges, and something follows you (Khaled). Before,
 
 **The way**
 - **The first bridge** is broad and has lost its middle. One jump, and you are on the first tower.
-- **A ruined walkway,** as wide as a door, leads with one bend to the second tower. On the giant’s side a piece of its wall still stands. Somebody camped on the tower: a bed sheet is stretched there.
-- **The long bridge** goes across the gorge to the temple. A piece is missing near the tower. At its far end one post of its gate still stands, the other one has fallen.
+- **A walkway that does not hold,** as wide as a door, leads with one bend to the second tower. It is a row of five loose slabs on thin legs of rock: dark and smooth, each already broken in two, crooked, with gaps between them. A slab cracks under your foot and drops a second and a half later. You cannot stop here to look behind you. Somebody camped on the tower: a bed sheet is stretched there.
+- **The long bridge** goes across the gorge to the temple. A piece is missing near the tower. Beside the piece that stands alone in the middle, on the giant’s side, somebody has nailed old planks to two posts. They hide you, but after five seconds they fall into the mist. At its far end one post of its gate still stands, the other one has fallen.
 - **The third tower** carries the small temple with the broken roof.
-- **What comes then is not a tower.** Short pieces of walkway lead to a huge stone hand that sticks out of the mist. You run over its palm, past the forefinger, and jump to the tip of a finger that broke off. So there was another giant once.
-- **The last walkway** leads to the mouth of the cave. A piece of its wall still stands too.
+- **What comes then is not a tower.** Short pieces of walkway lead to a huge stone hand that sticks out of the mist. Beside the first one stand old planks again. You run over its palm, past the forefinger, and jump to the tip of a finger that broke off. So there was another giant once.
+- **The last walkway** leads to the mouth of the cave. It does not hold either: four loose slabs.
 - On the towers grow bent trees, and long cloth flags show you the wind. On the left a waterfall drops into the mist. You never hear it hit the ground.
-- Every jump is short and goes along the piece you land on. Whoever falls is back after about one second.
+- Every jump is short and goes along the piece you land on. Whoever falls is back after about one second, and every slab lies there again.
+- **You see what holds:** pale blocks with joints, on broad piers. The first bridge from the mill holds, and so does the long one.
 
-**What follows you** comes out of the mill and takes the same way, over every ledge and every gap.
-**How you hide:** behind a rock, a bed sheet that somebody has stretched, the last post of the long bridge, the wall of the temple, a finger, a nail, and on two walkways behind a piece of their own wall. While you wait there for the light, you hold with your eyes what stands on the bridge behind you.
+**What follows you** comes out of the mill and takes the same way, over every ledge and every gap. A slab that is gone does not stop it.
+**How you hide:** behind a rock, a bed sheet that somebody has stretched, the last post of the long bridge, the wall of the temple, a finger, a nail. These six hold for ever. The two sets of old planks hold for five seconds, and for the last one and a half of them they creak and shake. While you wait for the light, you hold with your eyes what stands on the bridge behind you.
 **The fast way:** there is none yet. The new gorge has one way.
 **Colors and ground:** deep teal and blue, rock held by brass staples, islands of earth with grass, walkways of old grey stone.
-**Sound:** wide wind, flags, small stones that go over the edge beside your foot. The steps behind you are louder here than in other places.
-**The end:** the opposite wall of rock has a mouth with stone teeth. You land on its tongue and go in.
+**Sound:** wide wind, flags, small stones that go over the edge beside your foot. A dry crack when you step on a loose slab, and a low rumble when it goes. The steps behind you are louder here than in other places.
+**The end:** the opposite wall of rock has a mouth with stone teeth. You land on its tongue and go in. The rabbit thinks: “It knows every step I take.”
 
 ## 4. The cave
 
@@ -100,7 +101,7 @@ New since 2026-12-26: narrow ledges, and something follows you (Khaled). Before,
 **The fast way:** through the deep hall on the smaller pillars at the side, without one look back.
 **Colors and ground:** nearly black teal, dark rough stone with a few puddles, cyan mushrooms, violet crystals (only here, and they grow out of the ground or a pillar, never on a bare wall), and gold through the cracks near the exit. It does not rain in here, it drips.
 **Sound:** drops, echo, your breath, its steps. No music.
-**The end:** a double door of old wood and iron. It hears you coming and creeps up, slowly, while something comes closer behind you. You turn round and stare at it. The only thing that tells you when to run is the warm light that grows on the pillars.
+**The end:** a double door of old wood and iron. It hears you coming and creeps up, slowly, while something comes closer behind you. You turn round and stare at it. The only thing that tells you when to run is the warm light that grows on the pillars. In the passage behind the door the rabbit thinks: “If I reach the bus, it stays here.”
 
 ## 5. The road
 
@@ -112,11 +113,12 @@ New since 2026-12-26: narrow ledges, and something follows you (Khaled). Before,
 - A small, dead petrol station with a roof on thin pillars. A telephone box. Its receiver hangs down and swings.
 - A big faded sign with a happy family and the name of the village.
 - Two broken walls, a car without wheels, and cracks in the road where grass grows.
+- **Two old barriers of planks** on the left half of the road: one between the first broken wall and the car, one just before the road becomes empty. They hide you for five seconds. Then they fall over and lie flat.
 - **From the second hiding place on the giant’s light is faster.** It still searches in pale green. What follows you is a little faster than in the gorge and stays closer behind you.
 - **Then almost nothing.** Forty metres of empty road. One street lamp has fallen across it and lies on broken blocks: jump over it or run around it. Beside it a cold fire and a chalk game: somebody waited here for the bus. The red edge of the light runs right behind you.
 - Luggage stands in two heaps left and right of the bus, so the only way is the open door.
 
-**How you hide:** beside the rolling wagons, on the dark side, as fast as they roll. Later behind the walls and the car.
+**How you hide:** beside the rolling wagons, on the dark side, as fast as they roll. Later behind the walls and the car. The barriers of planks only help for a moment.
 **The fast way:** over the wagons, from roof to roof.
 **Colors and ground:** wet slabs and cracked asphalt, rust, cold mist, and at the end the golden beam and the warmest light of the whole game.
 **Sound:** rails, wires, a motor that runs and waits for you, louder with every step. From the middle of the road the music pulls tighter.
@@ -124,6 +126,8 @@ New since 2026-12-26: narrow ledges, and something follows you (Khaled). Before,
 
 ## The drive out
 
-The bus turns and drives between the giant’s feet into a tunnel. You look out of the back window. There is the whole mountain, and you see every place you came through, one above the other. On the top burn the windows you have not lost. The road behind you is empty: nothing stands there and looks after you. Beside you sits everyone who lived behind one of them. The other seats are empty. In the dark bar under the picture stands one sentence: “An empty seat never stays empty.” Then it gets dark in the tunnel, and when the light is back, what followed you sits in one of the empty seats.
+The bus turns and drives between the giant’s feet into a tunnel. You look out of the back window. There is the whole mountain, and you see every place you came through, one above the other. On the top burn the windows you have not lost. The road behind you is empty: nothing stands there and looks after you. Beside you sits everyone who lived behind one of them. The other seats are empty. In the dark bar under the picture stands one sentence: “An empty seat never stays empty.” Then it gets dark in the tunnel, and when the light is back, what followed you sits in one of the empty seats. The one beside it does not react.
 
-**With all eight lights** no seat is free. Everyone greets you with a lantern. Then it gets dark for a moment, and it stands in the aisle behind the rabbit. Under the picture stands: “Everyone is on the bus.”
+**With all eight lights** no seat is free. Everyone greets you with a lantern. Then it gets dark for a moment, and it stands at the end of the aisle, a step behind the rabbit. They greet once more while it stands there, and nobody looks at it. Under the picture stands: “Everyone is on the bus.”
+
+**The last picture, in both endings:** the rabbit kneels at the back window, seen from the aisle. It turns its head round to what came along and looks at it. Then the picture closes. It is the only one in the bus that turns. With all eight lights you see what it looks at, dark on the left. With a lost light that one sits behind the camera.
