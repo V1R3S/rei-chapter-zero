@@ -149,9 +149,9 @@ What we did, with which tool, and what went wrong. **[All entries](docs/devlog/R
 
 | | Newest entries |
 |---|---|
+| 14 | [What gives way](docs/devlog/014-what-gives-way.md): walkways that fall, old planks that hold for five seconds, and one thought of the rabbit in each gate |
 | 13 | [Three places rebuilt](docs/devlog/013-three-places-rebuilt.md): narrow ledges in the gorge, nine figures in the cave, a run down the road, and a tool that was wrong |
 | 12 | [Thirty-nine models from Tripo](docs/devlog/012-thirty-nine-models-from-tripo.md): 38 more in one day, 23 in the game, and four things that went wrong |
-| 11 | [The first model from Tripo](docs/devlog/011-the-first-model-from-tripo.md): a crooked red telephone box, from five million triangles to 3,999 |
 
 ## Look inside
 

@@ -31,7 +31,7 @@ Models of 8 makers on Sketchfab (CC BY 4.0, changed by us), 23 texture sets from
 
 - **The event:** the timeline on the [official page](https://studio.tripo3d.ai/event/gamejam-2027) says for December 1, 2026: "Global registration opens and game creation begins" (read on 25 December 2026). Handing in is possible from January 1 to 31, 2027. That is a later step, not the start.
 - **Our work:** the first commit is `a1ca19d` from **22 December 2026**. The first grey cube ran in a browser on the same day.
-- **The proof:** the [history of the repository](https://github.com/V1R3S/rei-chapter-zero/commits/main) and the [devlog](../docs/devlog/README.md), entries 00 to 12.
+- **The proof:** the [history of the repository](https://github.com/V1R3S/rei-chapter-zero/commits/main) and the [devlog](../docs/devlog/README.md), entries 00 to 14.
 
 Ready-made tools and files of other makers existed before, of course: Unity, Blender, fonts, and the models, textures and sounds in part 2. They are not ours, and all of them are named.
 

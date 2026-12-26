@@ -226,7 +226,7 @@ Each part has its own list of points. The light holds at a point, moves to the n
 |---|---|---|---|
 | 1 Village | 3.4 m | 10.8 m/s | Searches street by street, seven parts with three to five points each. The start and the first crossing are never lit |
 | 2 High grass | 4.5 m | 12.6 m/s | Seven parts with four points each |
-| 3 Gorge | 4.4 m | 14.4 m/s | Six parts with four points each (seven, until two hiding places went on 2026-12-26). Sweeps the walkways and bridges and looks into the gaps between them. The first bridge is never lit, and neither are the last 22 m before the mouth |
+| 3 Gorge | 4.4 m | 14.4 m/s | Six parts with four points each (seven, until two hiding places went on 2026-12-26). Sweeps the walkways and bridges and looks into the gaps between them. The first bridge is never lit. The last stretch before the mouth is lit since the light was tuned again on 2026-12-26 (33 of 100 blind runs are caught there) |
 | 5 Road | 3 m | 16.2 m/s, from hiding place 2 (z 442) on 19.8 m/s | Three parts with four points each. Runs up and down the road, pale green while it searches. All its stops of one round together take 1.7 and 1.9 s in the first two parts and 1.2 s in the last one, before 2026-12-26 it was 2.4 to 2.7 s. After z 464 it comes after you |
 
 In the builder (`tools/world/`) these speeds stand as 12, 14, 16, 18 and 22. The game multiplies them by 0.9.

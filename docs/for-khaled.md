@@ -76,7 +76,7 @@ The official page and the dates are in `submission/checklist.md` and `docs/plan.
 | Gameplay video under 100 MB, real play only | None yet | Khaled plays and records once the gorge and the high grass are done. Claude makes it small |
 | Trailer, 30 to 90 seconds, with labels | A plan, `media/trailer/plan.md`. Nothing is filmed | Khaled records, Claude cuts it and draws the white-line scenes |
 | Cover | Done for itch.io: the moving cover, `media/itch/cover.gif`. The still one is `media/itch/cover.png` | Look at the jam form in January: does it take a moving picture? |
-| Devlog with tools and outside files | Entries 00 to 12, index in `docs/devlog/README.md`. The event page asks for "Text, screenshots or video (social links accepted)" | Nothing: our devlog counts as it is |
+| Devlog with tools and outside files | Entries 00 to 14, index in `docs/devlog/README.md`. The event page asks for "Text, screenshots or video (social links accepted)" | Nothing: our devlog counts as it is |
 
 ### The most important thing: Tripo
 
