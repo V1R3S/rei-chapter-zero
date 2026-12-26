@@ -53,7 +53,7 @@ public static partial class Player
         Time.captureDeltaTime = Dt;
         var done = new TaskCompletionSource<bool>(); int last = -1; bool heldBack = false; lookBack = false;
         var stack = new Stack<IEnumerator>();
-        stack.Push(what == "toy" ? Toy() : what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "idle" ? Idle() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "cave" ? CaveRules() : what == "ledge" ? LedgeRules() : what == "feel" ? Feel() : what.StartsWith("grid") ? Grid(what[4] - '0') : what == "switches" ? Switches() : what.StartsWith("whole") ? Whole(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "meet" ? Meet() : what.StartsWith("steps") ? Steps(what[5] - '0') : what == "feather" ? TakeFeather() : what.StartsWith("stand") ? Stand(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("camera") ? CameraWalk() : Shots());
+        stack.Push(what == "toy" ? Toy() : what.StartsWith("only") ? OnlyWay(what[4] - '0') : what == "safe" ? Follow("safe way", Map.SafeWay) : what == "fast" ? Follow("fast way", Map.FastWay) : what == "forest" ? Follow("forest way", Map.ForestWay) : what == "falls" ? Falls() : what == "idle" ? Idle() : what == "wild" ? Wild() : what == "follow" ? Followed() : what == "careful" ? WithLight(true) : what == "clumsy" ? WithLight(false) : what.StartsWith("careful") ? WithLight(true, what[7] - '0') : what.StartsWith("clumsy") ? WithLight(false, what[6] - '0') : what == "cave" ? CaveRules() : what == "loose" ? LooseRules() : what == "pace3" ? Pace(3) : what.StartsWith("weak") ? WeakRules(what.Length > 4 ? what[4] - '0' : 3) : what == "ledge" ? LedgeRules() : what == "feel" ? Feel() : what.StartsWith("grid") ? Grid(what[4] - '0') : what == "switches" ? Switches() : what.StartsWith("whole") ? Whole(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("bus") ? ToBus() : what == "opening" ? Opening() : what == "light" ? LightShots() : what == "meet" ? Meet() : what.StartsWith("steps") ? Steps(what[5] - '0') : what == "feather" ? TakeFeather() : what.StartsWith("stand") ? Stand(what.Length > 5 ? what[5] - '0' : 1) : what.StartsWith("camera") ? CameraWalk() : Shots());
         Action tick = null;
         tick = () =>
         {
@@ -422,6 +422,68 @@ public static partial class Player
         brain.IsBlind = true; at = 1; for (int i = 1; i < way.Length; i++) if ((new Vector2(way[i].x, way[i].z) - Flat(Pos)).magnitude < (new Vector2(way[at].x, way[at].z) - Flat(Pos)).magnitude) at = i; at++; lookBack = true; yield return To(way.Length - 2); lookBack = false;
         log.AppendLine(failed ? "  with the key held all the way: did not get through" : $"with the key held all the way from there: reached {Pos}"); Must(!failed, "the way cannot be run while looking behind");
         it.IsHarmless = false; log.AppendLine($"the narrow ways: {(bad == 0 ? "KEEP THEIR PROMISES" : bad + " BROKEN")}");
+    }
+
+    // Is the fairness model (Time.cs) as fast as the real rabbit? Runs the main way of a place with a blind light and writes for every stretch between two hiding places
+    // how long the model thinks it takes and how long it took. Where the rabbit is slower than the model, a run that the model calls clean is not clean.
+    static IEnumerator Pace(int number)
+    {
+        var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); var brain = UnityEngine.Object.FindAnyObjectByType<LightBrain>(); var it = UnityEngine.Object.FindAnyObjectByType<Follower>();
+        flow.StartAt(flow.PlaceNumber(number)); yield return Wait(0.8f); brain.IsBlind = true; it.IsHarmless = true; var chosen = Map.MainWay(number); var way = Map.InWorld(chosen); var parts = Map.Crossings(chosen); int part = 0; float left = clock;
+        for (int p = 1; p < way.Length - 1 && !failed; p++)
+        {
+            var to = new Vector2(way[p].x, way[p].z); float t0 = clock; if (way[p].how == 'j') yield return JumpTo(to, p); else yield return WalkTo(to); if (way[p].how == 'j') log.AppendLine($"    jump to point {p} (z {way[p].z:0.0}): {clock - t0:0.00} s");
+            if (way[p].hide > 0 && part < parts.Count) { float model = parts[part].run.Count / 30f; log.AppendLine($"  to hiding place {way[p].hide}: model {model:0.00} s, rabbit {clock - left:0.00} s, {(clock - left - model):+0.00;-0.00} s"); part++; left = clock; }
+        }
+        if (part < parts.Count) log.AppendLine($"  to the end: model {parts[part].run.Count / 30f:0.00} s, rabbit {clock - left:0.00} s (without the last point)"); it.IsHarmless = false;
+    }
+
+    // The promises of the walkways that give way (LooseSlab.cs): whoever runs across without stopping gets over. Whoever stands on a slab falls a second and a half after the crack,
+    // is back within two seconds, and finds the slab back in its place. Pictures: builds/check/loose-*.png
+    static IEnumerator LooseRules()
+    {
+        var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); var brain = UnityEngine.Object.FindAnyObjectByType<LightBrain>(); var it = UnityEngine.Object.FindAnyObjectByType<Follower>(); int bad = 0; int cracks = 0, drops = 0; float crackedAt = -1f, droppedAt = -1f;
+        void Must(bool ok, string what) { if (!ok) { bad++; log.AppendLine("  BROKEN: " + what); } }
+        Action<Vector3> crack = at => { cracks++; if (crackedAt < 0f) crackedAt = clock; }, drop = at => { drops++; if (droppedAt < 0f) droppedAt = clock; }; LooseSlab.Cracked += crack; LooseSlab.Dropped += drop;
+        flow.StartAt(flow.PlaceNumber(3)); yield return Wait(0.8f); brain.IsBlind = true; it.IsHarmless = true; var slabs = UnityEngine.Object.FindObjectsByType<LooseSlab>(FindObjectsInactive.Exclude);
+        var way = Map.InWorld(Map.GorgeWay); int at = 1; IEnumerator To(int point) { for (; at <= point && !failed; at++) { var to = new Vector2(way[at].x, way[at].z); if (way[at].how == 'j') yield return JumpTo(to, at); else yield return WalkTo(to); } }
+        // 1. The whole way without stopping, twice: nothing may throw the rabbit off
+        for (int round = 1; round <= 2 && !failed; round++) { at = 1; cracks = drops = 0; float t0 = clock; yield return To(way.Length - 2); log.AppendLine(failed ? $"  run {round}: did not get through" : $"run {round} without stopping: through in {clock - t0:0.0} s, {cracks} slabs cracked behind it, {drops} dropped, the rabbit never fell"); Must(!failed, "running across does not always work"); if (round == 1) { flow.StartAt(flow.PlaceNumber(3)); yield return Wait(0.8f); brain.IsBlind = true; it.IsHarmless = true; Must(slabs.All(s => !s.IsGone), "the slabs are not back when the place starts again"); } }
+        if (failed) yield break;
+        // 2. Steps onto the first slab and stands there
+        flow.StartAt(flow.PlaceNumber(3)); yield return Wait(0.8f); brain.IsBlind = true; it.IsHarmless = true; at = 1; int first = Array.FindIndex(way, p => p.how == 'j' && p.z > 230f); crackedAt = droppedAt = -1f; cracks = drops = 0; yield return To(first); stick = Vector2.zero;
+        ScreenCapture.CaptureScreenshot("../builds/check/loose-1-on-the-slab.png"); float y = Pos.y, t = 0f, fell = -1f, back = -1f; bool shot = false; while (t < 6f && back < 0f) { yield return null; t += Dt; if (!shot && crackedAt > 0f && clock - crackedAt > 1.2f) { shot = true; ScreenCapture.CaptureScreenshot("../builds/check/loose-2-it-trembles.png"); } if (fell < 0f && !hero.IsGrounded && Pos.y < y - 0.3f) fell = clock; if (fell > 0f && hero.IsGrounded && flow.Now == GameFlow.State.Playing && !flow.IsFalling && clock - fell > 0.3f) back = clock; }
+        log.AppendLine($"stands on the first slab: it cracked {(crackedAt < 0f ? "NEVER" : "at once")}, dropped {droppedAt - crackedAt:0.00} s after the crack, the rabbit was back on the ground {back - fell:0.00} s after it fell, at {Pos}");
+        Must(crackedAt > 0f && droppedAt > 0f, "the slab did not give way"); Must(Mathf.Abs(droppedAt - crackedAt - 1.5f) < 0.2f, "the warning is not a second and a half"); Must(back > 0f && back - fell < 2f, "the fall took longer than two seconds"); yield return Wait(0.3f); Must(slabs.All(s => !s.IsGone), "a slab is not back after the fall");
+        ScreenCapture.CaptureScreenshot("../builds/check/loose-3-back-again.png"); yield return Wait(0.1f);
+        LooseSlab.Cracked -= crack; LooseSlab.Dropped -= drop; it.IsHarmless = false; log.AppendLine($"the walkways that give way: {(bad == 0 ? "KEEP THEIR PROMISES" : bad + " BROKEN")}");
+    }
+
+    // The promises of weak cover (WeakCover.cs), in place 3 or 5: behind it the light cannot see you. It warns a second and a half before it goes. Then the light can see you there.
+    // When you leave in the warning, you get away. After a catch it stands again. Solid cover never does any of this. Pictures: builds/check/weak-*.png
+    static IEnumerator WeakRules(int number)
+    {
+        var flow = UnityEngine.Object.FindAnyObjectByType<GameFlow>(); var brain = UnityEngine.Object.FindAnyObjectByType<LightBrain>(); var it = UnityEngine.Object.FindAnyObjectByType<Follower>(); int bad = 0; int creaks = 0; float creakedAt = -1f, brokeAt = -1f;
+        void Must(bool ok, string what) { if (!ok) { bad++; log.AppendLine("  BROKEN: " + what); } }
+        Action<Vector3> creak = at => { creaks++; if (creakedAt < 0f) creakedAt = clock; }, broke = at => brokeAt = clock; WeakCover.Creaked += creak; WeakCover.Broke += broke;
+        flow.StartAt(flow.PlaceNumber(number)); yield return Wait(0.8f); brain.IsBlind = true; it.IsHarmless = true; var covers = UnityEngine.Object.FindObjectsByType<WeakCover>(FindObjectsInactive.Exclude).Where(c => c.GetComponentInParent<Place>().number == number).OrderBy(c => c.transform.position.z).ToArray();
+        log.AppendLine($"place {number}: {covers.Length} pieces of weak cover"); Must(covers.Length > 0, "no weak cover here"); int n = 0;
+        foreach (var cover in covers)
+        {
+            n++; creakedAt = brokeAt = -1f; creaks = 0; flow.StartAt(flow.PlaceNumber(number)); yield return Wait(0.5f); brain.IsBlind = true; it.IsHarmless = true;
+            // The place in its shadow: a metre and a half behind it, away from the lamp
+            Vector3 from = cover.transform.position, away = from - brain.Lamp; away.y = 0f; Vector3 spot = from + away.normalized * 1.5f; float ground = Map.Height(spot.x, spot.z, from.y + 1.5f); if (float.IsNaN(ground)) { for (float back = 1.2f; back > 0.4f && float.IsNaN(ground); back -= 0.2f) { spot = from + away.normalized * back; ground = Map.Height(spot.x, spot.z, from.y + 1.5f); } }
+            if (float.IsNaN(ground)) { Must(false, $"{cover.name}: no ground behind it"); continue; } spot.y = ground + 0.05f;
+            hero.Teleport(spot); yield return Wait(0.3f); bool darkBefore = !brain.CouldSeeStanding(Pos); float t0 = clock; if (n == 1) ScreenCapture.CaptureScreenshot($"../builds/check/weak{number}-1-behind-it.png");
+            bool shot = false; while (brokeAt < 0f && clock - t0 < cover.Holds + 3f) { yield return null; if (!shot && creakedAt > 0f && clock - creakedAt > 0.9f) { shot = true; if (n == 1) ScreenCapture.CaptureScreenshot($"../builds/check/weak{number}-2-it-creaks.png"); } }
+            yield return Wait(0.7f); bool litAfter = brain.CouldSeeStanding(Pos); if (n == 1) ScreenCapture.CaptureScreenshot($"../builds/check/weak{number}-3-gone.png"); yield return Wait(0.1f);
+            log.AppendLine($"  {cover.name} at ({from.x:0.0}, {from.z:0.0}): dark behind it {darkBefore}. It creaked after {creakedAt - t0:0.00} s, {creaks} times, and fell after {brokeAt - t0:0.00} s. Then the light can see the same spot: {litAfter}");
+            Must(darkBefore, $"{cover.name} does not hide the spot behind it"); Must(creakedAt > 0f && brokeAt > 0f, $"{cover.name} never broke"); Must(Mathf.Abs(brokeAt - creakedAt - 1.5f) < 0.25f, $"{cover.name}: the warning is not a second and a half"); Must(litAfter, $"{cover.name} fell, and the light still cannot see the spot");
+            hero.Teleport(spot); yield return Wait(0.3f); Must(!cover.IsBroken && !brain.CouldSeeStanding(Pos), $"{cover.name} does not stand again when the rabbit is put back");
+            // Leaves in the warning: it must hold, and rest again
+            float t1 = clock; while (cover.Stayed < cover.Holds - 0.6f && clock - t1 < cover.Holds + 1f) yield return null; hero.Teleport(spot - away.normalized * 0f + Vector3.up * 0f); /* put back: it stands again and has forgotten */ yield return Wait(0.2f); Must(!cover.IsBroken && cover.Stayed < 0.5f, $"{cover.name} does not forget when the rabbit is put back");
+        }
+        WeakCover.Creaked -= creak; WeakCover.Broke -= broke; it.IsHarmless = false; log.AppendLine($"weak cover in place {number}: {(bad == 0 ? "KEEPS ITS PROMISES" : bad + " BROKEN")}");
     }
 
     // The promises of the cave since 2026-12-26. The one that follows stands between two figures that look like it. It does not move before you have walked past it,

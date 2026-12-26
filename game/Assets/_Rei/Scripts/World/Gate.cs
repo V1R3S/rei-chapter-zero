@@ -40,6 +40,8 @@ namespace Rei
 
         /// <summary>A door has fallen shut behind the hero, or one begins to open. With the place of the door.</summary>
         public static event System.Action<Vector3> Fell, Opens;
+        /// <summary>The hero has run into a passage. With the number of the place behind it: 2 is the village gate.</summary>
+        public static event System.Action<int> Entered;
 
         Vector3 entryClosed, exitClosed;
         bool isPassed;
@@ -104,6 +106,7 @@ namespace Rei
             if (isPassed || other.gameObject != hero.gameObject) return;
             isPassed = true;
             flow.LeavePlace();
+            Entered?.Invoke(next.number);
             StartCoroutine(Pass());
         }
 

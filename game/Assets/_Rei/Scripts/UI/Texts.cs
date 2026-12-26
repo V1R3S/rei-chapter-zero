@@ -44,6 +44,11 @@ namespace Rei
             everyoneThere = { "Everyone is on the bus", "الجميع في الحافلة", "大家都上车了" }, emptySeat = { "An empty seat never stays empty", "المقعد الفارغ لا يبقى فارغًا", "空座位不会一直空着" }, mostDark = { "Most of the windows are dark", "معظم النوافذ مظلمة", "大多数窗户都黑了" },
             playAgain = { "Play again", "العب مرة أخرى", "再玩一次" }, lightsSaved = { "Lights saved", "الأضواء التي أنقذتها", "留住的灯光" }, time = { "Time", "الوقت", "时间" },
             best = { "Best", "الأفضل", "最佳" }, newBest = { "Your best so far", "أفضل نتيجة لك حتى الآن", "你的最好成绩" },
+            // What the rabbit thinks in the four gates (Thoughts.cs). Khaled's first drafts of 2026-12-26. They never say what follows it.
+            thought1 = { "Nobody is there. Nobody is ever there.", "لا أحد هناك. لا أحد هناك أبدًا.", "那里没有人。从来都没有人。" },
+            thought2 = { "It only stands still while I look.", "لا يقف ساكنًا إلا وأنا أنظر إليه.", "只有我看着它，它才不动。" },
+            thought3 = { "It knows every step I take.", "يعرف كل خطوة أخطوها.", "我走的每一步，它都知道。" },
+            thought4 = { "If I reach the bus, it stays here.", "إن وصلتُ إلى الحافلة، سيبقى هنا.", "只要我赶到巴士，它就会留在这里。" },
             names = { "English", "العربية", "中文" };
 
         /// <summary>In an Arabic menu names and numbers still run from left to right. Call it for everything under this element.</summary>
@@ -154,6 +159,10 @@ namespace Rei
         public static string EveryWindowDark => In(everyWindowDark);
         /// <summary>One sentence about the seats in the bus.</summary>
         public static string Seats(int lights) => In(lights == RunState.AllLights ? everyoneThere : lights > 3 ? emptySeat : mostDark);
+        /// <summary>What the rabbit thinks in a gate. 1: the village gate, 2: the mill, 3: the mouth of the cave, 4: the mine door.</summary>
+        public static string Thought(int gate) => In(gate == 1 ? thought1 : gate == 2 ? thought2 : gate == 3 ? thought3 : thought4);
+        /// <summary>How long a thought is, in letters of the English line: every language gets the same time.</summary>
+        public static int ThoughtLength(int gate) => (gate == 1 ? thought1 : gate == 2 ? thought2 : gate == 3 ? thought3 : thought4)[0].Length;
         public static string PlayAgain => In(playAgain);
         public static string LightsSaved => In(lightsSaved);
         public static string Time => In(time);

@@ -206,6 +206,9 @@ public static partial class Map
         // They have waited here for many nights: a cold fire on one side, a game in chalk on the other
         OnRoad("Cold_Fire", a, 5.0f, 483.4f, 205f, 0f); OnRoad("Chalk_Game", a, -4.1f, 481.6f, 6f, 0.055f);
         foreach (var (x, z, size, n) in new[] { (-9.4f, 477.4f, 1.7f, 61), (-8.7f, 479.6f, 0.9f, 62), (7.7f, 470.2f, 1.4f, 63), (7.3f, 491.2f, 1.9f, 64), (6.5f, 493.1f, 0.9f, 65), (-8.4f, 492.2f, 1.2f, 66) }) Boulder(x, RoadY(z) - 0.1f, z, size, n);
+        // Weak cover (WeakCover.cs, Khaled 2026-12-26): two old barriers of planks across the left half of the road, where no cover was. They hide you for a few seconds, then they fall over.
+        // Every cover that stood on the road before is solid, as it was: the wall, the car, the telephone box, the wagons, the loading house.
+        { var breakDust = BreakDust(); WeakBoards("Old barrier on the road", new Vector3(-3.9f, RoadY(435.4f), 435.4f), Quaternion.Euler(0f, 4f, 0f), 1.35f, false, breakDust, 3); WeakBoards("Old barrier before the last run", new Vector3(-3.6f, RoadY(461.6f), 461.6f), Quaternion.Euler(0f, -6f, 0f), 1.35f, false, breakDust, 4); }
         // Behind the door the side of the bus is full of suitcases: nobody can get in there
         Luggage(a);
         // The bus pulls you from the first step (Khaled, 2026-12-26): the light of its open door lies on the wet road and reaches towards you, and its headlights lie on the stones beside its nose.

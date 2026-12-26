@@ -16,6 +16,11 @@ public static partial class Map
 
     public struct Moment { public Vector3 at; public bool open; }
 
+    // In the gorge the model's light is a metre wider than the real one. A throw carries the rabbit up to 1.3 m above the walkway, and the beam comes from high in front:
+    // up there it reaches a metre further than on the ground (measured 2026-12-26: the model said 4.9 m beside the beam, the rabbit in the air was 4.1 m beside it and lit).
+    // So a run that the model calls clean has that metre to spare, and the light is tuned with it.
+    static float Wider => measured == 3 ? 1f : 0f;
+
     // The way as the hero runs it: one point for each tick, with the time for throws and getting up.
     public static List<(int hide, List<Moment> run)> Crossings(P[] way)
     {
@@ -47,7 +52,7 @@ public static partial class Map
         float most = 0f; LightState last = mind.State;
         for (int i = 0; i < run.Count; i++)
         {
-            bool lit = run[i].open && LightSight.InCone(Eye, mind.Aim, path.halfWidth, run[i].at);
+            bool lit = run[i].open && LightSight.InCone(Eye, mind.Aim, path.halfWidth + Wider, run[i].at);
             mind.GoTo(path.At(run[i].at, run[i].open)); mind.Step(Tick, lit, run[i].at, i > 0 ? (run[i].at - run[i - 1].at) / Tick : default);
             if (mind.State != last) { last = mind.State; where?.Add($"{last} at ({run[i].at.x:0},{run[i].at.z:0})"); }
             if (mind.Caught) return -1f; most = Mathf.Max(most, mind.Danger * settings.catchTime);
@@ -85,7 +90,9 @@ public static partial class Map
     // Moves the look points a little, many times, and keeps what is fairer. Prints them for the list in the builder.
     // best: how many per cent of blind runs should be caught. longest: seconds somebody may have to wait.
     // also: a second way through the same place, for example "air". Half of its blind runs should be caught.
-    public static string Tune(string which, int tries, float longest = 2.2f, float best = 0.4f, float reach = 5f, string also = null)
+    // clean: seconds. From 0 on, a start only counts as good when the rabbit is never in the light for longer than this: then the light is tuned for somebody who waits and watches,
+    // not only for somebody who gets through somehow.
+    public static string Tune(string which, int tries, float longest = 2.2f, float best = 0.4f, float reach = 5f, string also = null, float clean = -1f)
     {
         Physics.SyncTransforms(); var path = GameObject.Find("World").transform.Find(Here + "/Light").GetComponent<LightPath>(); var settings = Asset<LightSettings>("LightSettings"); var hiding = path.HidingPlaces(); var rnd = new System.Random(tries);
         var runs = Crossings(Named(which)); if (which == "road") runs.RemoveAt(runs.Count - 1); int warm = Mathf.RoundToInt(2f / Tick), step = 6, starts = Mathf.RoundToInt(20f / Tick / step); var second = also == null ? null : Crossings(Named(also));
@@ -94,7 +101,7 @@ public static partial class Map
             float bad = 0f;
             for (int c = 0; c < runs.Count; c++)
             {
-                var ok = Enumerable.Range(0, starts).Select(k => Try(path, settings, hiding, runs[c].run, warm + k * step) >= 0f).ToArray(); int wait = 0, most = 0; foreach (bool o in ok) { wait = o ? 0 : wait + 1; most = Mathf.Max(most, wait); } float caught = ok.Count(o => !o) / (float)starts, w = most * step * Tick;
+                var lit = Enumerable.Range(0, starts).Select(k => Try(path, settings, hiding, runs[c].run, warm + k * step)).ToArray(); var ok = lit.Select(l => l >= 0f && (clean < 0f || l <= clean)).ToArray(); int wait = 0, most = 0; foreach (bool o in ok) { wait = o ? 0 : wait + 1; most = Mathf.Max(most, wait); } float caught = lit.Count(l => l < 0f) / (float)starts, w = most * step * Tick; // how many are caught is steered to 'best', how long you wait is counted for a clean run
                 if (c == 0) bad += caught * 40f; else { bad += Mathf.Abs(caught - best) * 6f; } bad += Mathf.Max(0f, w - longest) * 8f + w * 0.3f;
             }
             if (second != null) foreach (var (_, run) in second) { var ok = Enumerable.Range(0, starts).Select(k => Try(path, settings, hiding, run, warm + k * step) >= 0f).ToArray(); int wait = 0, most = 0; foreach (bool o in ok) { wait = o ? 0 : wait + 1; most = Mathf.Max(most, wait); } bad += Mathf.Max(0f, ok.Count(o => !o) / (float)starts - 0.5f) * 20f + Mathf.Max(0f, most * step * Tick - 3f) * 2f; }
@@ -130,7 +137,7 @@ public static partial class Map
         var path = (LightPath)typeof(LightBrain).GetField("path", Inside).GetValue(brain); var part = typeof(LightPath).GetField("now", Inside); object was = part.GetValue(path);
         try { return Goes(); } finally { part.SetValue(path, was); }
         bool Goes() {
-        for (int i = 0; i < run.Count; i++) { if (measured == 5 && run[i].at.z > SprintZ) return true; test.GoTo(path.At(run[i].at, run[i].open)); test.Step(Tick, run[i].open && LightSight.InCone(Eye, test.Aim, brain.HalfWidth, run[i].at), run[i].at, default); if (test.Danger * brain.Settings.catchTime > allowed) return false; }
+        for (int i = 0; i < run.Count; i++) { if (measured == 5 && run[i].at.z > SprintZ) return true; test.GoTo(path.At(run[i].at, run[i].open)); test.Step(Tick, run[i].open && LightSight.InCone(Eye, test.Aim, brain.HalfWidth + Wider, run[i].at), run[i].at, default); if (test.Danger * brain.Settings.catchTime > allowed) return false; }
         return true; }
     }
 

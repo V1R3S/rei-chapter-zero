@@ -55,9 +55,12 @@ namespace Rei
             if (darkTime >= DarkFor) Point = feet;
         }
 
-        /// <summary>Ground under the middle and under every side of the hero.</summary>
+        /// <summary>Ground under the middle and under every side of the hero. A slab that gives way is no place to wake up on (LooseSlab).</summary>
         public static bool IsSolid(Vector3 feet, int ground) => At(feet + Vector3.forward * Around, ground) && At(feet + Vector3.back * Around, ground)
-            && At(feet + Vector3.left * Around, ground) && At(feet + Vector3.right * Around, ground);
+            && At(feet + Vector3.left * Around, ground) && At(feet + Vector3.right * Around, ground) && !IsLoose(feet, ground);
+
+        static bool IsLoose(Vector3 feet, int ground) =>
+            Physics.Raycast(feet + Vector3.up * Step, Vector3.down, out RaycastHit under, 2f * Step, ground, QueryTriggerInteraction.Ignore) && under.collider.GetComponentInParent<LooseSlab>();
 
         static bool At(Vector3 point, int ground) =>
             Physics.Raycast(point + Vector3.up * Step, Vector3.down, 2f * Step, ground, QueryTriggerInteraction.Ignore);

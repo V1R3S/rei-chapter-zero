@@ -1177,3 +1177,48 @@ MonoBehaviour:
     - 0.089125104
     - 0.089125104
     - 0.089125104
+  - name: stone_crack
+    group: 5
+    loops: 0
+    inSpace: 1
+    far: 30
+    full: 2
+    varies: 1
+    waits: 0
+    seconds: 0.5
+    clips:
+    - {fileID: 8300000, guid: e9687ecfdd067af4fb88c149d2d3d7b0, type: 3}
+    - {fileID: 8300000, guid: 518ffef664252ec49abb99607a5c1156, type: 3}
+    gains:
+    - 0.17782794
+    - 0.17782794
+  - name: stone_falls
+    group: 6
+    loops: 0
+    inSpace: 1
+    far: 40
+    full: 3
+    varies: 1
+    waits: 0
+    seconds: 1.4
+    clips:
+    - {fileID: 8300000, guid: 6590a353f31a8434ebbdff4151d2e71b, type: 3}
+    - {fileID: 8300000, guid: 2963429f3c1bc4f4bb9f449196e1365b, type: 3}
+    gains:
+    - 0.22387213
+    - 0.22387213
+  - name: wood_breaks
+    group: 5
+    loops: 0
+    inSpace: 1
+    far: 30
+    full: 2
+    varies: 1
+    waits: 0
+    seconds: 0.95
+    clips:
+    - {fileID: 8300000, guid: ae490ed38314e584d831d07c934350dc, type: 3}
+    - {fileID: 8300000, guid: ea141cf76a6adba458de929a95287073, type: 3}
+    gains:
+    - 0.19952624
+    - 0.19952624

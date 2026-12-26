@@ -141,3 +141,9 @@ bridge_creak-4	bridge_creak	details	0	1	22	0	-19	1.100000	1	0
 gravel_edge-1	gravel_edge	details	0	1	16	0	-21	0.750000	1	0
 gravel_edge-2	gravel_edge	details	0	1	16	0	-21	0.750000	1	0
 gravel_edge-3	gravel_edge	details	0	1	16	0	-21	0.750000	1	0
+stone_crack-1	stone_crack	warnings	0	1	30	2	-15	0.500000	1	0
+stone_crack-2	stone_crack	warnings	0	1	30	2	-15	0.500000	1	0
+stone_falls-1	stone_falls	details	0	1	40	3	-13	1.400000	1	0
+stone_falls-2	stone_falls	details	0	1	40	3	-13	1.400000	1	0
+wood_breaks-1	wood_breaks	warnings	0	1	30	2	-14	0.950000	1	0
+wood_breaks-2	wood_breaks	warnings	0	1	30	2	-14	0.950000	1	0

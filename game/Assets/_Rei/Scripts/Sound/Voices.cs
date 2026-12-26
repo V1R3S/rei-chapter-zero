@@ -93,6 +93,13 @@ namespace Rei
             return cues[name];
         }
 
+        /// <summary>Seconds of a sound, or 0 when no sound has this name: for a voice that is added later.</summary>
+        public float LengthOf(string name)
+        {
+            SoundBank.Cue cue = System.Array.Find(bank.cues, one => one.name == name);
+            return cue != null && cue.clips.Length > 0 && cue.clips[0] ? cue.clips[0].length : 0f;
+        }
+
         // ------------------------------------------------------------ once
 
         /// <summary>after: seconds until it begins.</summary>

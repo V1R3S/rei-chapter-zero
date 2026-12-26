@@ -66,6 +66,11 @@ namespace Rei
             flow.Changed += OnFlow;
             flow.PausedChanged += OnPause;
             Gate.Fell += OnGateFell;
+            Thoughts.Said += OnThought;
+            LooseSlab.Cracked += OnSlabCracked;
+            LooseSlab.Dropped += OnSlabDropped;
+            WeakCover.Creaked += OnCoverCreaked;
+            WeakCover.Broke += OnCoverBroke;
             Gate.Opens += OnGateOpens;
             heroLook.Stepped += OnFoot;
             heroLook.Landed += OnLanded;
@@ -92,6 +97,11 @@ namespace Rei
             flow.Changed -= OnFlow;
             flow.PausedChanged -= OnPause;
             Gate.Fell -= OnGateFell;
+            Thoughts.Said -= OnThought;
+            LooseSlab.Cracked -= OnSlabCracked;
+            LooseSlab.Dropped -= OnSlabDropped;
+            WeakCover.Creaked -= OnCoverCreaked;
+            WeakCover.Broke -= OnCoverBroke;
             Gate.Opens -= OnGateOpens;
             heroLook.Stepped -= OnFoot;
             heroLook.Landed -= OnLanded;
@@ -277,6 +287,21 @@ namespace Rei
         // You step out onto the road, and it honks once from the end of it: it is there, and it waits for you.
         void HonkNear() => voices.PlayAt("bus_honk", bus.position, 1f, 0.5f, true);
         void OnGateFell(Vector3 at) => voices.PlayAt("gate_falls", at);
+        // A thought of the rabbit in a gate (Thoughts.cs). It has a voice as soon as a sound of its name is in audio/cues.tsv: thought_1 to thought_4,
+        // or thought_1_ar and thought_1_zh for the player's language. Until then it is only read. Answers how many seconds the voice speaks.
+        float OnThought(int number)
+        {
+            string name = "thought_" + number, own = name + (Texts.Language == Language.Arabic ? "_ar" : Texts.Language == Language.Chinese ? "_zh" : "");
+            if (voices.LengthOf(own) <= 0f) own = name;
+            float seconds = voices.LengthOf(own);
+            if (seconds > 0f) voices.Play(own);
+            return seconds;
+        }
+        // What gives way (Khaled, 2026-12-26): a slab of a walkway cracks under your foot and drops, weak cover creaks and falls over.
+        void OnSlabCracked(Vector3 at) => voices.PlayAt("stone_crack", at);
+        void OnSlabDropped(Vector3 at) { voices.PlayAt("stone_falls", at); voices.PlayAt("gravel_edge", at, 1f, 0.15f); }
+        void OnCoverCreaked(Vector3 at) => voices.PlayAt("bridge_creak", at);
+        void OnCoverBroke(Vector3 at) => voices.PlayAt("wood_breaks", at);
         void OnGateOpens(Vector3 at) => voices.PlayAt("gate_opens", at);
         void OnTouched() => voices.Touch("button_over");
         void OnPressed() => voices.Touch("button_press");
