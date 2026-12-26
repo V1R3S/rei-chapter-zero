@@ -10,13 +10,15 @@ namespace Rei
     /// the controls the whole time. A line never shows while something can catch you. In the gate nothing can. But a gate is a second
     /// and a half of running, and a line needs three seconds to be read: so the safety of the gate lasts as long as its line. Until the
     /// line has gone, the light does not look and what follows does not walk, also for somebody who stops behind the door to read.
-    /// The lines are in Texts.cs. A voice needs no new code: a sound called thought_1 to thought_4 in audio/cues.tsv is played
+    /// A fifth thought comes in the bus, in the last picture, when the rabbit turns its head: it says the rule of the whole game in plain words,
+    /// for a player who did not get it, and still gives the thing no name. It stands in the picture, above the sentence of the film.
+    /// The lines are in Texts.cs. A voice needs no new code: a sound called thought_1 to thought_5 in audio/cues.tsv is played
     /// with its line (thought_1_ar or thought_1_zh for another language), and the line stays as long as the voice speaks.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public class Thoughts : MonoBehaviour
     {
-        /// <summary>One line turns all four thoughts off.</summary>
+        /// <summary>One line turns all five thoughts off.</summary>
         public const bool On = true;
 
         const float Reading = 1.3f, PerLetter = 0.06f; // seconds for every line, and for each letter of its English text
@@ -28,18 +30,21 @@ namespace Rei
         [SerializeField] LightBrain giantsLight;
         [SerializeField] Follower follower;
 
-        /// <summary>A thought begins, 1 to 4. Whoever has a voice for it says how many seconds it speaks.</summary>
+        /// <summary>A thought begins, 1 to 5. Whoever has a voice for it says how many seconds it speaks.</summary>
         public static event Func<int, float> Said;
         /// <summary>A thought has gone. With its number and the seconds it was there.</summary>
         public static event Action<int, float> Gone;
 
-        /// <summary>The thought on the screen now, 1 to 4, or 0.</summary>
+        /// <summary>The thought on the screen now, 1 to 5, or 0.</summary>
         public int Now { get; private set; }
+        /// <summary>A thought is on the screen. The last picture of the bus film waits for it when a voice speaks longer than the picture.</summary>
+        public static bool IsThinking { get; private set; }
 
         Label line;
         float left, shown;
         bool holds; // the next place has begun, and its dangers wait for the line
-        readonly bool[] said = new bool[5];
+        readonly bool[] said = new bool[6];
+        const int InTheBus = 5;
 
         void OnEnable()
         {
@@ -47,6 +52,7 @@ namespace Rei
             line.AddToClassList("thought");
             Layers.Put(GetComponent<UIDocument>().rootVisualElement, line, Layers.Hints);
             Gate.Entered += Think;
+            Ending.RabbitLooksRound += ThinkInTheBus;
             run.PlaceStarted += OnPlace;
             flow.Changed += OnState;
             Texts.Changed += Write;
@@ -55,9 +61,11 @@ namespace Rei
         void OnDisable()
         {
             Gate.Entered -= Think;
+            Ending.RabbitLooksRound -= ThinkInTheBus;
             run.PlaceStarted -= OnPlace;
             flow.Changed -= OnState;
             Texts.Changed -= Write;
+            IsThinking = false;
             line.RemoveFromHierarchy();
         }
 
@@ -71,12 +79,22 @@ namespace Rei
         // The drive out, the end, the title: no thought stays over them.
         void OnState(GameFlow.State state) { if (state != GameFlow.State.Playing) Leave(); }
 
+        // The last picture of the bus film. Nothing waits for this line: nothing can catch anybody there.
+        void ThinkInTheBus() { if (On && flow.Now == GameFlow.State.Bus) Show(InTheBus); }
+
         // The door falls shut behind the rabbit: nobody can see in, and what follows stands still (GameFlow.LeavePlace).
         void Think(int nextPlace)
         {
             int number = nextPlace - 1;
             if (!On || number < 1 || number > 4 || said[number] || flow.Now != GameFlow.State.Playing) return;
+            Show(number);
+        }
+
+        void Show(int number)
+        {
             said[number] = true;
+            IsThinking = true;
+            line.EnableInClassList("thought--film", number == InTheBus);
             Now = number;
             holds = false;
             shown = 0f;
@@ -111,6 +129,7 @@ namespace Rei
             line.RemoveFromClassList("thought--on");
             if (holds && !flow.Holds) giantsLight.IsHeld = follower.IsHeld = false; // a catch that is being shown, or the climb into the bus, lets go of them itself
             holds = false;
+            IsThinking = false;
             Gone?.Invoke(Now, shown);
             Now = 0;
         }

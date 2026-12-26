@@ -75,7 +75,7 @@ One map, always downhill. Every place has its own ground, its own things, and it
 
 **The ending:** you look out of the back window. On the mountain the windows burn that you have not lost. Everyone who lived behind one of them sits in the bus. For every house that went dark a seat stays empty. In the lower dark bar of the film stands one sentence about the seats, where it means something. When the bus drives into the tunnel, what follows you sits down in one of the empty seats. The one beside it does not react. If you still have all eight lives, there is no free seat for it. Then the passengers greet you: one lantern after the other jumps up, from the last row to the first, twice. After that it stands at the end of the aisle, a step behind the rabbit, and they greet once more while it stands there. Nobody looks at it. The sentence says “Everyone is on the bus”.
 
-**Nobody else sees it** (Khaled, 2026-12-26). The last picture is the same in both endings: the rabbit at the back window, seen from the aisle. It turns its head round to what came along (1.3 s), looks at it (1.5 s), and the picture closes. It is the only one in the bus that turns. With all eight lives you see what it looks at. With a lost life that one sits behind the camera. No reflection in the window, no second twist.
+**Nobody else sees it** (Khaled, 2026-12-26). The last picture is the same in both endings: the rabbit at the back window, seen from the aisle. It turns its head round to what came along (1.3 s), looks at it (2 s), and the picture closes. When it begins to turn, its fifth thought comes: “Nobody else can see it.” (see “The story on top”). It is the only one in the bus that turns. With all eight lives you see what it looks at. With a lost life that one sits behind the camera. No reflection in the window, no second twist.
 
 **It is in the bus every time.** Until 2026-12-26 the perfect game was the only one in which you really escaped, because with all eight lives it stayed behind on the road. That was Claude’s proposal. Khaled’s order for the story has it in the aisle, so this question is answered. **Khaled still has to say:** with a lost life the one in the seat turns its head to the camera before the rabbit turns. It did so before, and it still does.
 
@@ -83,7 +83,7 @@ One map, always downhill. Every place has its own ground, its own things, and it
 
 Khaled’s decision of 2026-12-26: “What follows the rabbit is not a monster that hunts it. It is the part of itself that it wants to leave behind on the mountain. Only the rabbit can see it. That is why it stands still when you face it and comes closer when you look away.” **The game never says what it is.** The player works it out. No key, no rule and no screen is new: only what the rules mean.
 
-It is told in the four gates. In each of them the rabbit thinks one line (`Thoughts.cs`): small, ivory, low in the picture, without a box, like the sentence in the bus. It comes once in a game and goes by itself, and you keep the controls the whole time. The village has no line, because nothing follows you there yet.
+It is told in the four gates, and once more in the last picture of the bus. In each gate the rabbit thinks one line (`Thoughts.cs`): small, ivory, low in the picture, without a box, like the sentence in the bus. It comes once in a game and goes by itself, and you keep the controls the whole time. The village has no line, because nothing follows you there yet.
 
 | Gate | When | The line (Khaled’s first draft) | How long |
 |---|---|---|---|
@@ -91,11 +91,14 @@ It is told in the four gates. In each of them the rabbit thinks one line (`Thoug
 | 2 The mill | You have seen it in the grass | “It only stands still while I look.” | 3.3 s |
 | 3 The mouth of the cave | It has followed you across the gorge | “It knows every step I take.” | 2.9 s |
 | 4 The mine door | After the cave | “If I reach the bus, it stays here.” | 3.3 s |
+| 5 No gate: the bus | The last picture, when the rabbit turns its head to what came along | “Nobody else can see it.” (Claude’s first draft) | 2.7 s |
 
 - **The safety of a gate lasts as long as its line** (Claude’s change to the idea). A gate is only about 1.2 s of running, and a line needs about three seconds to be read. So a line cannot end inside its gate, and whoever stopped behind the door to read could be caught while reading. Now the light does not look and what follows does not walk until the line is gone. The price: up to about 2.5 s more safety at the start of three places, once in a game. (In the cave the real one waits at its place anyway.)
+- **The fifth line is for players who did not get it** (Khaled, 2026-12-26, after seeing the story: “let him make the meaning clear for the players just in case they don't get it”). It says the rule in plain words and still gives the thing no name. It stands in the picture just above the low bar, so the sentence of the ending stays as it is. Nothing waits for it, because nothing can catch anybody in the bus. The last picture is half a second longer for it.
+- **Open for Khaled, Claude’s proposals:** the wording of the fifth line. If it should be clearer still, there are two stronger ways, both not built: another sentence under the picture for the ending with all eight lives, or a short line on the result card. Claude’s opinion: the fifth line is enough. Anything that names the thing breaks the rule that the game never says what it is.
 - **How long a line stays:** 1.3 s and 0.06 s for each letter of its English text, the same in every language.
-- **A voice can come later without new code** (ElevenLabs, not made yet): a sound with the name `thought_1` to `thought_4` in `audio/cues.tsv`, or `thought_1_ar` and `thought_1_zh` for the other languages. Then the line stays as long as the voice speaks and half a second more.
-- **One line of code turns all four off:** `Thoughts.On`.
+- **A voice can come later without new code** (ElevenLabs, not made yet): a sound with the name `thought_1` to `thought_5` in `audio/cues.tsv`, or `thought_1_ar` and `thought_1_zh` for the other languages. Then the line stays as long as the voice speaks and half a second more. The last picture of the bus waits for its line too, up to five seconds longer, so a voice for the fifth line is not cut off.
+- **One line of code turns all five off:** `Thoughts.On`.
 
 ## The first minute
 
@@ -257,7 +260,7 @@ The narrow lens has a price: in the gorge and on the road you do not always see 
 - **Pause:** continue, start again, back to the title, sound, music, mouse speed, language. The camera never shakes and nothing flashes, so there is no switch for it. “Sound” makes everything quieter, “Music” only the music.
 - **How the menus look:** a sheet of night-blue cloth with a stitched hem, tickets as buttons, and a short seam with a red cross under every headline. One ticket on each screen is golden: the start, or the button you are on (and the language you have chosen). The red cross in the corner of a sheet closes it. The rules are in `docs/art-bible.md`.
 - **No life left:** the last window of the village. Its light dies, and somebody else looks out of it. Then you are back in your place with four lives.
-- **In the bus:** the drive out is a film between two dark bars. They close in when the door shuts: the climb before it is still the game. First you see the bus drive off, from the empty road, then the mountain out of the back window, then the seats, and last the rabbit at its window, which turns its head. From the door to the end card it takes about 26 s with all eight lives and 22 s with fewer (measured, about four seconds longer than before the last picture). In the lower bar stands one sentence, from about ten seconds after you have reached the door to the end: “Everyone is on the bus”, “An empty seat never stays empty” or “Most of the windows are dark”.
+- **In the bus:** the drive out is a film between two dark bars. They close in when the door shuts: the climb before it is still the game. First you see the bus drive off, from the empty road, then the mountain out of the back window, then the seats, and last the rabbit at its window, which turns its head. There its fifth thought stands in the picture, just above the lower bar. From the door to the end card it takes about 26.5 s with all eight lives and 22.3 s with fewer (measured, more than four seconds longer than before the last picture). In the lower bar stands one sentence, from about ten seconds after you have reached the door to the end: “Everyone is on the bus”, “An empty seat never stays empty” or “Most of the windows are dark”.
 - **End:** the village from above with the windows that still burn, and a small card: up to three stars, your time, the best time, “Play again”, “Back to the title”, and under them “Chapter Zero. More is coming.” and in gold “Next stop: Borrowed Shade.” That is the name of stage 2 (`docs/stage-2.md`).
 
 ## Texts
@@ -306,6 +309,7 @@ The Arabic and Chinese were written by Claude and still need a native reader. Al
 | thought2 (the mill) | It only stands still while I look. | 只有我看着它，它才不动。 | لا يقف ساكنًا إلا وأنا أنظر إليه. |
 | thought3 (the mouth of the cave) | It knows every step I take. | 我走的每一步，它都知道。 | يعرف كل خطوة أخطوها. |
 | thought4 (the mine door) | If I reach the bus, it stays here. | 只要我赶到巴士，它就会留在这里。 | إن وصلتُ إلى الحافلة، سيبقى هنا. |
+| thought5 (the last picture in the bus) | Nobody else can see it. | 除了我，谁也看不见它。 | لا أحد غيري يراه. |
 
 This table is a copy of `Scripts/UI/Texts.cs`, which the game uses. The lines of the credits are only there. The texts of the cards that are gone (walk, jump, look, pause, the old "Look behind you") and "Lights saved" still lie in that file, but nothing shows them. The same is true for the three texts of the glide card, as long as the glide is switched off.
 

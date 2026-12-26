@@ -17,7 +17,7 @@
 - [ ] **4. [Beauty corner](steps/4-beauty-corner.md):** the village is finished, with its sounds. Waiting for Khaled: play it and listen to it
 - [ ] **5. [Full game](steps/5-full-game.md):** all five places, the bus and the ending stand in their real look and have their sounds. Waiting for Khaled and for players
   - [ ] The gorge, the cave, the road and the ending, built again in the night to 2026-12-26. Checked by scripts only. Decided by Khaled on 2026-12-26: the new gorge stays, the glide stays off (`Map.GorgeOld`), and it is in the bus every time, also after a perfect game. Waiting for Khaled: he plays them
-  - [ ] What gives way (walkways, old planks) and the story on top (four lines, the last picture), built later on 2026-12-26. Checked by scripts only. Waiting for Khaled: he plays them, rewrites the four lines if he wants (`docs/texts-to-check.md`), and says if five seconds behind the planks feel right
+  - [ ] What gives way (walkways, old planks) and the story on top (five lines, the last picture), built later on 2026-12-26. Checked by scripts only. Waiting for Khaled: he plays them, rewrites the five lines if he wants (`docs/texts-to-check.md`), and says if five seconds behind the planks feel right
 - [ ] **6. [Polish](steps/6-polish.md):** visual review passed. Fresh reviewers judge pictures from all over the map (`Map.Sweep`), and the look does not reach the target pictures yet
 - [ ] **7. [Submission](steps/7-submission.md):** every checklist item uploaded and tested
 

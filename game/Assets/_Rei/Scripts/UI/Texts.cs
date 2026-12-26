@@ -49,6 +49,8 @@ namespace Rei
             thought2 = { "It only stands still while I look.", "لا يقف ساكنًا إلا وأنا أنظر إليه.", "只有我看着它，它才不动。" },
             thought3 = { "It knows every step I take.", "يعرف كل خطوة أخطوها.", "我走的每一步，它都知道。" },
             thought4 = { "If I reach the bus, it stays here.", "إن وصلتُ إلى الحافلة، سيبقى هنا.", "只要我赶到巴士，它就会留在这里。" },
+            // The fifth thought, in the bus, when the rabbit turns its head (Khaled, 2026-12-26: clear enough for a player who did not get it, and still no name for it). A first draft.
+            thought5 = { "Nobody else can see it.", "لا أحد غيري يراه.", "除了我，谁也看不见它。" },
             names = { "English", "العربية", "中文" };
 
         /// <summary>In an Arabic menu names and numbers still run from left to right. Call it for everything under this element.</summary>
@@ -159,10 +161,11 @@ namespace Rei
         public static string EveryWindowDark => In(everyWindowDark);
         /// <summary>One sentence about the seats in the bus.</summary>
         public static string Seats(int lights) => In(lights == RunState.AllLights ? everyoneThere : lights > 3 ? emptySeat : mostDark);
-        /// <summary>What the rabbit thinks in a gate. 1: the village gate, 2: the mill, 3: the mouth of the cave, 4: the mine door.</summary>
-        public static string Thought(int gate) => In(gate == 1 ? thought1 : gate == 2 ? thought2 : gate == 3 ? thought3 : thought4);
+        /// <summary>What the rabbit thinks in a gate. 1: the village gate, 2: the mill, 3: the mouth of the cave, 4: the mine door. 5: in the bus, when it looks round.</summary>
+        public static string Thought(int gate) => In(ThoughtOf(gate));
+        static string[] ThoughtOf(int number) => number == 1 ? thought1 : number == 2 ? thought2 : number == 3 ? thought3 : number == 4 ? thought4 : thought5;
         /// <summary>How long a thought is, in letters of the English line: every language gets the same time.</summary>
-        public static int ThoughtLength(int gate) => (gate == 1 ? thought1 : gate == 2 ? thought2 : gate == 3 ? thought3 : thought4)[0].Length;
+        public static int ThoughtLength(int gate) => ThoughtOf(gate)[0].Length;
         public static string PlayAgain => In(playAgain);
         public static string LightsSaved => In(lightsSaved);
         public static string Time => In(time);

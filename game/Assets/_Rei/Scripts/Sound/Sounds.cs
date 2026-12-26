@@ -287,7 +287,7 @@ namespace Rei
         // You step out onto the road, and it honks once from the end of it: it is there, and it waits for you.
         void HonkNear() => voices.PlayAt("bus_honk", bus.position, 1f, 0.5f, true);
         void OnGateFell(Vector3 at) => voices.PlayAt("gate_falls", at);
-        // A thought of the rabbit in a gate (Thoughts.cs). It has a voice as soon as a sound of its name is in audio/cues.tsv: thought_1 to thought_4,
+        // A thought of the rabbit, in a gate or in the bus (Thoughts.cs). It has a voice as soon as a sound of its name is in audio/cues.tsv: thought_1 to thought_5,
         // or thought_1_ar and thought_1_zh for the player's language. Until then it is only read. Answers how many seconds the voice speaks.
         float OnThought(int number)
         {

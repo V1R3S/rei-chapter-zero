@@ -1,16 +1,16 @@
 # Texts to check
 
-Every text of the game, 77 in all, copied from the code (`game/Assets/_Rei/Scripts/UI/Texts.cs`) on 2026-12-25: English, Arabic and Simplified Chinese. The gorge, the cave and the road of the night to 2026-12-26 brought no new text and changed none. **Later that day four came in: what the rabbit thinks in the gates.** They stand right below, because they are the ones Khaled wants to rewrite.
+Every text of the game, 78 in all, copied from the code (`game/Assets/_Rei/Scripts/UI/Texts.cs`) on 2026-12-25: English, Arabic and Simplified Chinese. The gorge, the cave and the road of the night to 2026-12-26 brought no new text and changed none. **Later that day five came in: what the rabbit thinks, four times in the gates and once in the bus.** They stand right below, because they are the ones Khaled wants to rewrite.
 
 Claude wrote the Arabic and the Chinese. **No native reader has checked them yet.** They will change later.
 
 **To correct one:** write the new words into the last column, or just tell Claude the name in the first column and the new words.
 
-## What the rabbit thinks in the four gates
+## What the rabbit thinks in the four gates and in the bus
 
-New on 2026-12-26. The English lines are Khaled's first drafts, used as they are. The Arabic and the Chinese are translations by Claude. One line in each gate, once in a game. The village itself has no line, because nothing follows you there yet.
+New on 2026-12-26. The English lines of the four gates are Khaled's first drafts, used as they are. The English of the fifth is a first draft by Claude: Khaled asked that the meaning is made clear for players who do not get it. He can rewrite it or refuse it. The Arabic and the Chinese are translations by Claude. One line in each gate and one in the bus, once in a game. The village itself has no line, because nothing follows you there yet.
 
-**When you rewrite one:** never say what it is that follows the rabbit. Keep it short: a line stays 1.3 seconds and 0.06 more for each letter of the English text, about three seconds, in every language. After a change of a Chinese line the font file must be made again (`Map.Fonts()`), because it holds only the letters we use. Tell Claude, then it happens.
+**When you rewrite one:** never say what it is that follows the rabbit. Keep it short: a line stays 1.3 seconds and 0.06 more for each letter of the English text, about three seconds, in every language. `thought5` has the same room: the last picture waits until its line has gone (up to five seconds longer). After a change of a Chinese line the font file must be made again (`Map.Fonts()`), because it holds only the letters we use. Tell Claude, then it happens.
 
 | Name in the code | Where it shows | English | Arabic | Chinese (Simplified) | Khaled's note |
 |---|---|---|---|---|---|
@@ -18,6 +18,7 @@ New on 2026-12-26. The English lines are Khaled's first drafts, used as they are
 | `thought2` | The mill, after you have seen it in the grass | It only stands still while I look. | لا يقف ساكنًا إلا وأنا أنظر إليه. | 只有我看着它，它才不动。 |  |
 | `thought3` | The mouth of the cave, after it followed you across the gorge | It knows every step I take. | يعرف كل خطوة أخطوها. | 我走的每一步，它都知道。 |  |
 | `thought4` | The mine door, after the cave | If I reach the bus, it stays here. | إن وصلتُ إلى الحافلة، سيبقى هنا. | 只要我赶到巴士，它就会留在这里。 |  |
+| `thought5` | The bus, in the last picture, when the rabbit turns its head. It stands in the picture, just above the low bar | Nobody else can see it. | لا أحد غيري يراه. | 除了我，谁也看不见它。 |  |
 
 ## Title and settings
 
@@ -118,7 +119,7 @@ The game shows this one nowhere today, so it can wait: `pause`.
 
 The game shows this one nowhere today, so it can wait: `lightsSaved`.
 
-**`everyoneThere` means more since 2026-12-26.** It is shown when all eight lights still burn. Now what follows you stands in the aisle at the end of that picture, and the sentence still stands under it, also under the last picture, where the rabbit turns its head. So "everyone" should work for both: all the guests, and the one that nobody invited.
+**`everyoneThere` means more since 2026-12-26.** It is shown when all eight lights still burn. Now what follows you stands in the aisle at the end of that picture, and the sentence still stands under it, also under the last picture, where the rabbit turns its head. So "everyone" should work for both: all the guests, and the one that nobody invited. In that last picture `thought5` stands just above it, so the two are read together.
 
 | Name in the code | English | Arabic | Chinese (Simplified) | Khaled's note |
 |---|---|---|---|---|

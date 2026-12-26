@@ -56,6 +56,11 @@ namespace Rei
         /// <summary>The bus drives off. It goes into the tunnel. Somebody will sit down in a moment.</summary>
         public event Action Leaves, InTunnel, GuestComes;
 
+        /// <summary>The last picture: the rabbit begins to turn its head to what came along.</summary>
+        public static event Action RabbitLooksRound;
+
+        const float ForTheThought = 0.5f; // seconds more of the last picture, so that what the rabbit thinks there can be read (Thoughts.cs)
+
         /// <summary>Where the one who followed you stays behind.</summary>
         public Vector3 LastPlace => lastPlace.position;
 
@@ -135,7 +140,10 @@ namespace Rei
             lastLook.SetActive(true);
             yield return Wait(lookAfter, skip);
             rabbit.LookRoundAt(it.position, lookTurn);
-            yield return Wait(lookTurn + lookHold, skip);
+            RabbitLooksRound?.Invoke();
+            yield return Wait(lookTurn + lookHold + (Thoughts.On ? ForTheThought : 0f), skip);
+            // A voice may speak longer than the picture: it is not cut off.
+            for (float t = 0f; Thoughts.IsThinking && t < 5f && !skip(); t += Time.deltaTime) yield return null;
         }
 
         IEnumerator Greet(Func<bool> skip, int rounds, float after)

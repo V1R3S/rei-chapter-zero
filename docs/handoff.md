@@ -3,7 +3,7 @@
 **Updated:** 2026-12-26, later in the day: the walkways that fall, the cover that breaks and the story on top (the next section). Below it stands the night in which Khaled let places 3, 4 and 5 be built again, and below that what is from 2026-12-25, corrected where it changed. For a new session in Claude Code or Codex: read `AGENTS.md`, then this page.
 
 ## 26 December, later: what gives way, and a story on top (Khaled's orders)
-Khaled decided: **"Keep the new gorge."** The glide stays off. Then he ordered bridges that fall, cover that breaks, and a small story on top of the game. The first two are in commit `85e5ac8`, the story and these documents come after it. The reasons stand in the last lines of `docs/decisions.md`. **No person has played any of it.**
+Khaled decided: **"Keep the new gorge."** The glide stays off. Then he ordered bridges that fall, cover that breaks, and a small story on top of the game. The first two are in commit `85e5ac8`, the story is in `5a78a0c`, and the fifth thought came after it. The reasons stand in the last lines of `docs/decisions.md`. **No person has played any of it.**
 
 - **Two walkways of the gorge give way under you** (`LooseSlab.cs`, laid by `LooseWalk` in `tools/world/Ledges.cs`). Khaled: "Standing still must cost something. On a bridge you cannot stop to look behind you."
   - The one from the first tower to the second (5 slabs) and the last one before the mouth of the cave (4 slabs). Not the first bridge from the mill.
@@ -15,9 +15,10 @@ Khaled decided: **"Keep the new gorge."** The glide stays off. Then he ordered b
   - They hide you for 5 s. In the last 1.5 s they creak and shake, then they fall over. They stand again after a catch, after a fall and when the place starts again.
 - **A small story on top** (`Thoughts.cs`, the lines in `Texts.cs`). What follows the rabbit is not a monster that hunts it. It is the part of itself that it wants to leave behind on the mountain, and only the rabbit can see it. The game never says what it is.
   - One thought of the rabbit in each of the four gates, once in a game, as a small ivory line without a box. The English lines are Khaled's first drafts, the Arabic and the Chinese are translated by Claude: `docs/texts-to-check.md`. You keep the controls.
+  - **A fifth thought, in the bus.** Khaled, after seeing the story: "let him make the meaning clear for the players just in case they don't get it". So in the last picture, when the rabbit turns its head, it thinks: "Nobody else can see it." It says the rule in plain words and gives the thing no name. The wording is a first draft by Claude. It stands in the picture just above the low bar, and the sentence of the ending stays as it is. Nothing waits for it, because nothing can catch anybody there (`Ending.RabbitLooksRound`, `Thoughts.ThinkInTheBus`).
   - **The safety of a gate lasts as long as its line** (Claude's change). A gate is about 1.2 s of running, a line needs about three to be read. Until it is gone, the light does not look and what follows does not walk.
-  - **A voice needs no new code:** a sound `thought_1` to `thought_4` in `audio/cues.tsv` (with `_ar` or `_zh` for the other languages) is played with its line.
-- **The ending: nobody else sees it.** With all eight lights it stands at the end of the aisle, a step behind the rabbit, and the passengers greet once more meanwhile. With a lost light it sits down in the empty seat, and the one beside it does not react. New last picture in both: the rabbit at its window turns its head round to it, and the picture closes. The film is about four seconds longer (26 s with all eight lights, 22 with a lost one), so the tunnel is 360 m long instead of 270.
+  - **A voice needs no new code:** a sound `thought_1` to `thought_5` in `audio/cues.tsv` (with `_ar` or `_zh` for the other languages) is played with its line.
+- **The ending: nobody else sees it.** With all eight lights it stands at the end of the aisle, a step behind the rabbit, and the passengers greet once more meanwhile. With a lost light it sits down in the empty seat, and the one beside it does not react. New last picture in both: the rabbit at its window turns its head round to it, and the picture closes. The film is more than four seconds longer (26.5 s with all eight lights, 22.3 with a lost one, half a second of it for the fifth thought), so the tunnel is 360 m long instead of 270.
 - **Found and repaired on the way:** whoever played twice without closing the game read the sentence of the first ending again (`Screens.cs`). The runs of the virtual player no longer overwrite the best result on this computer. A best time of 9 s that a test had left in the Editor is deleted.
 
 **The switches.** The first three are one line at the top of the script. Change it and let Unity compile, the map need not be built again.
@@ -26,7 +27,7 @@ Khaled decided: **"Keep the new gorge."** The glide stays off. Then he ordered b
 |---|---|---|
 | `LooseSlab.On` | true | false: the slabs only look loose |
 | `WeakCover.On` | true | false: the planks hold for ever |
-| `Thoughts.On` | true | false: none of the four lines comes, and nothing waits for one |
+| `Thoughts.On` | true | false: none of the five lines comes, nothing waits for one, and the last picture is half a second shorter |
 | `Map.GorgeOld` in `tools/world/Gorge.cs` | false | true, then `tools/world/all.sh`: the old gorge with the glide. Not built that way since the walkways fall |
 
 **New runs of the virtual player,** all by Claude on 2026-12-26:
@@ -36,7 +37,8 @@ Khaled decided: **"Keep the new gorge."** The glide stays off. Then he ordered b
 | `loose` | Ran the whole gorge twice without stopping and never fell, 9 slabs cracked and dropped behind it. Stood on the first slab: it dropped after 1.52 s, the rabbit was back after 0.85 s, the slabs too. KEEP THEIR PROMISES |
 | `weak3`, `weak5` | In both places: the first creak after 3.5 s, three creaks, it falls after 5.0 s, then the light can see the same spot. KEEPS ITS PROMISES |
 | `pace3` | The model of the fairness tool and the real rabbit are within 0.15 s of each other on every stretch of the gorge |
-| `thoughts`, `thoughtsstill` | The second one stands still behind every gate until the line is gone. Both finish the whole game with eight lights. During all four lines: caught 0 times, what follows walked 0.0 m, the light never on the rabbit |
+| `thoughts`, `thoughtsstill` | The second one stands still behind every gate until the line is gone. Both finish the whole game with eight lights. During the four lines in the gates: caught 0 times, what follows walked 0.0 m, the light never on the rabbit |
+| `bus`, `bus5` | Both endings one after the other: the fifth thought shows in both, for 2.7 s, and each ending keeps its own sentence |
 
 **The gorge in numbers, before and after:**
 
@@ -51,7 +53,7 @@ Khaled decided: **"Keep the new gorge."** The glide stays off. Then he ordered b
 - **The road did not change:** `Map.Fair("road")` says 0, 45 and 42 of 100, over the wagons 25. `careful5` is not caught, `clumsy5` and `careful5 wagons` lose one light each.
 - **The measuring tool changed** (`tools/world/Time.cs`): in the gorge its light is 1 m wider than the real one, because a throw carries the rabbit up into the beam, and `Map.Tune` can count only clean runs (`clean`). `Map.Logic()` says GOOD.
 
-**Checked at the end, by scripts:** `node tools/check.mjs game` passes with no console errors, the 47 rule tests pass, and the virtual player finished the whole game from the first street to the bus with eight lights (2:37 on the clock running on, 2:48 standing still behind every gate). Both endings were played one after the other in one session: each shows its own sentence.
+**Checked at the end, by scripts:** `node tools/check.mjs game` passes with no console errors, the 47 rule tests pass, and the virtual player finished the whole game from the first street to the bus with eight lights (2:37 on the clock running on, played again with the fifth thought; 2:48 standing still behind every gate, played before it came in). Both endings were played one after the other in one session: each shows its own sentence, and the fifth thought above it.
 
 **Still weak:**
 - The careful player is seen for half a second on the walkway to the second tower. That stretch is 5.6 s in the open, the longest of the game. The three rounds for the light of the gorge are used up.
@@ -60,11 +62,11 @@ Khaled decided: **"Keep the new gorge."** The glide stays off. Then he ordered b
 - With a lost light you do not see in the last picture what the rabbit looks at: that seat is behind the camera.
 - The film is longer than the 20 seconds that `docs/pitch.md` asks for. It was that before with all eight lights.
 
-**Only Khaled can judge:** the four lines and their translations. If one more round of greeting and the last picture are right. If the one in the seat should still turn its head to the camera before the rabbit turns (it did so before, nothing was changed there). How the loose slabs and the planks look. If five seconds feel right. And everything about how it plays.
+**Only Khaled can judge:** the five lines and their translations. The wording of the fifth is Claude's proposal, he can rewrite or refuse it. If the meaning should be clearer still, there are two stronger ways, both not built: another sentence under the picture for the ending with all eight lights, or a short line on the result card. Claude's opinion: the fifth thought is enough, and anything that names the thing breaks Khaled's own rule that the game never says what it is. If one more round of greeting and the last picture are right. If the one in the seat should still turn its head to the camera before the rabbit turns (it did so before, nothing was changed there). How the loose slabs and the planks look. If five seconds feel right. And everything about how it plays.
 
 **Not done:** no person has played it. No web build and no Windows build since these changes: the last web check (93.4 MB, 59 pictures per second with the processor four times slower) is older than all of this. The page on itch.io and its cards are untouched. There is no devlog entry for it yet. Nothing is pushed: GitHub stands at `d8699ce`, and the five commits of the night, `85e5ac8` and what comes after it are only on this computer.
 
-**The track, Claude's opinion:** with the four lines and the new last picture the game tells its story through play. "Story & Immersion" fits it better now than "Action & Adventure". Khaled said himself that this probably changes the track. The jam opens on 1 January, so nothing has to be chosen yet. `docs/pitch.md` and `submission/checklist.md` still say Action & Adventure.
+**The track, Claude's opinion:** with the five lines and the new last picture the game tells its story through play. "Story & Immersion" fits it better now than "Action & Adventure". Khaled said himself that this probably changes the track. The jam opens on 1 January, so nothing has to be chosen yet. `docs/pitch.md` and `submission/checklist.md` still say Action & Adventure.
 
 ## The night of 2026-12-26: places 3, 4 and 5 (Khaled's order)
 Khaled: places 3, 4 and 5 do not carry the idea far enough (two dangers, one pair of eyes). The order of the night: cave, then road, then gorge, one finished before the next, a local commit after each, nothing pushed. His whole order is the first message of that night in the session record, and the decisions are the lines of 2026-12-26 in `docs/decisions.md`.
@@ -182,7 +184,7 @@ The game in the look **Midnight Rain**, on the branch `midnight-rain`, as Khaled
 **New since 2026-12-26:** what only he can judge stands at the end of the first section. The two questions of the night are answered: the glide stays off, and it always gets into the bus, also after a perfect game (his order for the story has it in the aisle). The older decisions and what to do together are in `docs/for-khaled.md`: play it, choose the voices. The devlog question is answered by the event page (2026-12-26): text and screenshots count. So is the one about the 100 MB: they are the limit for a web ZIP, and no size is named for a Windows ZIP behind a link. The same page says that players play the web version on the event site, so the web build needs the same care as the Windows one (`submission/checklist.md`). The form opens on 1 January. What `docs/for-khaled.md` says about stage 2 and its film is from before the remake.
 
 ## Next step
-1. **With Khaled:** he plays the gorge with the walkways that fall, the cave, the road with the old planks, the four lines and the ending, with a real mouse and with headphones. Only he can say how it feels. Then he rewrites the four lines, if he wants, in `docs/texts-to-check.md`.
+1. **With Khaled:** he plays the gorge with the walkways that fall, the cave, the road with the old planks, the five lines and the ending, with a real mouse and with headphones. Only he can say how it feels. Then he rewrites the five lines, if he wants, in `docs/texts-to-check.md`.
 2. **The ten Tripo models that wait.** Khaled wants to try Tripo Studio's own tools on them (Segment, Fill Parts, Rig) and will send new files. Then they are fitted: parts that move, or parts of ours.
 3. **With Khaled:** he watches stage 2 and says what to improve.
 4. **Alone:** the one stretch of the high grass (hiding place 2 to 3) with up to 3.5 s of waiting. Then the twin, the plain stone of the new walkways, and the ground of the high grass (15).

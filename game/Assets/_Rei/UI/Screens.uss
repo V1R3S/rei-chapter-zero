@@ -99,6 +99,8 @@
 /* What the rabbit thinks in a gate (Thoughts.cs): the same small ivory line, a little lower, and no bar behind it. Its shadow is the night, so it reads on wet stone and on grass. */
 .thought { position: absolute; left: 0; right: 0; bottom: 26px; height: 52px; -unity-text-align: middle-center; font-size: 32px; color: #e6d9bd; text-shadow: 0 2px 7px rgba(3, 12, 16, 0.95); opacity: 0; transition-property: opacity; transition-duration: 0.5s; }
 .thought--on { opacity: 1; }
+/* In the bus film the low bar holds the sentence of the ending: the thought stands in the picture, just above that bar. */
+.thought--film { bottom: 11%; }
 /* A small lantern is a life: in the corner while you play (LightsLeft.cs) */
 .lamp { width: 38px; height: 73px; margin: 0 5px; background-image: url("Pieces/Lantern_On.png"); background-size: contain; transform-origin: top; transition-property: scale; transition-duration: 0.2s; }
 .lamp--dark { background-image: url("Pieces/Lantern_Off.png"); }
