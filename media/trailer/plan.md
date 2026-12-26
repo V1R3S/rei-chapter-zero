@@ -4,7 +4,7 @@ The jam wants 30 to 90 seconds, with gameplay and concept footage labeled.
 
 ## Plan
 
-New on 2026-12-24, changed on 2026-12-25 for the game as it is now: the feather is gone, so its beat has a proposal for a new one. Not filmed yet. The music is in the game since the same day; cut the film to it once Khaled has listened to it and likes it.
+New on 2026-12-24, changed on 2026-12-25 (the feather is gone, so its beat has a proposal for a new one) and on 2026-12-26 for the game as it is now: the glide is gone, and the gorge, the cave and the ending have new beats. These are proposals too. The last gameplay beat shows how the game ends: Khaled says if the trailer may. Not filmed yet. The music is in the game since the same day; cut the film to it once Khaled has listened to it and likes it.
 
 | Time | What we see | Label |
 |---|---|---|
@@ -12,14 +12,14 @@ New on 2026-12-24, changed on 2026-12-25 for the game as it is now: the feather 
 | 6 to 16 s | The green light comes down the street. The rabbit waits behind the logs, runs, is seen. Red. A window goes dark, and one of eight lanterns in the corner goes out | Gameplay |
 | 16 to 20 s | White lines on dark teal: a hand puts a toy rabbit on a stair and does not come back | Concept |
 | 20 to 34 s | **Proposal:** the high grass and its scarecrows. The rabbit stands still in the grass while the green light passes over it. Two dark bars close in, the view turns around, and something stands there. The bars open, the rabbit runs. One look back: one of the scarecrows was not there before | Gameplay |
-| 34 to 40 s | The back door of the mill. One step into nothing, the ears open for the first time, and one long glide without a cut through the rising air, down to the stone hand | Gameplay |
-| 40 to 50 s | The cave. The rabbit looks back: nothing. Looks back again: it stands right there. All sound stops | Gameplay |
+| 34 to 40 s | **Proposal:** the gorge, without a cut. The rabbit runs along a narrow walkway of loose slabs, high over the mist. Every slab cracks under its feet and drops behind it. It must not stop, also not to look back | Gameplay |
+| 40 to 50 s | **Proposal:** the cave. Three tall dark figures stand side by side, and the rabbit runs past them. It looks back: nothing. Looks back again: one of them stands right there. All sound stops | Gameplay |
 | 50 to 54 s | White lines: eight seats, one of them empty | Concept |
-| 54 to 64 s | The road, the last run, the throw into the bus. Out of the back window it stands alone in the light | Gameplay |
+| 54 to 64 s | **Proposal:** the road. The bus honks, the last run, the throw into the bus. Steps come up to the door behind the rabbit. In the bus the empty seat is taken: what follows the rabbit sits there, and nobody looks at it. Last picture: the rabbit at the back window turns its head | Gameplay |
 | 64 to 70 s | White lines: the bus leaves the tunnel, and what lies behind it. "Beyond Chapter Zero" | Concept |
 | 70 to 80 s | Name and link, long enough to read twice | None |
 
-**How to film it:** `await Player.Run("photo1")` to `"photo5"` play each place without clock, lives and the card, so every take can be repeated exactly. The two-second moment with the dark bars plays by itself, once in a game, the first time you stop or hide in the high grass. Real players look better than the virtual one in the cave, because only people really hesitate.
+**How to film it:** `await Player.Run("photo1")` to `"photo5"` play each place without clock, lives and the card, so every take can be repeated exactly. `await Player.Run("bus5")` plays the last metres and the drive out with five lights left, so there are empty seats. The two-second moment with the dark bars plays by itself, once in a game, the first time you stop or hide in the high grass. Real players look better than the virtual one in the cave, because only people really hesitate.
 
 ## What the two references do
 

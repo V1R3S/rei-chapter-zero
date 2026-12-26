@@ -2,7 +2,7 @@
 
 The page was planned for gate 7 and exists already. The first reviewers judge only the build.
 
-**Status:** the page exists on itch.io, and Khaled set it to public on 2026-12-25. It has no game file yet. The 13 devlog posts (00 to 12) are posted by hand, in a short form: the summary, the pictures and the link to the whole entry (`media/itch/devlog/README.md`). The text below is a proposal by Claude, brought up to date on 2026-12-25 (lanterns, the key for looking back, stars, the Windows download, credits). It says only what the game really does. Khaled reads it, changes it and puts it on the page. The words on the page itself are in the pictures (`media/itch/build.mjs`) and in `media/itch/description.html` and `credits.html`.
+**Status:** the page exists on itch.io, and Khaled set it to public on 2026-12-25. It has no game file yet. The 13 devlog posts (00 to 12) are posted by hand, in a short form: the summary, the pictures and the link to the whole entry (`media/itch/devlog/README.md`). The text below is a proposal by Claude, brought up to date on 2026-12-25 (lanterns, the key for looking back, stars, the Windows download, credits) and on 2026-12-26 (no glide any more, the new gorge and the new cave). It says only what the game really does. Khaled reads it, changes it and puts it on the page. The words on the page itself are in the pictures (`media/itch/build.mjs`) and in `media/itch/description.html` and `credits.html`.
 
 ## The text
 
@@ -21,8 +21,8 @@ The page was planned for gate 7 and exists already. The first reviewers judge on
 **Three blocks, each with one picture:**
 
 1. **The giant only wants to look at you.** It never stands up. It has one lamp for a face, and that is quite enough. Walls hide you. So does high grass, if you can stand still.
-2. **You have ears. Use them.** There is no weapon and no map. You run, you throw yourself, and where the ground ends, you glide.
-3. **Five places, one night.** A village, a field, a gorge, a cave and a road. Each one hides you in another way, and one of them does not hide you at all.
+2. **You have ears. Use them.** There is no weapon and no map. You run, you throw yourself, and when the steps behind you get louder, you turn around.
+3. **Five places, one night.** A village, a field, a gorge, a cave and a road. Each one hides you in another way. In the gorge two walkways fall if you stop on them. The cave does not hide you at all, and nine figures in it look exactly like what follows you.
 
 **Stuck?** (to be tested with players, smallest hint first)
 
@@ -31,7 +31,7 @@ The page was planned for gate 7 and exists already. The first reviewers judge on
 - "It was right behind me!" It was. Look back more often: hold Q or the right mouse button.
 - "Where do I go?" Forward, down the mountain. Run towards the yellow beam of light.
 
-**Keys:** WASD or arrow keys to run, Space to throw yourself, hold Space in the air to glide, mouse to look around, hold Q or the right mouse button to look behind you, Esc to pause.
+**Keys:** WASD or arrow keys to run, Space to throw yourself, mouse to look around, hold Q or the right mouse button to look behind you, Esc to pause.
 
 **Languages:** English, العربية, 简体中文
 
@@ -52,7 +52,7 @@ The idea of the page: **it is sewn like the menus of the game.** Night-blue clot
 5. "Two dangers, one pair of eyes": in front of you the light, behind you your old friend, and a seam between them.
 6. "You": the rabbit and its eight lanterns. One is already out.
 7. "Five places, one night": a strip of five tickets, one for each stop. The sixth is golden: the last bus.
-8. "How to play": four keys on cloth, and the golden ticket is the key nobody can guess: look behind you.
+8. "How to play": three keys on cloth, and the golden ticket is the key nobody can guess: look behind you.
 9. "Stuck?" in the words of the players, smallest hint first. To be checked with real playtests.
 10. "The bus is waiting": everybody holds a lantern, and the three stars for your time.
 11. Credits as real text with links, then the download.

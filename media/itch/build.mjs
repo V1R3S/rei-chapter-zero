@@ -18,7 +18,7 @@ const MIST = "#5f9199"; // the teal side of letters and cards, as in the logo
 const IVORY = "#f1e7d0"; // the face of the letters, rims, keys and speech bubbles
 const TEXT = "#efe6cf";
 const GOLD = "#ffc24a"; // what matters in a sentence
-// ONE LINE BRINGS THE GLIDE BACK ONTO THE CARDS: true, when Map.GorgeOld is true in the game again (tools/world/Gorge.cs). Khaled switched the glide off on 2026-12-26 until he has played the new gorge.
+// ONE LINE BRINGS THE GLIDE BACK ONTO THE CARDS: true, when Map.GorgeOld is true in the game again (tools/world/Gorge.cs). Khaled switched the glide off on 2026-12-26 and decided the same day to keep the new gorge.
 const GLIDE = false;
 const WARM = "#ffab45"; // windows and lanterns
 const SEARCH = "#7dffb0"; // the giant's light

@@ -67,9 +67,8 @@ You have one pair of eyes for two dangers. Hiding helps against the light, and w
 |---|---|
 | `W` `A` `S` `D` or arrow keys | Run |
 | `Space` | Jump. You throw your whole body, so look first |
-| Hold `Space` in the air | Glide on your ears, from the third place on |
 | Mouse | Look around |
-| Hold `Q` or the right mouse button | Look behind you. The rabbit keeps running |
+| Hold `Q` or the right mouse button | Look behind you. The rabbit keeps running, but not over an edge |
 | `Esc` | Pause |
 
 You have eight lives, and each one is a lit window in the village behind you. Your time gives you up to three stars: three for less than two minutes.
@@ -99,9 +98,13 @@ The way only leads down. Every place hides you in another way.
 |---|---|---|
 | 1 | **The village** | Behind houses, walls and market stalls |
 | 2 | **The high grass** | Inside it, but only while you stand still |
-| 3 | **The gorge** | Behind what stands on the islands, between long glides from one to the next |
-| 4 | **The cave** | Not at all. There you can only look behind you |
-| 5 | **The road** | Beside old wagons that roll. Then the bus |
+| 3 | **The gorge** | Behind what stands beside narrow walkways and broken bridges. What follows you comes along |
+| 4 | **The cave** | Not at all. You can only look at what follows you, and nine figures there look exactly like it |
+| 5 | **The road** | Beside old wagons that roll. The bus honks, and halfway down the giant's light gets faster |
+
+Not everything holds. Two walkways in the gorge fall under you, piece by piece, if you stop on them. If you keep running, you get across. And in the gorge and on the road some cover is only old wooden planks: it hides you for five seconds, then it falls over.
+
+Between two places the rabbit has a thought: one short line low in the picture. You can keep running while you read it.
 
 <table>
   <tr>
@@ -109,7 +112,7 @@ The way only leads down. Every place hides you in another way.
     <td width="50%"><img src="media/itch/shot-2-grass.jpg" alt="The high grass. The rabbit runs past a lantern under a big tree with a swing. Tall grass and a pond lie ahead, and the grass in front shines in the green light of the giant"><br><sub>2. The high grass</sub></td>
   </tr>
   <tr>
-    <td><img src="media/itch/shot-3-gorge.jpg" alt="The gorge. The rabbit runs along a narrow walkway of old stone with a piece of broken wall beside it, high over the mist. Ahead lie a small island with a patched lean-to and a ruined temple with a lantern. The lamp of the giant searches with its pale green light"><br><sub>3. The gorge</sub></td>
+    <td><img src="media/itch/shot-3-gorge.jpg" alt="The gorge. The rabbit is on a narrow walkway of old stone, high over the mist. Ahead lie a broken bridge and a small ruined temple in lantern light. The lamp of the giant searches with its pale green light"><br><sub>3. The gorge</sub></td>
     <td><img src="media/itch/shot-4-cave.jpg" alt="The cave. The rabbit, seen from behind, runs over a dark wet floor between high walls of blue stone. Two big spotted mushrooms stand on the left, and a blue light glows behind one of them"><br><sub>4. The cave</sub></td>
   </tr>
   <tr>
@@ -138,7 +141,7 @@ Every AI-made or outside file in the game stands in [docs/asset-log.csv](docs/as
 
 **Made before the event: nothing.** The jam's own timeline says that game creation begins on 1 December 2026. Our first commit is from 22 December 2026, and everything since then is in the history of this repository. Who made what, tool by tool, and what Tripo made: **[our declaration](submission/declaration.md)**.
 
-**Where it stands:** all five places can be played from the title to the end, with sound and music. Khaled has played it and ordered 35 changes, and most of them are built. The desert of Chapter One is a scene to look at, for the trailer, and not part of the game ([its design](docs/stage-2.md)). No stranger has played the game yet. The look does not reach our target pictures yet, and an ordinary laptop is not tested. The current step is in [docs/plan.md](docs/plan.md).
+**Where it stands:** all five places can be played from the title to the end, with sound and music. Khaled has played it and ordered 35 changes, and most of them are built. On 26 December 2026 the gorge, the cave, the road and the ending changed on his order, and no person has played that version yet. The desert of Chapter One is a scene to look at, for the trailer, and not part of the game ([its design](docs/stage-2.md)). No stranger has played the game yet. The look does not reach our target pictures yet, and an ordinary laptop is not tested. The current step is in [docs/plan.md](docs/plan.md).
 
 ## Devlog
 
@@ -146,9 +149,9 @@ What we did, with which tool, and what went wrong. **[All entries](docs/devlog/R
 
 | | Newest entries |
 |---|---|
+| 13 | [Three places rebuilt](docs/devlog/013-three-places-rebuilt.md): narrow ledges in the gorge, nine figures in the cave, a run down the road, and a tool that was wrong |
 | 12 | [Thirty-nine models from Tripo](docs/devlog/012-thirty-nine-models-from-tripo.md): 38 more in one day, 23 in the game, and four things that went wrong |
 | 11 | [The first model from Tripo](docs/devlog/011-the-first-model-from-tripo.md): a crooked red telephone box, from five million triangles to 3,999 |
-| 10 | [Borrowed shade](docs/devlog/010-borrowed-shade.md): new menus, a hunt for a flicker, and a desert that plays itself |
 
 ## Look inside
 

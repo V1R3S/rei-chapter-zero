@@ -1,6 +1,6 @@
 # itch.io page: what goes where
 
-**State on 2026-12-25: the page is on itch.io, and Khaled set it to public that day. It has no game file yet. Khaled keeps the design with the cream frames; the cards now stand side by side.** The pictures come from the newest captures (set 4). The short list to follow with your hands is `submission/itch-steps.md`. This page says what goes into each field and where every picture comes from.
+**State on 2026-12-25: the page is on itch.io, and Khaled set it to public that day. It has no game file yet. Khaled keeps the design with the cream frames; the cards now stand side by side.** The pictures come from the captures of set 4. **New since 2026-12-26, because the glide is gone: `4-five-places.jpg`, `5-how-to-play.jpg` and `shot-3-gorge.jpg`. Upload these three again. No text to paste has changed.** The short list to follow with your hands is `submission/itch-steps.md`. This page says what goes into each field and where every picture comes from.
 
 All files are in `media/itch/`. **Open `media/itch/preview.html` first:** it shows the finished page.
 
